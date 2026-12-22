@@ -1,0 +1,624 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-811052f10d209ed8d5020dc9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c06-20261214"
+  },
+  "baseCommit": "2c938212a5f26a4d2d9985c541ec140893ed4326",
+  "startedAt": "2026-12-15T18:48:53Z",
+  "completedAt": "2026-12-15T18:51:56.439Z",
+  "assigned": [
+    "lk-1e8885a9-388a-47ef-940a-b6c3cc909f87",
+    "lk-1ec33937-3aae-4fac-9572-6c731d53ea80",
+    "lk-1f0fa8a6-5424-40f0-92be-75198743443d",
+    "lk-3a3c004a-b05d-4661-81bb-0c73395f029a",
+    "lk-3eabb200-f6ba-477f-b7b7-c04d806b00a8",
+    "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+    "lk-431c47ac-671b-4d0b-ae3c-94c8781f690e",
+    "lk-4be84188-b0f6-4d44-9349-21caf578763f",
+    "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+    "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e8885a9-388a-47ef-940a-b6c3cc909f87",
+      "inputSha256": "ca0b3a57cde5eb13d5739c2c5040c2796a04621a332b75defbdaf05f96ac7dc5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "P1 is listed as a licence allowing professional use without stating or binding the material Article 21 supervision requirement; a P1 holder alone does not suffice. Article 36(2) additionally allows a Ps licence to be limited to specified products, use, place, quantity or duration.",
+          "proposedCorrection": "Link the existing Article 21 record lk-3eabb200 and verify Article 36(2) restrictions against the specific authorization. Keep the youth/trainee derogation limited to Article 20(1) and do not infer general exemption from licensing or workplace protection.",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5925d8675fa9c3bf01c4863",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2385c5aab363991831f34174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86d12103bc62f336a7f13c58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138507b0152a03c63b2b6479",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b600c202122cca67e32fc22a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "2019 and 2025 original amendments, current youth/trainee welfare provisions, specific authorizations and final 2026 amendment status."
+      ],
+      "notes": "Findings only, current-force and full source gaps explicitly retained; no proposition edit or approval.",
+      "attestation": {
+        "propositionSha256": "ca0b3a57cde5eb13d5739c2c5040c2796a04621a332b75defbdaf05f96ac7dc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-1ec33937-3aae-4fac-9572-6c731d53ea80",
+      "inputSha256": "fbb1cff42c67f19a384c444fd5938c38fc8031c6ce6eb45ce89d5b006a09f138",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 6.12.7 requires all relevant Annex 6.12 elements, not the abbreviated list alone. The annex includes drilling-tool extraction, watering where material permits, polishing with premixed sand-cement, grab opening below hopper wall, dust filter and water cooling for grinding, and additional loader measures. The wind qualifier is wind causing visually observable dust spread, not any wind.",
+          "proposedCorrection": "Expand or link the complete operation-specific annex requirements, distinguish relevance and preference from universal mandates; bind the current VLAREM annex and separate Art. 6.12.2–6 direct operational duties.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7", "e8", "e9", "e11", "e12"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70c0024b3babbd976ae52dc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c3bc4961222336ccb1fb5e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-851406d9466061975007eb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-030fe5f1abc5bcd896afc365",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current official Codex full annex and 2026 archive comparison; precise application of Articles 6.12.2–6."
+      ],
+      "notes": "Findings only, current-force and full source gaps explicitly retained; no proposition edit or approval.",
+      "attestation": {
+        "propositionSha256": "fbb1cff42c67f19a384c444fd5938c38fc8031c6ce6eb45ce89d5b006a09f138",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-1f0fa8a6-5424-40f0-92be-75198743443d",
+      "inputSha256": "8a1a521c97648abb5047aac7b6cd01eb97d43602cae258b5ceefd5c297b1a030",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 24 incorporates Regulation 1107/2009; the proposition omits material retention, record contents and the directly applicable 2023/564 as amended by 2025/2203. EU record-content changes apply from 2026. Belgium's July 2026 Fytoweb guidance distinguishes paper/electronic choice in 2026, electronic registration from 2027 with annual conversion by January 31, then 30-day electronic availability from 2030. Do not treat guidance alone as binding or conflate food-chain deadlines and non-food landscaping.",
+          "proposedCorrection": "Verify and bind Article 67 of 1107/2009 and 2023/564/2025/2203, Belgian exercise of derogations and exact deadlines; link EU register record and distinguish adjuvants, Ps separate register, third-party access and retention. Primary EU links https://eur-lex.europa.eu/eli/reg_impl/2023/564/oj and https://eur-lex.europa.eu/eli/reg_impl/2025/2203/oj; official guidance https://fytoweb.be/nl/gewasbeschermingsmiddelen/gebruik/professionele-gebruiker/gebruiksregister.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-112e958d123bfbf6fdbf20b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5925d8675fa9c3bf01c4863",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current EU 1107/2009 Article 67, 2023/564 and 2025/2203, Belgian derogation decision and scope, food-chain versus non-food law."
+      ],
+      "notes": "Findings only, current-force and full source gaps explicitly retained; no proposition edit or approval.",
+      "attestation": {
+        "propositionSha256": "8a1a521c97648abb5047aac7b6cd01eb97d43602cae258b5ceefd5c297b1a030",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-3a3c004a-b05d-4661-81bb-0c73395f029a",
+      "inputSha256": "8269a9a126e1224372975a7a5dcc31af87bb7cc34b8186a93674b039e6592da3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Scoped PASS of Art.34(2),(7) only: both archived full article and official FPS bilingual consolidated PDF p.18 (https://fytoweb.be/sites/default/files/content/legislation/KB_20130319_geconsolideerde_versie.pdf) confirm 20 calendar days and that former storage owner notification paragraph is repealed. Article 39(2) sanction is distinct; non-changing holder data does not trigger this obligation; do not confuse renewal 30 days. 2026 draft amendment reported but no enacted successor verified. No claim that day-count method is prescribed beyond the text.",
+      "attestation": {
+        "propositionSha256": "8269a9a126e1224372975a7a5dcc31af87bb7cc34b8186a93674b039e6592da3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian phytolicence holder whose Article 34(2) data changes, independent of industry; no change means no notification under this paragraph.",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-3eabb200-f6ba-477f-b7b7-c04d806b00a8",
+      "inputSha256": "94ed81688471247a0e8da9ef955ee92cfc5083ab7a9a5ac9f08e129f299c6cfb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "P1's obligation to use under authority and P2/P3's duty to document the relationship plus each party's production-on-request obligation are distinct actors and consequences. The ten-person maximum and agricultural/horticultural parcel management are scope conditions, not universal to all sectors.",
+          "proposedCorrection": "Separate P1 use restriction from P2/P3 documentation and proof; preserve signed, dated original and alternative document. Bind to general licensing record and ensure sector definition.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86d12103bc62f336a7f13c58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5925d8675fa9c3bf01c4863",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2385c5aab363991831f34174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138507b0152a03c63b2b6479",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["2019 amending act, Annex 2 full form and current 2026 amendment status."],
+      "notes": "Findings only, current-force and full source gaps explicitly retained; no proposition edit or approval.",
+      "attestation": {
+        "propositionSha256": "94ed81688471247a0e8da9ef955ee92cfc5083ab7a9a5ac9f08e129f299c6cfb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+      "inputSha256": "f509c863e5a0262724c3ce4f6b656eb42364737c6eff2f5f1032d73c1d01336d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The form and guidance refer to a certified contractor; binding 25 February 2026 decree Art. 1 4° f)10 expressly allows the contractor's manager or employee to hold the qualifying certificate at execution. Architect must be registered and exercise control. The form's BIM field alone does not establish legal eligibility. Current decree also imposes file content collectively, not solely on contractor.",
+          "proposedCorrection": "Use the binding distinction, check actual scope of Energy Decision Article 6.4.1/1 and housing rules, verify aspirant/equivalence and applicable applicant/transition conditions; keep 2/3 m²K/W and no existing layers as eligibility criteria, not universal building obligations. Source https://refli.be/nl/lex/2026001544 Art.1 3° and 4°, Art.8–9.",
+          "evidenceIds": ["e13", "e14", "e15", "e16", "e18", "e19"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f320fce421604eae23ac2fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9222545c952f7227151e35b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bb121e812a192479522f44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic version of MB 25 February 2026 Article 1 3°/4° and housing counterpart, current Energy Decision eligibility and transitions, applicant categories."
+      ],
+      "notes": "Findings only, current-force and full source gaps explicitly retained; no proposition edit or approval.",
+      "attestation": {
+        "propositionSha256": "f509c863e5a0262724c3ce4f6b656eb42364737c6eff2f5f1032d73c1d01336d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-431c47ac-671b-4d0b-ae3c-94c8781f690e",
+      "inputSha256": "cb6943175d8b9d914c78b2488037fed4650757a895996b7722d47b37aeffa824",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Discretionary warning/withdrawal under Articles 39(2) and 40(1), holder's objection procedure and authority's immediate suspension are separate triggers and actors; keep Art.39(2) limited to Art.40(2) points 2–5.",
+          "proposedCorrection": "Split linked grounds and procedure, objection and immediate suspension; retain 60-day dispatch timing and 30-day objection; do not make suspension automatic.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Art.40(2)4° requires the interested person to be heard or duly summoned before advice and permits assistance or representation by a lawyer or authorised proxy; Art.40(3) requires immediate registered notification and initiation of withdrawal procedure. These material procedural safeguards are missing or abbreviated.",
+          "proposedCorrection": "Restore hearing, representation, reasoned objection with supporting documents and immediate registered notice. Verify referenced 1992 fumigation law against successor 10 May 2023 decree and transitional applicability, without assuming the cross-reference remains operative.",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7", "e9", "e10", "e11", "e12", "e13"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54236a3c751d516e19213135",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "All listed cross-referenced legal provisions, especially 1992 fumigation repeal/successor, 2019 original amending decree and current force."
+      ],
+      "notes": "Findings only, current-force and full source gaps explicitly retained; no proposition edit or approval.",
+      "attestation": {
+        "propositionSha256": "cb6943175d8b9d914c78b2488037fed4650757a895996b7722d47b37aeffa824",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-4be84188-b0f6-4d44-9349-21caf578763f",
+      "inputSha256": "6f1cb70c603c554eae60e744cc1f1a856fe7f85d0b30a864b4a64323d68f5110",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art.27(3) has an explicit additional restriction in sales outlets: professional-use products are not accessible to non-professional users even under the accompanied access rule. The proposition acknowledges sales outlets in the actor but omits this qualification. Art.27(1)1° also requires effective layout ensuring good preservation, not only dry and clean.",
+          "proposedCorrection": "Add the sales-outlet access limitation and layout condition, preserve distinction between locked ordinary storage and lockable exceptional delivery storage for unopened products <=72h; no inference that the exception waives other applicable safety law.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Storage construction/access, P2/P3 manager duty, product-specific additional storage conditions and official location request are independently triggered obligations.",
+          "proposedCorrection": "Separate linked records or bound contexts with specific actors; check existing records before creating successors.",
+          "evidenceIds": ["e10", "e11", "e12", "e13", "e14", "e15"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01737e112189c2e7b7b6987f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e73c67c514c20a207c977999",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f36198d10ba0f85ba77244a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d9509a3f0de662320da1776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea5fbe14f95ed6f482ec263",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "2019 original amendment, current 2026 amendment status, product-specific authorizations and other storage safety rules."
+      ],
+      "notes": "Findings only, current-force and full source gaps explicitly retained; no proposition edit or approval.",
+      "attestation": {
+        "propositionSha256": "6f1cb70c603c554eae60e744cc1f1a856fe7f85d0b30a864b4a64323d68f5110",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+      "inputSha256": "cf775ae067df0ef4e4f532ed8d0306ad1562d9d84c6d21fe647e64d509970da4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "This single record combines form fields, validation by a certified person, energy thresholds by equipment/power, active-cooling prohibition and derogation, technical documentary proofs and different gas-grid and replacement conditions. The legal and form wording conflicts are already noted but need distinct scope-bound links, not one blanket rule.",
+          "proposedCorrection": "Use the existing binding decree record lk-5f137c2a and split/merge the duplicate legal claims into separate linked conditional rules; retain form as contextual evidence. Keep Annex 1 power brackets, COP/2.5 only applicable to air-air >12kW, and legal cooling exception as AND with fossil-free at application.",
+          "evidenceIds": [
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e41",
+            "e42",
+            "e43",
+            "e44",
+            "e45",
+            "e46",
+            "e47",
+            "e48",
+            "e49",
+            "e50",
+            "e51"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The hybrid definition omits the requirement that the common controller selects the generator or generators with the best efficiency, present in Art.2 1° b). The form's generic replacement of electric heating field must not stand in for the narrower 1° i)13 proof of existing electric resistance heating on exclusively night tariff where applicable.",
+          "proposedCorrection": "Include best-efficiency selection condition and distinguish form question from statutory qualifying proof. Bind exact archived Art.2 1° b) and i)13–16; recognize equivalent certificates under Art.8.5.1(2), verify current application-date eligibility and 2026 transition.",
+          "evidenceIds": ["e38", "e6", "e34", "e35", "e40"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecff76706f78f9991acda914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2ce736bf1a1c320abb08c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4daaeb61aa2d5006eeec9837",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38203f32f22fc10aa9d90864",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3edebdce9ebb881983cb75b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Energy Decision and 2026 application scope, original annex table verification, referenced EU technical standards, current equivalence and dependency digest."
+      ],
+      "notes": "Findings only, current-force and full source gaps explicitly retained; no proposition edit or approval.",
+      "attestation": {
+        "propositionSha256": "cf775ae067df0ef4e4f532ed8d0306ad1562d9d84c6d21fe647e64d509970da4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e",
+      "inputSha256": "9773d28fc7b318082736f6547b6ff6c64ab3cce81d163d6e0313e9cb6dbb1d33",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The category 3° prior exam certificate, category 6° eligible basic professions and category-specific experience are independently amendable requirements, currently combined under one action. Art.8.5.1(3) concerns natural persons seeking full certificate; aspirant rules require separate verification, and lack of an Art.50 entry does not remove a legal experience requirement.",
+          "proposedCorrection": "Separate three scopes; verify current Article 8.5.1(3) and aspirant provisions and do not infer category 1°/1 or 4° experience from absence. Retain distinction between exam certificate and competency certificate and one-month relevant experience for full certification.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26fb8f571955b6a483e69d28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Art.8.5.1 aspirant criteria, exact current category 1°/1 and 4° experience rules, current amendments."
+      ],
+      "notes": "Findings only, current-force and full source gaps explicitly retained; no proposition edit or approval.",
+      "attestation": {
+        "propositionSha256": "9773d28fc7b318082736f6547b6ff6c64ab3cce81d163d6e0313e9cb6dbb1d33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 2c938212a5f26a4d2d9985c541ec140893ed4326",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 2c938212a5f26a4d2d9985c541ec140893ed4326",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3
+    }
+  ],
+  "notes": "Independent review of ten current P1 revisions; conservative non-blind attestation, no prior review conclusions relied on. One scoped PASS (Art.34 data notification), nine remediation/incomplete-context findings. Full legal force and context not attested for negative results. No proposition edits. Distinct improver and independent final digest review required for corrections."
+}

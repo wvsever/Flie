@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b654ca498a8bbc7f6c0d9fdd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-agent15-20261217"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T15:50:00Z",
+  "completedAt": "2026-12-17T16:14:07Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+    }
+  ],
+  "assigned": [
+    "lk-017923ae-3e37-4479-a166-ff289ba72610",
+    "lk-cb899fc2-d11a-45b7-9615-fec267c135f9",
+    "lk-f7eb490d-7a29-4482-bb0b-ea7a73602d85"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-017923ae-3e37-4479-a166-ff289ba72610",
+      "inputSha256": "68ca06118b80b345ecbea2fdfee740c660b0a0f1fe79bd1fcd34d650b12184b2",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Article 48 makes commencement depend on a ministerial integration decision or fallback date. The actual decision or its absence has not been verified.",
+          "missingSource": "Ministerial integration decision under Article 23(2) of Atlas.brussels decree of 9 July 2026 or authoritative evidence of its absence; later consolidation and separate French version.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Administrative terminology and designation of officials; no company emission threshold or new fleet duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f678d05191f5f7381ef98ead",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial integration decision under Article 23(2) of Atlas.brussels decree of 9 July 2026 or authoritative evidence of its absence; later consolidation and separate French version."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 30 amends the second paragraph of Article 7; Article 29 changes the authority name. Consolidated Article 7 concerns the oath of designated officials, not a duty of fleet operators. Administrative terminology and designation of officials; no company emission threshold or new fleet duty."
+    },
+    {
+      "propositionId": "lk-cb899fc2-d11a-45b7-9615-fec267c135f9",
+      "inputSha256": "fe033dbc10b9a75b0ee9e1c0a2e19e4f9e223c54e3e5c4fc510f0d46bfe02127",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The personal eligibility and one-vehicle limit are supported, but operative application, approval and continued eligibility conditions in consolidated Article 8 are not represented. A pending request does not protect against a fine.",
+          "missingSource": "Act of 12 May 2014 Article 4/1 recognition criteria and authoritative post-July-2026 amendment and applicability check.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Personal caregiver derogation tied to a plate holder or co-domiciled person, not a general business or construction fleet exemption.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80e4e4c9ebcd1f962c981f24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ded4343fc036942bf8fe52d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 12 May 2014 Article 4/1 recognition criteria and authoritative post-July-2026 amendment and applicability check."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 3(b) inserts Article 5(2)(2/1); Article 8 of the amendment establishes 1 January 2025. Consolidated Article 8 requires advance application with proof, a decision, continued eligibility, renewal and notification; pending application does not prevent a fine. Personal caregiver derogation tied to a plate holder or co-domiciled person, not a general business or construction fleet exemption."
+    },
+    {
+      "propositionId": "lk-f7eb490d-7a29-4482-bb0b-ea7a73602d85",
+      "inputSha256": "118e2771ac9f2b61b059ad708cbd6b671bb7db8524cd2ffe09cc35d49eff975e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record leaves exact register and equivalent-document criteria to verification and omits advance application, approval and ongoing eligibility conditions of consolidated Article 8. The evidence supports the core rule, not a complete eligibility decision.",
+          "missingSource": "Royal Decree of 16 July 1992 Article 1(31 and 32), Road Code Articles 27.4.1 and 27.4.3 and authoritative post-July-2026 amendment and applicability check.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Personal parental/disability-card exception; no general construction or logistics employer exemption.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80e4e4c9ebcd1f962c981f24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ded4343fc036942bf8fe52d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 16 July 1992 Article 1(31 and 32), Road Code Articles 27.4.1 and 27.4.3 and authoritative post-July-2026 amendment and applicability check."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 3(a) replaces Article 5(2)(2): registered housing parent in specified registers OR parent on birth certificate, AND child with specified card or equivalent document. Adult child must be domiciled at the other parent's address. Consolidated Article 8 requires advance application, evidence, approval and continued eligibility. Personal parental/disability-card exception; no general construction or logistics employer exemption."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5b77f567d365536751b2f82987f8dd9d89538afe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5b77f567d365536751b2f82987f8dd9d89538afe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.8
+    }
+  ],
+  "notes": "Independent bounded classification of rejected records, not an acceptance vote or legal advice. Retrieval metadata was visible during cohort identification; no blindness or PASS attestation is made. Original archived HTML wording was checked against the review bundle and the later consolidated LEZ text. Unread cross-references and uncertain commencement remain explicit. No proposition correction or retrieval release."
+}

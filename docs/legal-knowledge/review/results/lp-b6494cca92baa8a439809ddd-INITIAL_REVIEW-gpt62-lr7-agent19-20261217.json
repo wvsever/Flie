@@ -1,0 +1,938 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b6494cca92baa8a439809ddd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7-agent19-20261217"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T15:48:50Z",
+  "completedAt": "2026-12-17T16:04:47.087Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62"
+    },
+    {
+      "sourceId": "brugel-decision-136-2020-technical-regulations",
+      "sourceSha256": "c5fa33104bbb19aa566d12de6a7a07bdd3a6917d62b83dc8c8bace18fe512bf8"
+    },
+    {
+      "sourceId": "sibelga-gas-technical-regulation-proposal-2024",
+      "sourceSha256": "dac9a24576589702985e545097a34d6a9a05aec975e5b64bd283f0023a877d06"
+    },
+    {
+      "sourceId": "brugel-decision-260-2024-gas-technical-regulation-gazette",
+      "sourceSha256": "fc00614068ad76d2155f284219c0dd87cccfa0065919600c3b65714e8140a049"
+    }
+  ],
+  "assigned": [
+    "lk-074bf45a-0894-4d5d-a9cd-f960d964d986",
+    "lk-27b82057-31cd-4272-bc83-32e882a25d9b",
+    "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+    "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+    "lk-8c821449-f71c-44d4-b0aa-727d30648191",
+    "lk-8fdb868c-c648-4a0d-87b4-46f71f66e17b",
+    "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+    "lk-a95704cc-9110-4639-9405-2fc3389e4ec9",
+    "lk-a9c102d4-2691-4c45-bec0-557c95374fab",
+    "lk-bdd58f43-6933-4f82-b34f-4157b575d534",
+    "lk-c820c7bc-dce2-48f5-8ee3-1d3ac255ed67",
+    "lk-ec1d2af8-7452-42e5-bf1f-c91f7b26435f",
+    "lk-f03a22f4-cc94-46ef-8a6a-8be3a7ccc4ca"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-074bf45a-0894-4d5d-a9cd-f960d964d986",
+      "inputSha256": "c06b8aa8c421b5f6eedde3c176aa3b8233e68ce19cc61e7dc1dfb18c09c1bbd4",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Historical capacity-policy background, not a current construction administration rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Actual approval and successor tariff are not established; the proposed transitional interval cannot extend past 2021.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "missingSource": "Applicable coordinated Brussels electricity technical regulation, later approvals and tariff methodology"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fc55d20e3a7a37d78d755ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de6f80e1ae216a35e1c64aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7823d2d78b38af427e991569",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1e51234454162abfbabcca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aea486a3745005299599731",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1753b47c1b072a27fc279960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0dfc6fc6a4ae764514d32c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f468065a0c2b81b4b802a8ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb0cae88d41e040a251ef79b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb6656c8c357debb11bf6978",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3523e896ed0f46f3ac6a4aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-168d9d52a7bd8b79b595081c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-281906e59340b909b993d3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49a7985e54b6fb307ea9be96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Sections 3-5 support the standard capacity proposal, 3 kVA assumption, collective-connection scope, exclusion of decentralised production and conditional approval. This is a description of the proposal, not proof of actual tariff application. The decision limits the contemplated contribution to 31 December 2021; actual subsequent approval and commencement are not established. It cannot be treated as a current charge. Classification only; no correction, no retrieval change."
+    },
+    {
+      "propositionId": "lk-27b82057-31cd-4272-bc83-32e882a25d9b",
+      "inputSha256": "c74d4dd63570cdf8ed331cf7303598c52a82359fb77eeb6cf456e3e04f4ad8c9",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The proposal is not itself law but Decision 260 approved these provisions; Gazette 18 March 2024 pp. 32791-32793 reproduces them. Bind adopted text and check successor Decision 414.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Decision 414 and current/future coordinated gas regulation, full amendment chain and tariffs"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Presumption is rebuttable; justified exceptions to allocation and the distinct retroactive-contract procedure are material to any generalised rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The source does not resolve a record exactly 13 months old; preserve UNKNOWN at equality.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-438741b538906f0f069d3c60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5652ca3cf6e59154c5fc4da5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abab2198ea9df84f9dd32b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22c8b67c01252c5deba4d0d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-558b9f08aa1cd68f2748748e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a5ff0bd49a7228d0d75608e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ae2b7a194f3de50193364e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c7f9679f58f883dd96870a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e6532f11b360ff4e0f70308",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd9c6484aa7c62b10cb3e427",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7456d3af4f6f22203b0aef02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d63731bb59d29862a0505c77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The adopted Gazette annex pp. 32791-32793 confirms the cited provisions. The title compresses material exceptions: owner presumption is rebuttable, allocation may depart from pro rata, and the exact 13-month boundary is not specified. The proposal is not itself authority; Decision 260 and its adopted annex took effect 1 April 2024. Current complete amendment chain and January 2027 successor not fully reviewed; no affirmative force assessment of this proposal-only digest. Classification only; no correction, no retrieval change.",
+      "unreadSources": [
+        "Decision 414 and current/future coordinated gas regulation, full amendment chain and tariffs"
+      ]
+    },
+    {
+      "propositionId": "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+      "inputSha256": "297fa90b8ea1732dd6522b0bf6beaf07d1a32bfe390c9cfcca3b4ecbbf11ee69",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist overhead-line technical amendment outside ordinary construction administrative workflow; retain only bounded research context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Consolidated Book 3 definitions, conditions and tables required for any engineering interpretation; exact amendment wording alone does not establish a standalone requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e13d9cb3a07979bae0b41847",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-871f20b189d407abda5374df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e962b10a4ccd34d25c23d69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6150b9715ee7f61d4ea7bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43a419b99cb925f7dee013ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Art. 25 supports title removal, intro change, table renumbering and bolt reduction, including repeal of d.7.2; complete technical meaning depends on consolidated clause and tables. Article 36 fixes commencement as the first day of the second month after publication on 10 August 2026: 1 October 2026, not the Justel metadata date. Scope is the amendment, not a blanket engineering rule. Classification only; no correction, no retrieval change.",
+      "unreadSources": [
+        "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+      ]
+    },
+    {
+      "propositionId": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+      "inputSha256": "b778ed79991a4b647816b98d834cb7309206ca97a18971fd889554100915b83b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist overhead-line technical amendment outside ordinary construction administrative workflow; retain only bounded research context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The referent of the pronoun and complete calculation are not established without consolidated d.10.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7424b8cb0225f1f5d562c4dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6db403200fb7de955e2c989",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7da455f2ad6172d83b58a7a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6150b9715ee7f61d4ea7bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43a419b99cb925f7dee013ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The replacement paragraph contains the 1.25 minimum, but its pronoun does not identify the quantity without consolidated d.10. Article 17 limits the support categories. Article 36 fixes commencement as the first day of the second month after publication on 10 August 2026: 1 October 2026, not the Justel metadata date. Scope is the amendment, not a blanket engineering rule. Classification only; no correction, no retrieval change.",
+      "unreadSources": [
+        "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+      ]
+    },
+    {
+      "propositionId": "lk-8c821449-f71c-44d4-b0aa-727d30648191",
+      "inputSha256": "38fdef5820fcc64a1382077c10a2aa1eb6d13f78fe338d1fdd7102ca82ebe6b2",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist overhead-line technical amendment outside ordinary construction administrative workflow; retain only bounded research context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Consolidated Book 3 definitions, conditions and tables required for any engineering interpretation; exact amendment wording alone does not establish a standalone requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46b69ed35f3fd23eb415bbcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c15d628bfbb8220527bb507",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1f695b402d74d2c96e1d23d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e019539eb8b91450c2e7f71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-834d3f92542077d599b40ae9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c9f2b7ae1f4afcfd96acb31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28d3f08b96956e202ffe98f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19b7ee91aab76e3576f0d868",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d5d5786b08e3c2e47d537b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The listed substitutions and retained four-metre value match the amendment. Underlying technical conditions and subjects cannot be confirmed from isolated wording substitutions. Article 36 fixes commencement as the first day of the second month after publication on 10 August 2026: 1 October 2026, not the Justel metadata date. Scope is the amendment, not a blanket engineering rule. Classification only; no correction, no retrieval change.",
+      "unreadSources": [
+        "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+      ]
+    },
+    {
+      "propositionId": "lk-8fdb868c-c648-4a0d-87b4-46f71f66e17b",
+      "inputSha256": "63f65235979e7df770bfdc0ab6e5f1921a173a71572c270d2ab8404aefa633c8",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The approved provision is in Decision 260 annex, Gazette 18 March 2024 p. 32794; cite this instead of treating approval as wholly unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Decision 414 and current/future coordinated gas regulation, full amendment chain and tariffs; relevant Civil Code compensation provisions"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The wording concerns re-planning within the next working day, not guaranteed performance on that day.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-691176d9f246f90dd4d0755d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01c84f9b1322ad4c1dbe5f29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f8c43acf5bf807d6605d5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7456d3af4f6f22203b0aef02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d63731bb59d29862a0505c77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Adopted Gazette p. 32794 matches the proposal; the text requires rescheduling within the next working day, not necessarily execution of the service on that day. Compensation is a conditional claim under the Civil Code, not automatic. Decision 260 approved the provision with effect 1 April 2024; proposal alone is not binding, and successor article/date must be checked before reliance. Classification only; no correction, no retrieval change.",
+      "unreadSources": [
+        "Decision 414 and current/future coordinated gas regulation, full amendment chain and tariffs; relevant Civil Code compensation provisions"
+      ]
+    },
+    {
+      "propositionId": "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+      "inputSha256": "facfe4f89fefc4ec81924873d946078d3646c9721563e59b97e73b91e7cb8f05",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist overhead-line technical amendment outside ordinary construction administrative workflow; retain only bounded research context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Consolidated Book 3 definitions, conditions and tables required for any engineering interpretation; exact amendment wording alone does not establish a standalone requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8561c9d579ec47e868d24e1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1733c44866731c63e4306ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e13d9cb3a07979bae0b41847",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The decree confirms coefficient 1.45 for listed conductors, repeal and renumbering. The consolidated calculation and support-category context are not fully verified. Article 36 fixes commencement as the first day of the second month after publication on 10 August 2026: 1 October 2026, not the Justel metadata date. Scope is the amendment, not a blanket engineering rule. Classification only; no correction, no retrieval change.",
+      "unreadSources": [
+        "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+      ]
+    },
+    {
+      "propositionId": "lk-a95704cc-9110-4639-9405-2fc3389e4ec9",
+      "inputSha256": "8f720466e68c200171af3aa97e5765d34cce5d0fb98867aec87678349ab0288a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "Decision 260 and Gazette pp. 32787-32788 verify adoption; proposal-only evidence is inadequate for a current duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Decision 414 and current/future coordinated gas regulation, full amendment chain and tariffs"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Gazette pp. 32789 and 32791 show exceptions for qualifying subsequent users and no technical or administrative charge when no measured-consumption difference is demonstrable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e47f2ba1f3ee875b77852537",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f81523b0cece1a370d9e7f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d48e4448f607aa776b7b82a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9afca820ff665bf7c400cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9caf1636d49ff6e71dc6e731",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7456d3af4f6f22203b0aef02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d63731bb59d29862a0505c77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The adopted Gazette pp. 32787-32788 confirms the billing and report provisions, but the broad billing claim omits the material subsequent-user exception in article 9bis and no-cost condition in article 9quater. Decision 260 approved corresponding text with effect 1 April 2024; this digest cites only the proposal, and the current/future amendment chain is not fully bound. Classification only; no correction, no retrieval change.",
+      "unreadSources": [
+        "Decision 414 and current/future coordinated gas regulation, full amendment chain and tariffs"
+      ]
+    },
+    {
+      "propositionId": "lk-a9c102d4-2691-4c45-bec0-557c95374fab",
+      "inputSha256": "8af9e6c2be32c6cb1591c4341f3a2e7e61051714f9ccf9c4a7bd4439d8baed16",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Regulatory approval and coordination history principally concerns BRUGEL and the DSO.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Current operative articles and amendment chain cannot be inferred from this historical decision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "missingSource": "Applicable coordinated Brussels electricity technical regulation, later approvals and tariff methodology"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fca4098566cf302d5f75c573",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b97f29c7cdaa835d776bb630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb6656c8c357debb11bf6978",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fc55d20e3a7a37d78d755ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3523e896ed0f46f3ac6a4aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-168d9d52a7bd8b79b595081c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-281906e59340b909b993d3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49a7985e54b6fb307ea9be96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The approved article numbers, conditional wording change, per-kVA reservation, publication trigger and 40-day request match the operative conclusion; thresholds describe proposal topics, not a mapping to individual articles. The historical decision is dated 2020 and the flat-rate transition ended at the latest on 31 December 2021; continuing provision-by-provision effect cannot be inferred. Classification only; no correction, no retrieval change."
+    },
+    {
+      "propositionId": "lk-bdd58f43-6933-4f82-b34f-4157b575d534",
+      "inputSha256": "33c6be93f47473ca5adf3a1852fd73da0d29ee24d900fb5a3324fcdd4c10f6b9",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist overhead-line technical amendment outside ordinary construction administrative workflow; retain only bounded research context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Consolidated Book 3 definitions, conditions and tables required for any engineering interpretation; exact amendment wording alone does not establish a standalone requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d5d5786b08e3c2e47d537b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b81f09fbddd13f13007c5fec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8889de344c86fd742ed3eb6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e19af7943fe17db537b3a3f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-470e57b5780cfbd7ba7b882c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca679c7803382e7a285ffb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb300560ccaee39c4be39b42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6150b9715ee7f61d4ea7bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43a419b99cb925f7dee013ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cca744d5272151192c9abab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "All cited wording substitutions match Justel; the resistance-check clause cannot be understood as a general testing exemption without its original scope. Article 36 fixes commencement as the first day of the second month after publication on 10 August 2026: 1 October 2026, not the Justel metadata date. Scope is the amendment, not a blanket engineering rule. Classification only; no correction, no retrieval change.",
+      "unreadSources": [
+        "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+      ]
+    },
+    {
+      "propositionId": "lk-c820c7bc-dce2-48f5-8ee3-1d3ac255ed67",
+      "inputSha256": "99491c4c2438d56992d1441ee681ccbccb3b30bf285a92decfa6c89caee85da3",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist overhead-line technical amendment outside ordinary construction administrative workflow; retain only bounded research context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Consolidated Book 3 definitions, conditions and tables required for any engineering interpretation; exact amendment wording alone does not establish a standalone requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2524cd2f109f4b3b3c2a05a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8561c9d579ec47e868d24e1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1733c44866731c63e4306ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d92c2a690729fd2be794ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7424b8cb0225f1f5d562c4dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6db403200fb7de955e2c989",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Both wording substitutions and retained 0.25 qb are supported; underlying definition of qb and wooden-pole calculation remain unverified. Article 36 fixes commencement as the first day of the second month after publication on 10 August 2026: 1 October 2026, not the Justel metadata date. Scope is the amendment, not a blanket engineering rule. Classification only; no correction, no retrieval change.",
+      "unreadSources": [
+        "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+      ]
+    },
+    {
+      "propositionId": "lk-ec1d2af8-7452-42e5-bf1f-c91f7b26435f",
+      "inputSha256": "b437b990856961cc2dc13aecab540e930b9906f164ad60835eaeff8b164bcc2b",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist overhead-line technical amendment outside ordinary construction administrative workflow; retain only bounded research context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Consolidated Book 3 definitions, conditions and tables required for any engineering interpretation; exact amendment wording alone does not establish a standalone requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e962b10a4ccd34d25c23d69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d92c2a690729fd2be794ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7424b8cb0225f1f5d562c4dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Art. 26 confirms heading removal, deletion of modal word and repeal of d.8.2, not repeal of all d.8 obligations. Remaining substantive scope requires consolidated text. Article 36 fixes commencement as the first day of the second month after publication on 10 August 2026: 1 October 2026, not the Justel metadata date. Scope is the amendment, not a blanket engineering rule. Classification only; no correction, no retrieval change.",
+      "unreadSources": [
+        "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+      ]
+    },
+    {
+      "propositionId": "lk-f03a22f4-cc94-46ef-8a6a-8be3a7ccc4ca",
+      "inputSha256": "9eb1705fab5c4ee249cfdb29cae3e8ba03eb5be8250e47ceb36e1603003bd229",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Regulator reasoning and conditional approval do not establish an identified currently operative discount entitlement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Applicable coordinated Brussels electricity technical regulation, later approvals and tariff methodology"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The qualifying article, conditions and current tariffs are missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Applicable coordinated Brussels electricity technical regulation, later approvals and tariff methodology"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3aea486a3745005299599731",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1753b47c1b072a27fc279960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bd79669a8db37ab7e6a8e6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b97f29c7cdaa835d776bb630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb6656c8c357debb11bf6978",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fc55d20e3a7a37d78d755ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Section 3 supports the intention to make qualifying reductions mandatory and defer rate integration; the operative conclusion does not identify which approved article creates the right or its precise conditions. Decision 136 alone cannot establish current entitlement after subsequent regulatory changes. Classification only; no correction, no retrieval change.",
+      "unreadSources": [
+        "Applicable coordinated Brussels electricity technical regulation, later approvals and tariff methodology"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.5
+    }
+  ],
+  "notes": "Independent classification-only review, no proposition changes or PASS votes. Reviewed archived blind bundle and context; Justel decree NUMAC 2026005788 checked, including art. 36; official Gazette 18 March 2024 Decision 260 and adopted French annex pp. 32787-32794 compared with proposal. Decision 414 lead was identified, but its full official text was unavailable externally and current consolidated legal scope remains unresolved. Scope-specific correctness of historic BRUGEL descriptions does not establish current tariff obligations. Preserve restricted retrieval."
+}

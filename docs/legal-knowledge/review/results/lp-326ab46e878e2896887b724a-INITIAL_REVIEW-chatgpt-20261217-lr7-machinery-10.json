@@ -1,0 +1,511 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-326ab46e878e2896887b724a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-lr7-machinery-10"
+  },
+  "baseCommit": "428d3dfb431cd3dfb30352b24a25cee702f1438b",
+  "startedAt": "2026-12-17T20:46:00Z",
+  "completedAt": "2026-12-17T20:48:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-28406977-d743-40ca-9a5c-fc084f752ac5",
+    "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b",
+    "lk-5413babe-1e81-4ad0-9af0-4019df0370a6",
+    "lk-6c5a74fa-f7b1-42b8-8f37-dc4c571a3ce0",
+    "lk-8b975dae-4df5-4b9b-a177-90881f0a23f4",
+    "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d",
+    "lk-b121b99d-17ef-468c-9a7a-c1f28ac8a7e8",
+    "lk-b8465e0b-e34f-44f9-a732-8cd2ad2a64e5",
+    "lk-c5818263-2d12-4ca1-b8d4-e377c80f04f7",
+    "lk-f8cece80-0644-4298-a4c4-aab4f0335df1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-28406977-d743-40ca-9a5c-fc084f752ac5",
+      "inputSha256": "d1c694757470971b6d7d5aa022d31cb7187d3da4e64fa7fd914c1d51077e055d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to mobile construction equipment and operator warning reliability.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record combines distinguishable separately testable requirements.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9fb62bed67be6117885fb2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0dc3b14c6d2a25cd24c4bb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f37b26ad2cd5044b3162bb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 3.6.1 warning reliability. Prevent unintended disabling of warning and signalling devices; where necessary for safety, provide function checking and operator fault indication. Scope is mobile machinery; multiple separately testable requirements are combined."
+    },
+    {
+      "propositionId": "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b",
+      "inputSha256": "0697f3f05cda6f3aa36eec6c36878730891550f82b85aa0ccac84cfe543ab9ff",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to machinery controls and equipment acceptance; mobile machinery special rule must be distinguished.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Verification of absence from every station or start inhibition while occupied is accurate. The exception accurately captures the warning and sufficient time fallback, but for mobile machinery 3.3.1 limits that warning paragraph to reversing.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0e7c4d43016511e1fcd5b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.2.2 danger zone verification. Verification of absence from every station or start inhibition while occupied is accurate. The exception accurately captures the warning and sufficient time fallback, but for mobile machinery 3.3.1 limits that warning paragraph to reversing."
+    },
+    {
+      "propositionId": "lk-5413babe-1e81-4ad0-9af0-4019df0370a6",
+      "inputSha256": "f800fddbca0754f56a957e9e3e0108121d3294bf81f7c262525c51ce2999233c",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to manufacturer design of safe intervention modes for equipment.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c2baed394c540d0c3698fd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c94b12455d63895e3c5dcb9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc53fb9d1039870063b36657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.2.5(d) special operating mode. Sensor influence must not activate dangerous functions in the special mode. The record preserves the simultaneous four-condition requirement and alternative protective measures if all cannot be met."
+    },
+    {
+      "propositionId": "lk-6c5a74fa-f7b1-42b8-8f37-dc4c571a3ce0",
+      "inputSha256": "9bccf3c5735192e7d1f020921c4f6fd8298e69692938c0284aa478c35ef71e39",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to remotely controlled construction machinery and automated plant.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-408fbc5a955f22c12f08ff08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e7c4d43016511e1fcd5b60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.2.1 wireless control. Wireless communications or connection failures or poor connections must not cause a hazardous situation. This is a bounded safety outcome, not a particular mandatory implementation."
+    },
+    {
+      "propositionId": "lk-8b975dae-4df5-4b9b-a177-90881f0a23f4",
+      "inputSha256": "b077effaf83abea629a80f665f7759301668ba85bc7b970cfc3a02a58c5538a7",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to ergonomic equipment selection and manufacturer design; employer ergonomic obligations are separate.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-472c57b10992a9fb2c851595",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39e0b7597e182e4ff0923847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e139bcc71681255357b6a11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.1.6 ergonomics. Under intended use discomfort, fatigue and physical and psychological strain must be eliminated or minimized, taking account of at least the listed ergonomic principles. The record states the overarching duty."
+    },
+    {
+      "propositionId": "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d",
+      "inputSha256": "2592d9f385de0e5683d089ff8937b3ee93c274bade261314d68ed54ac1697098",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to machinery controls; do not extend to mobile travel functions without considering the special rule.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Stop commands take priority over start commands. The chapter 3.3.3 exception excludes point 1.2.4 for the travel function, which the broad proposition does not expressly distinguish.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c2baed394c540d0c3698fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.2.4.1 stop priority. Stop commands take priority over start commands. The chapter 3.3.3 exception excludes point 1.2.4 for the travel function, which the broad proposition does not expressly distinguish."
+    },
+    {
+      "propositionId": "lk-b121b99d-17ef-468c-9a7a-c1f28ac8a7e8",
+      "inputSha256": "5aad62456026c11405656a3da9f88f2934baf12281f997de41e692984ee71d53",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to hydraulic and other fluid systems on construction equipment.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record combines distinguishable separately testable requirements.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c94b12455d63895e3c5dcb9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc53fb9d1039870063b36657",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-568d707fac43f00eb3ea2fca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.3.2 fluid pipes. Rigid and flexible pipes must withstand intended internal and external pressures and be secured or protected so rupture does not create risks. Both pressure resistance and rupture protection requirements are accurate."
+    },
+    {
+      "propositionId": "lk-b8465e0b-e34f-44f9-a732-8cd2ad2a64e5",
+      "inputSha256": "07c3aa8ff06a72b3dab34b099a087b262a2bcb8b279a9d993b355c4d3f215f82",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to machinery design, procurement and safe operation checks.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f30b86420c322dc46e54e22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cda06421fee36a750866d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2447fa01fa269b432e343afd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.3.9 stopped position drift. Any movement of a stopped part not caused by use of controls must be prevented or made nonhazardous. The condition and alternative safety outcome are preserved."
+    },
+    {
+      "propositionId": "lk-c5818263-2d12-4ca1-b8d4-e377c80f04f7",
+      "inputSha256": "3737190e45ccd405a46e56fac8031be2fd0533e37e5273e5257050fb5024defc",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to construction workshops and woodworking equipment procurement.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b9974c3e97a8e10fb3e2470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e908a5bf994d29495c320cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41aa8aaa83180edc79199de0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 2.3(c) woodworking brakes. Woodworking or physically similar material processing equipment requires automatic braking that stops the tool sufficiently quickly where contact during deceleration is a risk. No fixed stopping time is stated."
+    },
+    {
+      "propositionId": "lk-f8cece80-0644-4298-a4c4-aab4f0335df1",
+      "inputSha256": "f113d897c7e996abc0f4df95968519175685ce4cf708815c8f9333363ad73674",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to machinery electromagnetic or other radiation interference safety, conditional on relevant hazards.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c95e66708ef7f6d4b682fb15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92a77505c3bca1aef3ad2568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.5.11 external radiation. Design and construction must prevent external radiation interfering with machinery operation. This is distinct from emission of radiation by the machinery itself."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 428d3dfb431cd3dfb30352b24a25cee702f1438b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 428d3dfb431cd3dfb30352b24a25cee702f1438b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.1
+    }
+  ],
+  "notes": "Independent multidimensional classification of ten restricted Machinery Regulation records. No remediation, promotion or acceptance vote; uniqueness remains unknown."
+}

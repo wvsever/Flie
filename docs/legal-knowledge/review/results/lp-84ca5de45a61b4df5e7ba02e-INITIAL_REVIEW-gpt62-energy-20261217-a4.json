@@ -1,0 +1,724 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-84ca5de45a61b4df5e7ba02e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-energy-20261217-a4"
+  },
+  "baseCommit": "84cf77dfe8ae100efb9d94d78d69e666cd0df68c",
+  "startedAt": "2026-12-17T16:47:27Z",
+  "completedAt": "2026-12-17T16:57:44Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-05d995b0-6c8c-4c1a-85bf-cb99f9e58964",
+    "lk-1668085b-1c96-41da-97f2-4c5b919aa003",
+    "lk-1e09bced-372f-43d6-bce1-14e1f70e2464",
+    "lk-5047a878-bea0-4798-b485-61fed7cef489",
+    "lk-6a1e4409-3493-43c5-ab67-1885ac60d5f8",
+    "lk-72b117ce-c25d-49b5-9417-811f978259da",
+    "lk-9210d6ed-bb17-4518-9d22-9d92ed0cb588",
+    "lk-abf94503-3706-4b35-b654-630332e91879",
+    "lk-af0e82cf-e1ea-4f20-a851-b4c01a0e321f",
+    "lk-be4fc285-33d0-483d-879f-bdf3d06389b1",
+    "lk-c2cafba2-c0b1-42ae-8f66-41ab199025fc",
+    "lk-d0784744-bf1e-4c90-a855-4d57dcb4ec7c",
+    "lk-d0df42cc-b9ee-4d40-bd67-4482c95aeaec",
+    "lk-e1a3e6ba-f94b-41fd-97fa-d426c0bdf121",
+    "lk-fc1d4919-64ab-4bd7-a32d-ce90ca5bdebc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05d995b0-6c8c-4c1a-85bf-cb99f9e58964",
+      "inputSha256": "ebf231ba3e4e6b67525c5ddecfb760058beabfa2bc1476ec81c23485937dcaa1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.4 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Publication is summarized without the required per-entity disclosure fields; retention and publication are distinct obligations.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73c4159b553688da0b29791b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3eaad15925407f74be605a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b43722a93b1a28ac88a30bc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.4 as of 2026-12-17",
+        "Article 7.1.5 validity periods and current database/publication specifications"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "The archive distinguishes public disclosure of awards to legal persons from personal-data retention by the regulator. Disclosure includes per-entity identity, plant location, technology, capacity, commissioning and ten-year award history, not simply aggregate totals. Retention runs one year beyond certificate validity, not one year after issue. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-1668085b-1c96-41da-97f2-4c5b919aa003",
+      "inputSha256": "fc344d4027497ef94e5f9592819c71af045bb61a1c2c56fad60f7aff8d9546b7",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.2 §2 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The stated owner/designee is the certificate recipient, not the awarding actor; the action incorrectly says award.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfcf2564e11e0d799137c268",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a82f8b88fabae42a17aa6d8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69937574268f2ea3064ba575",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.2 §2 as of 2026-12-17",
+        "Current banding factors, reference installations, start-date definition, depreciation and alternative method"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "The installation owner or designee receives rather than awards certificates. The ordinary formula is one times the banding factor per 1,000 kWh primary energy saving against reference installations; the post-2012 depreciation period and full-load-hour derogation are distinct from pre-2013 rules. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-1e09bced-372f-43d6-bce1-14e1f70e2464",
+      "inputSha256": "36858743c8f57923dd2ee5aaaed78a8cc3aace7f566935a7d6aacf2c9438a919",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.2 §4 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69937574268f2ea3064ba575",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-968299ef56c67e678fba09a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b903afcce1bf96a68f3148aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.2 §4 as of 2026-12-17",
+        "Current implementing qualification criteria and reference efficiency methodology"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "The archived text delegates qualifying cogeneration criteria and reference installation definition to Government. The adjacent extra support and negative-price provisions do not set the technical qualification thresholds. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-5047a878-bea0-4798-b485-61fed7cef489",
+      "inputSha256": "14bf41779ab78af55871092b6e6d9474c797b3c7512cecdb4eaef49421cebe57",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §2 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The phrase stated ceilings omits the two cited percentages; these are archival caps subject to adjustment, not current grant rates.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d66bafffb7190909ca0425c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae08539b4afa946bf68373d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2810816b518b890a08cd77e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §2 as of 2026-12-17",
+        "Current state-aid framework, applicable scheme, SME classification and eligible-cost calculation"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "Archived ceilings are 50% for SMEs and 40% for large enterprises, subject to adjustment to European environmental state-aid rates. Only necessary incremental investments qualify, excluding listed benefits, first-five-year savings/byproducts and stranded costs. The adjacent paragraph concerns noncommercial recipients, not enterprises. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-6a1e4409-3493-43c5-ab67-1885ac60d5f8",
+      "inputSha256": "1f07a880d101b73b66d3503fc27cfa9190fe50cc3e22681f22c380177e3e6f8c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §1 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The numerical ceiling of 100% is not stated in the action, although central to the proposition.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-294f421eeadaef2f1c814406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d66bafffb7190909ca0425c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae08539b4afa946bf68373d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §1 as of 2026-12-17",
+        "Current grant rates, eligible costs and beneficiary scheme rules"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "The archived ceiling is 100% of eligible costs for individuals, noncommercial institutions and public-law legal persons; enterprise ceilings in §2 are separate. A ceiling is not a subsidy entitlement. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-72b117ce-c25d-49b5-9417-811f978259da",
+      "inputSha256": "d1d64ecc7c2f56af0aab1812ed44d2e62a08c397951e907e1135fdc624e40dd9",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.2 §3 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The extra-support formula and maximum banding factor of 0.75 are absent despite being part of the cited paragraph and material to the described calculation.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a82f8b88fabae42a17aa6d8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69937574268f2ea3064ba575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968299ef56c67e678fba09a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.2 §3 as of 2026-12-17",
+        "Current extension scheme, eligibility, methodology and support period"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "Government may extend support after §1 or §2 support ends. The source also expressly sets one times the banding factor per 1,000 kWh primary energy saving, with a maximum factor of 0.75; §4 qualification rules remain distinct. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-9210d6ed-bb17-4518-9d22-9d92ed0cb588",
+      "inputSha256": "4b07366765447efa1aa69e8e47e352c7f2035b394852515de49991c57f122348",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.1 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea63dd46e505626028aa6840",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f2ee419e93a2262a686f4fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fa294fb752a19c9bdc6cb0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.1 as of 2026-12-17",
+        "Current individual support programme rules, eligibility and budget authority"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "Government fixes amount, eligible costs and administrative rules and may add conditions unrelated to the scheme objectives. Subsidy, reduced-interest loan, advance and other advantage are possible forms. This is a delegation rather than an applicant's entitlement. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-abf94503-3706-4b35-b654-630332e91879",
+      "inputSha256": "83f4a78bc941adce3b41ce2c7b35383ea0a5d73b5b8277e33a3031ab38144bbf",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 8.2.1 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bbcce2fe3da826a901feb9bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e8e8046cf6395509a3f2bf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61087a4225f67341177b8384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 8.2.1 as of 2026-12-17",
+        "Current natural-person support programme and enterprise eligibility boundary"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "The archive enables support for natural persons not eligible as enterprises, for efficiency products/techniques/systems, rational energy management and renewable technologies. Adjacent enterprise support also includes feasibility studies but is a separate authority. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-af0e82cf-e1ea-4f20-a851-b4c01a0e321f",
+      "inputSha256": "67a42395756a5ff4dc9fa8a7aaddaaa7fd676fb975450c5b40f5af7852d268d5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.3 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da443c5837b97a3caffcd889",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-497eb5078a3e10484b4a1221",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4841577d094613b2564379a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.3 as of 2026-12-17",
+        "Current protected-consumer definition and actual support programme implementing the increase"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "The increase is at least 20% above the comparable nonprotected-person support if Government implements the measure; the 100% cost ceiling is expressly subject to the first paragraph. No unconditional entitlement follows. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-be4fc285-33d0-483d-879f-bdf3d06389b1",
+      "inputSha256": "ef1b99ba4c08107ba404860a6022ccd8e05d4eb70d7a755ad6c1cb1c593a6184",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.5 §§1–2 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The single-use restriction in the adjacent §2 is omitted, creating an incomplete operational description of certificate submission.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d105bfb2ec6ed264d5da2a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f28a66a581ec0339f014da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-706fe075820eaa65dd4b85c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.5 §§1–2 as of 2026-12-17",
+        "Articles 7.1.10 and 7.1.11, full article 7.1.5 and operative validity rules"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "The archive permits respective certificate types as evidence for articles 7.1.10 and 7.1.11, but the adjacent paragraph limits each certificate to one submission. Mere ownership does not establish certificate validity or eligibility. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-c2cafba2-c0b1-42ae-8f66-41ab199025fc",
+      "inputSha256": "2deef083d5548a1ef8c18811eab4cf8304977c3a89e79366ec9bfc2a9cde98a9",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.12 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e69c87bed115e03eaf5a9b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d00ed4922b22a0c7a23ed07e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9394ff9534c4234b8c88a434",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.12 as of 2026-12-17",
+        "Actual acceptance decisions, cooperation agreements, certificate obligation and eligibility provisions"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "External certificate acceptance requires Government decision after regulator advice, equivalent guarantees and proper market operation, procedures and cooperation agreement; reciprocity is optional. Guarantees of origin in the adjacent passage are a distinct instrument. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-d0784744-bf1e-4c90-a855-4d57dcb4ec7c",
+      "inputSha256": "17ae3000bba39c9b05ae9954e9a09f88b7d6f98b6e0cfabfd18b996fe0e6ab4e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.11/1 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The distinguishing 0.5%/1% caps and gross-value-added basis and pro-rata reduction are omitted from the action, so the claimed mechanism cannot be evaluated operationally.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43bdff0709c7d91fb5e4b125",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7642a14ea9868ffd34a363b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fec35aa385277d88b870c83e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.11/1 as of 2026-12-17",
+        "Current eligible-sector list, state-aid regime, Ev rules, Energy Fund and federal scheme"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "The archive caps financing costs at 0.5% or 1% of gross value added depending on relocation-risk classification, uses a specific pro-rata Ev reduction, requires previous-year Energy Fund contribution and conditions federal offset on a similar scheme and a ceiling. Generic reference to percentages is not a calculation. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-d0df42cc-b9ee-4d40-bd67-4482c95aeaec",
+      "inputSha256": "114d930b19a7c437531a04a3327b9af08c7ffeab013bf7b78d033395a636f0c2",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.7 §2 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Resale, monthly reporting, regulator supervision and temporally distinct cost reconciliation are combined, obscuring actor and regime-specific conditions.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0004450c0e9527c825bd82c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b80aa551566400ce8ca12b07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-783d7ff74ce1d0e3fa8d37e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.7 §2 as of 2026-12-17",
+        "Current support obligations under §1, operator coverage, reconciliation rules and amendment history"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "Operators resell at least annually and report lists monthly; regulator ensures transparent regular sale. Separate reconciliation regimes from 2010 and 2015 use prior-year volumes and the earlier distribution-budget cap. The transmission-designated operator is excluded from inter-operator reconciliation, not all resale/reporting obligations. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-e1a3e6ba-f94b-41fd-97fa-d426c0bdf121",
+      "inputSha256": "b276966849b79c8e7a16a9de0993afe3868fa166542a2b395cc054808121ac22",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.14 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff9a2e159d898716d8d29859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4629310b02790b1635bee8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d14118ddba6c764bb3b670c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.14 as of 2026-12-17",
+        "Commencement date, current reporting provision and amendment history"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "Government reports to Parliament every three years evaluating effects and cost-effectiveness, with initial deadline tied to commencement. This is public governance, not a sector reporting obligation. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-fc1d4919-64ab-4bd7-a32d-ce90ca5bdebc",
+      "inputSha256": "82ea8e8dea385a40293dd6f09472677bad99cf3b74f11686be54b3a99231e20e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.1 §3 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The extra-certificate formula and Btot ceiling are absent from the action describing banding methodology; the biomass exclusion is correctly retained.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-825cb6ff052f0bb67672f56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73726890726178f5fbbe549b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54157b112d0dc647eec92f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.1 §3 as of 2026-12-17",
+        "Current extension conditions, Btot definition, start-date and PV eligibility and negative-price implementation"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "Government may grant extra green certificates after §2 third-paragraph support, excluding biomass fuel. The archived extra formula is one times banding factor per 1,000 kWh renewable electricity with maximum Btot. §2 also contains PV eligibility restrictions and §4 negative-price discretion, requiring separate analysis. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 84cf77dfe8ae100efb9d94d78d69e666cd0df68c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 84cf77dfe8ae100efb9d94d78d69e666cd0df68c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.6
+    }
+  ],
+  "notes": "Independent bounded review of assigned archive passages; current law, complete cross-referenced implementation and corpus uniqueness remain unverified."
+}

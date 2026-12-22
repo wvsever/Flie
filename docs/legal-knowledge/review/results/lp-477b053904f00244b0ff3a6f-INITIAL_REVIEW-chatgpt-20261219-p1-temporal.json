@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-477b053904f00244b0ff3a6f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261219-p1-temporal"
+  },
+  "baseCommit": "1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+  "startedAt": "2026-12-19T19:14:00Z",
+  "completedAt": "2026-12-19T19:19:00Z",
+  "assigned": ["lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0"],
+  "items": [
+    {
+      "propositionId": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+      "inputSha256": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 41 requires submission no earlier than month end, not necessarily on that date. Identification is due by the first effective unemployment day unless prefilled; the title obscures the distinction.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The general paper-card wording cannot be applied without distinguishing full and temporary unemployment. The 9 July 2024 royal decree (NUMAC 2024203552) amended articles 71 and 71ter effective 1 January 2025, subject to transitional and sector exceptions. Current RVA T71 corroborates electronic eC3.2 and first-day-of-month construction activation even in months without temporary unemployment; no submission in such months. The archived article 41 alone cannot establish this current construction workflow.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN",
+          "missingSource": "Authenticated 9 July 2024 royal decree and exact current articles 71, 71ter, transition rules"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b98241ff51f7bb12884055a5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authenticated amending instrument, current article 71/71ter and sector-specific exceptions; external RVA guidance is corroboration, not an archived statutory binding."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Earlier assessment preparation exposed review history; no semantic PASS, finding closure or verified temporal continuity claimed. Historical restrictions retained."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.1
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    }
+  ],
+  "notes": "Targeted supporting semantic review for temporal restoration; all unresolved findings and historical retrieval restrictions preserved. Not a current-law attestation."
+}

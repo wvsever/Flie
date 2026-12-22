@@ -1,0 +1,430 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-81821e6c96f9e9e3bfdb8f9b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-eu1151-20261217"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T15:36:13Z",
+  "completedAt": "2026-12-17T15:44:03Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+    }
+  ],
+  "assigned": [
+    "lk-71a42ec0-181d-4ac7-a3b6-833a5294fd3f",
+    "lk-8cf512ae-5adc-47b6-a57c-94c5427cf07a",
+    "lk-91d405dc-19ac-4f2d-98a3-08bbd1bc0002",
+    "lk-aa43834e-5a11-48ca-830a-f772b8668394",
+    "lk-c5c26848-0a6e-4ab7-bb7e-41c9d3142b7f",
+    "lk-da649856-f430-4ab8-812c-88a8926ae80e",
+    "lk-f8474a8d-4c64-4d9d-9f63-c2d8dfe3b0a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-71a42ec0-181d-4ac7-a3b6-833a5294fd3f",
+      "inputSha256": "943406fdad732d1007f41edb6da3dec649aaf0e9f2e99b9483954a00665fdfbc",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording supports the narrow interpretation but does not establish its operative legal interval or transition applicability on 2026-12-17. Regulation (EC) 715/2007 Article 5(2), applicable CJEU interpretation and the complete 2017/1151 amendment and Euro 7 transition chain.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Regulation (EC) 715/2007 Article 5(2), applicable CJEU interpretation and the complete 2017/1151 amendment and Euro 7 transition chain."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The separate safety and starting exceptions, alternative-technology requirement, and parent Article 5(2) must not be collapsed into a general prohibition.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72602028116e9e7a445f44d9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-7e976a27d2349b42ef19fbbd",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-1f51c80df06a3778df5e2e41",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EC) 715/2007 Article 5(2), applicable CJEU interpretation and the complete 2017/1151 amendment and Euro 7 transition chain."
+      ],
+      "notes": "Appendix 3b 2(c) excludes long-term wear and durability as sufficient exemption justification; the surrounding point distinguishes catastrophic damage. Context for emissions-compliant vehicle procurement; does not impose an exemption assessment on a contractor."
+    },
+    {
+      "propositionId": "lk-8cf512ae-5adc-47b6-a57c-94c5427cf07a",
+      "inputSha256": "489da1ea98f0bc3eef34b7ea86851749b3e7fff49cff5345f9829af0dfc97dfb",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording supports the narrow interpretation but does not establish its operative legal interval or transition applicability on 2026-12-17. Complete Appendix 3a, Article 5 and parent Regulation 715/2007, amendment and Euro 7 transition chain.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Complete Appendix 3a, Article 5 and parent Regulation 715/2007, amendment and Euro 7 transition chain."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archive also limits the new version to changes and consequences and imposes a 100-page core limit with possible annexes; these constraints are not represented in the record.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Manufacturer submission and authority approval are distinct actor duties.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c9b4f124719722a61a96563",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-9dff4d2693524dc6cf85b54d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-85783ed42aa1cfc36409d8cf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Complete Appendix 3a, Article 5 and parent Regulation 715/2007, amendment and Euro 7 transition chain."
+      ],
+      "notes": "Appendix 3a expressly requires the manufacturer to submit a new version on every AES change and the authority to assess and approve that version. No ordinary fleet-owner AES submission or approval obligation."
+    },
+    {
+      "propositionId": "lk-91d405dc-19ac-4f2d-98a3-08bbd1bc0002",
+      "inputSha256": "05cbf50140479abeca77ba48908561bd7691b7d330221aa969fdaff9b4c901a4",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording supports the narrow interpretation but does not establish its operative legal interval or transition applicability on 2026-12-17. Regulation (EU) 2019/631 Article 11 and applicable eco-innovation approval instruments, complete amendment and Euro 7 transition chain.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Regulation (EU) 2019/631 Article 11 and applicable eco-innovation approval instruments, complete amendment and Euro 7 transition chain."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The M1/N1 scope and Article 11 of Regulation 2019/631 are in limitations rather than explicit conditions; the surrounding table and type conformity requirements do not turn this into fleet tax eligibility.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90341eceecaa701051c4fe16",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-4921378d4d4d070203ba8974",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-75306e194111175ca4fd90df",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2019/631 Article 11 and applicable eco-innovation approval instruments, complete amendment and Euro 7 transition chain."
+      ],
+      "notes": "Annex I 4.2.6.1 requires presence verification of the correct eco-innovations for a covered M1 or N1 type. Indirect procurement context only, not a tax or routine fleet check."
+    },
+    {
+      "propositionId": "lk-aa43834e-5a11-48ca-830a-f772b8668394",
+      "inputSha256": "73fa2f59ef48be4255b305b43151cc6e9fc65f0cfbb52957fb89220b4903b644",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording supports the narrow interpretation but does not establish its operative legal interval or transition applicability on 2026-12-17. Complete Appendix 3a, Regulation 715/2007 Article 5(2) and amendment and Euro 7 transition chain.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Complete Appendix 3a, Regulation 715/2007 Article 5(2) and amendment and Euro 7 transition chain."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The wider declaration includes relevant checksums or reference values and reading instructions; the record addresses updates, not the full initial declaration or permission to modify a vehicle.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-911a3bc8009fd29ed1b8b0d4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-7c9b4f124719722a61a96563",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-9dff4d2693524dc6cf85b54d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Complete Appendix 3a, Regulation 715/2007 Article 5(2) and amendment and Euro 7 transition chain."
+      ],
+      "notes": "Appendix 3a(c) requires updated software declarations for a version affecting emissions strategies and transmission to the authority; the traceability-equivalent checksum alternative is expressly permitted on request. Relevant background to manufacturer software traceability, not an operator reporting duty."
+    },
+    {
+      "propositionId": "lk-c5c26848-0a6e-4ab7-bb7e-41c9d3142b7f",
+      "inputSha256": "5c3f9a1c90c33bd02fd9b8a1b3c1173552a048686a0a39c84c3509e033c5ae4c",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording supports the narrow interpretation but does not establish its operative legal interval or transition applicability on 2026-12-17. Regulation 715/2007 Article 5(2), relevant CJEU interpretation and complete amendment and Euro 7 transition chain.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Regulation 715/2007 Article 5(2), relevant CJEU interpretation and complete amendment and Euro 7 transition chain."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Point 3(b) also requires feasible alternative technology or design to be used where available; this is a conditional assessment method, not permission to disable controls.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e976a27d2349b42ef19fbbd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-1f51c80df06a3778df5e2e41",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-31835b31c2d24372781639aa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Regulation 715/2007 Article 5(2), relevant CJEU interpretation and complete amendment and Euro 7 transition chain."
+      ],
+      "notes": "Appendix 3b 3(a) requires increased safe-operation risk evidence, risk assessment, likelihood, severity and tests/results from the manufacturer. No ordinary construction-fleet duty to produce an AES safety case."
+    },
+    {
+      "propositionId": "lk-da649856-f430-4ab8-812c-88a8926ae80e",
+      "inputSha256": "37ae5163ae88f70778b0d1ca5ab80d8756b25048bf23c8fa5f9a30532c52c67c",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording supports the narrow interpretation but does not establish its operative legal interval or transition applicability on 2026-12-17. Full Annex I production-conformity provision, Regulation 2018/858 Annex IV and complete amendment and Euro 7 transition chain.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Full Annex I production-conformity provision, Regulation 2018/858 Annex IV and complete amendment and Euro 7 transition chain."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The adjoining text distinguishes the authority register from vehicle-type-specific test procedures under UN Regulation 154; this is not a general five-year fleet record retention rule.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Register retention and disclosure on Commission request are separately triggered actions.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e480160755ef0750f0615be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-036ce154cb80fb2afdbfa67a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-90341eceecaa701051c4fe16",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Full Annex I production-conformity provision, Regulation 2018/858 Annex IV and complete amendment and Euro 7 transition chain."
+      ],
+      "notes": "Annex I 4.1 production conformity expressly puts the five-year minimum test-documentation register and Commission-on-request access on the type-approval authority. Authority record retention is not construction fleet administration."
+    },
+    {
+      "propositionId": "lk-f8474a8d-4c64-4d9d-9f63-c2d8dfe3b0a7",
+      "inputSha256": "ccba9dfb18b0bc67de9cfb977483fa1d162808183adc66d8f0595aebee23c342",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording supports the narrow interpretation but does not establish its operative legal interval or transition applicability on 2026-12-17. Regulation 2018/858 Annex IV, UN Regulation 154 points 8 and 9 and Appendices 1-4, and complete amendment and Euro 7 transition chain.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Regulation 2018/858 Annex IV, UN Regulation 154 points 8 and 9 and Appendices 1-4, and complete amendment and Euro 7 transition chain."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Point 4.1.2 and the following table distinguish applicable tests by powertrain; specified intervals and UN Regulation 154 procedures are not resolved in the record.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Control-plan establishment and recurring tests are separately testable actions.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f1f36d3443fbd67328fcee9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-3e480160755ef0750f0615be",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-036ce154cb80fb2afdbfa67a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Regulation 2018/858 Annex IV, UN Regulation 154 points 8 and 9 and Appendices 1-4, and complete amendment and Euro 7 transition chain."
+      ],
+      "notes": "Annex I 4.1.1 assigns arrangements, documented control plans and interval testing to the manufacturer; approval authority verification is separately stated. Production-conformity tests are not ordinary periodic fleet inspections."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.5
+    }
+  ],
+  "notes": "LR7 multidimensional classification only. No PASS, remediation, release or change to proposition records. Narrow archived-text support is separated from current legal correctness; temporal and cross-instrument context not fully resolved."
+}

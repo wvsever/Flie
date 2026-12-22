@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1a4248d47f1fd0775b71113d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-energy-20261217-a4"
+  },
+  "baseCommit": "34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+  "startedAt": "2026-12-17T20:04:28Z",
+  "completedAt": "2026-12-17T20:06:43Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-0da39f7d-3653-4ba7-959d-b8ce663aee40",
+    "lk-22b72f6b-d3b8-4efb-925a-1e4dc1a9908f",
+    "lk-421c4dd9-e356-4351-afcc-8560d20d658a",
+    "lk-b11cb4b6-6b59-43dc-adea-20e73493e039",
+    "lk-be7dc6d8-cabf-4eb6-8ca6-74a69a21df6e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0da39f7d-3653-4ba7-959d-b8ce663aee40",
+      "inputSha256": "e4150517a816f45a1307b23935cf4f3c2004859e24ce376cdc7f0b3f2e959dff",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 7.1.7 §3 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The single conditions entry imposes a pre-2013 start and July 2013 award condition without explicitly restricting those conditions to the legacy branch. The separate €18 legacy rate and post-2012 criteria must remain distinct.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b80aa551566400ce8ca12b07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-783d7ff74ce1d0e3fa8d37e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77a7f72d9891b16274ca3a61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 7.1.7 §3 as of 2026-12-17",
+        "Full operative article 7.1.7 §1, article 7.1.2 eligibility and federal designation, legacy support duration and current amendments"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "The transmission-designated network operator grants minimum support for qualifying transmission-connected or island cogeneration installations per transferred certificate under article 7.1.2 §2. The separate pre-2013 branch provides 18 euros per certificate awarded from 1 July 2013 under §1. Paragraphs 1 and 2 first two subparagraphs apply correspondingly. The recorded conditions describe only the legacy branch and must not be applied to all post-2012 installations. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-22b72f6b-d3b8-4efb-925a-1e4dc1a9908f",
+      "inputSha256": "1d401d624869841dcc0923efc410dee89d903665fdbf6ce3f9a968cae6cea37d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 7.1.6 §3 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The corresponding application of paragraphs 1 and 2 is not stated expressly, so the record does not preserve the full dependency on general support and market conditions.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d5b4aea00ddc653fe87a847",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47337c45757c48ac9abbc7c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c8c5a2cbac75d071a30c036",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 7.1.6 §3 as of 2026-12-17",
+        "Article 7.1.6 §§1–2 and 7.1.1 eligibility, federal Electricity Act article 2(41°), network and current support conditions"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "The archived rule applies paragraph 1 support to certificates transferred to the transmission-designated operator for installations connected to transmission, coupled closed distribution or industrial networks, or island operation. Only the pre-2013 branch is subject to the 1 July 2013 award cutoff. Paragraphs 1 and 2 apply correspondingly; the adjacent compensation paragraph is a distinct regional duty. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-421c4dd9-e356-4351-afcc-8560d20d658a",
+      "inputSha256": "12ca84e0983f7fe273944524e803d07a46da42c1602274d4e60d9fa7d491a172",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 7.1.5 §4 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The post-2012 exception is summarized without expressly preserving the second-paragraph insulation condition and specifying the alternative certificate categories.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7df389fc3ea96817d73be7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de70923a406384abb067b74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2721e4209e64aa930c696d92",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 7.1.5 §4 as of 2026-12-17",
+        "Current article 7.1.5, article 7.1.1 §§2–3, 7.1.2 §§2–3, 7.1.6 and delegated insulation criteria"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "The archive makes uninsulated residential roof or attic-floor installations commissioned after 1 January 2010 ineligible for certificates accepted for the quota. It separately restricts solar certificates to the minimum-support production period, subject to the post-2012 exception that expressly retains the insulation condition. Government sets detailed insulation criteria. The adjacent ten-year submission validity is separate. The text must not be read as a general PV installation prohibition. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-b11cb4b6-6b59-43dc-adea-20e73493e039",
+      "inputSha256": "0bcf260adc86e8a8f2dc0ef838713636bba45509ea903701418a3813bb4cc851",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 7.1.4/1 §1 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The explicit strict greater-than-2% change threshold is omitted, leaving the central adjustment trigger unspecified despite the cited evidence.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d75801e13e1667bd954725a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0762a7d99d7c7b4f4bcbe22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d25ffe046eaa7d3c6fa1f780",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 7.1.4/1 §1 as of 2026-12-17",
+        "Current representative categories, articles 7.1.1 and 7.1.2, methodology §4, consultation §3 and actual published factors"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "VEKA calculates and updates funding gaps and factors at least annually; Government defines representative and potentially project-specific categories with technology, power class and fuel criteria. Applicable factors change only when the updated factor deviates by more than 2%. For the specified ongoing and August–December new projects, updated factors apply one month after update. Reporting occurs at least annually and before 30 June; nonrepresentative project proposals include market impact. Government sets the adjustment procedure. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-be7dc6d8-cabf-4eb6-8ca6-74a69a21df6e",
+      "inputSha256": "d34b2e6fd329408578599ae0f623fae8d2638f5035284eec85872170f6c1e147",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 13.4.2/1 §2 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The fine range and statutory calculation base are omitted, so the sanction cannot be evaluated even within the archived version.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03db8e089df0b72a85c6dd32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a81f547cec85b2756faee42a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c96cd18ad70f2245bfbbbdc9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 13.4.2/1 §2 as of 2026-12-17",
+        "Current enforcement procedure and authority, banding divisor definition and articles 7.1.1, 7.1.2, 7.1.3 and 7.1/1.1"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "VEKA may fine the owner or designee for requested information inconsistent with known facts or reality that obstructs correct application of the specified provisions. The archived fine is 100–130% of wrongly received support, calculated as wrongly awarded certificate count multiplied by the banding divisor. An already-calculated factor lapses and may be recalculated. Adjacent §§1 and 3 concern distinct start-date and project-specific-factor defects. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.1
+    }
+  ],
+  "notes": "Independent bounded review of assigned archive passages. Additional context, authentic current versions and corpus-wide uniqueness unverified."
+}

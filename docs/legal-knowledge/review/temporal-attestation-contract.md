@@ -24,3 +24,84 @@ Baseline: quality pipeline 49756122578 at 490691560c26 (7,991 propositions, 1,18
 - A linked independent reviewer result must already be published by the submitting reviewer; there is no separate temporal-only review result protocol yet. This intentionally does not generate PASS or new semantic review records. Projection use remains fail-closed until publication provenance is consumable from the pinned corpus and selective projection/conflict handling is implemented.
 
 The source registry reader now preserves its actual verification status instead of dropping it; missing status remains missing, never inferred.
+
+
+## Deterministic temporal review preparation
+
+`temporal.define` also emits a read-only `temporal-review.json` response artifact.
+The response includes its canonical manifest digest, assessment count and
+preparation blocker count. The manifest binds the existing package and base
+commit, requested date, registry digest, historical assessment and original
+review hashes, exact dimension and dependency digests, declared validity fields,
+original findings, reviewed/unread sources and indexed passage candidates.
+
+Passage candidates identify the exact per-source index file and row hash,
+source hash, authority, verification status and publisher version (including
+the explicit empty version). Missing or inconsistent bindings are reported,
+not synthesized. The original evidence and any declared dates are leads,
+not independently verified legal events. The manifest is not exhaustive
+amendment discovery or proof of continuous legal force.
+
+A reviewer must independently investigate publication, commencement,
+application, amendment, repeal, transitional conditions and continuity of each
+bound dimension, obtain missing authoritative evidence and use the existing
+exclusive REVIEWER claim and fenced submission protocol. The preparation
+artifact never contains an authored attestation, grants approval, resolves
+findings or changes eligibility. No claim is created by preparation; claim
+revalidation does not regenerate the artifact. Re-run temporal.define against
+current main if the evidence or assessment changes.
+
+The existing maximum of ten assessments and one assessment per proposition
+remains unchanged. The manifest is a response artifact, not a published corpus
+record; identical inputs produce the same canonical manifest digest. Hosted
+regression checks cover deterministic preparation and missing passage
+diagnostics alongside the existing fenced submission and publication test.
+
+
+### Optional archived temporal source leads
+
+Supply `sourceLeadLimit` (1–10) to `temporal.define` to additionally generate
+`temporal-source-leads.json`. This is opt-in to avoid making routine package
+preparation and exclusive claim revalidation expensive. The existing source
+dependency scanner verifies archive bytes and reuses digest-bound extraction
+caches. It scans at most the specified number of verified, bound legislative
+or collective-agreement sources in stable source-ID order, including leads
+associated with the selected propositions and their bound dependencies.
+
+The artifact is tied to the exact review manifest digest, base commit,
+assessment date and scanned source digests. It retains literal evidence,
+source/passage identities, unresolved target diagnostics and temporal or
+applicability cues, including commencement, application, amendments, repeal,
+replacement, transitional provisions and implementing instruments. Dates
+mentioned in clauses are candidate dates only. Cache counters are excluded
+from the canonical lead digest. Sources outside scanner scope, unavailable,
+unverified or deferred by the limit are explicitly listed.
+
+The scan covers only sources already bound to the review package. It does
+not establish coverage of incoming amendments from other instruments or
+unarchived legislation; the reviewer must investigate these independently.
+No absence of a cue establishes legal continuity. No claims, attestations,
+semantic approvals or validity projection changes are made.
+
+### Compact discovery of historical assessments
+
+For independent temporal restoration, call `quality.report` with
+`{"asOf":"YYYY-MM-DD","temporalCandidatesOnly":true}`. Evidence validation is
+mandatory. This optional mode computes the existing quality projection but
+serializes only `temporal-review-candidates.json`, not the full projection.
+Ordinary quality-report requests are unchanged.
+
+The compact response groups exact historical same-digest assessment IDs by
+proposition, ordered P0, P1, P2, P3, UNKNOWN and then by source IDs.
+Only validated evidence/graph records with coverage or verification unknown
+as their sole stale reasons are included. Other reasons (including actual
+transitions, inconsistent projection data, changed policy or digest) are
+excluded and counted. Multiple historical candidates remain visible; choose
+at most one per proposition and up to ten per `temporal.define` request.
+Source IDs are grouping leads, not proof of shared applicability.
+
+This is diagnostic discovery, not eligibility or a claim. Reconcile open PRs
+and live claims separately, ensure independent reviewer identity, obtain the
+exclusive claim, and independently verify authoritative evidence. No
+projection or legal validity rule, review requirement, approval, finding
+closure, or retrieval mode is changed.

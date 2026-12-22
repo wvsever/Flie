@@ -1,0 +1,354 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-83fd2350041c4a1953c4f5ab",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-20261217-vlarebo-a9"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T15:18:00Z",
+  "completedAt": "2026-12-17T15:21:00Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000110",
+    "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "lk-7016b71a-2f4a-42a2-af92-000000000112",
+    "lk-7b4c5163-d06d-4c69-b6d0-b538b2639faa",
+    "lk-889cc951-4068-4c77-9e38-0c8090998d9d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000110",
+      "inputSha256": "90e7ef72b5cd37e3109767d7c7fe60c3b094288bf7614f644d1992cc3b58503a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The archived threshold omits the pre-1 June 2015 applicability boundary and does not resolve imported historical exceptions.",
+          "evidenceIds": ["e1"],
+          "missingSource": "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Industrial gas production is not an ordinary construction-site activity; historical contaminated industrial-site due diligence is contextual.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-366465094661da4f7f0ee603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-375d342eac61bc2b67b183df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-689a5098b8e5d5d439f1601d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "90e7ef72b5cd37e3109767d7c7fe60c3b094288bf7614f644d1992cc3b58503a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only reassessment; no change to proposition or retrieval eligibility. No claim of full context."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "inputSha256": "4dfa343304272900d9886b050d4e6df763bd75971d00ea440218889827c34362",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The text reproduces the threshold but does not state the historical start criterion or resolve referenced rubric 30.6.",
+          "evidenceIds": ["e1"],
+          "missingSource": "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain; rubric 30.6 as historically applicable; separate asbestos restrictions",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Historical asbestos-using industrial premises can inform demolition or redevelopment investigations; the classification is not an asbestos-removal duty or permission.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a693cadb98dce66e578bebec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain; rubric 30.6 as historically applicable; separate asbestos restrictions"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4dfa343304272900d9886b050d4e6df763bd75971d00ea440218889827c34362",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only reassessment; no change to proposition or retrieval eligibility. No claim of full context."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+      "inputSha256": "0acff7d9390d3123ec3f5246c2530f3d5a7c4fcdad47134748d182f15a046d31",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The proposition needs the pre-June-2015 operation gate and preserved subrubric exclusions; referenced historical qualifications remain unverified.",
+          "evidenceIds": ["e1"],
+          "missingSource": "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain; rubric 30.6 and separate asbestos restrictions",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Useful contextual information for historic asbestos manufacturing premises encountered in redevelopment, not general construction or asbestos removal compliance.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a693cadb98dce66e578bebec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain; rubric 30.6 and separate asbestos restrictions"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0acff7d9390d3123ec3f5246c2530f3d5a7c4fcdad47134748d182f15a046d31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only reassessment; no change to proposition or retrieval eligibility. No claim of full context."
+    },
+    {
+      "propositionId": "lk-7b4c5163-d06d-4c69-b6d0-b538b2639faa",
+      "inputSha256": "1be69369103abb1e4ec02e6c0910fcad412577d04627c0f778ab1a0c92885527",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 45 applicability and the one-year transition concern different expert groups; historical referenced conditions are not verified.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "missingSource": "Historical 1 June 2008 texts of VLAREBO articles 30, 31 and 45 and the applicable recognition amendments",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Historical soil-expert recognition may explain older reports but creates no current general construction-company certification obligation.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-398fdce5bacd1ea7fa1c0560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2249a762209b3a705ad642a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c49f36e814072935a3a1a723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2fec9a6ae9ef50980dfefdd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical 1 June 2008 texts of VLAREBO articles 30, 31 and 45 and the applicable recognition amendments"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1be69369103abb1e4ec02e6c0910fcad412577d04627c0f778ab1a0c92885527",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only reassessment; no change to proposition or retrieval eligibility. No claim of full context."
+    },
+    {
+      "propositionId": "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+      "inputSha256": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Category and timing are supported, but current actor-specific duty and incorporated historical exemptions are unresolved; retain as restricted reference.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "missingSource": "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "A gypsum factory is a manufacturing activity, not an ordinary construction site; its historic soil-risk classification can inform redevelopment of that site.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2427ff72d41cb373a2815a98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5f231af0e1173990f091ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only reassessment; no change to proposition or retrieval eligibility. No claim of full context."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "policyVersion": "2.1.0",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "notes": "LR7 historical source-group classification. All unresolved context and temporal applicability remain restricted; no remediation or approval."
+}

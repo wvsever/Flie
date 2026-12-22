@@ -1,0 +1,457 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-41cf6f2981eb6ba523af05f2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt-lr7-energy-13-20261217"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T15:50:28Z",
+  "completedAt": "2026-12-17T16:07:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-06218a2e-561e-4367-90d1-eaa3bea54e14",
+    "lk-1504c132-0357-48b4-8c6e-71e64caa71ff",
+    "lk-496a52dd-7769-4342-b1b8-a9477777d260",
+    "lk-72d84f2d-b507-409a-8ee5-9ab447146a3e",
+    "lk-95b1e248-9b02-40c8-a750-2984cf8bf38a",
+    "lk-c6d2d922-f834-4b1f-a251-20bbc61e5a34",
+    "lk-d48ebbe9-f903-4504-ab11-a1c355541288",
+    "lk-d927c9bf-e71c-4213-9542-6c3aec2057d3",
+    "lk-e4be0f47-21c4-4290-917b-600f45b00a71"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06218a2e-561e-4367-90d1-eaa3bea54e14",
+      "inputSha256": "8eb3a16538195212f2f653ffe655f76d9fea27179e4baa2e5c87bb7784ea20f5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The action refers to an undefined described premium without naming the qualifying project and remaining eligibility boundaries; the budget limit alone does not establish entitlement.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17e0c2d9acb10bbe01e5f33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e87c6e77df430501ab97b023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Federal VAT eligibility and commencement/amendment chain of art. 7.12.1"],
+      "dependencyDigests": {},
+      "notes": "The archived text expressly limits VEKA awards to natural persons and available funds. It concerns a qualifying demolition and residential rebuild, not a general renovation grant. Permit cutoff 31 December 2025, successful appeal exception and federal VAT exclusion constrain eligibility. Independent narrow semantic review; no PASS, no change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-1504c132-0357-48b4-8c6e-71e64caa71ff",
+      "inputSha256": "628d59af913861936ad37fdc6355ef44c960768a50677c1bd242e1a22a013c60",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The record does not encode the permit cutoff and appeal condition as scope predicates; the limitation mentions transition but does not resolve it.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e87c6e77df430501ab97b023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Current transitional and federal VAT rules applicable to art. 7.12.1"],
+      "dependencyDigests": {},
+      "notes": "The three-month deadline from permit grant is quoted accurately for qualifying applicants. The same article excludes ineligible projects and permits refused by the cutoff but granted on appeal; the latter can have later grant dates. Historical wording is not evidence that applications are generally open. Independent narrow semantic review; no PASS, no change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-496a52dd-7769-4342-b1b8-a9477777d260",
+      "inputSha256": "4dd4f1fcc8866f3148c226058d0a711fdbf234e9bcaf9198eac0bef50d7a7dcd",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The qualifying enabling provision is referenced but not independently resolved; current application and the exact request classes remain unverified.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-161b068f659f8e363058334a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f78711fa54d11d9932de49f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energy Decree art. 4.1.22/2 points 1 and 7 and applicable amendment/commencement chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "The ten-working-day acknowledgement obligation is on the distribution network operator and begins at receipt, not meter installation. The text specifically refers to Energy Decree art. 4.1.22/2 points 1 and 7. The separate thirty-day installation rule has exceptions. Independent narrow semantic review; no PASS, no change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-72d84f2d-b507-409a-8ee5-9ab447146a3e",
+      "inputSha256": "3f9a5ca7989a94645a43fbc4728b6c751d43398816faa5d6fbff9e2b3a3fd4a3",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Actor scope omits the type A/D limitation from §1; distinguish examination passing from recognition.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-402d364cd9b7121135c1a265",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2457e84f5e27b1c705fd324d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5a705706bd2e8e714b6f3c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c343fe159d70166217e5de36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18ab5a8be6fcf830a2d31982",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 8.1.1 and implementing examination/recognition rules, current commencement chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "The thresholds are cumulative: at least 60 percent overall and 50 percent in each minister-defined component. The preceding paragraph identifies type A and D candidates/suspended experts and participation conditions. Passing an exam does not itself constitute recognition. Independent narrow semantic review; no PASS, no change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-95b1e248-9b02-40c8-a750-2984cf8bf38a",
+      "inputSha256": "e8707683124406d1491180a9c70d725c240bfee264bc284797eebec45d4362cc",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The generic actor/action does not identify the household-customer context of the article; non-household extension cannot be assumed.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f148493cd138c63b248bb1b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d07c1d64a83ac93f6d8d7776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5e4d526e503618fe9395048",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable chapter scope for household and non-household customers and current amendment chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "Point 2 requires annual readings and maximal use of digital channels. The surrounding text concerns household customers and the related access duty. It does not impose a meter-reading duty on an ordinary construction employer. Independent narrow semantic review; no PASS, no change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-c6d2d922-f834-4b1f-a251-20bbc61e5a34",
+      "inputSha256": "c7ee8629359baf587c962936586f42037cc39431e07ce6bd1c4322380446ea3e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The record states a general deadline without explicitly excluding or explaining the two statutory derogations; photovoltaic scope and historical status matter.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62fdf3a621060a3543667c73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1f051aa131ddc5a9f5cf5b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-126e10928c23e8065fef6e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad5103bdbca1fe22a72f29ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63f97163565877517629389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9cf355fbfff59f580005f5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd7804b880d61b68e32b498d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commencement and amendment chain for art. 7.16.1 and separate derogation applicability"
+      ],
+      "dependencyDigests": {},
+      "notes": "The six-month and 31 December 2025 limits appear in §3 first paragraph, but §3 also provides earlier-installed-meter and documented remediation derogations. The latter preserves the 2025 application cutoff without requiring prior installation; recovery rules include 31 March 2026. Independent narrow semantic review; no PASS, no change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-d48ebbe9-f903-4504-ab11-a1c355541288",
+      "inputSha256": "a50bd50d01bc8e2f5a49e43217deea880777ca431ace47c5777428c0251d5758",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The record says subject to derogations without identifying their conditions or the non-PV eligibility scope; insufficient for a complete applicable rule.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d75f2d25d2c81d20a5b867e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d62659d7b6b9d810d1366ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a0cbc707dd890a35e0b56d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a30aa717b161f6966e4b6dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eced4a9acffa467c4f1cf552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d8e388e10b61d0e6c21c704",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b41409f82e3d9184fd32350",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commencement and amendment chain for art. 7.16.2 and separate derogation applicability"
+      ],
+      "dependencyDigests": {},
+      "notes": "The baseline date is correctly quoted and the text acknowledges derogations. Section 1 specifically concerns other technology than PV; §3 has two distinct derogations and §7 a recovery rule. The baseline deadline is historical; that is not proof of repeal. Independent narrow semantic review; no PASS, no change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-d927c9bf-e71c-4213-9542-6c3aec2057d3",
+      "inputSha256": "5c3641919f5f5d8c3ab654316306191fe9b19ed9d2a962413dea36fc94d6af2f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The record states 0.1 PJ/year without the section's at-least threshold and omits the accepted energy-policy-agreement plan.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db61d1c56662fb02779219e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be68cff00b1528f76593d8fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1a839686bb4caf0874a68dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energy-policy-agreement conditions, applicable reporting rules and current commencement chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "The section applies to establishments using at least 0.1 PJ/year final energy. Art. 6.5.2 starts a nine-month period on the next submitted integrated annual environmental report, and recognizes a plan approved under an energy-policy agreement as compliant. Independent narrow semantic review; no PASS, no change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-e4be0f47-21c4-4290-917b-600f45b00a71",
+      "inputSha256": "5a75d367403acc4499179e06f872f065cbc18fe0fe79f87252f37bbb9c963c26",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The record does not resolve the applicable project-category and start-date definitions or implementing ministerial caps.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9f1ea30878693ab752dea87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93ba974136420328e8e43373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14c7e39d7b73a372cd0044b7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Arts. 6.2/1.2, 6.2/1.4, 6.2/1.7 and ministerial cap determinations and current amendment chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "The maximum is tied to the relevant installation and project start date. The text differentiates technology, project categories and zero-cap cases, and ministerial determination for some new projects. No universal numeric maximum or ordinary construction duty follows. Independent narrow semantic review; no PASS, no change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "notes": "LR7 classification only. Read the blind package, quoted passages and target-article context; linked instruments and full temporal chain not verified. Do not interpret as approval."
+}

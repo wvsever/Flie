@@ -1,0 +1,675 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-da5e925bc96d5bd0cba7a8b6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-eu1151-20261217"
+  },
+  "baseCommit": "39b51a047e99e7ee868ce9ef1e4a9b10374c2ca1",
+  "startedAt": "2026-12-17T19:57:27Z",
+  "completedAt": "2026-12-17T20:03:39Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+    }
+  ],
+  "assigned": [
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0001",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0002",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0003",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0004",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0005",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0007",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0008",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0009",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c000a",
+    "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad0009",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30008",
+    "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba03"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0001",
+      "inputSha256": "369dcb2468f4f97dd9377ff157e4e559df07a5463824fc3f0cc0145bc6bf8c17",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 5 point 4.2 and applicable analyser specifications. Verify authentic amendment chain, operative dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 5 point 4.2 and applicable analyser specifications. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record combines a permission, conditional performance requirement and prohibition. The scope is RDE gaseous-component measurement, not industrial gas drying generally.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable requirements are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1768a0de0a98431b46e66c9e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-3981803eabdf3b5b09785786",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-2dd2aa44ce5ad36ad33a85de",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 5 point 4.2 and applicable analyser specifications. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+      ],
+      "notes": "Appendix 5 point 4.2.8 supports wet or dry gas measurement, minimisation of composition effects from dryers, and the chemical dryer prohibition. The record combines a permission, conditional performance requirement and prohibition. The scope is RDE gaseous-component measurement, not industrial gas drying generally."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0002",
+      "inputSha256": "19bdc43cd402cd1a14e8cec535c9fe40e4e4c6b3fa986fc1a0aedafc8d01a3ba",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. UN Regulation 154 Annex B5 point 5.5 and applicable authentic language versions of point 4.3.2. Verify authentic amendment chain, operative dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "UN Regulation 154 Annex B5 point 5.5 and applicable authentic language versions of point 4.3.2. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The preceding point 4.3.1 restricts the requirement to the relevant analyser used for RDE measurements. The phrase no later than one month before could invert the intended recency requirement; verify authentic language versions and the referenced test procedure.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1768a0de0a98431b46e66c9e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-3981803eabdf3b5b09785786",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-2dd2aa44ce5ad36ad33a85de",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "UN Regulation 154 Annex B5 point 5.5 and applicable authentic language versions of point 4.3.2. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+      ],
+      "notes": "Appendix 5 point 4.3.2 requires the prescribed NOx converter efficiency test and a check no more than one month before the emissions test. The preceding point 4.3.1 restricts the requirement to the relevant analyser used for RDE measurements. The phrase no later than one month before could invert the intended recency requirement; verify authentic language versions and the referenced test procedure."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0003",
+      "inputSha256": "80402b63114a3531b6edbeff1ac22db2f5c1b6149db1364ab704d44b51331076",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 5 point 4.3.3(c) and point 5.3 gas specifications. Verify authentic amendment chain, operative dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 5 point 4.3.3(c) and point 5.3 gas specifications. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Steps i and ii are zeroing and spanning with the appropriate oxygen mixture. This check occurs at FID commissioning and after major maintenance; it is not the later step v full-test repetition threshold.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3981803eabdf3b5b09785786",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-2dd2aa44ce5ad36ad33a85de",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-7927dcdf5838f544cf330259",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 5 point 4.3.3(c) and point 5.3 gas specifications. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+      ],
+      "notes": "Appendix 5 point 4.3.3(c)(iii) supports repeating zero and span calibration steps when the initial rechecked zero response shifts by over 0.5 percent of full scale. Steps i and ii are zeroing and spanning with the appropriate oxygen mixture. This check occurs at FID commissioning and after major maintenance; it is not the later step v full-test repetition threshold."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0004",
+      "inputSha256": "a6a047c2b6aa05932bc6c83c1d95be00eaf7414708c0ece8e422cd4ec262a46b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 5 point 4.3.3(c) and point 5.3. Verify authentic amendment chain, operative dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 5 point 4.3.3(c) and point 5.3. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "This occurs after oxygen interference gases are introduced at step iv, not at the earlier step iii which uses 0.5 percent. The two thresholds are sequential and not contradictory.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3981803eabdf3b5b09785786",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-2dd2aa44ce5ad36ad33a85de",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-7927dcdf5838f544cf330259",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 5 point 4.3.3(c) and point 5.3. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+      ],
+      "notes": "Appendix 5 point 4.3.3(c)(v) supports repeating the test after the later zero check exceeds the plus or minus 1 percent full-scale tolerance. This occurs after oxygen interference gases are introduced at step iv, not at the earlier step iii which uses 0.5 percent. The two thresholds are sequential and not contradictory."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0005",
+      "inputSha256": "43db9e236d3881c9bd93e038b342d6459c145484c83357c2c074fb317d140d71",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 5 point 4.3.3(c), including steps vii-ix and gas specifications. Verify authentic amendment chain, operative dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 5 point 4.3.3(c), including steps vii-ix and gas specifications. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The preceding step viii permits corrective adjustment when oxygen interference exceeds the specified plus or minus 1.5 percent threshold; the action is specific to the FID interference procedure, not all instrument adjustments.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2dd2aa44ce5ad36ad33a85de",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-7927dcdf5838f544cf330259",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-01ca3867c222a590725e8d6c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 5 point 4.3.3(c), including steps vii-ix and gas specifications. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+      ],
+      "notes": "Appendix 5 point 4.3.3(c)(ix) requires repeating the oxygen interference check after each readjustment. The preceding step viii permits corrective adjustment when oxygen interference exceeds the specified plus or minus 1.5 percent threshold; the action is specific to the FID interference procedure, not all instrument adjustments."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0007",
+      "inputSha256": "5e0d0c187a039d7d9902aa6397ec20191b8f32c1ebd0a556cd5688f99202f377",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 5 point 4.3.5(a) and (c), authentic formula and applicable analyser type. Verify authentic amendment chain, operative dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 5 point 4.3.5(a) and (c), authentic formula and applicable analyser type. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The preceding paragraph assigns interference type verification to the manufacturer before placing the analyser on the market. The water quench check applies only to wet concentration measurements, and compensation algorithms must operate during assessment where used.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7289a14241e41518a45bab6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-22bf4d8e578f353eae712587",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-e46574446a7f172b37a4fbf5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 5 point 4.3.5(a) and (c), authentic formula and applicable analyser type. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+      ],
+      "notes": "Appendix 5 point 4.3.5(c)(iii) caps combined CO2 and water quenching at 2 percent of full scale. The preceding paragraph assigns interference type verification to the manufacturer before placing the analyser on the market. The water quench check applies only to wet concentration measurements, and compensation algorithms must operate during assessment where used."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0008",
+      "inputSha256": "c64e125a337512ec097d0fd1d82ea7763d8906a6e72210701ae762d1ee3e5edb",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 5 point 4.3.5(a) and (d), manufacturer instructions. Verify authentic amendment chain, operative dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 5 point 4.3.5(a) and (d), manufacturer instructions. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The governing paragraph explicitly identifies the NDUV analyser manufacturer as the actor for this verification procedure; an unrestricted alternative test operator is not established by this text. Later steps specify calibration and verification acceptance.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7289a14241e41518a45bab6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-22bf4d8e578f353eae712587",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-e46574446a7f172b37a4fbf5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 5 point 4.3.5(a) and (d), manufacturer instructions. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+      ],
+      "notes": "Appendix 5 point 4.3.5(d)(i) supports installation and adjustment of the NDUV analyser and chiller according to instructions. The governing paragraph explicitly identifies the NDUV analyser manufacturer as the actor for this verification procedure; an unrestricted alternative test operator is not established by this text. Later steps specify calibration and verification acceptance."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0009",
+      "inputSha256": "98b298de1137475f210ff7e21764e57b23dc08e9a13aa15630ffcfc092622c3a",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 5 points 4.3.5(d) and 5.1.2; applicable gas specifications. Verify authentic amendment chain, operative dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 5 points 4.3.5(d) and 5.1.2; applicable gas specifications. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The provision is part of the manufacturer's NDUV quenching verification, not general calibration-gas selection. Gas quality requirements and the subsequent 95 percent acceptance criterion remain separate.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22bf4d8e578f353eae712587",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-e46574446a7f172b37a4fbf5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-7fd06f37d0c512a2598be551",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 5 points 4.3.5(d) and 5.1.2; applicable gas specifications. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+      ],
+      "notes": "Appendix 5 point 4.3.5(d)(iii) supports selecting NO2 calibration gas near the maximum anticipated concentration. The provision is part of the manufacturer's NDUV quenching verification, not general calibration-gas selection. Gas quality requirements and the subsequent 95 percent acceptance criterion remain separate."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c000a",
+      "inputSha256": "aec397d52d328b2db1ae370a0bc6c6549ed6770d34564d6646da4047217fc4ce",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 5 point 4.4 and applicable analyser settings and calibration procedure. Verify authentic amendment chain, operative dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 5 point 4.4 and applicable analyser settings and calibration procedure. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Three independently verifiable setup and performance constraints are grouped. The subsequent response-time and rise-time limits, NMC exception and concentration recording requirement complete the surrounding procedure.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable requirements are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e46574446a7f172b37a4fbf5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-7fd06f37d0c512a2598be551",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-ad4d0d636350d943696a64fd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 5 point 4.4 and applicable analyser settings and calibration procedure. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+      ],
+      "notes": "Appendix 5 point 4.4 supports identical operating settings, switching directly at the probe within 0.1 seconds and at least 60 percent full-scale concentration change. Three independently verifiable setup and performance constraints are grouped. The subsequent response-time and rise-time limits, NMC exception and concentration recording requirement complete the surrounding procedure."
+    },
+    {
+      "propositionId": "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad0009",
+      "inputSha256": "3137f6d95880144bdc3dd4e75d7544b06d997c7abfe5b51b4f5d160845055467",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 5 points 4.1.1-4.1.2 and 4.2; Appendix 6 point 3; UN Regulation 154. Verify authentic amendment chain, operative dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 5 points 4.1.1-4.1.2 and 4.2; Appendix 6 point 3; UN Regulation 154. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The preceding text makes provision of written additional information conditional on request. The record omits that trigger, and road tests alone do not prove all required equivalence; other evidence categories and approval authority discretion apply.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a1798405243001e563838ed",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-75220963131c53002bbdbe12",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-1768a0de0a98431b46e66c9e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 5 points 4.1.1-4.1.2 and 4.2; Appendix 6 point 3; UN Regulation 154. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+      ],
+      "notes": "Appendix 5 point 4.1.2(d) lists equivalence evidence from at least three compliant on-road tests. The preceding text makes provision of written additional information conditional on request. The record omits that trigger, and road tests alone do not prove all required equivalence; other evidence categories and approval authority discretion apply."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30008",
+      "inputSha256": "c27eb36cd222289ce54137da56c405de22fb1722267e1f85ada848be43b2a259",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 7 point 6.2 and Appendix 5 point 4.3.3; applicable UN Regulation 154 Annex B5. Verify authentic amendment chain, operative dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 7 point 6.2 and Appendix 5 point 4.3.3; applicable UN Regulation 154 Annex B5. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The separate NMC calibration alternatives and methane-FID recommendation do not apply to this specific no-NMC method. The ordinary FID setup and response factor procedure in Appendix 5 is necessary context.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-162f7435aa26d49ec978acbe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-8c554936146da07485609c93",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-b5cc34b9e3b711f22560ab59",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 7 point 6.2 and Appendix 5 point 4.3.3; applicable UN Regulation 154 Annex B5. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+      ],
+      "notes": "Appendix 7 point 6.2 supports propane/air or propane/nitrogen calibration when a FID measures THC without an NMC. The separate NMC calibration alternatives and methane-FID recommendation do not apply to this specific no-NMC method. The ordinary FID setup and response factor procedure in Appendix 5 is necessary context."
+    },
+    {
+      "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba03",
+      "inputSha256": "0945a095778c6138767a2f57c403f04c3bf3ed0c82072b585096f1e1710e60f5",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 4 point 6.1 and Table A4/2, plus point 4.5. Verify authentic amendment chain, operative dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 4 point 6.1 and Table A4/2, plus point 4.5. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Table A4/2 sets pollutant-specific zero and span limits, not the laboratory drift table A5/2. Zeroing before span verification is permitted only if zero drift is within tolerance. The actor is the test operator or evaluator, not an autonomous procedure.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b32f06a56dc2f1015e39adb6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-a282be547202b6cc496da32d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-d2707f26376a4ac5a9525ff7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 4 point 6.1 and Table A4/2, plus point 4.5. Verify authentic amendment chain, operative dates and Euro 7 transitions."
+      ],
+      "notes": "Appendix 4 point 6.1 expressly invalidates the results and requires retesting when pre/post-test drift exceeds permitted limits. Table A4/2 sets pollutant-specific zero and span limits, not the laboratory drift table A5/2. Zeroing before span verification is permitted only if zero drift is within tolerance. The actor is the test operator or evaluator, not an autonomous procedure."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 39b51a047e99e7ee868ce9ef1e4a9b10374c2ca1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 39b51a047e99e7ee868ce9ef1e4a9b10374c2ca1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.5
+    }
+  ],
+  "notes": "Independent LR7 classification of RDE analyser requirements; no remediation or retrieval promotion."
+}

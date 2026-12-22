@@ -269,6 +269,101 @@ def codex_tables(value):
     return "".join(out)
 
 
+class HtmlCharset(HTMLParser):
+    """Read actual pre-body meta declarations, not text in comments or scripts."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.declarations = []
+        self.finished = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "body":
+            self.finished = True
+        if self.finished or tag != "meta":
+            return
+        self.declarations.extend(value for key, value in attrs if key == "charset")
+        if any(key == "http-equiv" and (value or "").strip().lower() == "content-type"
+               for key, value in attrs):
+            for key, value in attrs:
+                if key == "content":
+                    self.declarations.extend(re.findall(
+                        r"\bcharset\s*=\s*['\"]?([a-zA-Z0-9._-]+)", value or "", re.I))
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.finished = True
+
+
+HTML_CHARSETS = {
+    "utf-8": "utf-8", "utf8": "utf-8",
+    "iso-8859-1": "iso-8859-1", "iso8859-1": "iso-8859-1",
+    "latin1": "iso-8859-1", "latin-1": "iso-8859-1",
+    "windows-1252": "cp1252", "cp1252": "cp1252",
+    "us-ascii": "ascii", "ascii": "ascii",
+}
+
+
+def decode_archived_html(raw):
+    """Strict, bounded declaration-based decoding of original archive bytes.
+
+    Do not guess encodings from text, silently replace bytes or treat a
+    contradictory legacy declaration as authority for valid non-ASCII UTF-8.
+    Unsupported and conflicting declarations require manual inspection.
+    """
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff", b"\x00\x00\xfe\xff")):
+        raise ValueError("unsupported HTML byte order mark")
+    parser = HtmlCharset()
+    parser.feed(raw[:65536].decode("iso-8859-1"))
+    declared = set()
+    for name in parser.declarations:
+        encoding = HTML_CHARSETS.get((name or "").strip().lower())
+        if encoding is None:
+            raise ValueError("unsupported HTML charset declaration")
+        declared.add(encoding)
+    if len(declared) > 1:
+        raise ValueError("conflicting HTML charset declarations")
+    encoding = next(iter(declared), "utf-8")
+    if raw.startswith(b"\xef\xbb\xbf") and encoding != "utf-8":
+        raise ValueError("HTML byte order mark conflicts with charset")
+    if encoding == "utf-8":
+        decoded = raw.decode("utf-8-sig")
+    else:
+        decoded = raw.decode(encoding)
+        try:
+            utf8 = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            pass
+        else:
+            if utf8 != decoded:
+                raise ValueError("ambiguous HTML bytes and legacy charset declaration")
+    if "\ufffd" in decoded or any("\x80" <= char <= "\x9f" for char in decoded):
+        raise ValueError("HTML text contains replacement or ambiguous control characters")
+    return decoded
+
+
+def dependency_html_blocks(raw, source):
+    """Correct dependency text only when existing passage identities survive.
+
+    The canonical generated index is still built with the historical
+    extractor until its full-corpus migration is independently reconciled.
+    A corrected text projection must not silently shift an archived locator.
+    """
+    decoded = decode_archived_html(raw)
+    blocks = html_blocks(decoded)
+    if any("\ufffd" in block.text for block in blocks):
+        raise ValueError("HTML dependency text contains replacement characters")
+    legacy_text = raw.decode("utf-8-sig", errors="replace")
+    if decoded != legacy_text:
+        legacy = html_blocks(legacy_text)
+        structure = lambda values: [dataclasses.replace(block, text="") for block in values]
+        if (structure(blocks) != structure(legacy)
+                or [row["id"] for row in passages(source, blocks)]
+                != [row["id"] for row in passages(source, legacy)]):
+            raise ValueError("HTML passage identity changed; index migration required")
+    return blocks
+
+
 def extract(path, raw):
     notes = []
     ext = path.suffix.lower()
@@ -479,6 +574,144 @@ def passages(source, blocks):
     return rows
 
 
+# Classification rubrics in the plain-text VLAREM II Codex consolidation
+# have explicit dated headers but no ordinary article number. Keep passage
+# IDs and canonical ranges unchanged; project corrected navigation at read time.
+RUBRIC_HEADER = re.compile(r"^(?:Art\.?\s+)?Rubriek\s+", re.I)
+RUBRIC_ROW = re.compile(r"^(\d+(?:\.\d+)*\.?)\s*\|")
+# Codex uses a dated range of rubrics but the flattened table also contains
+# local numbered lists and classification cells in the same first column.
+RUBRIC_RANGE = re.compile(
+    r"^(?:Art\.?\s+)?Rubriek\s+(\d+(?:\.\d+)*)\.?(?:\s+tot\s+(\d+(?:\.\d+)*)\.?)?\s+\(vanaf ",
+    re.I,
+)
+ANNEX_HEADER = re.compile(
+    r"^\[?BIJLAGE\s+(\d+(?:\.\d+)*)\.?(?:\s+(\d+°?)|\s*\(deel\s+(\d+)\))?(?=\s+\(vanaf )", re.I)
+ANNEX_EXPLANATION_HEADER = re.compile(r"^Art\.?\s+Toelichting\s+\(vanaf ", re.I)
+ANNEX_CLASSIFICATION_TITLE = re.compile(r"^BIJLAGE\s+1\.?\s+INDELINGSLIJST\s*$", re.I)
+ANNEX_LOCATOR = re.compile(r"^Bijlage (\d+(?:\.\d+)*(?: \d+°?| deel \d+| Toelichting| Noot VOS)?) · vanaf ")
+RUBRIC_VOS_NOTE = re.compile(
+    r"^noot:\s*A\.\s*Maximale grenswaarden voor het VOS-gehalte van verven en vernissen$", re.I)
+
+
+def annex_qualified_number(match):
+    """Use one occurrence identity for heading and reference qualifiers."""
+    return match[1] + (f" deel {match[3]}" if match[3] else f" {match[2]}" if match[2] else "")
+
+
+def classification_title_follows(blocks, index):
+    """Match the exact classification title in one or two consecutive blocks."""
+    start = index + 1
+    # Codex archives can split BIJLAGE 1. and INDELINGSLIJST into
+    # separate lines. Do not skip intervening text or broaden the title.
+    return any(ANNEX_CLASSIFICATION_TITLE.fullmatch(
+        " ".join(block.text for block in blocks[start:start + size]))
+        for size in (1, 2) if start + size <= len(blocks))
+
+
+def rubric_position(number):
+    return tuple(int(part) for part in number.rstrip(".").split("."))
+
+
+def is_rubric_row(match, text, bounds, previous):
+    """Distinguish a new root rubric from a local number in the flattened table.
+
+    The dated block's first and last roots, plus the previously accepted full
+    rubric, are structural navigation evidence, not legal dates or authority.
+    """
+    raw = match[1]
+    position = rubric_position(raw)
+    if len(position) != 1:
+        return True
+    # Numbered notes/subitems repeat earlier roots or restart at 1.
+    if previous is not None and position <= previous:
+        return False
+    if bounds is not None:
+        lower, upper = bounds
+        if position < lower:
+            return False
+        if position[0] > upper[0]:
+            # The archived 57 tot 63 block visibly includes roots 64 and 65.
+            # Keep those consecutive rows navigable without extrapolating
+            # that publisher label anomaly to arbitrary numbered subitems.
+            if not (lower == (57,) and upper == (63,) and position in ((64,), (65,))
+                    and previous is not None and position[0] == previous[0] + 1):
+                return False
+    if not raw.endswith("."):
+        # A bare integer followed only by class/flag cells is not a rubric.
+        # Genuine unpunctuated roots (e.g. 24, 63) have descriptive text.
+        first_cell = text[match.end():].split("|", 1)[0]
+        if not re.search(r"[^\W\d_]{2,}", first_cell):
+            return False
+    return True
+
+def rubric_block_labels(source_id, blocks):
+    """Return per-block (version occurrence, locator) or None, never legal force.
+
+    Restrict this layout to the registered VLAREM II consolidation. Only an
+    explicit dated rubric or numbered annex header activates it; any other
+    version header ends it.
+    """
+    if not (source_id == "flemish-vlarem-ii-1995" or source_id.startswith("flemish-vlarem-ii-1995-")):
+        return None
+    labels = []
+    active = None
+    current = None
+    bounds = previous = None
+    for i, block in enumerate(blocks):
+        header = CODEX_HEADER.fullmatch(block.text)
+        if header or block.text in CODEX_BODY:
+            active = current = None
+            bounds = previous = None
+            if header and RUBRIC_HEADER.match(block.text):
+                active = (i, header[1] or "unknown", header[2] or "unspecified")
+                if declared := RUBRIC_RANGE.match(block.text):
+                    bounds = (rubric_position(declared[1]), rubric_position(declared[2] or declared[1]))
+                current = (i, "Bijlage 1 · Versieblok " + block.text)
+            elif header and (annex := ANNEX_HEADER.match(block.text)):
+                number = annex_qualified_number(annex)
+                current = (i, f"Bijlage {number} · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
+            elif (header and ANNEX_EXPLANATION_HEADER.match(block.text)
+                  and classification_title_follows(blocks, i)):
+                current = (i, f"Bijlage 1 Toelichting · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
+        elif active and previous == (65,) and RUBRIC_VOS_NOTE.fullmatch(block.text):
+            # The classification-list VOS note follows rubric 65 but is not
+            # a drainage-project rubric. Preserve its own navigation occurrence.
+            current = (i, f"Bijlage 1 Noot VOS · vanaf {active[1]} tot {active[2]}")
+            active = None
+        elif active:
+            match = RUBRIC_ROW.match(block.text)
+            if match and is_rubric_row(match, block.text, bounds, previous):
+                number = match[1].rstrip(".")
+                previous = rubric_position(number)
+                current = (active[0], f"Bijlage 1 · Rubriek {number} · vanaf {active[1]} tot {active[2]}")
+        labels.append(current)
+    return labels if any(labels) else None
+
+
+def navigation_row(row, labels):
+    """Correct a displayed locator without changing its digest-bound passage ID."""
+    if labels is None:
+        return row
+    segment = labels[row["firstBlock"] - 1:row["lastBlock"]]
+    corrected = list(dict.fromkeys(label[1] for label in segment if label is not None))
+    if not corrected:
+        return row
+    if None in segment:
+        corrected.insert(0, "Adjacent text (inspect original boundary)")
+    rubric_locators = [label for label in corrected if label.startswith("Bijlage 1 · Rubriek ")
+                       or label.startswith("Bijlage 1 · Versieblok ")]
+    annex_locators = [label for label in corrected if ANNEX_LOCATOR.match(label)]
+    result = {**row, "article": " / ".join(corrected), "paragraph": "",
+              "legacyArticle": row["article"], "legacyParagraph": row["paragraph"],
+              "locatorStatus": "ANNEX_NAVIGATION_PROJECTION" if annex_locators else "RUBRIC_NAVIGATION_PROJECTION"}
+    if rubric_locators:
+        result["rubricLocators"] = corrected if not annex_locators else rubric_locators
+    if annex_locators:
+        result["annexLocators"] = annex_locators
+    return result
+
+
 def md(value):
     value = clean(str(value))
     for char, replacement in [("&", "&amp;"), ("<", "&lt;"), (">", "&gt;"),
@@ -635,43 +868,61 @@ def source_md(source, rows, notes, state, topics):
 def topics_for(root, sources):
     content = (root / "docs/regulations-details.md").read_text()
     matches = list(REG.finditer(content))
-    ids = [s["id"] for s in sources]
-    pattern = re.compile(r"(?<![a-z0-9-])(?:" +
-                         "|".join(re.escape(x) for x in sorted(ids, key=len, reverse=True))
-                         + r")(?![a-z0-9-])")
+    ids = {s["id"] for s in sources}
+    # Manifest IDs are ASCII tokens. Set intersection preserves the exact
+    # boundary rule without repeatedly matching a huge regex alternation.
+    pattern = re.compile(r"[a-z0-9-]+")
     topics, links = {}, collections.defaultdict(list)
     for index, match in enumerate(matches):
         section = content[match.end():matches[index + 1].start() if index + 1 < len(matches) else len(content)]
         title = re.search(r"^\*\*(.+?)\*\*", section, re.M)
-        related = sorted(set(pattern.findall(section)))
+        related = sorted(ids.intersection(pattern.findall(section)))
         topics[match.group(1)] = (title.group(1) if title else match.group(1), related)
         for id_ in related:
             links[id_].append(match.group(1))
     return topics, links
 
 
+def ordered_load(root, sources):
+    """Bound in-flight extraction results while retaining deterministic manifest order."""
+    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        remaining = iter(sources)
+        pending = collections.deque()
+        for source in remaining:
+            pending.append(pool.submit(load_source, root, source))
+            if len(pending) >= WORKERS * 2:
+                break
+        while pending:
+            result = pending.popleft().result()
+            source = next(remaining, None)
+            if source is not None:
+                pending.append(pool.submit(load_source, root, source))
+            yield result
+
+
 def build(root=ROOT):
     sources = manifest(root)
     topics, links = topics_for(root, sources)
-    files, index, all_rows, by_source = {}, [], [], {}
+    files, index = {}, []
+    passage_count = 0
     counts = collections.Counter()
     by_id = {s["id"]: s for s in sources}
-    # Extraction is I/O and subprocess bound: load sources concurrently, consume in manifest order.
-    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        loaded = list(pool.map(lambda s: load_source(root, s), sources))
-    for source, (blocks, notes, state) in zip(sources, loaded):
+    # Extract concurrently but render and release each source in manifest order.
+    for source, (blocks, notes, state) in zip(sources, ordered_load(root, sources)):
         id_ = source["id"]
         rows = passages(source, blocks) if blocks else []
         counts[state] += 1
-        all_rows.extend(rows)
-        by_source[id_] = rows
+        passage_count += len(rows)
+        if rows:
+            files[f"passages/{id_}.jsonl"] = "".join(
+                jsonline({k: v for k, v in row.items() if k not in PASSAGE_DROPPED}) + "\n" for row in rows)
         files[f"sources/{id_}.md"] = source_md(source, rows, notes, state, links[id_])
         index.append({"id": id_, "title": source["title"], "authority": source["authority"],
                       "status": source["status"], "extraction": state, "passages": len(rows),
                       "sha256": source.get("sha256"), "file": source.get("file"), "topics": links[id_]})
     lines = ["# Generated legal source navigation", "", "[How to use this index](../README.md)", "",
              "Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.", "",
-             f"Sources: {len(sources)}. Passage ranges: {len(all_rows)}.", "", "## Extraction status", ""]
+             f"Sources: {len(sources)}. Passage ranges: {passage_count}.", "", "## Extraction status", ""]
     lines += [f"- {state}: {count}" for state, count in sorted(counts.items())]
     lines += ["", "## Regulatory topics", ""]
     for reg, (title, related) in topics.items():
@@ -690,13 +941,9 @@ def build(root=ROOT):
                 lines.append(f"| [{md(row['title'])}](sources/{row['id']}.md) | {row['status']} | {row['extraction']} | {row['passages']} |")
     files["README.md"] = "\n".join(lines) + "\n"
     files["sources.jsonl"] = "".join(jsonline(row) + "\n" for row in index)
-    for id_, rows in by_source.items():
-        if rows:
-            files[f"passages/{id_}.jsonl"] = "".join(
-                jsonline({k: v for k, v in row.items() if k not in PASSAGE_DROPPED}) + "\n" for row in rows)
-    files["coverage.json"] = json.dumps({"sources": len(sources), "passages": len(all_rows),
+    files["coverage.json"] = json.dumps({"sources": len(sources), "passages": passage_count,
                                          "extraction": dict(sorted(counts.items()))}, indent=2, sort_keys=True) + "\n"
-    print(f"Indexed {len(sources)} sources, {len(all_rows)} ranges: {dict(counts)}", file=sys.stderr)
+    print(f"Indexed {len(sources)} sources, {passage_count} ranges: {dict(counts)}", file=sys.stderr)
     return files
 
 
@@ -730,7 +977,9 @@ def search(root, query, source_id, limit):
         if source_id and source["id"] != source_id:
             continue
         blocks, _, _ = load_source(root, source)
-        for row in passages(source, blocks):
+        labels = rubric_block_labels(source["id"], blocks)
+        for canonical in passages(source, blocks):
+            row = navigation_row(canonical, labels)
             segment = blocks[row["firstBlock"] - 1:row["lastBlock"]]
             text = " ".join(block.text for block in segment)
             if all(term in (row["article"] + " " + row["paragraph"] + " " + text).casefold() for term in terms):
@@ -747,19 +996,34 @@ def search(root, query, source_id, limit):
         print("No matching extracted ranges; inspect original or broaden query.", file=sys.stderr)
 
 
-def show_passage(root, source_id, passage_id):
+def render_passages(root, source_id, passage_ids):
+    """Extract a source once, preserving the exact single-passage text and provenance."""
+    wanted = set(passage_ids)
+    if not wanted or len(wanted) != len(passage_ids) or len(wanted) > 50 or any(
+            not re.fullmatch(r"p-[a-f0-9]{24}", pid) for pid in wanted):
+        raise ValueError("expected 1 to 50 distinct passage IDs")
     for source in manifest(root):
         if source["id"] != source_id:
             continue
         blocks, _, _ = load_source(root, source)
-        for row in passages(source, blocks):
-            if row["id"] == passage_id:
-                print(jsonline(row))
-                for block in blocks[row["firstBlock"] - 1:row["lastBlock"]]:
-                    print(f"{block.where}: {block.text}")
-                return 0
-        raise ValueError("passage not found for this source version; regenerate the index")
+        found = {}
+        labels = rubric_block_labels(source_id, blocks)
+        for canonical in passages(source, blocks):
+            if canonical["id"] in wanted:
+                row = navigation_row(canonical, labels)
+                lines = [jsonline(row)]
+                lines.extend(f"{block.where}: {block.text}"
+                             for block in blocks[row["firstBlock"] - 1:row["lastBlock"]])
+                found[row["id"]] = "\n".join(lines) + "\n"
+        if wanted != found.keys():
+            raise ValueError("passage not found for this source version; regenerate the index")
+        return found
     raise ValueError("unknown source ID")
+
+
+def show_passage(root, source_id, passage_id):
+    sys.stdout.write(render_passages(root, source_id, [passage_id])[passage_id])
+    return 0
 
 
 def main():
@@ -769,11 +1033,22 @@ def main():
     modes.add_argument("--check", action="store_true")
     modes.add_argument("--search")
     modes.add_argument("--passage")
+    modes.add_argument("--passages", nargs="+", help="retrieve up to 50 ranges from one source")
     modes.add_argument("--prune-extractions", action="store_true",
                        help="delete cached extractions made by other extraction code")
     parser.add_argument("--source")
+    parser.add_argument("--output-dir", type=pathlib.Path, help="existing output directory for --passages")
     parser.add_argument("--limit", type=int, default=30)
     args = parser.parse_args()
+    if args.passages is not None:
+        if not args.source or args.output_dir is None or not args.output_dir.is_dir():
+            parser.error("--passages requires --source and an existing --output-dir")
+        # Validate all requested ranges before emitting any files.
+        for pid, text in render_passages(ROOT, args.source, args.passages).items():
+            (args.output_dir / (pid + ".txt")).write_bytes(text.encode("utf-8"))
+        return 0
+    if args.output_dir is not None:
+        parser.error("--output-dir requires --passages")
     if args.prune_extractions:
         print(f"removed {prune_extractions()} cached extraction(s) of other extraction code")
         return 0

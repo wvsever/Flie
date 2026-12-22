@@ -1,0 +1,508 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3e1bc29659a7c64f4ed4802a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-lr7-machinery-10"
+  },
+  "baseCommit": "428d3dfb431cd3dfb30352b24a25cee702f1438b",
+  "startedAt": "2026-12-17T20:42:00Z",
+  "completedAt": "2026-12-17T20:42:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-2d407c59-aae6-40b5-adbd-b93b14f71524",
+    "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd",
+    "lk-37c57e63-615c-4ddf-b4f3-781cc1b4e973",
+    "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+    "lk-74878828-cc8b-43f3-988a-12053678439c",
+    "lk-8f061057-abec-4aeb-bc1a-639a04b45b34",
+    "lk-bc2db08e-04b4-4c28-89a8-375814789df2",
+    "lk-d60406a4-c64d-4c73-88f4-f3a53eedc879",
+    "lk-db6083d0-4362-4c6c-8afe-5574611e55eb",
+    "lk-f0f33183-f05b-46c7-b708-009f76659a0f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2d407c59-aae6-40b5-adbd-b93b14f71524",
+      "inputSha256": "91131cb853e8654d900e4af4b76c55b8f4cad36b88a8f097198031223f2001f4",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to hoist and crane specification and procurement, with a design duty on the manufacturer.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3ad709470042de5f5b142d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e3e9852e8b16d78265f85ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 4.1.2.6(d) friction brake. The prohibition concerns lowering a load solely with the friction brake in normal operation. The function-based exception is expressly retained."
+    },
+    {
+      "propositionId": "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd",
+      "inputSha256": "cef51374a814f81c40daa568e3d48f95d99035941706c8c0c16f4cc888dd9020",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to lifting-accessory procurement and manufacturing; distinguish the separate directly load-bearing rope provision.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The source sets an adequate working coefficient, normally five, for metallic rope and end assemblies in the lifting-accessory context, and limits splices or loops to ends. The action and condition fail expressly to identify the lifting-accessory scope, which matters because 4.1.2.4 separately regulates directly load-bearing ropes and includes a specific splice exception.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb6494963134e48457d868aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3ad709470042de5f5b142d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 4.1.2.5(a) metallic lifting accessories. The source sets an adequate working coefficient, normally five, for metallic rope and end assemblies in the lifting-accessory context, and limits splices or loops to ends. The action and condition fail expressly to identify the lifting-accessory scope, which matters because 4.1.2.4 separately regulates directly load-bearing ropes and includes a specific splice exception."
+    },
+    {
+      "propositionId": "lk-37c57e63-615c-4ddf-b4f3-781cc1b4e973",
+      "inputSha256": "60e81d92da199f7ce9b7e67755b92ecc7f22c9f8d43813ed01042623b3325aaa",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to crane layout and procurement for overlapping working areas; site coordination is a separate operator duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb6494963134e48457d868aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3ad709470042de5f5b142d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 4.1.2.6(b) collision prevention. Fixed or rail-mounted machines with simultaneous movement and collision risk must be designed and constructed to permit fitting preventive systems. This is a capability requirement, not a categorical requirement that every machine comes fitted."
+    },
+    {
+      "propositionId": "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+      "inputSha256": "a7ce46825629310093070ea00386d82f6abdedbbdf7eecf1fec202d2f906bf00",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to person-lifting equipment specifications and operator training based on compliant equipment.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f35c1dd7ba5047ff85262872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d5eb110efd7488dd3ad4f43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 6.2 person-lifting controls. The hold-to-run rule and fully enclosed carrier exception are accurate. Preset automatic stopping may substitute only in the absence of the specified collision, falling and other raising/lowering risks. The preceding paragraph describes the movements covered."
+    },
+    {
+      "propositionId": "lk-74878828-cc8b-43f3-988a-12053678439c",
+      "inputSha256": "52736dccfd38add913059f750cf84c5657704e2538ef909a097de83479561161",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to equipment selection and checking signage on construction goods hoists.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4f513a48512a6b07adf031c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43e020f01514d9e143ea46b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b764e56f1e9ffee04e66bd25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 4.3.3 goods-only marking. The warning is required for goods-only lifting equipment with a carrier accessible to persons and must be clear, indelible and visible at every access location."
+    },
+    {
+      "propositionId": "lk-8f061057-abec-4aeb-bc1a-639a04b45b34",
+      "inputSha256": "113220e0164a1a82b27f3a4feb07c4c4e1021571b7447ccb9943d0fe698f24e5",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to construction lifting platforms exposed to falling materials.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f35c1dd7ba5047ff85262872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d5eb110efd7488dd3ad4f43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-099f6435f87df3156bc8e3cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 6.3.3 protective roof. The roof requirement is conditional on the risk of objects falling onto the carrier and endangering people. It is not universal for every person-lifting carrier."
+    },
+    {
+      "propositionId": "lk-bc2db08e-04b4-4c28-89a8-375814789df2",
+      "inputSha256": "2ad7f948d6668880e56e1fe6783db820bff2dac17344a1311c54ff32705b2767",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to manufacturer design verification and procurement of lifting equipment; not an in-service testing interval rule.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record combines distinguishable separately testable requirements.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bca7cd1444230586cce761ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb6494963134e48457d868aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 4.1.2.3 dynamic tests. The adequate dynamic test coefficient is normally 1.1; the source normally uses nominal speeds and requires the most unfavourable conditions for simultaneous movements. The general design and testing requirements are separately testable."
+    },
+    {
+      "propositionId": "lk-d60406a4-c64d-4c73-88f4-f3a53eedc879",
+      "inputSha256": "69817d93ea1150300fdd8fea4001dfecc772694c0d048f8813a0746308995fb6",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to construction hoists and other machinery serving fixed landings.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The substantive requirement is accurate, but the actor and action do not expressly limit the rule to lifting machinery serving fixed landings. The title alone identifies the scope.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3ad709470042de5f5b142d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e3e9852e8b16d78265f85ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 4.1.2.8.2 landing level difference. The substantive requirement is accurate, but the actor and action do not expressly limit the rule to lifting machinery serving fixed landings. The title alone identifies the scope."
+    },
+    {
+      "propositionId": "lk-db6083d0-4362-4c6c-8afe-5574611e55eb",
+      "inputSha256": "0719cb4808490807e98545a4d6ba0f6da7921c8d34ab931ba6deccd48af9645d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to procurement and manufacturer verification of person-lifting equipment.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record combines distinguishable separately testable requirements.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f35c1dd7ba5047ff85262872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d5eb110efd7488dd3ad4f43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 6.1.1 person lifting support. Component coefficients in 4.1.2.4 and 4.1.2.5 are normally doubled for person-lifting machinery, and the carrier suspension or support must secure acceptable overall safety and prevent falling. Separate design obligations are combined."
+    },
+    {
+      "propositionId": "lk-f0f33183-f05b-46c7-b708-009f76659a0f",
+      "inputSha256": "041eeee49bf96a0b7ec9793ea5ccec883e7f1ddf7a8233da492f2b024cae858b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to work-platform procurement and safety equipment compatibility; not a universal duty to use harnesses.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Where 1.5.15 measures are insufficient, suitable anchorage points must cover the permitted occupants and withstand attachment of personal fall protection equipment. Person-lifting carrier scope is supplied by the chapter and title rather than the actor or condition fields.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f35c1dd7ba5047ff85262872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d5eb110efd7488dd3ad4f43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 6.3.2 fall anchorage. Where 1.5.15 measures are insufficient, suitable anchorage points must cover the permitted occupants and withstand attachment of personal fall protection equipment. Person-lifting carrier scope is supplied by the chapter and title rather than the actor or condition fields."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 428d3dfb431cd3dfb30352b24a25cee702f1438b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 428d3dfb431cd3dfb30352b24a25cee702f1438b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.1
+    }
+  ],
+  "notes": "Independent multidimensional classification of ten restricted Machinery Regulation records. No remediation, promotion or acceptance vote; uniqueness remains unknown."
+}

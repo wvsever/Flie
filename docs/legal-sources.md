@@ -2902,3 +2902,147 @@ Original Dutch Official Journal documents from the Publications Office, hash-pin
 |---|---|---|---|---|---|---|
 | `eu-fgas-implementing-regulation-2024-2174` | [Commission Implementing Regulation (EU) 2024/2174, Dutch Official Journal original](https://publications.europa.eu/resource/cellar/8abd3b9d-698c-11ef-a8ba-01aa75ed71a1.0018.03/DOC_1) | fetch | LEGISLATION | VERIFIED | 44,377 | `082395c40e19c8d013f114793aeb8f3ad8697208d3c7436be928cc33200f425e` |
 | `eu-fgas-label-format-polish-correction-2025-1870` | [Commission Implementing Regulation (EU) 2025/1870, Dutch Official Journal original, Polish-language correction](https://publications.europa.eu/resource/cellar/437bad95-91cc-11f0-97c8-01aa75ed71a1.0018.03/DOC_1) | fetch | LEGISLATION | VERIFIED | 9,199 | `83fd19fd34125cfa5064e183f298b517beefbce692b55480a9a3307f7a89cc02` |
+
+## Reviewed heritage source copies of 16 December 2026
+
+Dutch official Justel texts and a dated Codex consolidation, not original Gazette manifestations. Reviewed against [acquisition artifact 16967931063](https://github.com/wvsever/Flie/actions/runs/49730031034/artifacts/16967931063). Only publisher script elements were removed from the HTML; independent screening confirmed all visible text and table counts unchanged. The enforcement annex is present as text and tables. Registry hashes bind the derived archive bytes; raw provenance is recorded separately below. Browser/manual acquisition mode prevents automatic comparison of transformed bytes with raw publisher HTML. Belgian official acts may be reused under article XI.172 § 2 of the Code of Economic Law. Source identity is not proof of legal force or closure of a finding; original publication remains a separate manifestation.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `flemish-heritage-subsidy-amendment-2026-04-03` | [Flemish Government decree of 3 April 2026 on heritage subsidies and premiums, Justel Dutch text, NUMAC 2026003125](https://www.ejustice.just.fgov.be/eli/besluit/2026/04/03/2026003125/justel) | browser | LEGISLATION | VERIFIED | 42,125 | `610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c` |
+| `flemish-heritage-enforcement-amendment-2025-12-12` | [Flemish Government decree of 12 December 2025 on heritage enforcement, Justel Dutch text including annex, NUMAC 2026000561](https://www.ejustice.just.fgov.be/eli/besluit/2025/12/12/2026000561/justel) | browser | LEGISLATION | VERIFIED | 67,863 | `5537621c31010708299b4f5cfd9116f2908b53b5da8838c0f1da9c711aba0947` |
+| `flemish-heritage-local-policy-amendment-2022-09-02` | [Flemish Government decree of 2 September 2022 on local heritage policy, Codex Dutch consolidation applicable 16 December 2026, NUMAC 2022033522](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037457) | browser | LEGISLATION | VERIFIED | 133,795 | `dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629` |
+
+Raw acquisition provenance:
+
+| Source | Raw bytes | Raw SHA-256 |
+|---|---|---|
+| `flemish-heritage-subsidy-amendment-2026-04-03` | 42,338 | `a0d67dc4c966480e011578d1424f35576f3207bdf8c430044507e5888333b194` |
+| `flemish-heritage-enforcement-amendment-2025-12-12` | 68,076 | `7331fa4ce25271a16281a0d7b50ed7c0e80d9260d8c866a6d521aeed001a4f22` |
+| `flemish-heritage-local-policy-amendment-2022-09-02` | 136,011 | `56269e5fc7cb5917733dd51d71c17bb4b9b8b5c6b5f486fd800e9031bcd150b7` |
+
+## Reviewed acquisition batch 2026-12-16 (run 49734368797)
+
+Original acquisition: [Actions run 49734368797](https://github.com/wvsever/Flie/actions/runs/49734368797). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2016206136-gazette-article` | [Act of 1 December 2016 amending the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2016206136](https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2016206136&pub_date=16-12-16) | browser | LEGISLATION | VERIFIED | 13936 | `e632d2cfbd8b39899dafeec53745db7511c4f6b7f51f6f155837ec44edc3abe7` |
+
+## Reviewed acquisition batch 2026-12-16 (run 49749341749)
+
+Original acquisition: [Actions run 49749341749](https://github.com/wvsever/Flie/actions/runs/49749341749). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `child-labour-royal-decree-1993-03-11` | [Royal decree of 11 March 1993 concerning child labour, NUMAC 1993012160, Dutch Justel consolidation through 15 June 1999](https://www.ejustice.just.fgov.be/eli/besluit/1993/03/11/1993012160/justel) | browser | LEGISLATION | VERIFIED | 25533 | `d871906d2a1ba310b6e4d5435ec215d09ec871615a75ddeb1e4473a3f0ea9677` |
+
+## Reviewed acquisition batch 2026-12-17 (run 50017701171)
+
+Original acquisition: [Actions run 50017701171](https://github.com/wvsever/Flie/actions/runs/50017701171). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2013207188-original` | [Royal decree of 21 December 2013 amending the royal decree of 27 December 2007, NUMAC 2013207188, original Dutch Gazette article](https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2013207188&pub_date=2013-12-27) | browser | LEGISLATION | VERIFIED | 15176 | `02860f46cbe74793811869e2c3fc920b84f9a88fabf200a127d4e98ed863a5f0` |
+
+## Reviewed acquisition batch 2026-12-18 (run 50250356739)
+
+Original acquisition: [Actions run 50250356739](https://github.com/wvsever/Flie/actions/runs/50250356739). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2017011332-gazette-article` | [Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUMAC 2017011332](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2017-03-30&numac=2017011332) | browser | LEGISLATION | VERIFIED | 38499 | `98bb75491d46686a4ac153401b55776aea3487e948832076565299d4c66747eb` |
+
+## Reviewed acquisition batch 2026-12-19 (run 49730031034)
+
+Original acquisition: [Actions run 49730031034](https://github.com/wvsever/Flie/actions/runs/49730031034). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `eu-32026d0284-nl-original` | [Commission Implementing Decision (EU) 2026/284 of 6 February 2026 amending Implementing Decision (EU) 2019/451 on harmonised construction product standards](https://publications.europa.eu/resource/celex/32026D0284?language=nld) | browser | LEGISLATION | VERIFIED | 31553 | `58a1400629e1ca3abc6810723423f2ba087e92ea81afaa36b9a27a6c0e1402da` |
+
+## Reviewed acquisition batch 2026-12-19 (run 49734368797)
+
+Original acquisition: [Actions run 49734368797](https://github.com/wvsever/Flie/actions/runs/49734368797). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `eu-32009l0104-nl-original` | [Directive 2009/104/EC of 16 September 2009 on minimum safety and health requirements for the use of work equipment by workers at work](https://publications.europa.eu/resource/celex/32009L0104?language=nld) | browser | LEGISLATION | VERIFIED | 136648 | `b571634c2ff88dcf03f54d2a62402c1bcb50c8d51e7ce9f459988962832d4215` |
+| `eu-32016r0425-nl-original` | [Regulation (EU) 2016/425 of 9 March 2016 on personal protective equipment and repealing Directive 89/686/EEC](https://publications.europa.eu/resource/celex/32016R0425?language=nld) | browser | LEGISLATION | VERIFIED | 363538 | `da39c267bec34067eb52e725b3ddfed81dbe851b1ab1c310dcbb9fdf52e1bc3c` |
+
+## Reviewed acquisition batch 2026-12-19 (run 49735197368)
+
+Original acquisition: [Actions run 49735197368](https://github.com/wvsever/Flie/actions/runs/49735197368). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `eu-32019d0451-nl-original` | [Commission Implementing Decision (EU) 2019/451 of 19 March 2019 on harmonised standards for construction products under Regulation (EU) No 305/2011](https://publications.europa.eu/resource/celex/32019D0451?language=nld) | browser | LEGISLATION | VERIFIED | 22870 | `c283b228bc3040abbc50b3c8f8269d20412968a8eb69b5b22f2edc37c8f9a2fd` |
+| `eu-32026r0557-nl-original` | [Commission Delegated Regulation (EU) 2026/557 of 16 March 2026 on fire-resistance performance classes of construction products](https://publications.europa.eu/resource/celex/32026R0557?language=nld) | browser | LEGISLATION | VERIFIED | 218465 | `6ac9fd02dab1885c2da2ac64a91aec4822830339298ca2d8425eac2d1aafac85` |
+
+## Reviewed acquisition batch 2026-12-19 (run 49736543261)
+
+Original acquisition: [Actions run 49736543261](https://github.com/wvsever/Flie/actions/runs/49736543261). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `eu-32026r1310-nl-original` | [Commission Delegated Regulation (EU) 2026/1310 of 11 June 2026 on assessment and verification systems for construction product families and categories](https://publications.europa.eu/resource/celex/32026R1310?language=nld) | browser | LEGISLATION | VERIFIED | 313139 | `6121206b7c4f1fd54e85a2e0cd5df52f8ca982db93411327803be3b24257585b` |
+| `eu-32026r0331-nl-original` | [Commission Delegated Regulation (EU) 2026/331 of 13 February 2026 on reaction-to-fire performance classes of construction products](https://publications.europa.eu/resource/celex/32026R0331?language=nld) | browser | LEGISLATION | VERIFIED | 101809 | `89f04c7bd63f08a323ebb94c4a30295d08ea84ce0254afa8f45616f064906a12` |
+
+## Reviewed acquisition batch 2026-12-19 (run 50471001352)
+
+Original acquisition: [Actions run 50471001352](https://github.com/wvsever/Flie/actions/runs/50471001352). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-1999012464-gazette-article` | [Royal decree of 31 May 1999 amending the royal decree of 11 March 1993 concerning child labour, NUMAC 1999012464](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=99-06-15&numac=1999012464) | browser | LEGISLATION | VERIFIED | 15510 | `a8ca7e7d5f3b61cb9565e0474a9b2ecad93b85a7b36dc4a9dade76a25666aa1b` |
+| `be-2023047706-gazette-article` | [Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficiency and environmentally friendly energy production, NUMAC 2023047706](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-12-07&numac=2023047706) | browser | LEGISLATION | VERIFIED | 49202 | `92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c` |
+
+## Reviewed acquisition batch 2026-12-19 (run 50473344189)
+
+Original acquisition: [Actions run 50473344189](https://github.com/wvsever/Flie/actions/runs/50473344189). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2006022715-gazette-article` | [Royal decree of 1 July 2006 implementing articles 9ter and 9quater of the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2006022715](https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2006022715&pub_date=06-07-28) | browser | LEGISLATION | VERIFIED | 15124 | `78029206da98d6a048430ac440906914c37f34206986cdae2afe8e8974aa96cc` |
+
+## Reviewed acquisition batch 2026-12-19 (run 50474023579)
+
+Original acquisition: [Actions run 50474023579](https://github.com/wvsever/Flie/actions/runs/50474023579). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2013206335-gazette-article` | [Act of 11 November 2013 introducing a new social and fiscal scheme for occasional workers in the hotel and catering sector, NUMAC 2013206335](https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2013206335&pub_date=13-11-27) | browser | LEGISLATION | VERIFIED | 16596 | `c92f2a83eb46a5680a969141b11dbe752558f0380f372ddcc1289e8142873ae4` |
+
+## Reviewed acquisition batch 2026-12-19 (run 50529905156)
+
+Original acquisition: [Actions run 50529905156](https://github.com/wvsever/Flie/actions/runs/50529905156). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2007022691-gazette-article` | [Royal decree of 30 April 2007 amending the Dimona decree of 5 November 2002, NUMAC 2007022691, Gazette 5 June 2007](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=07-06-05&numac=2007022691) | browser | LEGISLATION | VERIFIED | 69001 | `7ef48f31e353b84be9b0171d62dcca89b20927be777a311bfc132cbf9a56b160` |
+
+## Reviewed acquisition batch 2026-12-16 (run 49734368797)
+
+Original acquisition: [Actions run 49734368797](https://github.com/wvsever/Flie/actions/runs/49734368797). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `eu-32009l0148-nl-original` | [Directive 2009/148/EC of 30 November 2009 on protection of workers from exposure to asbestos at work, Dutch original Official Journal L 330, 16 December 2009, pp.28–36](https://publications.europa.eu/resource/celex/32009L0148?language=nld) | browser | LEGISLATION | VERIFIED | 128391 | `08605d8ed99a6d43320c50d11ae9c300ed84424e1c64e7dc0bd14944512c968e` |
+
+## Reviewed acquisition batch 2026-12-19 (run 50516995515)
+
+Original acquisition: [Actions run 50516995515](https://github.com/wvsever/Flie/actions/runs/50516995515). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03` | [Royal decree of 3 December 2026 making generally binding the PC 124 collective agreement of 19 March 2026 amending the Constructiv statutes (199672/CO/124), Belgian Official Gazette 18 December 2026, NUMAC 2026202652](https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&lg_txt=n&numac_search=2026202652&sum_date=2026-12-18) | browser | LEGISLATION | VERIFIED | 13328 | `908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719` |
+
+## Reviewed acquisition batch 2026-12-19 (run 50524271294)
+
+Original acquisition: [Actions run 50524271294](https://github.com/wvsever/Flie/actions/runs/50524271294). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `paid-sportsperson-employment-act-1978-02-24` | [Act of 24 February 1978 on employment contracts for paid sportspersons, NUMAC 1978022402](https://www.ejustice.just.fgov.be/eli/wet/1978/02/24/1978022402/justel) | browser | LEGISLATION | VERIFIED | 31557 | `f2cec07fe5d1f21e9d08e8c976f133281b7ab91ef02d0565d096cfc45614e995` |
+| `paid-sportsperson-minimum-age-royal-decree-2001-07-18` | [Royal decree of 18 July 2001 setting minimum age for paid sportsperson contracts in specified disciplines, NUMAC 2001012658](https://www.ejustice.just.fgov.be/eli/besluit/2001/07/18/2001012658/justel) | browser | LEGISLATION | VERIFIED | 16243 | `6e9fc6eae27ef79955c840c74da335263543900787b80429f1e16acba0c86b5a` |
+| `paid-sportsperson-minimum-age-amendment-royal-decree-2018-05-25` | [Royal decree of 25 May 2018 amending the minimum-age decree of 18 July 2001, NUMAC 2018202713](https://www.ejustice.just.fgov.be/eli/besluit/2018/05/25/2018202713/justel) | browser | LEGISLATION | VERIFIED | 13100 | `eaca4daaee715a09144472b4145b3db8357d821a22d0d479f2ff26204ab87e48` |

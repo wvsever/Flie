@@ -1,0 +1,475 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8995ff9a0f44cf5a32ab0f40",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-20261217-energy-a-new1"
+  },
+  "baseCommit": "6ec97da7694056dd28a1ae96dbdefae960e4ce58",
+  "startedAt": "2026-12-18T06:44:59Z",
+  "completedAt": "2026-12-18T06:50:52Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-1ce016eb-f9e2-4c6a-9f4b-5fa353ca4d1f",
+    "lk-1d5040a0-75a7-45dc-8baf-03506da2fc2a",
+    "lk-366ce029-c94c-4054-b823-5a69795ba29b",
+    "lk-46cb9031-ef48-4ef0-af83-9902bd516281",
+    "lk-506486a8-3757-4e2d-a33a-309684af5a0e",
+    "lk-93c0fb26-a348-4bd0-8dcb-26af2cac4681",
+    "lk-9972e52d-3d6c-4c75-9e44-4c104986450e",
+    "lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f",
+    "lk-bd252b4e-6cc3-48cf-a82d-d3a468f23d28",
+    "lk-e79327c9-8c70-4fe5-b5a3-4f1d4a3db3fd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ce016eb-f9e2-4c6a-9f4b-5fa353ca4d1f",
+      "inputSha256": "2202a82a4729dfb9aa7c90c3855c7f96dbb9ad65025b3c64c6c149da127bc0eb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The summary of the zone powers and recognition steps omits the corresponding application of Administrative Decree articles III.119-III.122 in paragraph 3. It cannot be used as a complete procedure.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSource": "Administrative Decree arts III.119-III.122 and actual zone recognition implementing rules",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording and deterministic quotation checks do not establish current legal force or application. No independently verified complete temporal chain was obtained.",
+          "missingSource": "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e369fce7f9dc173e60a4808b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14c6e3d9ff649aeca3c50e1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e8ad12db72c133fe4a08f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Administrative Decree arts III.119-III.122 and actual zone recognition implementing rules",
+        "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18"
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent reassessment of the archived statutory text and target article context. No PASS or retrieval promotion; unresolved implementing and temporal evidence requires further review."
+    },
+    {
+      "propositionId": "lk-1d5040a0-75a7-45dc-8baf-03506da2fc2a",
+      "inputSha256": "f39ea33e75408665f64b529378010e8ad4e50d506e94c246e6d304ecc6d60412",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The three compensation triggers and user-caused term overrun exception match paragraph 1. Article 4.1.17/9 paragraph 1 also addresses compensation when the regulator finds flexible-connection conditions unmet. Calculation rules and cooperation under 4.1.6 para 1 point 19 are not established.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "missingSource": "Regulator compensation methodology, technical regulations and article 4.1.6 para 1 point 19",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording and deterministic quotation checks do not establish current legal force or application. No independently verified complete temporal chain was obtained.",
+          "missingSource": "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ce77bc5216ff563c042c3d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6c423e4ce3d4ce95882908",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulator compensation methodology, technical regulations and article 4.1.6 para 1 point 19",
+        "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18"
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent reassessment of the archived statutory text and target article context. No PASS or retrieval promotion; unresolved implementing and temporal evidence requires further review."
+    },
+    {
+      "propositionId": "lk-366ce029-c94c-4054-b823-5a69795ba29b",
+      "inputSha256": "14138cf67e76c2d744cb901233288f6d57c0782a88e456d646bfd2c0246049c0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The free comparison and strict annual consumption thresholds match the first sentence. Market coverage, current-contract comparison, and data-processing constraints are separate parts of the instrument; no actual savings or unrestricted data use follows.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Current consolidated article 4.4.3 and operational comparison methodology",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording and deterministic quotation checks do not establish current legal force or application. No independently verified complete temporal chain was obtained.",
+          "missingSource": "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-278911e944d21fbaf2cf93db",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current consolidated article 4.4.3 and operational comparison methodology",
+        "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18"
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent reassessment of the archived statutory text and target article context. No PASS or retrieval promotion; unresolved implementing and temporal evidence requires further review."
+    },
+    {
+      "propositionId": "lk-46cb9031-ef48-4ef0-af83-9902bd516281",
+      "inputSha256": "c61de53ec3a618c87751b474195755fbbbb0d357e82479274dfb3d3d06997b8a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Paragraph 4 limits eligible installations to remote-controlled production/storage or type B or higher production/storage, and remote-controlled consumption. The proposition lists congestion, planned investment and application but omits these additional installation conditions. Paragraph 2 also requires a network study.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "missingSource": "Applicable technical regulations and EU Regulation 2016/631 type classification; approved congestion methodology",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording and deterministic quotation checks do not establish current legal force or application. No independently verified complete temporal chain was obtained.",
+          "missingSource": "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f6c423e4ce3d4ce95882908",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f2f64011f6ba4fb17a2a2a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable technical regulations and EU Regulation 2016/631 type classification; approved congestion methodology",
+        "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18"
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent reassessment of the archived statutory text and target article context. No PASS or retrieval promotion; unresolved implementing and temporal evidence requires further review."
+    },
+    {
+      "propositionId": "lk-506486a8-3757-4e2d-a33a-309684af5a0e",
+      "inputSha256": "b481a48e4892a3baf19f5db25f6b0f75d04509ce7ccef6d6bfd447e04ff83760",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The offer and economic-efficiency exception match the cited text. The same article requires immediate full communication of a reasoned refusal, reference to the regulator and a two-month appeal window. Those are distinct obligations, not implied by the offer rule.",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Applicable technical regulations for reasoned refusal and current appeal rules",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording and deterministic quotation checks do not establish current legal force or application. No independently verified complete temporal chain was obtained.",
+          "missingSource": "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a93c19e2a925878ee5db97d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Applicable technical regulations for reasoned refusal and current appeal rules",
+        "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18"
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent reassessment of the archived statutory text and target article context. No PASS or retrieval promotion; unresolved implementing and temporal evidence requires further review."
+    },
+    {
+      "propositionId": "lk-93c0fb26-a348-4bd0-8dcb-26af2cac4681",
+      "inputSha256": "ef14e7359ce2ad3977789729dd3b1c4d5f59ae9abb66ca47dbd7e9bd72a7c06d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Paragraphs 1-2 make exam/training fees contingent on government action and specify delegated tariff and collection rules. Paragraph 3 says the fee is jointly and severally owed; the proposition omits that qualification and relegates the fee trigger to a limitation.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Actual fee-setting and payment instruments for the relevant exam or training",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording and deterministic quotation checks do not establish current legal force or application. No independently verified complete temporal chain was obtained.",
+          "missingSource": "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d75801e13e1667bd954725a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83fd66b81172fddba6f832a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual fee-setting and payment instruments for the relevant exam or training",
+        "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18"
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent reassessment of the archived statutory text and target article context. No PASS or retrieval promotion; unresolved implementing and temporal evidence requires further review."
+    },
+    {
+      "propositionId": "lk-9972e52d-3d6c-4c75-9e44-4c104986450e",
+      "inputSha256": "ad04bd56961a7f89391b604e250754a3c9d7fdd322cb7963850112bcfd939a97",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Paragraph 4 is an enabling power only. Paragraphs 1-3 distinguish new or substantially renovated buildings with more than ten spaces and existing non-residential buildings with more than twenty spaces, with delegated exceptions and responsible actors. No technical duty can be derived from paragraph 4 alone.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Current Energiebesluit charging requirements, exceptions, responsible actors and electrical installation regulations",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording and deterministic quotation checks do not establish current legal force or application. No independently verified complete temporal chain was obtained.",
+          "missingSource": "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ece2138c7fba1978dc5c6c4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11c1666eff56d1bbe1a20e1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Energiebesluit charging requirements, exceptions, responsible actors and electrical installation regulations",
+        "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18"
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent reassessment of the archived statutory text and target article context. No PASS or retrieval promotion; unresolved implementing and temporal evidence requires further review."
+    },
+    {
+      "propositionId": "lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f",
+      "inputSha256": "1a844401deabc136d69dd980fb6b22deceb37fcd720f86bdc1d4d73fa13989d9",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Section 1 prohibits private distribution networks in principle; section 2 permits only subordinate inherent distribution in specified service contexts and vehicle charging points. Consent to cross the public domain cannot legalise a network outside those classes. The 90-day extension requires difficulty completing assessment in time and reasons.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "missingSource": "Articles 4.1.27 and 4.1.28 crossing procedures; current implementing provisions and network classification",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording and deterministic quotation checks do not establish current legal force or application. No independently verified complete temporal chain was obtained.",
+          "missingSource": "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73c4159b553688da0b29791b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-676f6c7ad2801aa2cc389340",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Articles 4.1.27 and 4.1.28 crossing procedures; current implementing provisions and network classification",
+        "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18"
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent reassessment of the archived statutory text and target article context. No PASS or retrieval promotion; unresolved implementing and temporal evidence requires further review."
+    },
+    {
+      "propositionId": "lk-bd252b4e-6cc3-48cf-a82d-d3a468f23d28",
+      "inputSha256": "ebff2579fe37c677447ae0818f4d46395b59407f3e4b3ae61e80ad2466891f8d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The reporting and contract-term logic follows paragraph 3; however the standard term is set by the regulator by network type after consultation. Reporting is on the operator website and to the regulator, not generic contractor reporting. Actual standard terms remain unverified.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSource": "Regulator standard execution periods, technical regulations and reporting rules under 4.1.17/13",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording and deterministic quotation checks do not establish current legal force or application. No independently verified complete temporal chain was obtained.",
+          "missingSource": "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e89882f12a1f4b0863ba611",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulator standard execution periods, technical regulations and reporting rules under 4.1.17/13",
+        "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18"
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent reassessment of the archived statutory text and target article context. No PASS or retrieval promotion; unresolved implementing and temporal evidence requires further review."
+    },
+    {
+      "propositionId": "lk-e79327c9-8c70-4fe5-b5a3-4f1d4a3db3fd",
+      "inputSha256": "1c557e85990f35652eb6a18074247dd288e4db5436572983d0f2cd38ad0ccdac",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The provision says government may set training and instructor requirements, but uses mandatory wording for designation of the supervisory body ('wijst ... aan'). The summary groups the appointment under 'May set'. Article 10.1.5 limits the contractor category to specified renewable and efficiency systems.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Implementing recognition and training rules; current certification scope and EU successor legislation",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording and deterministic quotation checks do not establish current legal force or application. No independently verified complete temporal chain was obtained.",
+          "missingSource": "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6744c877c597dc6bc96f64bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0446014140a71b8450e00f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing recognition and training rules; current certification scope and EU successor legislation",
+        "Authentic publication, provision-specific commencement, amendments, transitional measures and repeal coverage as of 2026-12-18"
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent reassessment of the archived statutory text and target article context. No PASS or retrieval promotion; unresolved implementing and temporal evidence requires further review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 6ec97da7694056dd28a1ae96dbdefae960e4ce58",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 6ec97da7694056dd28a1ae96dbdefae960e4ce58",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.5
+    }
+  ],
+  "notes": "LR7-C second independent semantic review of previously classified P2 energy records. Restricted status retained. Specific context defects and unresolved temporal applicability separated."
+}

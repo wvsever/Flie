@@ -1,0 +1,836 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-25f4f3120d1710c9d78de71b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-eu1151-b"
+  },
+  "baseCommit": "067f3f23d36323452820746a1f7c5063b7d03034",
+  "startedAt": "2026-12-18T05:03:51Z",
+  "completedAt": "2026-12-18T06:23:37.528Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+    }
+  ],
+  "assigned": [
+    "lk-46c1ed85-1f24-4d86-bc77-8a3956b40002",
+    "lk-46c1ed85-1f24-4d86-bc77-8a3956b40003",
+    "lk-46c1ed85-1f24-4d86-bc77-8a3956b40005",
+    "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8342",
+    "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8343",
+    "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8345",
+    "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad000d",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000b",
+    "lk-b19c3a84-527e-4e31-bf65-1408eac20006",
+    "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba01",
+    "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba07",
+    "lk-f7e41d42-2891-4f4e-9fd0-392c25a6d945"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-46c1ed85-1f24-4d86-bc77-8a3956b40002",
+      "inputSha256": "8a7738c1831d30f2d7ba9c939635b4235cc05658046193846f2f7a6c3340b34e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Replacement device manufacturer is not an ordinary construction company merely purchasing and operating a vehicle. Annex XIII 5.1 requires clear indelible manufacturer name or trademark plus approved vehicles/build years, OBD suitability where appropriate and installation instructions where necessary. Article 10(2) exempts specified original replacement devices subject to 2.1 and 2.2. The proposition omits these material scope conditions and does not enumerate accompanying information.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "missingSource": "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read.",
+          "explanation": "The archived wording supports a bounded semantic review; legal force at the review date remains unverified.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex XIII 5.1 requires clear indelible manufacturer name or trademark plus approved vehicles/build years, OBD suitability where appropriate and installation instructions where necessary. Article 10(2) exempts specified original replacement devices subject to 2.1 and 2.2. The proposition omits these material scope conditions and does not enumerate accompanying information.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Physical marking and accompanying documentation are independently assessable duties.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa4165b2efbf98f938330f16",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-a9efea54666956fb8c6b9209",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex XIII 5.1 requires clear indelible manufacturer name or trademark plus approved vehicles/build years, OBD suitability where appropriate and installation instructions where necessary. Article 10(2) exempts specified original replacement devices subject to 2.1 and 2.2. The proposition omits these material scope conditions and does not enumerate accompanying information."
+        },
+        {
+          "passageId": "p-1f59aca1c21bd0362cb4be44",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-3f69d238df85eeb07a2f6540",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Related provision read in the archived B-1 or B-2 bundle."
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "attestation": {
+        "propositionSha256": "8a7738c1831d30f2d7ba9c939635b4235cc05658046193846f2f7a6c3340b34e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Independent bounded classification; formal rejection and restricted retrieval retained. Not an acceptance vote."
+    },
+    {
+      "propositionId": "lk-46c1ed85-1f24-4d86-bc77-8a3956b40003",
+      "inputSha256": "bd2cca2b7aa9a6aaea864f0090ba1b5ab53465a4f00d35942b6e78e32ea7816d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Approved replacement device manufacturer is not an ordinary construction company merely purchasing and operating a vehicle. Annex XIII 3.1 applies to each device conforming to a type approved under this regulation as a separate technical unit. Distinguish original replacement parts under Article 10(2), UN R103 approval route and additional mark specifications in 3.2–3.3.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "missingSource": "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read.",
+          "explanation": "The archived wording supports a bounded semantic review; legal force at the review date remains unverified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0b211edf11ac3b553b17b7f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-12c1295802d9e16563f55d60",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex XIII 3.1 applies to each device conforming to a type approved under this regulation as a separate technical unit. Distinguish original replacement parts under Article 10(2), UN R103 approval route and additional mark specifications in 3.2–3.3."
+        },
+        {
+          "passageId": "p-fa4165b2efbf98f938330f16",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-3f69d238df85eeb07a2f6540",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Related provision read in the archived B-1 or B-2 bundle."
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "attestation": {
+        "propositionSha256": "bd2cca2b7aa9a6aaea864f0090ba1b5ab53465a4f00d35942b6e78e32ea7816d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Independent bounded classification; formal rejection and restricted retrieval retained. Not an acceptance vote."
+    },
+    {
+      "propositionId": "lk-46c1ed85-1f24-4d86-bc77-8a3956b40005",
+      "inputSha256": "18b2ea4e5e98d96a2a3aa4062af1229c7de0773eaea1bf94c6136ea8f898942e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Replacement device technical service is not an ordinary construction company merely purchasing and operating a vehicle. Annex XIII 4.1.1 substitutes the original vehicle's type 1/I test and cycle for the R103 point 5 reference. Further modifications are in 4.1.2–4.1.4 and special regenerating systems in 4.4. Full R103 text not inspected.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "missingSource": "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read.",
+          "explanation": "The archived wording supports a bounded semantic review; legal force at the review date remains unverified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12c1295802d9e16563f55d60",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-fa4165b2efbf98f938330f16",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex XIII 4.1.1 substitutes the original vehicle's type 1/I test and cycle for the R103 point 5 reference. Further modifications are in 4.1.2–4.1.4 and special regenerating systems in 4.4. Full R103 text not inspected."
+        },
+        {
+          "passageId": "p-a9efea54666956fb8c6b9209",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-3f69d238df85eeb07a2f6540",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Related provision read in the archived B-1 or B-2 bundle."
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "attestation": {
+        "propositionSha256": "18b2ea4e5e98d96a2a3aa4062af1229c7de0773eaea1bf94c6136ea8f898942e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Independent bounded classification; formal rejection and restricted retrieval retained. Not an acceptance vote."
+    },
+    {
+      "propositionId": "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8342",
+      "inputSha256": "e6c3475b8f3b16b87ef09fd0a35a3ef5cb0edd2b815db08bb8741abf9e7703d2",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "Technical service preparing type-approval reports is not an ordinary construction company merely purchasing and operating a vehicle. Annex I Appendix 8a parts I and II general remarks distinguish multiple options (describe tested one) from a single option (reference to the information document sufficient). Both cited templates support this bounded condition.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read.",
+          "explanation": "The archived wording supports a bounded semantic review; legal force at the review date remains unverified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ecacf187ba40b36a813c298",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-b0dfb30d597ed2def3fa9fbf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex I Appendix 8a parts I and II general remarks distinguish multiple options (describe tested one) from a single option (reference to the information document sufficient). Both cited templates support this bounded condition."
+        },
+        {
+          "passageId": "p-1cad9706eec7812a3f26a89c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-72b5efb23301471bd532f176",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-eeee30275c66b2ac3ba922a6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex I Appendix 8a parts I and II general remarks distinguish multiple options (describe tested one) from a single option (reference to the information document sufficient). Both cited templates support this bounded condition."
+        },
+        {
+          "passageId": "p-72789ebf7f6d6b6af46eb522",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "attestation": {
+        "propositionSha256": "e6c3475b8f3b16b87ef09fd0a35a3ef5cb0edd2b815db08bb8741abf9e7703d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Independent bounded classification; formal rejection and restricted retrieval retained. Not an acceptance vote."
+    },
+    {
+      "propositionId": "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8343",
+      "inputSha256": "12846551bdc5028d676f7f3e3a4f938bd0a4954d1932c8638deb8fbf67d6d0db",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "OVC-HEV type 1 test operator and report preparer is not an ordinary construction company merely purchasing and operating a vehicle. Annex I Appendix 8a 2.1.1.1.2 requires pollutant limits and repeated reporting per driven discharge cycle; distinct single-cycle values and UF-weighted results occur in the following table and section. Compliance and documentation are separate requirements.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "missingSource": "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read.",
+          "explanation": "The archived wording supports a bounded semantic review; legal force at the review date remains unverified.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex I Appendix 8a 2.1.1.1.2 requires pollutant limits and repeated reporting per driven discharge cycle; distinct single-cycle values and UF-weighted results occur in the following table and section. Compliance and documentation are separate requirements.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf423d76f2131efb04ad4cc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-3d51f593dd1b5a4102b9b4db",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex I Appendix 8a 2.1.1.1.2 requires pollutant limits and repeated reporting per driven discharge cycle; distinct single-cycle values and UF-weighted results occur in the following table and section. Compliance and documentation are separate requirements."
+        },
+        {
+          "passageId": "p-f944e0ea37a41004c05b92f0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "attestation": {
+        "propositionSha256": "12846551bdc5028d676f7f3e3a4f938bd0a4954d1932c8638deb8fbf67d6d0db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Independent bounded classification; formal rejection and restricted retrieval retained. Not an acceptance vote."
+    },
+    {
+      "propositionId": "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8345",
+      "inputSha256": "0bf01a86eb58823c4ef5f6b22da138a6f239794810b02f46e334ddce2fe9eca9",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical service calculating driving trace indices is not an ordinary construction company merely purchasing and operating a vehicle. Annex I Appendix 8a refers to SAE J2951 January 2014 for the specified indices in the context of manual-transmission vehicles unable to follow the cycle trace. The extracted list is incomplete and the proposition does not state the manual-transmission trigger.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "missingSource": "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read.",
+          "explanation": "The archived wording supports a bounded semantic review; legal force at the review date remains unverified.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex I Appendix 8a refers to SAE J2951 January 2014 for the specified indices in the context of manual-transmission vehicles unable to follow the cycle trace. The extracted list is incomplete and the proposition does not state the manual-transmission trigger.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20915e3f58815d8f3a3a59ff",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-5d84b14018726974727056ea",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex I Appendix 8a refers to SAE J2951 January 2014 for the specified indices in the context of manual-transmission vehicles unable to follow the cycle trace. The extracted list is incomplete and the proposition does not state the manual-transmission trigger."
+        },
+        {
+          "passageId": "p-d33a2d1577ab57a502b27b7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "attestation": {
+        "propositionSha256": "0bf01a86eb58823c4ef5f6b22da138a6f239794810b02f46e334ddce2fe9eca9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Independent bounded classification; formal rejection and restricted retrieval retained. Not an acceptance vote."
+    },
+    {
+      "propositionId": "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad000d",
+      "inputSha256": "e7680cf5cdcfab6fa323096b1830adf8db839dbd1cff7c3c2e0fa65890d6039b",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Type 6 emissions test operator is not an ordinary construction company merely purchasing and operating a vehicle. Annex IX reference fuel specifications footnote 6 requires reporting the actual sulfur content of the fuel used in the Type 6 test. It is not a generic fuel sulfur reporting obligation for fleet users; confirm the relevant fuel table and test applicability.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "missingSource": "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read.",
+          "explanation": "The archived wording supports a bounded semantic review; legal force at the review date remains unverified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-721c61f10f04061532be309f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-7a41e03bff20a09e3858bce4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex IX reference fuel specifications footnote 6 requires reporting the actual sulfur content of the fuel used in the Type 6 test. It is not a generic fuel sulfur reporting obligation for fleet users; confirm the relevant fuel table and test applicability."
+        },
+        {
+          "passageId": "p-d67ce2801de01785698e3176",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "attestation": {
+        "propositionSha256": "e7680cf5cdcfab6fa323096b1830adf8db839dbd1cff7c3c2e0fa65890d6039b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Independent bounded classification; formal rejection and restricted retrieval retained. Not an acceptance vote."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000b",
+      "inputSha256": "c74ad5ab6c02af0484a6fa6b9ff0e5b08342f36f81076d93890fa60bac88a092",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "RDE data evaluator is not an ordinary construction company merely purchasing and operating a vehicle. Annex IIIA Appendix 7 point 8 requires use of negative instantaneous gaseous mass emissions in further evaluation where applicable; point 5.4 also prohibits correcting negative instantaneous results. This concerns data evaluation, not a negative final emissions limit. The record does not resolve the where-applicable qualification.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "missingSource": "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read.",
+          "explanation": "The archived wording supports a bounded semantic review; legal force at the review date remains unverified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b5cc34b9e3b711f22560ab59",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-cdc7147672ded02131be51bd",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex IIIA Appendix 7 point 8 requires use of negative instantaneous gaseous mass emissions in further evaluation where applicable; point 5.4 also prohibits correcting negative instantaneous results. This concerns data evaluation, not a negative final emissions limit. The record does not resolve the where-applicable qualification."
+        },
+        {
+          "passageId": "p-20eca37a657d694a0a3b8983",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-162f7435aa26d49ec978acbe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Related provision read in the archived B-1 or B-2 bundle."
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "attestation": {
+        "propositionSha256": "c74ad5ab6c02af0484a6fa6b9ff0e5b08342f36f81076d93890fa60bac88a092",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Independent bounded classification; formal rejection and restricted retrieval retained. Not an acceptance vote."
+    },
+    {
+      "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20006",
+      "inputSha256": "fa37385d289279f14653098b7d98f41fb58e2ef53e5e052e44a9bb054832fbd8",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "RDE elevation data evaluator is not an ordinary construction company merely purchasing and operating a vehicle. Annex IIIA Appendix 10 point 4.1 prescribes a two-stage method: altitude correction then elevation gain. Points 3 and 4.2 specify GNSS, 1 Hz speed and elapsed time, map check within 40 m; 4.3.1 starts one-metre interpolation. The record is a high-level method, not sufficient for implementation.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "missingSource": "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read.",
+          "explanation": "The archived wording supports a bounded semantic review; legal force at the review date remains unverified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d77c078929f11a0a086645a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-6f739fd99cb977094a291c37",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex IIIA Appendix 10 point 4.1 prescribes a two-stage method: altitude correction then elevation gain. Points 3 and 4.2 specify GNSS, 1 Hz speed and elapsed time, map check within 40 m; 4.3.1 starts one-metre interpolation. The record is a high-level method, not sufficient for implementation."
+        },
+        {
+          "passageId": "p-0f13dbcb148a3ed0cd7b802f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "attestation": {
+        "propositionSha256": "fa37385d289279f14653098b7d98f41fb58e2ef53e5e052e44a9bb054832fbd8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Independent bounded classification; formal rejection and restricted retrieval retained. Not an acceptance vote."
+    },
+    {
+      "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba01",
+      "inputSha256": "b2b471b637676b9f3f029564d11639cec44d3a18df7db2174010531372b49537",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "PEMS test operator is not an ordinary construction company merely purchasing and operating a vehicle. Annex IIIA 2.6.2 defines a warm-start trip as no 5.3.2 preconditioning and coolant temperature strictly above 70 C. Oil may substitute only when coolant cannot be measured, at manufacturer request and approval-authority consent. The action compresses the request condition and turns a definition into imperative wording.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "missingSource": "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read.",
+          "explanation": "The archived wording supports a bounded semantic review; legal force at the review date remains unverified.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex IIIA 2.6.2 defines a warm-start trip as no 5.3.2 preconditioning and coolant temperature strictly above 70 C. Oil may substitute only when coolant cannot be measured, at manufacturer request and approval-authority consent. The action compresses the request condition and turns a definition into imperative wording.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72f7d3a37f53e90162d34a75",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-277c3a2a972ad1e8480da581",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex IIIA 2.6.2 defines a warm-start trip as no 5.3.2 preconditioning and coolant temperature strictly above 70 C. Oil may substitute only when coolant cannot be measured, at manufacturer request and approval-authority consent. The action compresses the request condition and turns a definition into imperative wording."
+        },
+        {
+          "passageId": "p-9f970190d49df625b4eed39b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-478c6cded2971035ffef104b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Related provision read in the archived B-1 or B-2 bundle."
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "attestation": {
+        "propositionSha256": "b2b471b637676b9f3f029564d11639cec44d3a18df7db2174010531372b49537",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Independent bounded classification; formal rejection and restricted retrieval retained. Not an acceptance vote."
+    },
+    {
+      "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba07",
+      "inputSha256": "57f563f490f5d37cb1baabe9023ec0ba53a0867a364fd12e247abd7888e1fe9d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Type 1 test operator is not an ordinary construction company merely purchasing and operating a vehicle. Annex XXI points 2.1 and 3 refer to UN R154, with EU exceptions. Point 2.2 replaces the R154 limits with Regulation 715/2007 Annex I table 2 limits. The proposition correctly signals modifications but does not specify their content; it is not a complete testing rule.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read.",
+          "explanation": "The archived wording supports a bounded semantic review; legal force at the review date remains unverified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5d1ab803b3499661b95c90ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-9881aa60b01e719ecb956658",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex XXI points 2.1 and 3 refer to UN R154, with EU exceptions. Point 2.2 replaces the R154 limits with Regulation 715/2007 Annex I table 2 limits. The proposition correctly signals modifications but does not specify their content; it is not a complete testing rule."
+        },
+        {
+          "passageId": "p-c8620a82e44c59377bcf7792",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "attestation": {
+        "propositionSha256": "57f563f490f5d37cb1baabe9023ec0ba53a0867a364fd12e247abd7888e1fe9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Independent bounded classification; formal rejection and restricted retrieval retained. Not an acceptance vote."
+    },
+    {
+      "propositionId": "lk-f7e41d42-2891-4f4e-9fd0-392c25a6d945",
+      "inputSha256": "d6ef0e3f19b3f949d02594049e3a8c4566393914d1bfbeeaba400c4413d79ebb",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Replacement device type-approval applicant manufacturer is not an ordinary construction company merely purchasing and operating a vehicle. Article 11(2)(b) and (c) require one sample plus an extra OBD case sample to the technical service; point (a) separately requires test vehicles. Article 11(4) requires legible indelible marking and (5) requires deterioration of the extra sample; the record is limited to sample count, not the entire application.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read.",
+          "explanation": "The archived wording supports a bounded semantic review; legal force at the review date remains unverified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f69d238df85eeb07a2f6540",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        },
+        {
+          "passageId": "p-6b0efce2b2228232c68d7320",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Article 11(2)(b) and (c) require one sample plus an extra OBD case sample to the technical service; point (a) separately requires test vehicles. Article 11(4) requires legible indelible marking and (5) requires deterioration of the extra sample; the record is limited to sample count, not the entire application."
+        },
+        {
+          "passageId": "p-248da7b94271d7f4355d0590",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring archived provision inspected."
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific authentic amendment chain, vehicle-category application and transition verification (EU 2026/1791; EU 2024/1257), and full referenced technical standards where applicable. Full context bundle and budget omissions not exhaustively read."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "attestation": {
+        "propositionSha256": "d6ef0e3f19b3f949d02594049e3a8c4566393914d1bfbeeaba400c4413d79ebb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Independent bounded classification; formal rejection and restricted retrieval retained. Not an acceptance vote."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 067f3f23d36323452820746a1f7c5063b7d03034",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 067f3f23d36323452820746a1f7c5063b7d03034",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.5
+    }
+  ],
+  "notes": "Independent LR7 classification of rejected propositions. Evidence from archived blind bundle; full legal force and omitted context unresolved. No changes to propositions or retrieval eligibility."
+}

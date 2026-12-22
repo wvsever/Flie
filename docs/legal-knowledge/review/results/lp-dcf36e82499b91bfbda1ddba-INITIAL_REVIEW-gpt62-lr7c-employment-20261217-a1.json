@@ -1,0 +1,458 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dcf36e82499b91bfbda1ddba",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-employment-20261217-a1"
+  },
+  "baseCommit": "420d6840b5cee2d2f263b84964037e1c9d5747ca",
+  "startedAt": "2026-12-18T06:36:52Z",
+  "completedAt": "2026-12-18T06:54:39Z",
+  "assigned": [
+    "lk-7a2e9f4b-a6c2-48f1-9bd3-d1e7a3b20006",
+    "lk-7c9a1e2b-e31c-46a9-8db7-d31a6f2c0004",
+    "lk-a6b1f8d2-e31c-46a9-8db7-d31a6f2c0003",
+    "lk-a9c2e7b1-a71c-4bd3-9e82-c8d2a7f10003",
+    "lk-be7a1d23-a71c-4bd3-9e82-c8d2a7f10000",
+    "lk-c8e21a9d-a71c-4bd3-9e82-c8d2a7f10001",
+    "lk-d7b1f3a8-a71c-4bd3-9e82-c8d2a7f10002"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7a2e9f4b-a6c2-48f1-9bd3-d1e7a3b20006",
+      "inputSha256": "14862c1fcfb5f820206e2ea92d9c5fb3f4e893cb3f5c0f692fbfd7b2cf63322c",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Institutional report, not a construction employer or fleet obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Verified status of the 2025 report and any subsequent legislative amendment; no report delivery inferred.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 9a."
+        },
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived text and surrounding provisions for Article 9a."
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 9a."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "LR7-C independent, non-blind reassessment. Article 9a supports the Commission report, its 31 December 2025 deadline, driving/rest-time focus, submission to Parliament and Council and conditional proposal. The deadline is past; neither delivery nor repeal follows from it. No operator duty is imposed; distinguish the completed/pending institutional task from obligations in Article 10. LR7-D: Retain historical/institutional context; no immediate construction remediation. Temporal validity remains unknown. No formal decision or retrieval change."
+    },
+    {
+      "propositionId": "lk-7c9a1e2b-e31c-46a9-8db7-d31a6f2c0004",
+      "inputSha256": "5dd5ab35a4c2ac34e25289fafc12e0dbac2bceb900a9b7075e09020ca5148b12",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The bare Article 16(1) cross-reference omits the national/international service alternatives and the 50 km/100 km limits. A normal goods vehicle is a negative scenario.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Paragraph 3(c)-(d) includes driver-request extract and inspection production/handover. These are separate obligations, not implied by retention.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Updating, signing and retention have independently amendable triggers; consider separate records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Conditional only for qualifying regular passenger operators; not ordinary construction goods transport or site attendance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Full current consolidated amendment chain and Belgian service/recording-equipment applicability, including Regulation 165/2014; historical reference to 3821/85 is not a current standalone equipment test.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f4f37bb7faea5ce62cab6e5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 16(1),(3)."
+        },
+        {
+          "passageId": "p-6e49e9dbf11c0907d1d2c350",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived text and surrounding provisions for Article 16(1),(3)."
+        },
+        {
+          "passageId": "p-b222749add35cc6ae70cc729",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 16(1),(3)."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "LR7-C independent, non-blind reassessment. Article 16(3)(a)-(c) supports the control day plus prior 56 days, updates at most monthly, signature and one-year retention. 2020/1054 made the 56-day wording applicable 31 December 2024. Condition cross-ref is not self-contained: no qualifying recording equipment, national regular service or international regular service whose endpoints are within 50 km as the crow flies of a Member State border and route <=100 km. Paragraph 3(c)-(d) also covers extracts on driver request and production/handover on official request. LR7-D: Potential future passenger-transport remediation: specify scope and split independently amendable retention, update and production duties; defer ordinary construction use. Temporal validity remains unknown. No formal decision or retrieval change."
+    },
+    {
+      "propositionId": "lk-a6b1f8d2-e31c-46a9-8db7-d31a6f2c0003",
+      "inputSha256": "9e44a3006f774ea34492c04a631c48cc7b0e58c6a4f3c969e6961a316e121af4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The service and recording-apparatus predicates are not stated, so an ordinary construction employer or a nonqualifying international route could be wrongly selected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Driver's obligation to carry an extract and timetable is a distinct actor and should be linked or separately covered, not silently included in undertaking duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Qualifying passenger-service undertaking, not every employer recording working time; separate driver carry duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Full current amendment chain and applicable national rules/recording-equipment legal references for actual regular services.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f4f37bb7faea5ce62cab6e5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 16(1),(2)."
+        },
+        {
+          "passageId": "p-6e49e9dbf11c0907d1d2c350",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived text and surrounding provisions for Article 16(1),(2)."
+        },
+        {
+          "passageId": "p-b222749add35cc6ae70cc729",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 16(1),(2)."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "LR7-C independent, non-blind reassessment. Article 16(2) supports timetable and roster, with name, base, planned driving, other work, breaks and availability. It separately requires the driver to carry a roster extract and timetable copy. The cross-reference to 16(1) does not state absence of qualifying recorder, national regular services or international service with endpoint 50 km and route 100 km bounds. Article 15 national rules for Article 3(a) services do not automatically resolve this scope. LR7-D: Potential future passenger-service remediation of explicit scope; preserve separate driver duty, no affirmative construction retrieval. Temporal validity remains unknown. No formal decision or retrieval change."
+    },
+    {
+      "propositionId": "lk-a9c2e7b1-a71c-4bd3-9e82-c8d2a7f10003",
+      "inputSha256": "3e638e5aa5da9e13dbc8fbc14e010522727ab1f6f5596f97dd018f4a76fd23a1",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "EU institutional procedure, not contractor or driver obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Confirmation of delegation renewal/non-revocation after the initial five-year period and later amendments.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b76dab1a6ad2312fc7c0fe8a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 23a(2)-(6)."
+        },
+        {
+          "passageId": "p-38a41f253b4574a5a2d21136",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived text and surrounding provisions for Article 23a(2)-(6)."
+        },
+        {
+          "passageId": "p-fe616a4d15027f2ee92e0028",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 23a(2)-(6)."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "LR7-C independent, non-blind reassessment. Paragraph 6 supports the two-month objection window, early no-objection by both institutions, and two-month extension initiated by either. The procedure only applies to Article 8a delegated acts; paragraphs 2-5 establish delegation term, tacit renewal unless opposed, revocation, expert consultation and notification. It is not a safe-parking duty for operators. LR7-D: Contextual retention; no current product remediation or promotion. Temporal validity remains unknown. No formal decision or retrieval change."
+    },
+    {
+      "propositionId": "lk-be7a1d23-a71c-4bd3-9e82-c8d2a7f10000",
+      "inputSha256": "703325ba6b99c37f7935bce9d37a8ba035d463c8b73160fe4a7ff5ee435cd057",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The text merely says check cessation rather than stating the actual copy-duty cessation rule, which is not the same as digital-form availability.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Driver on-board possession and undertaking prior provision are separate actors and obligations; split the actor-specific claims.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "Current implementation and form details are not fully established; do not infer availability from statutory deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Regulation 1073/2009 form particulars, final applicable implementing specifications under Article 16(5) and verified digital journey-form availability. EUR-Lex Ares(2026)8451748 is a draft lead, not adopted law."
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Occasional passenger operators/drivers using specified derogations only; ordinary construction transport or driver not using derogation is a negative scenario.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Regulation 1073/2009 form particulars, final applicable implementing specifications under Article 16(5) and verified digital journey-form availability. EUR-Lex Ares(2026)8451748 is a draft lead, not adopted law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e49e9dbf11c0907d1d2c350",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 16(4)-(5)."
+        },
+        {
+          "passageId": "p-b222749add35cc6ae70cc729",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived text and surrounding provisions for Article 16(4)-(5)."
+        },
+        {
+          "passageId": "p-a763577250b12957738127bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 16(4)-(5)."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "LR7-C independent, non-blind reassessment. Article 16(4) supports completed journey form, undertaking provision before each trip, and 28/56-day copies transition. The copy duty ceases at latest when the tachograph records service type; this does not automatically end the separate completed-form requirement. Only drivers relying on Article 7 third paragraph or Article 8(2a)/(6a) derogations; domestic services may use international form with domestic indication. Distinguish digital journey form availability from vehicle capability. 2024/1258 applied 22 May 2024; 56 days from 31 December 2024. LR7-D: Future passenger-sector remediation only after missing implementation evidence is bound; separate undertaking provision, driver possession and copy cessation. Temporal validity remains unknown. No formal decision or retrieval change."
+    },
+    {
+      "propositionId": "lk-c8e21a9d-a71c-4bd3-9e82-c8d2a7f10001",
+      "inputSha256": "7c3f77955e6e9b05d45e8b6ae8837182f76643d5c15b66f365e3e16c19d4a0ac",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The current standard reporting form is not cited. The older form reference is superseded; acquire and bind Commission Implementing Decision (EU) 2026/907 before representing a current implementation procedure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Archive/index and bind official 2026/907 (https://eur-lex.europa.eu/eli/dec_impl/2026/907/oj), verify its applicability and predecessor chain and replacement of 3821/85 by 165/2014; external text is not a digest-bound passage in this bundle."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "Distinguish Member State information receipt deadline from Commission report content/13-month submission and the updated reporting-form chain.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Member State reporting, not employers' payroll or transport record retention.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Archive/index and bind official 2026/907 (https://eur-lex.europa.eu/eli/dec_impl/2026/907/oj), verify its applicability and predecessor chain and replacement of 3821/85 by 165/2014; external text is not a digest-bound passage in this bundle.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b222749add35cc6ae70cc729",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 17(1)-(4)."
+        },
+        {
+          "passageId": "p-a763577250b12957738127bf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived text and surrounding provisions for Article 17(1)-(4)."
+        },
+        {
+          "passageId": "p-aad641ce5fcd97275f498a38",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 17(1)-(4)."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "LR7-C independent, non-blind reassessment. Article 17(1)-(2) supports the biennial information duty and receipt by 30 September of the following year. Article 17(3)-(4) concerns report content and a distinct Commission 13-month submission duty. The archived wording still names Decision 93/173/EEC and Regulation 3821/85. Official EUR-Lex leads: Decision 2009/810 repealed 93/173; Implementing Decision 2017/1013 replaced 2009/810; Implementing Decision (EU) 2026/907 replaces 2017/1013 and sets the Article 17(1) standard form. Do not rely on obsolete form references. LR7-D: Source acquisition/contextual correction candidate; no direct construction remediation or retrieval promotion. Temporal validity remains unknown. No formal decision or retrieval change."
+    },
+    {
+      "propositionId": "lk-d7b1f3a8-a71c-4bd3-9e82-c8d2a7f10002",
+      "inputSha256": "5ef6d91a508ae284a432b986b7859c195d95b28c85e315b13d9b36190a52564c",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Commission assessment, not an operator duty or worker entitlement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Full current amendment chain and later institutional follow-up; no inference of report completion or future rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a763577250b12957738127bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 17a."
+        },
+        {
+          "passageId": "p-aad641ce5fcd97275f498a38",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived text and surrounding provisions for Article 17a."
+        },
+        {
+          "passageId": "p-c4e0ba37c246db2f8ff62221",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read original archived text and surrounding provisions for Article 17a."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "LR7-C independent, non-blind reassessment. Article 17a supports the report by 31 December 2028 on road safety and social effects, especially driver working conditions, and transmission to Parliament and Council. An appropriate legislative proposal is a separate conditional follow-up. 2024/1258 added Article 17a with entry into force 22 May 2024. The 2028 deadline is future, not proof that the provision itself is future or the report exists. LR7-D: Retain future-sector regulatory context; no immediate construction remediation. Temporal validity remains unknown. No formal decision or retrieval change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 420d6840b5cee2d2f263b84964037e1c9d5747ca",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 420d6840b5cee2d2f263b84964037e1c9d5747ca",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.2
+    }
+  ],
+  "notes": "Independent reassessment, not blind because existing classification dispositions were seen during discovery. Archived original passages and targeted context compared with EUR-Lex consolidated 02006R0561-20241231, amending Regulations 2020/1054 and 2024/1258 and reporting decision leads. External material not yet bound to new archive digests. No PASS or readiness attestation, no remediation or retrieval promotion. Current legal force remains UNKNOWN pending complete temporal verification."
+}

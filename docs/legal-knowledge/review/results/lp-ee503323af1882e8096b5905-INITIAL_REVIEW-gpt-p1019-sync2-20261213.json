@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ee503323af1882e8096b5905",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt-p1019-sync2-20261213"
+  },
+  "baseCommit": "c031cb02ac34921980926c688a98245b195f5da9",
+  "startedAt": "2026-12-15T09:26:00Z",
+  "completedAt": "2026-12-15T18:37:57Z",
+  "assigned": [
+    "lk-09caff0e-076e-4cc5-aebe-028ca7c49b07",
+    "lk-26697241-2698-43d3-ade2-bc06a7c49b08",
+    "lk-26697241-2698-43d3-ade2-bc06a7c49b09",
+    "lk-5ba14699-20d4-469f-a63d-efc4c9e62d01",
+    "lk-68a90e5b-d7b0-4406-b3a8-9a29b8d51c04",
+    "lk-9642efeb-90cb-4f3c-bad8-44b8b8d51c07",
+    "lk-b1e126b2-7e67-4820-beeb-786fb8d51c06",
+    "lk-b31c1f70-5e8d-440e-a5d0-acccc9e62d00",
+    "lk-bc0c5469-cbe9-4036-a6b0-5df8a7c49b06",
+    "lk-e65287e7-ce3b-4225-b490-9e40b8d51c05"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-68a90e5b-d7b0-4406-b3a8-9a29b8d51c04",
+      "inputSha256": "e729400d59e665f7d99402259dd277b0619e81d8d739cdfd40cbdb165484c8c2",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence/0/versionEnd",
+          "explanation": "Former article 2.5.7.2 ceased to apply after 10 December 2026. The fixed-point continuous/random sampling rule is historical.",
+          "proposedCorrection": "Preserve the historical revision and verify current-digest successor relationships and current archived evidence. Compare current arts. 2.5.2.2.2 and 2.5.2.2.5 and annexes 2.5.3.5–6; retain the old wording only for historical applicability. Do not assume identical new sampling rules.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The former article 2.5.7.2 §1 expressly identifies VMM, not a generic ambient monitoring party.",
+          "proposedCorrection": "Use the verified VMM actor and preserve contextual retrieval restrictions; this is ambient monitoring, not occupational exposure or contractor emission monitoring.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68a90e5bd7b0f406d3a89a29",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment chain, exact current successor evidence IDs, all annex dependencies and case-specific scope remain to be verified in remediation."
+      ],
+      "notes": "Current official VLAREM II consolidation checked against archived evidence and context: https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html . Prior findings documented in PR #357 comment 7730115405, current digest unchanged. No PASS attestation asserted."
+    },
+    {
+      "propositionId": "lk-e65287e7-ce3b-4225-b490-9e40b8d51c05",
+      "inputSha256": "c606a1c5674270b1b9d935793543979e9a9dbe2e7ecd7e22d6ecefd04fd97a34",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence/0/versionEnd",
+          "explanation": "Former article 2.5.7.2 ceased to apply after 10 December 2026. The previous site selection and minimum counts depended on annex 2.5.8.3 parts I, II and IV.",
+          "proposedCorrection": "Preserve the historical revision and verify current-digest successor relationships and current archived evidence. Compare art. 2.5.2.2.3 and annexes 2.5.3.3–4. A reduction up to 50% is conditional, not a blanket exception. Preserve the threshold and all conditions; do not transplant former annex references.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The former article 2.5.7.2 §1 expressly identifies VMM, not a generic ambient monitoring party.",
+          "proposedCorrection": "Use the verified VMM actor and preserve contextual retrieval restrictions; this is ambient monitoring, not occupational exposure or contractor emission monitoring.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e65287e7ce3b922544909e40",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment chain, exact current successor evidence IDs, all annex dependencies and case-specific scope remain to be verified in remediation."
+      ],
+      "notes": "Current official VLAREM II consolidation checked against archived evidence and context: https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html . Prior findings documented in PR #357 comment 7730115405, current digest unchanged. No PASS attestation asserted."
+    },
+    {
+      "propositionId": "lk-b1e126b2-7e67-4820-beeb-786fb8d51c06",
+      "inputSha256": "58323d483221674eccb83730fa44de1d37956083fa9797d14bdc63fd36f998cb",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence/0/versionEnd",
+          "explanation": "Former article 2.5.7.2 ceased to apply after 10 December 2026. The PAH monitoring provision belonged to the former article's §8.",
+          "proposedCorrection": "Preserve the historical revision and verify current-digest successor relationships and current archived evidence. Compare the current art. 2.5.2.2.3, retaining the six minimum named additional PAHs, colocation and representative geographical and long-term trends where verified; use current annex dependencies.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The former article 2.5.7.2 §1 expressly identifies VMM, not a generic ambient monitoring party.",
+          "proposedCorrection": "Use the verified VMM actor and preserve contextual retrieval restrictions; this is ambient monitoring, not occupational exposure or contractor emission monitoring.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b1e126b27e67b820ceeb786f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment chain, exact current successor evidence IDs, all annex dependencies and case-specific scope remain to be verified in remediation."
+      ],
+      "notes": "Current official VLAREM II consolidation checked against archived evidence and context: https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html . Prior findings documented in PR #357 comment 7730115405, current digest unchanged. No PASS attestation asserted."
+    },
+    {
+      "propositionId": "lk-5ba14699-20d4-469f-a63d-efc4c9e62d01",
+      "inputSha256": "5f08e4001c361b7745dd3b62fe87c6e0efe4b2575bcacea08acf0c1bb2c84454",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence/0/versionEnd",
+          "explanation": "Former article 2.5.7.2 ceased to apply after 10 December 2026. The former upper/lower threshold framework is replaced by the assessment-threshold framework of arts. 2.5.2.2.1–2.",
+          "proposedCorrection": "Preserve the historical revision and verify current-digest successor relationships and current archived evidence. Distinguish fixed measurements above the applicable threshold from the options when it is not exceeded; verify the separate future modeling trigger tied to implementing acts. Preserve the old threshold rule for historical use.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The former article 2.5.7.2 §1 expressly identifies VMM, not a generic ambient monitoring party.",
+          "proposedCorrection": "Use the verified VMM actor and preserve contextual retrieval restrictions; this is ambient monitoring, not occupational exposure or contractor emission monitoring.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ba1469920d4069f263defc4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment chain, exact current successor evidence IDs, all annex dependencies and case-specific scope remain to be verified in remediation."
+      ],
+      "notes": "Current official VLAREM II consolidation checked against archived evidence and context: https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html . Prior findings documented in PR #357 comment 7730115405, current digest unchanged. No PASS attestation asserted."
+    },
+    {
+      "propositionId": "lk-9642efeb-90cb-4f3c-bad8-44b8b8d51c07",
+      "inputSha256": "e2959bd058f4e8b92a5e350480a49b82f6fbe8f4f1651aa3749f381951a45137",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence/0/versionEnd",
+          "explanation": "Former article 2.5.7.2 ceased to apply after 10 December 2026. Old §9 sets background sampling and an old transboundary spatial resolution of 1 station per 100,000 km².",
+          "proposedCorrection": "Preserve the historical revision and verify current-digest successor relationships and current archived evidence. Compare current art. 2.5.2.2.4 supersite provisions and annex 2.5.3.7. Do not reuse the old station density as a current requirement; separate mandatory/optional pollutants and conditional international collaboration.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The former article 2.5.7.2 §1 expressly identifies VMM, not a generic ambient monitoring party.",
+          "proposedCorrection": "Use the verified VMM actor and preserve contextual retrieval restrictions; this is ambient monitoring, not occupational exposure or contractor emission monitoring.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9642efeb90cb5f3c0ad844b8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment chain, exact current successor evidence IDs, all annex dependencies and case-specific scope remain to be verified in remediation."
+      ],
+      "notes": "Current official VLAREM II consolidation checked against archived evidence and context: https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html . Prior findings documented in PR #357 comment 7730115405, current digest unchanged. No PASS attestation asserted."
+    },
+    {
+      "propositionId": "lk-b31c1f70-5e8d-440e-a5d0-acccc9e62d00",
+      "inputSha256": "2e0d8092fbe13faaebd39e0deddbedbdce7e6ed3e8056b51f728b73a2a2b2af4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 5.51.2.2 imposes distinct appointment duties on the user and competence, resources, oversight and notification duties on the coordinator. The compound action collapses the actors.",
+          "proposedCorrection": "Split appointment, qualification/resources and coordinator duties into legally distinct linked records; retain original history. Check coverage of the ten further coordinator functions enumerated in the same article without duplication.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Scope is the covered contained-use installation under chapter 5.51, not generic biosafety or construction.",
+          "proposedCorrection": "Cite art. 5.51.1.1 and applicable rubric 51; classify relevance as conditional or future-sector.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b31c1f705e8d840ec5d0accc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment chain, exact current successor evidence IDs, all annex dependencies and case-specific scope remain to be verified in remediation."
+      ],
+      "notes": "Current official VLAREM II consolidation checked against archived evidence and context: https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html . Prior findings documented in PR #357 comment 7730115405, current digest unchanged. No PASS attestation asserted."
+    },
+    {
+      "propositionId": "lk-bc0c5469-cbe9-4036-a6b0-5df8a7c49b06",
+      "inputSha256": "7218e0e91640c80215e0fe405d9f4b384646d1e38b83daaa329fa023bbbd3754",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 2.3.7.2.1 is within a bathing-water regime whose scope expressly excludes swimming pools, health baths, treated or therapeutic enclosed waters and artificially created enclosed waters separated from surface and groundwater.",
+          "proposedCorrection": "Add art. 2.3.7.1.1 scope and link consultation art. 2.3.7.2.2 and publication art. 2.3.7.2.3. Preserve the 31 March annual designation deadline, joint ministerial actor and season duration; contextual government duty only.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc0c5469cbe9103666b05df8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment chain, exact current successor evidence IDs, all annex dependencies and case-specific scope remain to be verified in remediation."
+      ],
+      "notes": "Current official VLAREM II consolidation checked against archived evidence and context: https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html . Prior findings documented in PR #357 comment 7730115405, current digest unchanged. No PASS attestation asserted."
+    },
+    {
+      "propositionId": "lk-09caff0e-076e-4cc5-aebe-028ca7c49b07",
+      "inputSha256": "d7a6f5952f202370b6bc81f42983c0b518c66006a87e6d869653224dc76c8567",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The permanent VMM reporting point is for bathing-water quality within the defined statutory regime, not all swimming facilities.",
+          "proposedCorrection": "Bind art. 2.3.7.1.1 exclusions and preserve the separate art. 2.3.7.2.2 procedure; explicitly retain public access through all possible communication means. Contextual rather than a construction compliance duty.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09caff0e076eecc56ebe028c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment chain, exact current successor evidence IDs, all annex dependencies and case-specific scope remain to be verified in remediation."
+      ],
+      "notes": "Current official VLAREM II consolidation checked against archived evidence and context: https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html . Prior findings documented in PR #357 comment 7730115405, current digest unchanged. No PASS attestation asserted."
+    },
+    {
+      "propositionId": "lk-26697241-2698-43d3-ade2-bc06a7c49b08",
+      "inputSha256": "e9eaedbf396874af0452ed184515641ab6fe9c489ae8b67a3a55778a00c581aa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "explanation": "The extraction's inherited article label is unreliable. Official consolidated text identifies Annex 4.4.5 part II §6.1 for the fibre-counting method, rather than bathing water art. 2.3.7.9.1.",
+          "proposedCorrection": "Acquire correctly attributed annex evidence and verify the main-text applicability provision. Preserve the whole-line test, sealing the sampling head and operating the pump, and maximum 1% of normal sampling flow. Do not apply to ordinary worker exposure measurements.",
+          "evidenceIds": ["e1"],
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26697241269883d3ade2bc06",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment chain, exact current successor evidence IDs, all annex dependencies and case-specific scope remain to be verified in remediation."
+      ],
+      "notes": "Current official VLAREM II consolidation checked against archived evidence and context: https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html . Prior findings documented in PR #357 comment 7730115405, current digest unchanged. No PASS attestation asserted."
+    },
+    {
+      "propositionId": "lk-26697241-2698-43d3-ade2-bc06a7c49b09",
+      "inputSha256": "5b6f55fc52029411fb27efd81812c2de4af10e52df800519df846b2028ca3ed3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "explanation": "The extraction inherited an incorrect article label. The official text places this requirement in Annex 4.4.5 part II §6.3, an emission sampling procedure.",
+          "proposedCorrection": "Bind actual annex evidence and scope. Preserve the process and nozzle dependent sampling duration, representativeness and loading of 100–600 countable fibres/mm² on the filter; this is not an ambient or occupational concentration limit.",
+          "evidenceIds": ["e1"],
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26697241269883d3ade2bc06",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment chain, exact current successor evidence IDs, all annex dependencies and case-specific scope remain to be verified in remediation."
+      ],
+      "notes": "Current official VLAREM II consolidation checked against archived evidence and context: https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html . Prior findings documented in PR #357 comment 7730115405, current digest unchanged. No PASS attestation asserted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c031cb02ac34921980926c688a98245b195f5da9",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c031cb02ac34921980926c688a98245b195f5da9",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.1
+    }
+  ]
+}

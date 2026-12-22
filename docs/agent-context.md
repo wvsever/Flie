@@ -8,6 +8,8 @@
 
 **Tier two** is all detailed documentation, implementation tickets, architecture decisions, legal sources and generated reports. Keep existing owning paths and heading anchors stable. Search or locate headings, read bounded line ranges, and expand only when the task needs the detail. For a relevant policy, read the whole applicable section; for legal evidence, read original provisions and sufficient surrounding context, definitions, exceptions, amendments and temporal evidence. Do not use summaries as substitutes for authoritative evidence.
 
+Use the [bounded Markdown locator](context-index.md) to resolve exact ticket, heading, decision or operation line ranges. Verify its source blob before using a snapshot; local agents can generate fresh locators from Git.
+
 Do not automatically load all of STATUS, ROADMAP, the implementation plan, decision details, schemas, raw legal archives, assessment history or CI logs. A link is a retrieval locator, not a mandatory full-file read. Use compact indexes and exact IDs, digests, commit SHAs, operation names, diagnostic codes or ticket anchors. Do not repeat unchanged outputs in the conversation. Preserve immutable records, legal safeguards, reviewer independence and required validation.
 
 ## Application development

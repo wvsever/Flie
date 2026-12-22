@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1350. Passage ranges: 165339.
+Sources: 1374. Passage ranges: 166404.
 
 ## Extraction status
 
-- EXTRACTED: 1320
+- EXTRACTED: 1344
 - EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -495,6 +495,14 @@ Sources: 1350. Passage ranges: 165339.
 | [Royal decree of 17 June 1994 on keeping an attendance register, Justel](sources/attendance-register-royal-decree-1994-06-17.md) | VERIFIED | EXTRACTED | 28 |
 | [Royal decree of 3 May 1999 amending the royal decree of 16 December 1981 on bad-weather wages in construction](sources/bad-weather-wages-amendment-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 16 December 1981 on the wages of construction workers for working hours lost to bad weather, consolidated](sources/bad-weather-wages-royal-decree-1981.md) | VERIFIED | EXTRACTED | 18 |
+| [Royal decree of 31 May 1999 amending the royal decree of 11 March 1993 concerning child labour, NUMAC 1999012464](sources/be-1999012464-gazette-article.md) | VERIFIED | EXTRACTED | 18 |
+| [Royal decree of 1 July 2006 implementing articles 9ter and 9quater of the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2006022715](sources/be-2006022715-gazette-article.md) | VERIFIED | EXTRACTED | 8 |
+| [Royal decree of 30 April 2007 amending the Dimona decree of 5 November 2002, NUMAC 2007022691, Gazette 5 June 2007](sources/be-2007022691-gazette-article.md) | VERIFIED | EXTRACTED | 34 |
+| [Act of 11 November 2013 introducing a new social and fiscal scheme for occasional workers in the hotel and catering sector, NUMAC 2013206335](sources/be-2013206335-gazette-article.md) | VERIFIED | EXTRACTED | 12 |
+| [Royal decree of 21 December 2013 amending the royal decree of 27 December 2007, NUMAC 2013207188, original Dutch Gazette article](sources/be-2013207188-original.md) | VERIFIED | EXTRACTED | 9 |
+| [Act of 1 December 2016 amending the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2016206136](sources/be-2016206136-gazette-article.md) | VERIFIED | EXTRACTED | 8 |
+| [Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUMAC 2017011332](sources/be-2017011332-gazette-article.md) | VERIFIED | EXTRACTED | 42 |
+| [Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficiency and environmentally friendly energy production, NUMAC 2023047706](sources/be-2023047706-gazette-article.md) | VERIFIED | EXTRACTED | 56 |
 | [The Belgian act transposing Directive (EU) 2024/2853 on liability for defective products (transposition deadline 9 December 2026), presumably amending Civil Code Book 6, arts. 6.41 to 6.53](sources/belgian-product-liability-transposition-2024-2853.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text](sources/breyne-act-1971.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 21 October 1971 implementing the Breyne Act of 9 July 1971, consolidated](sources/breyne-royal-decree-1971.md) | VERIFIED | EXTRACTED | 15 |
@@ -537,6 +545,7 @@ Sources: 1350. Passage ranges: 165339.
 | [Act of 21 March 2007 regulating the installation and use of surveillance cameras (camera act), Justel consolidated text](sources/camera-act-2007.md) | VERIFIED | EXTRACTED | 40 |
 | [Royal decree of 26 December 2015 on establishing and publishing a sectoral implicit agreement or practice on paying wages in cash, Justel](sources/cash-wage-payment-royal-decree-2015-12-26.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 16 September 2026 amending the royal decree of 11 February 2014 on the electronic registration of presence on temporary or mobile sites](sources/checkinatwork-amendment-royal-decree-2026-09-16.md) | FUTURE_EFFECTIVE | EXTRACTED | 18 |
+| [Royal decree of 11 March 1993 concerning child labour, NUMAC 1993012160, Dutch Justel consolidation through 15 June 1999](sources/child-labour-royal-decree-1993-03-11.md) | VERIFIED | EXTRACTED | 32 |
 | [Old Civil Code, Book III titles VI to XIII (art. 1582-2010), incl. art. 1792 ten-year liability and art. 1798-1799 subcontractor direct claim; arts. 1787-1799 repealed from 1 September 2027 by the Act of 22 July 2026 (art. 45), still applying to contracts concluded before unless the parties chose Book 7 (art. 49), Justel consolidated text](sources/civil-code-1804-contracts-part.md) | VERIFIED | EXTRACTED | 600 |
 | [Old Civil Code, Book III titles XIV to XX (arts. 2011 to 2281), incl. limitation and its interruption (arts. 2219 et seq., 2244, 2262bis), art. 2270 ten-year discharge of architects and contractors and art. 2277ter, Justel consolidated text](sources/civil-code-1804-limitation-part.md) | VERIFIED | EXTRACTED | 185 |
 | [Act of 28 April 2022 introducing Book 1 "General provisions" into the Civil Code, Justel text of the act (art. 3 transitional provisions, art. 5 commencement)](sources/civil-code-book-1-act-2022-04-28.md) | VERIFIED | EXTRACTED | 20 |
@@ -557,6 +566,7 @@ Sources: 1350. Passage ranges: 165339.
 | [Act of 6 April 1960 on the execution of construction works, consolidated](sources/construction-works-act-1960.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 30 May 1960 implementing the Act of 6 April 1960 on the execution of construction works, consolidated](sources/construction-works-royal-decree-1960-05-30.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 11 August 2017 making the PC 124 agreement of 30 June 2016 on the Constructiv statutes (134501/CO/124) generally binding, Gazette of 7 September 2017 (numac 2017200915, excerpt: PDF pages 39 to 41)](sources/constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11.md) | VERIFIED | EXTRACTED | 22 |
+| [Royal decree of 3 December 2026 making generally binding the PC 124 collective agreement of 19 March 2026 amending the Constructiv statutes (199672/CO/124), Belgian Official Gazette 18 December 2026, NUMAC 2026202652](sources/constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 11 March 1926 on contractors' securities, joint and several guarantee, Justel page (repealed from 29 March 2002 by the royal decree of 14 March 2002; title and amendment list only)](sources/contractor-joint-security-royal-decree-1926-03-11.md) | SUPERSEDED | EXTRACTED | 7 |
 | [Royal decree of 14 March 2002 on joint securities for public works, supply and service contracts, Justel text](sources/contractor-joint-security-royal-decree-2002-03-14.md) | VERIFIED | EXTRACTED | 20 |
 | [Act of 20 March 1991 on the recognition of contractors of works, Justel consolidated text](sources/contractor-recognition-act-1991.md) | VERIFIED | EXTRACTED | 46 |
@@ -607,6 +617,14 @@ Sources: 1350. Passage ranges: 165339.
 | [Act of 5 September 2001 improving the employment rate of workers (outplacement), consolidated](sources/employment-rate-outplacement-act-2001-09-05.md) | VERIFIED | EXTRACTED | 95 |
 | [Royal decree of 24 June 2003 on the composition, assignment and transfer of enterprise and establishment-unit numbers, consolidated](sources/enterprise-number-royal-decree-2003-06-24.md) | VERIFIED | EXTRACTED | 20 |
 | [Act of 14 August 2021 on administrative police measures during an epidemic emergency (Pandemic Act), Justel consolidated text](sources/epidemic-emergency-police-measures-act-2021-08-14.md) | VERIFIED | EXTRACTED | 33 |
+| [Directive 2009/104/EC of 16 September 2009 on minimum safety and health requirements for the use of work equipment by workers at work](sources/eu-32009l0104-nl-original.md) | VERIFIED | EXTRACTED | 76 |
+| [Directive 2009/148/EC of 30 November 2009 on protection of workers from exposure to asbestos at work, Dutch original Official Journal L 330, 16 December 2009, pp.28–36](sources/eu-32009l0148-nl-original.md) | VERIFIED | EXTRACTED | 139 |
+| [Regulation (EU) 2016/425 of 9 March 2016 on personal protective equipment and repealing Directive 89/686/EEC](sources/eu-32016r0425-nl-original.md) | VERIFIED | EXTRACTED | 131 |
+| [Commission Implementing Decision (EU) 2019/451 of 19 March 2019 on harmonised standards for construction products under Regulation (EU) No 305/2011](sources/eu-32019d0451-nl-original.md) | VERIFIED | EXTRACTED | 8 |
+| [Commission Implementing Decision (EU) 2026/284 of 6 February 2026 amending Implementing Decision (EU) 2019/451 on harmonised construction product standards](sources/eu-32026d0284-nl-original.md) | VERIFIED | EXTRACTED | 7 |
+| [Commission Delegated Regulation (EU) 2026/331 of 13 February 2026 on reaction-to-fire performance classes of construction products](sources/eu-32026r0331-nl-original.md) | VERIFIED | EXTRACTED | 27 |
+| [Commission Delegated Regulation (EU) 2026/557 of 16 March 2026 on fire-resistance performance classes of construction products](sources/eu-32026r0557-nl-original.md) | VERIFIED | EXTRACTED | 59 |
+| [Commission Delegated Regulation (EU) 2026/1310 of 11 June 2026 on assessment and verification systems for construction product families and categories](sources/eu-32026r1310-nl-original.md) | VERIFIED | EXTRACTED | 91 |
 | [Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act), Dutch text as published; annex I holds the requirements](sources/eu-accessibility-act-directive-2019-882.md) | VERIFIED | EXTRACTED | 86 |
 | [Regulation (EU) 2024/1689 (AI Act), Dutch consolidated text of 27 July 2026](sources/eu-ai-act-regulation-2024-1689.md) | VERIFIED | EXTRACTED | 227 |
 | [Directive (EU) 2023/2668 amending Directive 2009/148/EC on the protection of workers from asbestos at work, Dutch Official Journal original](sources/eu-asbestos-directive-2023-2668.md) | VERIFIED | EXTRACTED | 26 |
@@ -700,7 +718,10 @@ Sources: 1350. Passage ranges: 165339.
 | [Flemish government decree of 9 December 2016 implementing the GIPOD decree of 4 April 2014 (Codex Vlaanderen open data)](sources/flemish-gipod-government-decree-2016.md) | VERIFIED | EXTRACTED | 29 |
 | [Flemish government decree of 30 January 2026 amending the GIPOD and KLIP implementing decrees](sources/flemish-gipod-klip-amendment-decree-2026-01-30.md) | VERIFIED | EXTRACTED | 13 |
 | [Flemish decree of 12 July 2013 on immovable heritage, Codex Vlaanderen open data](sources/flemish-heritage-decree-2013.md) | VERIFIED | EXTRACTED | 285 |
+| [Flemish Government decree of 12 December 2025 on heritage enforcement, Justel Dutch text including annex, NUMAC 2026000561](sources/flemish-heritage-enforcement-amendment-2025-12-12.md) | VERIFIED | EXTRACTED | 48 |
 | [Flemish government decree of 16 May 2014 executing the Immovable Heritage Decree, Codex Vlaanderen open data](sources/flemish-heritage-government-decree-2014.md) | VERIFIED | EXTRACTED | 659 |
+| [Flemish Government decree of 2 September 2022 on local heritage policy, Codex Dutch consolidation applicable 16 December 2026, NUMAC 2022033522](sources/flemish-heritage-local-policy-amendment-2022-09-02.md) | VERIFIED | EXTRACTED | 152 |
+| [Flemish Government decree of 3 April 2026 on heritage subsidies and premiums, Justel Dutch text, NUMAC 2026003125](sources/flemish-heritage-subsidy-amendment-2026-04-03.md) | VERIFIED | EXTRACTED | 48 |
 | [Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), incl. Mijn VerbouwPremie in art. 5.186 onwards](sources/flemish-housing-code-government-decree-2021.md) | VERIFIED | EXTRACTED | 1952 |
 | [Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open data)](sources/flemish-housing-codex-decree-2020-07-17.md) | VERIFIED | EXTRACTED | 719 |
 | [Flemish ministerial decree of 12 February 2026 establishing the Bouwtechnisch Bestek Woningbouw for building operations under art. 4.2, sixth paragraph, of the Besluit Vlaamse Codex Wonen van 2021 (the Flemish government housing decree), Justel text (the annex itself is only in the Gazette of 25 February 2026, which is not archived)](sources/flemish-housing-technical-specification-ministerial-decree-2026-02-12.md) | VERIFIED | EXTRACTED | 10 |
@@ -943,6 +964,9 @@ Sources: 1350. Passage ranges: 165339.
 | [Royal decree of 18 August 2025 amending annex III of the RD/CIT 92 on overtime](sources/overtime-annex-iii-royal-decree-2025-08-18.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the Income Tax Code 1992 (overtime relief), Justel consolidated text](sources/overtime-relief-royal-decree-2007-06-03.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 22 July 2026 amending the RD/CIT 92 on the withholding exemption for overtime and seasonal fruit and vegetable workers (art. 275^13 CIT 92)](sources/overtime-withholding-royal-decree-2026-07-22.md) | VERIFIED | EXTRACTED | 22 |
+| [Act of 24 February 1978 on employment contracts for paid sportspersons, NUMAC 1978022402](sources/paid-sportsperson-employment-act-1978-02-24.md) | VERIFIED | EXTRACTED | 25 |
+| [Royal decree of 25 May 2018 amending the minimum-age decree of 18 July 2001, NUMAC 2018202713](sources/paid-sportsperson-minimum-age-amendment-royal-decree-2018-05-25.md) | VERIFIED | EXTRACTED | 11 |
+| [Royal decree of 18 July 2001 setting minimum age for paid sportsperson contracts in specified disciplines, NUMAC 2001012658](sources/paid-sportsperson-minimum-age-royal-decree-2001-07-18.md) | VERIFIED | EXTRACTED | 14 |
 | [Royal decree of 8 March 1990 implementing the Programme Act of 22 December 1989 on the control of deviations from the normal schedule of part-time workers, consolidated](sources/part-time-deviation-control-royal-decree-1990-03-08.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 20 September 2009 setting certain data the pay statement must contain at each final wage payment, Justel text](sources/pay-statement-data-royal-decree-2009-09-20.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 12 February 2023 making the PSC 106.02 transport costs agreement of 25 March 2022 (174156/CO/106.02) generally binding, Gazette of 3 April 2023 (numac 2023040005, excerpt: PDF pages 66 to 69)](sources/pc10602-cao-2022-03-25-transport-costs-binding-royal-decree-2023-02-12.md) | VERIFIED | EXTRACTED | 20 |

@@ -33,12 +33,13 @@ Remote sessions must use supported Factory operations, batch independent request
 Follow [merge queue policy](docs/merge-queue.md) and [detailed queue instructions](docs/agent-guidance.md#merge-queue). Never merge PRs yourself or use administrator bypass.
 
 - Set `queue:ready` as soon as the PR is complete and ready for integration; do not wait for CI. Remove it to withdraw. It is not approval.
+- For issue fixes, include a visible standalone `Closes #<issue-number>` only when all acceptance criteria are addressed; otherwise use `Refs #<issue-number>` and explain remaining work. Factory-claimed issue PRs must follow `issues.submit` with the matching resolution before queue admission. The Factory automatically adds `queue:ready` after the accepted fenced receipt; trusted queue recovery retries missing initial admission. Do not manually re-admit a withdrawn or changed-head PR. Never close an unresolved issue merely because a partial fix merged.
 - Set `queue:priority` only for intentional priority work. Do not modify worker-managed `queue:waiting`, `queue:stale` or `queue:blocked` labels.
 - Do not manually synchronize queued branches, repeatedly dispatch CI or poll unnecessarily. Fix real blockers; the queue requires successful CI for the exact head. Preserve Factory publication and history-guard safeguards.
 
 ## Test expectations
 
-Use the relevant [test expectations](docs/agent-guidance.md#test-expectations) and [local development commands](docs/deployment.md#local-development). Run applicable checks; application implementation requires `npm run check` before committing. Remote sessions report unavailable checks and rely on required CI, never claim local execution.
+All authoritative CI executes on GitHub-hosted Actions runners or, for authorized runtime and deployment verification, Cloudflare. No agent-local checkout, shell, dependency installation or test execution is required before committing or opening a PR. Add applicable tests, set `queue:ready` when ready, and rely on [hosted CI](docs/deployment.md#cicd) for the exact revision. Record the run URL, tested commit/tree and actual conclusion; pending, cancelled, skipped or missing checks are not passing results. Optional developer-local experiments are not CI evidence. Follow the [test expectations](docs/agent-guidance.md#test-expectations).
 
 ## Next task
 

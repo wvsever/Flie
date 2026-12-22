@@ -1,0 +1,1050 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca0146a075c62246d5070426",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt-20261217-cpr-p3-a"
+  },
+  "baseCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+  "startedAt": "2026-12-17T21:56:31Z",
+  "completedAt": "2026-12-17T22:06:13.401Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    }
+  ],
+  "assigned": [
+    "lk-25c16e08-25c5-4941-b1e9-c5ace21dba22",
+    "lk-7822d125-6e8c-41d8-9ac7-d2c268faef12",
+    "lk-83ea9301-6750-4d51-8fab-55ce4064bf47",
+    "lk-b496190f-8aa1-4b21-9dcf-59cc7e707161",
+    "lk-b7e8f20a-1bc4-46da-8d70-000000000010",
+    "lk-b7e8f20a-1bc4-46da-8d70-000000000011",
+    "lk-b7e8f20a-1bc4-46da-8d70-000000000012",
+    "lk-b7e8f20a-1bc4-46da-8d70-000000000013",
+    "lk-b7e8f20a-1bc4-46da-8d70-000000000014",
+    "lk-b7e8f20a-1bc4-46da-8d70-000000000015",
+    "lk-b7e8f20a-1bc4-46da-8d70-000000000016",
+    "lk-b7e8f20a-1bc4-46da-8d70-000000000017",
+    "lk-b907ce5f-45bc-4e31-b8ce-000000000013",
+    "lk-b907ce5f-45bc-4e31-b8ce-000000000014",
+    "lk-b907ce5f-45bc-4e31-b8ce-000000000015",
+    "lk-c0927e70-474e-4bb5-b8be-491757ef268f",
+    "lk-e2b15a73-5321-4ad0-87f0-3040be45c64a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-25c16e08-25c5-4941-b1e9-c5ace21dba22",
+      "inputSha256": "d7f0371286f51ccd57ead8e14657a08b3bdca6ea439965932e829b4bbdc273d7",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Indirect certificate reuse affects procurement evidence, not an ordinary contractor duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex IX task trigger is not represented in the action; extension to validation reports and sustainability calculations under Regulation 2024/1781 is not covered; Article 95(7) addresses legacy certificates.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c3f5c07c3631fd46730dc3a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "The narrow recognition option and three cumulative conditions are faithful; it is a discretion, not an operator entitlement."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d7f0371286f51ccd57ead8e14657a08b3bdca6ea439965932e829b4bbdc273d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 62(1).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7822d125-6e8c-41d8-9ac7-d2c268faef12",
+      "inputSha256": "68a91f5070cc1d8ee4097542473cf9a3372d845d6dcf3772df2126adfe43b547",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Component-assessment reuse can affect procurement and manufacturer-supplier records but the decision belongs to a notified body.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex IX task trigger and extension to sustainability calculations under Regulation 2024/1781 are omitted; Article 95(7) separately governs legacy documents.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c3f5c07c3631fd46730dc3a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "The supplier's required assessment system and free-information-sharing agreement are cumulative prerequisites for discretionary recognition."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "68a91f5070cc1d8ee4097542473cf9a3372d845d6dcf3772df2126adfe43b547",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 62(2).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-83ea9301-6750-4d51-8fab-55ce4064bf47",
+      "inputSha256": "08d0af3862da829f212afa1efbfe3b88bf9468abfc0bb7d26d60e8bebd01fdd1",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "A Commission procedural deadline is not a contractor's compliance deadline; useful for standards monitoring only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The assessment criteria, specification of deficiencies for insufficient standards, and ESO progress reporting are omitted; Article 95(8) treats relevant legacy standards as performance standards.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Multiple separable duties, recipients or triggers are represented in this record; preserve distinctions in future modelling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-320a8505a42e5bb00e5bee08",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Six months from transmission to the Commission is the stated deadline to assess and give written reasons to the organisation and expert group."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "08d0af3862da829f212afa1efbfe3b88bf9468abfc0bb7d26d60e8bebd01fdd1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 5(7).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b496190f-8aa1-4b21-9dcf-59cc7e707161",
+      "inputSha256": "4a245faa888f5433aa2fca9a23bf85f34261639e36d632a046f90eba8377758d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "A Commission alternative specification power is relevant to future product documentation, not itself an actionable contractor rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Prior request, regulatory objective, Article 90(3) procedure and Article 95(8) legacy treatment need explicit context; actual implementing instruments determine product obligations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "An Article 5(2) standardisation request must have been made; absence of a request is not sufficient.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f85302855019e989fbd75df",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "The alternative power and disjunctive failure criteria with the five-year safeguard are captured, but a prior request must actually have been made under Article 5(2)."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4a245faa888f5433aa2fca9a23bf85f34261639e36d632a046f90eba8377758d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 6(1).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b7e8f20a-1bc4-46da-8d70-000000000010",
+      "inputSha256": "de3ad2d2226292d43cf0549bbbe1deddb2d6f40c35def2d16781f8dffe0acd3e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The application duty belongs to assessment bodies seeking notification, not businesses buying certified construction products.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Accreditation must also cover specific CPR requirements and tasks; Article 50(3) alternative evidence and Article 95(2) existing notified bodies transition matter.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Multiple separable duties, recipients or triggers are represented in this record; preserve distinctions in future modelling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13e129c85e8d462809be1cb0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Application to the Member State of establishment, competence and process descriptions, and entity-specific accreditation where applicable are supported."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "de3ad2d2226292d43cf0549bbbe1deddb2d6f40c35def2d16781f8dffe0acd3e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 50(1-2).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b7e8f20a-1bc4-46da-8d70-000000000011",
+      "inputSha256": "6cb2dac3da264135908e9492df87b61de9174983eb4f922fc008f59b5c5049e5",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Alternative notification evidence is an assessment-body procedure rather than ordinary contractor administration.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 46 requirements, Article 51 notification procedure and Article 95(2) transition supply context; no evidence here of a particular body's accreditation status.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13e129c85e8d462809be1cb0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "A body unable to provide an accreditation certificate must provide all documents necessary to verify, recognise and regularly monitor Article 46 compliance; no exemption from competence."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6cb2dac3da264135908e9492df87b61de9174983eb4f922fc008f59b5c5049e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 50(3).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b7e8f20a-1bc4-46da-8d70-000000000012",
+      "inputSha256": "c4df1278241261e09f3ad87b916127e3f4242a1d63e98947157b011df6fedadb",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Notified-body reporting may affect certification status but creates no equivalent reporting obligation for ordinary contractors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The on-request category expressly includes cross-border activity and subcontracting; Article 55 and Article 95(2) frame the notified body's duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Multiple separable duties, recipients or triggers are represented in this record; preserve distinctions in future modelling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c60ecd783b06c421b2d23b81",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "The reporting categories distinguish routine reports from on-request details; the enumerated certificate and report events are supported."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c4df1278241261e09f3ad87b916127e3f4242a1d63e98947157b011df6fedadb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 56(1).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b7e8f20a-1bc4-46da-8d70-000000000013",
+      "inputSha256": "ad4cd032f3b1f201b5fd7dc9f94cb88a1647024a69f09a3e8fd9c8ceaeb7f1c4",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Inter-body exchange may affect confidence in a supplier certificate but is not a contractor workflow.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Different recipients and triggers must remain separate, including competent authorities and the Commission for validity status.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Multiple separable duties, recipients or triggers are represented in this record; preserve distinctions in future modelling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c60ecd783b06c421b2d23b81",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Negative results are exchanged with comparable notified bodies for the same specification or EAD, positive results on request; validity status is supplied on request."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ad4cd032f3b1f201b5fd7dc9f94cb88a1647024a69f09a3e8fd9c8ceaeb7f1c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 56(2).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b7e8f20a-1bc4-46da-8d70-000000000014",
+      "inputSha256": "c902e57ee13e61a353057c72c976ee2544d58aea59961bf429e91ceca6cee4cf",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Fifteen days is a notified-body deadline, not a deadline imposed on a construction company by this provision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The requester sends a copy to the other state's notifying authority, which ensures resolution unless justified reason; that exception is not an extension of the body's deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c60ecd783b06c421b2d23b81",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "The body must respond without delay and within 15 days to a cross-border authority or Commission request concerning its assessment."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c902e57ee13e61a353057c72c976ee2544d58aea59961bf429e91ceca6cee4cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 56(3).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b7e8f20a-1bc4-46da-8d70-000000000015",
+      "inputSha256": "afe4dafc3e599818f37b980d109eec992bb28056c6895b5e5dcd337d63e9c7bf",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Institutional harmonisation of notified-body practice is contextual, not a contractor obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 45 coordination and Article 90(3) examination procedure constrain the power; existence and applicability of specific implementing acts not verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c18b6744b0292b32f9ba599",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Commission may adopt details of Articles 55-56 only where necessary for harmonisation, unresolved coordination dispute and fragmentation prevention."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "afe4dafc3e599818f37b980d109eec992bb28056c6895b5e5dcd337d63e9c7bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 57.",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b7e8f20a-1bc4-46da-8d70-000000000016",
+      "inputSha256": "db606165c06f9e4b7d8ca47a78bd97ef6d4d4d12d67235ae8fb89513884d26ee",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Institutional interpretation infrastructure is contextual; national contact routes can matter independently.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 71(5-7) provides distinct national channels for market operators; no direct entitlement to the institutional system follows for contractors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Multiple separable duties, recipients or triggers are represented in this record; preserve distinctions in future modelling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d76ec0fbaae0b642938ecfa3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Commission must establish and maintain the structured interpretation system; access is limited to the specified institutional participants."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "db606165c06f9e4b7d8ca47a78bd97ef6d4d4d12d67235ae8fb89513884d26ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 71(1).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b7e8f20a-1bc4-46da-8d70-000000000017",
+      "inputSha256": "110935afe34b34cf8db41f87a677afd4c8f48dc61105a172d4c050bca662add7",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The permission to submit institutional interpretation issues is not a direct contractor filing right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 71(3)(b) additionally covers own situations/practices or questions raised via system; recording and national channel provisions are separate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d76ec0fbaae0b642938ecfa3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Listed institutions may raise divergence, novel situations and overlapping Union rules; the examples are nonexhaustive."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "110935afe34b34cf8db41f87a677afd4c8f48dc61105a172d4c050bca662add7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 71(2-3).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b907ce5f-45bc-4e31-b8ce-000000000013",
+      "inputSha256": "0c30876f386e2d34f8320c6001dc0737da1877bcae18f5a62fba34eca94a877a",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "A specific mandatory restricted standard can later affect product procurement, not a duty arising from the enabling provision alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Restricted mandatory act is subject to Article 90(2), fallback Article 6 if restrictions impossible, application timing and Article 95 product-family activation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The power is vested in the Commission; the alternative institutional actor is not established by this paragraph.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2cec8bf166c51c191bf282e8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "The action accurately describes Commission power over an unsatisfactory standard, but the actor field also says relevant institutional actor without support."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0c30876f386e2d34f8320c6001dc0737da1877bcae18f5a62fba34eca94a877a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 5(8).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b907ce5f-45bc-4e31-b8ce-000000000014",
+      "inputSha256": "c26aec0e261de89f7c3910e39ae526400869a8bcf43fb7203d07adf0fd8c6f66",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Formal objections to standards affect standards context; ordinary contractors have no formal objection power under this paragraph.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Commission expert-group support and formal objection procedure must not be extended to private contractors; separate Article 11 evidence is required for full procedural interpretation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2cec8bf166c51c191bf282e8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "The CPR trigger and named institutional actors are accurately quoted; the incorporated Regulation 1025/2012 Article 11 procedure was not independently checked."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": ["Regulation (EU) No 1025/2012 Article 11"],
+      "attestation": {
+        "propositionSha256": "c26aec0e261de89f7c3910e39ae526400869a8bcf43fb7203d07adf0fd8c6f66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 5(9).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b907ce5f-45bc-4e31-b8ce-000000000015",
+      "inputSha256": "eeaaad6e660394c669ac95aa4792412436356b67a9e8f3b887fad476c61cdcf5",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Horizontal characteristics may inform later construction product documentation, but this enabling power is not a contractor obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 89 delegated-act procedure and exact Annex X changes determine the operative characteristics; no actual amendment or activation verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The power is vested in the Commission; the alternative institutional actor is not established by this paragraph.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2cec8bf166c51c191bf282e8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "The Annex X amendment power is specifically the Commission's, not any other relevant institutional actor as the actor field suggests."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eeaaad6e660394c669ac95aa4792412436356b67a9e8f3b887fad476c61cdcf5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 5(10).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-c0927e70-474e-4bb5-b8be-491757ef268f",
+      "inputSha256": "7305184c857c704a93de9099080628cebd42fd8a6efe466aa6585672b1499ccf",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "A market restriction can affect procurement and supply chain evidence indirectly; the objection clock belongs to institutions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 65(8) restrictive action and Article 66 safeguard procedure must be distinguished from contractor appeal rights or deadlines.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37b0cf6fc8ce2140bab2dd5e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Two months from receipt of paragraph 4 information without other Member State or Commission objection makes the provisional measure deemed justified."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7305184c857c704a93de9099080628cebd42fd8a6efe466aa6585672b1499ccf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 65(7).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-e2b15a73-5321-4ad0-87f0-3040be45c64a",
+      "inputSha256": "5b0d19c58cb6c2618ee40c29b9cc8277ada1d262847a1f97623b08e295d9d7da",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Used-product scope affects reuse and procurement planning indirectly, with no blanket duty for construction contractors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Request under Regulation 1025/2012 Article 10 is contextual; actual request and product family determine coverage, not the general requirement alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-320a8505a42e5bb00e5bee08",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Commission standardisation request must expressly include or exclude used products; it does not automatically include or exclude all used products."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Original CPR transitional and commencement provisions examined; current product-specific activation and amendment chain remain unverified."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5b0d19c58cb6c2618ee40c29b9cc8277ada1d262847a1f97623b08e295d9d7da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Ordinary Belgian construction contractor acting solely as purchaser or installer, not the institutional actor addressed by Art 5(2).",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 60c612fabdb90150ba0753dd4417eee0e5577a59",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 60c612fabdb90150ba0753dd4417eee0e5577a59",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.3
+    }
+  ],
+  "notes": "Independent semantic classification of rejected P3 records. Prior legacy rejection notes were visible, so blindness is not attested. Original source and material article context read; full cross-source and shared-context reading not completed. No remediation or retrieval promotion; rejection retained on product scope."
+}

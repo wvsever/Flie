@@ -25,7 +25,9 @@ def row(pid=A, **changes):
         "jurisdiction": "BE", "authorityType": "UNKNOWN", "sourceAuthorities": ["LEGISLATION"], "priority": "P0",
         "regulatoryIds": ["REG-00000000-0000-4000-8000-000000000001"], "formalStatus": "RESEARCH_REVIEWED",
         "lifecycle": "ACTIVE", "successorIds": [], "reviewStatus": "PASSED", "factoryReady": True, "gateReasons": [],
-        "evidenceValidation": "PASS", "graphValidation": "PASS", "dimensions": dict(quality.UNKNOWN),
+        "evidenceValidation": "PASS", "graphValidation": "PASS",
+        "dimensions": dict(quality.UNKNOWN, applicability="VERIFIED"),
+        "applicabilityScope": {"actor": "Employer", "jurisdiction": "BE", "facts": ["construction worksite"]},
         "productRelevance": {"construction": "DIRECT", "cleaning": "UNKNOWN"}, "conflicts": [],
         "negativeAssessments": [], "assessments": [],
         "legalValidity": {"applicationFrom": {"status": "KNOWN", "value": "2020-01-01"},
@@ -122,6 +124,64 @@ class Modes(unittest.TestCase):
         self.assertEqual(mode_of(historical), "HISTORICAL")
         self.assertEqual(mode_of(dict(historical, formalStatus="PROPOSED")), "RESTRICTED")
 
+    def test_unknown_or_limited_scope_is_context_only_in_every_domain(self):
+        cases = [
+            row(productRelevance={"construction": "UNKNOWN"}),
+            row(dims={"applicability": "UNKNOWN"}),
+            row(dims={"applicability": "PARTIAL"}),
+            row(dims={"applicability": "NOT_APPLICABLE"}),
+            row(applicabilityScope=None),
+            row(applicabilityScope={"actor": "Employer", "jurisdiction": "UNKNOWN", "facts": ["site"]}),
+            row(applicabilityScope={"actor": "Employer", "jurisdiction": "BE", "facts": []}),
+            row(actor=""),
+        ]
+        for r in cases:
+            with self.subTest(r=r):
+                self.assertEqual(mode_of(r), "CONTEXTUAL")
+                self.assertEqual(retrieval.query([r], AS_OF, modes=("ACTIONABLE",)), [])
+                self.assertIn("not a duty of the user", retrieval.query([r], AS_OF)[0]["modeReasons"][0])
+        self.assertEqual(mode_of(row(dims={"applicability": "UNKNOWN"}, productRelevance={"cleaning": "DIRECT"}),
+                                 domain="cleaning"), "CONTEXTUAL")
+
+    def test_current_projection_does_not_reuse_expired_positive_scope(self):
+        scenario = row()["applicabilityScope"]
+        assessment = {"id": "qa-example", "asOf": AS_OF,
+                      "dimensions": {"applicability": {"value": "VERIFIED", "scenario": scenario}},
+                      "productRelevance": {"construction": {"value": "DIRECT"}}}
+        entry = {"id": "qa-example", "assessment": assessment, "staleReasons": [],
+                 "temporalValidity": {"status": "VALID", "evaluatedAsOf": AS_OF}}
+        def projected(e):
+            result = quality.project(A, [e], {"construction": "CURRENT"}, AS_OF)
+            return row(dimensions=result["dimensions"], productRelevance=result["productRelevance"],
+                       applicabilityScope=result["dimensionScopes"].get("applicability", {}).get("scenario"),
+                       conflicts=result["conflicts"])
+        self.assertEqual(mode_of(projected(entry)), "ACTIONABLE")
+        expired = dict(entry, staleReasons=["TEMPORAL_COVERAGE_UNKNOWN"],
+                       temporalValidity={"status": "STALE", "evaluatedAsOf": AS_OF})
+        self.assertEqual(mode_of(projected(expired)), "CONTEXTUAL")
+        self.assertEqual(mode_of(projected(dict(entry, temporalValidity={"status": "VALID",
+                                                                          "evaluatedAsOf": "2026-12-13"}))),
+                         "CONTEXTUAL")
+
+    def test_force_unknown_and_nonvalidated_graph_cannot_escape_through_relevance(self):
+        for relevance in ("DIRECT", "INDIRECT", "CONTEXTUAL", "IRRELEVANT", "UNKNOWN"):
+            with self.subTest(relevance=relevance):
+                self.assertEqual(mode_of(row(legalValidity={}, productRelevance={"construction": relevance})),
+                                 "RESTRICTED")
+        self.assertEqual(mode_of(row(graphValidation="NOT_VALIDATED")), "RESTRICTED")
+        self.assertEqual(mode_of(row(graphValidation="NOT_VALIDATED", lifecycle="HISTORICAL")), "RESTRICTED")
+
+    def test_positive_force_does_not_override_application_and_end_boundaries(self):
+        for key in ("repeal", "applicationUntil"):
+            with self.subTest(key=key):
+                r = row(dims={"legalForce": "IN_FORCE"}, legalValidity={key: {"status": "KNOWN", "value": AS_OF}})
+                self.assertEqual(mode_of(r), "RESTRICTED")
+        self.assertEqual(mode_of(row(dims={"legalForce": "IN_FORCE"}, legalValidity={
+            "entryIntoForce": {"status": "KNOWN", "value": "2027-01-01"}})), "RESTRICTED")
+        self.assertEqual(mode_of(row(dims={"legalForce": "IN_FORCE"}, legalValidity={
+            "entryIntoForce": {"status": "KNOWN", "value": "2020-01-01"},
+            "applicationFrom": {"status": "KNOWN", "value": "2027-01-01"}})), "CONTEXTUAL")
+
     def test_assessed_legal_force_wins_over_dates(self):
         r = row(dims={"legalForce": "ANNULLED"})
         self.assertEqual(retrieval.mode(r, AS_OF, "construction")[2:], ("ANNULLED", "assessment"))
@@ -160,7 +220,7 @@ class Queries(unittest.TestCase):
             row(A, lifecycle="SUPERSEDED", formalStatus="REJECTED", factoryReady=False,
                 reviewStatus="FAILED", legalValidity={}, evidenceValidation="FAIL", priority="P0"),
             row(B, legalValidity={}, priority="P1"),
-            row(C, productRelevance={"construction": "UNKNOWN"}, priority="P2"),
+            row(C, productRelevance={"construction": "UNKNOWN"}, dims={"applicability": "UNKNOWN"}, priority="P2"),
         ]
         counts = retrieval.counts(rows, AS_OF)
         d = counts["restrictionDiagnostics"]
@@ -173,9 +233,14 @@ class Queries(unittest.TestCase):
         self.assertEqual(d["restrictedFormalRejections"], 1)
         self.assertEqual(d["restrictedGateReadyWithUnknownLegalForce"], 1)
         self.assertEqual(d["existingGateReadyByMode"]["RESTRICTED"], 1)
-        self.assertEqual(d["actionableUnknownDimensions"]["domainRelevance"], 1)
-        self.assertEqual(d["actionableUnknownDimensions"]["applicability"], 1)
-        self.assertEqual(d["modesByPriority"]["P2"]["ACTIONABLE"], 1)
+        self.assertEqual(d["actionableUnknownDimensions"], {"domainRelevance": 0, "applicability": 0})
+        self.assertEqual(d["modesByPriority"]["P2"]["CONTEXTUAL"], 1)
+        withheld = d["contextualActionableScopeWithheld"]
+        self.assertEqual(withheld["population"], 1)
+        self.assertEqual(withheld["conditions"], {"DOMAIN_RELEVANCE_UNKNOWN": 1, "APPLICABILITY_UNKNOWN": 1})
+        self.assertEqual(withheld["records"], [{"id": C, "digest": "a" * 64, "priority": "P2",
+                                               "conditions": ["DOMAIN_RELEVANCE_UNKNOWN", "APPLICABILITY_UNKNOWN"]}])
+        self.assertFalse(withheld["recordsTruncated"])
         self.assertEqual(retrieval.dumps(counts), retrieval.dumps(retrieval.counts(list(reversed(rows)), AS_OF)))
 
     def test_navigation_and_compact_rows(self):
@@ -186,7 +251,8 @@ class Queries(unittest.TestCase):
         self.assertIsNone(retrieval.neighbours(self.rows(), "lk-missing"))
         c = retrieval.compact(retrieval.query(self.rows(), AS_OF)[0])
         self.assertEqual(c["productRelevance"], {"construction": "DIRECT"})
-        self.assertEqual(c["dimensions"], {})  # unknown dimensions are omitted, never shown as a value
+        self.assertEqual(c["dimensions"], {"applicability": "VERIFIED"})  # unknown dimensions are omitted
+        self.assertEqual(c["applicabilityScope"]["actor"], "Employer")
         self.assertNotIn("evidence", c)
 
 
@@ -196,7 +262,8 @@ class FreshProjectionCounts(unittest.TestCase):
                        "policyVersion": "1.0.0", "corpusDigest": "b" * 64,
                        "sourceRegistryDigest": "c" * 64, "evidenceValidationPerformed": True,
                        "domains": {"construction": "CURRENT", "cleaning": "CANDIDATE"},
-                       "invalidAssessments": [], "invalidResults": [], "temporalAttestations": {"invalid": []}}
+                       "invalidAssessments": [], "invalidResults": [], "temporalAttestations": {"invalid": []},
+                       "assessmentHistoryCandidates": [], "ledgerProvided": False}
         self.rows = Queries().rows()
 
     def test_combined_counts_equal_normal_retrieval_without_second_build(self):
@@ -239,7 +306,7 @@ class FreshProjectionCounts(unittest.TestCase):
 class Remote(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
-        self.ex = types.SimpleNamespace(root=pathlib.Path(self.dir.name))
+        self.ex = types.SimpleNamespace(root=pathlib.Path(self.dir.name), _assessment_validation_cache=None)
         meta = {"asOf": AS_OF, "domains": {"construction": "CURRENT", "cleaning": "CANDIDATE"}, "baseCommit": "a" * 40}
         rows = Queries().rows()
         self.patch = mock.patch.object(retrieval, "build", return_value=(meta, rows))
@@ -275,18 +342,286 @@ class Remote(unittest.TestCase):
         self.assertIn("retrieval.query", remote.READ_ONLY)
         self.assertIn("quality.report", remote.READ_ONLY)
 
+    def test_diagnostics_share_only_executor_local_assessment_receipts(self):
+        report = {"summary": {"propositions": 3}, "invalidAssessments": [], "baseCommit": "a" * 40,
+                  "evidenceValidationPerformed": False, "asOf": AS_OF, "invalidResults": [],
+                  "assessmentHistoryCandidates": [], "ledgerProvided": False}
+        from legalfactory import sourcecoverage
+        coverage = {"baseCommit": "a" * 40, "metrics": {}, "confirmedCompleteness": False}
+        with mock.patch.object(quality, "build", return_value=report) as build, \
+                mock.patch.object(quality, "markdown", return_value="# report\n"), \
+                mock.patch.object(sourcecoverage, "build", return_value=coverage), \
+                mock.patch.object(sourcecoverage, "files", return_value={}):
+            remote.op_quality_report(self.ex, {}, {"asOf": AS_OF, "validateEvidence": False})
+            first = build.call_args.kwargs["assessment_cache"]
+            remote.op_source_coverage(self.ex, {}, {"asOf": AS_OF, "validateEvidence": False})
+            self.assertIs(build.call_args.kwargs["assessment_cache"], first)
+            other = types.SimpleNamespace(root=self.ex.root)
+            remote.op_quality_report(other, {}, {"asOf": AS_OF, "validateEvidence": False})
+            self.assertIsNot(build.call_args.kwargs["assessment_cache"], first)
+
     def test_quality_report(self):
         report = {"summary": {"propositions": 3, "dimensions": {}}, "invalidAssessments": [], "baseCommit": "a" * 40,
-                  "evidenceValidationPerformed": False, "asOf": AS_OF}
+                  "evidenceValidationPerformed": False, "asOf": AS_OF, "invalidResults": [],
+                  "assessmentHistoryCandidates": [], "ledgerProvided": False}
         with mock.patch.object(quality, "build", return_value=report) as build, \
                 mock.patch.object(quality, "markdown", return_value="# report\n"):
             summary, files = remote.op_quality_report(self.ex, {}, {"asOf": AS_OF, "validateEvidence": False})
         self.assertIsNone(build.call_args.kwargs["evidence_cache"])
+        self.assertIsInstance(self.ex._assessment_validation_cache, quality.AssessmentValidationCache)
+        self.assertIs(build.call_args.kwargs["assessment_cache"], self.ex._assessment_validation_cache)
         self.assertEqual(summary["summary"], {"propositions": 3})
-        self.assertEqual(set(files), {"quality-projection.json", "quality-baseline.md"})
+        self.assertEqual(set(files), {"quality-projection.json", "quality-baseline.md", "assessment-history-index.json"})
+        self.assertEqual(json.loads(files["assessment-history-index.json"])["candidateCount"], 0)
         with self.assertRaises(remote.Refusal):
             remote.op_quality_report(self.ex, {}, {})
 
+
+class TrustedRetrieval(unittest.TestCase):
+    def setUp(self):
+        from legalfactory import trusted_retrieval as trusted
+        self.trusted = trusted
+        self.row = row(dims=dict(trusted.REQUIRED))
+        self.row["assessments"] = ["qa-example"]
+        self.record = {
+            "propositionId": A, "propositionDigest": self.row["digest"],
+            "assessmentReferences": {k: ["qa-example"] for k in
+                                     [*trusted.REQUIRED, "productRelevance/construction"]},
+            "assessments": [{"id": "qa-example", "propositionDigest": self.row["digest"],
+                             "asOf": AS_OF, "staleReasons": [],
+                             "temporalValidity": {"status": "VALID", "evaluatedAsOf": AS_OF},
+                             "qualifiedDimensions": [*trusted.REQUIRED, "productRelevance/construction"],
+                             "policyVersion": "1.0.0", "resultReference": "result.json",
+                             "resultSha256": "c" * 64, "sourceDigests": {"example-act": "b" * 64},
+                             "dependencyDigests": {B: "d" * 64}}]}
+        self.report = {"asOf": AS_OF, "evidenceValidationPerformed": True,
+                       "invalidAssessments": [], "invalidResults": [],
+                       "temporalAttestations": {"invalid": []},
+                       "historyReconciliations": {"invalid": [], "entries": []},
+                       "assessmentHistoryCandidates": [], "domains": {"construction": "CURRENT"},
+                       "policyVersion": "1.0.0", "_trustedDigestIndex": {B: "d" * 64}}
+        self.registry = {"example-act": {"sha256": "b" * 64, "status": "VERIFIED",
+                                        "authority": sorted(quality.INTERVAL_AUTHORITIES)[0]}}
+
+    def evaluate(self, history=None, findings=None, actor="Employer", facts=("construction worksite",)):
+        return self.trusted.eligibility(self.row, self.record, self.report, history or {}, findings or {},
+                                        self.registry, "construction", actor, "BE", facts)
+
+    def test_exact_verified_scenario_and_provenance(self):
+        result = self.evaluate()
+        self.assertTrue(result["authoritative"])
+        self.assertEqual(result["classification"], "VERIFIED_APPLICABLE_AS_OF")
+        self.assertEqual(result["digest"], self.row["digest"])
+        self.assertEqual(result["evidence"], self.row["evidence"])
+        self.assertEqual(result["assessments"][0]["dependencyDigests"], {B: "d" * 64})
+        for actor, facts in (("Former Employer", ("construction worksite",)),
+                             ("Employer", ("different facts",)), ("Employer", ())):
+            result = self.evaluate(actor=actor, facts=facts)
+            self.assertFalse(result["authoritative"])
+            self.assertIn("EXACT_ASSESSED_SCENARIO_REQUIRED", result["eligibilityReasons"])
+            self.assertNotIn("title", result)
+
+    def test_fail_closed_on_stale_conflicting_restricted_or_changed_bindings(self):
+        mutations = [
+            lambda: self.row.update(conflicts=["correctness"]),
+            lambda: self.row.update(formalStatus="REJECTED"),
+            lambda: self.row.update(evidenceValidation="FAIL"),
+            lambda: self.record["assessments"][0]["temporalValidity"].update(status="STALE"),
+            lambda: self.record["assessments"][0]["temporalValidity"].update(evaluatedAsOf="2026-12-13"),
+            lambda: self.registry["example-act"].update(sha256="e" * 64),
+            lambda: self.report["_trustedDigestIndex"].update({B: "e" * 64}),
+            lambda: self.report.update(evidenceValidationPerformed=False),
+            lambda: self.row["legalValidity"].update(applicationUntil={"status": "KNOWN", "value": AS_OF}),
+            lambda: self.record["assessments"][0].update(qualifiedDimensions=[]),
+        ]
+        for change in mutations:
+            self.setUp()
+            change()
+            self.assertFalse(self.evaluate()["authoritative"])
+            self.assertNotIn("title", self.evaluate())
+
+    def test_material_findings_and_dependency_history_block(self):
+        self.assertFalse(self.evaluate(findings={A: ["MATERIAL_FINDING_NOT_VERIFIED_CLOSED:lf-1"]})["authoritative"])
+        self.assertFalse(self.evaluate(history={B: ["UNRECONCILED_HISTORY:FINAL_REVIEW"]})["authoritative"])
+
+    def test_history_requires_unambiguous_authenticated_current_reconciliation(self):
+        self.report["assessmentHistoryCandidates"] = [
+            {"propositionId": A, "groups": [{"matchesCurrentDigest": True, "results": [
+                {"phase": "FINAL_REVIEW", "disposition": v, "completedAt": AS_OF}
+                for v in ("PASS", "REJECT")]}]}]
+        self.assertIn(A, self.trusted._history_blocks(self.report))
+        entry = {"propositionId": A, "phase": "FINAL_REVIEW", "outcome": "VERIFIED_RECONCILIATION",
+                 "current": True, "authenticated": False}
+        self.report["historyReconciliations"]["entries"] = [entry]
+        self.assertIn(A, self.trusted._history_blocks(self.report))
+        entry["authenticated"] = True
+        self.assertNotIn(A, self.trusted._history_blocks(self.report))
+        self.report["historyReconciliations"]["entries"].append(dict(entry, outcome="UNRESOLVED"))
+        self.assertIn(A, self.trusted._history_blocks(self.report))
+
+
+class TrustedPassageProvenance(unittest.TestCase):
+    def setUp(self):
+        from legalfactory import trusted_passages
+        self.module = trusted_passages
+        self.evidence = {"id": "ev-1", "sourceId": "act", "sourceSha256": "a" * 64,
+                         "passageId": "p-1", "versionId": "version-1"}
+        self.indexed = {"p-1": {"id": "p-1", "source": "act", "sourceSha256": "a" * 64,
+                               "versionId": "version-1", "authority": "LEGISLATION",
+                               "status": "VERIFIED", "text": "synthetic"}}
+        self.registry = {"act": {"sha256": "a" * 64, "authority": "LEGISLATION", "status": "VERIFIED"}}
+        self.result = {"evidence": ["act#p-1"]}
+
+    def bind(self):
+        return self.module.bind(self.result, {"evidence": [self.evidence]}, self.registry, self.indexed)
+
+    def test_exact_passage_digest_and_version(self):
+        bindings, reasons = self.bind()
+        self.assertEqual(reasons, [])
+        self.assertEqual(bindings[0]["versionId"], "version-1")
+        self.assertEqual(bindings[0]["passageSha256"], self.module.queue.sha(self.indexed["p-1"]))
+        self.assertEqual(bindings[0]["bindingKind"], "INDEXED_PUBLISHER_VERSION")
+        self.assertNotIn("text", bindings[0])
+        self.evidence["versionId"] = self.indexed["p-1"]["versionId"] = ""
+        bindings, reasons = self.bind()
+        self.assertEqual(reasons, [])
+        self.assertEqual(bindings[0]["bindingKind"], "INDEXED_ARCHIVE_SNAPSHOT")
+
+    def test_missing_changed_or_unverified_passage_blocks(self):
+        for change in (
+                lambda: self.evidence.pop("versionId"),
+                lambda: self.indexed["p-1"].update(versionId="other"),
+                lambda: self.indexed["p-1"].update(sourceSha256="b" * 64),
+                lambda: self.registry["act"].update(status="UNKNOWN"),
+                lambda: self.indexed.pop("p-1"),
+                lambda: self.result.update(evidence=["act#missing"])):
+            self.setUp()
+            change()
+            bindings, reasons = self.bind()
+            self.assertEqual(bindings, [])
+            self.assertTrue(reasons)
+
+    def test_attach_withholds_provisional_success_when_passage_missing(self):
+        result = dict(self.result, id=A, digest="a" * 64, authoritative=True, title="synthetic",
+                      assessments=[{}], applicabilityScope={}, regulatoryIds=[])
+        with tempfile.TemporaryDirectory() as temp:
+            path = pathlib.Path(temp) / self.module.queue.PROP_DIR / f"{A}.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({"id": A, "evidence": [self.evidence]}))
+            with mock.patch.object(self.module.queue, "review_module") as review, \
+                    mock.patch.object(quality, "index_passages"):
+                review.return_value.proposition_digest.return_value = result["digest"]
+                self.module.attach(temp, [result], self.registry)
+        self.assertFalse(result["authoritative"])
+        self.assertEqual(result["classification"], "INSUFFICIENT_VERIFICATION")
+        self.assertFalse({"title", "evidence", "assessments", "applicabilityScope"} & result.keys())
+
+
+class Distribution(unittest.TestCase):
+    def metadata(self):
+        return {"asOf": AS_OF, "evidenceValidationPerformed": True, "committedDomains": ["construction"],
+                "baseCommit": "a" * 40, "corpusDigest": "b" * 64, "sourceRegistryDigest": "c" * 64,
+                "policyVersion": "test", "retrievalVersion": retrieval.VERSION}
+
+    def trusted(self, r):
+        return {r["id"]: {"authoritative": True, "digest": r["digest"], "asOf": AS_OF,
+                          "evidence": r["evidence"], "applicabilityScope": r["applicabilityScope"],
+                          "assessments": []}}
+
+    def test_digest_bound_deterministic_incremental_bundle(self):
+        from legalfactory import distribution as d
+        rows = [row(kind="obligation"), row(B, formalStatus="REJECTED"),
+                row(C, productRelevance={"construction": "INDIRECT"})]
+        version, objects = d._bundle(self.metadata(), rows, self.trusted(rows[0]))
+        self.assertEqual((version, objects), d._bundle(self.metadata(), list(reversed(rows)), self.trusted(rows[0])))
+        manifest = json.loads(objects[version])
+        self.assertEqual(manifest["counts"]["ACTIONABLE"], 1)
+        self.assertEqual(manifest["counts"]["RESTRICTED"], 1)
+        page = json.loads(objects[manifest["partitions"][0]["pages"][0]])
+        self.assertEqual([x["id"] for x in page], [A])
+        self.assertNotIn("sourceReferences", page[0])
+        detail = json.loads(objects[page[0]["detailDigest"]])
+        self.assertEqual(detail["applicability"], "UNKNOWN")
+        self.assertEqual(detail["digest"], rows[0]["digest"])
+        self.assertEqual(detail["sourceReferences"], rows[0]["evidence"])
+        self.assertTrue(all(d.sha(data) == digest for digest, data in objects.items()))
+        changed = dict(self.metadata(), baseCommit="d" * 40)
+        successor, next_objects = d._bundle(changed, rows, self.trusted(rows[0]))
+        self.assertNotEqual(version, successor)
+        self.assertEqual(set(objects) & set(next_objects), set(objects) - {version})
+        with tempfile.TemporaryDirectory() as temp:
+            initial = d.write_objects(temp, objects)
+            increment = d.write_objects(temp, next_objects)
+            self.assertEqual(increment["createdObjects"], 1)
+            self.assertEqual(increment["newObjectBytes"], len(next_objects[successor]))
+            self.assertEqual(increment["reusedObjects"], len(objects) - 1)
+            self.assertGreater(initial["bundleBytes"], 0)
+            (pathlib.Path(temp) / version).write_text("corrupt")
+            with self.assertRaises(ValueError):
+                d.write_objects(temp, objects)
+
+    def test_fails_closed(self):
+        from legalfactory import distribution as d
+        with self.assertRaises(ValueError):
+            d._bundle(dict(self.metadata(), evidenceValidationPerformed=False), [row()], {})
+        with self.assertRaises(ValueError):
+            d._bundle(self.metadata(), [row(), row()], {})
+        with self.assertRaises(ValueError):
+            d._bundle(self.metadata(), [row(kind="obligation", evidence=[])], self.trusted(row(evidence=[])))
+        version, objects = d._bundle(self.metadata(), [row(reviewStatus="STALE"), row(B, conflicts=["correctness"])], {})
+        self.assertEqual(json.loads(objects[version])["partitions"], [])
+        self.assertEqual(len(objects), 1)
+        version, objects = d._bundle(self.metadata(), [row(kind="obligation")], {})
+        self.assertEqual(json.loads(objects[version])["withheldActionable"], 1)
+        self.assertEqual(len(objects), 1)
+        with self.assertRaises(ValueError):
+            d._bundle(self.metadata(), [row(kind="obligation")],
+                      {A: dict(self.trusted(row())[A], digest="b" * 64)})
+
+
+    def test_publication_registration_last_and_revocation(self):
+        from legalfactory import distribution as d, distribution_publish as p
+
+        class Store:
+            def __init__(self):
+                self.objects, self.versions, self.calls = {}, {}, []
+            def read(self, digest):
+                return self.objects.get(digest)
+            def put(self, digest, raw):
+                self.calls.append(("put", digest))
+                self.objects[digest] = raw
+            def version(self, version):
+                return self.versions.get(version)
+            def register(self, version, date):
+                self.calls.append(("register", version))
+                self.versions.setdefault(version, {"as_of": date, "revoked": 0})
+            def revoke(self, version, date):
+                current = self.versions.get(version)
+                if current is None or current["as_of"] == date:
+                    self.versions[version] = {"as_of": date, "revoked": 1}
+
+        r = row(kind="obligation")
+        version, objects = d._bundle(self.metadata(), [r], self.trusted(r))
+        store = Store()
+        self.assertEqual(p.publish(store, version, objects)["createdObjects"], len(objects))
+        self.assertEqual(store.calls[-2:], [("put", version), ("register", version)])
+        self.assertEqual(p.publish(store, version, objects)["reusedObjects"], len(objects))
+        self.assertTrue(p.revoke(store, version, AS_OF)["revoked"])
+        with self.assertRaises(ValueError):
+            p.publish(store, version, objects)
+        store = Store()
+        digest = next(k for k in objects if k != version)
+        store.objects[digest] = b"corrupt"
+        with self.assertRaises(ValueError):
+            p.publish(store, version, objects)
+        self.assertIsNone(store.version(version))
+        with self.assertRaises(ValueError):
+            p.publish(store, version, dict(objects, **{digest: b"corrupt"}))
+        self.assertIsNone(store.version(version))
+        store = Store()
+        p.revoke(store, version, AS_OF)
+        with self.assertRaises(ValueError):
+            p.publish(store, version, objects)
 
 if __name__ == "__main__":
     unittest.main()

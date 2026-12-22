@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "a0f371547815d7fad07d89f3c01ffdfd7baaefefbe49c3121ae0defa80e3f664",
+    "propositionId": "lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb",
+    "results": [
+      {
+        "completedAt": "2026-12-10T14:57:40Z",
+        "disposition": "SPLIT",
+        "itemSha256": "7ecb8e68aafdf9effeeff29200a2b9c01a286182c94d9ca8a8f0cad5587a8a50",
+        "policySha256": "fbb11989707ff30d9d0128ccf738fa3dd9b85d0c5898a162d3716ee6deece367",
+        "reference": "docs/legal-knowledge/review/results/lp-30cf10dd82e2fcd797d3e3d8-INITIAL_REVIEW-run-5aa42c0b-8116-4ddd-9fc4-f7d17fdd4875.json",
+        "resultSha256": "909fe5883f402279714f32f09430b41a612f5649440f24253175d0486175b7bc",
+        "reviewerSession": "run-5aa42c0b-8116-4ddd-9fc4-f7d17fdd4875"
+      },
+      {
+        "completedAt": "2026-12-10T14:57:10Z",
+        "disposition": "PASS",
+        "itemSha256": "01152c0bdc3f6b2357742aca379153b82416ded69ec68e5e7aa12dbcaaeb521d",
+        "policySha256": "fbb11989707ff30d9d0128ccf738fa3dd9b85d0c5898a162d3716ee6deece367",
+        "reference": "docs/legal-knowledge/review/results/lp-30cf10dd82e2fcd797d3e3d8-INITIAL_REVIEW-run-8cf0a59e-231c-486b-b0b6-cbe797ec2ff0.json",
+        "resultSha256": "b90cdc8ddb591f55f56754d5ce7afcbbbcc291f1f591bc5cf894cde60178dcce",
+        "reviewerSession": "run-8cf0a59e-231c-486b-b0b6-cbe797ec2ff0"
+      }
+    ],
+    "sourceDigests": {
+      "wellbeing-at-work-code-2017": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  },
+  "packageId": "lp-671351254eac4a5d03f7233f",
+  "fence": 555,
+  "reviewerSession": "gpt62-reconcile-20261219-d1",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-19",
+  "outcome": "UNRESOLVED",
+  "differenceDimensions": ["ACTOR", "MATERIALITY", "REMEDIATION_STRATEGY"],
+  "scope": "Archived Belgian Well-being Code I.2-25 and I.2-26; separate employer enabling duty and worker protection/notice, not certification of current legal force.",
+  "conclusion": "The archived articles distinguish inability to reach the hierarchy or internal service and a worker's knowledge and means from the separate trigger of unavoidable serious and immediate danger when leaving. The rashness/gross-fault exception belongs to I.2-25 only. Both reviews correctly distinguish these legal rules and identify the same compound structure and title modality. They disagree on whether joining two independently amendable rules with distinct actors and triggers is a major defect warranting SPLIT or minor enough for PASS. The substantive reading is compatible, but this materiality/remediation disagreement cannot be eliminated by a vote. Preserve all findings and restricted use.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-30cf10dd82e2fcd797d3e3d8-INITIAL_REVIEW-run-5aa42c0b-8116-4ddd-9fc4-f7d17fdd4875.json": "SPLIT identifies the independently amendable duties and protections, treats their joining as MAJOR, and correctly confines the fault exception to I.2-25.",
+    "docs/legal-knowledge/review/results/lp-30cf10dd82e2fcd797d3e3d8-INITIAL_REVIEW-run-8cf0a59e-231c-486b-b0b6-cbe797ec2ff0.json": "PASS acknowledges the same separate articles, actor/triggers and title modality, but treats the compound structure as MINOR because the fields distinguish them; the underlying legal reading is compatible, not the disposition."
+  },
+  "evidence": [
+    {
+      "passageId": "p-9431969197b7494dcf29eb47",
+      "passageSha256": "8b227c82d7595c85de01edfc49945583ed4c197e76228c2b8722c5589582dda0",
+      "provision": "Codex welzijn, art. I.2-25",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "versionId": ""
+    },
+    {
+      "passageId": "p-63ef3bb4b25786522038ba19",
+      "passageSha256": "0900dfe89e30af1e9b9502c65fd6d878e3fc5e97b8be244c00f44458b334e09f",
+      "provision": "Codex welzijn, art. I.2-26",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "versionId": ""
+    }
+  ],
+  "blockers": [
+    "Independent resolution of the major/minor atomicity and disposition conflict; separate legal tests remain distinguishable.",
+    "Current amendment and force chain not certified; no finding closure."
+  ]
+}

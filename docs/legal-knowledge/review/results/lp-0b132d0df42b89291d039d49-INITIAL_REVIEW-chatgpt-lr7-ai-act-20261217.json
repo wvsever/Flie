@@ -1,0 +1,891 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0b132d0df42b89291d039d49",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-ai-act-20261217"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T16:40:15Z",
+  "completedAt": "2026-12-17T16:40:45Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    }
+  ],
+  "assigned": [
+    "lk-4e113d42-9c4c-4c14-a1a0-c5e275ff6d11",
+    "lk-5ec93463-6ec5-479b-94ad-2dff0fd30cb1",
+    "lk-7715fa89-74a0-4b89-9d3c-3a18924edb52",
+    "lk-7d7bd264-efdd-47bc-9f31-c55003e7d967",
+    "lk-8bc378f2-4c54-4700-9479-363532974e5a",
+    "lk-92346f8a-494a-4f5c-b839-c852bed74310",
+    "lk-a38b25f5-efc7-48ca-afc5-da93f6a9dafc",
+    "lk-b87a07ef-9814-4a88-bd18-a1f171080457",
+    "lk-b9dc6208-6ab1-48cf-82e8-d328538580f0",
+    "lk-c3ac503d-8ba1-4f60-b3bb-a74b9a318413",
+    "lk-d6ba60ad-32cb-49ed-9001-e56283dc1a24",
+    "lk-df07cc06-c735-4eab-bc9f-b394345598f2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4e113d42-9c4c-4c14-a1a0-c5e275ff6d11",
+      "inputSha256": "d2080d29b7b801c363f848ac09b8baf3bec18982785e992e73b499474ce23c8d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Separate Article 55(1)(a) model evaluation from (b) risk assessment and mitigation in a future authorized remediation; no split performed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5d994850cdd3bd10d1563ca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aeb390353919a458e41100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-959ea86438e7a0bd86ab1dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512d89eb20244e97cf8fc887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ade8fdacc0fb4afd90b02e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fadc0a40596e164454f75198",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d2080d29b7b801c363f848ac09b8baf3bec18982785e992e73b499474ce23c8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Classification only. Target evidence and relevant shared statutory passages inspected; specific implementing instruments and actual model/role facts not independently established."
+    },
+    {
+      "propositionId": "lk-5ec93463-6ec5-479b-94ad-2dff0fd30cb1",
+      "inputSha256": "f23f76d4c98f0db6d69d8808807a210b8113fb7d1b247f32f327b92d380c35a7",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Specify the 92(5) representation conditions and distinguish the persons legally/statutorily empowered to act for the provider from a generic Article 3(5) mandate holder.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3e2c4cd4d17aeef6c453263",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e412bc38fb3a779b6a83d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57a5ffdfd059e423f6cc1d31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6d3126aefcda871d6a0d93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f23f76d4c98f0db6d69d8808807a210b8113fb7d1b247f32f327b92d380c35a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Classification only. Target evidence and relevant shared statutory passages inspected; specific implementing instruments and actual model/role facts not independently established."
+    },
+    {
+      "propositionId": "lk-7715fa89-74a0-4b89-9d3c-3a18924edb52",
+      "inputSha256": "799f2d22f28f2fb99e5cde25a55f3484ee8eb38fcd7d4317da3d1dd90706170c",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Model provider documentation is not the direct administrative obligation of a construction customer or a downstream system provider.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ade8fdacc0fb4afd90b02e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fadc0a40596e164454f75198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8066c5e90d83aa80b5dfa6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d714be66addf8037ce7cd502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47f0e78385e71ef57f9f7f98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "799f2d22f28f2fb99e5cde25a55f3484ee8eb38fcd7d4317da3d1dd90706170c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Classification only. Target evidence and relevant shared statutory passages inspected; specific implementing instruments and actual model/role facts not independently established."
+    },
+    {
+      "propositionId": "lk-7d7bd264-efdd-47bc-9f31-c55003e7d967",
+      "inputSha256": "c1932b630944fde0f03416348e414fd5d6783391c0939575cdc358fd9d8baa16",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Systemic-risk model notification is not a routine construction-company filing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-512d89eb20244e97cf8fc887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ade8fdacc0fb4afd90b02e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fadc0a40596e164454f75198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c1932b630944fde0f03416348e414fd5d6783391c0939575cdc358fd9d8baa16",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Classification only. Target evidence and relevant shared statutory passages inspected; specific implementing instruments and actual model/role facts not independently established."
+    },
+    {
+      "propositionId": "lk-8bc378f2-4c54-4700-9479-363532974e5a",
+      "inputSha256": "a20d6cb41a8e77ba95a23089f70d73c31825833eae333c12323bdce837a2df5e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The requirement belongs to GPAI model providers; ordinary downstream users need not publish their model supplier's training-content summary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ade8fdacc0fb4afd90b02e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fadc0a40596e164454f75198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8066c5e90d83aa80b5dfa6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-959ea86438e7a0bd86ab1dc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a20d6cb41a8e77ba95a23089f70d73c31825833eae333c12323bdce837a2df5e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Classification only. Target evidence and relevant shared statutory passages inspected; specific implementing instruments and actual model/role facts not independently established."
+    },
+    {
+      "propositionId": "lk-92346f8a-494a-4f5c-b839-c852bed74310",
+      "inputSha256": "747efcbbd61e7e248045b92280b180e25131e2720f865aa9b47b2f2b3de8f34d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The three independently updateable information groups are compound at proposition granularity. No actual split performed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-645a0626c7abaa6d20d095c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d714be66addf8037ce7cd502",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f0e78385e71ef57f9f7f98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fadc0a40596e164454f75198",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "747efcbbd61e7e248045b92280b180e25131e2720f865aa9b47b2f2b3de8f34d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Classification only. Target evidence and relevant shared statutory passages inspected; specific implementing instruments and actual model/role facts not independently established."
+    },
+    {
+      "propositionId": "lk-a38b25f5-efc7-48ca-afc5-da93f6a9dafc",
+      "inputSha256": "97efeb9551cc12f5840412749a7c40590aa12d256e1d26cd0e0a202f2c08cf0b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Make the Article 53(2) exclusion explicit, including the systemic-risk override; distinguish it from the energy estimation permission.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d714be66addf8037ce7cd502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47f0e78385e71ef57f9f7f98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74199e71b2caadf1a501b3ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fadc0a40596e164454f75198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8066c5e90d83aa80b5dfa6f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "97efeb9551cc12f5840412749a7c40590aa12d256e1d26cd0e0a202f2c08cf0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Classification only. Target evidence and relevant shared statutory passages inspected; specific implementing instruments and actual model/role facts not independently established."
+    },
+    {
+      "propositionId": "lk-b87a07ef-9814-4a88-bd18-a1f171080457",
+      "inputSha256": "fe76e978e7d8b60b34b5afb656b2f9e3e9ee0566cc1bdb7dcd68fcf0733d6946",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "GPAI model provider enforcement response is outside ordinary construction employer duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c42d369d75b4270dc83e11bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e2c4cd4d17aeef6c453263",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e412bc38fb3a779b6a83d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6d3126aefcda871d6a0d93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fe76e978e7d8b60b34b5afb656b2f9e3e9ee0566cc1bdb7dcd68fcf0733d6946",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Classification only. Target evidence and relevant shared statutory passages inspected; specific implementing instruments and actual model/role facts not independently established."
+    },
+    {
+      "propositionId": "lk-b9dc6208-6ab1-48cf-82e8-d328538580f0",
+      "inputSha256": "56572f380f7b13553822073905fd1f881033a01811ce2a4d9a99d835f18f9e9e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This model-provider-specific protection obligation is distinct from general software-provider or employer security obligations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5d994850cdd3bd10d1563ca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aeb390353919a458e41100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-959ea86438e7a0bd86ab1dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512d89eb20244e97cf8fc887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ade8fdacc0fb4afd90b02e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "56572f380f7b13553822073905fd1f881033a01811ce2a4d9a99d835f18f9e9e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Classification only. Target evidence and relevant shared statutory passages inspected; specific implementing instruments and actual model/role facts not independently established."
+    },
+    {
+      "propositionId": "lk-c3ac503d-8ba1-4f60-b3bb-a74b9a318413",
+      "inputSha256": "f36273ab0f0cbda564110f4e9b5a3914a4999312f461687b3f7299be322f98e7",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The specific GPAI provider policy duty does not automatically transfer to a downstream application provider. Copyright law may apply separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ade8fdacc0fb4afd90b02e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fadc0a40596e164454f75198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8066c5e90d83aa80b5dfa6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f36273ab0f0cbda564110f4e9b5a3914a4999312f461687b3f7299be322f98e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Classification only. Target evidence and relevant shared statutory passages inspected; specific implementing instruments and actual model/role facts not independently established."
+    },
+    {
+      "propositionId": "lk-d6ba60ad-32cb-49ed-9001-e56283dc1a24",
+      "inputSha256": "cb599d8e78e976eae45c69d9e30076cf95646f8ac38460e3fc24689997611f71",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Legacy model-provider transition, not a deadline for ordinary construction software users.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-832a64cb73d3a07d36f3c601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d74437c90f0ce84590a81d82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "cb599d8e78e976eae45c69d9e30076cf95646f8ac38460e3fc24689997611f71",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Classification only. Target evidence and relevant shared statutory passages inspected; specific implementing instruments and actual model/role facts not independently established."
+    },
+    {
+      "propositionId": "lk-df07cc06-c735-4eab-bc9f-b394345598f2",
+      "inputSha256": "73efd99b9e120de29ac05567124b58efa096c683857751bd23d956cee32a1214",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "GPAI systemic-risk incident reporting is not the routine incident-reporting duty of construction employers or downstream users.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5d994850cdd3bd10d1563ca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aeb390353919a458e41100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-959ea86438e7a0bd86ab1dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512d89eb20244e97cf8fc887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ade8fdacc0fb4afd90b02e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "73efd99b9e120de29ac05567124b58efa096c683857751bd23d956cee32a1214",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Classification only. Target evidence and relevant shared statutory passages inspected; specific implementing instruments and actual model/role facts not independently established."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.2
+    }
+  ],
+  "notes": "Independent LR7 classification of GPAI model provider obligations. No promotion or remediation. Specific external instrument requirements and actual role/model facts remain unverified."
+}

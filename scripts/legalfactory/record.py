@@ -182,7 +182,8 @@ def passing(entries, pid, digest, prefer_family=None):
     out = []
     for name, r in entries:
         session = r["actor"]["sessionId"]
-        if session in excluded or r["actor"]["family"] not in FORMAL_FAMILIES:
+        if (session in excluded or r["actor"]["family"] not in FORMAL_FAMILIES
+                or r.get("reviewPurpose") == "ADVERSARIAL"):
             continue
         if r["actor"]["family"] == "GPT-6.2" and r["actor"]["role"] != "REVIEWER":
             continue  # GPT-6.2 formal reviews require a reviewer attestation, never an improvement result

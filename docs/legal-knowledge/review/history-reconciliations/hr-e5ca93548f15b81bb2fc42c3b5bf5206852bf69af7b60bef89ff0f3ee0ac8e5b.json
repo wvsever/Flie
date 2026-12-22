@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-8c31783880e79906f4412d71142d01dfce9852d80226e9b3616bb4a3f602348a",
+        "assessmentSha256": "8c31783880e79906f4412d71142d01dfce9852d80226e9b3616bb4a3f602348a",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-4f015687f95a10ae0c43c9ab-INITIAL_REVIEW-chatgpt-20261217-agent20-social.json"
+      },
+      {
+        "assessmentId": "qa-d8dd3686f6547d18c5d60f6f0124463d0e28b5868b66d4e1d774de186526cb92",
+        "assessmentSha256": "d8dd3686f6547d18c5d60f6f0124463d0e28b5868b66d4e1d774de186526cb92",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-14e2792dc693e558c48c1036-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json"
+      },
+      {
+        "assessmentId": "qa-fa2cf295be148f76e1e70f3235c2132a1da7c159b25787fa04551c6eb5dd7dc4",
+        "assessmentSha256": "fa2cf295be148f76e1e70f3235c2132a1da7c159b25787fa04551c6eb5dd7dc4",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-9c9f163f1292122b42173f75-INITIAL_REVIEW-chatgpt-lr7-temporal-scale-20261216.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "b6460d05841ba632a074df75e8cff035a6b592e4a1f9445977e5439b835819fd",
+    "propositionId": "lk-31d17ac8-f21a-472d-bb0b-6c8bdc745701",
+    "results": [
+      {
+        "completedAt": "2026-12-14T19:26:05Z",
+        "disposition": "REJECT",
+        "itemSha256": "7eb4cf9b26b37fa955f3a54416603e0e88db6e82e90ec67ab230b5761c79de09",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-14e2792dc693e558c48c1036-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+        "resultSha256": "e3e9c21dbf714a36de8866db62aa77e1fdb85201081a9e00c8ffe014161e6aeb",
+        "reviewerSession": "chatgpt-lr7c04-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T15:47:32Z",
+        "disposition": "REJECT",
+        "itemSha256": "1075aa65fd330e3e5c75836e82c0d1f5261e26e44cb8d7151af6a5503cde6f30",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-4f015687f95a10ae0c43c9ab-INITIAL_REVIEW-chatgpt-20261217-agent20-social.json",
+        "resultSha256": "2b4333e34b7ada5ca838020085734a73e21b40549242713539b3be55edb943d0",
+        "reviewerSession": "chatgpt-20261217-agent20-social"
+      },
+      {
+        "completedAt": "2026-12-16T08:51:09.879Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "0536155dc33027de2609da1b0145b70fd748943b485739077a921c69646c0924",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-9c9f163f1292122b42173f75-INITIAL_REVIEW-chatgpt-lr7-temporal-scale-20261216.json",
+        "resultSha256": "4f824d6caee13e3e390fc220bfc6ac0892112a9c58f697da350e482d76ea5f12",
+        "reviewerSession": "chatgpt-lr7-temporal-scale-20261216"
+      }
+    ],
+    "sourceDigests": {
+      "dimona-royal-decree-2002": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32"
+    }
+  },
+  "packageId": "lp-7f2195da4dc6ba8270c8c58e",
+  "fence": 545,
+  "reviewerSession": "gpt62-history-reconcile-20261219-c",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-19",
+  "outcome": "UNRESOLVED",
+  "differenceDimensions": [
+    "ACTOR",
+    "TEMPORAL_APPLICABILITY",
+    "SCOPE",
+    "EVIDENCE_AVAILABILITY",
+    "MATERIALITY"
+  ],
+  "scope": "Archived Belgian Dimona Royal Decree 5 November 2002 article 9septies paragraphs 1–2, historical reporting deadlines and actors, not current employer Dimona duties.",
+  "conclusion": "Exact archived Justel passage, consolidated to 31 March 2022, identifies RSZ as the reporting actor and separate 15 October 2007 and 1 March 2009 deadlines. The second explicitly concerns hotel-sector occasional workers; amendment note records RD 30 April 2007 article 6 effective 1 July 2007. The 2007 decree reproduction corroborates the wording, but authentic primary amendment/current consolidation was not available via the official web endpoint in this review. All three histories are compatible on actor and spent deadlines; the two REJECT reviews exclude an operational employer obligation while INCOMPLETE addresses current force and scope uncertainty. However logical completeness COMPLETE versus PARTIAL remains a same-scope dimension disagreement, and the seriousness of scope/currency findings is unresolved. Expired deadlines do not prove repeal. No finding closure or restoration.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-14e2792dc693e558c48c1036-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json": "REJECT (14 Dec): explicitly distinguishes two reports and identifies composite statement; construction contextual, logical completeness PARTIAL and historical employer applicability NOT_APPLICABLE.",
+    "docs/legal-knowledge/review/results/lp-4f015687f95a10ae0c43c9ab-INITIAL_REVIEW-chatgpt-20261217-agent20-social.json": "REJECT (17 Dec): government reporting only; contextual in all studied sectors, atomicity COMPOUND, logical completeness COMPLETE within archived paragraphs. This differs from PARTIAL despite similar scope; not silently superseded.",
+    "docs/legal-knowledge/review/results/lp-9c9f163f1292122b42173f75-INITIAL_REVIEW-chatgpt-lr7-temporal-scale-20261216.json": "INCOMPLETE (16 Dec): current force UNKNOWN only, identifies spent deadlines and the distinct hotel-sector scope. Does not assert a present contractor obligation or repeal."
+  },
+  "evidence": [
+    {
+      "passageId": "p-416033577be867e70ff52c00",
+      "passageSha256": "d4bd6e160cc617de88379b1d6f649a2616edc453c7abbafa25553de3edd2c91c",
+      "provision": "Dimona Royal Decree 5 November 2002, article 9septies",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "versionId": ""
+    }
+  ],
+  "blockers": [
+    "Authenticate original 2007 amending decree and post-2022 consolidation/repeal chain.",
+    "Resolve COMPLETE versus PARTIAL logical completeness and scope/currency finding materiality independently."
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a3e21d773003920452b4ac69",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-agent14-env"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T15:45:56Z",
+  "completedAt": "2026-12-17T15:49:34Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": [
+    "lk-5c7189d2-a39d-4c72-9b56-8e21d4f9a011",
+    "lk-a71e3d8c-a71c-4bd3-9e82-c8d2a7f10008",
+    "lk-a8c21f7e-e4b7-4a2d-9f31-c1b8d7a20009",
+    "lk-b3c9e7a1-a71c-4bd3-9e82-c8d2a7f10005",
+    "lk-c81b7e29-c7b1-48d3-9a2e-b7c1d9a3000a",
+    "lk-ca912e46-a39d-4c72-9b56-8e21d4f9a012",
+    "lk-d1b3f8e6-a37b-4ce2-9d81-b6c21f3a000b",
+    "lk-d1c7a2b9-a71c-4bd3-9e82-c8d2a7f10007",
+    "lk-d1e6b9f4-e4b7-4a2d-9f31-c1b8d7a20008",
+    "lk-d7b310c9-c48a-49e1-8d72-b7c1a6e2000b",
+    "lk-de7b9f30-e16a-4db8-9ac3-d0a3b7c10004",
+    "lk-e71f2c9b-a71c-4bd3-9e82-c8d2a7f10006",
+    "lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5c7189d2-a39d-4c72-9b56-8e21d4f9a011",
+      "inputSha256": "35448ef067377081ea4249e8eff8b5535d75e1c5c08d559958d5c5c4842ebc88",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Article 14(2),(5) supports the production-rights rule and temporary exception, but omits counting interim production against subsequently allocated rights and the article 14(1) production calculation.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7fe7a9b03eb815628f1e1989",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current Article 14 implementing allocation act and producer-specific rights not verified."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "35448ef067377081ea4249e8eff8b5535d75e1c5c08d559958d5c5c4842ebc88",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    },
+    {
+      "propositionId": "lk-a71e3d8c-a71c-4bd3-9e82-c8d2a7f10008",
+      "inputSha256": "0e5a4d77c7e59fa1eefe3db42a6dd6d092474ad73522ab73dc1835f8799e524f",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Article 17(7) first subparagraph supports the Commission's annual assessment and annual reporting; the separate shortage-triggered delegated act is not a contractor obligation.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6e5b0e8e5e0f709e197b295",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0e5a4d77c7e59fa1eefe3db42a6dd6d092474ad73522ab73dc1835f8799e524f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    },
+    {
+      "propositionId": "lk-a8c21f7e-e4b7-4a2d-9f31-c1b8d7a20009",
+      "inputSha256": "be44c2c38662aeb0871bb090159679a4ac1b7c04b854daaa8e3e2b4fec1e998b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 24(1)(c) supports the power, but the record omits the regular trade monitoring and risk-assessment basis and paragraph 2 environmental and socioeconomic considerations.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-497598a68edaaeee9122ed45",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Current delegated traceability instruments not verified."],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "be44c2c38662aeb0871bb090159679a4ac1b7c04b854daaa8e3e2b4fec1e998b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    },
+    {
+      "propositionId": "lk-b3c9e7a1-a71c-4bd3-9e82-c8d2a7f10005",
+      "inputSha256": "5cf7b74b70134075aacb0f86a61c2639226b2c01a6eafcd8a99978cc4e958be4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "Article 16(4) supports the maximum four-year exemption and both cumulative substantive conditions, but omits the regulation objectives and EMA data considerations and examination procedure.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65d6b850107ef57f44327a77",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any currently effective application-specific exemption implementing act not verified."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5cf7b74b70134075aacb0f86a61c2639226b2c01a6eafcd8a99978cc4e958be4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    },
+    {
+      "propositionId": "lk-c81b7e29-c7b1-48d3-9a2e-b7c1d9a3000a",
+      "inputSha256": "3e69a95dbaf44c93c0a889396e666d3d9c9d811033a0140c4e97d51439ace162",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 9 supports the Member State financing duty with the 31 December 2027 deadline, equipment placement date and covered gases; this does not assert Belgian producer implementation.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3487d3d62031ab0afd03a52",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3e69a95dbaf44c93c0a889396e666d3d9c9d811033a0140c4e97d51439ace162",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    },
+    {
+      "propositionId": "lk-ca912e46-a39d-4c72-9b56-8e21d4f9a012",
+      "inputSha256": "69ae36495311a40a938580a771ea39ea5bec73b278c08c30caaa3dda5b82203d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 31(1) supports the general Member State rule-making and enforcement duty; notification, penalty criteria and actual national amounts are distinct and not asserted.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84df05334944c8222ffacb65",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "69ae36495311a40a938580a771ea39ea5bec73b278c08c30caaa3dda5b82203d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    },
+    {
+      "propositionId": "lk-d1b3f8e6-a37b-4ce2-9d81-b6c21f3a000b",
+      "inputSha256": "31660bf730673128f21cf7be3bea850d60a757e0daa09cb012e8fb63f47b25cc",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex VII point 3 supports nearest-tonne rounding of accumulated HFC amounts expressed as CO2 equivalent for Articles 16 and 17; not a rounding rule for all leak records.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7b0663cc67e7d822e70d450",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "31660bf730673128f21cf7be3bea850d60a757e0daa09cb012e8fb63f47b25cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    },
+    {
+      "propositionId": "lk-d1c7a2b9-a71c-4bd3-9e82-c8d2a7f10007",
+      "inputSha256": "8e170843a84b7818ac74419567545879b6d39038b2a5722ec141c0bd2fe8bac4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "Article 17(5) supports the original EUR 3 amount and partial allocation rule. Article 17(6) allows inflation adjustments; the applicable current fee and payment implementation cannot be established from the original text alone.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Applicable delegated fee adjustments and payment implementing instruments not exhaustively verified."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8e170843a84b7818ac74419567545879b6d39038b2a5722ec141c0bd2fe8bac4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    },
+    {
+      "propositionId": "lk-d1e6b9f4-e4b7-4a2d-9f31-c1b8d7a20008",
+      "inputSha256": "deac7139bc2f6da5127eb26722d8172613cfc693bcd5fccbc20ca42a4fdc8d5e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Article 23(12) first subparagraph supports customs seizure/confiscation for destruction or notification and market-surveillance withdrawal/recall, limited to prohibited non-refillable containers.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47831c3dfbd6377bff4ab8d6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "deac7139bc2f6da5127eb26722d8172613cfc693bcd5fccbc20ca42a4fdc8d5e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    },
+    {
+      "propositionId": "lk-d7b310c9-c48a-49e1-8d72-b7c1a6e2000b",
+      "inputSha256": "ab36b88fb1e1c656036ac87cd0dbbf95cb6eb56ab7f8e6be93985b232d08941c",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 35(3) supports the Commission report deadline of 1 July 2027 and conditional legislative proposal. Neither creates a present equipment replacement duty.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24f362506a18881b48adb5a4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ab36b88fb1e1c656036ac87cd0dbbf95cb6eb56ab7f8e6be93985b232d08941c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    },
+    {
+      "propositionId": "lk-de7b9f30-e16a-4db8-9ac3-d0a3b7c10004",
+      "inputSha256": "4eda7155c490167ba2dc75fe08db8da85d2d1e9f51c3b975952517fa0f67c951",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Article 18(2) supports three consecutive years of experience and proof on request, but the scope is declaration under Article 17(3) or quota on that basis; it is not every Article 17(4) allocation.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85384a4d0134cd79db2920c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4eda7155c490167ba2dc75fe08db8da85d2d1e9f51c3b975952517fa0f67c951",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    },
+    {
+      "propositionId": "lk-e71f2c9b-a71c-4bd3-9e82-c8d2a7f10006",
+      "inputSha256": "cf97bdf079726c5a67725ab19af9cd81f0722f50384595bacc7b86b99e0bae95",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 17(3) supports the reserve declaration cycle and optional modality, but Article 18 limits eligible declarants to producers/importers satisfying the experience, establishment and registration conditions.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85384a4d0134cd79db2920c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cf97bdf079726c5a67725ab19af9cd81f0722f50384595bacc7b86b99e0bae95",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    },
+    {
+      "propositionId": "lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004",
+      "inputSha256": "62b1944c535d37a19a961532d8f27cda8b67dc0f7447c8f3b5e6a73992c7435b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 7(5) supports the five-year retention and disclosure trigger. The actor is defined circularly; the actual scope is Annex I section 1 substances intended for Article 16(2) exempt uses, including byproduct production.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-650d8dfae9dcaf59c01ba7ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74e06c07974f48e5ea039e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "62b1944c535d37a19a961532d8f27cda8b67dc0f7447c8f3b5e6a73992c7435b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification only; no acceptance or retrieval promotion. Earlier navigation and record inspection prevent a claim of blindness."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.1
+    }
+  ],
+  "notes": "LR7 classification of previously rejected F-gas propositions, not a PASS or formal reclassification. Scoped statutory reading; full amendment and dependency checks and semantic duplicate search remain incomplete."
+}

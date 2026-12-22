@@ -76,6 +76,13 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(scope.classify(paths), "legal")
         self.assertEqual(scope.format_manifest("legal", paths), ("legal", "ALL"))
 
+    def test_child_labour_candidate_manifest_routes_legal_only(self):
+        path = "docs/legal-acquisition-2026-12-17-child-labour-amendment.json"
+        self.assertEqual(scope.classify_ci([path]), "legal")
+        self.assertFalse(scope.browser_relevant(path))
+        self.assertEqual(scope.classify_ci([path, "frontend/src/app/app.ts"]), "full")
+        self.assertEqual(scope.classify_ci(["docs/legal-acquisition-2026-12-17-config.json"]), "full")
+
     def test_reviewed_acquisition_manifests_use_legal_ci_on_all_verified_events(self):
         # PR #574 was a single reviewed acquisition manifest but ran all six browser shards.
         path = "docs/legal-acquisition-reviewed-2026-12-16-child-labour.json"
@@ -188,7 +195,28 @@ class ScopeTests(unittest.TestCase):
             self.assertEqual(scope.diff_mode("base"), "legal-tooling")
         self.assertEqual(scope.routing_diagnostic("legal-tooling", "pull_request", "head", "[]")["browserShardsSelected"], 0)
 
+    def test_factory_request_workflow_edit_uses_legal_tooling_on_main_and_pr(self):
+        path = b".github/workflows/legal-factory-requests.yml"
+        raw = b":100644 100644 abc def M\0" + path + b"\0"
+        with patch.object(scope, "git", return_value=raw):
+            mode = scope.diff_mode("base")
+            self.assertEqual(mode, "legal-tooling")
+            self.assertFalse(scope.browser_required(mode, "push"))
+            self.assertFalse(scope.browser_required(mode, "pull_request"))
+        for raw in (b":000000 100644 000 def A\0" + path + b"\0",
+                    b":100644 000000 abc 000 D\0" + path + b"\0",
+                    b":100644 100755 abc def M\0" + path + b"\0"):
+            with patch.object(scope, "git", return_value=raw):
+                self.assertEqual(scope.diff_mode("base"), "full")
+        self.assertEqual(scope.classify_ci([path.decode(), "frontend/src/app/app.ts"]), "full")
+        self.assertEqual(scope.classify_ci([".github/workflows/ci.yml"]), "full")
+        scope.ROUTING.clear()
+
     def test_queue_tooling_exact_paths_and_mixed_scope_fail_closed(self):
+        for path in (".github/scripts/merge-queue-reviewed-import.py",
+                     ".github/scripts/test-merge-queue-reviewed-import.py"):
+            self.assertIn(path, scope.QUEUE_TOOLING_EXACT)
+            self.assertFalse(scope.browser_relevant(path))
         for path in scope.QUEUE_TOOLING_EXACT:
             self.assertEqual(scope.classify_ci([path]), "queue-tooling", path)
             self.assertEqual(scope.classify_ci([path, "docs/example.md"]), "queue-tooling", path)
@@ -233,7 +261,7 @@ class ScopeTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[1] / "workflows/ci.yml").read_text()
         block = workflow.split("- name: Require every selected job to succeed", 1)[1]
         script = "\n".join(line[10:] for line in block.split("        run: |\n", 1)[1].splitlines())
-        env = dict(os.environ, SCOPE_RESULT="success", MODE="queue-tooling",
+        env = dict(os.environ, SCOPE_RESULT="success", MODE="queue-tooling", BROWSER_REQUIRED="false",
                    REDUCED_LEGAL_RESULT="success", **{k + "_RESULT": "skipped" for k in
                        ("STATIC", "BACKEND", "FRONTEND", "OPERATIONS", "BROWSER", "DEMO", "LEGAL_INDEX")})
         def run(**changes):
@@ -244,6 +272,13 @@ class ScopeTests(unittest.TestCase):
         self.assertNotEqual(run(SCOPE_RESULT="failure"), 0)
         self.assertNotEqual(run(BROWSER_RESULT="failure"), 0)
         self.assertNotEqual(run(MODE="unknown"), 0)
+        full = {k + "_RESULT": "success" for k in
+                ("STATIC", "BACKEND", "FRONTEND", "OPERATIONS", "DEMO", "LEGAL_INDEX")}
+        full.update(MODE="full", REDUCED_LEGAL_RESULT="skipped")
+        self.assertEqual(run(**full), 0)
+        self.assertNotEqual(run(**full, BROWSER_REQUIRED="true"), 0)
+        self.assertEqual(run(**full, BROWSER_REQUIRED="true", BROWSER_RESULT="success"), 0)
+        self.assertNotEqual(run(**full, BROWSER_REQUIRED=""), 0)
 
     def test_lr7_contract_routing_is_not_application_or_content_only(self):
         # Actual full-CI fallback on PR #536; #535 changed the temporal contract.
@@ -280,6 +315,91 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(data["changedCount"], 2)
         self.assertEqual(data["browserShardsSelected"], 6)
         self.assertEqual(data["comparisonBase"], "base")
+        scope.ROUTING.clear()
+
+    def test_browser_selection_is_independent_and_fails_closed(self):
+        for path, expected in (
+                ("scripts/doc-sections.mjs", False),
+                ("frontend/src/app/app.ts", True),
+                ("package-lock.json", True),
+                (".github/workflows/ci.yml", True),
+                ("scripts/unknown.mjs", False),
+                ("docs/demo-guide.md", False),
+                ("backend/src/index.ts", False),
+                (".github/scripts/recover-publication-prs.py", False),
+                (".github/scripts/ci-scope.py", False),
+                ("frontend/src/app/app.html", True),
+                ("frontend/src/app/app.scss", True),
+                ("frontend/angular.json", True),
+                ("frontend/public/icon.svg", True),
+                ("public/index.html", True),
+                ("tests/e2e/overview.spec.ts", True),
+                ("playwright.config.ts", True),
+                ("backend/test/e2e-front/index.ts", True)):
+            with self.subTest(path=path):
+                scope.ROUTING.clear()
+                raw = b":100644 100644 abc def M\0" + path.encode() + b"\0"
+                with patch.object(scope, "git", return_value=raw):
+                    mode = scope.diff_mode("base")
+                self.assertEqual(mode, "full")
+                self.assertEqual(scope.browser_required(mode, "pull_request"), expected)
+                self.assertEqual(scope.browser_required(mode, "workflow_dispatch"), expected)
+                self.assertEqual(scope.browser_required(mode, "push"), expected)
+        scope.ROUTING.clear()
+        scope.route_reason("EXPLICIT_FULL", browserRelevant=False)
+        self.assertTrue(scope.browser_required("full", "workflow_dispatch"))
+        scope.route_reason("MALFORMED_DIFF")
+        self.assertTrue(scope.browser_required("full", "pull_request"))
+        scope.ROUTING.clear()
+
+    def test_browser_selection_on_combined_queue_and_main_trees(self):
+        scope.ROUTING.clear()
+        base, head = "a" * 40, "b" * 40
+        raw = (b":100644 100644 abc def M\0scripts/legalfactory/remote.py\0"
+               b":100644 100644 abc def M\0.github/scripts/recover-publication-prs.py\0"
+               b":100644 100644 abc def M\0backend/src/index.ts\0")
+        env = {"GITHUB_REF": "refs/heads/merge-queue/group/test", "GITHUB_SHA": head}
+        for delta, expected in ((raw, False), (raw + b":100644 100644 abc def M\0frontend/src/app/app.html\0", True)):
+            with patch.object(scope, "git", side_effect=[head.encode(), base.encode(), base.encode(), delta]):
+                mode = scope.dispatch_mode(env)
+            self.assertEqual(mode, "full")
+            self.assertEqual(scope.browser_required(mode, "workflow_dispatch"), expected)
+            with patch.object(scope, "git", side_effect=[head.encode(), b"", delta]):
+                mode = scope.push_mode({"before": base, "after": head})
+            self.assertEqual(scope.browser_required(mode, "push"), expected)
+        self.assertFalse(scope.browser_relevant("legal-sources/legislation.html"))
+        scope.ROUTING.clear()
+
+    def test_regular_executable_modes_keep_general_ci_without_unrelated_browser_shards(self):
+        path = b".github/scripts/run-parallel.sh\0"
+        with patch.object(scope, "git", return_value=b":100755 100755 abc def M\0" + path):
+            self.assertEqual(scope.diff_mode("base"), "full")
+            self.assertEqual(scope.ROUTING["reason"], "FULL_PATHS")
+            self.assertFalse(scope.browser_required("full", "pull_request"))
+            self.assertFalse(scope.browser_required("full", "workflow_dispatch"))
+            self.assertFalse(scope.browser_required("full", "push"))
+        for raw in (b":100644 100755 abc def M\0" + path,
+                    b":100755 100644 abc def M\0" + path,
+                    b":000000 100755 000 def A\0" + path,
+                    b":100755 000000 abc 000 D\0" + path,
+                    b":100755 100755 abc def M\0.github/scripts/unknown.sh\0",
+                    b":100644 100755 abc def M\0.github/scripts/test-recover-publication-prs.py\0",
+                    b":100755 100644 abc def M\0scripts/legal-factory-remote.py\0"):
+            with patch.object(scope, "git", return_value=raw):
+                self.assertEqual(scope.diff_mode("base"), "full")
+                self.assertEqual(scope.ROUTING["reason"], "REGULAR_FILE_MODE_CHANGE")
+                for event in ("pull_request", "workflow_dispatch", "push"):
+                    self.assertFalse(scope.browser_required("full", event))
+            # The mode fallback must not stop scanning before a later UI path.
+            with patch.object(scope, "git", return_value=raw + b":100644 100644 abc def M\0frontend/src/app/app.html\0"):
+                self.assertEqual(scope.diff_mode("base"), "full")
+                self.assertTrue(scope.browser_required("full", "push"))
+        for raw in (b":000000 120000 000 def A\0.github/scripts/link.py\0",
+                    b":000000 160000 000 def A\0scripts/submodule\0",
+                    b":100644 000000 abc 000 M\0scripts/invalid.py\0"):
+            with patch.object(scope, "git", return_value=raw):
+                self.assertEqual(scope.diff_mode("base"), "full")
+                self.assertTrue(scope.browser_required("full", "push"))
         scope.ROUTING.clear()
 
     def test_raw_diff(self):

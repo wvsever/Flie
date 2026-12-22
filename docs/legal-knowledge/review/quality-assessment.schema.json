@@ -74,6 +74,10 @@
     "provenance": {
       "const": "INDEPENDENT_SEMANTIC"
     },
+    "lifecycleStage": {
+      "description": "Explicit independent review purpose; absent on legacy records and never inferred from session identifiers.",
+      "enum": ["CLASSIFICATION", "REASSESSMENT", "INDEPENDENT_ACCEPTANCE"]
+    },
     "findingResolutions": {
       "description": "Explicit independent final-review mappings for same-proposition substantive corrections. The containing assessment binds the final review and evidence.",
       "type": "array",

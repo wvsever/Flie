@@ -1,0 +1,355 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1a9dd3b628124310ea6c06a0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-energy-b"
+  },
+  "baseCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+  "startedAt": "2026-12-17T22:04:05Z",
+  "completedAt": "2026-12-17T22:05:44.417Z",
+  "assigned": [
+    "lk-03c73054-b254-4a14-9f52-0586554de9b8",
+    "lk-1227c62a-c6a1-4ad5-8109-e0618546e327",
+    "lk-154f787d-2b46-4c3a-a0b5-c3057dc6751b",
+    "lk-193dbcea-9f4b-4825-8e02-afc781f8da15",
+    "lk-1f24c4e7-c06c-4c1a-aa1c-f20b20238f63",
+    "lk-9ca97270-1a78-4711-9ae3-41151a142601",
+    "lk-ad6cb7da-2cb3-4f2e-b6e9-18943583a520",
+    "lk-e9e06266-e622-4a52-b96e-993ac94811d4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03c73054-b254-4a14-9f52-0586554de9b8",
+      "inputSha256": "b61ae093890e20c2f394dc38aa6c3cc34202b65149d114b18f61b70a861cf123",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Prior approval, single shared company, renewable term and possible withdrawal are supported; the summary omits substantive approval criteria and the distinction between applicant and approving regulator.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Utility infrastructure contractors may encounter an authorised operating company; no approval obligation for ordinary contractors.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa215434f7a22546548cb14f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Government procedure and approval criteria under Articles 4.1.4(2), 4.1.7–4.1.8/1",
+        "Authentic publication and amendment/commencement history as of 2026-12-17"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+    },
+    {
+      "propositionId": "lk-1227c62a-c6a1-4ad5-8109-e0618546e327",
+      "inputSha256": "ccf01f87870766553cd6db8f835f40b4146575cfbccfaa3fe82997a1a56fb88b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The two installation-date branches, digital meter condition for older installations and 10 kVA AC ceiling match. The purchasing party and minimum remuneration remain delegated and cannot be inferred.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Small photovoltaic projects may meet the installation and metering conditions; no guaranteed current tariff.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-821cde95edd32b050da68657",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Government implementing provisions identifying buyer, minimum remuneration and purchase modalities",
+        "Authentic publication and amendment/commencement history as of 2026-12-17"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+    },
+    {
+      "propositionId": "lk-154f787d-2b46-4c3a-a0b5-c3057dc6751b",
+      "inputSha256": "05633d007bbe877c9ddc63d627a20425d41d57b23b5dfbe10b18f0c4632bfdc6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Zero tariff and pro rata period are supported for the specific protected residential customer category, not all energy costs. Exact current eligibility and tariff provisions remain unverified.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Residential customer status, not construction employer status, controls the reduction.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5c82ed5fd442602084840ce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Energy Order of 19 November 2010 Article 1.1.1 §2(7), Decree Articles 14.1.1 §2 and 14.1.2(1), current amendments",
+        "Authentic publication and amendment/commencement history as of 2026-12-17"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+    },
+    {
+      "propositionId": "lk-193dbcea-9f4b-4825-8e02-afc781f8da15",
+      "inputSha256": "2b692f12408bd8b06c20374d928ac002f39becc73ac451881a3ad7333caf1a78",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The decree delegates power to set operating conditions, not an actual licensing requirement. The specific conditions and whether a central source serves multiple buildings or consumers must be resolved separately.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to operators of shared building heating or cooling installations; construction activity alone does not establish a duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df7bd9f546d80b2727483208",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Applicable implementing conditions and definitions of thermal networks and central sources",
+        "Authentic publication and amendment/commencement history as of 2026-12-17"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+    },
+    {
+      "propositionId": "lk-1f24c4e7-c06c-4c1a-aa1c-f20b20238f63",
+      "inputSha256": "521d6a46f3cbaf81b6c9143e45bb0e7f334f9cac6592648a9681f778d2d7a093",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Prior domain authorisation and participating-municipality derogation are supported. The wider article requires a combined application when an environmental permit for urban planning acts is also necessary; the summary does not address this procedure.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Directly relevant to utility civil works where the network operator uses public land; distinguish operator from excavating contractor.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f19bbe04f3a608980dd66e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Article 4.1.28, applicable permit decree and implementing procedure",
+        "Authentic publication and amendment/commencement history as of 2026-12-17"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+    },
+    {
+      "propositionId": "lk-9ca97270-1a78-4711-9ae3-41151a142601",
+      "inputSha256": "b6ad42a31343ef3c754960c610611a52f5b3c6816572d27e3867001aed6a9bf1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The one-time discretionary retrospective adjustment for duplicate prosumer network charges is supported. It does not itself establish that the regulator exercised that power or an individual refund entitlement.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Prosumer installations on buildings may be affected by the specified historical double-charge issue, not by ordinary construction obligations.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5aa63f91c8be656eba039dbe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Constitutional Court judgment 5/2021, Article 4.1.30 §4 and actual regulator tariff decision",
+        "Authentic publication and amendment/commencement history as of 2026-12-17"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+    },
+    {
+      "propositionId": "lk-ad6cb7da-2cb3-4f2e-b6e9-18943583a520",
+      "inputSha256": "1f58ff1f2a6cf6982858fffe6418f096d75eef7ac86e8c793e6014701a0c7374",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The non-exhaustive topics are supported, but the authority is generically named and the conditions in §§1 and 3 (regulator draft, consultation, Government approval and publication) are not represented. Permitted content is not enacted technical duties.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Thermal network design, connection and management projects may be affected by enacted rules, not merely the enabling provision.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8962c1549b1c1b6dba399c4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Actual approved and published thermal network technical regulation and Article 4/1.1.1",
+        "Authentic publication and amendment/commencement history as of 2026-12-17"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+    },
+    {
+      "propositionId": "lk-e9e06266-e622-4a52-b96e-993ac94811d4",
+      "inputSha256": "3bdd6eee7759d5dbf49195580c92f432d1f128a6db9205c1c1659e57106b643d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Five-year minimum consultation frequency and conditional 18-month phase-out are supported. Residual value compensation is a separate discretionary permission, not an exclusion; the battery exemption requires all four cumulative conditions and the normal depreciation period.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Storage infrastructure projects for regulated network operators may be affected; not a universal battery replacement deadline.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94fc74ad615e1ffd5babb4de",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulatory consultation outcome, compensation decision and factual battery eligibility",
+        "Authentic publication and amendment/commencement history as of 2026-12-17"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 60c612fabdb90150ba0753dd4417eee0e5577a59",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 60c612fabdb90150ba0753dd4417eee0e5577a59",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.6
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "notes": "Independent LR7 assessment of rejected P2 records, no remediation or promotion."
+}

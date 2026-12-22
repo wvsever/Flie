@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2795fa84b3230246c5eb4d4a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261219-p1-temporal"
+  },
+  "baseCommit": "b9fab01344120d5467d5aad8e90e3bf745283b6b",
+  "startedAt": "2026-12-19T19:14:00Z",
+  "completedAt": "2026-12-19T19:19:00Z",
+  "assigned": [
+    "lk-c76a76de-f1ba-43c6-a357-aa779370d306",
+    "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c76a76de-f1ba-43c6-a357-aa779370d306",
+      "inputSha256": "cfe9045c3e1511e1a077a71b41e35441f439fc847e60f95f7b4d51011b3e28d6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 121 expressly excludes reimbursement of healthcare costs from the same-condition compensation that triggers the reduction. The provision distinguishes specified occupational disease/public-sector accident schemes, incapacity/invalidity, public-sector absence rules and damages; it is not every other payment. The condition omits the healthcare exception.",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 121 amendment markers give 1 June 2019 and 19 August 2022 for expanded disease groups. Article 122 has a distinct income-disregard function. Exact implementing percentage and continuous applicability after the 4 June 2024 consolidated snapshot remain unresolved.",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "resolution": "OPEN",
+          "missingSource": "Royal decree implementing the Article 121 reduction, Acts 5 May 2019 and 14 June 2022 and later amendments"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-67449a80ee99bd5ed5fc619f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75d55c62e8e2b079e2777b1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment chain, current flat-rate reduction decree and any later modifications; Fedris-specific benefit not employer duty."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Earlier assessment preparation exposed review history; no semantic PASS, finding closure or verified temporal continuity claimed. Historical restrictions retained."
+    },
+    {
+      "propositionId": "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+      "inputSha256": "9a478a4024d23a1e9a70cff0d9f1ad101dae0d5984cb331b0c8d192d184750d6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 119 §2 requires exposure in Belgium and, except mesothelioma, proof against exposure or diagnostic criteria set by Fedris. Article 118 includes disease-specific rules and the laryngeal/lung-cancer exposure presumption. General exposure proof alone is insufficient.",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e8", "e9"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 120 §1 limits backdating to the first day of the fourth month preceding the application month; the action's general start date needs this cap. Article 133 general commencement is 1 April 2007, not the date of each later benefit or disease addition. The current sums, indexation, dependent-survivor conditions and implementation are not established by that date.",
+          "evidenceIds": ["e10", "e11", "e12", "e13", "e14", "e16"],
+          "resolution": "OPEN",
+          "missingSource": "Article 120 implementing decrees and later amendments, including 2019/2022 changes and current indexed amounts"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39379c05d5e325b280478863",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fdc9ccd29811a01a3e27779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5b33c7758c2bc53eba3362a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03792bb698542c5cca248282",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8e00660d3be5c3fae0beae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authenticated current arts. 118–124, implementing criteria, indexed sums and amendments after the 2024 snapshot."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Earlier assessment preparation exposed review history; no semantic PASS, finding closure or verified temporal continuity claimed. Historical restrictions retained."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at b9fab01344120d5467d5aad8e90e3bf745283b6b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at b9fab01344120d5467d5aad8e90e3bf745283b6b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.1
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "programme-act-2006-12-27",
+      "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    }
+  ],
+  "notes": "Targeted supporting semantic review for temporal restoration; all unresolved findings and historical retrieval restrictions preserved. Not a current-law attestation."
+}

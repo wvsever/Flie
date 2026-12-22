@@ -1,0 +1,341 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ddc25cb9e18412016ddcad73",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt-lr7-energy-13-20261217"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T16:33:25Z",
+  "completedAt": "2026-12-17T16:33:25Z",
+  "assigned": [
+    "lk-12e9d80a-49c7-4539-a84b-0984bdae25ad",
+    "lk-34697d72-1185-4770-b41e-efe8c92e208a",
+    "lk-43791a7e-ebb6-4a13-b924-3289d6b54ebd",
+    "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377",
+    "lk-a182b388-ef01-4da4-a88a-b2e55afbbdb6",
+    "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+    "lk-d5db7dd0-bca5-4dee-ba8f-707ea9123bae",
+    "lk-e546e0a5-1212-46c9-aa62-e0a6f9c7c2f7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12e9d80a-49c7-4539-a84b-0984bdae25ad",
+      "inputSha256": "79c054d81983c8020d8a81d41d8d80571381b23ffd4c681f7d49de9dbd74336d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "explanation": "The actor/action combines commencement, grandfathering and double-funding rules. Energy-minister commencement and preserved transitional provisions remain unresolved.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1697e59ffd9b2af88223e8f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0426e206c5b8e46200ec9d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afc31f34b97574e3069d82d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energy minister decision commencing arts. 11 and 21; preserved Energy Decision transition rules and subsequent consolidation"
+      ],
+      "dependencyDigests": {},
+      "notes": "The archive supports the baseline 1 July 2022 commencement, retained rules for pre-cutoff applications and non-duplication of specified investments. Art. 46 preserves application of Energy Decision arts. 12.3.7 and 12.3.27; art. 50 delegates commencement of arts. 11 and 21 and records the housing-minister commencement note. Narrow assessment of read archive evidence; full context and external sources have not been verified. No PASS or change to REJECTED decision."
+    },
+    {
+      "propositionId": "lk-34697d72-1185-4770-b41e-efe8c92e208a",
+      "inputSha256": "adc32ddbb09ffc313fcf6929dc06018bcdba27fad84d3e67b2b601c28ff72279",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Self-reference leaves the qualifying-work calculation unresolved. Do not silently substitute art. 5 or infer current eligibility.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d254c4433ceb01432c4aa148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2291de8d7b8b7e663483410",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text, correction if any, VCRO art. 4.2.4 complete conditions, current housing premium and transition rules"
+      ],
+      "dependencyDigests": {},
+      "notes": "Archived art. 6 expressly refers to the cost of works mentioned in art. 6 itself and includes main or subordinate units or both. The source supports that wording, but not the proposed interpretation that the intended reference is art. 5. Narrow assessment of read archive evidence; full context and external sources have not been verified. No PASS or change to REJECTED decision."
+    },
+    {
+      "propositionId": "lk-43791a7e-ebb6-4a13-b924-3289d6b54ebd",
+      "inputSha256": "ee8a2d903c0d154b9654e6ce475ca04d9e89800843f850787db1cb7a9e6fb210",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The correction-factor evidence is incomplete and the archive label is not instrument-level identification; separate indoor and outdoor measurement predicates.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b8ce05b46f172056457545b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fb4b122a1f2746f444497e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d45ed5205f6209f3f536e0f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic noise decree including art. 14 correction-factor table, commencement notice under art. 25, current scope and amendments"
+      ],
+      "dependencyDigests": {},
+      "notes": "The archived bilingual text supports indoor distances and occupant/closure conditions, outdoor alternatives and traffic-height derogation. The correction table is not reproduced in the extracted passages. The file is the Official Gazette issue indexed under a renovation-premium annex, not a standalone identified noise instrument. Narrow assessment of read archive evidence; full context and external sources have not been verified. No PASS or change to REJECTED decision."
+    },
+    {
+      "propositionId": "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377",
+      "inputSha256": "f83287f7d7d1635edfc1f02c1b219e8d61829d26a7cc4dfd6507bc0d49f8a9e0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "The calculation omits the 80 Hz case and adjacent-band aggregation rule. These can affect the result, so the baseline formula cannot be used alone.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f87aa05fc60a636613fd68a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd404cd51a388ab664f68f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95aafeb92b4adb316ff419d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-091f182822489117b80173a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e38ffd759fd72fd9e7ce8872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1f37aafac1dfbbbb3abc14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6021e49340f3b85d0319a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic noise decree, art. 3 measurement inputs and art. 25 commencement notice, later amendments and applicable site-noise instruments"
+      ],
+      "dependencyDigests": {},
+      "notes": "Art. 5 §2 permits an 80 Hz starting band in the specified case; §4 second paragraph requires energetic summation of two adjacent emerging bands differing by less than 1 dB. The record's conditions include Ltot greater than Lr and the static-transformer exclusion, but not the two calculation variants. Narrow assessment of read archive evidence; full context and external sources have not been verified. No PASS or change to REJECTED decision."
+    },
+    {
+      "propositionId": "lk-a182b388-ef01-4da4-a88a-b2e55afbbdb6",
+      "inputSha256": "620f2dde1f56ccf0c8c5b1199e8e37bec638308649de29539df539c0203b92d4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "Combines several legally distinct actors, duties and remedies; the action does not express each trigger or the immediate-production duty separately.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d167620e95f83a986da6e62",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 1 applicable premium categories, amendment of 23 May 2025 and later consolidated text/transition chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "The article supports acknowledgement within one month, six-month overview/refusal, appeals within one month of receipt or after silence, three-month appeal response, ten-month payment and two-year evidence retention. The six and ten month terms are marked amended effective 1 July 2025. The text also requires immediate production of proof on simple request and distinct decision/appeal triggers. Narrow assessment of read archive evidence; full context and external sources have not been verified. No PASS or change to REJECTED decision."
+    },
+    {
+      "propositionId": "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+      "inputSha256": "969f05ea1866decd9d80beb9dd651cabc6be08ce02173b4a5d802e9fb8dffe0d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "explanation": "The current legal threshold and qualifying audit/exemption context cannot be confirmed from a consolidation updated March 2025; the cited archived interpretation remains bounded.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18c42f0ca0528422d5005130",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Brussels transposition of Directive (EU) 2023/1791, Annex 2.3, recognised auditor criteria and amendment chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "The archive supports at least 250 employees OR both turnover above EUR 50m and balance sheet above EUR 43m, four-year audits and conditional exemptions. It also specifies Annex 2.3 minimum criteria and relevant certified system standards. Current EU recast transposition and later Brussels amendments have not been verified. Narrow assessment of read archive evidence; full context and external sources have not been verified. No PASS or change to REJECTED decision."
+    },
+    {
+      "propositionId": "lk-d5db7dd0-bca5-4dee-ba8f-707ea9123bae",
+      "inputSha256": "1bef6519cfb29e3e8abd97ff1986efde1b1cee9bc90445897e36a6278ea34d59",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7"],
+          "explanation": "Material scope exclusions and the at-least-three existing excess-space condition are not encoded; art. 7bis notification and the current consolidated permits ordinance remain unverified.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4e081732cb1019a5445fade",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c63b938fd01460c91772054",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated environmental-permits ordinance of 5 June 1997 including arts. 7bis, 13ter and 62, current CoBrACE parking tax and amendments"
+      ],
+      "dependencyDigests": {},
+      "notes": "Archived inserted art. 13ter describes irrevocable renunciation, permit extension against tax, new permit and duration derogation. Art. 2.3.52 limits the scope to new parking and existing parking with at least three excess spaces and excludes listed residential, public, craft, industrial, logistics and other uses. The inserted wording cannot alone establish the present consolidated permits ordinance. Narrow assessment of read archive evidence; full context and external sources have not been verified. No PASS or change to REJECTED decision."
+    },
+    {
+      "propositionId": "lk-e546e0a5-1212-46c9-aa62-e0a6f9c7c2f7",
+      "inputSha256": "f527381f7586a085a0e0701d6d7599ad7db329c2eb3fc08eecca83e4c0477189",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "The record combines independent equipment, periodic inspection, short and long measurement and reporting obligations. Instrument identity and current commencement remain unverified; latest standard wording must preserve its qualification.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-599b795587c4a2d63f1400a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4548109c36c51c3e53cc2d76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23eb08420d3c2015cd3e38fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45aadfcf05974237cdf56ff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic noise decree and commencement notice, current applicable IEC standards and current scope/amendments"
+      ],
+      "dependencyDigests": {},
+      "notes": "The extracted text supports class 1 meter/calibrator, biennial inspection with written evidence, short-duration start/end calibration and invalidation above 0.5 dB, and long-duration weekly function checks. It qualifies latest version/name where applicable and allows automatic weekly verification. The legal instrument is indexed under a differently titled Gazette source. Narrow assessment of read archive evidence; full context and external sources have not been verified. No PASS or change to REJECTED decision."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.8
+    }
+  ],
+  "notes": "LR7 classification only. Target passages and selected material context examined; remaining linked instruments, uninspected context and legal-force chain not verified. Three noise records belong to the Gazette archive labelled renovation premiums; do not infer subsidy relevance."
+}

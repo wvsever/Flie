@@ -1,0 +1,481 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a069a046a759e2c59da6960f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-lr7-machinery-10"
+  },
+  "baseCommit": "5cc0c7c7153a51cbdadbfc6938545b43315a3a00",
+  "startedAt": "2026-12-17T19:42:00Z",
+  "completedAt": "2026-12-17T19:44:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-101bf7a1-7f4c-4dcf-af55-4be6c7d32622",
+    "lk-27f92480-7b6b-437a-8199-2406aac862c1",
+    "lk-33a45f7b-7694-4f4b-bc5a-ac9337cae63d",
+    "lk-3a7289ac-2347-46b9-9b80-8d75c913b7d0",
+    "lk-6f99ac32-8755-4db4-bd5e-a7f9627844ae",
+    "lk-85667c39-263f-4c3a-8b76-95a536bf82e6",
+    "lk-8ed51bde-3d30-4c86-b14f-a7bded1ab94a",
+    "lk-b053b809-2a6f-4dcf-aa02-bd378d96d3c7",
+    "lk-c3e3a124-77b8-4833-b7e0-baa171a72183",
+    "lk-cc861f4f-2ae9-48c4-96b4-04cd1ba1b037"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-101bf7a1-7f4c-4dcf-af55-4be6c7d32622",
+      "inputSha256": "afd78f20f9815bac22ab3e33a6822ab9df92a49dd2f16b5b635dfc069bf1e5c9",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to maintenance equipment specifications and isolation planning; this is a manufacturer design requirement, not permission for an employer to disregard workplace safety duties.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35b3a89282b7c75593232f15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc0343e1d78d56eeb3976817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.6.3 selected live circuits. The exception allows selected circuits to remain connected to their energy source, including the illustrative purposes stated, only with special operator safety measures. It is not a general exemption from energy isolation."
+    },
+    {
+      "propositionId": "lk-27f92480-7b6b-437a-8199-2406aac862c1",
+      "inputSha256": "e2029b80b4e9e3084fcfa4751ff10a53e227063dace5d4f5918bccbbdbcc1763",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to construction machinery procurement and maintenance checks. Manufacturer control-system design and workplace operating duties remain distinct.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record combines distinguishable stop-command persistence, actuation and reset/restart requirements.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c2baed394c540d0c3698fd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c94b12455d63895e3c5dcb9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.2.4.3 emergency-stop latching. The stop command must persist until specifically reset, reset must require an appropriate action and must enable rather than cause restart, and engagement must generate a stop command. The stated behaviour governs installed emergency stop devices, rather than deciding whether every machine requires one."
+    },
+    {
+      "propositionId": "lk-33a45f7b-7694-4f4b-bc5a-ac9337cae63d",
+      "inputSha256": "00e4e51436e4dfd5ba863cbe1c5dab206278fede76f3a2284f7e5eaf8b6c9cf4",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to equipment selection and maintenance planning where people must enter machinery. The manufacturer access-design requirement does not replace the employer rescue plan.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-92a77505c3bca1aef3ad2568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35b3a89282b7c75593232f15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.6.2 rescue access. When entry is necessary for operation, adjustment, maintenance or cleaning, access must be sufficiently large and suitable for rescue equipment. The necessary-entry condition is retained."
+    },
+    {
+      "propositionId": "lk-3a7289ac-2347-46b9-9b80-8d75c913b7d0",
+      "inputSha256": "35fc03c6b1581fbfb94d007cab4de267c0c4dd7bd6d04b6e04e9bc4b48cd7c75",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to equipment design and acceptance and maintenance planning, with indirect benefit to ordinary construction equipment users.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-92a77505c3bca1aef3ad2568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35b3a89282b7c75593232f15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.6.2 safe access. All locations where operation, adjustment, maintenance or cleaning tasks are required must be safely accessible by design. The adjacent rescue-access requirement applies separately to machinery requiring entry."
+    },
+    {
+      "propositionId": "lk-6f99ac32-8755-4db4-bd5e-a7f9627844ae",
+      "inputSha256": "135a6196fea2ca39313e7b6638aa55c829fe0a8d19d5213b18125e333d3b633c",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to lifting-equipment specifications and supplier compliance; not a substitute for in-service inspection and retirement criteria.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bca7cd1444230586cce761ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb6494963134e48457d868aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 4.1.2.3 fatigue and wear. The design and construction must prevent failures due to fatigue or wear while considering intended use and reasonably foreseeable misuse. Scope includes lifting machinery, related products and lifting accessories."
+    },
+    {
+      "propositionId": "lk-85667c39-263f-4c3a-8b76-95a536bf82e6",
+      "inputSha256": "8cf5504beb24f28c92ec3931efcdfdabb61c23187ba4ccc0975f0fb5acf02437",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to equipment design and maintenance risk management; manufacturer design duties and workplace isolation procedures are legally distinct.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35b3a89282b7c75593232f15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc0343e1d78d56eeb3976817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.6.3 safe stored-energy dissipation. After isolation, residual or stored energy must be dissipatable without danger to persons. The record preserves the special safety-measures qualification for selected connected circuits. It does not impose a universal technical method."
+    },
+    {
+      "propositionId": "lk-8ed51bde-3d30-4c86-b14f-a7bded1ab94a",
+      "inputSha256": "b5f55a1c708bbe63ab2acbbacc17112dc0779bbee2302e796af7017ec632441a",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to equipment platforms and access systems used on construction sites, indirectly for users and conditionally for manufacturers.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-92a77505c3bca1aef3ad2568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35b3a89282b7c75593232f15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.5.15 slip trip and fall protection. Parts where persons regularly move or stand must be designed and built to prevent slips, trips or falls on or from them. Fixed handholds where appropriate are an adjacent supplementary requirement."
+    },
+    {
+      "propositionId": "lk-b053b809-2a6f-4dcf-aa02-bd378d96d3c7",
+      "inputSha256": "eed9a159a4cfd4c71725d97951807edfb63cc197f2992d7a81df4d44337efea9",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to maintenance equipment specifications and safe isolation planning; the missing qualifications prevent universal application of the extracted requirement.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The same point allows verified plug removal for plug-connected electrical machinery and selected connected circuits subject to special operator safety measures. The extracted rule lacks both qualifications.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-92a77505c3bca1aef3ad2568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35b3a89282b7c75593232f15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.6.3 energy isolation. The general isolation and conditional lockability requirements are accurately quoted, but the proposition does not state the plug-removal alternative where the operator can verify removal from every accessible location or the selected-circuit exception with special safety measures."
+    },
+    {
+      "propositionId": "lk-c3e3a124-77b8-4833-b7e0-baa171a72183",
+      "inputSha256": "e82ae100eec43c10168c0997ff24c5ffd3b81e7a5e440bcf73587c1f3be3fbed",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to installation and maintenance of hoists and machinery serving fixed landings, with a direct duty on the manufacturer.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3ad709470042de5f5b142d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e3e9852e8b16d78265f85ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 4.1.2.8.3 crushing clearance. For machinery serving fixed landings, crushing risk during inspection or maintenance above or below the carrier triggers sufficient clearance through safety spaces or mechanical devices blocking movement. Both alternatives are preserved."
+    },
+    {
+      "propositionId": "lk-cc861f4f-2ae9-48c4-96b4-04cd1ba1b037",
+      "inputSha256": "87205b2db2fa13da6c0becb95f4576cb36b2635b4b30cfed99e6939c500fe65e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to Flie equipment maintenance schedules and manufacturer documentation; the manufacturer supplies instructions while user duties must be established separately.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5bb257bcd368534227ab6449",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5af4c5c150d1626611860be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1937bddb8e8c74f656aabbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.7.4.2(r) preventive maintenance instructions. Instructions describe adjustment and maintenance tasks required of the user and preventive maintenance taking design and use into account. The separate safe-maintenance instructions and replacement-parts specifications do not alter this narrow requirement."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5cc0c7c7153a51cbdadbfc6938545b43315a3a00",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5cc0c7c7153a51cbdadbfc6938545b43315a3a00",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "notes": "Independent classification of ten restricted machinery maintenance and safety records. Operative archive passages reviewed. No remediation, promotion or acceptance vote; uniqueness remains unknown."
+}

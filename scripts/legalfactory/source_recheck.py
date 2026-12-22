@@ -157,24 +157,47 @@ def indexed_catalog(root, snapshot_sources, manifest_rows=None):
     return sources, indexed
 
 
+class CandidateIndex:
+    """Request-local inverted index of the exact digest-bound candidate catalog."""
+    def __init__(self, sources, indexed):
+        self.rows = {}
+        self.instruments = {}
+        self.urls = {}
+        self.unusual = {}
+        for sid, index_digest in indexed.items():
+            source = sources.get(sid, {})
+            digest = source.get("sha256")
+            if not isinstance(digest, str) or not protocol.SHA.fullmatch(digest):
+                continue
+            self.rows[sid] = {"sourceId": sid, "sourceSha256": digest, "indexSha256": index_digest}
+            if source.get("instrumentId"):
+                self.instruments.setdefault(source["instrumentId"], set()).add(sid)
+            if source.get("registeredUrl"):
+                self.urls.setdefault(source["registeredUrl"], set()).add(sid)
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", sid):
+                # Preserve the original boundary rule even for unusual catalog IDs.
+                self.unusual[sid] = re.compile(r"(?<![A-Za-z0-9_-])" + re.escape(sid) + r"(?![A-Za-z0-9_-])")
+
+    def candidates(self, labels, bindings):
+        """Exact identifiers only; availability never establishes legal correctness."""
+        labels = tuple(labels)
+        hits = {sid for sid, digest in bindings.items()
+                if sid in self.rows and self.rows[sid]["sourceSha256"] != digest}
+        for instrument in instrument_labels(labels):
+            hits.update(self.instruments.get(instrument, ()))
+        for label in labels:
+            for url in re.findall(r'https://[^\s<>"\']+', label):
+                hits.update(self.urls.get(url.rstrip(".,;:)]"), ()))
+            # The original negative lookaround requires an entire ASCII ID token.
+            hits.update(token for token in re.findall(r"[A-Za-z0-9_-]+", label) if token in self.rows)
+            hits.update(sid for sid, pattern in self.unusual.items() if pattern.search(label))
+        # Return fresh dictionaries so callers cannot mutate the request-local index.
+        return [dict(self.rows[sid]) for sid in sorted(hits)]
+
+
 def candidate_sources(labels, bindings, sources, indexed):
-    """Exact identifiers only; availability never establishes legal correctness."""
-    candidates = {}
-    instruments = instrument_labels(labels)
-    urls = {m.rstrip(".,;:)]") for label in labels
-            for m in re.findall(r'https://[^\s<>"\']+', label)}
-    for sid in indexed:
-        source = sources.get(sid, {})
-        digest = source.get("sha256")
-        if sid not in indexed or not isinstance(digest, str) or not protocol.SHA.fullmatch(digest):
-            continue
-        if not (source.get("instrumentId") in instruments or source.get("registeredUrl") in urls
-                or sid in bindings and bindings[sid] != digest or any(
-                re.search(r"(?<![A-Za-z0-9_-])" + re.escape(sid) + r"(?![A-Za-z0-9_-])", label)
-                for label in labels)):
-            continue
-        candidates[sid] = {"sourceId": sid, "sourceSha256": digest, "indexSha256": indexed[sid]}
-    return [candidates[k] for k in sorted(candidates)]
+    """Compatibility entry point; repeated callers should reuse a CandidateIndex."""
+    return CandidateIndex(sources, indexed).candidates(labels, bindings)
 
 
 def packages(items, kind, as_of=None):
@@ -209,7 +232,10 @@ def discovery(plan, source_ids=None):
             matched.update(hits)
     affected = {i["id"] for i in items}
     packages = [p for p in plan["recheckPackages"] if any(m["id"] in affected for m in p["members"])]
-    return {"baseCommit": plan["baseCommit"], "asOf": plan["asOf"],
+    dispatchable = affected & {m["id"] for p in packages for m in p["members"]}
+    return {"dispatchablePropositionIds": sorted(dispatchable),
+            "nonDispatchablePropositionIds": sorted(affected - dispatchable),
+            "baseCommit": plan["baseCommit"], "asOf": plan["asOf"],
             "sourceIds": sorted(matched if selected is None else selected),
             "matchedSourceIds": sorted(matched), "allIndexedSources": selected is None,
             "items": items, "packages": [], "recheckPackages": packages}

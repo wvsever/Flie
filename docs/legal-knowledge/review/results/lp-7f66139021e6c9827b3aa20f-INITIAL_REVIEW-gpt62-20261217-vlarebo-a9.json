@@ -1,0 +1,1011 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-7f66139021e6c9827b3aa20f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-20261217-vlarebo-a9"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T15:18:00Z",
+  "completedAt": "2026-12-17T15:45:00Z",
+  "assigned": [
+    "lk-17915250-6cd2-41f4-b088-a46d43abdce1",
+    "lk-1d4800d5-c6f7-4cec-ad9e-0771e27fefe0",
+    "lk-30ce6cb7-70a0-42d9-9668-a3349544aa41",
+    "lk-3d855568-a057-4ac9-99a1-a71b9fc143fe",
+    "lk-53d95109-e1f9-47c7-9287-96e750bf046d",
+    "lk-67e8b248-af6d-44b7-a66d-d4cd3a1a3926",
+    "lk-75da83f0-3cbf-4675-bd06-023bd07e1f87",
+    "lk-7e985126-a3ba-44d8-96c9-60c5bf945218",
+    "lk-a64b99d2-c1d2-476f-8a81-41e212bc62be",
+    "lk-b57cc4c3-b328-43ac-93c6-e1d2dc3b5dd2",
+    "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+    "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+    "lk-d136d973-f3f2-4f76-bb7e-0372a781f679",
+    "lk-e15163c6-e1d7-4360-97e0-5d3f26a9aab5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17915250-6cd2-41f4-b088-a46d43abdce1",
+      "inputSha256": "ed8e25b885b9d2cbe118acbc5aba6a327399617fc25bab8c8872011d9998a746",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The acquirer and third-party paths require mutual consent notification; a legally entitled person must notify OVAM and attach the valid title. The accelerated-transfer security route does not remove the acquirer's separate undertaking. The actor alternatives are supported; underlying transfer duties, exemptions and security requirements remain distinct.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "missingSource": "Complete transfer and exemption chain, including articles 102-115 and implementing rules, and transaction facts.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "A developer or contractor acquiring risk land or undertaking the duties may be affected; excavation alone does not trigger this transfer provision.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cc6f670adecf049a59f2ce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c7dcb6c51ce0a8740627f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-782098f44f9e4f28bf726989",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-935153af3461d9e9d7bda7d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d76d07c7466737d8f38e671d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-653956a194dfd0d17bd96fe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96ad39b76af3009d5e3c281",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete transfer and exemption chain, including articles 102-115 and implementing rules, and transaction facts."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ed8e25b885b9d2cbe118acbc5aba6a327399617fc25bab8c8872011d9998a746",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-1d4800d5-c6f7-4cec-ad9e-0771e27fefe0",
+      "inputSha256": "a984afce6d573284dfb6180e0320d0f1e115a7d6e5a87ec540d97e38de7b029c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Public procurement applies when the recognised remediation organisation awards works, supplies or services to investigate or remediate contamination from the activity for which it was established. The awarding actor and causal activity boundary are essential; the provision does not itself specify procurement thresholds or procedures.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Applicable public procurement legislation, thresholds and full amendment chain.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Construction firms may tender for remediation work, but the duty in this article is imposed on the awarding organisation.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d90202769edaa939dbd1c1a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80638c0ad6d665e656ee5b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a297a3e25d6df069cf4b0f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18b08dfce1907daa969b7dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7dee78342a150a7d160f838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e6c903270f6ba36db6b2ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable public procurement legislation, thresholds and full amendment chain."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a984afce6d573284dfb6180e0320d0f1e115a7d6e5a87ec540d97e38de7b029c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-30ce6cb7-70a0-42d9-9668-a3349544aa41",
+      "inputSha256": "8568a4f27712735b2628711e5859f485921d953a2fb19ab6145ce5e26864ea48",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The archived list covers chemical textile cleaning and specified VOC cleaning installations, with the manual stain-removal exclusion, and vehicle construction, repair or maintenance by garages, body shops and related firms. Building construction is not vehicle construction. Activity eligibility is not itself recognition; article 95 and article 126 impose organisational conditions.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Complete recognition and amendment chain and actual qualifying activity facts.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The activity list does not cover ordinary building construction; a qualifying vehicle workshop operated by a construction business may be relevant separately.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61f94e0923bdfb8e9952685b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80638c0ad6d665e656ee5b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a297a3e25d6df069cf4b0f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2be6bda46edb4cf14b8688",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete recognition and amendment chain and actual qualifying activity facts."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8568a4f27712735b2628711e5859f485921d953a2fb19ab6145ce5e26864ea48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-3d855568-a057-4ac9-99a1-a71b9fc143fe",
+      "inputSha256": "38a2697b358ef977023a0c3f0da9e8ff38e06d01e7465ed586b6f7c546ae9906",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Documents and information requested under paragraph 1 must be furnished within the period OVAM specifies; the clause supplies no fixed number of days. The deadline is defined by the particular request and paragraph 1 scope.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Specific OVAM request, complete oversight and amendment chain.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This is an oversight duty of a recognised remediation organisation, not a general excavation reporting deadline.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44f6ff320a4bdfcfda93b296",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab35b416214ad9db68ca4d0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18b08dfce1907daa969b7dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7dee78342a150a7d160f838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e6c903270f6ba36db6b2ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Specific OVAM request, complete oversight and amendment chain."],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "38a2697b358ef977023a0c3f0da9e8ff38e06d01e7465ed586b6f7c546ae9906",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-53d95109-e1f9-47c7-9287-96e750bf046d",
+      "inputSha256": "6a614ee61ba3c6e19619699f53aaa259bd82932312b7413c0d7e7d0ebfbf3dcc",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Directors and staff must provide explanations and information on request; OVAM can also request oral or written task information, documents, readable data, copies and processing. Paragraph 2 supplies the request-specific deadline. The staff duty and distinct authority powers are grouped; no unrestricted demand against ordinary contractors follows.",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Complete inspection powers, procedural safeguards and amendment chain.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "A recognised remediation organisation's staff are addressed, not a construction employer or its entire workforce by default.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab35b416214ad9db68ca4d0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44f6ff320a4bdfcfda93b296",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18b08dfce1907daa969b7dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7dee78342a150a7d160f838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e6c903270f6ba36db6b2ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Complete inspection powers, procedural safeguards and amendment chain."],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6a614ee61ba3c6e19619699f53aaa259bd82932312b7413c0d7e7d0ebfbf3dcc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-67e8b248-af6d-44b7-a66d-d4cd3a1a3926",
+      "inputSha256": "72a362b67c6fc85116b415ff57f03dfa97937c607790583a7a1e76e56dccad1a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The consultation is mandatory for OVAM before its requested advice: it consults the person carrying out remediation, VECM and advisory bodies under articles 83 and 84. Article 47ter(2) permits the request before notification and does not preclude later information demands. The proposition describes consultation but does not identify the mandatory consultees and request sequence sufficiently for administrative use.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Full DABM project-EIA conditions, advisory-body rules and effective-date chain.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to a construction developer undertaking remediation with a project EIA requirement and requesting advice, not every construction project.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff3a727b860c52aa3e5e2868",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac023e6425904203235d8f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69ce5045289f876e7699f356",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4d76ff88a70c20acd83373a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fc2bfc4af2f7289ea659fb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full DABM project-EIA conditions, advisory-body rules and effective-date chain."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "72a362b67c6fc85116b415ff57f03dfa97937c607790583a7a1e76e56dccad1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-75da83f0-3cbf-4675-bd06-023bd07e1f87",
+      "inputSha256": "3d6bab81d79373cb7e4bfe83a339da0791cfc79fe2c791ecd75f6e289ba13fb1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "OVAM verifies performance of the entrusted tasks and information required by the decree or regulation; article 96 and 97 define the specialist organisation's tasks. The verification competence is not a new reporting obligation on an ordinary construction company.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Full oversight procedure and amendment chain.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "OVAM oversight of the recognised organisation is contextual to construction remediation suppliers.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1a67f4fc60d69e5aa39048f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18b08dfce1907daa969b7dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7dee78342a150a7d160f838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e6c903270f6ba36db6b2ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Full oversight procedure and amendment chain."],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3d6bab81d79373cb7e4bfe83a339da0791cfc79fe2c791ecd75f6e289ba13fb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-7e985126-a3ba-44d8-96c9-60c5bf945218",
+      "inputSha256": "a7c8bb3ce50af16210fdb417c3d5944015fce2f3a12407338c7a7c8bc918570a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The organisation must conclude insurance covering damage arising from tasks under articles 96 and 97 within 30 days after publication of the recognition decision, not simply its decision date. Recognition, publication and specified task scope delimit the insurance obligation.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSource": "Actual recognition publication, applicable insurance terms and amendment history.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Specialist remediation organisation insurance is distinct from ordinary contractor liability insurance.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4859bcdb8f21300d8d9494a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18b08dfce1907daa969b7dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7dee78342a150a7d160f838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e6c903270f6ba36db6b2ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual recognition publication, applicable insurance terms and amendment history."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a7c8bb3ce50af16210fdb417c3d5944015fce2f3a12407338c7a7c8bc918570a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-a64b99d2-c1d2-476f-8a81-41e212bc62be",
+      "inputSha256": "858c9ab4f2ccf8fa3d8a241de6d4659188f76c3b68652ab669bcbe6c59f71f81",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The minimum application has eight items, including business plan, specified activity, proof of representativeness and good conduct, in addition to statutes, financing plan, prevention plan and model agreement. Paragraphs 2 and 3 address admissibility and additional documents. The non-exhaustive summary is not a complete minimum dossier checklist; the linked model and representation requirements matter.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "missingSource": "Full recognition procedure, model requirements and effective-date chain.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Recognition applications concern a specialist organisation rather than a construction company's ordinary registration.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10950bc071fc0f987e5915e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64514ea019097174a0773b8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c0a413d54c0398fd4cf62cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d504e2d0df8cef99c9e1869",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80638c0ad6d665e656ee5b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a297a3e25d6df069cf4b0f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2be6bda46edb4cf14b8688",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Full recognition procedure, model requirements and effective-date chain."],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "858c9ab4f2ccf8fa3d8a241de6d4659188f76c3b68652ab669bcbe6c59f71f81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-b57cc4c3-b328-43ac-93c6-e1d2dc3b5dd2",
+      "inputSha256": "60726f7f3cd712a8e75b21fd0fd6f473064e5e59ab6d00f27268a2158a2e3f99",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The minimum model also includes information, payment, security, annual expected timing, recognition suspension or withdrawal, duration, counterparty duties, third-party notices and sanctions. Article 97 links agreements to the transfer and return of the remediation duty. The summary omits material mandatory contract elements and the application-stage model context; it cannot serve as a full contract checklist.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ],
+          "missingSource": "Full statutory agreement and recognition requirements, including application-stage and termination context.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "A construction business that enters the specific statutory remediation agreement may need the contract terms; ordinary building contracts are outside this clause.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d504e2d0df8cef99c9e1869",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10950bc071fc0f987e5915e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18b08dfce1907daa969b7dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7dee78342a150a7d160f838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e6c903270f6ba36db6b2ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full statutory agreement and recognition requirements, including application-stage and termination context."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "60726f7f3cd712a8e75b21fd0fd6f473064e5e59ab6d00f27268a2158a2e3f99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+      "inputSha256": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "If OVAM considers the waterbed investigation noncompliant with article 125, it imposes supplementary investigation and sets completion and reporting deadlines; if not or insufficiently performed, the minister can instruct OVAM to carry out supplementary investigations ex officio. Article 125 defines investigation scope and expert procedure; the provision is not a blanket dredging duty.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Applicable waterbed investigation standard procedure and responsibility facts, full amendment chain.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant for a responsible actor in waterbed remediation or water infrastructure work when the supplementary investigation decision applies.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0375420be48b0da3a0b4acb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1596746b4161642e8d251c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d50f7f0c1e15b1d12bf48d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9df840ba966de46fe96af0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9990d1216cfe7c9ca6843a5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable waterbed investigation standard procedure and responsibility facts, full amendment chain."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+      "inputSha256": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The full article has fourteen cumulative recognition conditions, including data on request, tracing, closed volume balance, qualified staff, record retention, quality system, insurance and governance. The cited fragment stops before condition 14. The three highlighted elements are not a complete recognition checklist; the soil management organisation differs from an excavator or remediation organisation.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ],
+          "missingSource": "Complete recognition and traceability implementing rules, applicable amendments, and actual organisation role.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Recognised soil management organisations support soil movement and traceability; construction firms may interact with them without having to obtain that recognition.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-063c3a200428a00c97dc32d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15e4d207450cb8abac0a457b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete recognition and traceability implementing rules, applicable amendments, and actual organisation role."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-d136d973-f3f2-4f76-bb7e-0372a781f679",
+      "inputSha256": "d20f2db58566028397fd52bb8d3920419ca0ebb3f08ab33d7ec0714a430e8f53",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "OVAM estimates hours multiplied by the applicable staff-level hourly tariff based on average level cost including overhead and publishes the tariffs. Paragraph 1 and article 19 limit this to specific information services from the land information register, with the draft agreement and price. Not a standard soil certificate fee or a general per-hour charge for every OVAM interaction.",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Current published tariff, service agreement and effective-date chain.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "A construction developer requesting specific land-register information may incur a service charge.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91fca202adce2e4604458146",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cee1ee24391133d50df32770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e7fa864bee47b3c3f99c712",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Current published tariff, service agreement and effective-date chain."],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d20f2db58566028397fd52bb8d3920419ca0ebb3f08ab33d7ec0714a430e8f53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-e15163c6-e1d7-4360-97e0-5d3f26a9aab5",
+      "inputSha256": "98e04909491e8eb802568bd440def010eddf9d478c01657fb908436d36f17e27",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "OVAM refers an admissible and complete remediation project involving permit-required classified installations within fourteen days of receipt to the competent municipal executive and other designated advisory bodies excluding OVAM. The consultation deadline belongs to OVAM; neither automatic permit issuance nor a contractor filing deadline follows.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Environmental permit decree article 6, implementing decree article 37, classification and amendment chain.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Construction site planning can depend on remediation-project advice where permit-required installations are involved.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4d76ff88a70c20acd83373a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fc2bfc4af2f7289ea659fb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Environmental permit decree article 6, implementing decree article 37, classification and amendment chain."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "98e04909491e8eb802568bd440def010eddf9d478c01657fb908436d36f17e27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "policyVersion": "2.1.0",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    }
+  ],
+  "notes": "LR7 administration classification only. No approval or retrieval promotion."
+}

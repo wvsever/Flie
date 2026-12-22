@@ -10,6 +10,7 @@ Usage: legal-review-package.py --ids ID... [--context 1] [--lean] [--checks CHEC
        legal-review-package.py --package QUEUE.json --package-id lp-... --output FILE.md
 """
 import argparse
+import hashlib
 import json
 import pathlib
 import sys
@@ -80,8 +81,15 @@ def _passage_window(review, archive, orders, prop, context, any_cited=False):
     out, seen = [], set()
     for ev in prop.get("evidence", []):
         sid, cited = ev["sourceId"], ev["passageId"]
-        order = orders.setdefault(sid, passage_order(sid))
-        at = order.index(cited) if cited in order else -1
+        # setdefault eagerly evaluates its default, even on a cache hit.
+        if sid not in orders:
+            order = passage_order(sid)
+            positions = {}
+            for at, passage_id in enumerate(order):
+                positions.setdefault(passage_id, at)
+            orders[sid] = (order, positions)
+        order, positions = orders[sid]
+        at = positions.get(cited, -1)
         window = order[max(0, at - context):at + context + 1] if at >= 0 else [cited]
         for pas in window:
             if (sid, pas) not in seen:
@@ -139,7 +147,8 @@ def lean_value(value):
 HEADER = ["# Blind review bundle", "",
           "Other reviewers' conclusions (`review`, `secondOpinions`) are removed. Do not open "
           "`docs/legal-knowledge/review/results/` or `docs/legal-knowledge/research-results/` for these "
-          "IDs before your own assessment is written.", ""]
+          "IDs before your own assessment is written. Digest-bearing claims and limitations remain intact and may "
+          "contain prior reviewer commentary; never attest blindness after seeing such conclusions.", ""]
 
 
 def checks_section(checks):
@@ -150,27 +159,49 @@ def checks_section(checks):
             json.dumps(checks, ensure_ascii=False, indent=1), "```", ""]
 
 
-def bundle(ids, context=1, lean=False, checks=None):
+def bundle(ids, context=1, lean=False, checks=None, navigation=None):
     """The bundle as Markdown. `lean` prints compact record JSON without empty fields or source hashes, and every
     passage once in a shared section at the end; the default layout is unchanged."""
     review = queue.review_module()
     archive = review.Archive(ROOT)
     orders, out = {}, list(HEADER)
+    # Record ranges at construction time, never by interpreting headings inside legal text.
+    counted, line = 0, 1
+
+    def next_line():
+        nonlocal counted, line
+        line += sum(part.count("\n") + 1 for part in out[counted:])
+        counted = len(out)
+        return line
+
+    if navigation is not None:
+        navigation.update({"headerLines": [1, next_line() - 1], "members": [], "passages": []})
     if checks is not None:
+        start = next_line()
         out += checks_section(checks)
+        if navigation is not None:
+            navigation["checksLines"] = [start, next_line() - 1]
     shared = {}  # (sid, passage) -> {"cited": bool, "by": [ids], "quotes": [...]}, in first-seen order
     for pid in ids:
         prop = review.read(find(pid))
         digest = review.proposition_digest(prop)
         deps = _dependencies(review, prop)
         shown = {k: v for k, v in prop.items() if k not in HIDDEN}
+        start = next_line() if navigation is not None else None
         out += [f"## {prop['id']}", "", f"- inputSha256: `{digest}`",
                 f"- dependencyDigests: `{json.dumps(deps, sort_keys=True)}`"]
         window = _passage_window(review, archive, orders, prop, context, any_cited=lean)
         quotes = _quotes(prop)
+        def locate_member():
+            if navigation is not None:
+                navigation["members"].append({"id": prop["id"], "inputSha256": digest,
+                                              "lines": [start, next_line() - 1],
+                                              "passages": [[sid, pas] for sid, pas, _ in window]})
+
         if lean:
-            out += ["- passages: " + ", ".join(f"{pas} ({'cited' if c else 'context'})" for _, pas, c in window),
+            out += ["- passages: " + ", ".join(f"{sid}/{pas} ({'cited' if c else 'context'})" for sid, pas, c in window),
                     "", "```json", json.dumps(lean_value(shown), ensure_ascii=False, separators=(",", ":")), "```", ""]
+            locate_member()
             for sid, pas, cited in window:
                 entry = shared.setdefault((sid, pas), {"cited": False, "by": [], "quotes": []})
                 entry["cited"] = entry["cited"] or cited
@@ -178,22 +209,34 @@ def bundle(ids, context=1, lean=False, checks=None):
                 entry["quotes"] += quotes.get((sid, pas), [])
             continue
         out += ["", "```json", json.dumps(shown, ensure_ascii=False, indent=1), "```", ""]
+        locate_member()
         for sid, pas, cited in window:
+            passage_start = next_line() if navigation is not None else None
             text, cut = _passage_text(archive, sid, pas, quotes.get((sid, pas), []))
             mark = "cited" if cited else "context"
             if cut:
-                mark += f", excerpt; full text: grep docs/legal-knowledge/generated/sources/{sid}.md"
+                mark += "; excerpt; retrieve the complete passage with source.passages"
             out += [f"### {sid} {pas} ({mark})", "", "```text", text.strip(), "```", ""]
+            if navigation is not None:
+                navigation["passages"].append({"sourceId": sid, "passageId": pas, "members": [prop["id"]],
+                                               "lines": [passage_start, next_line() - 1]})
     if lean and shared:
+        start = next_line() if navigation is not None else None
         out += ["## Passages", "",
                 "Each passage once. Evidence source hashes and empty fields are left out of the records above; "
                 "`legal-review.py check` verifies the hashes.", ""]
+        if navigation is not None:
+            navigation["sharedHeaderLines"] = [start, next_line() - 1]
         for (sid, pas), entry in shared.items():
+            passage_start = next_line() if navigation is not None else None
             text, cut = _passage_text(archive, sid, pas, entry["quotes"])
-            mark = ("cited" if entry["cited"] else "context") + " by " + ", ".join(i[:11] for i in entry["by"])
+            mark = ("cited" if entry["cited"] else "context") + " by " + ", ".join(entry["by"])
             if cut:
-                mark += f"; excerpt, full text: grep docs/legal-knowledge/generated/sources/{sid}.md"
+                mark += "; excerpt; retrieve the complete passage with source.passages"
             out += [f"### {sid} {pas} ({mark})", "", "```text", text.strip(), "```", ""]
+            if navigation is not None:
+                navigation["passages"].append({"sourceId": sid, "passageId": pas, "members": entry["by"],
+                                               "lines": [passage_start, next_line() - 1]})
     return "\n".join(out) + "\n"
 
 
@@ -229,6 +272,7 @@ def main(argv=None):
     parser.add_argument("--package-id")
     parser.add_argument("--context", type=int, default=1)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--index-output", help="optional byte-bound navigation index of the generated bundle")
     parser.add_argument("--lean", action="store_true", help="compact records and each passage once (LR5 cost trial)")
     parser.add_argument("--checks", help="JSON file from `legal-factory.py precheck`: print those check entries for "
                                          "reviewers to copy instead of running the checks")
@@ -254,7 +298,16 @@ def main(argv=None):
         if not ids:
             parser.error("no selected proposition has a finding")
     checks = json.loads(pathlib.Path(args.checks).read_text()) if args.checks else None
-    pathlib.Path(args.output).write_text(bundle(ids, args.context, lean=args.lean, checks=checks))
+    navigation = {} if args.index_output else None
+    data = bundle(ids, args.context, lean=args.lean, checks=checks, navigation=navigation).encode("utf-8")
+    pathlib.Path(args.output).write_bytes(data)
+    if navigation is not None:
+        navigation.update({"viewVersion": "1.0.0", "sha256": hashlib.sha256(data).hexdigest(),
+                           "bytes": len(data), "lineCount": data.count(b"\n"),
+                           "notice": "Navigation only: one-based inclusive LF lines. Read all assigned records, "
+                                     "checks and material evidence; expand excerpts using original sources."})
+        pathlib.Path(args.index_output).write_text(json.dumps(navigation, ensure_ascii=False,
+                                                             separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{len(ids)} propositions -> {args.output}")
     if args.scope:
         print(derived_package_id(args.scope, ids))

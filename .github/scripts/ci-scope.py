@@ -40,6 +40,9 @@ ACQUISITION_MANIFEST = re.compile(
     r"docs/legal-acquisition-(?:(?:retry-)?[0-9]{4}-[0-9]{2}-[0-9]{2}|"
     r"reviewed-[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?)\.json"
 )
+# Explicitly inspected candidate manifests with nonstandard descriptive names.
+# Do not generalize to arbitrary dated configuration or schema JSON.
+ACQUISITION_MANIFEST_EXACT = {"docs/legal-acquisition-2026-12-17-child-labour-amendment.json"}
 LEGAL_DOCS = {"docs/legal-sources.md", "docs/regulations.md", "docs/regulations-details.md"}
 
 
@@ -50,7 +53,8 @@ def classify(paths):
     for path in paths:
         if path == "docs/demo-guide.md":
             return "full"
-        if PROPOSITION.fullmatch(path) or LEGAL_RECORD.fullmatch(path) or ACQUISITION_MANIFEST.fullmatch(path):
+        if (PROPOSITION.fullmatch(path) or LEGAL_RECORD.fullmatch(path) or ACQUISITION_MANIFEST.fullmatch(path)
+                or path in ACQUISITION_MANIFEST_EXACT):
             mode = "legal"
         elif not (ROOT_MARKDOWN.fullmatch(path) or DOC_MARKDOWN.fullmatch(path)):
             return "full"
@@ -62,7 +66,11 @@ def classify(paths):
 # Deliberately separate application CI routing from the merge queue's existing
 # compatibility classification. These paths are absent from every application's
 # sparse checkout; static checks and the complete legal index still run.
+# Only an edit to this existing standalone Factory workflow qualifies; additions,
+# deletions, mode changes and all other workflows remain full CI.
+FACTORY_REQUEST_WORKFLOW = ".github/workflows/legal-factory-requests.yml"
 LEGAL_TOOLING_EXACT = {
+    FACTORY_REQUEST_WORKFLOW,
     # Factory contracts are not application inputs. Keep classify() unchanged:
     # contract edits require legal-tooling regressions and are not legal data.
     "docs/legal-knowledge/review/quality-assessment.schema.json",
@@ -103,11 +111,13 @@ QUEUE_TOOLING_EXACT = {
     ".github/scripts/merge-queue-batch.py",
     ".github/scripts/merge-queue-git.py",
     ".github/scripts/merge-queue-recovery.py",
+    ".github/scripts/merge-queue-reviewed-import.py",
     ".github/scripts/queue-cancellation-report.py",
     ".github/scripts/queue_performance.py",
     ".github/scripts/test-merge-queue.py",
     ".github/scripts/test-merge-queue-batch.py",
     ".github/scripts/test-merge-queue-recovery.py",
+    ".github/scripts/test-merge-queue-reviewed-import.py",
     ".github/scripts/test-queue-cancellation-report.py",
 }
 
@@ -123,7 +133,44 @@ def classify_ci(paths):
     return "full"
 
 
+# Browser shards are a separate positive selection on a verified tree delta.
+# Angular sources, assets, styles and configuration are all UI inputs. Keep
+# browser harness and shared dependency/toolchain changes covered as well.
+# Non-UI backend, Factory and queue changes still receive their ordinary CI.
+BROWSER_INPUT_EXACT = {
+    "package.json", "package-lock.json", "npm-shrinkwrap.json", ".npmrc", ".nvmrc",
+    "angular.json", "tsconfig.json", "tsconfig.base.json",
+    "playwright.config.ts", "playwright.demo.config.ts",
+    "scripts/e2e-server.ts", "scripts/local-d1.ts",
+    ".github/workflows/ci.yml", ".github/workflows/browser-regression.yml",
+    ".github/scripts/install-chromium.sh", ".github/scripts/ci-validation-reuse.py",
+}
+BROWSER_INPUT_PREFIXES = ("frontend/", "tests/e2e/", "backend/test/e2e-front/")
+# Only this reviewed executable retains ordinary scope classification.
+# Other regular executable modes retain full general CI, but do not by
+# themselves imply a browser input. Nonregular or unverifiable deltas fail closed.
+STABLE_EXECUTABLE_EXACT = {".github/scripts/run-parallel.sh"}
+
+
+def browser_relevant(path):
+    # Archived legislative HTML is evidence, not an application template.
+    if legal_tooling_path(path) or classify([path]) != "full":
+        return False
+    return (path in BROWSER_INPUT_EXACT or path.startswith(BROWSER_INPUT_PREFIXES)
+            or path.endswith((".html", ".htm")))
+
+
 ROUTING = {}
+
+
+def browser_required(mode, event):
+    if mode != "full":
+        return False
+    # The verified delta is authoritative for PRs, combined queue trees and
+    # main pushes alike. Explicit full runs and unverifiable diffs fail closed.
+    return not (event in ("pull_request", "workflow_dispatch", "push")
+                and ROUTING.get("reason") in ("FULL_PATHS", "MIXED_VALIDATION_SCOPES", "REGULAR_FILE_MODE_CHANGE")
+                and ROUTING.get("browserRelevant") is False)
 
 
 def route_reason(code, **details):
@@ -132,7 +179,7 @@ def route_reason(code, **details):
 
 def routing_diagnostic(mode, event, head, manifest):
     data = dict(ROUTING, mode=mode, event=event, testedHead=head,
-                browserShardsSelected=6 if mode == "full" else 0,
+                browserShardsSelected=6 if browser_required(mode, event) else 0,
                 formattingManifestBytes=len(manifest.encode()))
     data.setdefault("reason", "UNCLASSIFIED_FULL_FALLBACK")
     return data
@@ -215,28 +262,44 @@ def diff_mode(base, changed=None):
         return "full"
     paths = []
     existing = []
+    regular_mode_paths = []
     for i in range(0, len(records) - 1, 2):
         fields = records[i].split()
-        # Symlinks, submodules, executable or other unusual modes require full CI.
-        if len(fields) != 5 or fields[0] not in (b":100644", b":000000"):
-            route_reason("UNSUPPORTED_OLD_MODE", path=records[i + 1].decode("utf-8", errors="replace")[:240])
+        # Inspect the complete regular-file delta even when an executable mode
+        # forces full general CI. A symlink, submodule or malformed record
+        # remains an unverifiable browser delta.
+        path = records[i + 1].decode("utf-8")
+        if len(fields) != 5 or fields[0] not in (b":100644", b":100755", b":000000"):
+            route_reason("UNSUPPORTED_OLD_MODE", path=path[:240])
             return "full"
-        if fields[1] not in (b"100644", b"000000"):
-            route_reason("UNSUPPORTED_NEW_MODE", path=records[i + 1].decode("utf-8", errors="replace")[:240])
+        if fields[1] not in (b"100644", b"100755", b"000000"):
+            route_reason("UNSUPPORTED_NEW_MODE", path=path[:240])
             return "full"
-        if fields[4] not in (b"A", b"D", b"M"):
+        status = fields[4]
+        if (status not in (b"A", b"D", b"M")
+                or (fields[0] == b":000000") != (status == b"A")
+                or (fields[1] == b"000000") != (status == b"D")):
             route_reason("UNSUPPORTED_DIFF_STATUS")
             return "full"
-        path = records[i + 1].decode("utf-8")
+        stable_executable = (path in STABLE_EXECUTABLE_EXACT
+                             and fields[0] == b":100755" and fields[1] == b"100755" and status == b"M")
+        if not stable_executable and (fields[0] == b":100755" or fields[1] == b"100755"):
+            regular_mode_paths.append(path)
+        if path == FACTORY_REQUEST_WORKFLOW and fields[4] != b"M":
+            route_reason("FACTORY_WORKFLOW_STRUCTURE_CHANGED", path=path)
+            return "full"
         paths.append(path)
         if fields[4] != b"D":
             existing.append(path)
-    mode = classify_ci(paths)
+    mode = "full" if regular_mode_paths else classify_ci(paths)
     full_paths = [p for p in paths if classify_ci([p]) == "full"]
-    reason = ("FULL_PATHS" if full_paths else "MIXED_VALIDATION_SCOPES" if paths and mode == "full"
+    reason = ("REGULAR_FILE_MODE_CHANGE" if regular_mode_paths else
+              "FULL_PATHS" if full_paths else "MIXED_VALIDATION_SCOPES" if paths and mode == "full"
               else "VERIFIED_" + mode.upper().replace("-", "_") if paths else "EMPTY_DIFF")
     route_reason(reason,
                  changedCount=len(paths), fullPathCount=len(full_paths),
+                 browserRelevant=not paths or any(browser_relevant(p) for p in paths),
+                 regularModePaths=[p[:240] for p in regular_mode_paths[:20]],
                  fullPaths=[p[:240] for p in full_paths[:20]])
     if changed is not None and mode in ("legal", "queue-tooling"):
         # Python queue tools are covered by their own regression tests, not
@@ -295,7 +358,8 @@ def main():
     print(f"CI mode: {mode}")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         output.write(f"mode={mode}\nformat_paths={manifest}\nformat_head={head}\n"
-                     f"tested_head={tested_head or ''}\n")
+                     f"tested_head={tested_head or ''}\n"
+                     f"browser_required={str(browser_required(mode, event_name)).lower()}\n")
 
 
 if __name__ == "__main__":

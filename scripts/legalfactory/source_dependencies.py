@@ -48,9 +48,47 @@ EU = re.compile(r"\b(?:gedelegeerde\s+|uitvoerings)?(regulation|règlement|veror
                 r"(\d{2,4})/(\d{1,4})(?:/(EU|UE|EG|EC|CE|EEC|CEE))?", re.I)
 CAO = re.compile(r"\b(?:cao|cct|collectieve arbeidsovereenkomst|convention collective de travail|collective (?:labour )?agreement)"
                  r"\s+(?:n(?:r|o|°)\.?\s*)?(\d+(?:bis|ter)?)\b", re.I)
+# Sector agreements have many same-day registrations, even within one PC.
+# A dated citation and a deposit identifier are different kinds of evidence.
+SECTOR_VALUE = r"\d{3}(?:\.\d{2})?"
+SECTOR_PREFIX = re.compile(r"\b(?:PC|PSC|CP|SCP)\s+(" + SECTOR_VALUE + r")\s+$", re.I)
+SECTOR_TITLE = re.compile(r"^(?:PC|PSC|CP|SCP)\s+(" + SECTOR_VALUE + r")\s+"
+                          r"(?:cao|cct|collective agreement|agreement|collectieve arbeidsovereenkomst|"
+                          r"convention collective de travail)\s+(?:of|van|du|de)\s+" + DATE, re.I)
+REGISTRATION = re.compile(r"(?<![\w/])(\d{4,6})\s*/\s*CO\s*/\s*(" + SECTOR_VALUE +
+                          r")(?![\w/]|\.\d)", re.I)
+DEPOSIT_TITLE = re.compile(r"\(\s*deposit\s+(\d{4,6})\s*(?:[,)]|$)", re.I)
+
+
+def dated_key(kind, day, month, year):
+    return f"{kind}:{year}-{MONTHS[month.lower()]:02}-{int(day):02}"
+
+
+def registration_key(number, sector):
+    return f"cao-registration:{number}/co/{sector}"
+
+
+def sector_date_key(key, sector):
+    return f"{key}:sector:{sector}"
+
+
+def direct_registration(text, end):
+    """Only an immediately parenthesized identifier qualifies this date.
+
+    A later registration in the same clause may identify the amending
+    agreement, not the earlier agreement named as the amendment target.
+    """
+    prefix = re.match(r"\s*\(\s*", text[end:])
+    if prefix:
+        number = REGISTRATION.match(text, end + prefix.end())
+        if number and re.match(r"\s*\)", text[number.end():]):
+            return number
+    return None
+
+
 PROVISION = re.compile(r"\b(art(?:ikel(?:en)?|icles?|\.?)|annex(?:e|es)?|bijlage[n]?|anhang)\s+"
                        r"([IVXLCDM]+(?:\.\d+)?|\d+(?:[./-]\d+)*(?:bis|ter|quater|[a-z])?)"
-                       r"(?:\s*(§\s*\d+(?:er|bis)?))?(?![\w/-]|\.[\w])", re.I)
+                       r"(?:\s*,?\s*(§\s*\d+(?:er|bis)?))?(?![\w/-]|\.[\w])", re.I)
 CUES = {
     "AMENDS": r"wijzig\w*|modifi\w*|amend\w*|änder\w*",
     "REPLACES": r"vervang\w*|remplac\w*|replac\w*|ersetz\w*",
@@ -66,7 +104,18 @@ CUES = {
 }
 CUES = {k: re.compile(r"\b(?:" + v + r")\b", re.I) for k, v in CUES.items()}
 OPERATIVE = re.compile(r"\b(?:overeenkomstig|bedoeld in|conformément à|visé à|prévu à|pursuant to|in accordance with|referred to in|gemäß)\b", re.I)
-EXTERNAL = re.compile(r"^\s*(?:,?\s*§\s*\d+\s*)?(?:van (?:de|het)|du|de la|de l['’]|of the|des)\b", re.I)
+# A reference can carry paragraph/ordinal qualifiers before its instrument name.
+# Keep these qualifiers within the citation, not as evidence of a self-reference.
+PROVISION_QUALIFIERS = r"(?:\s*,?\s*(?:§\s*\d+(?:er|bis)?|[a-z]+(?:de|ste)\s+lid|lid\s+\d+(?:bis|ter)?|\d+[°º]))*"
+EXTERNAL = re.compile(r"^" + PROVISION_QUALIFIERS +
+                      r"\s*,?\s*(?:van (?:de|het)|du|de la|de l['’]|of the|des)\b\s*", re.I)
+COORDINATED = re.compile(PROVISION_QUALIFIERS +
+                         r"\s*(?:,\s*(?:(?:en|of|et|ou|and|or)\s+)?|(?:en|of|et|ou|and|or)\s+)\s*", re.I)
+# Instrument-first references use an explicit punctuation boundary, not a
+# nearest-instrument heuristic. An explicit self qualifier takes precedence.
+INSTRUMENT_FIRST = re.compile(r"\s*[,:]\s*")
+SELF_QUALIFIER = re.compile(r"^" + PROVISION_QUALIFIERS +
+                            r"\s*,?\s*(?:van (?:dit|deze)|du présent|de la présente|of this|dieses|dieser)\b", re.I)
 
 
 def digest(raw):
@@ -121,10 +170,25 @@ def identities(text):
         for m in regex.finditer(text):
             if not any(start <= m.start() < end for start, end in url_spans):
                 out.append((m.start(), m.end(), prefix + m[1].upper()))
+    qualified_registrations = set()
     for m in DATED.finditer(text):
         kind = next(k for k, v in KINDS.items() if re.fullmatch(v, m[1], re.I))
-        key = f"{kind}:{m[4]}-{MONTHS[m[3].lower()]:02}-{int(m[2]):02}"
-        out.append((m.start(), m.end(), key))
+        key = dated_key(kind, m[2], m[3], m[4])
+        start, end = m.start(), m.end()
+        if kind == "cao":
+            sector = SECTOR_PREFIX.search(text[:start])
+            if sector:
+                key = sector_date_key(key, sector[1])
+                start = sector.start()
+            registration = direct_registration(text, end)
+            if registration:
+                key += ":" + registration_key(*registration.groups())
+                end = registration.end() + re.match(r"\s*\)", text[registration.end():]).end()
+                qualified_registrations.add(registration.start())
+        out.append((start, end, key))
+    for m in REGISTRATION.finditer(text):
+        if m.start() not in qualified_registrations:
+            out.append((m.start(), m.end(), registration_key(*m.groups())))
     for m in EU.finditer(text):
         k = ("regulation" if m[1].lower() in {"regulation", "règlement", "verordening", "verordnung"}
              else "directive" if m[1].lower() in {"directive", "richtlijn", "richtlinie"} else "decision")
@@ -132,6 +196,9 @@ def identities(text):
         # Preserve historical numbering order; do not guess a two-digit year.
         out.append((m.start(), m.end(), f"eu-{k}:{a}/{b}"))
     for m in CAO.finditer(text):
+        # A deposit ID following CAO is not a national agreement number.
+        if REGISTRATION.match(text, m.start(1)):
+            continue
         out.append((m.start(), m.end(), "cao-number:" + m[1].lower()))
     return sorted(out)
 
@@ -153,9 +220,41 @@ def alias_index(sources, manifest_rows=()):
         # The first instrument in a title is its own identity only if the title starts with it
         # (or a jurisdiction qualifier); never index later citations in amending titles.
         title = s.get("title", "")
+        # A leading sector-qualified CAO title names its own agreement.
+        # Never alias dates/registrations of instruments named later in
+        # amendment titles. Registration aliases require explicit deposit
+        # metadata, an immediate parenthesized identifier, or a single
+        # parenthesized identifier before any other dated instrument.
+        sector_title = SECTOR_TITLE.match(title) if s["authority"] == "CAO" else None
+        if sector_title:
+            sector = sector_title[1]
+            date = dated_key("cao", *sector_title.groups()[1:])
+            scoped = sector_date_key(date, sector)
+            aliases[date].add(s["id"])
+            aliases[scoped].add(s["id"])
+            tail = title[sector_title.end():]
+            deposits = list(DEPOSIT_TITLE.finditer(tail))
+            numbers = list(REGISTRATION.finditer(tail))
+            registration = direct_registration(title, sector_title.end())
+            number = None
+            if (len(deposits) == 1 and not numbers):
+                number = deposits[0][1]
+            elif registration and registration[2] == sector:
+                number = registration[1]
+            elif (not deposits and len(numbers) == 1 and numbers[0][2] == sector
+                  and re.search(r"\(\s*$", tail[:numbers[0].start()])
+                  and re.match(r"\s*[,)]", tail[numbers[0].end():])
+                  and not dates_in(tail[:numbers[0].start()])):
+                number = numbers[0][1]
+            if number is not None:
+                registered_key = registration_key(number, sector)
+                for key in (registered_key, date + ":" + registered_key,
+                            scoped + ":" + registered_key):
+                    aliases[key].add(s["id"])
+            continue
         for start, _, key in identities(title):
             prefix = title[:start].strip().lower()
-            if (not key.startswith(("numac:", "celex:"))
+            if (not key.startswith(("numac:", "celex:", "cao-registration:"))
                     and prefix in {"", "the", "belgian", "federal", "national", "eu", "flemish", "walloon", "brussels"}):
                 aliases[key].add(s["id"])
     return aliases
@@ -188,6 +287,15 @@ def jurisdiction(source):
     return "UNKNOWN"
 
 
+def coordinated_provisions(clause, provisions, index):
+    """Only propagate an instrument across an explicit uninterrupted provision list."""
+    first = index
+    while first and COORDINATED.fullmatch(
+            clause[provisions[first - 1].end():provisions[first].start()]):
+        first -= 1
+    return provisions[first:index + 1]
+
+
 def scan_passage(row, text):
     # A passage can span multiple clauses; semicolons/newlines limit cue association.
     # Do not cut at article abbreviations or decimal numbers.
@@ -200,29 +308,64 @@ def scan_passage(row, text):
         # or instruments leave the relationship assignment uncertain.
         refs_with_locator = []
         attached = set()
+        external_members = set()
+        for i, p in enumerate(provisions):
+            if EXTERNAL.match(clause[p.end():]):
+                external_members.update(member.start() for member in
+                                        coordinated_provisions(clause, provisions, i))
         for start, end, key in refs:
-            previous = [p for p in provisions if p.end() <= start and
-                        EXTERNAL.match(clause[p.end():start]) and start - p.end() < 80]
-            p = previous[-1] if previous else None
-            if p:
-                attached.add(p.start())
-            refs_with_locator.append((start, end, key, p.group(0) if p else None))
+            # Attach only when the literal instrument follows directly. An extra
+            # name or abbreviation (e.g. KLIP-) cannot be proved by a date alone.
+            previous = [i for i, p in enumerate(provisions) if p.end() <= start and
+                        EXTERNAL.fullmatch(clause[p.end():start]) and start - p.end() < 80]
+            if previous:
+                for p in coordinated_provisions(clause, provisions, previous[-1]):
+                    attached.add(p.start())
+                    refs_with_locator.append((start, end, key, p.group(0)))
+            else:
+                # A dated/numbered instrument followed directly by a locator
+                # also forms an explicit citation (e.g. a preamble). A compound
+                # name such as EXAMPLE-decreet is not a verified date alias.
+                following = [i for i, p in enumerate(provisions) if end <= p.start()
+                             and INSTRUMENT_FIRST.fullmatch(clause[end:p.start()])]
+                if following:
+                    i = following[0]
+                    members = [provisions[i]]
+                    for p in provisions[i + 1:]:
+                        if not COORDINATED.fullmatch(clause[members[-1].end():p.start()]):
+                            break
+                        members.append(p)
+                    # A trailing qualifier may bind the whole list to a different
+                    # instrument (or explicitly to this instrument). Do not
+                    # overwrite that stronger evidence with the preceding name.
+                    suffix = clause[members[-1].end():]
+                    if (not EXTERNAL.match(suffix) and not SELF_QUALIFIER.match(suffix)
+                            and not any(p.start() in attached or p.start() in external_members
+                                        for p in members)):
+                        target_key = None if start and clause[start - 1] in "-‐‑–" else key
+                        for p in members:
+                            attached.add(p.start())
+                            refs_with_locator.append((start, p.end(), target_key, p.group(0)))
+                        continue
+                refs_with_locator.append((start, end, key, None))
         for p in provisions:
             if p.start() in attached:
                 continue
             # Article heading is not a self-reference.
             if p.start() == 0 and p.group(0).casefold().rstrip(".") == row.get("article", "").casefold().rstrip("."):
                 continue
-            suffix = clause[p.end():]
-            external = bool(EXTERNAL.match(suffix))
-            refs_with_locator.append((p.start(), p.end(), None if external else "self", p.group(0)))
+            refs_with_locator.append((p.start(), p.end(),
+                                      None if p.start() in external_members else "self", p.group(0)))
         if not refs_with_locator and cues:
             # Date/definition/transition clauses without a named instrument still
             # matter as provision-level signals, not guessed external instruments.
             refs_with_locator.append((0, len(clause), "self", None))
         for start, end, key, locator in refs_with_locator:
-            types = cues or ["ANNEX_REFERENCE" if locator and re.match(r"annex|bijlage|anhang", locator, re.I)
-                             else "ARTICLE_REFERENCE" if locator else "SOURCE_REFERENCE"]
+            # A bare registration is identity evidence, not proof that the
+            # agreement it identifies is the subject of nearby amendment cues.
+            types = (["SOURCE_REFERENCE"] if key and key.startswith("cao-registration:") and not locator else
+                     cues or ["ANNEX_REFERENCE" if locator and re.match(r"annex|bijlage|anhang", locator, re.I)
+                              else "ARTICLE_REFERENCE" if locator else "SOURCE_REFERENCE"])
             for kind in types:
                 explicit = bool(key and (key != "self" or locator) and len(types) == 1
                                 and (len(refs_with_locator) == 1 or not cues))
@@ -243,7 +386,8 @@ def scan_passage(row, text):
 def scan_source(root, source, cache):
     path = root / "legal-sources" / source["file"]
     # Verify archive bytes even on cache hits, rather than trusting stale registry metadata.
-    actual = digest(path.read_bytes())
+    raw = path.read_bytes()
+    actual = digest(raw)
     if actual != source["sha256"]:
         raise ValueError("archive digest mismatch")
     fingerprint = digest(pathlib.Path(__file__).read_bytes() + idx.extractor_digest().encode()
@@ -256,7 +400,14 @@ def scan_source(root, source, cache):
             return stored["edges"], stored["state"], True
     except (OSError, ValueError, KeyError, TypeError):
         pass
-    blocks, _, state = idx.load_source(root, source)
+    if path.suffix.lower() == ".html":
+        # Strictly decoded evidence may only reuse existing passage ranges
+        # when the correction does not change their structural identity.
+        # Fail explicitly rather than present corrupt text or new locators.
+        blocks = idx.dependency_html_blocks(raw, source)
+        state = "EXTRACTED" if blocks else "MANUAL_REVIEW"
+    else:
+        blocks, _, state = idx.load_source(root, source)
     edges = []
     for row in idx.passages(source, blocks):
         for block in blocks[row["firstBlock"] - 1:row["lastBlock"]]:
@@ -367,12 +518,21 @@ def project(edges, propositions):
     results = []
     for p in propositions:
         found = {}
-        for evidence in p.get("evidence", []):
+        cited_ranks = {}
+        # Prefer literal citation evidence to other evidence from the same
+        # passage; retain a stable evidence ID when candidates are equally strong.
+        for evidence in sorted(p.get("evidence", []), key=lambda item: item.get("id") or ""):
             sid = evidence.get("sourceId")
             key = (sid, evidence.get("sourceSha256"), evidence.get("passageId"))
             for e in by_passage.get(key, []):
                 quote = evidence.get("quote", "")
-                direct = bool(quote and e["evidence"]["citation"] in quote and e["materiality"] == "POTENTIALLY_MATERIAL")
+                citation = e["evidence"]["citation"]
+                matches = bool(quote and citation and citation in quote)
+                rank = 2 if matches else 1
+                if rank <= cited_ranks.get(e["id"], 0):
+                    continue
+                cited_ranks[e["id"]] = rank
+                direct = matches and e["materiality"] == "POTENTIALLY_MATERIAL"
                 found[e["id"]] = {"edgeId": e["id"], "evidenceId": evidence.get("id"),
                                   "materiality": "REVIEW_MATERIAL_CANDIDATE" if direct else "UNKNOWN",
                                   "basis": "CITED_PASSAGE"}

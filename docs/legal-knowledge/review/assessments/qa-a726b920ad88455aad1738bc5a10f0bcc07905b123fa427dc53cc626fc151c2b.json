@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-30e0bb45-74ae-4ade-b87c-72aee7e4906d",
+  "propositionDigest": "ddd067c048dca07126bf048c21192cd4f274360f93e0759cd6d3e11813595462",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "eu-ai-act-regulation-2024-1689": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-17",
+  "reviewerSession": "chatgpt-lr7-ai-act-20261217",
+  "resultReference": "docs/legal-knowledge/review/results/lp-22ecf30b39859a23397f0b0a-INITIAL_REVIEW-chatgpt-lr7-ai-act-20261217.json",
+  "resultSha256": "9055a2afaedfa82c6c33d410797cd607debe429c2cb217d32b6768cf2607da9c",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "The actor, timing and registration actions reflect Article 49(3), but the standalone record omits the positive Annex III high-risk trigger from its structured conditions. An Annex I product system is not covered merely because it is high-risk.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": ["e1", "p-4610159d3ebe1733394d90a7"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Article 49(3) has a positive Annex III trigger as well as a point 2 exclusion; paragraphs 4 and 5 distinguish restricted and national registration.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": ["e1", "p-4610159d3ebe1733394d90a7"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The quoted Article 49(3) passage establishes the narrower obligation and identifies the omitted trigger.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": ["e1", "p-4610159d3ebe1733394d90a7"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The regulation and July 2026 amendment are in force as legislative text. Article 113 defers Chapter III sections 1-3 for Annex III systems to 2 December 2027; Article 111(2) governs legacy systems and the special public-authority 2030 transition. Do not equate this force classification with current applicability of a high-risk-system duty.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": [
+        "p-6abc0547ec41fe9c00919b55",
+        "p-7e5599173ccdfa0a72c39cdf",
+        "p-4610159d3ebe1733394d90a7"
+      ],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "A Belgian public authority using an Annex III high-risk system (other than point 2) falls within the defined role; an ordinary private employer or an Annex I-only product does not satisfy this paragraph.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": [
+        "p-4610159d3ebe1733394d90a7",
+        "p-d8a0aac205b4891fba2c60e7",
+        "p-c974e5fde47e9bc3520e1887",
+        "p-6abc0547ec41fe9c00919b55"
+      ],
+      "missingSources": [],
+      "scenario": {
+        "actor": "public-authority deployer or person acting on its behalf",
+        "jurisdiction": "BE",
+        "facts": [
+          "Ordinary private construction workforce administration compared with the specifically regulated AI role",
+          "No particular deployed system, actual intended purpose or legacy-system date has been established"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "The registration workflow is a single obligation with linked steps.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": ["e1", "p-4610159d3ebe1733394d90a7"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "The item is distinguishable within the seven-member package, but no corpus-wide semantic duplicate comparison was completed.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": [],
+      "missingSources": ["Corpus-wide semantic duplicate comparison"]
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The public-deployer role, Annex III classification and non-point-2 requirement are cumulative, not alternatives; the structured trigger is incomplete.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": ["e1", "p-4610159d3ebe1733394d90a7"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONDITIONAL",
+      "rationale": "Only public-authority deployers or persons acting on their behalf, not ordinary private-sector administration. Evaluated for ordinary construction operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": ["e1", "p-4610159d3ebe1733394d90a7"],
+      "missingSources": []
+    },
+    "cleaning": {
+      "value": "CONDITIONAL",
+      "rationale": "Only public-authority deployers or persons acting on their behalf, not ordinary private-sector administration. Evaluated for ordinary cleaning operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": ["e1", "p-4610159d3ebe1733394d90a7"],
+      "missingSources": []
+    },
+    "employment-agencies": {
+      "value": "CONDITIONAL",
+      "rationale": "Only public-authority deployers or persons acting on their behalf, not ordinary private-sector administration. Evaluated for ordinary employment-agencies operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": ["e1", "p-4610159d3ebe1733394d90a7"],
+      "missingSources": []
+    },
+    "logistics": {
+      "value": "CONDITIONAL",
+      "rationale": "Only public-authority deployers or persons acting on their behalf, not ordinary private-sector administration. Evaluated for ordinary logistics operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": ["e1", "p-4610159d3ebe1733394d90a7"],
+      "missingSources": []
+    },
+    "maintenance": {
+      "value": "CONDITIONAL",
+      "rationale": "Only public-authority deployers or persons acting on their behalf, not ordinary private-sector administration. Evaluated for ordinary maintenance operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": ["e1", "p-4610159d3ebe1733394d90a7"],
+      "missingSources": []
+    },
+    "manufacturing": {
+      "value": "CONDITIONAL",
+      "rationale": "Only public-authority deployers or persons acting on their behalf, not ordinary private-sector administration. Evaluated for ordinary manufacturing operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Article 49(3)-(5), Article 71 and Article 6(2)-(3)",
+      "evidenceRefs": ["e1", "p-4610159d3ebe1733394d90a7"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_CONDITION"
+    }
+  ]
+}

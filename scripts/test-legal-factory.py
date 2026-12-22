@@ -202,6 +202,229 @@ class QueueTests(unittest.TestCase):
 
 
 class ClaimTests(unittest.TestCase):
+    def test_file_ledger_sync_failure_distinguishes_pre_and_post_replace(self):
+        import errno
+        import os
+        import stat
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as temp:
+            path = pathlib.Path(temp) / "claims.json"
+            backend = claims.FileBackend(path)
+
+            def apply(data):
+                data["revision"] += 1
+                return True, None
+
+            self.assertEqual(backend.transaction(apply, "baseline"), 1)
+            real_sync = os.fsync
+
+            def fail_file(fd):
+                if not stat.S_ISDIR(os.fstat(fd).st_mode):
+                    raise OSError(errno.EIO, "synthetic file sync failure")
+                return real_sync(fd)
+
+            with mock.patch.object(claims.os, "fsync", side_effect=fail_file):
+                with self.assertRaisesRegex(claims.LedgerError, "before replacement"):
+                    backend.transaction(apply, "interrupted file write")
+            self.assertEqual(backend.read()["revision"], 1)
+            self.assertEqual(list(path.parent.glob("claims.json.*.tmp")), [])
+
+            def fail_directory(fd):
+                if stat.S_ISDIR(os.fstat(fd).st_mode):
+                    raise OSError(errno.EIO, "synthetic directory sync failure")
+                return real_sync(fd)
+
+            with mock.patch.object(claims.os, "fsync", side_effect=fail_directory):
+                with self.assertRaisesRegex(claims.LedgerError, "reread before retry"):
+                    backend.transaction(apply, "ambiguous directory write")
+            # Visible replacement must not be rolled back, even though its
+            # crash durability is unknown. A fresh reader reconciles revision.
+            recovered = claims.FileBackend(path)
+            self.assertEqual(recovered.read()["revision"], 2)
+            self.assertEqual(recovered.transaction(apply, "reconciled write"), 3)
+            self.assertEqual(recovered.read()["revision"], 3)
+
+    def test_file_ledger_noop_expiry_retry_requires_directory_sync(self):
+        import errno
+        import os
+        import stat
+        from unittest import mock
+
+        root = pathlib.Path(self.dir.name)
+        path = root / "new" / "nested" / "claims.json"
+        ledger = claims.Ledger(path, self.clock)
+        self.assertEqual(ledger.claim(self.pkg, "reviewer-1", "REVIEWER", 60), 1)
+        fence = ledger.last_fence
+        self.clock.advance(61)
+        real_sync = os.fsync
+
+        # Fail at a newly created ancestor, after syncing the ledger directory.
+        failed_dir = path.parent.parent.stat()
+
+        def fail_ancestor(fd):
+            info = os.fstat(fd)
+            if (info.st_dev, info.st_ino) == (failed_dir.st_dev, failed_dir.st_ino):
+                raise OSError(errno.EIO, "synthetic ancestor sync failure")
+            return real_sync(fd)
+
+        with mock.patch.object(claims.os, "fsync", side_effect=fail_ancestor):
+            with self.assertRaisesRegex(claims.LedgerError, "reread before retry"):
+                ledger.expire_stale()
+            visible_bytes = path.read_bytes()
+            visible = ledger.load()
+            self.assertEqual(visible["revision"], 2)
+            self.assertEqual(visible["claims"][0]["state"], "QUEUED")
+            self.assertEqual(visible["claims"][0]["fence"], fence)
+            # A fresh process has no in-memory indication of the earlier
+            # failure. Repeated no-op retries must still fail closed.
+            for _ in range(2):
+                recovered = claims.Ledger(path, self.clock)
+                with mock.patch.object(claims.os, "replace", wraps=os.replace) as replace:
+                    with self.assertRaisesRegex(claims.LedgerError, "reread before retry"):
+                        recovered.expire_stale()
+                    replace.assert_not_called()
+                self.assertEqual(path.read_bytes(), visible_bytes)
+                self.assertEqual(recovered.last_expired, [])
+
+        directories = []
+
+        def observe(fd):
+            info = os.fstat(fd)
+            if stat.S_ISDIR(info.st_mode):
+                directories.append((info.st_dev, info.st_ino))
+            return real_sync(fd)
+
+        recovered = claims.Ledger(path, self.clock)
+        with (mock.patch.object(claims.os, "fsync", side_effect=observe),
+              mock.patch.object(claims.os, "replace", wraps=os.replace) as replace):
+            self.assertEqual(recovered.expire_stale(), 2)
+            replace.assert_not_called()
+        expected = []
+        for directory in (path.parent, path.parent.parent, root):
+            info = directory.stat()
+            expected.append((info.st_dev, info.st_ino))
+        self.assertEqual(directories[:3], expected)
+        self.assertEqual(path.read_bytes(), visible_bytes)
+        self.assertEqual(recovered.load(), visible)
+        self.assertEqual(recovered.last_expired, [])
+
+    def test_file_ledger_rejects_non_regular_storage_paths(self):
+        import os
+        from unittest import mock
+
+        root = pathlib.Path(self.dir.name)
+        directory = root / "directory"
+        directory.mkdir()
+        fifo = root / "fifo"
+        os.mkfifo(fifo)
+        target = root / "regular.json"
+        target.write_bytes(claims.encode(claims.empty_ledger()))
+        symlink = root / "symlink"
+        symlink.symlink_to(target)
+        dangling = root / "dangling"
+        dangling.symlink_to(root / "absent-target")
+
+        for path in (directory, fifo, symlink, dangling):
+            with self.subTest(path=path.name):
+                before = path.lstat()
+                backend = claims.FileBackend(path)
+                ledger = claims.Ledger(path, self.clock)
+                with self.assertRaisesRegex(claims.LedgerError, "not a regular file"):
+                    backend.read()
+                with self.assertRaisesRegex(claims.LedgerError, "not a regular file"):
+                    ledger.load()
+                with mock.patch.object(claims.os, "replace", wraps=os.replace) as replace:
+                    with self.assertRaisesRegex(claims.LedgerError, "not a regular file"):
+                        ledger.expire_stale()
+                    with self.assertRaisesRegex(claims.LedgerError, "not a regular file"):
+                        ledger.claim(self.pkg, "reviewer-1", "REVIEWER", 60)
+                    replace.assert_not_called()
+                after = path.lstat()
+                self.assertEqual((after.st_dev, after.st_ino, after.st_mode),
+                                 (before.st_dev, before.st_ino, before.st_mode))
+        self.assertEqual(target.read_bytes(), claims.encode(claims.empty_ledger()))
+        self.assertFalse((root / "absent-target").exists())
+        self.assertEqual(claims.FileBackend(root / "missing.json").read(), claims.empty_ledger())
+        self.assertEqual(claims.FileBackend(target).read(), claims.empty_ledger())
+
+    def test_file_ledger_empty_noop_does_not_create_revision(self):
+        path = pathlib.Path(self.dir.name) / "empty" / "claims.json"
+        ledger = claims.Ledger(path, self.clock)
+        self.assertEqual(ledger.expire_stale(), 0)
+        self.assertFalse(path.exists())
+        self.assertEqual(ledger.load(), claims.empty_ledger())
+
+    def test_file_ledger_existing_nested_path_is_synced_after_interruption(self):
+        import os
+        import stat
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            nested = root / "existing" / "nested"
+            nested.mkdir(parents=True)
+            backend = claims.FileBackend(nested / "claims.json")
+            directories = []
+            real_sync = os.fsync
+
+            def observe(fd):
+                info = os.fstat(fd)
+                if stat.S_ISDIR(info.st_mode):
+                    directories.append((info.st_dev, info.st_ino))
+                return real_sync(fd)
+
+            def apply(data):
+                data["revision"] += 1
+                return True, None
+
+            with mock.patch.object(claims.os, "fsync", side_effect=observe):
+                self.assertEqual(backend.transaction(apply, "recover directory chain"), 1)
+            expected = []
+            for directory in (nested, nested.parent, root):
+                info = directory.stat()
+                expected.append((info.st_dev, info.st_ino))
+            self.assertEqual(directories[:3], expected)
+
+    def test_file_ledger_synchronizes_directory_entries_before_acknowledgment(self):
+        import os
+        import stat
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            backend = claims.FileBackend(root / "new" / "nested" / "claims.json")
+            events = []
+            sync, replace = os.fsync, os.replace
+
+            def record_sync(fd):
+                info = os.fstat(fd)
+                events.append(("dir" if stat.S_ISDIR(info.st_mode) else "file",
+                               info.st_dev, info.st_ino))
+                return sync(fd)
+
+            def record_replace(src, dst):
+                result = replace(src, dst)
+                events.append(("replace",))
+                return result
+
+            def apply(data):
+                data["revision"] += 1
+                return True, None
+
+            with (mock.patch.object(claims.os, "fsync", side_effect=record_sync),
+                  mock.patch.object(claims.os, "replace", side_effect=record_replace)):
+                self.assertEqual(backend.transaction(apply, "synthetic ledger"), 1)
+            renamed = events.index(("replace",))
+            self.assertTrue(any(event[0] == "file" for event in events[:renamed]))
+            for directory in (root, root / "new", backend.path.parent):
+                info = directory.stat()
+                event = ("dir", info.st_dev, info.st_ino)
+                self.assertIn(event, events[renamed + 1:])
+            info = backend.path.parent.stat()
+            self.assertIn(("dir", info.st_dev, info.st_ino), events[renamed + 1:])
+            self.assertEqual(backend.read()["revision"], 1)
+
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         self.clock = Clock()
@@ -228,6 +451,20 @@ class ClaimTests(unittest.TestCase):
         self.ledger.claim(self.pkg, "fable-rev-1", "REVIEWER", 600)
         self.ledger.claim(self.pkg, "opus-rev-1", "REVIEWER", 600)
         self.assertEqual(len(self.ledger.live()), 3)
+
+    def test_adversarial_claim_is_exclusive_in_both_directions(self):
+        targeted = dict(self.pkg, scope="adversarial:test", adversarialBinding={"policyVersion":"2.1.0"})
+        self.ledger.claim(self.other, "ordinary-review", "REVIEWER", 600)
+        with self.assertRaises(claims.ConflictError):
+            self.ledger.claim(targeted, "targeted-review", "REVIEWER", 600)
+        self.ledger.release(self.other["packageId"], "ordinary-review", "test")
+        with self.assertRaises(claims.ConflictError):
+            self.ledger.claim(targeted, "targeted-review", "IMPROVER", 600)
+        self.ledger.claim(targeted, "targeted-review", "REVIEWER", 600)
+        for role in ("IMPROVER", "REVIEWER"):
+            with self.assertRaises(claims.ConflictError):
+                self.ledger.claim(self.other, "other-session", role, 600)
+        self.assertEqual(self.ledger.live()[0]["adversarialBinding"], targeted["adversarialBinding"])
 
     def test_simultaneous_claims_second_fails(self):
         base = self.ledger.load()["revision"]
@@ -1133,6 +1370,62 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
         self.assertFalse(discovery["recheckPackages"])
         self.assertFalse(eligible["recheckPackages"])
         self.assertEqual(old["items"][0]["unreadSources"], [source])
+
+    def test_stale_rejected_assessment_keeps_source_recheck_but_never_edit(self):
+        # Reproduce the stale-but-digest-matching LR7-D handoff boundary:
+        # newly indexed source evidence is a review target, not a correction.
+        import copy
+        from legalfactory import improvement, quality, queue
+        args = self.make()
+        snap, package, selected, projection, inv, read, ledger, now = args
+        q = projection["records"][0]
+        assessment = q["assessments"][0]
+        files = read.__self__
+        old = files.pop(quality.ASSESSMENTS + "/" + assessment["id"] + ".json")
+        result = files[assessment["resultReference"]]
+        source = "act-2025"
+        result["items"][0]["unreadSources"] = [source]
+        old["resultSha256"] = queue.sha(result)
+        assessment["id"] = quality.assessment_id(old)
+        files[quality.ASSESSMENTS + "/" + assessment["id"] + ".json"] = old
+        assessment["staleReasons"] = ["TEMPORAL_VERIFICATION_UNKNOWN"]
+        projection["asOf"] = "2026-12-21"
+        q["productRelevance"]["construction"] = "UNKNOWN"
+        snap["sources"] = {source: {"sha256": "b" * 64}}
+        snap["records"][selected[0]]["reasons"] = ["restricted rejected record"]
+        snap["results"].append(("review/incomplete.json", {
+            "phase": "INITIAL_REVIEW", "blocked": [],
+            "items": [{"propositionId": selected[0], "inputSha256": "a" * 64,
+                       "disposition": "INCOMPLETE", "findings": []}],
+        }))
+        indexed = {source: "c" * 64}
+        before = copy.deepcopy((snap, projection, files, ledger))
+        ordinary = improvement.plan(snap, package, selected)
+        plan = improvement.remediation_plan(*args, indexed_sources=indexed)
+        self.assertEqual(ordinary["counts"]["EXCLUDED"], 1)
+        self.assertEqual(ordinary["packages"], [])
+        self.assertEqual(plan["counts"], {"IMPROVE": 0, "RECHECK": 1})
+        self.assertEqual(plan["packages"], [])
+        row = plan["items"][0]
+        self.assertIn("NO_CURRENT_ASSESSMENT", row["reasons"])
+        self.assertIn("UNRESOLVED_REVIEW_DISPOSITION", row["reasons"])
+        self.assertEqual(row["findings"], [])
+        self.assertFalse(row["retrievalPromotionAuthorized"])
+        self.assertEqual(len(plan["recheckPackages"]), 1)
+        recheck = plan["recheckPackages"][0]
+        self.assertEqual(recheck["members"], package["members"])
+        self.assertEqual(recheck["assessmentAsOf"], projection["asOf"])
+        self.assertEqual(row["recheckTargets"][0]["resultSha256"], old["resultSha256"])
+        self.assertEqual(row["recheckTargets"][0]["sources"], [{
+            "sourceId": source, "sourceSha256": "b" * 64, "indexSha256": "c" * 64}])
+        self.assertEqual((snap, projection, files, ledger), before)
+        # A conflicting live lease prevents even the otherwise eligible recheck.
+        ledger["claims"] = [{"state": "CLAIMED", "expiresAt": "2026-12-22T00:00:00Z",
+                             "members": package["members"]}]
+        blocked = improvement.remediation_plan(*args, indexed_sources=indexed)
+        self.assertIn("LIVE_OR_BLOCKED_CLAIM", blocked["items"][0]["reasons"])
+        self.assertEqual(blocked["packages"], [])
+        self.assertEqual(blocked["recheckPackages"], [])
 
     def test_discovery_empty_cohort_and_partial_arguments(self):
         from legalfactory import improvement

@@ -1,0 +1,310 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-229fbf0b51e0e1d1136f04a9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-agent15-20261217"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T16:33:00Z",
+  "completedAt": "2026-12-17T16:33:00Z",
+  "assigned": [
+    "lk-7a2e9f4b-a6c2-48f1-9bd3-d1e7a3b20006",
+    "lk-7c9a1e2b-e31c-46a9-8db7-d31a6f2c0004",
+    "lk-a6b1f8d2-e31c-46a9-8db7-d31a6f2c0003",
+    "lk-a9c2e7b1-a71c-4bd3-9e82-c8d2a7f10003",
+    "lk-be7a1d23-a71c-4bd3-9e82-c8d2a7f10000",
+    "lk-c8e21a9d-a71c-4bd3-9e82-c8d2a7f10001",
+    "lk-d7b1f3a8-a71c-4bd3-9e82-c8d2a7f10002"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7a2e9f4b-a6c2-48f1-9bd3-d1e7a3b20006",
+      "inputSha256": "14862c1fcfb5f820206e2ea92d9c5fb3f4e893cb3f5c0f692fbfd7b2cf63322c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Article 9a requires a report by 31 December 2025, submitted to Parliament and Council, with proposal if necessary. The expired deadline does not show repeal or performance. Remaining verification: Verify post-2024 legislative versions and actual Commission report or subsequent proposal; not read.",
+          "missingSource": "Verify post-2024 legislative versions and actual Commission report or subsequent proposal; not read.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Institutional report, not a duty of a construction company or transport undertaking.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Verify post-2024 legislative versions and actual Commission report or subsequent proposal; not read."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 9a requires a report by 31 December 2025, submitted to Parliament and Council, with proposal if necessary. The expired deadline does not show repeal or performance. Institutional report, not a duty of a construction company or transport undertaking."
+    },
+    {
+      "propositionId": "lk-7c9a1e2b-e31c-46a9-8db7-d31a6f2c0004",
+      "inputSha256": "5dd5ab35a4c2ac34e25289fafc12e0dbac2bceb900a9b7075e09020ca5148b12",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Article 16(1) specifies domestic regular passenger services and international routes with endpoints within 50 km of a Member State border and route no longer than 100 km, without the specified control apparatus; Article 16(3) includes the 56 preceding days, update interval, signature and one-year retention, plus driver access on request and production to inspectors. Remaining verification: Verify scope under Article 3(a), current tachograph legislation replacing Regulation 3821/85, and applicable Belgian provisions.",
+          "missingSource": "Verify scope under Article 3(a), current tachograph legislation replacing Regulation 3821/85, and applicable Belgian provisions.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Passenger-service-specific roster retention, not general goods transport; conditional relevance only for an operator actually performing qualifying passenger services.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e49e9dbf11c0907d1d2c350",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Verify scope under Article 3(a), current tachograph legislation replacing Regulation 3821/85, and applicable Belgian provisions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 16(1) specifies domestic regular passenger services and international routes with endpoints within 50 km of a Member State border and route no longer than 100 km, without the specified control apparatus; Article 16(3) includes the 56 preceding days, update interval, signature and one-year retention, plus driver access on request and production to inspectors. Passenger-service-specific roster retention, not general goods transport; conditional relevance only for an operator actually performing qualifying passenger services."
+    },
+    {
+      "propositionId": "lk-a6b1f8d2-e31c-46a9-8db7-d31a6f2c0003",
+      "inputSha256": "9e44a3006f774ea34492c04a631c48cc7b0e58c6a4f3c969e6961a316e121af4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Article 16(2) supports timetable and roster contents; Article 16(1) limits domestic and specified international services without the control apparatus, with 50 km border distance and 100 km route ceiling for international service. The driver's duty to carry copies is distinct. Remaining verification: Verify interaction with Article 3(a), successor tachograph rules and Belgian national rules; exact scope criteria are not in the proposition.",
+          "missingSource": "Verify interaction with Article 3(a), successor tachograph rules and Belgian national rules; exact scope criteria are not in the proposition.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Roster preparation may matter to a passenger-service operator; no general construction timesheet or freight roster requirement follows.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e49e9dbf11c0907d1d2c350",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Verify interaction with Article 3(a), successor tachograph rules and Belgian national rules; exact scope criteria are not in the proposition."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 16(2) supports timetable and roster contents; Article 16(1) limits domestic and specified international services without the control apparatus, with 50 km border distance and 100 km route ceiling for international service. The driver's duty to carry copies is distinct. Roster preparation may matter to a passenger-service operator; no general construction timesheet or freight roster requirement follows."
+    },
+    {
+      "propositionId": "lk-a9c2e7b1-a71c-4bd3-9e82-c8d2a7f10003",
+      "inputSha256": "3e638e5aa5da9e13dbc8fbc14e010522727ab1f6f5596f97dd018f4a76fd23a1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 23a(6) provides the two-month objection period, early joint non-objection and two-month extension. Article 23a(2)-(5) limits and governs the delegation, including five-year renewal, possible objection or revocation and simultaneous notification. Remaining verification: Verify whether the delegation was renewed without objection or revoked after 20 August 2025 and the current delegated-act status.",
+          "missingSource": "Verify whether the delegation was renewed without objection or revoked after 20 August 2025 and the current delegated-act status.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Institutional procedure for safe parking standards; contextual for logistics, not a fleet operator objection deadline.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38a41f253b4574a5a2d21136",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Verify whether the delegation was renewed without objection or revoked after 20 August 2025 and the current delegated-act status."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 23a(6) provides the two-month objection period, early joint non-objection and two-month extension. Article 23a(2)-(5) limits and governs the delegation, including five-year renewal, possible objection or revocation and simultaneous notification. Institutional procedure for safe parking standards; contextual for logistics, not a fleet operator objection deadline."
+    },
+    {
+      "propositionId": "lk-be7a1d23-a71c-4bd3-9e82-c8d2a7f10000",
+      "inputSha256": "703325ba6b99c37f7935bce9d37a8ba035d463c8b73160fe4a7ff5ee435cd057",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Article 16(4) links roadside documentation to Article 7 third paragraph and Article 8(2a),(6a). Current form plus previous 56 days since 31 December 2024; undertaking supplies forms. Copy obligation ends at latest with a tachograph recording passenger-service type; digital form availability and implementing acts are material. Domestic form adaptation is permitted. Remaining verification: Verify Regulation 1073/2009 form particulars, digital journey form availability and technical implementing measures under Article 16(5) after 2024.",
+          "missingSource": "Verify Regulation 1073/2009 form particulars, digital journey form availability and technical implementing measures under Article 16(5) after 2024.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Conditional relevance to qualifying occasional passenger services; not a general construction or freight fleet exemption.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b222749add35cc6ae70cc729",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Verify Regulation 1073/2009 form particulars, digital journey form availability and technical implementing measures under Article 16(5) after 2024."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 16(4) links roadside documentation to Article 7 third paragraph and Article 8(2a),(6a). Current form plus previous 56 days since 31 December 2024; undertaking supplies forms. Copy obligation ends at latest with a tachograph recording passenger-service type; digital form availability and implementing acts are material. Domestic form adaptation is permitted. Conditional relevance to qualifying occasional passenger services; not a general construction or freight fleet exemption."
+    },
+    {
+      "propositionId": "lk-c8e21a9d-a71c-4bd3-9e82-c8d2a7f10001",
+      "inputSha256": "7c3f77955e6e9b05d45e8b6ae8837182f76643d5c15b66f365e3e16c19d4a0ac",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 17(1)-(2) requires Member State information by 30 September after the biennium; paragraphs 3-4 govern reporting of Article 13 exceptions and Commission submission within thirteen months. These are distinct institutional responsibilities. Remaining verification: Verify current reporting template and successor measures for Decision 93/173/EEC and Regulation 3821/85; post-2024 amendments not independently verified.",
+          "missingSource": "Verify current reporting template and successor measures for Decision 93/173/EEC and Regulation 3821/85; post-2024 amendments not independently verified.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Government reporting obligation; no employer reporting deadline is derived.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a763577250b12957738127bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Verify current reporting template and successor measures for Decision 93/173/EEC and Regulation 3821/85; post-2024 amendments not independently verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 17(1)-(2) requires Member State information by 30 September after the biennium; paragraphs 3-4 govern reporting of Article 13 exceptions and Commission submission within thirteen months. These are distinct institutional responsibilities. Government reporting obligation; no employer reporting deadline is derived."
+    },
+    {
+      "propositionId": "lk-d7b1f3a8-a71c-4bd3-9e82-c8d2a7f10002",
+      "inputSha256": "5ef6d91a508ae284a432b986b7859c195d95b28c85e315b13d9b36190a52564c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 17a requires the 31 December 2028 report on occasional passenger transport safety and social effects and submission to Parliament and Council; optional legislative proposals are distinct from the report. A future deadline is not a future entry-into-force date. Remaining verification: Verify subsequent amendments and current status of the report; no evidence of completion or supersession was examined.",
+          "missingSource": "Verify subsequent amendments and current status of the report; no evidence of completion or supersession was examined.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Institutional impact assessment; contextual for passenger transport development, no company deadline.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aad641ce5fcd97275f498a38",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Verify subsequent amendments and current status of the report; no evidence of completion or supersession was examined."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 17a requires the 31 December 2028 report on occasional passenger transport safety and social effects and submission to Parliament and Council; optional legislative proposals are distinct from the report. A future deadline is not a future entry-into-force date. Institutional impact assessment; contextual for passenger transport development, no company deadline."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5b77f567d365536751b2f82987f8dd9d89538afe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5b77f567d365536751b2f82987f8dd9d89538afe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.6
+    }
+  ],
+  "notes": "Independent bounded classification; archived consolidated legislation and material surrounding articles read; current external instruments and post-2024 changes not confirmed. No PASS or blindness attestation, no remediation or eligibility promotion."
+}

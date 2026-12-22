@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-b1c2a872-21cb-46f2-a8db-437bf1299c4e",
+  "propositionDigest": "9c5961f03cfbc496af0ac6bf2ebc2de6cd23fd9a1123d326d31ef5c7444fdd4e",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "eu-ai-act-regulation-2024-1689": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-17",
+  "reviewerSession": "chatgpt-lr7-ai-act-20261217",
+  "resultReference": "docs/legal-knowledge/review/results/lp-22ecf30b39859a23397f0b0a-INITIAL_REVIEW-chatgpt-lr7-ai-act-20261217.json",
+  "resultSha256": "9055a2afaedfa82c6c33d410797cd607debe429c2cb217d32b6768cf2607da9c",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "The natural-person creditworthiness and credit-score purposes and the financial-fraud-detection exception are accurately transcribed as an Annex III reference.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": ["e1", "p-d09b8586d756ea2887470eff"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The proposition correctly bounds the reference to natural persons and separates it from overall high-risk classification under Article 6; the low-risk exception and profiling override must be checked for a real system.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": ["e1", "p-d09b8586d756ea2887470eff"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Annex III point 5(b) directly establishes both intended purposes and the stated exception.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": ["e1", "p-d09b8586d756ea2887470eff"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The regulation and July 2026 amendment are in force as legislative text. Article 113 defers Chapter III sections 1-3 for Annex III systems to 2 December 2027; Article 111(2) governs legacy systems and the special public-authority 2030 transition. Do not equate this force classification with current applicability of a high-risk-system duty.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": [
+        "p-6abc0547ec41fe9c00919b55",
+        "p-7e5599173ccdfa0a72c39cdf",
+        "p-d09b8586d756ea2887470eff"
+      ],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "Ordinary corporate invoice or debtor administration is not necessarily natural-person credit scoring. A system intended to assess individual creditworthiness in Belgium would require the Article 6 analysis.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": [
+        "p-d09b8586d756ea2887470eff",
+        "p-d8a0aac205b4891fba2c60e7",
+        "p-c974e5fde47e9bc3520e1887",
+        "p-6abc0547ec41fe9c00919b55"
+      ],
+      "missingSources": [],
+      "scenario": {
+        "actor": "provider/deployer assessing intended purpose",
+        "jurisdiction": "BE",
+        "facts": [
+          "Ordinary private construction workforce administration compared with the specifically regulated AI role",
+          "No particular deployed system, actual intended purpose or legacy-system date has been established"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One listed-use category with alternative related purposes and one exception.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": ["e1", "p-d09b8586d756ea2887470eff"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "The item is distinguishable within the seven-member package, but no corpus-wide semantic duplicate comparison was completed.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": [],
+      "missingSources": ["Corpus-wide semantic duplicate comparison"]
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Either natural-person creditworthiness assessment or credit-score determination is the listed purpose; fraud detection is excluded from this entry.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": ["e1", "p-d09b8586d756ea2887470eff"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Contextual for all ordinary target industries; only conditionally relevant if a product actually assesses natural-person creditworthiness. Evaluated for ordinary construction operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": ["e1", "p-d09b8586d756ea2887470eff"],
+      "missingSources": []
+    },
+    "cleaning": {
+      "value": "CONTEXTUAL",
+      "rationale": "Contextual for all ordinary target industries; only conditionally relevant if a product actually assesses natural-person creditworthiness. Evaluated for ordinary cleaning operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": ["e1", "p-d09b8586d756ea2887470eff"],
+      "missingSources": []
+    },
+    "employment-agencies": {
+      "value": "CONTEXTUAL",
+      "rationale": "Contextual for all ordinary target industries; only conditionally relevant if a product actually assesses natural-person creditworthiness. Evaluated for ordinary employment-agencies operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": ["e1", "p-d09b8586d756ea2887470eff"],
+      "missingSources": []
+    },
+    "logistics": {
+      "value": "CONTEXTUAL",
+      "rationale": "Contextual for all ordinary target industries; only conditionally relevant if a product actually assesses natural-person creditworthiness. Evaluated for ordinary logistics operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": ["e1", "p-d09b8586d756ea2887470eff"],
+      "missingSources": []
+    },
+    "maintenance": {
+      "value": "CONTEXTUAL",
+      "rationale": "Contextual for all ordinary target industries; only conditionally relevant if a product actually assesses natural-person creditworthiness. Evaluated for ordinary maintenance operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": ["e1", "p-d09b8586d756ea2887470eff"],
+      "missingSources": []
+    },
+    "manufacturing": {
+      "value": "CONTEXTUAL",
+      "rationale": "Contextual for all ordinary target industries; only conditionally relevant if a product actually assesses natural-person creditworthiness. Evaluated for ordinary manufacturing operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Annex III point 5(b), Article 6(2)-(3) and Article 2",
+      "evidenceRefs": ["e1", "p-d09b8586d756ea2887470eff"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "OUTSIDE_PRODUCT_SCOPE"
+    }
+  ]
+}

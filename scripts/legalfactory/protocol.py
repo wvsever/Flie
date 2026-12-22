@@ -253,7 +253,7 @@ def _validate_result(result):
     _keys(result, ["schemaVersion", "protocolVersion", "packageId", "phase", "actor", "baseCommit", "startedAt",
                    "completedAt", "assigned", "items", "blocked", "checks"]
           + (["policyVersion"] if version == "1.1.0" else []),
-          ["finalCommit", "sourceSnapshot", "effort", "notes", "remediationClaim"], "result")
+          ["finalCommit", "sourceSnapshot", "effort", "notes", "remediationClaim", "reviewPurpose"], "result")
     if version not in SUPPORTED_VERSIONS or result["schemaVersion"] != version:
         raise ProtocolError("unsupported result or protocol version")
     qualifying = REVIEWER_FAMILIES
@@ -295,6 +295,10 @@ def _validate_result(result):
         for key in ("tokens", "toolCalls"):
             if key in effort:
                 _number(effort[key], f"effort.{key}", integer=True)
+    if "reviewPurpose" in result:
+        if (result["reviewPurpose"] != "ADVERSARIAL" or version != "1.1.0"
+                or result["phase"] != "INITIAL_REVIEW"):
+            raise ProtocolError("ADVERSARIAL purpose requires a 1.1.0 independent INITIAL_REVIEW")
     if "remediationClaim" in result:
         binding = result["remediationClaim"]
         if version != "1.1.0" or result["phase"] != "IMPROVEMENT":
@@ -369,6 +373,28 @@ def writers(results, pid, digest):
                     and i["outputSha256"] != i["inputSha256"]) or pid in i.get("successorIds", []):
                 out.add(r["actor"]["sessionId"])
     return out
+
+
+def writer_index(results):
+    """Exact independence index for a pinned, validated result population.
+    A successor is attributed to its writer for every digest, like writers()."""
+    by_digest, successors = {}, {}
+    for result in results:
+        if result["phase"] != "IMPROVEMENT":
+            continue
+        actor = result["actor"]["sessionId"]
+        for item in result["items"]:
+            output = item.get("outputSha256")
+            if output is not None and output != item["inputSha256"]:
+                by_digest.setdefault((item["propositionId"], output), set()).add(actor)
+            for successor in item.get("successorIds", []):
+                successors.setdefault(successor, set()).add(actor)
+    return by_digest, successors
+
+
+def indexed_writers(index, pid, digest):
+    by_digest, successors = index
+    return by_digest.get((pid, digest), set()) | successors.get(pid, set())
 
 
 def last_editor(results, pid, digest):
@@ -461,7 +487,7 @@ def evaluate(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=None, 
     passes, objections, ignored, dep_reasons = [], [], [], []
     for when, session, family, clean, review, label, r, item in obs:
         if clean:
-            if review:
+            if review and r.get("reviewPurpose") != "ADVERSARIAL":
                 if session in excluded:
                     ignored.append(f"{family} {session} reviewed its own revision (not counted)")
                 else:
@@ -473,7 +499,8 @@ def evaluate(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=None, 
                     dep_reasons += [f"{family} {session}: {p}" for p in problems]
             continue
         # a non-PASS stays unless the same session later passed this digest
-        if not any(o[1] == session and o[3] and o[0] > when for o in obs):
+        if not any(o[1] == session and o[3] and o[0] > when
+                   and o[6].get("reviewPurpose") == r.get("reviewPurpose") for o in obs):
             objections.append(label)
     reasons.extend(objections)
     usable = [p for p in passes if not p["problems"]]

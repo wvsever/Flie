@@ -16,6 +16,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 from types import SimpleNamespace
@@ -29,6 +30,8 @@ MAX_FILES = 300
 SOFT_FILES = 120
 # Preparation is deliberately bounded more tightly than ordinary Factory recovery.
 PREPARE_MINUTES = 10
+# Batch recovery must fit inside the preparation timeout, unlike ordinary sync.
+SYNC_WAKE_GRACE_SECONDS = 120
 # One durable bypass per skipped PR, at most three skipped PRs and twelve inspected per batch.
 LOOKAHEAD = 12
 MAX_DEFERRED = 3
@@ -56,6 +59,11 @@ SPEC_ATTEMPTS = 2
 _speculation_attempt = None
 STRUCTURAL_REJECTIONS = {"UNSUPPORTED_PATHS", "UNSUPPORTED_CHANGE", "BASE_PATH_CHANGED", "NAVIGATION_ONLY"}
 STRUCTURAL_CACHE_LIMIT = 256
+# A negative scheduling hint cannot authorize a merge, reserve main, or
+# suppress an active group. Re-evaluate even identical snapshots periodically.
+NEGATIVE_SCAN_MAX_SECONDS = 30
+NEGATIVE_SCAN_MAX_SKIPS = 2
+NEGATIVE_SCAN_MAX_ENTRIES = 32
 
 _spec = importlib.util.spec_from_file_location("ci_scope", Path(__file__).with_name("ci-scope.py"))
 _scope = importlib.util.module_from_spec(_spec)
@@ -100,6 +108,38 @@ def observed_ci_seconds(runs, head):
             durations.append(seconds)
     # Use the upper observation rather than assuming a fast run is representative.
     return max(durations, default=0)
+
+
+def remember_ci_duration(q, runs, head):
+    """Bounded, exact-head successful CI observations; never a merge authorization."""
+    seconds = observed_ci_seconds(runs, head)
+    if not seconds:
+        return
+    if not hasattr(q, "_batch_ci_samples"):
+        q._batch_ci_samples = OrderedDict()
+    samples = q._batch_ci_samples
+    samples[head] = seconds
+    samples.move_to_end(head)
+    while len(samples) > 32:
+        samples.popitem(last=False)
+
+
+def preparation_budget(q, cap):
+    """Bound preparation by source CI AND the exact cohort's sync workload.
+
+    The stale count is observed before requesting fenced sync, not inferred
+    from queue depth. Budget for the serial fallback even if independent
+    Factory requests execute concurrently. A frozen operator cap always wins.
+    """
+    if cap <= 0:
+        return 0
+    samples = sorted(getattr(q, "_batch_ci_samples", {}).values())
+    typical = samples[(3 * len(samples) - 1) // 4] if samples else 180
+    stale = getattr(q, "_batch_preparation_stale_count", 0)
+    # Measured 17 Dec: ~74s startup/checkout and ~39s per sequential sync.
+    # Include admission/filing overhead, runner startup, sync and fresh CI.
+    sync_seconds = 135 + 45 * stale if stale else 0
+    return min(cap, max(120, typical + 40 + sync_seconds))
 
 
 def workload_profile(pr, changes, runs=()):
@@ -214,6 +254,7 @@ def local_store(q):
     require(bool(os.environ.get("GH_TOKEN")), "local Git fetch token unavailable")
     if _store is None:
         _store = git_call(_git.GitStore, "https://github.com/" + repo + ".git", os.environ["GH_TOKEN"])
+    q.GIT_TIMING_SNAPSHOT = _store.timing_snapshot
     return _store
 
 
@@ -282,7 +323,7 @@ def eligibility_failures(q, pr, owner):
     checks = {
         "NOT_QUEUE_CANDIDATE": bool(q.candidates([pr])),
         "OTHER_REPOSITORY": q.same_repo(pr),
-        "NOT_OWNER_AUTHORED": q.owner_authored(pr, owner),
+        "NOT_QUEUE_AUTHORIZED": q.queue_label_authorized(pr, owner),
         "QUEUE_BLOCKED": "queue:blocked" not in q.labels(pr),
         "INTEGRATION_BRANCH": not pr["head"]["ref"].startswith(PREFIX),
         "SOURCE_CONFLICT": pr.get("mergeable") is not False,
@@ -359,11 +400,28 @@ ACQUISITION_BATCH_CODE = {
 }
 
 
+# These standalone processors have dedicated regression tests in legal CI.
+# Do not generalize to every script in the legal-tooling routing closure:
+# entrypoints, validators of admission policy, schemas and workflows stay out.
+STANDALONE_BATCH_CODE = {
+    "scripts/legal-index.py",
+    "scripts/legal-personal-data.py",
+}
+
+
+# The remote runner CLI orchestrates requests but is not the remote protocol,
+# queue admission, or workflow policy. Admit it only in engineering-only
+# groups, with its hosted remote regression fixture changed by the same PR.
+REMOTE_RUNNER_BATCH_CODE = "scripts/legal-factory-remote.py"
+REMOTE_RUNNER_BATCH_TEST = "scripts/test-legal-factory-remote.py"
+
+
 def factory_code(path):
     # Ordinary Python modules and regression tests must be in the proven
-    # legal-tooling CI closure. Continue excluding policy and entrypoints.
+    # legal-tooling CI closure. Keep all other entrypoints and policy excluded.
     return _scope.legal_tooling_path(path) and bool(
-        path in ACQUISITION_BATCH_CODE
+        path in ACQUISITION_BATCH_CODE or path in STANDALONE_BATCH_CODE
+        or path == REMOTE_RUNNER_BATCH_CODE
         or re.fullmatch(r"scripts/legalfactory/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.py", path)
         and not re.search(r"(?:^|/)(?:remote|cli|__main__|__init__|config|policy|guard|validate|validation)(?:/|\.py$)", path)
         or re.fullmatch(r"scripts/test-legal-[A-Za-z0-9_-]+\.py", path))
@@ -423,6 +481,18 @@ def admission_reason(error):
              "combined CI failed": "COMBINED_CI_FAILED",
              "combined LR7 reconciliation failed": "COMBINED_LR7_FAILED",
              "combined required check is not green": "REQUIRED_CHECK_NOT_GREEN",
+             "group withdrawn": "GROUP_WITHDRAWN",
+             "group has unresolved conversations": "GROUP_UNRESOLVED_REVIEW",
+             "group has outstanding changes requested": "GROUP_CHANGES_REQUESTED",
+             "group changed during validation": "GROUP_CHANGED",
+             "group not mergeable": "GROUP_NOT_MERGEABLE",
+             "group review changed": "GROUP_REVIEW_CHANGED",
+             "main changed before merge": "MAIN_ADVANCED_BEFORE_MERGE",
+             "combined CI disappeared or approval is unresolved": "COMBINED_CI_NOT_GREEN",
+             "combined CI disappeared": "COMBINED_CI_MISSING",
+             "combined commit differs from exact planned tree": "COMBINED_TREE_MISMATCH",
+             "combined required-check refusal previously exhausted": "REQUIRED_CHECK_REFUSAL_EXHAUSTED",
+             "GitHub refused combined merge": "MERGE_REFUSED",
              "source membership or head changed": "SOURCE_CHANGED",
              "source eligibility, CI or review changed": "SOURCE_CHANGED"}
     return codes.get(str(error), "OTHER_INELIGIBLE")
@@ -450,8 +520,23 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
                          unsupportedCount=len(unsupported), unsupportedPaths=[p[:240] for p in unsupported[:20]],
                          duplicateCount=len(names) - len(set(names)), mixed=not unsupported and not supported_paths(names))
         raise Ineligible("source contains unsupported code, unknown paths or duplicate paths")
+    # A companion test from a different group member is not sufficient.
+    # This applies to speculative/preparation and final admission alike.
+    require(REMOTE_RUNNER_BATCH_CODE not in names or REMOTE_RUNNER_BATCH_TEST in names,
+            "remote runner change requires same-source regression fixture")
     has_props = any(_scope.PROPOSITION.fullmatch(p) for p in names)
     require(not (set(names) & NAV_PATHS) or has_props, "navigation without proposition changes")
+    # The exact local comparison already proves whether a path was removed,
+    # renamed or has an unsupported mode. Reject these before fetching mutable
+    # CI/review state; keep all exact tree-entry checks for positive admission.
+    for file in changed:
+        require(file["status"] in ("added", "modified") and not file.get("previous_filename"),
+                "rename, removal or unusual change")
+        if "old_mode" in file:
+            require(file.get("mode") == "100644" and
+                    (file["status"] == "added" and file["old_mode"] == "000000" and file.get("old_sha") == "0" * 40
+                     or file["status"] == "modified" and file["old_mode"] == "100644"),
+                    "rename, removal or unusual change")
     # Reject known-incompatible manifests before mutable CI/review queries.
     # A supported manifest still has to pass every existing gate and exact tree check.
     # Preparation only selects likely-compatible PRs. Final admission never uses this exception.
@@ -462,8 +547,9 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
             batch_diagnostic(q, "source_ci", pr=number, head=head, state=state)
         require(state == "success", "source CI is not green")
         cache[("workload-ci", head)] = runs
+        remember_ci_duration(q, runs, head)
     require(not q.unresolved_threads(number), "source has unresolved conversations")
-    require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
+    require(q.queue_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
             "source has outstanding changes requested")
     result, _ = exact_member_inventory(q, base, head, comparison, cache, has_props, number)
     return result
@@ -878,9 +964,15 @@ def combined_changes(q, data, owner):
     return tree_of(q, data["base"], cache), coalesce_changes(q, data["base"], changes, cache)
 
 
-def verified_tree(q, root, changes):
+def verified_tree(q, root, changes, *, existing_commit=False):
     store = local_store(q)
     expected = git_call(store.combined_tree, root, changes) if store is not None else None
+    if existing_commit and expected is not None:
+        # Final reconciliation independently reconstructs the tree locally.
+        # The immediately following commit_matches() compares it with the
+        # existing GitHub commit's tree and ordered parents. Recreating the
+        # same remote tree here adds a write without strengthening that proof.
+        return expected
     actual = group_write(q, "POST", "/git/trees", {"base_tree": root, "tree": changes}, "CREATE_TREE")["sha"]
     require(expected is None or actual == expected, "GitHub combined tree differs from local Git tree")
     return actual
@@ -902,10 +994,20 @@ def group_pr(pr, q):
             and (pr.get("user") or {}).get("login") == BOT)
 
 
-def close(q, pr, why):
+def close(q, pr, why, infrastructure=None):
     q.notice(f"Merge group #{pr['number']} abandoned: {why}; source PRs stay queued")
-    batch_diagnostic(q, "abandoned", group=pr["number"], reason=admission_reason(Ineligible(why)))
+    details = ({"reason": infrastructure.reason, "stage": infrastructure.stage}
+               if infrastructure is not None else {"reason": admission_reason(Ineligible(why))})
+    details["head"] = (pr.get("head") or {}).get("sha")
+    try:
+        data = parse(pr)
+    except (Ineligible, KeyError, TypeError):
+        pass
+    else:
+        details.update(base=data["base"], members=[n for n, _ in data["members"]])
+    batch_diagnostic(q, "abandon_requested", group=pr["number"], **details)
     q.api("PATCH", f"/pulls/{pr['number']}", {"state": "closed"})
+    batch_diagnostic(q, "abandoned", group=pr["number"], **details)
     return "fallback"
 
 
@@ -916,8 +1018,8 @@ def prior_groups(q, name):
 
 
 def may_defer(q, pr, skipped):
-    """Do not repeatedly overtake a PR, even across workers, heads or base changes."""
-    if len(skipped) >= MAX_DEFERRED:
+    """Never bypass priority for optional batching; bound ordinary deferrals durably."""
+    if "queue:priority" in q.labels(pr) or len(skipped) >= MAX_DEFERRED:
         return False
     comments = q.pages(f"/issues/{pr['number']}/comments")
     return not any((c.get("user") or {}).get("login") == BOT
@@ -960,7 +1062,8 @@ def remember_structural(q, base, pr, error):
             cache.popitem(last=False)
 
 
-def scan(q, listed, owner, base, size, preparing=False, required_first=None):
+def scan_once(q, listed, owner, base, size, preparing=False, required_first=None, skip_anchor=None,
+              ordering=None):
     """Bounded ordered search; all selected heads still undergo exact admission."""
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
     cache, selected, changes, skipped = {}, [], [], []
@@ -968,6 +1071,10 @@ def scan(q, listed, owner, base, size, preparing=False, required_first=None):
     committed_skips = []
     profiles = []
     rejected = structural_rejections(q)
+    if required_first is not None and (base, required_first[1]) in rejected:
+        batch_diagnostic(q, "reserved_structural_shortfall", base=base, pr=required_first[0],
+                         head=required_first[1], reason=rejected[(base, required_first[1])])
+        return [], []
     if sum(structural_key(base, p) not in rejected for p in queued) < 2:
         # No possible group even if every remaining mutable gate turns green.
         # Do not consume a fairness deferral or repeat prepare/CI API reads.
@@ -975,14 +1082,28 @@ def scan(q, listed, owner, base, size, preparing=False, required_first=None):
             batch_diagnostic(q, "structural_shortfall", base=base, candidates=len(queued),
                              cachedRejected=sum(structural_key(base, p) in rejected for p in queued))
         return [], []
-    ordered = q.in_flight_first(queued)
+    # The alternate cohort uses the same listing and base; ranking is only
+    # a hint. Reuse it for that immediate alternate scan, never the fresh
+    # member, review or exact CI checks and never across separate polls.
+    if ordering is not None and "ordered" in ordering:
+        ordered = ordering["ordered"]
+    else:
+        rank = getattr(q, "rank_at_base", None)
+        ordered = rank(queued, base) if rank is not None else q.in_flight_first(queued)
+        if ordering is not None:
+            ordering["ordered"] = ordered
     if required_first is not None:
         number, head = required_first
         reserved = [p for p in ordered if p["number"] == number and p["head"]["sha"] == head]
         if len(reserved) != 1:
             return [], []
         ordered = reserved + [p for p in ordered if p["number"] != number]
-    pressure = workload_capacity(q)
+    if ordering is not None and "pressure" in ordering:
+        pressure = ordering["pressure"]
+    else:
+        pressure = workload_capacity(q)
+        if ordering is not None:
+            ordering["pressure"] = pressure
     for item in ordered[:LOOKAHEAD]:
         # Cached rejects can use the listed exact head only to decline batching.
         # A changed head is re-evaluated, and positive admission always reads
@@ -991,7 +1112,26 @@ def scan(q, listed, owner, base, size, preparing=False, required_first=None):
         pr = item if reason else q.api("GET", f"/pulls/{item['number']}")
         if required_first is not None and not selected and (pr["number"], pr["head"]["sha"]) != required_first:
             return [], []
+        # An eventually consistent open-PR listing can retain members that
+        # just closed (especially after an integration merge). A fresh PR
+        # read proving withdrawal is not a fairness deferral. Do not let an
+        # obsolete durable deferral marker or priority label fence later work.
+        # The reserved exact head, however, must always survive revalidation.
+        if not reason and (pr.get("state") == "closed" or not q.candidates([pr])
+                           or "queue:blocked" in q.labels(pr)):
+            if required_first is not None and not selected:
+                return [], []
+            batch_diagnostic(q, "withdrawn_candidate_skipped", pr=pr["number"],
+                             head=pr["head"]["sha"], base=base)
+            continue
         try:
+            if skip_anchor == (pr["number"], pr["head"]["sha"]):
+                # The alternate cohort may overtake the singleton only through
+                # the same durable fairness gate as every other skipped PR.
+                if "queue:priority" in q.labels(pr) or not may_defer(q, pr, skipped):
+                    break
+                skipped.append(pr)
+                continue
             if reason:
                 batch_diagnostic(q, "cached_structural_rejection", pr=pr["number"],
                                  head=pr["head"]["sha"], base=base, reason=reason)
@@ -1050,6 +1190,67 @@ def scan(q, listed, owner, base, size, preparing=False, required_first=None):
                      deferred=[p["number"] for p in committed_skips], estimatedSeconds=estimate,
                      fileCount=len(changes), pressure=pressure)
     return selected, committed_skips
+
+
+def scan(q, listed, owner, base, size, preparing=False, required_first=None):
+    """Suppress only repeated unsuccessful optional scans on the same live identity.
+
+    No successful cohort is cached. Membership, head, base, mode, reserved
+    head, label/order and listing metadata changes invalidate the hint.
+    Hidden CI/review changes are rechecked after at most two skipped scans
+    or 30 seconds; ordinary admission remains available in the meantime.
+    """
+    if not getattr(q, "BATCH_NEGATIVE_SCAN_ENABLED", False):
+        return scan_uncached(q, listed, owner, base, size, preparing, required_first)
+    signature = tuple((p["number"], p["head"]["sha"], p["head"]["ref"],
+                       (p["head"].get("repo") or {}).get("full_name"),
+                       tuple(sorted(q.labels(p))), p.get("updated_at"),
+                       p.get("mergeable"), p.get("mergeable_state"))
+                      for p in q.candidates(listed))
+    key = (base, owner, size, preparing, required_first, signature)
+    cache = getattr(q, "_batch_negative_scans", None)
+    if cache is None:
+        cache = q._batch_negative_scans = OrderedDict()
+    started = time.monotonic()
+    hint = cache.pop(key, None)
+    if hint is not None:
+        first, skips = hint
+        age = started - first
+        if 0 <= age < NEGATIVE_SCAN_MAX_SECONDS and skips < NEGATIVE_SCAN_MAX_SKIPS:
+            cache[key] = (first, skips + 1)
+            batch_diagnostic(q, "negative_scan_skipped", base=base, preparing=preparing,
+                             reason="UNCHANGED_NEGATIVE_SCAN", count=skips + 1,
+                             elapsedSeconds=int(age), candidates=len(signature))
+            return [], []
+    selected, deferred = scan_uncached(q, listed, owner, base, size, preparing, required_first)
+    if len(selected) < 2:
+        cache[key] = (time.monotonic(), 0)
+        while len(cache) > NEGATIVE_SCAN_MAX_ENTRIES:
+            cache.popitem(last=False)
+    return selected, deferred
+
+
+def scan_uncached(q, listed, owner, base, size, preparing=False, required_first=None):
+    ordering = {}
+    selected, skipped = scan_once(q, listed, owner, base, size, preparing, required_first, ordering=ordering)
+    # A greedy singleton may have the wrong workload class or overlap with
+    # every other candidate. Try at most one alternate cohort, only if the
+    # singleton can be deferred and there are at least two other candidates.
+    # A reserved exact head and a priority singleton are never displaced.
+    if required_first is not None or len(selected) != 1:
+        return selected, skipped
+    anchor = selected[0]
+    queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
+    if len(queued) < 3 or "queue:priority" in q.labels(anchor) or not may_defer(q, anchor, []):
+        return selected, skipped
+    alternate, deferred = scan_once(q, listed, owner, base, size, preparing,
+                                    skip_anchor=(anchor["number"], anchor["head"]["sha"]), ordering=ordering)
+    if len(alternate) >= 2 and any(p["number"] == anchor["number"] for p in deferred):
+        batch_diagnostic(q, "alternate_cohort", base=base, preparing=preparing,
+                         anchor=anchor["number"], selected=[p["number"] for p in alternate],
+                         deferred=[p["number"] for p in deferred])
+        return alternate, deferred
+    return selected, skipped
 
 
 def choose(q, listed, owner, base, size, deferred=None, required_first=None):
@@ -1146,19 +1347,84 @@ def start(q, data, owner):
     return "busy"
 
 
-def group_ci(q, pr, workflow):
+# An optional source preflight must not sleep for 30 seconds per missing run.
+# Keep bounded exact-head dispatch receipts in the worker, never as validation.
+SOURCE_DISPATCH_VISIBILITY_SECONDS = 30
+SOURCE_DISPATCH_LIMIT = 128
+ORIGINAL_RUN_VISIBILITY_SECONDS = 120
+
+
+def original_run_propagating(q, pr, workflow, nonblocking):
+    """Bounded visibility grace, never approval or a substitute green run.
+
+    Integration PRs use their durable creation timestamp, so restarting a
+    worker cannot extend the window. Newly synchronized source heads may be
+    older PRs; optional preparation uses a bounded exact-head observation.
+    """
+    if pr["head"]["ref"].startswith(PREFIX):
+        try:
+            created = datetime.datetime.fromisoformat(pr["created_at"].replace("Z", "+00:00"))
+            age = (q.now() - created).total_seconds()
+            return 0 <= age < ORIGINAL_RUN_VISIBILITY_SECONDS
+        except (KeyError, TypeError, ValueError, AttributeError):
+            return False
+    if not nonblocking:
+        return False
+    receipts = getattr(q, "_batch_original_visibility", None)
+    if receipts is None:
+        receipts = q._batch_original_visibility = OrderedDict()
+    key = (pr["number"], pr["head"]["sha"], workflow)
+    if key not in receipts:
+        if len(receipts) >= SOURCE_DISPATCH_LIMIT:
+            return False
+        receipts[key] = q.now()
+    age = (q.now() - receipts[key]).total_seconds()
+    return 0 <= age < ORIGINAL_RUN_VISIBILITY_SECONDS
+
+
+def group_ci(q, pr, workflow, nonblocking=False):
     head, ref = pr["head"]["sha"], pr["head"]["ref"]
     runs = q.api("GET", f"/actions/workflows/{workflow}/runs?head_sha={head}&per_page=100")["workflow_runs"]
     state, runs, hidden = q.ci_approval_state(pr, pr["base"]["sha"], runs, workflow)
+    if workflow == "ci.yml" and state == "success":
+        remember_ci_duration(q, runs, head)
     batch_diagnostic(q, "validation", pr=pr["number"], head=head, workflow=workflow, state=state)
     if state == "hidden":
         batch_diagnostic(q, "hidden_approval", pr=pr["number"], head=head, workflow=workflow, suites=hidden)
+        if original_run_propagating(q, pr, workflow, nonblocking):
+            batch_diagnostic(q, "visibility_wait", pr=pr["number"], head=head, workflow=workflow,
+                             reason="ORIGINAL_PR_RUN_NOT_LISTED")
+            return "busy"  # never dispatch while an original suite is unresolved
         raise _recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
     if state == "held":
         if not q.approve_held_ci(pr, runs):
+            if original_run_propagating(q, pr, workflow, nonblocking):
+                return "busy"
             raise _recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
         return "busy"
     if state == "missing":
+        if ref.startswith(PREFIX) and original_run_propagating(q, pr, workflow, False):
+            batch_diagnostic(q, "visibility_wait", pr=pr["number"], head=head, workflow=workflow,
+                             reason="ORIGINAL_PR_RUN_PROPAGATING")
+            return "busy"
+        if nonblocking or ref.startswith(PREFIX):
+            receipts = getattr(q, "_batch_source_dispatches", None)
+            if receipts is None:
+                receipts = q._batch_source_dispatches = OrderedDict()
+            key = (workflow, ref, head)
+            if key in receipts:
+                age = (q.now() - receipts[key]).total_seconds()
+                if age >= SOURCE_DISPATCH_VISIBILITY_SECONDS:
+                    raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_NOT_VISIBLE")
+                return "busy"
+            if len(receipts) >= SOURCE_DISPATCH_LIMIT:
+                # Do not evict an exact-head dispatch fence to start more runs.
+                raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_BUDGET_EXHAUSTED")
+            # Record before the POST: a lost response must not cause another
+            # dispatch in the same worker. A future sweep still reads live CI.
+            receipts[key] = q.now()
+            q.api("POST", f"/actions/workflows/{workflow}/dispatches", {"ref": ref})
+            return "busy"
         q.api("POST", f"/actions/workflows/{workflow}/dispatches", {"ref": ref})
         # The Actions listing can lag a dispatch. Do not start another run in
         # the next poll if this dispatch is not yet visible.
@@ -1174,8 +1440,22 @@ def group_ci(q, pr, workflow):
         raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_NOT_VISIBLE")
     if state == "pending":
         run = q.latest_run(runs, head, ref)
-        if q.now() - q.parse_time(run["created_at"]) > q.datetime.timedelta(minutes=q.CI_STUCK_MINUTES):
-            raise _recovery.InfrastructureFailure("COMBINED_CI", "CI_STUCK")
+        # Same exact-attempt waiting policy as the ordinary queue. A queued
+        # aggregate check can follow several completed validation jobs.
+        reservation = _recovery.ci_wait_decision(run, q.now(), q.CI_QUEUE_WAIT_MINUTES,
+                                                 q.CI_STUCK_MINUTES, q.api)
+        batch_diagnostic(q, "validation_run", pr=pr["number"], head=head,
+                         base=pr["base"]["sha"], workflow=workflow, state=state,
+                         runId=run.get("id"), runAttempt=run.get("run_attempt") or 1,
+                         status=run.get("status"), **reservation)
+        if reservation["expired"]:
+            batch_diagnostic(q, "validation_reservation_expired", pr=pr["number"], head=head,
+                             base=pr["base"]["sha"], workflow=workflow, status=run["status"],
+                             runId=run.get("id"), runAttempt=run.get("run_attempt") or 1, **reservation)
+            raise _recovery.InfrastructureFailure("COMBINED_CI", reservation["reason"])
+        capture = getattr(q, "_batch_pending_ci_capture", None)
+        if capture is not None and workflow == "ci.yml" and nonblocking:
+            capture[pr["number"]] = (head, ref, run["id"], run.get("run_attempt") or 1, run["status"])
         return "busy"
     if state == "failed":
         run = q.latest_run(runs, head, ref)
@@ -1234,7 +1514,7 @@ def poll_member_current(q, number, head, owner, listed):
     matches = [p for p in (listed or ()) if p["number"] == number]
     if len(matches) == 1:
         item = matches[0]
-        if (q.candidates([item]) and q.same_repo(item) and q.owner_authored(item, owner)
+        if (q.candidates([item]) and q.same_repo(item) and q.queue_label_authorized(item, owner)
                 and "queue:blocked" not in q.labels(item) and item["head"]["sha"] == head
                 and item.get("mergeable") is not False):
             return True
@@ -1267,7 +1547,7 @@ def reconcile_group(q, pr, owner, owner_token, listed=None):
             if state == "busy":
                 return "busy"
             require(state == "success", "combined LR7 reconciliation failed")
-        tree = verified_tree(q, root, changes)
+        tree = verified_tree(q, root, changes, existing_commit=True)
         head = pr["head"]["sha"]
         require(commit_matches(q, head, data, tree), "combined commit differs from exact planned tree")
         fresh = q.api("GET", f"/pulls/{pr['number']}")
@@ -1281,15 +1561,17 @@ def reconcile_group(q, pr, owner, owner_token, listed=None):
         require(not q.unresolved_threads(fresh["number"])
                 and q.owner_merge_allowed(fresh, BOT, list(q.pages(f"/pulls/{fresh['number']}/reviews"))),
                 "group review changed")
+        sources = []
         for number, sha in data["members"]:
             source = q.api("GET", f"/pulls/{number}")
+            sources.append(source)
             require(eligible(q, source, owner) and source["head"]["sha"] == sha
                     and not q.unresolved_threads(number)
-                    and q.owner_merge_allowed(source, owner, list(q.pages(f"/pulls/{number}/reviews")))
+                    and q.queue_merge_allowed(source, owner, list(q.pages(f"/pulls/{number}/reviews")))
                     and q.ci_approval_state(source, data["base"], q.ci_runs(sha))[0] == "success",
                     "source eligibility, CI or review changed")
         require(q.main_sha() == data["base"], "main changed before merge")
-        # Same review-only App used for owner-authored PRs; every constituent is independently owner-authored.
+        # Same restricted review-only App; every constituent is queue-authorized.
         # GitHub's strict required CI and other core rules still enforce the merge of the group head.
         final_state, final_runs, _ = q.ci_approval_state(fresh, data["base"], q.ci_runs(head))
         require(final_state == "success", "combined CI disappeared or approval is unresolved")
@@ -1321,9 +1603,14 @@ def reconcile_group(q, pr, owner, owner_token, listed=None):
         q.notice(f"Merged group #{fresh['number']}: " + ", ".join(f"#{n}" for n, _ in data["members"]))
         batch_diagnostic(q, "merged", group=fresh["number"], base=data["base"], head=head, tree=tree,
                          members=[n for n, _ in data["members"]])
+        # Group integration does not itself prove a constituent PR was merged.
+        # The targeted closure reconciler independently checks every source.
+        post_merge = getattr(q, "post_merge_issue_closures", None)
+        if post_merge is not None:
+            post_merge(sources, True)
         return "merged"
     except _recovery.InfrastructureFailure as error:
-        return close(q, pr, f"infrastructure: {error}")
+        return close(q, pr, f"infrastructure: {error}", infrastructure=error)
     except Ineligible as error:
         return close(q, pr, str(error))
     except urllib.error.HTTPError as error:
@@ -1343,7 +1630,7 @@ def prepare_candidates(q, listed, owner, base, size):
 
 
 def prepare_syncs(q, stale, base):
-    """File independent exact-head/base requests, then wake the serialized Factory once.
+    """File independent exact-head/base requests, then wake the publication writer once.
 
     Request IDs and the request files survive queue-worker restarts. A refusal or
     timeout falls back to the existing single-PR path, never to an unfenced merge.
@@ -1353,6 +1640,7 @@ def prepare_syncs(q, stale, base):
         head = pr["head"]["sha"]
         publication = q.publication_id(pr["head"]["ref"])
         rid = q.sync_request_id("batch:" + publication, head, base)
+        batch_diagnostic(q, "sync_observed", pr=pr["number"], head=head, base=base, requestId=rid)
         path = f"factory-requests/{rid}.json"
         stored = q.read_file(f"responses/{rid}.json", q.FACTORY_RESPONSES)
         if stored is not None:
@@ -1362,11 +1650,12 @@ def prepare_syncs(q, stale, base):
             return "fallback"
         filed = q.read_file(path, q.FACTORY_BRANCH)
         if filed is not None:
-            age = q.now() - q.parse_time(json.loads(filed)["createdAt"])
+            created_at = q.parse_time(json.loads(filed)["createdAt"])
+            age = q.now() - created_at
             if age.total_seconds() >= PREPARE_MINUTES * 60:
                 q.notice(f"#{pr['number']}: batch sync timed out; use ordinary queue")
                 return "fallback"
-            pending.append(rid)
+            pending.append(created_at)
             continue
         created = q.now().strftime("%Y-%m-%dT%H:%M:%SZ")
         request = q.sync_request(publication, rid, base, created)
@@ -1389,16 +1678,214 @@ def prepare_syncs(q, stale, base):
             q.api("PUT", f"/contents/{path}", {
                 "message": f"Merge group: publish.sync {request['requestId']}",
                 "content": q.base64.b64encode(raw).decode(), "branch": q.FACTORY_BRANCH})
+        q._batch_sync_wake_attempt = (base, q.now())
         q.api("POST", f"/actions/workflows/{q.FACTORY_WORKFLOW}/dispatches",
-              {"ref": "main", "inputs": {"mode": "serialized"}})
+              {"ref": "main", "inputs": {"mode": "publication"}})
         q.notice(f"Filed {len(new)} exact-base Factory sync request(s) in one sweep on {base[:12]}")
+    elif pending:
+        # A previous worker may have committed every request and lost the
+        # dispatch (or its response). Recover without rewriting requests or
+        # extending the existing preparation deadline.
+        grace = datetime.timedelta(seconds=SYNC_WAKE_GRACE_SECONDS)
+        last_attempt = getattr(q, "_batch_sync_wake_attempt", None)
+        if q.now() - max(pending) < grace or (
+                last_attempt is not None and last_attempt[0] == base
+                and q.now() - last_attempt[1] < grace):
+            return "busy"
+        runs = q.api("GET", f"/actions/workflows/{q.FACTORY_WORKFLOW}/runs?"
+                     f"{q.FACTORY_WAKE_FILTER}&per_page=1")["workflow_runs"]
+        if runs and (runs[0]["status"] in _recovery.PENDING | {"in_progress"}
+                     or q.now() - q.parse_time(runs[0]["created_at"]) < grace):
+            return "busy"
+        if q.factory_busy():
+            return "busy"
+        if q.main_sha() != base:
+            return "fallback"
+        # Throttle even an ambiguous POST within this worker. A subsequent
+        # worker also consults GitHub's recent/active runs before dispatching.
+        q._batch_sync_wake_attempt = (base, q.now())
+        q.notice(f"Recovering pending batch Factory sync wake-up on {base[:12]}")
+        q.api("POST", f"/actions/workflows/{q.FACTORY_WORKFLOW}/dispatches",
+              {"ref": "main", "inputs": {"mode": "publication"}})
     return "busy" if new or pending else "fallback"
+
+
+# Skip at most two expensive re-admission scans while every prepared
+# publication is demonstrably waiting on its immutable sync request.
+SYNC_POLL_MAX_SKIPS = 2
+SYNC_POLL_MAX_SECONDS = 60
+
+
+def preparation_queue_signature(q, listed):
+    """Live candidate order/identity only; never an eligibility certificate."""
+    return tuple((p["number"], p["head"]["ref"], p["head"]["sha"],
+                  (p["head"].get("repo") or {}).get("full_name"),
+                  tuple(sorted(q.labels(p))))
+                 for p in q.candidates(listed))
+
+
+def remember_pending_sync_poll(q, listed, base, stale, mixed=False):
+    """Save a read-only scheduling hint after actual sync filing/recovery."""
+    ids = tuple(q.sync_request_id("batch:" + q.publication_id(pr["head"]["ref"]),
+                                  pr["head"]["sha"], base) for pr in stale)
+    if len(ids) < (1 if mixed else 2) or len(set(ids)) != len(ids):
+        return
+    q._batch_sync_poll_hint = (base, preparation_queue_signature(q, listed),
+                               ids, q.now(), 0)
+
+
+def pending_sync_poll(q, listed, base):
+    """Use complete live Factory inventories for a bounded *wait*, never a write.
+
+    Any changed head, arrival, label, order, base, response, missing request
+    or uncertain inventory returns to the ordinary full scan. A fixed
+    elapsed-time and poll-count budget also forces periodic revalidation
+    even when review state or CI changes are not visible in the PR listing.
+    """
+    hint = getattr(q, "_batch_sync_poll_hint", None)
+    if hint is None:
+        return False
+    q._batch_sync_poll_hint = None  # any failure invalidates the hint
+    expected_base, signature, ids, started, skips = hint
+    try:
+        age = (q.now() - started).total_seconds()
+        if (base != expected_base or skips >= SYNC_POLL_MAX_SKIPS
+                or not 0 <= age < SYNC_POLL_MAX_SECONDS
+                or preparation_queue_signature(q, listed) != signature):
+            return False
+        requests = q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests")
+        if not set(ids) <= requests:
+            return False
+        responses = q.factory_file_inventory(q.FACTORY_RESPONSES, "responses")
+        if set(ids) & responses:
+            return False
+        # The outer reconciliation loop still owns the original frozen
+        # preparation deadline. This never renews it or a sync wake lease.
+        q._batch_sync_poll_hint = (base, signature, ids, started, skips + 1)
+        batch_diagnostic(q, "pending_sync_poll", base=base, outstanding=len(ids),
+                         skippedScans=skips + 1, elapsedSeconds=int(age))
+        return True
+    except Exception as error:  # noqa: BLE001 - optional hint must fail back to full scan
+        batch_diagnostic(q, "pending_sync_poll_fallback", base=base,
+                         reason=type(error).__name__)
+        return False
+
+
+def pending_ci_poll(q, listed, base):
+    """Bounded negative-only wait for an already prepared, current-base cohort.
+
+    Never authorizes admission or writes. A changed queue, run, base, expired
+    reservation, incomplete listing or uncertain response forces a full scan.
+    Even unchanged pending runs permit at most two skipped scans (under 60s),
+    so changes to other members' reviews/checks cannot hold the queue indefinitely.
+    """
+    hint = getattr(q, "_batch_ci_poll_hint", None)
+    if hint is None:
+        return False
+    q._batch_ci_poll_hint = None
+    expected_base, signature, pending, started, skips = hint
+    try:
+        age = (q.now() - started).total_seconds()
+        if (base != expected_base or skips >= SYNC_POLL_MAX_SKIPS
+                or not 0 <= age < SYNC_POLL_MAX_SECONDS
+                or preparation_queue_signature(q, listed) != signature):
+            return False
+        for head, ref, run_id, attempt, status in pending:
+            response = q.api("GET", f"/actions/workflows/ci.yml/runs?head_sha={head}&per_page=100")
+            runs = response["workflow_runs"]
+            if response.get("total_count", len(runs)) > len(runs):
+                return False
+            if q.ci_state(runs, head, ref) != "pending":
+                return False
+            run = q.latest_run(runs, head, ref)
+            if (run is None or run["id"] != run_id or (run.get("run_attempt") or 1) != attempt
+                    or run["status"] != status):
+                return False
+            waiting = status in _recovery.PENDING
+            limit = min(q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES) if waiting else q.CI_STUCK_MINUTES
+            observed = q.now()
+            if observed - _recovery.attempt_anchor(run, observed) > q.datetime.timedelta(minutes=limit):
+                if not waiting:
+                    return False  # absolute attempt limit still requires full admission
+                # A queued workflow may be between dependent jobs, even long
+                # after the initial runner grace. One exact-attempt job read
+                # can establish continuing progress without an entire cohort
+                # re-admission scan. Unknown/expired evidence never skips.
+                reservation = _recovery.ci_wait_decision(
+                    run, observed, q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES, q.api)
+                if (reservation["expired"]
+                        or reservation["reason"] not in {"CI_JOB_RUNNING", "CI_RECENT_JOB_PROGRESS"}):
+                    return False
+                batch_diagnostic(q, "pending_ci_poll_progress", base=base, runId=run_id,
+                                 runAttempt=attempt, reason=reservation["reason"])
+        q._batch_ci_poll_hint = (base, signature, pending, started, skips + 1)
+        batch_diagnostic(q, "pending_ci_poll", base=base, outstanding=len(pending),
+                         skippedScans=skips + 1, elapsedSeconds=int(age))
+        return True
+    except Exception as error:  # noqa: BLE001 - optional hint must fail back to full scan
+        batch_diagnostic(q, "pending_ci_poll_fallback", base=base, reason=type(error).__name__)
+        return False
+
+
+def pending_preparation_poll(q, listed, base):
+    """For mixed cohorts, both independent negative-only waits must hold."""
+    has_sync = getattr(q, "_batch_sync_poll_hint", None) is not None
+    has_ci = getattr(q, "_batch_ci_poll_hint", None) is not None
+    if has_sync and has_ci:
+        if pending_sync_poll(q, listed, base) and pending_ci_poll(q, listed, base):
+            batch_diagnostic(q, "pending_mixed_poll", base=base)
+            return True
+        # A response, completed check or uncertainty on either side requires
+        # a full scan, never a fallback to the other half's waiting hint.
+        q._batch_sync_poll_hint = None
+        q._batch_ci_poll_hint = None
+        return False
+    return pending_sync_poll(q, listed, base) or pending_ci_poll(q, listed, base)
+
+
+def preparation_identity(pr):
+    return pr["number"], pr["head"]["ref"]
+
+
+def prepared_cohort(q, listed, base):
+    """Optional scheduling hint, never a positive admission or eligibility cache.
+
+    Keep the cohort across expected Factory head changes, but discard it on
+    withdrawal, blocked membership, branch changes, base changes or an
+    outside priority arrival. Every member is revalidated by prepare().
+    """
+    snapshot = getattr(q, "_batch_prepared_cohort", None)
+    if snapshot is None or snapshot[0] != base:
+        return ()
+    wanted = snapshot[1]
+    queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
+    current = {preparation_identity(p): p for p in queued}
+    if not all(key in current for key in wanted):
+        return ()
+    if any("queue:priority" in q.labels(p) and preparation_identity(p) not in wanted for p in queued):
+        return ()
+    return wanted
+
+
+def defer_partial_admission(q, listed, base, data):
+    if data is None:
+        return False
+    wanted = prepared_cohort(q, listed, base)
+    ready = {number for number, _ in data["members"]}
+    return bool(wanted) and ready < {number for number, _ in wanted}
 
 
 def prepare(q, listed, owner, base, size):
     """Hold main while compatible members prepare; only Factory members need fenced sync."""
+    q._batch_preparation_stale_count = 0
+    q._batch_sync_poll_hint = None
+    q._batch_ci_poll_hint = None
+    # Re-run compatibility on the complete live listing so priority and
+    # durable fairness are never bypassed. The caller may defer a smaller
+    # green subset only while the larger cohort still exists.
     selected = prepare_candidates(q, listed, owner, base, size)
     if not selected or q.main_sha() != base:
+        q._batch_prepared_cohort = None
         return "fallback"
     stale, current = [], []
     for pr in selected:
@@ -1411,16 +1898,53 @@ def prepare(q, listed, owner, base, size):
         (stale if comparison["behind_by"] and q.publication_id(fresh["head"]["ref"]) else current).append(fresh)
     if q.main_sha() != base:
         return "fallback"
+    q._batch_preparation_stale_count = len(stale)
+    q._batch_prepared_cohort = (base, tuple(preparation_identity(pr) for pr in selected))
+    batch_diagnostic(q, "preparation_progress", base=base, members=len(selected),
+                     staleMembers=len(stale), currentMembers=len(current),
+                     prepared=[p["number"] for p in selected],
+                     stale=[p["number"] for p in stale], current=[p["number"] for p in current],
+                     estimatedReservationSeconds=preparation_budget(q, 600))
     # Start/approve checks on all current members, not just the first one.
-    # A red or unavailable source check abandons preparation; normal queue handles recovery.
-    waiting = False
-    for pr in current:
-        state = group_ci(q, pr, "ci.yml")
-        if state not in ("busy", "success"):
-            return "fallback"
-        waiting |= state == "busy"
+    # Unlisted original runs now get bounded grace while other members start CI.
+    waiting = []
+    pending = {}
+    q._batch_pending_ci_capture = pending
+    try:
+        for pr in current:
+            state = group_ci(q, pr, "ci.yml", nonblocking=True)
+            if state not in ("busy", "success"):
+                return "fallback"
+            if state == "busy":
+                waiting.append(pr["number"])
+    finally:
+        q._batch_pending_ci_capture = None
     if stale:
-        return prepare_syncs(q, stale, base)
+        outcome = prepare_syncs(q, stale, base)
+        # Mixed cohorts can also wait cheaply if every unfinished current
+        # source has a visible exact pending CI attempt. Both halves must
+        # remain pending; a change in either forces full re-admission.
+        if outcome == "busy" and (not current or (waiting and set(waiting) == set(pending))):
+            try:
+                remember_pending_sync_poll(q, listed, base, stale, mixed=bool(current))
+                if current and q._batch_sync_poll_hint is not None:
+                    q._batch_ci_poll_hint = (base, preparation_queue_signature(q, listed),
+                                             tuple(pending[number] for number in waiting), q.now(), 0)
+            except Exception as error:  # noqa: BLE001 - optional hint
+                q._batch_sync_poll_hint = None
+                q._batch_ci_poll_hint = None
+                batch_diagnostic(q, "pending_sync_poll_fallback", base=base,
+                                 reason=type(error).__name__)
+        return outcome
+    # Only genuinely pending runs qualify; approval, missing CI, dispatch
+    # visibility and retries must take the ordinary path. The hint is never
+    # allowed to renew the outer preparation reservation.
+    if waiting and len(current) >= 2 and set(waiting) == set(pending):
+        try:
+            q._batch_ci_poll_hint = (base, preparation_queue_signature(q, listed),
+                                     tuple(pending[number] for number in waiting), q.now(), 0)
+        except Exception as error:  # noqa: BLE001 - optional hint
+            batch_diagnostic(q, "pending_ci_poll_fallback", base=base, reason=type(error).__name__)
     # All selected exact heads have green CI and Factory members are current.
     # Retry final admission on fresh PR metadata before allowing a single merge
     # to advance main. Do not treat preparation as authorization to merge.
@@ -1509,6 +2033,72 @@ def speculative_candidates(q, listed, owner, predecessor, predecessor_head, size
             selected, coalesce_changes(q, predecessor_head, changes, cache))
 
 
+def prewarm_stale_sources(q, reserved, listed, owner, attempted, limit):
+    """Bounded source-only CI for stale, batch-compatible non-Factory heads.
+
+    Ordinary lookahead deliberately excludes stale heads. A non-Factory
+    constituent can instead reuse exact source CI and must subsequently pass
+    fresh combined-tree validation. Never sync, update, admit or merge here.
+    """
+    if limit <= 0:
+        return
+    base = q.main_sha()
+    inspected = started = occupied = 0
+    cache = {}
+    for item in listed:
+        if occupied >= limit or inspected >= 2 * limit:
+            break
+        number = item["number"]
+        head, ref = item["head"]["sha"], item["head"]["ref"]
+        key = (base, number, head)
+        if (number == reserved or key in attempted or q.publication_id(ref)
+                or not q.candidates([item]) or not q.same_repo(item)
+                or "queue:blocked" in q.labels(item)
+                or not q.lookahead_stale_snapshot(base, item)):
+            continue
+        inspected += 1
+        attempted.add(key)
+        try:
+            pr = q.api("GET", f"/pulls/{number}")
+            if (pr["head"]["sha"] != head or pr["head"]["ref"] != ref
+                    or not eligible(q, pr, owner) or q.main_sha() != base):
+                continue
+            member_changes(q, pr, owner, base, cache, preparing=True)
+            state, runs, _ = q.ci_approval_state(pr, base, q.ci_runs(head))
+            if state == "pending":
+                occupied += 1
+                continue
+            if state not in ("held", "missing"):
+                continue
+            fresh = q.api("GET", f"/pulls/{number}")
+            if (not eligible(q, fresh, owner) or fresh["head"]["sha"] != head
+                    or fresh["head"]["ref"] != ref or q.main_sha() != base
+                    or q.unresolved_threads(number)
+                    or not q.queue_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{number}/reviews")))):
+                continue
+            # Re-observe exact CI immediately before any write. Hidden held
+            # suites and red validation are never retried by this optional path.
+            state, runs, _ = q.ci_approval_state(fresh, base, q.ci_runs(head))
+            if state == "pending":
+                occupied += 1
+                continue
+            if state == "held":
+                occupied += 1
+                if q.approve_held_ci(fresh, runs):
+                    started += 1
+            elif state == "missing":
+                if len([r for r in q.relevant_runs(runs, head, ref)
+                        if r["event"] == "workflow_dispatch"]) >= q.MAX_DISPATCHES:
+                    continue
+                occupied += 1
+                q.dispatch_branch_ci(ref, head)
+                started += 1
+        except Exception as error:  # noqa: BLE001 - optional, never holds the reservation
+            q.notice(f"#{number}: stale batch source lookahead deferred: {type(error).__name__}")
+    batch_diagnostic(q, "stale_source_lookahead", base=base, pr=reserved,
+                     inspected=inspected, occupied=occupied, starts=started)
+
+
 def speculative_source_ci(q, source):
     """Start at most one run for the exact source head; never retry red CI."""
     sha, ref = source["head"]["sha"], source["head"]["ref"]
@@ -1583,7 +2173,7 @@ def prepare_speculation(q, active, listed, owner, size):
         if (not eligible(q, fresh, owner) or fresh["head"]["sha"] != sha
                 or fresh["head"]["ref"] != ref or q.publication_id(ref)
                 or q.unresolved_threads(fresh["number"])
-                or not q.owner_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{fresh['number']}/reviews")))):
+                or not q.queue_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{fresh['number']}/reviews")))):
             continue
         if speculative_source_ci(q, fresh):
             started += 1
@@ -1646,6 +2236,20 @@ def maybe_speculate(q, active, listed, owner, size):
         q.notice(f"Speculative preparation deferred ({type(error).__name__}); ordinary queue continues")
 
 
+def potentially_queue_authorized(pr, repo):
+    """Negative-only listing hint; unknown repository metadata cannot exclude.
+
+    Reviewed imports use their separate proof and ordinary merge lane.
+    """
+    head = pr.get("head") or {}
+    ref = head.get("ref")
+    if isinstance(ref, str) and ref.startswith("legal/reviewed-import/"):
+        return False
+    source_repo = (head.get("repo") or {}).get("full_name")
+    return (not isinstance(repo, str) or not repo or
+            not isinstance(source_repo, str) or not source_repo or
+            source_repo.lower() == repo.lower())
+
 def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
     """Reconcile normally, or admit a green group led by a reserved single-PR head.
 
@@ -1655,6 +2259,11 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
     if size < 2 or not owner_token:
         return "fallback"
     listed = list(q.pages("/pulls?state=open&base=main"))
+    # Reuse the exact live listing for priority-aware polling and optional
+    # preparation deadlines; do not make a second queue-wide API read.
+    observe = getattr(q, "observe_batch_queue", None)
+    if observe is not None:
+        observe(listed)
     active = [p for p in listed if group_pr(p, q)]
     if len(active) > 1:
         # No group merges until duplicates are resolved. Keep the oldest verified
@@ -1667,6 +2276,9 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
             close(q, pr, "infrastructure: duplicate active integration group")
         return "busy"
     if active:
+        q._batch_sync_poll_hint = None
+        q._batch_ci_poll_hint = None
+        q._batch_prepared_cohort = None
         pr = q.api("GET", f"/pulls/{active[0]['number']}")
         try:
             outcome = reconcile_group(q, pr, owner, owner_token, listed)
@@ -1689,27 +2301,79 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
                 return close(q, fresh, f"infrastructure: bounded recovery exhausted ({reason})")
             raise
     # Still reconcile active groups above, even with no source candidates.
-    if len(q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])) < 2:
+    # A previous queue failure is not permanent after the exact source has
+    # been repaired and checked on current main. Recover a bounded number
+    # before the blocked-label filter hides otherwise compatible candidates.
+    queued = q.candidates(listed)
+    blocked = [p for p in queued if "queue:blocked" in q.labels(p)]
+    if reserved is None and len(queued) >= 2 and blocked:
+        recovery_base = q.main_sha()
+        recovered = False
+        for candidate in blocked[:4]:
+            try:
+                recovered = q.recover_blocked_candidate(candidate, owner, recovery_base) or recovered
+            except Exception as error:  # noqa: BLE001 - never admit on uncertain recovery
+                q.notice(f"#{candidate['number']}: blocker recovery deferred ({type(error).__name__})")
+        if recovered:
+            listed = list(q.pages("/pulls?state=open&base=main"))
+    available = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
+    # Only exclude definitely ineligible sources from this cheap listing
+    # hint. Admission and final merge still re-read exact source metadata.
+    possible = [p for p in available if potentially_queue_authorized(p, getattr(q, "REPO", None))]
+    if len(possible) < 2:
+        if len(available) >= 2:
+            batch_diagnostic(q, "authorization_shortfall", candidates=len(available),
+                             potentialAuthorizedCandidates=len(possible),
+                             excludedCandidates=len(available) - len(possible),
+                             reason="NOT_QUEUE_AUTHORIZED")
+        q._batch_sync_poll_hint = None
+        q._batch_ci_poll_hint = None
+        q._batch_prepared_cohort = None
         return "fallback"
     base = q.main_sha()
     if reserved is not None and reserved[2] != base:
+        q._batch_sync_poll_hint = None
+        q._batch_ci_poll_hint = None
         return "fallback"
+    if reserved is None and allow_prepare:
+        if pending_preparation_poll(q, listed, base):
+            return "preparing"
+    q._batch_sync_poll_hint = None
+    q._batch_ci_poll_hint = None
     deferred = []
     data = choose(q, listed, owner, base, size, deferred,
                   required_first=reserved[:2] if reserved is not None else None)
     try:
-        if data is None:
+        # A green prefix is not a reason to destroy already-invested work
+        # on a larger compatible cohort. The outer worker owns the frozen
+        # deadline; once it expires, the smaller green group is admissible.
+        partial = (reserved is None and allow_prepare
+                   and defer_partial_admission(q, listed, base, data))
+        if partial:
+            batch_diagnostic(q, "partial_admission_deferred", base=base,
+                             readyMembers=[n for n, _ in data["members"]],
+                             preparingMembers=[n for n, _ in q._batch_prepared_cohort[1]])
+        if data is None or partial:
             if reserved is not None or not allow_prepare:
+                q._batch_prepared_cohort = None
                 return "fallback"  # do not delay ordinary work for optional source preparation
             try:
                 preparation = prepare(q, listed, owner, base, size)
-            except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError):
+            except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError) as error:
+                details = ({"stage": error.stage, "reason": error.reason}
+                           if isinstance(error, _recovery.InfrastructureFailure)
+                           else {"stage": "PREPARE", "reason": _recovery.classify(error)[0]})
+                batch_diagnostic(q, "preparation_fallback", base=base, **details)
                 q.notice("Group preparation infrastructure unavailable; ordinary queue continues")
-                return "fallback"
-            if preparation != "ready":
-                # Source preparation is optional. Only an admitted integration may
-                # reserve main until its protected checks resolve.
-                return "preparing" if preparation == "busy" else preparation
+                preparation = "fallback"
+            if preparation == "busy" and (not partial or defer_partial_admission(q, listed, base, data)):
+                return "preparing"
+            if preparation != "ready" and not partial:
+                q._batch_prepared_cohort = None
+                return preparation
+            # A partial cohort that became incompatible, exhausted its sync
+            # or changed membership must yield to fresh final admission.
+            q._batch_prepared_cohort = None
             if q.main_sha() != base:
                 batch_diagnostic(q, "preparation_fallback", base=base, reason="MAIN_ADVANCED")
                 return "fallback"
@@ -1721,6 +2385,7 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
                              members=[n for n, _ in data["members"]] if data else [])
             if data is None:
                 return "fallback"
+        q._batch_prepared_cohort = None
         data = untried_prefix(q, data)
         if data is None or q.main_sha() != data["base"]:
             return "fallback"

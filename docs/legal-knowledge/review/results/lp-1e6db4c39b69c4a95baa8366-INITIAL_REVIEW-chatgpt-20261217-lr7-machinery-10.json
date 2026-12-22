@@ -1,0 +1,489 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1e6db4c39b69c4a95baa8366",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-lr7-machinery-10"
+  },
+  "baseCommit": "428d3dfb431cd3dfb30352b24a25cee702f1438b",
+  "startedAt": "2026-12-17T20:46:00Z",
+  "completedAt": "2026-12-17T20:48:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-11630e36-bba3-4346-8dbc-c8a121a3b157",
+    "lk-11b3c18b-5ca0-41c5-828f-68e369be03f0",
+    "lk-3f9961ee-cf11-4cf3-8ef5-6d3c7c476efd",
+    "lk-587388c7-555c-4c0a-a085-81b64aae36ad",
+    "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea",
+    "lk-c3c4cf30-149e-41e1-9c2a-5809b1d0d4f1",
+    "lk-c69f7ead-42ab-4b2d-9b14-2f2c5dfb9f1c",
+    "lk-e62df074-dc75-4aad-bd4c-9eabbc713ffc",
+    "lk-ed098e7f-61df-4e16-b9f0-d02e416e3a8b",
+    "lk-f24ebddc-9a0f-481e-9273-e02973ee3339"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-11630e36-bba3-4346-8dbc-c8a121a3b157",
+      "inputSha256": "059896839039e72bc60c21215545f328453022a944ece3cdc8ad9af4c1c3b614",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to equipment procurement and machinery control design, indirectly to site operators.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The two preceding alternatives are verification from each station or prevention of start while occupied. The warning fallback and sufficient time to escape or prevent start are accurate. However point 3.3.1 applies this paragraph to mobile machinery only when reversing. The broad actor scope does not retain that special rule.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0e7c4d43016511e1fcd5b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.2.2 pre-start warning. The two preceding alternatives are verification from each station or prevention of start while occupied. The warning fallback and sufficient time to escape or prevent start are accurate. However point 3.3.1 applies this paragraph to mobile machinery only when reversing. The broad actor scope does not retain that special rule."
+    },
+    {
+      "propositionId": "lk-11b3c18b-5ca0-41c5-828f-68e369be03f0",
+      "inputSha256": "aa618369c2a6c9aca533ea23cba11bcaa5aa45895dea4115392fbc7a4383726c",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to control-system design and checking equipment with multiple stations.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0e7c4d43016511e1fcd5b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.2.2 control stations. Use of one control station must exclude use of the others except for stop and emergency stop controls. The following paragraph separately addresses complete controls at multiple operator stations."
+    },
+    {
+      "propositionId": "lk-3f9961ee-cf11-4cf3-8ef5-6d3c7c476efd",
+      "inputSha256": "c0b3733098e9ad5291742496f1d60dd1e8cf2cb7a74c83d6de31ca658c65c58f",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to machinery guarding and procurement checks; manufacturer design duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0cda06421fee36a750866d1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2447fa01fa269b432e343afd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43e3ec30a5b3d1ae82176111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.4.2.1 fixed guards. Fixed guards must be fastened so that opening or removal requires tools. Retained fasteners and prevention of unsupported placement are separate requirements."
+    },
+    {
+      "propositionId": "lk-587388c7-555c-4c0a-a085-81b64aae36ad",
+      "inputSha256": "ec1a86637db76ad7e1f07e0f55abf5c4266e271cb0d67f3a854fd80edb467126",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to interlock design and machinery conformity evidence.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2447fa01fa269b432e343afd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43e3ec30a5b3d1ae82176111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c95e66708ef7f6d4b682fb15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.4.2.2 guard fault safety. Absence or defect of a component must prevent starting dangerous functions or stop them. The requirement concerns interlocked movable guards, not every guard category."
+    },
+    {
+      "propositionId": "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea",
+      "inputSha256": "abda4f4c0aed0fac070d123fa4948cc30f3b9a3f1f22ef950152adec20aabc81",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to equipment design and procurement, not permission to bypass safe isolation during maintenance.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c2baed394c540d0c3698fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.2.4.2 operational stop. If operational reasons require stop without cutting drive energy, the stopped state must be monitored and maintained. The proposition is accurate for this specific mode."
+    },
+    {
+      "propositionId": "lk-c3c4cf30-149e-41e1-9c2a-5809b1d0d4f1",
+      "inputSha256": "4c8fe5b56fcc2f30f8454552621330c4159477b9de83631a982cbde2110a18cf",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to selection and conformity checking of construction machinery.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc53fb9d1039870063b36657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-568d707fac43f00eb3ea2fca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b86420c322dc46e54e22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.3.7 moving parts. Design and construction prevent dangerous contact, with guards or protective devices required if risks remain. Subsequent paragraphs address blockage and human-machine interaction separately."
+    },
+    {
+      "propositionId": "lk-c69f7ead-42ab-4b2d-9b14-2f2c5dfb9f1c",
+      "inputSha256": "da0f261246058b52f8a4ad102f701a847926da60b14c958491aae3f88a721473",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to woodworking and other guarded processing equipment procurement.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2447fa01fa269b432e343afd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43e3ec30a5b3d1ae82176111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c95e66708ef7f6d4b682fb15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.4.2.3(b) adjustable guards. The guard must permit easy adjustment without tools; the scope is guards limiting access to moving parts strictly necessary for work. The separate manual or automatic adjustment condition is in point (a)."
+    },
+    {
+      "propositionId": "lk-e62df074-dc75-4aad-bd4c-9eabbc713ffc",
+      "inputSha256": "c8d4fcc35ed1a8a351fbffab272ef4ba0926899d0e4bd8f1f4f3cbac464fb3ec",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to mobile plant and transmission guarding; distinguish the engine-compartment derogation.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Movable interlocked guards are required where frequent access to moving transmission parts is anticipated. Annex III 3.4.2 provides a specific exception for certain engine-compartment guards; it is not preserved in the record.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-568d707fac43f00eb3ea2fca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b86420c322dc46e54e22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cda06421fee36a750866d1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bee6b0adce3fb4132cc4c12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.3.8.1 frequent access. Movable interlocked guards are required where frequent access to moving transmission parts is anticipated. Annex III 3.4.2 provides a specific exception for certain engine-compartment guards; it is not preserved in the record."
+    },
+    {
+      "propositionId": "lk-ed098e7f-61df-4e16-b9f0-d02e416e3a8b",
+      "inputSha256": "bb498c4f9befe402e88aa01398b1efe490a0f94f56fbb3d8ddb5cea877318a08",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to automation and control system design, indirectly to construction users.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c2baed394c540d0c3698fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.2.3 automatic mode. Automatic start, restart or operating-condition change without intervention is permitted only where no hazardous situation results. Additional start-sequence safeguards are separate requirements."
+    },
+    {
+      "propositionId": "lk-f24ebddc-9a0f-481e-9273-e02973ee3339",
+      "inputSha256": "e57ea532fde2bb5af46e3736564488c4e1f703e4d91fe99ab24060007de34183",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to fixed-guard maintenance and equipment conformity.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0cda06421fee36a750866d1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2447fa01fa269b432e343afd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43e3ec30a5b3d1ae82176111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.4.2.1 retained fasteners. Fastening systems must remain attached to fixed guards or machinery on removal. This is separate from the requirement to use tools and the where-possible condition on guards remaining in place without fasteners."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 428d3dfb431cd3dfb30352b24a25cee702f1438b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 428d3dfb431cd3dfb30352b24a25cee702f1438b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.1
+    }
+  ],
+  "notes": "Independent multidimensional classification of ten restricted Machinery Regulation records. No remediation, promotion or acceptance vote; uniqueness remains unknown."
+}

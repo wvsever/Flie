@@ -1,0 +1,392 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e69d6fd2961bd73e8e590096",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt-lr7-energy-13-20261217"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T16:11:00Z",
+  "completedAt": "2026-12-17T16:33:25Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-0fa615ac-b931-41b9-b05d-739c8d964992",
+    "lk-14ea229e-f46e-4fc5-8ece-59fbf8d93da6",
+    "lk-35488c74-2378-4eae-9a19-005db7a84e9d",
+    "lk-67828a13-eab7-4b39-b465-256614a2f86c",
+    "lk-6d7a8b33-640b-4b31-bcc4-da16813df858",
+    "lk-9571d95b-ee77-4973-8263-6fa991debb8e",
+    "lk-ba37ad76-a384-4e84-b399-1808173e77a8",
+    "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+    "lk-eaaef543-8fe8-4bbe-8522-4e51e16b22dd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0fa615ac-b931-41b9-b05d-739c8d964992",
+      "inputSha256": "1cdc795063e73966f6f8725d297dd45247672574b74e198743dfe0a197d782b1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Borrower eligibility and relevant payout conditions are not independently resolved; do not confuse the signing trigger with the grant date.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9618b334e0927385f9876041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e12647bdc7177f90a6d9ee10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-865aea62023f1ea43f94911e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 7.9.2/0/8 borrower categories, housing-code eligibility and applicable amendment/commencement chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "36 months after signing is expressly stated. Invoices from the application date and special co-ownership funding evidence govern disbursement separately; the residence deadline is a different trigger. Narrow semantic review; no PASS or change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-14ea229e-f46e-4fc5-8ece-59fbf8d93da6",
+      "inputSha256": "19e4d31160e4ec909bab2fcb66c92359c9af839e6177ec6df3b7aec914e9a2e0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The underlying obligation in art. 8.1.1/3 and its exceptions are not described; the deadline is not operational without resolving it.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1e5ed09961e0f565f1d0601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6464a968e1d11ec1cb144d6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7128b396886d6d38b55f8c1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 8.1.1/3 obligation, exemptions and current transition/amendment chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "The later of 1 July 2026 and five years from last passed exam is accurately stated. Passing the first date alone does not mean the transition has elapsed for all experts. Narrow semantic review; no PASS or change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-35488c74-2378-4eae-9a19-005db7a84e9d",
+      "inputSha256": "d1525c313c8519ad5d75a0f54799daee04d5323da5e8f2339c364535eda77b0c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The described control and prior calendar year are not defined in the action; relevant chapter scope and regulatory filing specifications remain unresolved.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecea49b5cc9b53f24ad5b36e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b6e0d8fb531270c0963807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f40700ee1f3ee4005aa690a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 7.4.1 Energy Decree and regulator implementing rules/current amendment chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "The supplier must submit supporting documents before 31 March for the regulator's check of the prior calendar year's information. The duty is not imposed on electricity purchasers. Narrow semantic review; no PASS or change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-67828a13-eab7-4b39-b465-256614a2f86c",
+      "inputSha256": "70324b1621edb5ed46e12aab2534741c01f9882552bfa8e189787c0ddb869f84",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The general cap is not a complete standalone lending rule; future restricted route and qualifying borrower/work categories must be linked.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Housing Code art. 5.189, borrower eligibility, art. 7.9.2/0/14 and applicable amendment chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "The 300-month general cap is directly supported by /12; /14 sets a 120-month cap for certain applications from August 2032. The baseline wording does not assert universal eligibility. Narrow semantic review; no PASS or change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-6d7a8b33-640b-4b31-bcc4-da16813df858",
+      "inputSha256": "e3c296ce87ed73277fc68c96ed1404bd6472dac7acaae56278ef9ba7817ee526",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The generic obligation omits household context; applicability to non-household installations cannot be presumed.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36de1efd8b5b281617929c96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beaff46fb0b47f01eb5207c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d37e490c40ba8087fb25da6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Chapter scope, non-household meter duties and current amendment/commencement chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "At least every two years, on site by staff/delegate or remotely, is supported. The article's surrounding access and identification provisions refer to household thermal customers. Narrow semantic review; no PASS or change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-9571d95b-ee77-4973-8263-6fa991debb8e",
+      "inputSha256": "09de050eccf19c4e469b831e7c4a1511f6f5919ddbd5218da15188fc0a2c5272",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The record mentions but does not resolve the restricted post-cutoff route; a complete applicability assessment requires the named groups and conditions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e872d6c02bd59a51b7e71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7afa8c9e794645a045f69bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9618b334e0927385f9876041",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Housing Code art. 5.162/1 and priority borrower definition, current amendment/commencement chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "The general deadline of 31 July 2032 is stated correctly as a baseline. The immediately following provisions allow four borrower groups from 1 August 2032 under lower limits and shorter term; co-owner associations have a separate amount rule. Narrow semantic review; no PASS or change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-ba37ad76-a384-4e84-b399-1808173e77a8",
+      "inputSha256": "7f5330e99ba5f5904ea64026572312e205b0f9e3d3693134737a705a5fdbf9ad",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Definition and measurement of annual final energy and current applicability of the section are not independently resolved.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9643eb8380a2ddd8cdba7a93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db61d1c56662fb02779219e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be68cff00b1528f76593d8fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Final-energy definition, measurement and reporting provisions and applicable amendment/commencement chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "At least 0.1 PJ/year final energy use is the stated threshold at establishment level, rather than a company-wide aggregation. The next article sets a separate timing obligation and recognises energy-policy agreements. Narrow semantic review; no PASS or change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    },
+    {
+      "propositionId": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+      "inputSha256": "7c351dacf0f23506b11465de155a69a29425dbb29a2e74a44b74498cbf80b38a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The proposition omits the expressly authorised construction EPC alternative, which can change compliance.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2df7698c0dd533daccfc6c6a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 12.3.23: historic public-building EPC derogation through 1 January 2025, at most 500 m²; not a current exemption."
+        }
+      ],
+      "unreadSources": [
+        "Definition of public building and EPC validity provisions plus current amendment chain"
+      ],
+      "dependencyDigests": {
+        "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6": "417b51fed1baf301a37c93912440f90e00452163e0ad8148f66e6351bbbcf763"
+      },
+      "notes": "The user of a public building of at least 250 m² usable area must display the front page of a valid non-residential EPC. A valid construction EPC covering the whole building/unit can substitute; owners or right holders may have a separate copy-supply obligation. Narrow semantic review; no PASS or change to REJECTED decision. Full linked-instrument and version-chain verification outstanding. Linked art. 12.3.23 independently read: historical transition for 250–500 m², through 1 January 2025, subject to EPC validity; distinct from the construction EPC alternative in art. 9.2.10/2."
+    },
+    {
+      "propositionId": "lk-eaaef543-8fe8-4bbe-8522-4e51e16b22dd",
+      "inputSha256": "90897c02a233418100622a666386978516e433e4c91933a2e97aa7013b92d8e7",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The generic reference to derogations omits the express zero floor and differentiated reduction conditions; the formula is not a complete rate rule.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9e1025af070038fe3c98c2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Housing Code art. 5.187 income categories, borrower definitions and current amendment/commencement chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "Statutory rate minus three percentage points applies to new applications from the second working day after publication. The article gives extra one- or two-point reductions for specified groups and a zero floor. Narrow semantic review; no PASS or change to REJECTED decision. Full linked-instrument and version-chain verification outstanding."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.7
+    }
+  ],
+  "notes": "LR7 classification only. Read the blind package, quoted passages and target-article context; linked instruments and full temporal chain not verified. Do not interpret as approval."
+}

@@ -104,6 +104,42 @@
         },
         "workflow": {
           "type": "string"
+        },
+        "resourceUsage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["scope"],
+          "minProperties": 2,
+          "properties": {
+            "scope": {
+              "const": "LINUX_EXECUTOR_PROCESS_WINDOW_V1"
+            },
+            "threadCpuNanoseconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9223372036854775807
+            },
+            "processCpuNanoseconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9223372036854775807
+            },
+            "waitedChildCpuNanoseconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9223372036854775807
+            },
+            "processPeakRssBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9223372036854775807
+            },
+            "waitedChildPeakRssBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9223372036854775807
+            }
+          }
         }
       },
       "required": ["executorCommit", "requestCommit", "startedAt", "completedAt"]

@@ -1,4 +1,4 @@
-# Review-only acquisition of public legal source candidates. No repository write token.
+# Review-only acquisition of public legal source candidates. The downloader has no repository write token.
 name: Legal source acquisition
 
 on:
@@ -15,6 +15,10 @@ on:
       - docs/legal-acquisition-*.json
       - .github/scripts/*acqui*.py
       - .github/workflows/legal-source-acquisition.yml
+  workflow_run:
+    workflows: ['Legal factory requests']
+    types: [completed]
+    branches: [main, 'legal-factory/requests/**']
   workflow_dispatch:
     inputs:
       dependency_report:
@@ -35,38 +39,74 @@ concurrency:
 jobs:
   acquire:
     name: Plan and download bounded review-only batch
+    # A workflow_run always executes trusted main, never the request branch or its artifacts.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      request_count: ${{ steps.requests.outputs.count || '0' }}
+      executor_commit: ${{ steps.pinned.outputs.commit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.sha }}
+          sparse-checkout: |
+            scripts
+            .github/scripts
+      - name: Pin trusted executor commit
+        id: pinned
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Discover pending Factory acquisition intents
+        id: requests
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: python3 .github/scripts/legal-acquisition-requests.py plan "$RUNNER_TEMP/acquisition-plan/request-plan.json"
+      - name: Materialize corpus and revalidate requested manifestations
+        if: github.event_name != 'workflow_run' || steps.requests.outputs.count != '0'
+        run: |
+          before=$(git rev-parse HEAD)
+          git sparse-checkout disable
+          test "$before" = "$(git rev-parse HEAD)"
+          if [[ -f "$RUNNER_TEMP/acquisition-plan/request-plan.json" ]]; then
+            python3 .github/scripts/legal-acquisition-requests.py bind "$RUNNER_TEMP/acquisition-plan/request-plan.json"
+          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        if: github.event_name != 'workflow_run' || steps.requests.outputs.count != '0'
         with:
           node-version-file: .nvmrc
       - name: Offline regressions
+        if: github.event_name != 'workflow_run' || steps.requests.outputs.count != '0'
         run: |
           python3 .github/scripts/test-acquire-legal-sources-language.py
           python3 .github/scripts/test-legal-acquisition-backlog.py
           python3 .github/scripts/test-import-reviewed-legal-sources.py
+          python3 .github/scripts/test-legal-acquisition-requests.py
       - name: Retrieve previous successful attempt metadata
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || steps.requests.outputs.count != '0')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/acquisition-previous"
-          previous=$(gh run list --workflow legal-source-acquisition.yml --branch main --status success --limit 20 --json databaseId,event --jq '[.[] | select(.event == "schedule" or .event == "workflow_dispatch" or .event == "push")][0].databaseId // empty')
-          if [[ "$previous" =~ ^[0-9]+$ ]]; then
-            gh run download "$previous" --name legal-acquisition-backlog --dir "$RUNNER_TEMP/acquisition-previous" || echo "Previous metadata unavailable"
-          fi
+          # Find actual retained metadata rather than no-op Factory wake-up runs.
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=legal-acquisition-backlog&per_page=100" --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main") ] | sort_by(.created_at) | reverse | .[].workflow_run.id')
+          for previous in $runs; do
+            [[ "$previous" =~ ^[0-9]+$ ]] || continue
+            [[ "$previous" != "$GITHUB_RUN_ID" ]] || continue
+            workflow=$(gh run view "$previous" --json workflowName,event,headBranch --jq 'select(.headBranch == "main" and (.event == "push" or .event == "schedule" or .event == "workflow_dispatch" or .event == "workflow_run")) | .workflowName')
+            [[ "$workflow" == 'Legal source acquisition' ]] || continue
+            if gh run download "$previous" --name legal-acquisition-backlog --dir "$RUNNER_TEMP/acquisition-previous" && [[ -f "$RUNNER_TEMP/acquisition-previous/attempts.json" ]]; then
+              break
+            fi
+            rm -f "$RUNNER_TEMP/acquisition-previous/attempts.json" "$RUNNER_TEMP/acquisition-previous/backlog.json"
+          done
       - name: Recover missing independent review handoffs from retained candidate artifacts
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || steps.requests.outputs.count != '0')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 .github/scripts/legal-acquisition-review-recovery.py "$RUNNER_TEMP/acquisition-previous/backlog.json" "$RUNNER_TEMP/acquisition-previous/attempts.json" "$RUNNER_TEMP/acquisition-plan/review-recovery.json" --repository "$GITHUB_REPOSITORY"
       - name: Retrieve compact dependency hints
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || steps.requests.outputs.count != '0')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -76,7 +116,7 @@ jobs:
             gh run download "$previous" --name legal-acquisition-dependency-hints --dir "$RUNNER_TEMP/acquisition-dependencies" || echo "Dependency hints unavailable"
           fi
       - name: Retrieve existing LR7 source coverage
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || steps.requests.outputs.count != '0')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -88,6 +128,7 @@ jobs:
             fi
           done
       - name: Reconcile archive and plan
+        if: github.event_name != 'workflow_run' || steps.requests.outputs.count != '0'
         env:
           DEPENDENCY_REPORT: ${{ inputs.dependency_report }}
         run: |
@@ -102,27 +143,61 @@ jobs:
           if [[ -f "$RUNNER_TEMP/acquisition-coverage/legal-source-coverage.json" ]]; then
             extra+=(--coverage "$RUNNER_TEMP/acquisition-coverage/legal-source-coverage.json")
           fi
+          if [[ -f "$RUNNER_TEMP/acquisition-plan/request-plan.json" ]]; then
+            extra+=(--request-plan "$RUNNER_TEMP/acquisition-plan/request-plan.json")
+          fi
           python3 .github/scripts/legal-acquisition-backlog.py --registry "$RUNNER_TEMP/registry.json" --output "$RUNNER_TEMP/acquisition-plan" --previous "$RUNNER_TEMP/acquisition-previous/attempts.json" --limit 20 "${extra[@]}"
       - name: Acquire candidate documents
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || steps.requests.outputs.count != '0')
         run: |
           python3 .github/scripts/acquire-legal-sources.py "$RUNNER_TEMP/legal-source-candidates" "$RUNNER_TEMP/acquisition-plan/batch.json"
           python3 .github/scripts/legal-acquisition-attempts.py "$RUNNER_TEMP/acquisition-previous/attempts.json" "$RUNNER_TEMP/acquisition-plan/batch.json" "$RUNNER_TEMP/legal-source-candidates/acquisition-report.json" "$RUNNER_TEMP/acquisition-plan/attempts.json"
       - name: Publish outstanding independent source review handoff
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || steps.requests.outputs.count != '0')
         run: python3 .github/scripts/legal-acquisition-review-queue.py "$RUNNER_TEMP/acquisition-plan/backlog.json" "$RUNNER_TEMP/acquisition-plan/attempts.json" "$RUNNER_TEMP/acquisition-plan/review-queue.json"
       - name: Keep candidate documents
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        id: candidate_artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || steps.requests.outputs.count != '0')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: legal-source-candidates
           path: ${{ runner.temp }}/legal-source-candidates/
           retention-days: 7
           if-no-files-found: error
+      - name: Prepare metadata-only Factory receipts
+        if: steps.requests.outputs.count != '' && steps.requests.outputs.count != '0'
+        env:
+          CANDIDATE_ARTIFACT_ID: ${{ steps.candidate_artifact.outputs.artifact-id }}
+        run: python3 .github/scripts/legal-acquisition-requests.py prepare "$RUNNER_TEMP/acquisition-plan" "$RUNNER_TEMP/legal-source-candidates"
       - name: Keep acquisition metadata
+        if: github.event_name != 'workflow_run' || steps.requests.outputs.count != '0'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: legal-acquisition-backlog
           path: ${{ runner.temp }}/acquisition-plan/
           retention-days: 90
           if-no-files-found: error
+
+  publish-receipts:
+    name: Persist Factory acquisition receipts
+    needs: acquire
+    if: github.event_name != 'pull_request' && needs.acquire.result == 'success' && needs.acquire.outputs.request_count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check out trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.acquire.outputs.executor_commit }}
+          sparse-checkout: |
+            scripts
+            .github/scripts
+      - name: Retrieve this run's metadata only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --name legal-acquisition-backlog --dir "$RUNNER_TEMP/acquisition-receipts"
+      - name: Write immutable receipts to the Factory response branch
+        run: python3 .github/scripts/legal-acquisition-requests.py publish "$RUNNER_TEMP/acquisition-receipts"

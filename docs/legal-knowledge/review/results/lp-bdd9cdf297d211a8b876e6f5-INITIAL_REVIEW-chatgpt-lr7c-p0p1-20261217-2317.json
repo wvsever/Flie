@@ -1,0 +1,378 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bdd9cdf297d211a8b876e6f5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-p0p1-20261217-2317"
+  },
+  "baseCommit": "3ce33f540742b1e297bcdb072d7b47d0ec2aed40",
+  "startedAt": "2026-12-18T05:04:00Z",
+  "completedAt": "2026-12-18T05:07:39Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    }
+  ],
+  "assigned": [
+    "lk-5eb18683-842c-4bc0-a9fe-06a311b0a502",
+    "lk-883752e0-a43d-432d-a5b7-f221dab1f76e",
+    "lk-b740989b-154d-4f4b-aef6-7ffb31326279",
+    "lk-ecb35ede-df15-407e-b77d-40b916fa75a4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5eb18683-842c-4bc0-a9fe-06a311b0a502",
+      "inputSha256": "1d06fc01a67b88b4da224075ad0a0cee8a3f43444781dc20907334565c5deddf",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 7.12(1) also includes entitlements and receipt by guardian, distinguishes lawful payment from prohibited receipt, and reserves Arts. 7.13-7.14; scope of payer in no-derogation case is not established.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 7.13(3) expressly reserves the 30 April 1958 law and empowers the King to determine guardian withdrawals only in the child's interest. No automatic guardian entitlement or unrestricted withdrawal.",
+          "evidenceIds": ["e6"],
+          "missingSource": "30 April 1958 law and applicable implementing instruments",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Original archived consolidation is dated 1 June 2026; no complete post-consolidation chain established.",
+          "evidenceIds": ["e3", "e5"],
+          "missingSource": "Complete official amendment, repeal and implementing-instrument chain after the 1 June 2026 consolidation; 1992 amending Act and commencement history. Article 7.15 new light-work regime independently checked in Justel and FPS guidance; authentic implementing RD of 19 April 2026 NUMAC 2026201020 not retrieved from official endpoint.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Deposit method, payment timing and withdrawal restriction have different operational effects.",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b7b4e6eb61a3da721b2ce49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263da25f47b8d74d8508dc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abb8772fdeca0eb1eabd55b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ff48c2827cfa21a54d20e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f7469cc6cb38d950e3de93f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e1bab590e7724cb8fa67aa9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete official amendment, repeal and implementing-instrument chain after the 1 June 2026 consolidation; 1992 amending Act and commencement history. Article 7.15 new light-work regime independently checked in Justel and FPS guidance; authentic implementing RD of 19 April 2026 NUMAC 2026201020 not retrieved from official endpoint.",
+        "Complete archived application of the 12 April 1965 wage-protection Act and 30 April 1958 minors' savings Act; current royal rules, if any, for withdrawals and guardian capacity.",
+        "Corpus-wide semantic duplicate and overlap comparison."
+      ],
+      "attestation": {
+        "propositionSha256": "1d06fc01a67b88b4da224075ad0a0cee8a3f43444781dc20907334565c5deddf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The cash-account method, capitalisation and fourth-working-day deadline follow Art. 7.13. The remuneration summary omits guardian and entitlement alternatives and the savings-law reservation, and the applicant trigger does not resolve liability where no derogation was granted. Distinguish entitlement from actual receipt, approved performance from prohibited work, and cash payment from customary age-appropriate gifts. Do not infer the payer for an unapproved activity merely from Art. 7.13's applicant wording. Restricted retrieval; no current LR7-D eligibility asserted."
+    },
+    {
+      "propositionId": "lk-883752e0-a43d-432d-a5b7-f221dab1f76e",
+      "inputSha256": "d8ff0ffd5d868e7552ae1f3634bc1ccc46fc25b611b5ba83a9dfd896ac3b2297",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 7.3 requires prior written parental/guardian permission, welfare and conditions commitments and a derogation for a specific time/activity. Advisory council is not a substitute for these prerequisites.",
+          "evidenceIds": ["e3", "e8", "e9"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 7.10 permits production by applicant or designate; Art. 7.9 one-month duty is the competent official's, not an applicant deadline.",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "No complete current amendment or implementing procedure chain.",
+          "evidenceIds": ["e1", "e3"],
+          "missingSource": "Complete official amendment, repeal and implementing-instrument chain after the 1 June 2026 consolidation; 1992 amending Act and commencement history. Article 7.15 new light-work regime independently checked in Justel and FPS guidance; authentic implementing RD of 19 April 2026 NUMAC 2026201020 not retrieved from official endpoint.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separate applicant, official and document-production obligations.",
+          "evidenceIds": ["e3", "e4", "e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f7469cc6cb38d950e3de93f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b4a079e62415b622caf782f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ec5088b892517cd43f0ded6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f07f6c1861030e82e10e41e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45521bacb179f4b394b39679",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abb8772fdeca0eb1eabd55b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e1bab590e7724cb8fa67aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d0a561bb84f5e46f9d4566b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d4f0389f29a19cc1a11f78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete official amendment, repeal and implementing-instrument chain after the 1 June 2026 consolidation; 1992 amending Act and commencement history. Article 7.15 new light-work regime independently checked in Justel and FPS guidance; authentic implementing RD of 19 April 2026 NUMAC 2026201020 not retrieved from official endpoint.",
+        "Archived and current Royal Decree 11 March 1993 NUMAC 1993012160, competent-official designation and procedure; Art. 49 Social Penal Code cross-reference chain.",
+        "Corpus-wide semantic duplicate and overlap comparison."
+      ],
+      "attestation": {
+        "propositionSha256": "d8ff0ffd5d868e7552ae1f3634bc1ccc46fc25b611b5ba83a9dfd896ac3b2297",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Core written application, investigation, prior written derogation, maximum one month for the official and production on request are supported. Applicant's Art. 7.3 commitments and prior written permission of parent or guardian are missing. Art. 7.10 permits designated person to produce the document. A valid filing starts the authority's deadline; lapse does not authorize performance. Written parental/guardian consent, commitments, time and activity limits are independent prerequisites. Restricted retrieval; no current LR7-D eligibility asserted."
+    },
+    {
+      "propositionId": "lk-b740989b-154d-4f4b-aef6-7ffb31326279",
+      "inputSha256": "4e403bcd29749c0ae27323fd3fb2d5745c7f75a4714c1f0015cd0722b760b333",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The narrow prohibition is directly supported by the consolidated text but current amendment and activity-list extension chain is not verified.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Complete official amendment, repeal and implementing-instrument chain after the 1 June 2026 consolidation; 1992 amending Act and commencement history. Article 7.15 new light-work regime independently checked in Justel and FPS guidance; authentic implementing RD of 19 April 2026 NUMAC 2026201020 not retrieved from official endpoint.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Retain the distinction from Art. 7.9's prior-approval requirement and Art. 7.2(2) power to change eligible activities. A submitted request is not permission to perform.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-abb8772fdeca0eb1eabd55b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f07f6c1861030e82e10e41e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b7b4e6eb61a3da721b2ce49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ec5088b892517cd43f0ded6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete official amendment, repeal and implementing-instrument chain after the 1 June 2026 consolidation; 1992 amending Act and commencement history. Article 7.15 new light-work regime independently checked in Justel and FPS guidance; authentic implementing RD of 19 April 2026 NUMAC 2026201020 not retrieved from official endpoint.",
+        "Current instruments under Art. 7.2(2) that could extend or restrict the listed activity categories; no exhaustive verification.",
+        "Corpus-wide semantic duplicate and overlap comparison."
+      ],
+      "attestation": {
+        "propositionSha256": "4e403bcd29749c0ae27323fd3fb2d5745c7f75a4714c1f0015cd0722b760b333",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Art. 7.11 directly supports the narrow archived prohibition. Do not substitute absence of an approved derogation for absence of a request; Art. 7.9 independently prohibits performance before approval. Current full scope remains unverified. The Art. 7.11 trigger is no request, not simply pending approval; the rule does not authorize actual performance while the request is pending. Restricted retrieval; no current LR7-D eligibility asserted."
+    },
+    {
+      "propositionId": "lk-ecb35ede-df15-407e-b77d-40b916fa75a4",
+      "inputSha256": "d1b16573d3484256411a232eb025d22f76fd6097cf54d9746dc20849737291f3",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 7.8(2.7) requires appropriate weight for the child's opinion according to age and maturity; Art. 7.8(2.6) expressly covers pedagogical, intellectual, social development and physical, psychological and moral integrity and all welfare.",
+          "evidenceIds": ["e1", "e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 7.8 additional conditions must be distinguished from Arts. 7.3-7.4 general conditions and applicable implementing instruments; school-head advice is not blanket approval.",
+          "evidenceIds": ["e2", "e3"],
+          "missingSource": "Royal Decree 11 March 1993 and current amendments",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "No complete current amendment chain for general and additional conditions.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Complete official amendment, repeal and implementing-instrument chain after the 1 June 2026 consolidation; 1992 amending Act and commencement history. Article 7.15 new light-work regime independently checked in Justel and FPS guidance; authentic implementing RD of 19 April 2026 NUMAC 2026201020 not retrieved from official endpoint.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45521bacb179f4b394b39679",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b4a079e62415b622caf782f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ec5088b892517cd43f0ded6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d0a561bb84f5e46f9d4566b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete official amendment, repeal and implementing-instrument chain after the 1 June 2026 consolidation; 1992 amending Act and commencement history. Article 7.15 new light-work regime independently checked in Justel and FPS guidance; authentic implementing RD of 19 April 2026 NUMAC 2026201020 not retrieved from official endpoint.",
+        "Current archived Royal Decree 11 March 1993 NUMAC 1993012160 and its complete amendments, general age-specific conditions, and competent official designation.",
+        "Corpus-wide semantic duplicate and overlap comparison."
+      ],
+      "attestation": {
+        "propositionSha256": "d1b16573d3484256411a232eb025d22f76fd6097cf54d9746dc20849737291f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Art. 7.8 supports the listed additional conditions and school-absence constraint; the action omits the requirement to give appropriate weight to the child's opinion according to age and maturity and the precise extent of welfare protection. Distinguish general age/time/rest rules from conditions fixed by the official; ascertain consent and weigh views by maturity, not a universal binary consent test. Prior parental consent is separately required by Art. 7.3. Restricted retrieval; no current LR7-D eligibility asserted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3ce33f540742b1e297bcdb072d7b47d0ec2aed40",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3ce33f540742b1e297bcdb072d7b47d0ec2aed40",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.3
+    }
+  ],
+  "notes": "Independent non-blind reassessment of the exact archived digests; original legacy review notes and historical classification metadata were observed. Material archived target passages and statutory context read in Dutch; official Justel NUMAC 1971031602, https://www.ejustice.just.fgov.be/eli/wet/1971/03/16/1971031602/justel and French counterpart checked, corroborated by FPS Employment child-labour guidance. RD 19 April 2026 NUMAC 2026201020 publicly reproduced and FPS guidance checked; official RD endpoint inaccessible. External sources not newly archived; no assertion of complete current temporal interval or closure of prior blockers. No new or edited propositions."
+}

@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-89b54d99ca18fd743937a08e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-20261217-clp-agent7"
+  },
+  "baseCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+  "startedAt": "2026-12-17T22:00:00Z",
+  "completedAt": "2026-12-17T22:11:15.376Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    }
+  ],
+  "assigned": [
+    "lk-0513a29d-97ed-4dda-acbd-f8cf84db48a0",
+    "lk-2146c591-86a3-4f4d-bb7e-b8a22603cf15",
+    "lk-6657f59b-51fc-4a61-9854-35db33bf0875",
+    "lk-8c640d03-7b2c-4c8f-a5e3-bde730bb2c02",
+    "lk-8c640d04-7b2c-4c8f-a5e3-bde730bb2c03",
+    "lk-8c640d13-7b2c-4c8f-a5e3-bde730bb2c12",
+    "lk-8c640d14-7b2c-4c8f-a5e3-bde730bb2c13",
+    "lk-8c640d15-7b2c-4c8f-a5e3-bde730bb2c14",
+    "lk-8c640d16-7b2c-4c8f-a5e3-bde730bb2c15",
+    "lk-8c640d17-7b2c-4c8f-a5e3-bde730bb2c16",
+    "lk-93d91742-6a36-499a-8be8-12d09a0a9fee",
+    "lk-9dd5d82c-665a-4dda-8f4e-7dc5a87eef20",
+    "lk-a25f1701-2c90-48a5-b773-9ca730bb2c00",
+    "lk-a25f1702-2c90-48a5-b773-9ca730bb2c01",
+    "lk-a25f1703-2c90-48a5-b773-9ca730bb2c02",
+    "lk-a25f1704-2c90-48a5-b773-9ca730bb2c03",
+    "lk-a25f1705-2c90-48a5-b773-9ca730bb2c04",
+    "lk-a25f1706-2c90-48a5-b773-9ca730bb2c05",
+    "lk-a25f1707-2c90-48a5-b773-9ca730bb2c06",
+    "lk-a25f1708-2c90-48a5-b773-9ca730bb2c07",
+    "lk-bc5cccf1-13df-4b26-9522-05d24aa62d1e",
+    "lk-dc4f3e7d-b6f8-4423-9e0a-4b9ccb3f5222",
+    "lk-f24a24d5-ea1f-48dc-8fa4-b8d7725058de"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0513a29d-97ed-4dda-acbd-f8cf84db48a0",
+      "inputSha256": "84c940b8fd3abdb68a37b55bfed232b0f689890f159de5fa1293c41f801df746",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The archived Article 48(3) prohibition is accurately paraphrased, but the revised wording is not generally mandatory until 1 January 2028 under 2025/2439; voluntary early use and the previous advertising regime must be distinguished. Article 25(4) prohibits non-toxic, harmless and similarly misleading claims; Article 48(4) only derogates from paragraphs 1 and 2, not paragraph 3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Official Journal Regulation (EU) 2025/2439 and amended Article 2 of 2024/2865, not bound as archived evidence in this review; https://eur-lex.europa.eu/eli/reg/2025/2439/oj"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Outside ordinary workforce/site administration as an operational rule; specialist or institutional/historical role must not be equated with an ordinary construction employer. Advertises an in-scope chemical product; application date and early-use choice remain unresolved.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-070686edd77c030f5e4166b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-f43a0c95a98b8c43f1f48643",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-467cbe8548484ce17b1e3791",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "84c940b8fd3abdb68a37b55bfed232b0f689890f159de5fa1293c41f801df746",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "The archived Article 48(3) prohibition is accurately paraphrased, but the revised wording is not generally mandatory until 1 January 2028 under 2025/2439; voluntary early use and the previous advertising regime must be distinguished. Article 25(4) prohibits non-toxic, harmless and similarly misleading claims; Article 48(4) only derogates from paragraphs 1 and 2, not paragraph 3. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval.",
+      "unreadSources": [
+        "Official Journal Regulation (EU) 2025/2439 and amended Article 2 of 2024/2865, not bound as archived evidence in this review; https://eur-lex.europa.eu/eli/reg/2025/2439/oj"
+      ]
+    },
+    {
+      "propositionId": "lk-2146c591-86a3-4f4d-bb7e-b8a22603cf15",
+      "inputSha256": "ae1483ccf4bd51cda5d7946028cace4d3c17c2cb535024c90ba86625ba1b9a61",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 6(1) supports collecting information for mixture hazards, but the record omits the listed data classes and reasonably expected use/form qualification; gathering is distinct from evaluation under paragraphs 2–5. Article 6 specifies data sources and constituent-only evaluation with defined positive mixture-data exceptions; existing data must be adequate and reliable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Full applicable Annex I hazard-specific methods and REACH Annex XI evidence rules"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Outside ordinary workforce/site administration as an operational rule; specialist or institutional/historical role must not be equated with an ordinary construction employer. Collects mixture information in a classification role, not merely purchasing a labelled product.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07d7406a6b0c7cd1a8f21cc5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-2fcf2474fc30d3ef177f06b1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-d224a5b69edafa126119f40c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ae1483ccf4bd51cda5d7946028cace4d3c17c2cb535024c90ba86625ba1b9a61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 6(1) supports collecting information for mixture hazards, but the record omits the listed data classes and reasonably expected use/form qualification; gathering is distinct from evaluation under paragraphs 2–5. Article 6 specifies data sources and constituent-only evaluation with defined positive mixture-data exceptions; existing data must be adequate and reliable. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval.",
+      "unreadSources": [
+        "Full applicable Annex I hazard-specific methods and REACH Annex XI evidence rules"
+      ]
+    },
+    {
+      "propositionId": "lk-6657f59b-51fc-4a61-9854-35db33bf0875",
+      "inputSha256": "7d768f6ba49a4c7f4e1d97bea4eb8416008fac06bf5ad711b35d2edb9865f867",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 7(3) expressly prohibits human experiments for CLP purposes and permits use of data from other sources, such as clinical studies. The exception is accurately retained. Article 7 distinguishes animal and non-human primate testing; Article 8 addresses new information; this proposition does not assert a general medical research ban.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fcf2474fc30d3ef177f06b1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-d224a5b69edafa126119f40c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-754e66c1c353f928935e12d4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7d768f6ba49a4c7f4e1d97bea4eb8416008fac06bf5ad711b35d2edb9865f867",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 7(3) expressly prohibits human experiments for CLP purposes and permits use of data from other sources, such as clinical studies. The exception is accurately retained. Article 7 distinguishes animal and non-human primate testing; Article 8 addresses new information; this proposition does not assert a general medical research ban. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-8c640d03-7b2c-4c8f-a5e3-bde730bb2c02",
+      "inputSha256": "d148cf7698b86ca32acd523e246df6992bc376f5e88f7c7d61239fe5da6bc1e3",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 5(6) excludes only paragraphs 4 and 5 for qualifying plant extracts, not the general classification obligation. The Article 5(7) special definition including fungi, algae, lichens and yeast is absent from the substantive condition. The non-chemical modification test depends on REACH Article 3(40); Article 5(1)–(3) and Article 61(7) remain relevant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "REACH Article 3(40), full amendment application and Article 61(7) transition for the relevant placement date"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Outside ordinary workforce/site administration as an operational rule; specialist or institutional/historical role must not be equated with an ordinary construction employer. Extracts qualifying plant material, including the statutory fungi/algae categories; modification and placement facts must be checked.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d7e7ae79206f953812df3d0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-07d7406a6b0c7cd1a8f21cc5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-2fcf2474fc30d3ef177f06b1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d148cf7698b86ca32acd523e246df6992bc376f5e88f7c7d61239fe5da6bc1e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 5(6) excludes only paragraphs 4 and 5 for qualifying plant extracts, not the general classification obligation. The Article 5(7) special definition including fungi, algae, lichens and yeast is absent from the substantive condition. The non-chemical modification test depends on REACH Article 3(40); Article 5(1)–(3) and Article 61(7) remain relevant. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval.",
+      "unreadSources": [
+        "REACH Article 3(40), full amendment application and Article 61(7) transition for the relevant placement date"
+      ]
+    },
+    {
+      "propositionId": "lk-8c640d04-7b2c-4c8f-a5e3-bde730bb2c03",
+      "inputSha256": "a0b7c0eece086eef810c7fdee6e43302574f4e1e8992175d4c843968b48c23c1",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 8(5) provides the quality-assurance or recognised-laboratory alternatives for new physical hazard tests, from 1 January 2014. Article 8(2) excludes the need for new physical testing where adequate reliable data already exist; paragraph 6 addresses physical form. The record is expressly restricted to new tests.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d224a5b69edafa126119f40c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-754e66c1c353f928935e12d4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-ad9b094dd66f4a6fe9656048",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a0b7c0eece086eef810c7fdee6e43302574f4e1e8992175d4c843968b48c23c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 8(5) provides the quality-assurance or recognised-laboratory alternatives for new physical hazard tests, from 1 January 2014. Article 8(2) excludes the need for new physical testing where adequate reliable data already exist; paragraph 6 addresses physical form. The record is expressly restricted to new tests. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-8c640d13-7b2c-4c8f-a5e3-bde730bb2c12",
+      "inputSha256": "6c405ac32ae71d1eb6e7f8e0701fcda49c56047c4331ff949d09e7a17a2d55bb",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 42(1)–(2) requires ECHA to maintain the inventory and update it on the specified revised information. Article 41 and Article 42(3) establish that entries may differ and are not universally harmonised. The cited paragraphs establish maintenance and update; disclosure rules and confidentiality are distinct from this narrow obligation.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c33b4a6c70e0113f4c5c2e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-14f259dea82b94150ee4ac28",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-4aa47b291e5468f0418786d1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6c405ac32ae71d1eb6e7f8e0701fcda49c56047c4331ff949d09e7a17a2d55bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 42(1)–(2) requires ECHA to maintain the inventory and update it on the specified revised information. Article 41 and Article 42(3) establish that entries may differ and are not universally harmonised. The cited paragraphs establish maintenance and update; disclosure rules and confidentiality are distinct from this narrow obligation. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-8c640d14-7b2c-4c8f-a5e3-bde730bb2c13",
+      "inputSha256": "2b5ffb1f32c810c37bfabdfee16a114de737986373665af0a3fd8a04db720df0",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 52(1) permits provisional action where a Member State has justified reasons for serious risk despite compliance. The immediate notification obligation and Commission review are separate necessary procedural context. Article 51 protects free movement; Article 52(2) provides Commission decision within 60 days and paragraph 3 specifies a harmonisation proposal in the stated cases.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6338c26e0a93396385dff55d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-1114eb80c708a781ac40ae18",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-62660646f15f6b6f60ffef7f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2b5ffb1f32c810c37bfabdfee16a114de737986373665af0a3fd8a04db720df0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 52(1) permits provisional action where a Member State has justified reasons for serious risk despite compliance. The immediate notification obligation and Commission review are separate necessary procedural context. Article 51 protects free movement; Article 52(2) provides Commission decision within 60 days and paragraph 3 specifies a harmonisation proposal in the stated cases. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-8c640d15-7b2c-4c8f-a5e3-bde730bb2c14",
+      "inputSha256": "ea8c179900e108914988414b6c6baa4bb2d12e50d07d72c3ca553b5057ddd1e7",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 53(1a) delegates authority to amend Annex I point 1.6 subject to the GHS physical label limitation; it also requires consideration of digital literacy, societal needs and protection of health and environment, absent from the action. Article 53a limits and governs the delegation; no adopted implementing list follows merely from the power.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Current delegated-act inventory and full GHS physical-labelling cross-reference"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Outside ordinary workforce/site administration as an operational rule; specialist or institutional/historical role must not be equated with an ordinary construction employer. Not European Commission; no delegated act applicable to its products established.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1114eb80c708a781ac40ae18",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-62660646f15f6b6f60ffef7f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-697d41d78b35dd2bd4e7e01d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ea8c179900e108914988414b6c6baa4bb2d12e50d07d72c3ca553b5057ddd1e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 53(1a) delegates authority to amend Annex I point 1.6 subject to the GHS physical label limitation; it also requires consideration of digital literacy, societal needs and protection of health and environment, absent from the action. Article 53a limits and governs the delegation; no adopted implementing list follows merely from the power. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval.",
+      "unreadSources": [
+        "Current delegated-act inventory and full GHS physical-labelling cross-reference"
+      ]
+    },
+    {
+      "propositionId": "lk-8c640d16-7b2c-4c8f-a5e3-bde730bb2c15",
+      "inputSha256": "5a484583e0e21c7f06236138058722854452e369085abdc33163b236c0c3c598",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 53a(5) requires simultaneous notification to Parliament and Council as soon as the Commission adopts a delegated act. Paragraph 6 separately controls entry into force; Article 53b provides an urgency route, not a notification exemption.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62660646f15f6b6f60ffef7f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-697d41d78b35dd2bd4e7e01d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-60704d39b28d66604878d010",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5a484583e0e21c7f06236138058722854452e369085abdc33163b236c0c3c598",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 53a(5) requires simultaneous notification to Parliament and Council as soon as the Commission adopts a delegated act. Paragraph 6 separately controls entry into force; Article 53b provides an urgency route, not a notification exemption. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-8c640d17-7b2c-4c8f-a5e3-bde730bb2c16",
+      "inputSha256": "7b0d8839f30395103fe9c32db2be6e5c9ccac06b43ea55884f2f5991af2f6ab7",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 53c requires a separate delegated act per power, except specified Article 37(5) and 53(1) Annex VI changes that permit Parts 1 and 2 together with Part 3. The exception is retained. The scope is internal EU legislative procedure, not a supplier compliance requirement.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60704d39b28d66604878d010",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-f01d0bc336557be37a09f500",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-629d11ce944792f727979186",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7b0d8839f30395103fe9c32db2be6e5c9ccac06b43ea55884f2f5991af2f6ab7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 53c requires a separate delegated act per power, except specified Article 37(5) and 53(1) Annex VI changes that permit Parts 1 and 2 together with Part 3. The exception is retained. The scope is internal EU legislative procedure, not a supplier compliance requirement. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-93d91742-6a36-499a-8be8-12d09a0a9fee",
+      "inputSha256": "d8c47a4a7a9d796db1b76a5bb903c40587237d44b39abb8b9d74ff73aa757278",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 47 imposes effective, proportionate and dissuasive sanctions and enforcement measures on Member States; the record accurately avoids inventing a penalty amount. The article separately requires notification by 20 July 2010 and of subsequent changes. Actual Belgian sanctions require the national instrument.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cee1b2c2d9fe09880a8882ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-070686edd77c030f5e4166b6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-f43a0c95a98b8c43f1f48643",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d8c47a4a7a9d796db1b76a5bb903c40587237d44b39abb8b9d74ff73aa757278",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 47 imposes effective, proportionate and dissuasive sanctions and enforcement measures on Member States; the record accurately avoids inventing a penalty amount. The article separately requires notification by 20 July 2010 and of subsequent changes. Actual Belgian sanctions require the national instrument. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-9dd5d82c-665a-4dda-8f4e-7dc5a87eef20",
+      "inputSha256": "8faaa4a5dc3dff9687010cf10583fa84059ce848ee846739fb48db38656f7714",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 46(1) requires Member States to maintain controls ensuring compliant classification, labelling, notification and packaging before placing on the market. Article 46(1a) complaint follow-up and periodic reporting are distinct enforcement duties; no independent contractor inspection duty follows.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-cee1b2c2d9fe09880a8882ad",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-070686edd77c030f5e4166b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8faaa4a5dc3dff9687010cf10583fa84059ce848ee846739fb48db38656f7714",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 46(1) requires Member States to maintain controls ensuring compliant classification, labelling, notification and packaging before placing on the market. Article 46(1a) complaint follow-up and periodic reporting are distinct enforcement duties; no independent contractor inspection duty follows. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-a25f1701-2c90-48a5-b773-9ca730bb2c00",
+      "inputSha256": "eefa0613545d3f8365866aea88a16c9d11e59be88b265639998eb47e0991561d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 54a(2) specifies a Commission evaluation report by 11 December 2029 to Parliament, Council and EESC on expansion of child-resistant closures and tactile warnings. The record gives the date correctly but omits named recipients and conditional follow-up under Article 53(1). The report is not an automatic change of Annex II packaging duties; subsequent acts must be separately identified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Full current legislative application chain and any subsequent adopted Article 53(1) acts"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Outside ordinary workforce/site administration as an operational rule; specialist or institutional/historical role must not be equated with an ordinary construction employer. Not the Commission; no future extension inferred.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-629d11ce944792f727979186",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-8330f25225d6739af46d0eea",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-5457510f14e543213f60909c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "eefa0613545d3f8365866aea88a16c9d11e59be88b265639998eb47e0991561d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 54a(2) specifies a Commission evaluation report by 11 December 2029 to Parliament, Council and EESC on expansion of child-resistant closures and tactile warnings. The record gives the date correctly but omits named recipients and conditional follow-up under Article 53(1). The report is not an automatic change of Annex II packaging duties; subsequent acts must be separately identified. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval.",
+      "unreadSources": [
+        "Full current legislative application chain and any subsequent adopted Article 53(1) acts"
+      ]
+    },
+    {
+      "propositionId": "lk-a25f1702-2c90-48a5-b773-9ca730bb2c01",
+      "inputSha256": "5030dbb91eb84da159a2087bbf0573d7d0fcb0b72626d20f13b53ea44399fbca",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 55 amends the historical Directive 67/548/EEC references to harmonised entries in CLP Annex VI Part 3. The narrow historical statement follows from the actual amendment, not a new current duty. The amendment expressly displaces old directive paragraphs only for covered hazard categories; current duties must be traced to operative CLP provisions.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8330f25225d6739af46d0eea",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-5457510f14e543213f60909c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-1cd1b79f31a302e70d33f118",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5030dbb91eb84da159a2087bbf0573d7d0fcb0b72626d20f13b53ea44399fbca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 55 amends the historical Directive 67/548/EEC references to harmonised entries in CLP Annex VI Part 3. The narrow historical statement follows from the actual amendment, not a new current duty. The amendment expressly displaces old directive paragraphs only for covered hazard categories; current duties must be traced to operative CLP provisions. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-a25f1703-2c90-48a5-b773-9ca730bb2c02",
+      "inputSha256": "72405cea8e67d7373ff9a76c81f3809d8f831f2f10df0ac1c8c88dfe08053a2c",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 55(10) inserts old Directive Article 32a ending application of that directive's Articles 22–25 to substances from 1 December 2010. The number refers to the old directive, not CLP. This is a past transition fact; Article 61 provides separate CLP derogations for legacy stock.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5457510f14e543213f60909c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-1cd1b79f31a302e70d33f118",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-240677737fa5680546e191dd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "72405cea8e67d7373ff9a76c81f3809d8f831f2f10df0ac1c8c88dfe08053a2c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 55(10) inserts old Directive Article 32a ending application of that directive's Articles 22–25 to substances from 1 December 2010. The number refers to the old directive, not CLP. This is a past transition fact; Article 61 provides separate CLP derogations for legacy stock. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-a25f1704-2c90-48a5-b773-9ca730bb2c03",
+      "inputSha256": "4a6986258583c5f7cdbdd71ca84fb9443557248ed4c0bbc910412c0d4b2f8fdc",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 57(10)(a)(iv) replaces Note A with a requirement referencing names in Annex VI Part 3; the historical lineage claim is supported. The complete Note A contains further group-name and additional hazard rules; this record only traces the amendment, not its current operation.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d34d6cf7c793b133024bfe5b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-819b30785f3a1a5b4a6ef9ef",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-d0654686ded04695f919c3bc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4a6986258583c5f7cdbdd71ca84fb9443557248ed4c0bbc910412c0d4b2f8fdc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 57(10)(a)(iv) replaces Note A with a requirement referencing names in Annex VI Part 3; the historical lineage claim is supported. The complete Note A contains further group-name and additional hazard rules; this record only traces the amendment, not its current operation. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-a25f1705-2c90-48a5-b773-9ca730bb2c04",
+      "inputSha256": "c22ce2482d4f56031cb5c22078c34553c7208d283829c4a2249648c019b0b63e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 57(10) amended the titles of REACH restriction appendices, explicitly using parallel CLP and legacy categories; the two cited examples support the stated historical concept. Other appendix titles and classification transitions are separate; historical table 3.2 references must not be used to determine current restriction coverage.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-819b30785f3a1a5b4a6ef9ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-d0654686ded04695f919c3bc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-f6a7cada3320226532858cb3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c22ce2482d4f56031cb5c22078c34553c7208d283829c4a2249648c019b0b63e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 57(10) amended the titles of REACH restriction appendices, explicitly using parallel CLP and legacy categories; the two cited examples support the stated historical concept. Other appendix titles and classification transitions are separate; historical table 3.2 references must not be used to determine current restriction coverage. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-a25f1706-2c90-48a5-b773-9ca730bb2c05",
+      "inputSha256": "1ad1027cbdc49e6545536b8507755d437b2ee834a80523dc23bc0968c2a827d9",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 58(2)(b) amended REACH Article 31(4) from 1 December 2010. The full passage confirms that sufficient protective information was required and downstream user/distributor requests overrode the public-sale SDS exception. The record describes lineage only and expressly disclaims a current exemption. The quotation is incomplete for a standalone SDS exemption, but sufficient with the full passage for the narrow historical amendment claim.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6a7cada3320226532858cb3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-7d4bb60f106fa2493facdbb0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-cac0acf8927b933acbf310ff",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1ad1027cbdc49e6545536b8507755d437b2ee834a80523dc23bc0968c2a827d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 58(2)(b) amended REACH Article 31(4) from 1 December 2010. The full passage confirms that sufficient protective information was required and downstream user/distributor requests overrode the public-sale SDS exception. The record describes lineage only and expressly disclaims a current exemption. The quotation is incomplete for a standalone SDS exemption, but sufficient with the full passage for the narrow historical amendment claim. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-a25f1707-2c90-48a5-b773-9ca730bb2c06",
+      "inputSha256": "273db21736581bac891f4bc3b98d2bc195a086cdb7e3eedfd261587d1d5db409",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 58(4) replaced REACH Article 57(a)–(c); the cited carcinogenicity and germ-cell mutagenicity categories 1A/1B are accurate historical cross-references. Reproductive toxicity is another clause, not asserted here. Criteria for SVHC identification are not identical to actual candidate-list inclusion; that requires the operative REACH procedure.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d4bb60f106fa2493facdbb0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-cac0acf8927b933acbf310ff",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-17d380bf5ff4b080f4001510",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "273db21736581bac891f4bc3b98d2bc195a086cdb7e3eedfd261587d1d5db409",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 58(4) replaced REACH Article 57(a)–(c); the cited carcinogenicity and germ-cell mutagenicity categories 1A/1B are accurate historical cross-references. Reproductive toxicity is another clause, not asserted here. Criteria for SVHC identification are not identical to actual candidate-list inclusion; that requires the operative REACH procedure. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-a25f1708-2c90-48a5-b773-9ca730bb2c07",
+      "inputSha256": "79fbbdac9cc0c887c285c9203dc0f1b91187d979f4be7ce6292e4e78f14a0f31",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 58(11) replaced REACH Annex VI sections 4.1–4.3 from 1 December 2010, requiring reasons when a classification is not provided. The historical documentation statement follows from section 4.1. The adjacent provisions separately specify hazard labelling and specific concentration limits; the record does not impose registration on ordinary end users.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17d380bf5ff4b080f4001510",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-af85fbf5cd35ef00768025fa",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-3cd9bb09d59659049b69704d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "79fbbdac9cc0c887c285c9203dc0f1b91187d979f4be7ce6292e4e78f14a0f31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 58(11) replaced REACH Annex VI sections 4.1–4.3 from 1 December 2010, requiring reasons when a classification is not provided. The historical documentation statement follows from section 4.1. The adjacent provisions separately specify hazard labelling and specific concentration limits; the record does not impose registration on ordinary end users. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-bc5cccf1-13df-4b26-9522-05d24aa62d1e",
+      "inputSha256": "a4f9f9f7ab041f2c060b83393fc88d83598e1fb8478bc0e2a3267a1066c8b6e6",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 50(2)(a) requires the ECHA secretariat to provide current technical and scientific guidance and tools to industry where necessary. The record correctly separates guidance from legislation. Article 50(2)(b) addresses authorities/helpdesks separately; the proposition does not turn guidance into binding legal obligations.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5980326c8dc01ab368e96161",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-cc5a4867d6917a053ceb2a27",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-6338c26e0a93396385dff55d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a4f9f9f7ab041f2c060b83393fc88d83598e1fb8478bc0e2a3267a1066c8b6e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 50(2)(a) requires the ECHA secretariat to provide current technical and scientific guidance and tools to industry where necessary. The record correctly separates guidance from legislation. Article 50(2)(b) addresses authorities/helpdesks separately; the proposition does not turn guidance into binding legal obligations. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-dc4f3e7d-b6f8-4423-9e0a-4b9ccb3f5222",
+      "inputSha256": "ea8f705ddc6e4a15a39c6ba0701d3214debe3914425d109b2d38ad9bd5b1bdd9",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 45(2) requires designated bodies to safeguard confidentiality and restrict use. Medical response and requested statistical analysis are the two permitted purpose classes; the proposition refers to the paragraph but does not enumerate them. Article 45(1) identifies designated bodies, while paragraph 3 concerns supplied information. Ordinary firms are not designated bodies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Current Annex VIII and national designation instruments for any operational data-recipient scenario"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Outside ordinary workforce/site administration as an operational rule; specialist or institutional/historical role must not be equated with an ordinary construction employer. Not the designated emergency-response body.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a15d17bdfc218ab0bb62b663",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-cee1b2c2d9fe09880a8882ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ea8f705ddc6e4a15a39c6ba0701d3214debe3914425d109b2d38ad9bd5b1bdd9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 45(2) requires designated bodies to safeguard confidentiality and restrict use. Medical response and requested statistical analysis are the two permitted purpose classes; the proposition refers to the paragraph but does not enumerate them. Article 45(1) identifies designated bodies, while paragraph 3 concerns supplied information. Ordinary firms are not designated bodies. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval.",
+      "unreadSources": [
+        "Current Annex VIII and national designation instruments for any operational data-recipient scenario"
+      ]
+    },
+    {
+      "propositionId": "lk-f24a24d5-ea1f-48dc-8fa4-b8d7725058de",
+      "inputSha256": "0a3829893dcfc6ecc544c54ca702f0958bbe8c516da27ec3d054e107875184ae",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 62 gives original application dates of 1 December 2010 for substances and 1 June 2015 for mixtures. Article 61 establishes early-use and stock transitions; the record correctly limits itself to historic base dates. The adjacent Annex I passage is excerpted; the historical dates themselves are fully quoted, but later transition regimes must not be inferred from them.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9868fb69f7516fdea69d605",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read surrounding archived passage."
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read original archived passage in blind bundle."
+        },
+        {
+          "passageId": "p-16b522b7b7ce0d12b6b758a8",
+          "outcome": "BLOCKED",
+          "note": "Only excerpt read; full original not retrieved."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0a3829893dcfc6ecc544c54ca702f0958bbe8c516da27ec3d054e107875184ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 62 gives original application dates of 1 December 2010 for substances and 1 June 2015 for mixtures. Article 61 establishes early-use and stock transitions; the record correctly limits itself to historic base dates. The adjacent Annex I passage is excerpted; the historical dates themselves are fully quoted, but later transition regimes must not be inferred from them. Temporal verification and corpus-wide uniqueness are unresolved; retain rejection and restricted retrieval."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 60c612fabdb90150ba0753dd4417eee0e5577a59",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 60c612fabdb90150ba0753dd4417eee0e5577a59",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.7
+    }
+  ],
+  "notes": "Independent LR7 classification of 23 rejected CLP P3 records. Bounded archived-text review; all current force and uniqueness unknown pending complete verification. No remediation, no PASS, no retrieval promotion."
+}

@@ -1,0 +1,88 @@
+name: Reviewed legal source import preparation
+
+on:
+  pull_request:
+    paths:
+      - '.github/scripts/*prepare-reviewed-legal-import*.py'
+      - '.github/scripts/*import-reviewed-legal-sources*.py'
+      - '.github/scripts/reviewed_legal_registry.py'
+      - '.prettierrc'
+      - '.github/scripts/legal-acquisition-backlog.py'
+      - '.github/workflows/legal-source-reviewed-import.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/legal-acquisition-reviewed-*.json'
+      # Publisher changes must produce a fresh exact-main preparation.
+      - '.github/scripts/*publish-reviewed-legal-import*.py'
+      - '.github/workflows/legal-source-reviewed-import-publication.yml'
+      - '.github/scripts/*prepare-reviewed-legal-import*.py'
+      - '.github/scripts/*import-reviewed-legal-sources*.py'
+      - '.github/scripts/reviewed_legal_registry.py'
+      - '.prettierrc'
+      - '.github/scripts/legal-acquisition-backlog.py'
+      - '.github/workflows/legal-source-reviewed-import.yml'
+  workflow_dispatch:
+    inputs:
+      source_id:
+        description: Optional exact reviewed source ID to prepare
+        required: false
+        type: string
+  schedule:
+    - cron: '37 6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reviewed-legal-import-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          python3 .github/scripts/test-import-reviewed-legal-sources.py
+          python3 .github/scripts/test-prepare-reviewed-legal-import.py
+
+  prepare:
+    needs: tests
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - name: Install locked formatter without lifecycle scripts
+        run: npm ci --ignore-scripts --include=dev
+      - name: Install existing PDF extraction dependency
+        run: bash .github/scripts/apt-install.sh pdftotext poppler-utils
+      - name: Prepare bounded archive and index patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_ID: ${{ inputs.source_id }}
+        run: |
+          python3 .github/scripts/prepare-reviewed-legal-import.py \
+            --repository "$GITHUB_REPOSITORY" \
+            --output "$RUNNER_TEMP/reviewed-import" \
+            --source-id "$SOURCE_ID"
+      - name: Retain validation diagnostics and successful patch
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: reviewed-legal-import-preparation
+          path: ${{ runner.temp }}/reviewed-import/
+          retention-days: 7
+          if-no-files-found: warn

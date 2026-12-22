@@ -280,19 +280,27 @@ def normalise_scope(scope):
     return ",".join(tokens) if tokens else "all"
 
 
+def eligible_records(snap, scope="all", include_rejected=False, exclude_ids=()):
+    """The queue's exact membership predicate, without grouping or deriving package IDs."""
+    scope = normalise_scope(scope)
+    tokens = set() if scope == "all" else set(scope.split(","))
+    excluded = set(exclude_ids)
+    return {pid: r for pid, r in snap["records"].items()
+            if pid not in excluded and r["lifecycle"] == "ACTIVE" and not r["ready"]
+            and (include_rejected or r["status"] != "REJECTED")
+            and (not tokens or r["priority"] in tokens or any(x in tokens for x in r["regulatoryIds"]))}
+
+
 def build_queue(snap, scope="all", size=20, max_size=25, protocol_version=protocol.PROTOCOL_VERSION, base=_KEEP,
-                include_rejected=False):
+                include_rejected=False, exclude_ids=()):
     """Deterministic packages. scope: 'all' or a comma list of priorities (P0..UNKNOWN) and regulatory IDs.
 
     Formally REJECTED records are left out unless include_rejected: re-examining a rejection is a separate decision."""
     if not 1 <= size <= max_size:
         raise ValueError("size must be between 1 and max_size")
     scope = normalise_scope(scope)
-    tokens = set() if scope == "all" else set(scope.split(","))
     records = snap["records"]
-    chosen = {pid: r for pid, r in records.items()
-              if r["lifecycle"] == "ACTIVE" and not r["ready"] and (include_rejected or r["status"] != "REJECTED")
-              and (not tokens or r["priority"] in tokens or any(x in tokens for x in r["regulatoryIds"]))}
+    chosen = eligible_records(snap, scope, include_rejected, exclude_ids)
     parent = {pid: pid for pid in chosen}
 
     def find(x):

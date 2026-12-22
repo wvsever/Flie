@@ -35,6 +35,68 @@ Error: Installation process exited with code: 100
 """
 
 
+class OwnerFactoryDispatch(unittest.TestCase):
+    def event(self, body="/factory recovery"):
+        return {
+            "action": "created",
+            "repository": {"full_name": "wvsever/Flie", "default_branch": "main", "owner": {"id": 123}},
+            "issue": {"number": 904, "state": "open"},
+            "comment": {"body": body, "author_association": "OWNER", "user": {"id": 123, "type": "User"}},
+            "sender": {"id": 123, "type": "User"},
+        }
+
+    def test_factory_manual_recovery_jobs_require_literal_main_ref(self):
+        workflow = (HERE.parent / "workflows" / "legal-factory-requests.yml").read_text()
+        # Check the job-level predicate rather than comments or later step guards.
+        jobs = dict(re.findall(r"(?ms)^  ([a-z-]+):\n(.*?)(?=^  [a-z-]+:\n|\Z)", workflow))
+        for name in ("execute", "recover-read-only", "report", "publish",
+                     "recover-publication-prs", "start-publication-ci"):
+            with self.subTest(job=name):
+                predicate = re.search(r"(?m)^    if: (.*(?:\n      [^\n]*)*)", jobs[name])
+                self.assertIsNotNone(predicate)
+                self.assertIn("github.ref == 'refs/heads/main'", predicate.group(1))
+        for name in ("route", "read-only"):
+            with self.subTest(job=name):
+                predicate = re.search(r"(?m)^    if: (.*(?:\n      [^\n]*)*)", jobs[name])
+                self.assertIsNotNone(predicate)
+                self.assertIn("github.event_name == 'push'", predicate.group(1))
+
+    def test_only_fixed_modes_and_endpoint(self):
+        dispatch = load("owner_dispatch", "factory-owner-dispatch.py")
+        for mode in ("recovery", "serialized", "publication"):
+            calls = []
+            dispatch.dispatch(self.event("/factory " + mode), "wvsever/Flie", "1",
+                              run=lambda args, **kwargs: calls.append((args, kwargs)))
+            self.assertEqual(len(calls), 1)
+            args, kwargs = calls[0]
+            self.assertEqual(args, ["gh", "api", "--method", "POST",
+                                    "repos/wvsever/Flie/actions/workflows/legal-factory-requests.yml/dispatches",
+                                    "--input", "-"])
+            self.assertEqual(json.loads(kwargs["input"]), {"ref": "main", "inputs": {"mode": mode}})
+            self.assertTrue(kwargs["check"])
+
+    def test_rejects_nonowner_wrong_issue_edited_comment_and_injection(self):
+        dispatch = load("owner_dispatch", "factory-owner-dispatch.py")
+        for body in ("/factory recovery; echo injected", "/factory recovery\\n", "/factory other", "/Factory recovery"):
+            self.assertIsNone(dispatch.dispatch_mode(self.event(body), "wvsever/Flie", "1"))
+        for section, key, value in (
+            ("sender", "id", 321), ("comment", "user", {"id": 321, "type": "User"}),
+            ("comment", "author_association", "COLLABORATOR"),
+            ("comment", "user", {"id": 123, "type": "Bot"}),
+            ("issue", "number", 905), ("issue", "state", "closed"), ("issue", "pull_request", {}),
+            ("repository", "default_branch", "other"),
+        ):
+            event = self.event()
+            event[section][key] = value
+            self.assertIsNone(dispatch.dispatch_mode(event, "wvsever/Flie", "1"))
+        event = self.event()
+        event["action"] = "edited"
+        self.assertIsNone(dispatch.dispatch_mode(event, "wvsever/Flie", "1"))
+        self.assertIsNone(dispatch.dispatch_mode(self.event(), "other/Flie", "1"))
+        self.assertIsNone(dispatch.dispatch_mode(self.event(), "wvsever/Flie", "2"))
+        self.assertIsNone(dispatch.dispatch_mode({}, "wvsever/Flie", "1"))
+
+
 class Transient(unittest.TestCase):
     def test_infrastructure_failures(self):
         for output in (RUN_49164526632,
@@ -96,6 +158,39 @@ class Retry(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(retry.main(["--"]), 2)
             self.assertEqual(retry.main(["--bogus", "--", "true"]), 2)
+
+
+class ResourceDiagnostics(unittest.TestCase):
+    def test_numeric_metrics_and_cache_states(self):
+        resource = load("ci_resource", "ci-resource.py")
+        self.assertEqual(resource.parse_metrics("Command exited with non-zero status 7\n1.2 0.3 4096 8 16\n"),
+                         {"userSeconds": 1.2, "systemSeconds": 0.3, "peakRssKiB": 4096,
+                          "fsInputBlocks": 8, "fsOutputBlocks": 16})
+        self.assertIsNone(resource.parse_metrics("not measured"))
+        self.assertEqual(resource.cache_state("true", "true"), "exact")
+        self.assertEqual(resource.cache_state("false", "true"), "partial")
+        self.assertEqual(resource.cache_state("false", "false"), "miss")
+        self.assertEqual(resource.cache_state("", ""), "unknown")
+
+    def test_profile_preserves_failure_and_redacts_command(self):
+        import sys
+        resource = load("ci_resource", "ci-resource.py")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = resource.profile("unit-test", [sys.executable, "-c", "raise SystemExit(7)"])
+        self.assertEqual(code, 7)
+        row = json.loads(out.getvalue().split(": ", 1)[1])
+        self.assertEqual(row["label"], "unit-test")
+        self.assertEqual(row["exitCode"], 7)
+        self.assertGreaterEqual(row["wallSeconds"], 0)
+        self.assertNotIn("SystemExit", out.getvalue())
+
+    def test_parallel_runner_still_fails_if_a_command_fails(self):
+        result = subprocess.run(["bash", str(HERE / "run-parallel.sh"),
+                                 "passing::true", "failing::exit 7"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("CI resource timing v1:", result.stdout)
+        self.assertIn("failing failed (exit 7)", result.stdout)
 
 
 class AptSources(unittest.TestCase):

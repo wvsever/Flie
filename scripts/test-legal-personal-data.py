@@ -33,6 +33,24 @@ class PersonalDataTests(unittest.TestCase):
         bad = good[:-2] + f"{(int(good[-2:]) + 1) % 100:02d}"
         self.assertEqual(check.findings(f"{bad} 0758.867.919 51.443 12.05.2026"), (0, 0))
 
+    def test_candidate_matching_is_identical_to_full_regex_scan(self):
+        import random
+        rng = random.Random(551)
+        nrn = invented_nrn(80, 1, 2, 123)
+        compact = nrn.replace(".", "").replace("-", "")
+        pieces = ["normal legislation ", " 123. ", " ."+nrn, " "+nrn, nrn+"3",
+                  "NNN "+compact, "NİSS: "+compact, "ınſz "+compact,
+                  "NATİONALREGİSTER_"+compact, "Rijksregisternummer: "+compact,
+                  "datum faillissement", " CURATEUR : ", "JUGE-COMMİSSAİRE\n:",
+                  "personne protégée:", "vredegerecht van het tweede kanton",
+                  "justice de paix du deuxième canton", "curator \n:", "curator.",
+                  "bewindvoerder over de goederen:", "KANTON", "ß", "١٢.٠١.٠١-١٢٣.٤٥"]
+        samples = pieces + ["".join(rng.choices(pieces, k=120)) for _ in range(50)]
+        for text in samples:
+            expected = (sum(1 for m in check.NRN.finditer(text) if check.valid_nrn(m.groups())),
+                        len(check.NOTICE.findall(text)))
+            self.assertEqual(check.findings(text), expected)
+
     def test_notice_wording_is_counted_but_legislation_wording_is_not(self):
         notices = "Datum faillissement: 1 januari 2026. Curator: Example. Juge-commissaire : Example."
         self.assertTrue(check.flagged(*check.findings(notices)))

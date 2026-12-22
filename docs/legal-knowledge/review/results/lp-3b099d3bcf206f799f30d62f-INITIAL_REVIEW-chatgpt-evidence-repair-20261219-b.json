@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3b099d3bcf206f799f30d62f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-evidence-repair-20261219-b"
+  },
+  "baseCommit": "5f0815f21292f06edaf5e9ee7a62607b5d68a193",
+  "startedAt": "2026-12-19T19:23:00Z",
+  "completedAt": "2026-12-19T19:27:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    }
+  ],
+  "assigned": [
+    "lk-873c04e0-309e-46eb-b0a1-36c541135238",
+    "lk-ca1577ba-0308-4d5c-8674-02d506ae263e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-873c04e0-309e-46eb-b0a1-36c541135238",
+      "inputSha256": "9dd3991d492d2520b7b997445b8d4ebdd363036bb32d3e85606756f78c9d8884",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The archived Article 5.3.3.3 expressly restricts the exception to selective works by private individuals without a company or contractor and applications strictly below 100 tonnes. It cannot be generalized to commercial demolition; the original relevance rejection is preserved.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51e8e7a33a2704ef807559d7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9dd3991d492d2520b7b997445b8d4ebdd363036bb32d3e85606756f78c9d8884",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent comparison of the immutable 17 December assessment and result against the current exact proposition, archived passage export, and contextual reading. The exported article is Codex version 1191455 from 2012-06-01; the source digest is identical to the assessment and every declared quotation is supported. The original result read precisely this passage but omitted sourceSnapshot. The missing snapshot can be reconstructed without changing the historical interpretation. Context: Art. 2.2.3 (archived p-954b0eb453424996242df635) is empty in the consolidation; the official annotated Flemish Codex identifies repeal by BVR 2 July 2021 art. 13 effective 27 August 2021. This does not support a new general exemption from current raw-material requirements. Art. 5.3.3.1 and 5.3.3.2 and the explanatory note contextualize construction materials and selective clean rubble; the latter is explanatory, not an additional binding rule. Official corroboration: https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1021756. Equivalence concerns the exact historical evidence and rejection only, not current legal force, completeness, applicability or retrieval. Preserve all original limitations and UNKNOWN dimensions.\nEvidence binding repair ebr-636fd68854874eb46741098e92981a791d814aab5565f4e39dfa4b0be0642718: EQUIVALENT"
+    },
+    {
+      "propositionId": "lk-ca1577ba-0308-4d5c-8674-02d506ae263e",
+      "inputSha256": "dc04ab70b803d7d74d58b36217791b23312d8b8c04ee6b117e8f46cc17b96059",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "Articles 5.3.8.1 and 5.3.8.2 bind the cable or pipe manager, with classified installation and federal pipeline exclusions. An ordinary contractor is not automatically the regulated manager. The 36-month limit is specific to removal routes 3 and 5 and can be extended at the public-domain manager's request. The historical relevance rejection is preserved.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a48d98cd438f1abcfb22ec30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36282197b9cda7561fcdf662",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "dc04ab70b803d7d74d58b36217791b23312d8b8c04ee6b117e8f46cc17b96059",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independently compared the immutable original assessment and result with all five declared quotations and both exact archived article exports (Codex 1310328 from 2017-02-23 and 1249635 from 2014-09-22). Source hash and bound passage identity are unchanged; the historical result lacks only the recoverable sourceSnapshot. Verified the order of the five alternatives, best available techniques, hazardous-property consideration, notification and timing exception. Context: DABM Art. 5.1.1(8) (p-a3b8677900575155d26288ba) confirms the classified-installation concept; Art. 5.3.8.3 (p-45f7203ee3d5593e383bc1b0) provides a separate KLIP inventory duty for route 4 and continuing manager responsibility. The proposition is limited to Arts. 5.3.8.1–2 and does not discharge those additional obligations. Official corroboration: https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1021756 and https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1024550&print=false. No inference of temporal validity or sector-wide applicability from shared source identity. The historical compound scope, partial context and unknown legal-force/applicability/uniqueness remain unchanged. No general compliance rule or retrieval promotion.\nEvidence binding repair ebr-28cd3349bb6ae8169c386bfcdd8e2d1ef9c01254dc640ddf273946b5cb64762a: EQUIVALENT"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5f0815f21292f06edaf5e9ee7a62607b5d68a193",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5f0815f21292f06edaf5e9ee7a62607b5d68a193",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.3
+    }
+  ],
+  "notes": "Independent non-blind historical evidence binding equivalence verification. Only the exact original bound operative passages are attested as repair evidence; supplementary context is identified in item notes. Retain both historical REJECT dispositions and every original limitation. No new quality assessment, current legal force, finding closure or reuse authorization."
+}
