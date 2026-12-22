@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-94d10503-e199-4bc4-a6fb-1306bb6fdf21",
+  "sessionId": "gpt-20261222-1173-durability",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "executor",
+    "defectKey": "file-ledger-noop-ack-after-directory-sync-failure",
+    "title": "File ledger no-op expiry retry can acknowledge unsynchronized revision",
+    "expected": "After an ambiguous post-replace directory fsync failure, an unchanged expiry retry must not acknowledge the current revision as durable without completing synchronization or refusing the operation.",
+    "actual": "Static inspection of merged claims.py shows FileBackend.transaction syncs directories only when changed is true. An unbound Ledger.expire_stale retry after a failed directory sync reads the already requeued claim, makes no change, and returns the visible revision without attempting any fsync. The CLI reports success. Hosted fault-injection reproduction pending.",
+    "reproduction": "On an isolated GitHub Actions temp ledger, create a claim with a controlled clock, expire it, and patch directory fsync to raise EIO while preserving real file fsync/replace. First expire_stale must raise LedgerError after replacement. Keep directory fsync failing and call expire_stale from a fresh Ledger with the same clock. The claim is already QUEUED; the second call returns its revision without directory fsync. Require refusal until sync succeeds; then recover without incrementing revision or duplicating history.",
+    "impact": "A successful retry may falsely acknowledge a revision whose directory entry remains unsynchronized after a failed transaction. Distinct from #1173's changed-write ordering; no live remote Git ledger or actual crash is involved.",
+    "evidenceRequestIds": [
+      "fr-4bb12c0f-bf10-478b-8423-cde0ca325013"
+    ]
+  },
+  "baseCommit": "ada6b3aedaac72305e06c36d95709a554230a92b",
+  "createdAt": "2026-12-22T11:25:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
