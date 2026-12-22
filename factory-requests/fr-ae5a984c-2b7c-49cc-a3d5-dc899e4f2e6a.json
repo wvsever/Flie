@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ae5a984c-2b7c-49cc-a3d5-dc899e4f2e6a",
+  "sessionId": "chatgpt-20261222-1165-7d83",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "workflow",
+    "defectKey": "acquisition-intent-unnecessary-full-corpus-setup",
+    "title": "Metadata-only source acquisition intent forces full legal corpus and evidence setup",
+    "expected": "An isolated source.acquire intent should materialize only trusted code and approved dated acquisition manifests, preserving identical admission, immutable intent binding and recovery behavior. It should not need PDF extraction or evidence caches.",
+    "actual": "The read-only workflow classifier excludes source.acquire from both lightweight and source-only setup classes although its handler only reads approved dated acquisition manifests and writes an immutable intent. Full corpus and evidence setup follow. Own executor.report evidence contains a 3.87 ms handler CPU observation and 1178771456-byte lifetime peak RSS; neither measures isolated setup overhead.",
+    "reproduction": "On current main inspect op_source_acquire, acquisition.approved_bindings, LIGHTWEIGHT_READ_ONLY, source_only_read, cmd_pending and the read-only workflow materialization gate. A synthetic isolated source.acquire request classifies as needs_evidence=1 and source_only=0. Verify routing and exact manifest admission in hosted regression fixtures; no live acquisition intent was created by this reporting session.",
+    "impact": "Unnecessary full checkout, PDF setup and evidence cache handling can consume runner resources and delay admission. Distinct from #1170 serialized defect intake. Isolated before/after overhead remains unmeasured.",
+    "evidenceRequestIds": [
+      "fr-6d3bc226-f9ec-4db4-b459-908eb0ca8401"
+    ]
+  },
+  "baseCommit": "dd9d5687cc7986aad06b7c4e4e35f79e5f522c63",
+  "createdAt": "2026-12-22T20:26:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
