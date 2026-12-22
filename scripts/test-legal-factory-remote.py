@@ -1973,6 +1973,53 @@ class LeaseOnlySchedulingTest(Fixture):
             self.assertEqual(response["status"], "OK")
             self.assertIsNone(ex.store.read(remote.response_path(legal_request["requestId"])))
 
+    def test_remote_issue_correction_persists_exact_new_head_across_fresh_workers(self):
+        # Exercise the actual request parser, remote executor, dedicated issue
+        # operation and Git-backed ledger/response store, not just transition().
+        from legalfactory import issueclaims, issueclosure
+        old, new = "a" * 40, "b" * 40
+        pr = {"number": 99, "state": "open", "head": {
+            "ref": "legal-factory/fix/issue-12-1", "repo": {"full_name": "example/flie"}, "sha": old},
+            "base": {"ref": "main", "repo": {"full_name": "example/flie"}}, "body": "Refs #12"}
+
+        def get(path, query=None):
+            if path == "issues/12":
+                return {"number": 12, "state": "open"}
+            if path == "pulls/99":
+                return copy.deepcopy(pr)
+            if path == "pulls/99/commits":
+                return [{"commit": {"message": "Improve verified regression"}}]
+            if path == f"compare/{old}...{new}":
+                return {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": old}}
+            self.fail(path)
+
+        real_ledger = issueclaims.IssueLedger
+        def ledger_factory(backend, now, base):
+            return real_ledger(backend, now, get, "example/flie", base)
+
+        with mock.patch.object(issueclaims, "IssueLedger", side_effect=ledger_factory), \
+                mock.patch.object(remote.issueadmission, "after_submit") as admission:
+            claim = self.ok(self.runner(), "issues.claim", {"issue": 12, "ttl": 60})
+            self.assertTrue(claim["result"]["leaseUsable"])
+            initial = {"issue": 12, "fence": 1, "pullRequest": 99,
+                       "headSha": old, "resolution": "PARTIAL"}
+            first = self.ok(self.runner(), "issues.submit", initial)
+            self.clock.advance(61)
+            pr["head"]["sha"] = new
+            correction = dict(initial, headSha=new, previousHeadSha=old)
+            second = self.ok(self.runner(), "issues.submit", correction)
+            current = self.ok(self.runner(), "issues.status", {"issue": 12})
+            self.assertEqual(second["result"]["claim"], current["result"]["claim"])
+            self.assertEqual(current["result"]["claim"]["headSha"], new)
+            self.assertEqual(current["result"]["claim"]["previousHeadSha"], old)
+            self.assertEqual(current["result"]["github"]["closureStatus"], "AWAITING_MERGE")
+            self.assertFalse(current["result"]["leaseUsable"])
+            self.assertEqual(admission.call_count, 2)
+            accepted = admission.call_args.args[1]()
+            self.assertEqual(list(issueclosure.submitted_rows(accepted)), [second["result"]["claim"]])
+            self.assertEqual(accepted["issueReceipts"][first["requestId"]]["result"]["claim"]["headSha"], old)
+            self.assertEqual(accepted["issueReceipts"][second["requestId"]]["result"]["claim"]["headSha"], new)
+
     def test_dedicated_issue_lane_classification_is_exact_and_legacy_safe(self):
         for flag, lane in (("true", "issue"), ("", "serialized")):
             with mock.patch.dict(os.environ, {"FACTORY_DEDICATED_ISSUE_LANE": flag}):
