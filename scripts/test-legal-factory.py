@@ -202,6 +202,45 @@ class QueueTests(unittest.TestCase):
 
 
 class ClaimTests(unittest.TestCase):
+    def test_file_ledger_synchronizes_directory_entries_before_acknowledgment(self):
+        import os
+        import stat
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            backend = claims.FileBackend(root / "new" / "nested" / "claims.json")
+            events = []
+            sync, replace = os.fsync, os.replace
+
+            def record_sync(fd):
+                info = os.fstat(fd)
+                events.append(("dir" if stat.S_ISDIR(info.st_mode) else "file",
+                               info.st_dev, info.st_ino))
+                return sync(fd)
+
+            def record_replace(src, dst):
+                result = replace(src, dst)
+                events.append(("replace",))
+                return result
+
+            def apply(data):
+                data["revision"] += 1
+                return True, None
+
+            with mock.patch.object(claims.os, "fsync", side_effect=record_sync), \\
+                    mock.patch.object(claims.os, "replace", side_effect=record_replace):
+                self.assertEqual(backend.transaction(apply, "synthetic ledger"), 1)
+            renamed = events.index(("replace",))
+            self.assertTrue(any(event[0] == "file" for event in events[:renamed]))
+            for directory in (root, root / "new", backend.path.parent):
+                info = directory.stat()
+                event = ("dir", info.st_dev, info.st_ino)
+                self.assertIn(event, events)
+            info = backend.path.parent.stat()
+            self.assertIn(("dir", info.st_dev, info.st_ino), events[renamed + 1:])
+            self.assertEqual(backend.read()["revision"], 1)
+
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         self.clock = Clock()
