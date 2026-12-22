@@ -6,6 +6,7 @@ No agent request, PR text alone, or PARTIAL registration grants closure authorit
 import argparse
 import base64
 import datetime
+import hashlib
 import importlib.util
 import json
 import os
@@ -21,6 +22,10 @@ MAX_TARGET_PRS = 8
 MAX_SYNC_COMMITS = 8
 MAX_SYNC_PATHS = 1000
 MAX_SYNC_OVERLAP = 64
+GROUP_MARKER = "Flie merge group v1\n"
+GROUP_PREFIX = "merge-queue/group/"
+QUEUE_MERGER = ("flie-merge-queue-wvsever[bot]", 368704132)
+ACTIONS_BOT = ("github-actions[bot]", 41898282)
 
 
 def valid_sha(value):
@@ -133,7 +138,95 @@ def ancestor(get, older, newer):
             and (result.get("merge_base_commit") or {}).get("sha") == older)
 
 
-def verified_synchronized_head(row, pr, get, replay):
+def actor_is(actor, identity):
+    actor = actor or {}
+    return (actor.get("login"), actor.get("id")) == identity
+
+
+def signed_commit(commit, author):
+    verification = (commit.get("commit") or {}).get("verification") or {}
+    return (actor_is(commit.get("author"), author)
+            and (commit.get("committer") or {}).get("login") == "web-flow"
+            and verification.get("verified") is True and verification.get("reason") == "valid")
+
+
+def verified_group_binding(row, pr, commit, get):
+    """Authenticate an integrated octopus commit, not a proposed group.
+
+    A constituent's merge_commit_sha points to the group HEAD, rather than
+    the two-parent main merge of the group PR. Recover the latter through the
+    bounded commit-to-PR association and verify both immutable identities.
+    """
+    group = pr["merge_commit_sha"]
+    parents = commit.get("parents")
+    if (commit.get("sha") != group or not isinstance(parents, list)
+            or not 3 <= len(parents) <= 9 or not signed_commit(commit, ACTIONS_BOT)):
+        return None
+    ids = [p.get("sha") for p in parents if isinstance(p, dict)]
+    if len(ids) != len(parents) or not all(valid_sha(p) for p in ids) or len(set(ids)) != len(ids):
+        return None
+    base, heads = ids[0], ids[1:]
+    if pr["head"]["sha"] not in heads:
+        return None
+    associated = get(f"commits/{group}/pulls", {"per_page": 100, "page": 1})
+    if not isinstance(associated, list) or not 1 <= len(associated) < 100:
+        return None
+    candidates = [p for p in associated if isinstance(p, dict)
+                  and (p.get("head") or {}).get("sha") == group
+                  and ((p.get("head") or {}).get("ref") or "").startswith(GROUP_PREFIX)]
+    if len(candidates) != 1 or not positive(candidates[0].get("number")):
+        return None
+    number = candidates[0]["number"]
+    merged_group = get(f"pulls/{number}")
+    group_head, group_base = merged_group.get("head") or {}, merged_group.get("base") or {}
+    repo = (pr.get("base", {}).get("repo") or {}).get("full_name")
+    if (not repo or merged_group.get("number") != number or number == row["pullRequest"]
+            or merged_group.get("state") != "closed" or merged_group.get("merged") is not True
+            or not actor_is(merged_group.get("user"), ACTIONS_BOT)
+            or not actor_is(merged_group.get("merged_by"), QUEUE_MERGER)
+            or group_head.get("sha") != group or (group_head.get("repo") or {}).get("full_name") != repo
+            or group_base.get("ref") != "main" or group_base.get("sha") != base
+            or (group_base.get("repo") or {}).get("full_name") != repo):
+        return None
+    body = merged_group.get("body")
+    if not isinstance(body, str) or not body.startswith(GROUP_MARKER) or len(body) > 4096:
+        return None
+    try:
+        manifest = json.loads(body[len(GROUP_MARKER):])
+        members = manifest["members"]
+        if (set(manifest) != {"base", "members"} or manifest["base"] != base
+                or not isinstance(members, list) or len(members) != len(heads)
+                or any(not isinstance(m, list) or len(m) != 2 or not positive(m[0])
+                       or not valid_sha(m[1]) for m in members)
+                or len({m[0] for m in members}) != len(members)
+                or [m[1] for m in members] != heads
+                or [row["pullRequest"], pr["head"]["sha"]] not in members
+                or number in {m[0] for m in members}):
+            return None
+    except (ValueError, KeyError, TypeError):
+        return None
+    canonical = GROUP_MARKER + json.dumps(manifest, sort_keys=True, separators=(",", ":"))
+    if (body != canonical or group_head.get("ref") != GROUP_PREFIX + hashlib.sha256(canonical.encode()).hexdigest()[:32]
+            or (commit.get("commit") or {}).get("message") !=
+            "Flie merge group: " + ", ".join(f"#{m[0]}" for m in members)):
+        return None
+    group_time = timestamp(merged_group.get("merged_at"))
+    if not (timestamp(row["submittedAt"]) <= timestamp((commit.get("commit") or {}).get("committer", {}).get("date"))
+            <= group_time <= timestamp(pr["merged_at"])):
+        return None
+    integration = merged_group.get("merge_commit_sha")
+    if not valid_sha(integration) or integration == group:
+        return None
+    final = get(f"commits/{integration}")
+    tree = ((commit.get("commit") or {}).get("tree") or {}).get("sha")
+    if (merge_parents(final, integration) != (base, group) or not signed_commit(final, QUEUE_MERGER)
+            or not valid_sha(tree) or ((final.get("commit") or {}).get("tree") or {}).get("sha") != tree
+            or not ancestor(get, integration, "main")):
+        return None
+    return base, heads, group, integration
+
+
+def verified_synchronized_head(row, pr, get, replay, replay_group=None):
     """Prove a bounded chain of clean GitHub update-branch merges, never a new fix.
 
     A signed bot identity or descendant relationship alone does not establish
@@ -143,10 +236,20 @@ def verified_synchronized_head(row, pr, get, replay):
     """
     registered, head = row["headSha"], pr["head"]["sha"]
     merge = pr["merge_commit_sha"]
-    final = merge_parents(get(f"commits/{merge}"), merge)
-    if final is None or final[1] != head:
-        return False
-    main_before_merge = final[0]
+    commit = get(f"commits/{merge}")
+    final = merge_parents(commit, merge)
+    group = None
+    if final is not None:
+        if final[1] != head:
+            return False
+        main_before_merge = final[0]
+    else:
+        if replay_group is None:
+            return False
+        group = verified_group_binding(row, pr, commit, get)
+        if group is None:
+            return False
+        main_before_merge = group[0]
     submitted, merged_at = timestamp(row["submittedAt"]), timestamp(pr["merged_at"])
     chain = []
     seen = set()
@@ -169,7 +272,8 @@ def verified_synchronized_head(row, pr, get, replay):
             return False
         chain.append((parents[0], parents[1], head))
         head = parents[0]
-    return bool(chain) and all(replay(left, right, merged) for left, right, merged in reversed(chain))
+    return (bool(chain) and all(replay(left, right, merged) for left, right, merged in reversed(chain))
+            and (group is None or replay_group(*group)))
 
 
 def new_sync_store(remote, token):
@@ -278,7 +382,39 @@ def replay_clean_sync(store, left, right, merged):
     return actual == (expected + "\n").encode("ascii")
 
 
-def reconcile_one(row, get, close, repo, enabled=True, replay=None):
+def replay_exact_group(store, base, heads, group, integration):
+    """Replay the complete disjoint regular-file delta against the actual base.
+
+    Old and new modes/blob identities must match the complete combined diff.
+    Shared/coalesced/generated-path groups deliberately fail closed here.
+    """
+    store.ensure(base)
+    store.ensure(group)
+    store.ensure(integration)
+    if store.tree(group) != store.tree(integration):
+        return False
+    expected = {}
+    for head in heads:
+        comparison = store.compare(base, head)
+        changes = comparison["files"]
+        if comparison["ahead_by"] <= 0 or not changes or len(expected) + len(changes) > MAX_SYNC_PATHS:
+            return False
+        for change in changes:
+            path = change["filename"]
+            if (path in expected or change["mode"] != "100644"
+                    or not valid_sha(change["sha"])
+                    or not (change["status"] == "added" and change["old_mode"] == "000000"
+                            and change["old_sha"] == "0" * 40
+                            or change["status"] == "modified" and change["old_mode"] == "100644"
+                            and valid_sha(change["old_sha"]))):
+                return False
+            expected[path] = change
+    actual = store.diff(base, group)
+    return (len(actual) == len(expected)
+            and {change["filename"]: change for change in actual} == expected)
+
+
+def reconcile_one(row, get, close, repo, enabled=True, replay=None, replay_group=None):
     issue, number = row["issue"], row["pullRequest"]
     info = get(f"issues/{issue}")
     if info.get("number") != issue or "pull_request" in info:
@@ -315,7 +451,7 @@ def reconcile_one(row, get, close, repo, enabled=True, replay=None):
         return "MERGE_NOT_REACHABLE_FROM_MAIN"
     if reopened_or_closed_since_merge(get, issue, merged_at):
         return "CLOSURE_OR_REOPEN_EVENT_PRESENT"
-    if changed_head and not verified_synchronized_head(row, pr, get, replay):
+    if changed_head and not verified_synchronized_head(row, pr, get, replay, replay_group):
         return "MERGED_PR_BINDING_CHANGED"
     # Last live read narrows the race with a concurrent human close/reopen.
     # GitHub has no atomic conditional issue-state PATCH; do not retry an
@@ -333,7 +469,8 @@ def reconcile_one(row, get, close, repo, enabled=True, replay=None):
     return "CLOSED"
 
 
-def reconcile(data, get, close, repo, enabled=True, report=print, replay=None, pull_requests=None):
+def reconcile(data, get, close, repo, enabled=True, report=print, replay=None, pull_requests=None,
+              replay_group=None):
     """Reconcile all receipts for recovery, or only confirmed merge candidates."""
     targets = None if pull_requests is None else frozenset(pull_requests)
     if targets is not None and (not 1 <= len(targets) <= MAX_TARGET_PRS or
@@ -344,7 +481,7 @@ def reconcile(data, get, close, repo, enabled=True, report=print, replay=None, p
         if targets is not None and row["pullRequest"] not in targets:
             continue
         try:
-            outcome = reconcile_one(row, get, close, repo, enabled, replay)
+            outcome = reconcile_one(row, get, close, repo, enabled, replay, replay_group)
         except (claims.LedgerError, claims.ConflictError, ValueError, TypeError, KeyError) as error:
             # Never include response bodies or tokens in Actions annotations.
             outcome = "RECONCILIATION_DEFERRED:" + type(error).__name__
@@ -370,15 +507,21 @@ def main(argv=None):
     data = read_ledger(issueclaims.github_get)
     store = None
 
-    def replay(left, right, merged):
+    def sync_store():
         nonlocal store
         if store is None:
             store = new_sync_store("https://github.com/" + repo + ".git", os.environ.get("GH_TOKEN", ""))
-        return replay_clean_sync(store, left, right, merged)
+        return store
+
+    def replay(left, right, merged):
+        return replay_clean_sync(sync_store(), left, right, merged)
+
+    def replay_group(base, heads, group, integration):
+        return replay_exact_group(sync_store(), base, heads, group, integration)
 
     try:
         return int(bool(reconcile(data, issueclaims.github_get, issueclaims.github_close, repo, enabled,
-                                  replay=replay, pull_requests=args.pull_request)))
+                                  replay=replay, pull_requests=args.pull_request, replay_group=replay_group)))
     finally:
         if store is not None:
             store.close()
