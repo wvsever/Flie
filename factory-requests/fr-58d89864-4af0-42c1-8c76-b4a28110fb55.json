@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-58d89864-4af0-42c1-8c76-b4a28110fb55",
+  "sessionId": "gpt-state-integrity-20261221",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "executor",
+    "defectKey": "file-ledger-directory-durability-missing",
+    "title": "File-backed claim ledger acknowledges replace without directory fsync",
+    "expected": "The supported file-backed ledger durably synchronizes the replacement directory entry before acknowledging a changed revision, including newly created ledger directories; sync failures must not be reported as success.",
+    "actual": "Static inspection of claims.FileBackend.transaction shows fsync of the temporary file followed by os.replace, with no directory fsync. mkdir(parents=True) also creates unsynchronized directory entries. The supported legal-factory.py --ledger CLI uses this backend. Hosted ordering reproduction pending; no actual power-loss incident observed.",
+    "reproduction": "In a synthetic temporary ledger directory on GitHub Actions, wrap os.fsync and os.replace while preserving their real behavior; require the file to be synced before replace and its parent directory after replace, before transaction returns. Include nested missing directories and simulated sync failure. Distinct from Git ref CAS fixes #1146 and #1161.",
+    "impact": "On filesystems requiring directory fsync for durable rename, an acknowledged local ledger revision or newly created ledger path may be lost after a crash. This is the file backend only, not the live remote Git-backed ledgers.",
+    "evidenceRequestIds": [
+      "fr-b74c2d01-f0aa-4ba7-97d9-ae18a84728db",
+      "fr-9dcf9d1c-1524-4356-af9b-dc1642d9dedb"
+    ]
+  },
+  "baseCommit": "08e82cf4b1b317a5043f4ec381af757f71ca5a99",
+  "createdAt": "2026-12-22T07:57:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
