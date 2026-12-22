@@ -977,6 +977,57 @@ class LegalContextTests(unittest.TestCase):
                 self.assertIn(passage, limited)
         self.assertIn("retrieve all listed passages with source.passages", limited)
 
+    def test_compound_annex_column_part_scope_remains_unresolved(self):
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic consolidation", "authority": "LEGISLATION"}
+        rows, units = unit_rows(sid, [
+            ("Art. 5.17.1.3", "Zie bijlage 5, kolom 2 van deel 1 en 2, bij dit besluit. "
+             "Zie bijlage 5, kolom 2 van deel 1 en 2, bij dit besluit. "
+             "Zie bijlage 5., kolom 3 van delen 2 of 4 van dit besluit. "
+             "Zie bijlage 99, kolom 1 van deel 1 bij dit besluit. "
+             "Zie bijlage 8, kolom 2 van deel 1 en 2 van de wet van 1 januari 1980. "
+             "Zie bijlage 7, kolom 2 van deel 1 en 2 zonder nadere aanduiding."),
+            ("Bijlage 5 · vanaf 2019-10-01 tot unspecified", "BIJLAGE 5. ..."),
+            ("Bijlage 5 · vanaf 2010-01-01 tot unspecified", "Synthetic archived annex"),
+            ("Bijlage 5 deel 1 · vanaf unknown tot unspecified", "Synthetic part one"),
+            ("Bijlage 5 deel 2 · vanaf unknown tot unspecified", "Synthetic part two"),
+            ("Bijlage 5 deel 3 · vanaf unknown tot unspecified", "Unrequested part"),
+            ("Bijlage 5 1 · vanaf unknown tot unspecified", "Unverified numbered subsection"),
+            ("Bijlage 5.1 · vanaf unknown tot unspecified", "Different annex"),
+            ("Bijlage 7 · vanaf unknown tot unspecified", "Ambiguous annex"),
+            ("Bijlage 8 · vanaf unknown tot unspecified", "Foreign annex"),
+        ])
+        args = ({sid: units[0].passages}, {sid: source}, lambda _: (rows, units), {})
+        bundle = context.gather(*args, limits={"neighbours": 0})
+        self.assertEqual([u["article"] for u in bundle["target"]], [units[0].article])
+        candidates = {u["article"]: u for u in bundle["outbound"]}
+        self.assertEqual(set(candidates), {u.article for u in units[1:5]})
+        for unit in units[1:5]:
+            candidate = candidates[unit.article]
+            self.assertEqual(candidate["passages"], unit.passages)
+            self.assertEqual(candidate["text"], unit.text)
+            self.assertIn("column/part scope unresolved", candidate["why"])
+        diagnostics = bundle["missing"]
+        self.assertEqual(len([m for m in diagnostics if "cited annex 5," in m]), 1)
+        self.assertTrue(any("kolom 2 van deel 1 en 2; kolom 3 van delen 2 of 4" in m
+                            for m in diagnostics))
+        self.assertTrue(any("cited annex 99, kolom 1 van deel 1" in m for m in diagnostics))
+        self.assertFalse(any(f"cited annex {n}," in m for n in (7, 8) for m in diagnostics))
+        full = context.render(bundle, {}, "test")
+        self.assertIn("not resolved at column/part level", full)
+        limited = context.gather(*args, limits={"neighbours": 0, "outbound": 0})
+        self.assertEqual(limited["missing"], diagnostics)
+        omitted = [u for u in limited["omitted"] if u["section"] == "outbound"]
+        self.assertEqual({u["article"] for u in omitted}, set(candidates))
+        for unit in omitted:
+            self.assertEqual(unit["passages"], candidates[unit["article"]]["passages"])
+        rendered = context.render(limited, {}, "test", budget=1)
+        for unit in units[1:5]:
+            for passage in unit.passages:
+                self.assertIn(passage, rendered)
+        self.assertIn("kolom 2 van deel 1 en 2", rendered)
+        self.assertIn("not resolved at column/part level", rendered)
+
     def test_body_only_context_renders_cited_annex_and_budget_locators(self):
         sid = "flemish-vlarem-ii-1995"
         source = {"id": sid, "title": "Synthetic VLAREM consolidation", "authority": "LEGISLATION"}
