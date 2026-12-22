@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b87",
+  "sessionId": "gpt62-annex-reconcile-20261221-2058",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "source.context",
+    "defectKey": "self-qualified-annex-column-part-scope-omitted",
+    "title": "Explicit annex column and part scope silently omitted from context",
+    "expected": "Recognize a literal same-instrument annex reference qualified by a column and multiple parts. Preserve the complete literal scope and provide conservative archived locators or an explicit unresolved-scope diagnostic, without treating a parent annex as verified threshold evidence.",
+    "actual": "VLAREM II Article 5.17.1.3 cites annex 5, column 2 of parts 1 and 2, of this decree. The successful production context contains the exact citation but reports None found mechanically in outbound and no corresponding annex diagnostic. The singular reference parser requires immediate instrument qualification. The active PR 1192 for issue 1185 handles chapter qualifiers only, not columns or compound part scopes.",
+    "reproduction": "Read canonical source.context receipt and artifact for source flemish-vlarem-ii-1995 passage p-2463ac3168a47ab8a3d703d1. Verify the article's literal reference, empty outbound section, and absence of an unresolved annex 5 diagnostic. Compare the grammar in scripts/legal-context.py and the scoped chapter implementation in PR 1192. Do not infer the legal threshold or substitute another annex.",
+    "impact": "Prepared context can silently omit the precise threshold-table scope cited by a provision. Preserve literal qualifiers, archive identities, passage locators, and unknown legal applicability.",
+    "evidenceRequestIds": [
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b79",
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b86"
+    ],
+    "distinctFrom": [
+      1185
+    ]
+  },
+  "baseCommit": "048e4c0a4ec3ced86e06f88a4fbf4fda9310141b",
+  "createdAt": "2026-12-22T20:30:09Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
