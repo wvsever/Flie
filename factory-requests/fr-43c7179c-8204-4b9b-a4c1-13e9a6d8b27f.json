@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-43c7179c-8204-4b9b-a4c1-13e9a6d8b27f",
+  "sessionId": "gpt-functional-fixes-20261222-a",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "source.dependencies",
+    "defectKey": "dependency-projection-evidence-overwrite",
+    "title": "Dependency projection overwrites matching evidence with unrelated same-passage evidence",
+    "expected": "For a given edge, prefer an exact citation-bearing evidence record over a nonmatching record bound to the same passage. Preserve REVIEW_MATERIAL_CANDIDATE when any matching evidence meets the existing operative criterion. Tie-breaking should be deterministic; inbound hints must not replace cited-passage provenance.",
+    "actual": "Hosted source.dependencies returned edges sd-553e1406807becb4061b6cf0 and sd-c454c1dfd9af22772e250db5 with evidenceId e3 although only e1 contains their exact citation. Edge sd-7b400eb2f71078c12e89ac0d similarly selected e5 instead of matching e2. All three are UNKNOWN; materiality downgrade is a code-derived consequence, not observed in these live rows.",
+    "reproduction": "Inspect the canonical dependency report for the evidence request and compare cited-passage candidates with the exact source/digest/passage-bound evidence records in its two requested propositions. In source_dependencies.project, the unconditional found[edgeId] assignment replaces the earlier match. Synthetic regression: one operative edge, two evidence rows sharing source digest and passage, first quote contains citation and second does not; repeat in reverse order.",
+    "impact": "Misattributes dependency provenance and may hide a review-material candidate behind UNKNOWN. No legal approval or historical evidence change is authorized by a projection fix.",
+    "evidenceRequestIds": [
+      "fr-61d832b4-9a5c-4c73-bf18-12c6fb92b0a1"
+    ]
+  },
+  "baseCommit": "0f60a0228e25bb35db0305b899e21720f7cd9213",
+  "createdAt": "2026-12-22T08:02:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
