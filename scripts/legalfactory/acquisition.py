@@ -134,7 +134,7 @@ def candidate_view(artifact):
             or artifact.get("artifactName") != "legal-source-candidates"):
         return None
     return {k: artifact[k] for k in ("sourceId", "file", "sha256", "bytes", "runId", "artifactName",
-                                     "expectedExpiryDay") if k in artifact}
+                                     "expectedExpiryDay", "recopyComparison") if k in artifact}
 
 
 def receipts(plan, backlog, report, attempts, run_id, artifact_id=None):
