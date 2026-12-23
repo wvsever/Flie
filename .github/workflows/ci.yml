@@ -203,7 +203,7 @@ jobs:
         run: >-
           bash .github/scripts/run-parallel.sh
           'Audit dependencies::npm audit --audit-level=high'
-          'Format::npm run format:check'
+          'Format::python3 .github/scripts/ci-format-diff.py'
           'Lint::npm run lint'
           'Type check::npm run typecheck'
           'Fast demo quota policy tests::node --test scripts/demo-quota.spec.ts'

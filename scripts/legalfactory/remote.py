@@ -2038,6 +2038,10 @@ def op_source_dependencies(ex, request, given):
 def op_source_acquire(ex, request, given):
     p = params(given, required={"sourceIds": id_list(acquisition.SOURCE_ID, "approved acquisition IDs",
                                                     high=acquisition.MAX_SOURCES)})
+    absent = acquisition.unchecked_out_manifests(ex.root)
+    if absent:
+        raise Refusal("FAILED", "ACQUISITION_MANIFESTS_NOT_CHECKED_OUT",
+                      "The executor's checkout lacks approved manifests; nothing was queued: " + ", ".join(absent))
     bindings = acquisition.approved_bindings(ex.root)
     missing = sorted(set(p["sourceIds"]) - bindings.keys())
     if missing:
@@ -4697,8 +4701,11 @@ def dedicated_issue_lane():
 # requires the checked-out generated source registry and passage shards.
 # executor.report reads Git metadata, immutable request/response blobs and the
 # claim ledger; it never extracts archives or validates evidence.
+# source.acquire reads only the dated manifests directly under docs/, which every sparse
+# checkout of a docs/ subfolder contains; it refuses to answer if one is not checked out.
 LIGHTWEIGHT_READ_ONLY = frozenset({"claims.status", "validate.digests",
-                                   "source.acquire.status", "source.candidate.read", "executor.report"})
+                                   "source.acquire", "source.acquire.status", "source.candidate.read",
+                                   "executor.report"})
 
 
 def lightweight_read_only(raw):

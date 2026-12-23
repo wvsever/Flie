@@ -15,6 +15,8 @@
 
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
+- Text encoding needs review: undeclared or invalid encoding. Read affected characters (accents, §, °, €) in the official text.
+
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |
 |---|---|---|---|---|
 | <a id="p-a219aa9f9f3b7515f2aa4ca5"></a>p-a219aa9f9f3b7515f2aa4ca5 |  |  | Parlementair Document 56K1243 | [HTML line 19, block 1](../../../../legal-sources/chamber-dossier-56k1243-income-tax-reform-2026.html#L19) |

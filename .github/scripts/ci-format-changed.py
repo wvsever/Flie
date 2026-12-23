@@ -1,4 +1,5 @@
 """Check only verified changed files in reduced legal CI using the root lockfile."""
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -6,6 +7,10 @@ import re
 import subprocess
 import tempfile
 import time
+
+diff_spec = importlib.util.spec_from_file_location("ci_format_diff", Path(__file__).with_name("ci-format-diff.py"))
+diff = importlib.util.module_from_spec(diff_spec)
+diff_spec.loader.exec_module(diff)
 
 
 def locked_prettier(package, lock):
@@ -81,11 +86,16 @@ def run(root, manifest, expected_head, command=subprocess.run):
         start = time.monotonic()
         # Explicit paths retain Prettier's normal ignore/config resolution.
         # JSONL is not supported by Prettier; legal validators still check it.
+        prettier = ["node", str(target / "node_modules/prettier/bin/prettier.cjs")]
         for offset in range(0, len(paths), 100):
-            command(["node", str(target / "node_modules/prettier/bin/prettier.cjs"),
-                     "--check", "--ignore-unknown", "--",
-                     *["./" + p for p in paths[offset:offset + 100]]],
-                    cwd=root, check=True)
+            files = ["--ignore-unknown", "--", *["./" + p for p in paths[offset:offset + 100]]]
+            try:
+                command([*prettier, "--check", *files], cwd=root, check=True)
+            except subprocess.CalledProcessError:
+                listed = command([*prettier, "--list-different", *files], cwd=root,
+                                 capture_output=True, text=True).stdout or ""
+                diff.explain(prettier, [p for p in listed.splitlines() if (root / p).is_file()], root, command)
+                raise
         print(f"Changed-file Prettier: {time.monotonic() - start:.2f}s", flush=True)
 
 

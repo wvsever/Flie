@@ -18,6 +18,7 @@ const SCREENS: Readonly<
       '/plan/calendar',
       // Economic unemployment in PC 124 (BC42 Part A, ADR 0064).
       '/plan/economic-unemployment',
+      '/obligations/inventory',
       '/timesheets',
       '/sites',
       `/sites/${HARBOUR}`,

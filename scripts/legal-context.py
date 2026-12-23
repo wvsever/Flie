@@ -212,22 +212,58 @@ def own_enumerated_annex_numbers(text):
 # cannot establish that the requested chapter exists in the archived version.
 ANNEX_CHAPTER_REFERENCE = re.compile(
     r"\b(?:bijlage|annexe)\s+(\d+(?:\.\d+)*)\.?(?:\s*,\s*|\s+)"
-    r"((?:hoofdstuk(?:ken)?|chapitres?)\s+\d+(?:\.\d+)*"
+    r"((?:hoofdstuk(?:ken)?|chapitres?)\s+(?:\d+(?:\.\d+)*|[IVX]+\b)"
     r"(?:(?:\s*,\s*(?:(?:en|of|et|ou)\s+)?|\s+(?:en|of|et|ou)\s+)"
-    r"\d+(?:\.\d+)*)*)", re.I)
+    r"(?:\d+(?:\.\d+)*|[IVX]+\b))*)", re.I)
+NAMED_INSTRUMENT = re.compile(
+    r"[\s.,]*(?:\([^)]*\)\s*)?(?:(?:van|bij|uit)\s+(?:de|het|dat|die)\b|du\b|des\b|de\s+la\b|de\s+l['’])", re.I)
 
 
-def own_chapter_annex_references(text):
+def chapter_annex_references(text):
+    """(annex, chapter scope, own?) of chapter-qualified annex citations; own is false when none is named.
+
+    A citation without an instrument is own only if the text attributes the same annex number to its
+    own instrument elsewhere. Citations of another named instrument are left out."""
+    found = []
     for match in ANNEX_CHAPTER_REFERENCE.finditer(text):
         end = match.end()
         if text[end:end + 1] == ",":
             end += 1
-        if OWN_ANNEX_REFERENCE.match(text, end):
-            yield match[1], " ".join(match[2].split())
+        own = bool(OWN_ANNEX_REFERENCE.match(text, end))
+        if own or not NAMED_INSTRUMENT.match(text, match.end()):
+            found.append((match[1], " ".join(match[2].split()), own))
+    attributed = {number for number, _, own in found if own}
+    return [(number, scope, number in attributed) for number, scope, _ in found]
+
+
+ANNEX_PLACEHOLDER = re.compile(r"\s*\[?bijlage\s+\d+(?:\.\d+)*\S*(?:\s+\d+°?)?(?:\s*\([^)]*\))*[\s.…\[\]]*", re.I)
+
+
+def placeholder_note(unit):
+    """An annex heading followed only by an ellipsis: repealed or left out, so not evidence of its content."""
+    return ("; the archived text is only a placeholder without provisions"
+            if ANNEX_PLACEHOLDER.fullmatch(unit.text) and re.search(r"\.\.\.|…", unit.text) else "")
 
 
 def annex_reference_number(match):
     return legal_index.annex_qualified_number(match)
+
+
+# Preserve explicitly attributed compound table scope without claiming that
+# the annex/part projection indexes columns or contains the requested values.
+ANNEX_COLUMN_PART_REFERENCE = re.compile(
+    r"\bbijlage\s+(\d+(?:\.\d+)*)\.?(?:\s*,\s*|\s+)"
+    r"(kolom\s+\d+\s+van\s+(?:deel|delen)\s+"
+    r"(\d+(?:(?:\s*,\s*(?:(?:en|of)\s+)?|\s+(?:en|of)\s+)\d+)*))", re.I)
+
+
+def own_column_part_annex_references(text):
+    for match in ANNEX_COLUMN_PART_REFERENCE.finditer(text):
+        end = match.end()
+        if text[end:end + 1] == ",":
+            end += 1
+        if OWN_ANNEX_REFERENCE.match(text, end):
+            yield match[1], " ".join(match[2].split()), tuple(re.findall(r"\d+", match[3]))
 
 
 def rubric_number(label):
@@ -643,14 +679,22 @@ def gather(targets, sources, load, mentions, limits=None):
         # identity-ambiguous references.
         explicit = set()
         chapter_scopes = collections.defaultdict(set)
+        unattributed = set()
         for unit in wanted:
             chapter_starts = {m.start() for m in ANNEX_CHAPTER_REFERENCE.finditer(unit.text)}
             explicit.update(annex_reference_number(m) for m in ANNEX_REFERENCE.finditer(unit.text)
                             if m.start() not in chapter_starts
                             and (annex_targets or OWN_ANNEX_REFERENCE.match(unit.text, m.end())))
             explicit.update(own_enumerated_annex_numbers(unit.text))
-            for number, scope in own_chapter_annex_references(unit.text):
-                chapter_scopes[number].add(scope)
+            for number, scope, attributed in chapter_annex_references(unit.text):
+                if attributed:
+                    chapter_scopes[number].add(scope)
+                else:
+                    unattributed.add((number, scope))
+        for number, scope in sorted(unattributed):
+            out["missing"].append(
+                f"{sid}: annex {number}, {scope} is cited without naming an instrument; "
+                "not resolved; check whether it is this instrument's own annex")
         if annex_targets or explicit or chapter_scopes:
             annex_units = collections.defaultdict(list)
             for unit in units:
@@ -669,7 +713,7 @@ def gather(targets, sources, load, mentions, limits=None):
                 for candidate in annex_units.get(number, []):
                     add_limited("outbound", candidate,
                                 f"literal annex {number}, {scope} reference; annex-level locator only "
-                                "(chapter unresolved; verify instrument and version)",
+                                "(chapter unresolved; verify instrument and version)" + placeholder_note(candidate),
                                 target_source=sid)
             for number in sorted(explicit - annex_targets):
                 # An unqualified annex reference may identify a collection of
@@ -681,12 +725,37 @@ def gather(targets, sources, load, mentions, limits=None):
                 if not candidates:
                     out["missing"].append(f"{sid}: cited annex {number} not resolved in the extracted text")
                 for candidate in candidates:
-                    add_limited("outbound", candidate, f"literal annex {number} reference; verify instrument and version",
+                    add_limited("outbound", candidate, f"literal annex {number} reference; verify instrument and version" + placeholder_note(candidate),
                                 target_source=sid)
             for number in sorted(annex_targets):
                 for candidate in annex_units.get(number, []):
                     add_limited("versions", candidate, "another archived occurrence of the annex; verify version",
                                 target_source=sid)
+        # A compound column/part reference has a narrower scope than any
+        # parent or part locator. Preserve the literal scope and unresolved
+        # column diagnostic even if another reference already reserved a unit.
+        table_scopes = collections.defaultdict(dict)
+        for unit in wanted:
+            for number, scope, parts in own_column_part_annex_references(unit.text):
+                table_scopes[number][scope] = parts
+        if table_scopes:
+            table_units = collections.defaultdict(list)
+            for unit in units:
+                number = annex_number(unit.article)
+                if number:
+                    table_units[number].append(unit)
+            for number, scopes in sorted(table_scopes.items()):
+                scope = "; ".join(sorted(scopes))
+                out["missing"].append(
+                    f"{sid}: cited annex {number}, {scope} not resolved at column/part level; "
+                    "annex and part locators are candidates only; retrieve and verify the original table and version")
+                locators = {number} | {f"{number} deel {part}" for parts in scopes.values() for part in parts}
+                for locator in sorted(locators):
+                    for candidate in table_units.get(locator, []):
+                        add_limited("outbound", candidate,
+                                    f"literal annex {number}, {scope} reference; annex or part locator only "
+                                    "(column/part scope unresolved; verify instrument and version)",
+                                    target_source=sid)
         # Same instrument: articles that refer to the target article (derogations first), and articles it refers to.
         inbound = []
         for unit in units:

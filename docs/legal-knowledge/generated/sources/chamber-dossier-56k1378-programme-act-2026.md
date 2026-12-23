@@ -15,6 +15,8 @@
 
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
+- Text encoding needs review: undeclared or invalid encoding. Read affected characters (accents, §, °, €) in the official text.
+
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |
 |---|---|---|---|---|
 | <a id="p-14d7ef59d61e463a7ac28092"></a>p-14d7ef59d61e463a7ac28092 |  |  | Parlementair Document 56K1378 | [HTML line 19, block 1](../../../../legal-sources/chamber-dossier-56k1378-programme-act-2026.html#L19) |

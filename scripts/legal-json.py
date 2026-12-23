@@ -92,7 +92,10 @@ def supplements(path, raw):
         result["publisherStructure"] = json.loads(raw)
     elif ext == ".html":
         parser = HtmlTables()
-        parser.feed(raw.decode("utf-8-sig", errors="replace"))
+        try:
+            parser.feed(index.decode_archived_html(raw))
+        except ValueError:  # the document carries the extraction's encoding warning
+            parser.feed(index.historical_html(raw))
         parser.close()
         result["tables"] = parser.tables
     elif ext == ".docx":
@@ -136,7 +139,7 @@ def make_document(root, source, metadata, expected, fingerprint):
     notes.append("Extracted text is whitespace-normalized; images, PDF table geometry, linked annexes and layout require original review.")
     if source.get("file", "").endswith(".docx"):
         notes.append("DOCX headers, footers, embedded objects and tracked changes require original review.")
-    if source.get("file", "").endswith((".html", ".txt")) and "\ufffd" in raw.decode("utf-8-sig", errors="replace"):
+    if source.get("file", "").endswith(".txt") and "\ufffd" in raw.decode("utf-8-sig", errors="replace"):
         notes.append("Replacement characters detected in UTF-8 decoding; verify original encoding.")
     passages = []
     for row in rows:

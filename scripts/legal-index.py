@@ -40,6 +40,9 @@ class Block:
     start: str = ""
     end: str = ""
     heading: bool = False
+    # Text as the original UTF-8-only extraction read it, set only where correct decoding differs.
+    # It keeps committed passage ranges and IDs stable; readers always get `text`.
+    historical: str = ""
 
 
 def clean(text):
@@ -337,49 +340,51 @@ def decode_archived_html(raw):
         else:
             if utf8 != decoded:
                 raise ValueError("ambiguous HTML bytes and legacy charset declaration")
-    if "\ufffd" in decoded or any("\x80" <= char <= "\x9f" for char in decoded):
+    # C1 characters betray a wrong legacy label. Valid UTF-8 decodes only one way, so there
+    # they are the publisher's own (mis-typed) text, not a decoding doubt.
+    if "\ufffd" in decoded or (encoding != "utf-8" and any("\x80" <= char <= "\x9f" for char in decoded)):
         raise ValueError("HTML text contains replacement or ambiguous control characters")
     return decoded
 
 
-def dependency_html_blocks(raw, source):
-    """Correct dependency text only when existing passage identities survive.
+def historical_html(raw):
+    """The text the committed passage index was segmented from; never evidence of the wording."""
+    return raw.decode("utf-8-sig", errors="replace")
 
-    The canonical generated index is still built with the historical
-    extractor until its full-corpus migration is independently reconciled.
-    A corrected text projection must not silently shift an archived locator.
+
+def corrected_html_blocks(raw):
+    """Blocks with the text of the declared encoding on the ranges of the committed index.
+
+    Decoding "§" correctly would start new paragraph ranges and so change passage IDs that current
+    evidence and review histories cite. Each corrected block therefore keeps the historical text that
+    `passages` segments on. Refuse uncertain encodings, and any correction that moves a block.
     """
-    decoded = decode_archived_html(raw)
+    decoded, before = decode_archived_html(raw), historical_html(raw)
     blocks = html_blocks(decoded)
     if any("\ufffd" in block.text for block in blocks):
-        raise ValueError("HTML dependency text contains replacement characters")
-    legacy_text = raw.decode("utf-8-sig", errors="replace")
-    if decoded != legacy_text:
-        legacy = html_blocks(legacy_text)
-        structure = lambda values: [dataclasses.replace(block, text="") for block in values]
-        if (structure(blocks) != structure(legacy)
-                or [row["id"] for row in passages(source, blocks)]
-                != [row["id"] for row in passages(source, legacy)]):
-            raise ValueError("HTML passage identity changed; index migration required")
-    return blocks
+        raise ValueError("HTML text contains replacement characters")
+    if decoded == before:
+        return blocks
+    legacy = html_blocks(before)
+    if [(b.where, b.heading) for b in blocks] != [(b.where, b.heading) for b in legacy]:
+        raise ValueError("HTML block structure changed; index migration required")
+    return [dataclasses.replace(new, historical=old.text) if new.text != old.text else new
+            for new, old in zip(blocks, legacy)]
 
 
-# Promote only an exact archived snapshot whose corrected canonical rows and
-# current quotation bindings pass hosted verification. Never extend this
-# inventory to another source version merely because its filename matches.
-HTML_CANONICAL_MIGRATIONS = {
-    "pc124-safety-cao-binding-2026-09-03":
-        "087771c8ff6ee0ccce0c88aaccbb480ce2f203dcd69e126d32dfd10ff5771b31",
-}
+ENCODING_REVIEW = "Text encoding needs review: "
 
 
-def canonical_html_blocks(raw, source):
-    """Correct text without changing any committed navigation row."""
-    blocks = dependency_html_blocks(raw, source)
-    legacy = html_blocks(raw.decode("utf-8-sig", errors="replace"))
-    if passages(source, blocks) != passages(source, legacy):
-        raise ValueError("HTML canonical navigation changed; index migration required")
-    return blocks
+def archived_html_blocks(raw):
+    """Corrected blocks, or the historical ones with an explicit note where decoding is uncertain."""
+    try:
+        return corrected_html_blocks(raw), []
+    except ValueError as error:
+        reason = ("undeclared or invalid encoding" if isinstance(error, UnicodeDecodeError)
+                  else "the archived copy itself holds replacement characters, so the lost characters need a new copy"
+                  if "\ufffd".encode() in raw else str(error))
+        return html_blocks(historical_html(raw)), [
+            ENCODING_REVIEW + reason + ". Read affected characters (accents, §, °, €) in the official text."]
 
 
 def audit_html_encodings(root):
@@ -398,31 +403,24 @@ def audit_html_encodings(root):
         if sha(raw) != source.get("sha256"):
             raise ValueError("source hash differs: " + sid)
         row = {"sourceId": sid, "sourceSha256": source["sha256"],
-               "currentEvidenceBindings": len(evidence[sid]),
-               "canonicalMigration": HTML_CANONICAL_MIGRATIONS.get(sid) == source["sha256"]}
-        try:
-            decoded = decode_archived_html(raw)
-            historical = raw.decode("utf-8-sig", errors="replace")
-            if decoded == historical:
-                row["status"] = "UNCHANGED_DECODING"
-            else:
-                blocks = canonical_html_blocks(raw, source)
-                canonical = {p["id"]: "\n".join(b.text for b in
-                             blocks[p["firstBlock"] - 1:p["lastBlock"]])
-                             for p in passages(source, blocks)}
-                unmatched = sum(
-                    e.get("sourceSha256") != source["sha256"]
-                    or not e.get("quote")
-                    or e["quote"] not in canonical.get(e.get("passageId"), "")
-                    for e in evidence[sid])
-                row["unmatchedCurrentEvidence"] = unmatched
-                row["status"] = ("EVIDENCE_REVIEW_REQUIRED" if unmatched
-                                 else "UNCHANGED_NAVIGATION_CANDIDATE")
-        except ValueError as error:
-            row["status"] = ("INDEX_MIGRATION_REQUIRED" if "migration required" in str(error)
-                             else "ENCODING_REVIEW_REQUIRED")
+               "currentEvidenceBindings": len(evidence[sid])}
+        blocks, notes = archived_html_blocks(raw)
+        corrected = sum(bool(block.historical) for block in blocks)
+        row["status"] = ("ENCODING_REVIEW_REQUIRED" if notes else
+                         "CORRECTED" if corrected else "UNCHANGED_DECODING")
+        if corrected:
+            texts = {p["id"]: passage_texts(blocks, p) for p in passages(source, blocks)}
+            row["correctedBlocks"] = corrected
+            row["historicalQuotations"] = row["unmatchedCurrentEvidence"] = 0
+            for e in evidence[sid]:
+                quote, (text, historical) = e.get("quote"), texts.get(e.get("passageId"), ("", ""))
+                if e.get("sourceSha256") != source["sha256"] or not quote or (
+                        quote not in text and quote not in historical):
+                    row["unmatchedCurrentEvidence"] += 1
+                elif quote not in text:
+                    row["historicalQuotations"] += 1
         results.append(row)
-    return {"schemaVersion": "1.0.0", "sources": len(results),
+    return {"schemaVersion": "1.1.0", "sources": len(results),
             "counts": dict(sorted(collections.Counter(r["status"] for r in results).items())),
             "rows": results}
 
@@ -431,7 +429,7 @@ def extract(path, raw):
     notes = []
     ext = path.suffix.lower()
     if ext == ".html":
-        blocks = html_blocks(raw.decode("utf-8-sig", errors="replace"))
+        blocks, notes = archived_html_blocks(raw)
     elif ext == ".txt":
         blocks = [Block(clean(t), f"text line {i}", line=i)
                   for i, t in enumerate(raw.decode("utf-8-sig", errors="replace").splitlines(), 1)
@@ -594,6 +592,7 @@ def zip_blocks(path):
 def passages(source, blocks):
     article = paragraph = version = ""
     start, kind, rows = 0, "text-range", []
+    segmented = [b.historical or b.text for b in blocks]
 
     def emit(end):
         if end <= start:
@@ -608,15 +607,16 @@ def passages(source, blocks):
         rows.append({"id": "p-" + sha(key.encode())[:24], "source": source["id"],
                      "sourceSha256": source["sha256"], "authority": source["authority"],
                      "status": source["status"], "article": article, "paragraph": paragraph,
-                     "kind": kind, "heading": first.text[:160] if first.heading else "",
+                     "kind": kind, "heading": segmented[start][:160] if first.heading else "",
                      "versionId": version, "versionStart": version_start,
                      "versionEnd": version_end, "firstBlock": start + 1, "lastBlock": end,
                      "locator": locator, "page": first.page, "line": first.line})
 
     for i, block in enumerate(blocks):
-        detected = ARTICLE.match(block.text) if not block.article else None
+        text = segmented[i]
+        detected = ARTICLE.match(text) if not block.article else None
         new_article = block.article or ("Art. " + detected.group(1).rstrip(".") if detected else "")
-        body = block.text[detected.end():].lstrip(" .:-\u2013") if detected else block.text
+        body = text[detected.end():].lstrip(" .:-\u2013") if detected else text
         par = PARA.match(body)
         new_para = clean(par.group(1)) if par else ""
         new_version = bool(block.article and (new_article != article or block.version != version))
@@ -635,6 +635,12 @@ def passages(source, blocks):
             kind = "heading"
     emit(len(blocks))
     return rows
+
+
+def passage_texts(blocks, row):
+    """(correct text, historical text) of a passage; both equal unless its encoding was corrected."""
+    segment = blocks[row["firstBlock"] - 1:row["lastBlock"]]
+    return "\n".join(b.text for b in segment), "\n".join(b.historical or b.text for b in segment)
 
 
 # Classification rubrics in the plain-text VLAREM II Codex consolidation
@@ -775,6 +781,12 @@ def navigation_row(row, labels):
     return result
 
 
+def readable_row(row, blocks):
+    """Show a corrected heading; the committed row keeps the historical one."""
+    first = blocks[row["firstBlock"] - 1]
+    return {**row, "heading": first.text[:160]} if first.historical and row["heading"] else row
+
+
 def md(value):
     value = clean(str(value))
     for char, replacement in [("&", "&amp;"), ("<", "&lt;"), (">", "&gt;"),
@@ -884,10 +896,7 @@ def load_source(root, source):
     if digest != source.get("sha256"):
         raise ValueError("source hash differs: " + source["id"])
     try:
-        if HTML_CANONICAL_MIGRATIONS.get(source["id"]) == digest and path.suffix.lower() == ".html":
-            blocks, notes = canonical_html_blocks(raw, source), []
-        else:
-            blocks, notes = cached_extract(path, raw, digest)
+        blocks, notes = cached_extract(path, raw, digest)
     except (ValueError, KeyError, TypeError, ET.ParseError, zipfile.BadZipFile,
             subprocess.SubprocessError, UnicodeError) as error:
         return [], ["Extraction failed (" + type(error).__name__ + "); open original and review manually."], "MANUAL_REVIEW"
@@ -970,7 +979,7 @@ def build(root=ROOT):
     sources = manifest(root)
     topics, links = topics_for(root, sources)
     files, index = {}, []
-    passage_count = 0
+    passage_count = encoding_review = 0
     counts = collections.Counter()
     by_id = {s["id"]: s for s in sources}
     # Extract concurrently but render and release each source in manifest order.
@@ -983,13 +992,17 @@ def build(root=ROOT):
             files[f"passages/{id_}.jsonl"] = "".join(
                 jsonline({k: v for k, v in row.items() if k not in PASSAGE_DROPPED}) + "\n" for row in rows)
         files[f"sources/{id_}.md"] = source_md(source, rows, notes, state, links[id_])
-        index.append({"id": id_, "title": source["title"], "authority": source["authority"],
+        uncertain = any(note.startswith(ENCODING_REVIEW) for note in notes)
+        encoding_review += uncertain
+        index.append({**({"encodingReview": True} if uncertain else {}), "id": id_, "title": source["title"], "authority": source["authority"],
                       "status": source["status"], "extraction": state, "passages": len(rows),
                       "sha256": source.get("sha256"), "file": source.get("file"), "topics": links[id_]})
     lines = ["# Generated legal source navigation", "", "[How to use this index](../README.md)", "",
              "Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.", "",
              f"Sources: {len(sources)}. Passage ranges: {passage_count}.", "", "## Extraction status", ""]
     lines += [f"- {state}: {count}" for state, count in sorted(counts.items())]
+    if encoding_review:
+        lines.append(f"- Text encoding needs review (still searchable; see the source page): {encoding_review}")
     lines += ["", "## Regulatory topics", ""]
     for reg, (title, related) in topics.items():
         lines.append(f"- [{md(title)}](topics/{reg.lower()}.md) ({len(related)} explicitly linked sources)")
@@ -1007,7 +1020,7 @@ def build(root=ROOT):
                 lines.append(f"| [{md(row['title'])}](sources/{row['id']}.md) | {row['status']} | {row['extraction']} | {row['passages']} |")
     files["README.md"] = "\n".join(lines) + "\n"
     files["sources.jsonl"] = "".join(jsonline(row) + "\n" for row in index)
-    files["coverage.json"] = json.dumps({"sources": len(sources), "passages": passage_count,
+    files["coverage.json"] = json.dumps({"sources": len(sources), "passages": passage_count, "encodingReview": encoding_review,
                                          "extraction": dict(sorted(counts.items()))}, indent=2, sort_keys=True) + "\n"
     print(f"Indexed {len(sources)} sources, {passage_count} ranges: {dict(counts)}", file=sys.stderr)
     return files
@@ -1045,7 +1058,7 @@ def search(root, query, source_id, limit):
         blocks, _, _ = load_source(root, source)
         labels = rubric_block_labels(source["id"], blocks)
         for canonical in passages(source, blocks):
-            row = navigation_row(canonical, labels)
+            row = readable_row(navigation_row(canonical, labels), blocks)
             segment = blocks[row["firstBlock"] - 1:row["lastBlock"]]
             text = " ".join(block.text for block in segment)
             if all(term in (row["article"] + " " + row["paragraph"] + " " + text).casefold() for term in terms):
@@ -1076,7 +1089,7 @@ def render_passages(root, source_id, passage_ids):
         labels = rubric_block_labels(source_id, blocks)
         for canonical in passages(source, blocks):
             if canonical["id"] in wanted:
-                row = navigation_row(canonical, labels)
+                row = readable_row(navigation_row(canonical, labels), blocks)
                 lines = [jsonline(row)]
                 lines.extend(f"{block.where}: {block.text}"
                              for block in blocks[row["firstBlock"] - 1:row["lastBlock"]])

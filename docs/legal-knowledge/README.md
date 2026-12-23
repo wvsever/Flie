@@ -52,6 +52,17 @@ Version dates (`versionStart`, `versionEnd`) come from the publisher: Codex JSON
 
 HTML locators use original file line and extraction-block number; PDF locators use physical page and Poppler layout lines, not printed page numbers. Codex JSON uses the exact article-version object's JSON path and recorded version metadata. Plain text uses original lines; DOCX uses physical document.xml paragraph ordinals. Unnumbered ranges are navigation aids, not fabricated legal paragraphs. Multi-column PDFs, OCR, embedded images, separately linked annexes, quoted amending provisions, headings and repeated article numbers require human review. Extraction may include navigation or historical passages and cannot establish completeness or current applicability. An empty search does not prove a provision is absent.
 
+### HTML text encoding
+
+Archived HTML is decoded with its declared encoding. The index was first built by reading every file as UTF-8, which turned `é` or `§` in ISO-8859-1 texts into `�` (U+FFFD). Reading them correctly could start new paragraph ranges and so change passage IDs that evidence and review histories cite. So text is corrected, while ranges, IDs and the committed rows stay as they were:
+
+- Search, passage retrieval, structured export, review bundles and dependency evidence show the corrected text.
+- A paragraph sign the first extraction lost still gives no paragraph label of its own; read the passage text.
+- A quotation recorded with `�` stays valid if it matches the first extraction exactly. Quote the corrected text in new evidence.
+- `encodingReview` in `sources.jsonl`, and a note on the source page, mark archives that cannot be read with certainty: the copy itself already holds `�`, or the file declares no usable encoding. Their text keeps the first extraction and dependency scanning refuses them. Lost characters come back only with a new archived copy.
+
+`python3 scripts/legal-index.py --audit-html-encodings` lists the state of every HTML source without printing legal text.
+
 Topic links are based on literal source-ID mentions only, not inferred relationships. Legal amendments, repeals and dependencies must be recorded with verified evidence in [the regulatory register](../regulations-details.md); the index does not infer them.
 
 ## Maintenance

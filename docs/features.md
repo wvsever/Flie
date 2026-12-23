@@ -82,3 +82,4 @@ Planned capabilities unless marked declined. Where work has started, the details
 | [FEAT-26ff22a2-f655-4601-abcb-674cf45d367d](feature-details.md#feat-26ff22a2-f655-4601-abcb-674cf45d367d) | Vehicle papers: inspection certificate and transport authorisation end dates |
 | [FEAT-a077c9a2-1fe7-4d05-85a6-45110d95c6f2](feature-details.md#feat-a077c9a2-1fe7-4d05-85a6-45110d95c6f2) | An inspector's notice about a subcontractor's unpaid wages |
 | [FEAT-069c851d-b93e-450f-a003-2fb1e8286f8c](feature-details.md#feat-069c851d-b93e-450f-a003-2fb1e8286f8c) | Cold and heat days as a foreman's checklist |
+| [FEAT-e69fc96f-3361-4321-a980-338b9eec8ac7](feature-details.md#feat-e69fc96f-3361-4321-a980-338b9eec8ac7) | Obligation inventory and coverage matrix |
