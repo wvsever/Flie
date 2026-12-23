@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-fd98c6f4-51f8-4cf1-b74c-1eeb6c2b70fa",
+  "kind": "reference",
+  "title": "Soil Decree art. 25, § 1 (version from 1 January 2015): for historical soil contamination, liability for the costs made under the decree for the descriptive soil investigation, the water-bed investigation, the remediation and the other measures of chapter VI, and for damage caused by them, is determined by the liability rules that applied before 29 October 1995",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-13bb05c1-4dc9-4261-abea-04c747b06c05"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-cd3d670d7d2b5fc04d11d1c0",
+      "versionId": "1248591",
+      "versionStart": "2015-01-01",
+      "versionEnd": "",
+      "quote": "§ 1. De aansprakelijkheid voor de kosten die overeenkomstig dit decreet gemaakt worden voor het beschrijvend bodemonderzoek, het waterbodemonderzoek, de bodemsanering en de andere maatregelen, vermeld in hoofdstuk VI, evenals voor de schade die door deze activiteiten of maatregelen veroorzaakt wordt, wordt bij historische bodemverontreiniging vastgesteld overeenkomstig de aansprakelijkheidsregels die van toepassing waren voor 29 oktober 1995."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-91b257234afbfd0f06fd8b1a",
+      "versionId": "1505113",
+      "versionStart": "2024-06-22",
+      "versionEnd": "",
+      "quote": "7° historische bodemverontreiniging : bodemverontreiniging die tot stand gekomen is voor 29 oktober 1995;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-bcb362d4612071d6ae150623",
+      "versionId": "1248593",
+      "versionStart": "2015-01-01",
+      "versionEnd": "2999-12-31",
+      "quote": "zijn op de gemengde bodemverontreiniging uitsluitend de bepalingen die gelden voor historische bodemverontreiniging, van toepassing."
+    }
+  ],
+  "actor": {
+    "text": "Whoever is liable under the older rules, for example a construction company whose former yard or works caused the contamination; the article names no person.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Its liability for the costs and damage is determined by the liability rules that applied before 29 October 1995, not by the rule for new contamination in art. 16.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The contamination is historical: it arose before 29 October 1995.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Mixed contamination follows the provisions for historical contamination if, on the split made under art. 27, the part from before 29 October 1995 is larger than or equal to the later part.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The dividing date is 29 October 1995: the date on which the contamination arose decides, not the date on which the costs are made.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Version dates are publisher metadata (Codex Vlaanderen), not verified legal applicability. Art. 25 is quoted in Codex version 1248591 (from 1 January 2015), without an end date and without an archived future version; earlier versions are not archived. The authentic Belgian Official Gazette text and any amendment after the archive date were not read.",
+    "What the rules from before 29 October 1995 say (who is liable, whether fault is needed, limitation periods) is not in the archived text and is unknown here. This record therefore supports no conclusion that a given company is or is not liable.",
+    "That art. 16 does not apply to historical contamination follows from art. 25 giving its own rule for it; art. 16 itself does not state its time limit.",
+    "Cost liability is separate from the duty to investigate or remediate after a summons by OVAM (arts. 22 and 23). The cap for a mere owner or keeper is held in lk-b935c1f8-2ae2-4188-924a-8a8362fdb714.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice, no executable rule, eligibility determination or government submission."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502",
+      "evidenceIds": ["e3"],
+      "note": "Art. 27, § 2 decides whether mixed contamination follows the regime for historical contamination."
+    }
+  ],
+  "review": null
+}
