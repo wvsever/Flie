@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1383. Passage ranges: 168435.
+Sources: 1384. Passage ranges: 168630.
 
 ## Extraction status
 
-- EXTRACTED: 1352
+- EXTRACTED: 1353
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -505,6 +505,7 @@ Sources: 1383. Passage ranges: 168435.
 | [Act of 1 December 2016 amending the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2016206136](sources/be-2016206136-gazette-article.md) | VERIFIED | EXTRACTED | 8 |
 | [Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUMAC 2017011332](sources/be-2017011332-gazette-article.md) | VERIFIED | EXTRACTED | 42 |
 | [Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficiency and environmentally friendly energy production, NUMAC 2023047706](sources/be-2023047706-gazette-article.md) | VERIFIED | EXTRACTED | 56 |
+| [Royal decree of 3 October 2024 amending Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2024009613, original Dutch Gazette page: arts. 1 to 62 without the annex (new chapter 7.1 of Book 1)](sources/be-2024009613-gazette-article.md) | VERIFIED | EXTRACTED | 195 |
 | [The Belgian act transposing Directive (EU) 2024/2853 on liability for defective products (transposition deadline 9 December 2026), presumably amending Civil Code Book 6, arts. 6.41 to 6.53](sources/belgian-product-liability-transposition-2024-2853.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text](sources/breyne-act-1971.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 21 October 1971 implementing the Breyne Act of 9 July 1971, consolidated](sources/breyne-royal-decree-1971.md) | VERIFIED | EXTRACTED | 15 |

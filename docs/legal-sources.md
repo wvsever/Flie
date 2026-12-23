@@ -3078,3 +3078,11 @@ Original acquisition: [Actions run 51328889847](https://github.com/wvsever/Flie/
 |---|---|---|---|---|---|---|
 | `electrical-installations-book-3-2025-nl` | [AREI/RGIE Book 3, installations for transmission and distribution of electrical energy, FOD Economie publication version 05 of 28 October 2024 (Dutch; text before the royal decree of 20 July 2026 changed chapter 7.1 from 1 October 2026)](https://economie.fgov.be/sites/default/files/Files/Publications/files/AREI-Bijlage-Boek-3-installaties-voor-transmissie-en-distributie-van-elektrische-energie-2025.pdf) | browser | LEGISLATION | VERIFIED | 5731809 | `5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9` |
 | `brugel-electricity-technical-regulation-2026-nl` | [Brussels electricity distribution technical regulation, coordinated version at 1 April 2026 with the changes of Brugel decisions 305 and 380 marked, published by Brugel, Dutch](https://brugel.brussels/publication/document/notype/2026/nl/Technisch-reglement-elektriciteitsdistributienet-2026.pdf) | browser | LEGISLATION | VERIFIED | 1974381 | `ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89` |
+
+## Reviewed acquisition batch 2026-12-23 (run 51328889847)
+
+Original acquisition: [Actions run 51328889847](https://github.com/wvsever/Flie/actions/runs/51328889847). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2024009613-gazette-article` | [Royal decree of 3 October 2024 amending Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2024009613, original Dutch Gazette page: arts. 1 to 62 without the annex (new chapter 7.1 of Book 1)](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-10-28&numac=2024009613) | browser | LEGISLATION | VERIFIED | 100051 | `7699547b0aa2c5827b4d189782357e5f6ad1819977ff93ab6f937ac792cb5770` |

@@ -13101,6 +13101,17 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: 'ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89',
   },
+  {
+    id: 'be-2024009613-gazette-article',
+    title:
+      'Royal decree of 3 October 2024 amending Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2024009613, original Dutch Gazette page: arts. 1 to 62 without the annex (new chapter 7.1 of Book 1)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-10-28&numac=2024009613',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7699547b0aa2c5827b4d189782357e5f6ad1819977ff93ab6f937ac792cb5770',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
