@@ -1,0 +1,686 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-830bdb0739361f105a736660",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-rv4"
+  },
+  "baseCommit": "0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+  "startedAt": "2026-12-23T11:17:59Z",
+  "completedAt": "2026-12-23T11:27:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    }
+  ],
+  "assigned": [
+    "lk-86ca88fa-c347-48c8-9d8e-9efafcf48ae4",
+    "lk-87dc80a0-2248-48ad-87cc-469673e90c21",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000007",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000008",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000009",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000010",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000011",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000012",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000013",
+    "lk-f2e095d4-8a61-4721-8c12-78bbf69e9a80"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-86ca88fa-c347-48c8-9d8e-9efafcf48ae4",
+      "inputSha256": "a9fe335a3cf7baac73e9e785b0e7ce49a10d294fce75b0545f3316e74abfa632",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The row shows the asterisks, but their meaning (minimum classification for the three Acute Tox. 4 entries, displaced by data giving a more severe category or by the Annex VII translation table) is stated in Annex VI section 1.2.1, which is not cited.",
+          "proposedCorrection": "Add evidence from Annex VI, 1.2.1 and state that only the three Acute Tox. 4 classifications carry the asterisk.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-055cdb1a735521cd9f4ec5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal texts of the amending acts behind this Annex VI entry are not in the archive; only the consolidated Dutch text of 1 July 2026 was read, so later amendments are unverified."
+      ],
+      "notes": "Row, codes and CAS/EC numbers checked against the archived table. Excluded scenario: a mixture containing turpentine is not classified by this row alone.",
+      "attestation": {
+        "propositionSha256": "a9fe335a3cf7baac73e9e785b0e7ce49a10d294fce75b0545f3316e74abfa632",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-87dc80a0-2248-48ad-87cc-469673e90c21",
+      "inputSha256": "4cf261a8b7a448b0b0447ad3b2481f54e3f456e8b585cd872310adf100119647",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "Article 4(3), second and third subparagraphs, is the rule that makes form-specific entries apply only to the stated form and leaves other forms to Title II; it is not cited. Particles of 1 nm or less fall under none of the three entries.",
+          "proposedCorrection": "Optionally cite Article 4(3).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28fe0b25061c460bb1f0c89f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal texts of the amending acts behind this Annex VI entry are not in the archive; only the consolidated Dutch text of 1 July 2026 was read, so later amendments are unverified."
+      ],
+      "notes": "All three rows, diameter boundaries (>= 1 mm; > 100 nm and < 1 mm; > 1 nm and <= 100 nm) and M-factors checked.",
+      "attestation": {
+        "propositionSha256": "4cf261a8b7a448b0b0447ad3b2481f54e3f456e8b585cd872310adf100119647",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000007",
+      "inputSha256": "109bce7ae07691bdedade534c3aa15d677b028519819cf33312c2b0fb570a450",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Annex I is also the basis for standardisation requests and European assessment documents; the action mentions only essential characteristics and technical specifications.",
+          "proposedCorrection": "Optionally add standardisation requests and European assessment documents.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45f6d318cd3215a1fb6ad379",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f4915929a6efd1c6d18036",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d280928a2a8c580ab0ff56da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Both sentences of the Annex I introduction are read as quoted; Article 3(7) confirms the link to essential characteristics.",
+      "attestation": {
+        "propositionSha256": "109bce7ae07691bdedade534c3aa15d677b028519819cf33312c2b0fb570a450",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000008",
+      "inputSha256": "1c5a018cbba02050d64e27de3eca06d3d59ee1209cef593a4089a653362e6b46",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Point 2.1(a) requires the potential risks posed by the product itself and by every reasonably foreseeable misuse. The action keeps only 'foreseeable misuse risks', so the product's own risks are lost from the required content.",
+          "proposedCorrection": "Write 'the potential risks posed by the product and by any reasonably foreseeable misuse of it'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "Point 2.1 covers transport, installation, de-installation, maintenance, dismantling and demolition; the title names only installation and maintenance and the action does not mention the other phases.",
+          "proposedCorrection": "Name all phases of the point 2.1 heading and quote that heading.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "explanation": "The condition refers to Article 22 and technical specifications, but the evidence attached to it is Annex IV content only.",
+          "proposedCorrection": "Cite Article 9(1) (products covered by a harmonised technical specification or European technical assessment) and Article 22(6).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The cited Annex IV text lists content only and names no actor. The manufacturer's duty follows from Article 22(6) (product accompanied by the Annex IV information when made available) and Article 9(1); neither is cited. The importer must also ensure the information accompanies the product (Article 24(3)).",
+          "proposedCorrection": "Cite Article 9(1) and Article 22(6) for the actor and duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4165880951fa00a7df63522f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-896480c431fec6334b315ba4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5236589dc87ccf647c690b31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95fbf393b2ba41d0552d96a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Product-family implementing acts under Article 5(8) or 6(1) (they set the family-specific application date under Article 95(9)) are not in the archive; no family's application date was verified."
+      ]
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000009",
+      "inputSha256": "5957fc948979a49e2c77c4554abe938c98682af447adfc0a1c51ca5580c763ec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "In point 2.3(b) inspections and maintenance are those required for safety and durability reasons, and 'where necessary' qualifies only the wear parts and their replacement criteria. The action drops the safety and durability ground and attaches 'where needed to preserve product performance' to the whole list; performance appears only in the heading, which is not quoted.",
+          "proposedCorrection": "State: type and frequency of inspections and maintenance required for safety and durability reasons and, where necessary, the parts subject to wear and their replacement criteria.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The title presents the record as point 2.3, but item 2.3(c), information on what to do in case of product defects or accidents, is missing and not flagged as omitted.",
+          "proposedCorrection": "Add 2.3(c) with its quote, or limit the title to 2.3(a-b) and state the omission.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The cited Annex IV text lists content only and names no actor. The manufacturer's duty follows from Article 22(6) (product accompanied by the Annex IV information when made available) and Article 9(1); neither is cited. The importer must also ensure the information accompanies the product (Article 24(3)).",
+          "proposedCorrection": "Cite Article 9(1) and Article 22(6) for the actor and duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5236589dc87ccf647c690b31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4165880951fa00a7df63522f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0feb32dcce5dee00c22c0c53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95fbf393b2ba41d0552d96a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Product-family implementing acts under Article 5(8) or 6(1) (they set the family-specific application date under Article 95(9)) are not in the archive; no family's application date was verified."
+      ]
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000010",
+      "inputSha256": "056f73e7c6fb92e560d1a5533478f82ca9a0457bd7d7956f97701a30257d81d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The cited Annex IV text lists content only and names no actor. The manufacturer's duty follows from Article 22(6) (product accompanied by the Annex IV information when made available) and Article 9(1); neither is cited. The importer must also ensure the information accompanies the product (Article 24(3)).",
+          "proposedCorrection": "Cite Article 9(1) and Article 22(6) for the actor and duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5236589dc87ccf647c690b31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4165880951fa00a7df63522f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0feb32dcce5dee00c22c0c53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95fbf393b2ba41d0552d96a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Product-family implementing acts under Article 5(8) or 6(1) (they set the family-specific application date under Article 95(9)) are not in the archive; no family's application date was verified."
+      ],
+      "notes": "All three items of point 2.4 are covered; 'indien passend' correctly qualifies only the personal protective equipment.",
+      "attestation": {
+        "propositionSha256": "056f73e7c6fb92e560d1a5533478f82ca9a0457bd7d7956f97701a30257d81d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000011",
+      "inputSha256": "a45cad08c2d1e3bc05a58cc7fb44e99b3b2010410b733a3bfc39bae9d9fac591",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e3"
+          ],
+          "explanation": "'Declared intended use' merges two separately defined terms: 'beoogd gebruik' (Article 3(21), use set by the technical specification or assessment document) and 'aangegeven gebruik' (Article 3(22), use declared by the manufacturer). Annex V 1(c) uses the second.",
+          "proposedCorrection": "Write 'declared use' only.",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-67b3e099e26d77b4116ab1d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0feb32dcce5dee00c22c0c53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e49c2beab3277d1fbf4abb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f6ff00a4480a3f58230b268",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-040198ac32462e24fce4bb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Product-family implementing acts under Article 5(8) or 6(1) (they set the family-specific application date under Article 95(9)) are not in the archive; no family's application date was verified."
+      ],
+      "notes": "Actor supported by Articles 13(1) and 15(1), read as context.",
+      "attestation": {
+        "propositionSha256": "a45cad08c2d1e3bc05a58cc7fb44e99b3b2010410b733a3bfc39bae9d9fac591",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000012",
+      "inputSha256": "a0629c0b7a59ed8bc9a487d5c80a3a00ff8b4f19b82ef9169cd3f28e918452f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "explanation": "The title names components and prior installation only; the record also covers service life and variants.",
+          "proposedCorrection": "Optionally broaden the title.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6e49c2beab3277d1fbf4abb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67b3e099e26d77b4116ab1d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d2e9cdca2c5932b7eb654b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f6ff00a4480a3f58230b268",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Product-family implementing acts under Article 5(8) or 6(1) (they set the family-specific application date under Article 95(9)) are not in the archive; no family's application date was verified."
+      ],
+      "attestation": {
+        "propositionSha256": "a0629c0b7a59ed8bc9a487d5c80a3a00ff8b4f19b82ef9169cd3f28e918452f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000013",
+      "inputSha256": "97f748b6610ee1d4cf886b800a52de8d6db6e174d749d8779c6c61f468d4cfa9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e3"
+          ],
+          "explanation": "Article 15(6) separately requires the REACH Article 31 or 33 information to be supplied together with the declaration; the Annex V link does not by itself replace that rule.",
+          "proposedCorrection": "Optionally cross-refer to Article 15(6).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6e49c2beab3277d1fbf4abb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67b3e099e26d77b4116ab1d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d2e9cdca2c5932b7eb654b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f6ff00a4480a3f58230b268",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45c6a694aaa9c18704fec33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Product-family implementing acts under Article 5(8) or 6(1) (they set the family-specific application date under Article 95(9)) are not in the archive; no family's application date was verified."
+      ],
+      "notes": "Digital product passport exception read with Article 76(2)(a).",
+      "attestation": {
+        "propositionSha256": "97f748b6610ee1d4cf886b800a52de8d6db6e174d749d8779c6c61f468d4cfa9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f2e095d4-8a61-4721-8c12-78bbf69e9a80",
+      "inputSha256": "20fb7d540eb9caf09613ce31cb0f0585195f49eac9ed70bbafc628cbb173f7cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The action points to the concentration limits without stating them; the quote gives Skin Corr. 1A at 15 % or more and Skin Irrit. 2 / Eye Irrit. 2 from 5 % to below 15 %. Note B (percentage on the label, by weight unless stated otherwise) is explained in Annex VI 1.1.3.1, not cited.",
+          "proposedCorrection": "Optionally state the three specific concentration limits and cite Note B.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3af5d321870723d883f551c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal texts of the amending acts behind this Annex VI entry are not in the archive; only the consolidated Dutch text of 1 July 2026 was read, so later amendments are unverified."
+      ],
+      "attestation": {
+        "propositionSha256": "20fb7d540eb9caf09613ce31cb0f0585195f49eac9ed70bbafc628cbb173f7cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.7
+    }
+  ],
+  "notes": "CPR text read: Articles 1-4, 7-24 (24 in part), 75-77, 93-96 and Annexes I (opening), IV, V, VI of the archived Official Journal text. Economic-operator duties in Chapters I-III apply to a product family only from the date set through Article 95(9); no family was verified, so applicability is NOT_CHECKED. English wording was judged against the Dutch text."
+}
