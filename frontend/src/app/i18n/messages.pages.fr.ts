@@ -3653,6 +3653,70 @@ export const pagesFr: PageMessages = {
   'inventory.note': 'Remarque',
   'inventory.owner': 'Ticket et décision du projet',
   'inventory.back': 'Retour aux obligations',
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
+  'withholding.payments': 'Paiements enregistrés, avec le contrôle derrière chacun',
+  'payments.title': 'Paiements à des entreprises',
+  'payments.hint':
+    'Enregistrez à la main ce que votre entreprise a payé à une autre. Chaque paiement garde le contrôle de retenue qui comptait ce jour-là : le dernier fait ce jour ou avant.',
+  'payments.never':
+    'Flie n’effectue ni ne bloque aucun paiement et ne dit jamais qu’un paiement est autorisé. Cette page ne calcule aucun montant à retenir. Un paiement à un indépendant est une donnée personnelle : n’enregistrez que ce dont votre entreprise a besoin.',
+  'payments.record': 'Enregistrer un paiement',
+  'payments.recordFor': 'Paiements à {name}',
+  'payments.correctTitle': 'Corriger un paiement',
+  'payments.company': 'Entreprise que vous avez payée',
+  'payments.amount': 'Montant payé (€)',
+  'payments.amountHint':
+    'Ce que cette entreprise a reçu, sans les montants retenus. Par exemple 1250,50.',
+  'payments.zeroHint': 'Indiquez 0 si ce paiement n’a pas eu lieu.',
+  'payments.invoice': 'Référence de la facture (facultatif)',
+  'payments.save': 'Enregistrer le paiement',
+  'payments.cancel': 'Annuler la correction',
+  'payments.saved': 'Paiement enregistré.',
+  'payments.badAmount': 'Indiquez un montant supérieur à 0.',
+  'payments.future': 'Le jour du paiement ne peut pas être dans le futur.',
+  'payments.changed':
+    'Ce paiement a été modifié entre-temps. La liste montre ce qui est enregistré maintenant.',
+  'payments.listTitle': 'Paiements à {name}',
+  'payments.none': 'Aucun paiement enregistré pour cette entreprise.',
+  'payments.notMade': 'N’a pas eu lieu (corrigé)',
+  'payments.invoiceShown': 'Facture : {reference}',
+  'payments.attention': 'À vérifier',
+  'payments.check.none': 'Aucun contrôle de retenue n’était enregistré ce jour-là ou avant.',
+  'payments.check.stale':
+    'Ce jour-là, le dernier contrôle était plus ancien que la période choisie par votre entreprise.',
+  'payments.check.other-day': 'Le dernier contrôle datait d’un jour antérieur.',
+  'payments.check.obligation': 'Le dernier contrôle indiquait une obligation de retenue.',
+  'payments.check.unavailable': 'Lors du dernier contrôle, le service n’a pas répondu.',
+  'payments.check.same-day':
+    'Un contrôle ce jour-là n’indiquait pas d’obligation de retenue. C’est ce qui a été enregistré, pas une autorisation.',
+  'payments.recordedBy': 'Enregistré par {name}, {when}.',
+  'payments.keptUntil': 'Conservé jusqu’au {day}.',
+  'payments.earlier': 'Saisie précédente : {day}, {amount}, facture {reference}, par {name}.',
+  'payments.correct': 'Corriger',
+  'payments.correctNamed': 'Corriger le paiement du {day}, {amount}',
+  'payments.truncated':
+    'Seules les 2 000 dernières saisies sont affichées, et le fichier ne contient que celles-ci.',
+  'payments.download': 'Télécharger ces paiements (CSV)',
+  'payments.deleteTitle': 'Supprimer ces paiements plus tôt',
+  'payments.deleteHint':
+    'Flie supprime les paiements de lui-même après {years} ans. Si un indépendant demande l’effacement de ses données, vous pouvez supprimer maintenant tous ses paiements. Demandez d’abord à votre comptable ou conseiller si votre entreprise doit les conserver : Flie ne le sait pas. Les contrôles de retenue et les fichiers déjà téléchargés restent.',
+  'payments.delete': 'Supprimer tous les paiements à cette entreprise',
+  'payments.confirmDelete':
+    'Supprimer les {count} paiements à {name} ? C’est irréversible, et le lien entre chaque paiement et son contrôle est perdu.',
+  'payments.deleted': '{count} paiements supprimés.',
+  'choices.payments.title': 'Paiements à des entreprises : durée de conservation',
+  'choices.payments.question':
+    'Combien d’années votre entreprise conserve-t-elle les paiements qu’elle enregistre à la main sous Contrôles de retenue ?',
+  'choices.payments.law':
+    'Flie n’a pas établi de délai légal pour cette donnée. Les pièces comptables se conservent 7 ans, mais un paiement enregistré ici ne les remplace pas. Un paiement à un indépendant est une donnée personnelle : ne le conservez pas plus longtemps que nécessaire.',
+  'choices.payments.years': 'Conserver chaque paiement (années)',
+  'choices.payments.rule':
+    'Chaque paiement est conservé jusqu’au 31 décembre, {years} ans après l’année où il a eu lieu, puis supprimé par le nettoyage de nuit. Le contrôle de retenue derrière un paiement est conservé au moins aussi longtemps.',
+  'choices.payments.deletesNone':
+    'Avec {years} ans, le prochain nettoyage de nuit ne supprime aucun paiement.',
+  'choices.payments.deletes':
+    'Avec {years} ans, le nettoyage de nuit supprime les paiements faits avant le 1er janvier {year} : {count} actuellement, au plus 50 par nuit. L’enregistrement seul ne supprime rien.',
+  'choices.payments.link': 'Ouvrir les paiements',
   'signIn.microsoftHint':
     "Un compte Microsoft professionnel ou scolaire peut nécessiter l'accord de votre organisation. Si la connexion est refusée, utilisez Google ou un code par e-mail.",
   'invoiceExport.title': 'Factures d’une période',
@@ -3782,14 +3846,37 @@ export const pagesFr: PageMessages = {
   'invoices.correct': 'Corriger par une note de crédit',
   'invoices.print': 'Imprimer',
   'invoices.csv': 'Télécharger le CSV pour la comptabilité',
-  'invoices.adviceTitle': 'À vérifier avec votre comptable',
-  'invoices.advice.seller-vat-number': 'Votre numéro de TVA n’est pas renseigné.',
-  'invoices.advice.seller-address': 'Votre adresse n’est pas renseignée.',
-  'invoices.advice.customer-address': 'L’adresse du client est vide.',
+  'invoices.particulars.title': 'Ce que la facture doit mentionner',
+  'invoices.particulars.summary': 'Manquant : {missing}. À vérifier vous-même : {check}.',
+  'invoices.particulars.rest': 'Afficher le reste de la liste',
+  'invoices.particulars.missing': 'Manquant',
+  'invoices.particulars.check': 'À vérifier',
+  'invoices.particulars.present': 'Rempli',
+  'invoices.particulars.article': 'art. 5, § 1er, {number}',
+  'invoices.particulars.hint':
+    'D’après l’arrêté royal n° 1 sur la TVA, art. 5, tel que Flie le lit, sans vérification par un spécialiste. Les cas particuliers, comme un vendeur ou un client hors de Belgique, n’y figurent pas. Vous pouvez toujours émettre la facture, et une liste complète ne signifie pas qu’elle est valable. Demandez à votre comptable.',
+  'invoices.particular.number-and-date': 'Numéro et date d’émission',
+  'invoices.particular.number-on-issue': 'Numéro et date : Flie les remplit à l’émission',
+  'invoices.particular.seller': 'Votre nom et votre adresse',
+  'invoices.particular.seller-vat-number': 'Votre numéro de TVA',
+  'invoices.particular.customer': 'Le nom et l’adresse du client',
+  'invoices.particular.customer-vat-number': 'Le numéro de TVA du client, s’il en a un',
+  'invoices.particular.other-date':
+    'Le jour des travaux ou d’un acompte, s’il est connu et diffère de la date de la facture : indiquez-le dans la remarque',
+  'invoices.particular.description': 'Ce qui a été fourni et en quelle quantité',
+  'invoices.particular.amounts': 'Prix unitaires, montant par taux de TVA, taux et total de la TVA',
+  'invoices.particular.zero-rate':
+    'Une ligne à 0 % n’a pas de mention expliquant pourquoi aucune TVA n’est facturée. Ajoutez-la au code TVA',
+  'invoices.particular.zero-rate-wording':
+    'La mention pour les lignes à 0 % : « Btw verlegd » (en néerlandais) si le client doit la TVA, « Bijzondere vrijstellingsregeling van belasting » (en néerlandais) pour le régime des petites entreprises, ou le motif de l’exemption. Demandez la mention française à votre comptable',
+  'invoices.particular.earlier-documents':
+    'Le numéro de la ou des factures antérieures pour les mêmes travaux',
+  'invoices.particular.earlier-documents-unknown':
+    'Les factures antérieures pour les mêmes travaux, s’il y en a : Flie ne trouve que les états d’avancement antérieurs',
+  'invoices.particular.other-statements':
+    'Les mentions qu’exigent d’autres règles de TVA, par exemple pour le taux réduit de rénovation',
   'invoices.advice.no-due-date':
     'Il n’y a pas de délai de paiement, donc aucune échéance n’est imprimée.',
-  'invoices.advice.zero-rate-without-statement':
-    'Une ligne a un code TVA à 0 % sans mention à imprimer, comme la raison pour laquelle aucune TVA n’est facturée.',
   'invoices.creditNotes': 'Notes de crédit pour cette facture :',
   'invoices.lines': 'Lignes',
   'invoices.noLines': 'Pas encore de lignes.',

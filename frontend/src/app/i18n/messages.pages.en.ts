@@ -3552,6 +3552,69 @@ export const pagesEn = {
   'inventory.note': 'Note',
   'inventory.owner': 'Project ticket and decision',
   'inventory.back': 'Back to Obligations',
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
+  'withholding.payments': 'Payments you recorded, with the check behind each',
+  'payments.title': 'Payments to companies',
+  'payments.hint':
+    'Record what your company paid a company, by hand. Each payment keeps the withholding check that counted on that day: the latest one made on or before it.',
+  'payments.never':
+    'Flie makes and blocks no payment and never says one is cleared. This page computes no amount to withhold. A payment to a self-employed person is personal data: record only what your company needs.',
+  'payments.record': 'Record a payment',
+  'payments.recordFor': 'Payments to {name}',
+  'payments.correctTitle': 'Correct a payment',
+  'payments.company': 'Company you paid',
+  'payments.amount': 'Amount paid (€)',
+  'payments.amountHint':
+    'What this company received, without any amount you withheld. For example 1250.50.',
+  'payments.zeroHint': 'Enter 0 if this payment was not made.',
+  'payments.invoice': 'Invoice reference (optional)',
+  'payments.save': 'Save the payment',
+  'payments.cancel': 'Cancel the correction',
+  'payments.saved': 'Payment saved.',
+  'payments.badAmount': 'Enter an amount above 0.',
+  'payments.future': 'A payment day cannot be in the future.',
+  'payments.changed': 'This payment was changed meanwhile. The list shows what is stored now.',
+  'payments.listTitle': 'Payments to {name}',
+  'payments.none': 'No payments recorded for this company.',
+  'payments.notMade': 'Not made (corrected)',
+  'payments.invoiceShown': 'Invoice: {reference}',
+  'payments.attention': 'Check this',
+  'payments.check.none': 'No withholding check was recorded on or before this day.',
+  'payments.check.stale':
+    'The latest check was older than your company’s stale period on this day.',
+  'payments.check.other-day': 'The latest check was from an earlier day.',
+  'payments.check.obligation': 'The latest check reported an obligation to withhold.',
+  'payments.check.unavailable': 'At the latest check the service gave no answer.',
+  'payments.check.same-day':
+    'A check on this day reported no obligation to withhold. This is what was recorded, not a clearance.',
+  'payments.recordedBy': 'Recorded by {name}, {when}.',
+  'payments.keptUntil': 'Kept until {day}.',
+  'payments.earlier': 'Earlier entry: {day}, {amount}, invoice {reference}, by {name}.',
+  'payments.correct': 'Correct',
+  'payments.correctNamed': 'Correct the payment of {day}, {amount}',
+  'payments.truncated':
+    'Only the 2,000 latest entries are shown, and the download holds only those.',
+  'payments.download': 'Download these payments (CSV)',
+  'payments.deleteTitle': 'Delete these payments early',
+  'payments.deleteHint':
+    'Flie deletes payments by itself after {years} years. If a self-employed person asks for erasure, you can delete all their payments now. First check with your accountant or adviser whether your company must keep them: Flie does not know. Withholding checks and files already downloaded stay.',
+  'payments.delete': 'Delete all payments to this company',
+  'payments.confirmDelete':
+    'Delete all {count} payments to {name}? This cannot be undone, and the link between each payment and its check is lost.',
+  'payments.deleted': '{count} payments deleted.',
+  'choices.payments.title': 'Payments to companies: how long they are kept',
+  'choices.payments.question':
+    'How many years does your company keep the payments it records by hand under Withholding checks?',
+  'choices.payments.law':
+    'Flie has not established a legal period for this record. Bookkeeping documents are kept 7 years, but a payment recorded here does not replace them. A payment to a self-employed person is personal data: keep it no longer than your company needs.',
+  'choices.payments.years': 'Keep each payment (years)',
+  'choices.payments.rule':
+    'Each payment is kept until 31 December, {years} years after the year it was made, and deleted by the nightly cleanup after that. The withholding check behind a payment is kept at least as long.',
+  'choices.payments.deletesNone':
+    'With {years} years, the next nightly cleanup deletes no payments.',
+  'choices.payments.deletes':
+    'With {years} years, the nightly cleanup deletes payments made before 1 January {year}: {count} now, at most 50 a night. Saving deletes nothing by itself.',
+  'choices.payments.link': 'Open the payments',
   'signIn.microsoftHint':
     "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email.",
   'invoiceExport.title': 'Invoices for a period',
@@ -3676,13 +3739,37 @@ export const pagesEn = {
   'invoices.correct': 'Correct with a credit note',
   'invoices.print': 'Print',
   'invoices.csv': 'Download CSV for accounting',
-  'invoices.adviceTitle': 'Check with your accountant',
-  'invoices.advice.seller-vat-number': 'Your VAT number is not filled in.',
-  'invoices.advice.seller-address': 'Your address is not filled in.',
-  'invoices.advice.customer-address': 'The customer’s address is empty.',
+  'invoices.particulars.title': 'What the invoice must state',
+  'invoices.particulars.summary': 'Missing: {missing}. To check yourself: {check}.',
+  'invoices.particulars.rest': 'Show the rest of the list',
+  'invoices.particulars.missing': 'Missing',
+  'invoices.particulars.check': 'Check',
+  'invoices.particulars.present': 'Filled in',
+  'invoices.particulars.article': 'art. 5, § 1, {number}',
+  'invoices.particulars.hint':
+    'From royal decree no. 1 on VAT, art. 5, as read by Flie and not checked by a specialist. The list leaves out special cases, such as a seller or customer outside Belgium. You can always issue the invoice, and a complete list does not mean that it is valid. Ask your accountant.',
+  'invoices.particular.number-and-date': 'Number and date of issue',
+  'invoices.particular.number-on-issue': 'Number and date: Flie fills these in when you issue it',
+  'invoices.particular.seller': 'Your name and address',
+  'invoices.particular.seller-vat-number': 'Your VAT number',
+  'invoices.particular.customer': 'The customer’s name and address',
+  'invoices.particular.customer-vat-number': 'The customer’s VAT number, if the customer has one',
+  'invoices.particular.other-date':
+    'The day of the work or of an advance payment, if it is known and differs from the invoice date: put it in the note',
+  'invoices.particular.description': 'What was supplied and how much',
+  'invoices.particular.amounts':
+    'Unit prices, the amount per VAT rate, the rates and the total VAT',
+  'invoices.particular.zero-rate':
+    'A line at 0% has no statement that says why no VAT is charged. Add it to the tax code',
+  'invoices.particular.zero-rate-wording':
+    'The words for the 0% lines: “Btw verlegd” when the customer owes the VAT, “Bijzondere vrijstellingsregeling van belasting” for the small-business scheme, or the ground of the exemption',
+  'invoices.particular.earlier-documents':
+    'The number of the earlier invoice or invoices for the same work',
+  'invoices.particular.earlier-documents-unknown':
+    'Earlier invoices for the same work, if there are any: Flie finds only earlier progress claims',
+  'invoices.particular.other-statements':
+    'Statements that other VAT rules ask for, such as for the reduced rate for renovation',
   'invoices.advice.no-due-date': 'There is no payment term, so no due date is printed.',
-  'invoices.advice.zero-rate-without-statement':
-    'A line has a 0% tax code without a statement to print, such as the reason no tax is charged.',
   'invoices.creditNotes': 'Credit notes for this invoice:',
   'invoices.lines': 'Lines',
   'invoices.noLines': 'No lines yet.',

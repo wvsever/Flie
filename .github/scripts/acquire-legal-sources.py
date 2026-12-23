@@ -10,12 +10,16 @@ import http.client
 import json
 import pathlib
 import re
+import subprocess
 import sys
 import threading
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import legal_source_recopy
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "docs/legal-acquisition-2026-12-07.json"
@@ -217,6 +221,20 @@ def federal_batch_worker(output, hosts):
     return run
 
 
+def add_recopy_comparisons(results, output, registry=None):
+    """Compare each fresh copy of a damaged archived page; the archive itself is never touched."""
+    copies = [r for r in results if r["outcome"] == "DOWNLOADED_UNREVIEWED" and "recopyOf" in r]
+    if not copies:
+        return
+    if registry is None:
+        registry = json.loads(subprocess.check_output(["node", "scripts/legal-sources.ts", "manifest"], cwd=ROOT))
+    index = legal_source_recopy.load_index()
+    for result in copies:
+        result["recopyComparison"] = legal_source_recopy.compare_candidate(
+            ROOT, registry, result, (output / result["file"]).read_bytes(), index)
+        print(result["id"], "recopy", result["recopyComparison"]["status"])
+
+
 def main():
     output = pathlib.Path(sys.argv[1])
     output.mkdir(parents=True, exist_ok=True)
@@ -232,6 +250,7 @@ def main():
     hosts |= {h.removeprefix("www.") for h in hosts} | {"www." + h for h in hosts if not h.startswith("www.")}
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(federal_batch_worker(output, hosts), sources))
+    add_recopy_comparisons(results, output)
     for result in results:
         print(result["id"], result["outcome"], result.get("reason", ""))
     counts = {outcome: sum(r["outcome"] == outcome for r in results)

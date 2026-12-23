@@ -1916,6 +1916,13 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** with `CHECK_PORT_OFFSET=300` on a machine shared with three other checks, `npm run check` passed build, lint, type checks, format, repository checks, workload, the backup rehearsal and the demo walk, but stopped on 5-second timeouts in unrelated tests (`customer-privacy-api.test.ts`, `erasure-api.test.ts`, `today.spec.ts`). Run alone, step by step: backend 402 unit tests, 770 in workerd and 21 on Node.js passed; frontend 550 tests passed; the demo walk's 20 tests, the bootstrap and Node.js host rehearsals, the smoke test and the bundle check passed. The browser tests first failed 12 of 212 under that load: 11 timed out and passed alone, and the new dossier test looked for a form inside a closed disclosure. Fixed to open it, a full `npm run e2e` then passed all 212 on mobile and desktop in 4.0 min.
 - **Not proven:** CIaO's check digit, whose algorithm is not recorded; physical phones; a deployed installation; the owner's acceptance of the amendments.
 
+**Results: payments recorded by hand, 23 December 2026** — [ADR 0053 as built](adr/0053-advice-before-a-payment.md#as-built-23-december-2026), accepted by the owner; migration 0104. Local only, synthetic companies, checks and amounts.
+
+- **Server:** `counterparty-payments.test.ts` and `counterparty-payments-api.test.ts`: the check chosen by the server for the payment day, corrections and lost answers, future days and other refusals, supervisors and workers refused, what the audit holds, early deletion, the company's years, and a check kept while a payment names it.
+- **Screens:** `counterparty-payments.spec.ts`: the entry that counts, what the check says about the day, the CSV without members' names and with formulas neutralised, a repeated save under one id, a correction to *not made*, and deletion only after a confirmation. `company-choices.spec.ts` covers the new card.
+- **Browser:** `withholding-checks.spec.ts` on mobile and desktop: record, Axe, correct, download, delete, and refusals. The demo guide walk opens the page as Kevin Vermeulen in Dutch.
+- **Not proven:** physical phones, a deployed installation, a screen-reader user, and the legal position on keeping or erasing these records. Hosted CI is the authoritative result for the exact revision.
+
 **Results: advice before a payment, 6 December 2026** — [ADR 0053](adr/0053-advice-before-a-payment.md), accepted by the agent; no migration and no API change. Local only, synthetic companies and checks; nothing is stored, sent or read from any service. Linux container shared with three other agents' checks (4 cores), on top of `b8018b5`.
 
 - **Screens:** `payment-advice-rules.spec.ts`, 8 tests: calendar days and real dates; no check; a no-obligation check on the payment day stated as a fact; stale after the company's period (exactly the period is not stale) and *another day* within it; an obligation and an unavailable answer warned of whatever their age; a payment made earlier judged by the checks of that day with later ones counted; ties broken by moment then recording; the check's day read in Brussels time, not UTC. `payment-advice.spec.ts`, 5 tests: every counterparty offered by name, today by default and no advice before a company is chosen; stale and obligation for the facade company with no amount; the company chosen from the link, the latest check with its evidence and project, and the **Record a check** link with the number and name; no check, and an earlier payment day with a later check; no advice without a day. Only `GET /withholding-checks` is requested.
@@ -2538,4 +2545,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules:** `frontend/src/app/pages/site-coordination-plan-rules.spec.ts`: days, overlap, man-days, another site's shifts, the ranges read and the contractors counted.
 - **Screen:** `frontend/src/app/pages/site-coordination.spec.ts`: the figures go into the form, a typed first day stays and nothing is saved.
 - **Browser:** `tests/e2e/site-coordination.spec.ts`: counted and filled in on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-79d10605-3a1e-4def-93d1-18f79265b83a
+
+**What an invoice must state (BC38)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules and screen:** `frontend/src/app/pages/invoice-particulars.spec.ts`: missing particulars in the decree's order, a customer without a VAT number as a question, 0% lines with and without a statement, an issued invoice's own seller copy, and earlier documents.
+- **Browser:** `tests/e2e/invoices.spec.ts`: an empty seller address shows as missing and the invoice is still issued, on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.

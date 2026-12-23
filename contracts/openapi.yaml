@@ -6741,7 +6741,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
+        holds for paymentYears, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
         and economicNoticeAdvice; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -6763,6 +6763,13 @@ paths:
                 agencyAttendance: { type: string, enum: [rsz-service, flie] }
                 withholdingYears: { type: integer, minimum: 1, maximum: 30 }
                 withholdingEvidence: { type: string, enum: [optional, every-check] }
+                paymentYears:
+                  {
+                    type: integer,
+                    minimum: 1,
+                    maximum: 30,
+                    description: Years a payment recorded by hand is kept.,
+                  }
                 invoiceArchive: { type: boolean }
                 workerInvoiceFields: { type: boolean }
                 workerExpenseReceipts: { type: boolean }
@@ -8111,6 +8118,128 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /counterparty-payments:
+    get:
+      operationId: listCounterpartyPayments
+      summary: Payments to counterparties recorded by hand (BC3, ADR 0053 amendment; administrators).
+      description: >-
+        Always the companies with payments and the years payments are kept; with companyNumber, also that company's
+        entries, latest payment day first, at most 2000 (truncated says older ones were left out). The highest
+        revision of a payment counts. Flie pays nothing, blocks nothing and computes no amount to withhold.
+      parameters:
+        - {
+            name: companyNumber,
+            in: query,
+            required: false,
+            schema: { type: string, pattern: '^[01][0-9]{9}$' },
+          }
+      responses:
+        '200':
+          description: The companies and the asked company's entries.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CounterpartyPaymentListing' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: recordCounterpartyPayment
+      summary: Record a payment to a counterparty, or correct one (administrators). Entries are never changed.
+      description: >-
+        The browser chooses the id; the same id with the same entry answers 200 with the stored one, and an id reused
+        for another is 409 mutation-reused. paidOn is the company's day and may not be later than today. corrects
+        names the payment and the revision read; another correction in between is 409 stale-version, and the company
+        cannot change (422 companyNumber other-company). amountCents 0 is accepted only in a correction and says the
+        payment was not made. The server links the company's latest withholding check consulted on or before paidOn.
+        Audited with the revision only, never the company, amount or invoice.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, companyNumber, paidOn, amountCents]
+              properties:
+                id: { type: string, format: uuid }
+                companyNumber: { type: string, description: A Belgian company number as typed. }
+                paidOn: { type: string, format: date }
+                amountCents: { type: integer, minimum: 0, maximum: 10000000000 }
+                invoiceReference: { type: [string, 'null'], maxLength: 100 }
+                corrects:
+                  type: [object, 'null']
+                  required: [paymentId, revision]
+                  properties:
+                    paymentId: { type: string, format: uuid }
+                    revision: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CounterpartyPaymentAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CounterpartyPaymentAnswer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /counterparty-payment-deletions:
+    post:
+      operationId: deleteCounterpartyPayments
+      summary: Delete every recorded payment to one company before its period ends (administrators).
+      description: >-
+        For a person's erasure request. Removes all revisions with their audit events; withholding checks stay. Cannot
+        be undone. The deletion is audited with its counts and the member, without the company number. With nothing
+        left it answers zeros and records nothing, so repeating it is safe.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [companyNumber]
+              properties:
+                companyNumber: { type: string, description: A Belgian company number as typed. }
+      responses:
+        '200':
+          description: What was deleted.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [payments, entries]
+                properties:
+                  payments: { type: integer, minimum: 0 }
+                  entries: { type: integer, minimum: 0 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /counterparty-payment-retention:
+    get:
+      operationId: previewCounterpartyPaymentRetention
+      summary: How many recorded payments the nightly retention run would delete with each number of years kept (administrators). Advice for Company choices; nothing is written.
+      responses:
+        '200':
+          description: The company's day, the years chosen now, and one count per number of years from 1 to 30.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [today, years, deletable]
+                properties:
+                  today: { type: string, format: date }
+                  years: { type: integer, minimum: 1, maximum: 30 }
+                  deletable:
+                    type: array
+                    minItems: 30
+                    maxItems: 30
+                    items: { type: integer, minimum: 0 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:
@@ -9624,6 +9753,7 @@ components:
           agencyAttendance,
           withholdingYears,
           withholdingEvidence,
+          paymentYears,
           invoiceArchive,
           workerInvoiceFields,
           workerExpenseReceipts,
@@ -9650,6 +9780,13 @@ components:
           description: How agency and posted workers' official attendance is registered; advice only.
         withholdingYears: { type: integer, minimum: 1, maximum: 30 }
         withholdingEvidence: { type: string, enum: [optional, every-check] }
+        paymentYears:
+          {
+            type: integer,
+            minimum: 1,
+            maximum: 30,
+            description: Years a payment recorded by hand is kept.,
+          }
         invoiceArchive:
           type: boolean
           description: Whether Flie keeps the invoice files it stores as the company's archive (VAT Code art. 60).
@@ -9687,6 +9824,7 @@ components:
               subcontractorCounting,
               agencyAttendance,
               withholding,
+              payments,
               invoiceArchive,
               workerInvoiceFields,
               workerScreens,
@@ -9696,6 +9834,7 @@ components:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
             agencyAttendance: { $ref: '#/components/schemas/CompanyChoiceChange' }
             withholding: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            payments: { $ref: '#/components/schemas/CompanyChoiceChange' }
             invoiceArchive: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerInvoiceFields: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerScreens: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -11721,6 +11860,64 @@ components:
         attempts: { type: integer, minimum: 1 }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
+    CounterpartyPaymentEntry:
+      type: object
+      required:
+        [
+          id,
+          paymentId,
+          revision,
+          companyNumber,
+          paidOn,
+          amountCents,
+          invoiceReference,
+          check,
+          recordedBy,
+          recordedByName,
+          recordedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        paymentId: { type: string, format: uuid, description: The id of the first entry. }
+        revision: { type: integer, minimum: 1, description: The highest one counts. }
+        companyNumber: { type: string, pattern: '^[01][0-9]{9}$' }
+        paidOn: { type: string, format: date }
+        amountCents: { type: integer, minimum: 0, description: 0 when the payment was not made. }
+        invoiceReference: { type: [string, 'null'] }
+        check:
+          type: [object, 'null']
+          description: The latest check consulted on or before paidOn when this entry was recorded.
+          required: [id, checkedAt, outcome, evidenceReference]
+          properties:
+            id: { type: string, format: uuid }
+            checkedAt: { type: string, format: date-time }
+            outcome: { $ref: '#/components/schemas/WithholdingCheckOutcome' }
+            evidenceReference: { type: [string, 'null'] }
+        recordedBy: { type: string, format: uuid }
+        recordedByName: { type: string }
+        recordedAt: { type: string, format: date-time }
+    CounterpartyPaymentAnswer:
+      type: object
+      required: [entry, replayed]
+      properties:
+        entry: { $ref: '#/components/schemas/CounterpartyPaymentEntry' }
+        replayed: { type: boolean }
+    CounterpartyPaymentListing:
+      type: object
+      required: [companies, entries, truncated, years]
+      properties:
+        companies:
+          type: array
+          items:
+            type: object
+            required: [companyNumber, name, payments]
+            properties:
+              companyNumber: { type: string, pattern: '^[01][0-9]{9}$' }
+              name: { type: [string, 'null'] }
+              payments: { type: integer, minimum: 1 }
+        entries: { type: array, items: { $ref: '#/components/schemas/CounterpartyPaymentEntry' } }
+        truncated: { type: boolean }
+        years: { type: integer, minimum: 1, maximum: 30 }
     WithholdingCheckOutcome:
       type: string
       enum: [obligation, no-obligation, unavailable]

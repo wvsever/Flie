@@ -2422,6 +2422,59 @@ async function withholdingChecks(): Promise<{
 }
 
 /**
+ * Payments recorded by hand (BC3, ADR 0053 amendment): to the roofer today, resting on this
+ * morning's check, and eleven days ago with a typing mistake corrected, when the service had given
+ * no answer; to the facade company twenty days ago, after a check that reported an obligation.
+ * Invented amounts and invoice references; Flie pays nothing.
+ */
+async function counterpartyPayments(): Promise<{ payments: number; corrected: number }> {
+  const daysAgo = (days: number): string =>
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+      new Date(now - days * 86_400_000),
+    );
+  const pay = async (body: Record<string, unknown>): Promise<string> => {
+    const id = randomUUID();
+    await api('admin', 'POST', '/counterparty-payments', { id, ...body });
+    return id;
+  };
+  const roofer = { companyNumber: '0876543270' };
+  await pay({
+    ...roofer,
+    paidOn: daysAgo(0),
+    amountCents: 482_000,
+    invoiceReference: 'SYNTH-DAK-0002',
+  });
+  const mistyped = {
+    ...roofer,
+    paidOn: daysAgo(11),
+    amountCents: 3_150_000,
+    invoiceReference: 'SYNTH-DAK-0001',
+  };
+  const paymentId = await pay(mistyped);
+  await pay({ ...mistyped, amountCents: 315_000, corrects: { paymentId, revision: 1 } });
+  await pay({
+    companyNumber: '0203040596',
+    paidOn: daysAgo(20),
+    amountCents: 196_500,
+    invoiceReference: 'SYNTH-GEVEL-0001',
+  });
+  const { companies } = await api<{ companies: { payments: number }[] }>(
+    'admin',
+    'GET',
+    '/counterparty-payments',
+  );
+  const { entries } = await api<{ entries: { revision: number }[] }>(
+    'admin',
+    'GET',
+    '/counterparty-payments?companyNumber=0876543270',
+  );
+  return {
+    payments: companies.reduce((sum, company) => sum + company.payments, 0),
+    corrected: entries.filter((entry) => entry.revision > 1).length,
+  };
+}
+
+/**
  * The dossier (BC4, ADR 0031): the roofer's liability insurance ending soon and its accident
  * insurance ended, one roofer posted to Belgium with an A1 that ends next week and no Limosa
  * recorded, the other exempt on the adviser's word,
@@ -3578,6 +3631,7 @@ const DATE_COLUMNS = new Set([
   'trip_date',
   // Expense receipts (BC14): the day of the expense.
   'spent_on',
+  'paid_on',
   'first_date',
   'last_date',
   'day_date',
@@ -3841,6 +3895,7 @@ async function main(): Promise<void> {
     const lent = await lendingNote();
     const quoted = await quotation();
     const withholding = await withholdingChecks();
+    const paid = await counterpartyPayments();
     const choices = await companyChoices();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
     const checkRetention = await api<{ deletable: number[] }>(
@@ -4176,6 +4231,10 @@ async function main(): Promise<void> {
         'a declaration of works required above €30,000 and with two subcontractors',
         worksDeclarations.some((e) => e.reason === 'threshold-reached') &&
           worksDeclarations.some((e) => e.reason === 'several-subcontractors'),
+      ],
+      [
+        'three payments to counterparties recorded by hand, one corrected',
+        paid.payments === 3 && paid.corrected === 1,
       ],
       [
         'a company choice away from its default: evidence asked on every withholding check',
