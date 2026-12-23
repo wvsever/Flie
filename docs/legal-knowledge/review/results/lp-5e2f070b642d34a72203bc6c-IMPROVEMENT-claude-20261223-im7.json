@@ -1,0 +1,678 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5e2f070b642d34a72203bc6c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-im7"
+  },
+  "baseCommit": "17cd333691538bcebad1934853008c08c438099a",
+  "startedAt": "2026-12-23T12:28:06Z",
+  "completedAt": "2026-12-23T12:36:25Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c"
+    }
+  ],
+  "assigned": [
+    "lk-4fbf01be-8364-4297-993d-3db84b8afbc5",
+    "lk-515b130a-31dc-4b15-9b4b-2e8b8eae56db",
+    "lk-559fbc7d-6a80-42b9-9f31-c0d7914ed312",
+    "lk-57a67ef1-c183-4c55-89c1-585db4d61122",
+    "lk-5ddae7ad-3264-4a42-b0c7-3ece756c6d24",
+    "lk-68c2172c-d75c-45d2-8000-df758de35ff1",
+    "lk-6993e460-eb30-48f8-a323-9f198666c7f4",
+    "lk-72eadc8c-4ea3-422e-9e27-56a10b168c76",
+    "lk-754851ae-3e75-4af0-87c4-5c0cae936f48",
+    "lk-78b5b661-649e-4ff0-a0ba-2ee068a1ef71",
+    "lk-7ead6225-7e4d-4f14-8443-9165860f1e19"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4fbf01be-8364-4297-993d-3db84b8afbc5",
+      "inputSha256": "356fc32c2317677f59dd36b7e6c99daeef4a8236d0116f4ee4bb41364bad63f5",
+      "outputSha256": "3c07ca32695e1d27959e7ec04a71f1792704356bb6ce3efe0602273ccbcf0ddd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record gives the article 10.3.4 text of 15 April 2026 without its transitional rule. Article 30 of the amending decree of 3 April 2026 provides that project calls launched before the date of entry into force (15 April 2026, art. 32) stay under the rules that applied before that date. For a project selected under an older call the 60 to 90% range and the cost rules in this record do not apply on this basis.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a condition: the project call was launched on or after 15 April 2026; earlier calls follow the earlier rules (art. 30 of the decree of 3 April 2026). Quote art. 30 and art. 32 as evidence.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in articles 30 and 32 of the decree of 3 April 2026. The launch date of the call is now a condition, with both quotations.",
+          "resolutionEvidence": ["e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record says that the subsidy \"is 60-90% of accepted costs\". Its own first quotation says that the project call fixes the percentage, and article 10.3.6, second paragraph, 2° to 4°, makes the call set the percentage, the maximum amount and the eligible and non-eligible costs. The 60 and 90% figures are only the limits within which the call fixes the rate. An applicant cannot derive its rate or its ceiling from the record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State: the project call fixes the percentage, at least 60% and at most 90% of the total acceptable project costs, and also fixes the maximum amount and which costs are eligible. State the cap as 100% of the total and proven project costs for all public contributions together.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in article 10.3.4 § 1 and article 10.3.6, second paragraph, 2° to 4°. The call fixes the percentage between 60% and 90%, the maximum amount and the eligible costs; the 100% cap is a separate quantity.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719229bce3d96ed2b866c7e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e400b4feb485097dc06fd806",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Article 10.3.4 as it stood before 15 April 2026: not archived. Effect: the rate for older calls is UNKNOWN.",
+        "Individual project calls: not archived. Effect: the actual percentage and ceiling are UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-515b130a-31dc-4b15-9b4b-2e8b8eae56db",
+      "inputSha256": "e366dfa69ec8f05249991a4836594f949fffda867c0c0ee54d8ff4b24dff8a0f",
+      "outputSha256": "40540b94ebbf30a4e1ba80631e6d6280f685fd2a7641953890e585ce91dacb64",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record says that failure to meet the conditions \"triggers withdrawal\". Article 3.3.17, fourth paragraph, derogates from that: if only the condition of article 3.3.1, first paragraph, 3° (100,000 inhabitants or the minimum area) is no longer met, recognition continues for two years from the change, provided all other conditions of articles 3.3.1 and 3.3.2 are met and the service can show that it can meet the condition again within two years. The fifth paragraph then orders withdrawal only if the conditions are still not met after two years. The exceptions field is empty.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the two-year exception with both cumulative conditions and the withdrawal after its end, quoting the fourth and fifth paragraphs.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in article 3.3.17, fourth and fifth paragraphs. The two-year exception with both conditions and the withdrawal after its end are recorded and quoted.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 92 of the decree of 2 September 2022 keeps the earlier recognition rules in force until 1 January 2027 for services recognised before 1 January 2026 or with a cooperation agreement concluded before that date. Article 18 of the same decree added the two-year exception and changed the third paragraph only from 1 January 2026. The record presents the 2026 version without this transition.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the transition: until 1 January 2027, services recognised before 1 January 2026, or with an agreement concluded before that date, follow the provisions that applied at the time of recognition or of concluding the agreement. Quote art. 92.",
+          "evidenceIds": ["e1", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in articles 92 and 94 of the decree of 2 September 2022. The transitional rule is an exception; the earlier provisions are stated as UNKNOWN.",
+          "resolutionEvidence": ["e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3cf81165dfd58070517cc72a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-620bb173aa058ff33de25015",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83536a21a12f422287032a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5e203b990d0e081a1464465",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79938e31659d07874a2be796",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text of articles 3.3.1, 3.3.2 and 3.3.17 before 1 January 2026: only reconstructable in part from the amending articles. Effect: the exact conditions for older services until 1 January 2027 are UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-559fbc7d-6a80-42b9-9f31-c0d7914ed312",
+      "inputSha256": "727bddb661f9f796bcb1b8d4f68a4067a391d9c587a4cbeb6c3ab1c6219c2bbd",
+      "outputSha256": "ea37977574a79ece8c23a685f52aab2438f4a1e87c5b727c038bf2c7b50c45d1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two rules that stand in separate paragraphs of article 11.2.20 and can be amended separately. First paragraph: the minister, or the agency up to EUR 50,000, decides on the award within 120 days from the day after filing. Second paragraph: for an incomplete dossier the agency may ask for material within 60 days, sets a term, and the applicant who does not supply it in time is deemed refused. Actor, trigger and consequence differ.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into (a) award decision within 120 days with the agency delegation up to and including EUR 50,000, and (b) request for missing material within 60 days, supplementation term and deemed refusal. Keep the suspension of the 120 days as an exception on (a) that refers to (b).",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in article 11.2.20. Split into lk-e1d6f5cf-f686-45ae-8ee4-8749db063519 (award decision, delegation, suspension as an exception) and lk-78100c62-a61a-45d2-970a-4e9af96c4b2b (request for missing data, period and deemed refusal).",
+          "resolutionEvidence": ["p-dfd527d85eb22ef07f06cfcd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dfd527d85eb22ef07f06cfcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529aad8212086a9a778037f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-e1d6f5cf-f686-45ae-8ee4-8749db063519",
+        "lk-78100c62-a61a-45d2-970a-4e9af96c4b2b"
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 11 December 2020 (source of the 15 December 2020 version), including its transitional articles: not archived. Effect: whether applications filed before 15 December 2020 follow older rules is UNKNOWN; the current text itself was read in full."
+      ]
+    },
+    {
+      "propositionId": "lk-57a67ef1-c183-4c55-89c1-585db4d61122",
+      "inputSha256": "95c0554cc1b94712b0e44391548c5b96f9f9a4aaffa22f6384a1c5daa2fed489",
+      "outputSha256": "9ad634b90eb59db3f99133404a4b118c0cfc4eebf9b98f1a418eb8317e611362",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record lets the beneficiary request the funds committed for the relevant year without any exception. Article 11.4.12, first paragraph, derogates for the last phase of the multi-year agreement: only a 50% advance can be requested, and the balance follows after full control of the final dossier. The exceptions field is empty and no relation points to that rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the exception for the last phase (50% at most, balance after full control of the final dossier, art. 11.4.12) and link lk-f8560214-6252-4b42-903e-00f6af2ff878.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in article 11.4.12, first paragraph, quoted as e2 and e3 and recorded as an exception that names lk-f8560214-6252-4b42-903e-00f6af2ff878. The reference is in the text, not a typed relationship: the rule quotes the exception itself and none of the typed edges runs from a rule to its exception.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Only the title says that the rule belongs to the multi-year premium agreement. The operative text does not say so, nor that the money is the contribution of the Flemish Region for one phase and that, after the agency agrees, it is paid in full as an advance.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the condition \"under a multi-year premium agreement, for a given phase\" and state that the committed contribution for that phase is then paid in full as an advance.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The scope (a phase of a multi-year premium agreement), the regional contribution and its payment in full after agreement are stated.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31175e6dd360ca70838c5888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efb5f03a4245bd41c8ed551e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 11 December 2020 (source of the 15 December 2020 version), including its transitional articles: not archived. Effect: whether applications filed before 15 December 2020 follow older rules is UNKNOWN; the current text itself was read in full."
+      ]
+    },
+    {
+      "propositionId": "lk-5ddae7ad-3264-4a42-b0c7-3ece756c6d24",
+      "inputSha256": "a0dee3f2731e4b021a6fa9b19282a55a41359c0d073653059aafc50c7991bb56",
+      "outputSha256": "c71288997a9cd04affd6e7f087f952994d39117a70bd44ea3ad6bd57a61aecfb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The deadline of 15 January is the version of article 10.1.2 in force from 1 January 2026. Article 46 of the decree of 2 September 2022 replaced the earlier window \"from 1 January to 1 July at the latest\". Article 92 of that decree keeps the earlier subsidy rules in force until 1 January 2027 for services recognised before 1 January 2026 or with an agreement concluded before that date. For those services the record gives the wrong deadline for 2026.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the transition of art. 92 and limit the 15 January deadline to services outside it until 1 January 2027. Quote arts. 46 and 92 of the decree of 2 September 2022.",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in articles 46, 92 and 94 of the decree of 2 September 2022. The transitional rule is an exception, and the replaced window is recorded in timing.",
+          "resolutionEvidence": ["e6", "e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Subsidy applicant\" is too wide: only a recognised intermunicipal heritage service can be subsidised (arts. 10.1.1 and 10.1.3), and it may apply together with its application for recognition (art. 10.1.4). The record also omits that the application is made in writing to the agency, and does not define the policy cycle: six years, starting in the second year after the local elections (art. 2, 13°), without which the first and fourth years cannot be found.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the recognised service, or one applying for recognition at the same time, as actor; add \"in writing to the agency\" and the definition of art. 2, 13°.",
+          "evidenceIds": ["e2"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor limited to a recognised service or a simultaneous applicant for recognition; written filing with the agency and the definition of article 2, 13° added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-256275836e4157226e8ebedd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cf81165dfd58070517cc72a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46f7820c57c054bd45230458",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a9477eef7b5422f448b026e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b3be53b74f1a53eb1f6a6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0e66d658ac1d467a329734f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0312a5e83c656965f9bcf6df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the version cited: not archived; the Codex consolidation was read instead."
+      ]
+    },
+    {
+      "propositionId": "lk-68c2172c-d75c-45d2-8000-df758de35ff1",
+      "inputSha256": "11b8d50c7dc9b4c9c452e289d01966b2c57ed047e7277fa88e3361d2068bb1b9",
+      "outputSha256": "f8455a1690e4fe060be63810071c4fe75ceb91c6d4866a5c732937f433c1eb71",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record says that the balance follows after the annual supervision on the basis of substantiated costs. Article 10.1.40, last paragraph, provides that the balance is not paid, or only in part, if the supervision finds serious shortcomings. This is a separate ground from unsubstantiated costs. The exceptions field is empty.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the exception: no balance, or only part of it, if the annual supervision finds serious shortcomings (art. 10.1.40, last paragraph), with a quotation.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in article 10.1.40, last paragraph, quoted as e4 and recorded as an exception.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor is the subsidised municipality, but the action is a payment. The municipality receives it; the text uses the passive and names no payer.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the municipality as beneficiary and describe the payment as made to it, without inventing a payer. Say that 80% is taken of the yearly subsidy amount.",
+          "evidenceIds": ["e2"],
+          "rootCause": "OTHER",
+          "resolutionNote": "The municipality is described as the recipient; the text names no paying authority, so none is given. The 80% is taken of the yearly subsidy amount.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d4e1708303a07c48419d413",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a22c9fe35168d6061fd595d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78bc76eedd9c834497c1448d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the version cited: not archived; the Codex consolidation was read instead."
+      ]
+    },
+    {
+      "propositionId": "lk-6993e460-eb30-48f8-a323-9f198666c7f4",
+      "inputSha256": "c86e8b06cf990ce089132ee7562d61dded72e45a9bf25feb2681d2abde94a5f8",
+      "outputSha256": "fd8eab5d23ae099856d810e4b23efa3e32c17aaf4b58c70a63a1770826d6acb3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "\"Before the award\" leaves out the legal definition that fixes the moment. Article 2, 25° defines \"toekenning\" as the official notification to the premium beneficiary of the ministerial decision that sets the amount of the premium via call. A start after the minister has decided but before that notification is therefore too early and costs the premium. The record does not say this.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State: works or services may start only after the official notification to the premium beneficiary of the ministerial decision that fixes the amount (art. 2, 25°); an earlier start loses the premium. Quote art. 2, 25°.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in article 2, 25°. The definition is quoted, and the earliest start is tied to the official notification.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2177b6017a1ad215767bc56c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfd527d85eb22ef07f06cfcd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 2 July 2021 on the 2021 recovery calls, which derogates from parts of the 2014 decree: not archived. Effect: whether its calls allowed an earlier start is UNKNOWN.",
+        "Flemish Government decree of 11 December 2020 (source of the 15 December 2020 version), including its transitional articles: not archived. Effect: whether applications filed before 15 December 2020 follow older rules is UNKNOWN; the current text itself was read in full."
+      ]
+    },
+    {
+      "propositionId": "lk-72eadc8c-4ea3-422e-9e27-56a10b168c76",
+      "inputSha256": "2912642c1f07e9fe48c4d42965ec1726906dd258c2535f1c97c42c0a4f60d6f6",
+      "outputSha256": "42ae5644d0b10b4d9cd92b91de95a137be61a7a48919a4d27767dbc54f3aec9f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing/1/text",
+          "explanation": "For the route after an adverse notification the record says that work needs an authorisation under articles 6.3.2 to 6.3.11, deemed approval included, but not that a granted authorisation cannot be used at once. Within that same range, article 6.3.7 orders the applicant to post the grant for ten days or to inform the interested parties, and article 6.3.8 lets the applicant use the authorisation only if no notice of a suspensive administrative appeal was received within thirty days from the day after posting or after the last party received the notice. The record is about when work may start, so a reader would start too early.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the second timing item: after an express or deemed authorisation, work may start only if, within thirty days from the day after posting or after receipt by the last interested party, the applicant was not told of a suspensive administrative appeal (art. 6.3.8). Quote art. 6.3.8 and link lk-296adfe5-9744-4dbf-a4ac-9b82e7d897bd.",
+          "evidenceIds": ["e3", "e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in articles 6.3.7 and 6.3.8. A timing item with the thirty-day term was added, with a DEPENDS_ON link to lk-296adfe5-9744-4dbf-a4ac-9b82e7d897bd.",
+          "resolutionEvidence": ["e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22bf7b174dcee510fb97a0a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366c27092409ec55fde17112",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0cdeb3df3fe6aa0e2e4f79a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b31cb4cab469d51deb5f5793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4e7c7b945e986d367a33cf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3352869d63c2d2c14d08e2f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the version cited: not archived; the Codex consolidation was read instead."
+      ]
+    },
+    {
+      "propositionId": "lk-754851ae-3e75-4af0-87c4-5c0cae936f48",
+      "inputSha256": "41b4d3d89f007717a46d7ee8825d1057b45a41554694cd58ad28e724e27f03ff",
+      "outputSha256": "71a6dae9dce55bfc2e75921383b2ea1085da96376ca78c17c821c8a07842de86",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two duties of article 11.3.10 with different actors and triggers. First paragraph: the agency decides on the research premium within ninety days from the day after filing. Fifth paragraph: the beneficiary tells the agency at least fifteen days before a prior investigation starts, in writing or through the digital platform, of the start and the fixed execution term. Each can be amended without the other.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into (a) the decision term of the agency with its suspension during the supplementation term and (b) the notice duty of the beneficiary.",
+          "evidenceIds": ["e1", "e3"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in article 11.3.10. Split into lk-a3ed4d61-1d33-4e71-8309-f839e82fd2cc (decision and suspension) and lk-f7b3fb8d-a5e1-41f7-9c30-e69637adbc8c (notice of the beneficiary), plus lk-e0689c36-3e2f-48c8-8b50-d0b94fbd7aa8 for the third paragraph.",
+          "resolutionEvidence": ["p-16a66fbf8fb65b92670da869"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The \"specified supplementation period\" is not explained. The agency may ask for missing material within sixty days from the day after filing and set a term; material not supplied within that term means that the application is deemed refused (third paragraph).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the sixty-day request, the term set by the agency and the deemed refusal, in part (a) or in a third record.",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The sixty-day request, the period set by the agency and the deemed refusal have their own record lk-e0689c36-3e2f-48c8-8b50-d0b94fbd7aa8.",
+          "resolutionEvidence": ["p-16a66fbf8fb65b92670da869"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-16a66fbf8fb65b92670da869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-a3ed4d61-1d33-4e71-8309-f839e82fd2cc",
+        "lk-e0689c36-3e2f-48c8-8b50-d0b94fbd7aa8",
+        "lk-f7b3fb8d-a5e1-41f7-9c30-e69637adbc8c"
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 11 December 2020 (source of the 15 December 2020 version), including its transitional articles: not archived. Effect: whether applications filed before 15 December 2020 follow older rules is UNKNOWN; the current text itself was read in full."
+      ]
+    },
+    {
+      "propositionId": "lk-78b5b661-649e-4ff0-a0ba-2ee068a1ef71",
+      "inputSha256": "0fae13963c0fd9aa43274e08e8ad20cd825be114093552b81ec6bb1e90727b73",
+      "outputSha256": "6558da3e93ec0b917241b8a17f997a019d5185eb3242e459a44e3d50edaf53e1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record gives the 60% rate for \"the enumerated categories, subject to the category-specific restrictions\" but names neither. The restrictions decide eligibility: Roman Catholic church buildings other than cathedrals qualify only if a current church policy plan designates them for another use than worship; property of municipalities, municipal companies, OCMW, welfare associations or housing companies qualifies only with a public function and not if its main use is commercial or otherwise yields economic returns; mills must be protected as a monument, able to grind and open to the public; ZEN heritage must be named in an approved management plan. The definition of public function in the second paragraph is missing too.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "List the six categories with their restrictions as conditions and add the definition of public function (second paragraph of article 11.2.10). For open heritage, refer to the extra conditions of article 11.2.11.",
+          "evidenceIds": ["e2", "e3", "e5", "e6", "e7"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified in article 11.2.10. The six categories with their restrictions, the definition of public function and the reference to article 11.2.11 are recorded as conditions.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The rate and its basis are not as fixed as stated. For a premium via call, the call may contain different premium percentages (art. 11.2.27/2, second paragraph, 2°). Under the standard procedure at most EUR 250,000, VAT excluded, of the accepted cost estimate counts, and the minister may lower this to not less than EUR 50,000 (arts. 11.2.5 and 11.2.7). The record mentions neither.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add both points as an exception and a quantity limit, with quotations from articles 11.2.27/2 and 11.2.7.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in articles 11.2.27/2 and 11.2.7. Different percentages in a call are an exception; the EUR 250,000 maximum with its possible reduction is a quantity.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c8418d57d659b261990bdb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80513826d57eb928397caffd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d77919e2dd92b0c4e63bd22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a8fd9f820797d657e666aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529aad8212086a9a778037f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 20 December 2024 (source of the 1 January 2025 version), including its transitional articles: not archived. Effect: the rule for applications filed before 2025 is UNKNOWN.",
+        "Any ministerial decision that lowers the maximum cost estimate (art. 11.2.7, second paragraph): not archived. Effect: the current cap is UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-7ead6225-7e4d-4f14-8443-9165860f1e19",
+      "inputSha256": "9b0b109187062c8b86dd30bf177bfdf0ee072572b0e45462ff455faa057ba6fd",
+      "outputSha256": "fbda6771622dcb827cf4f59a6661ede2c13ae42781d27de84da35b91fdc57da7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record requires \"substantive and financial reports\", but its evidence stops at point 1° (substantive report). Point 2° of article 10.1.52, on the financial report, is neither quoted nor described: a detailed financial account, a statement of actual income for the subsidised activities, subsidies of other authorities for the same activities, and further supporting documents if the agency asks for them. A beneficiary who follows the record would file an incomplete report.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote point 2°, a) to d), and state the minimum content of the financial report. Also state that objectives and indicators that were not met must be clearly explained.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified in article 10.1.52, first paragraph, 2°, a) to d). The minimum content of the financial report and the explanation of unmet objectives and indicators are stated.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The last paragraph lets the minister set specific reporting rules in the award decision and ask for interim reports. The record presents the balance reports as the only ones.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add that the award decision may set further reporting rules and that the minister may ask for interim reports.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Specific reporting rules in the award decision and interim reports added as a condition.",
+          "resolutionEvidence": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b798339e976fafd3154c55f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47d40336cadd2450c2e15833",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24edd3d08255af35aa6b27c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree that inserted articles 10.1.44 to 10.1.55 from 3 December 2026, including its transitional articles: not archived. Effect: whether operating subsidies awarded before 3 December 2026 fall under article 10.1.52 is UNKNOWN."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 (private copy of main with the corrections)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8651 records, 2580 edges, 0 errors, 20 warnings (unresolved references elsewhere), 0 dependency cycles"
+    },
+    {
+      "command": "validate.proposition fr-cf80909d-e681-4de4-bae5-790edfb9b4dc and validate.history fr-802e1e05-5dc3-4b90-b3e5-48e93eee745f",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "16 records (11 corrected, 5 new successors)"
+    }
+  ],
+  "notes": "Corrections after the review by claude-20261223-rv2c (package lp-ffd87a7ef6024f8260802502). Split records: lk-559fbc7d into award decision and request for missing data; lk-754851ae into decision, request for missing data and notice of a prior investigation."
+}
