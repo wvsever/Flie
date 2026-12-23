@@ -1,0 +1,1329 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T17:19:41Z",
+  "executorCommit": "7cac414a7964fe771090e44916011dde576410bb",
+  "requestCommit": "c2c104bed56e894af56f6851d4177468ee794a77",
+  "resourceUsage": {
+   "processCpuNanoseconds": 421048781,
+   "processPeakRssBytes": 721739776,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 421048630,
+   "waitedChildCpuNanoseconds": 3983000,
+   "waitedChildPeakRssBytes": 721739776
+  },
+  "runAttempt": "1",
+  "runId": "51392516147",
+  "startedAt": "2026-12-23T17:19:41Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-466e8439-fb0d-424d-bfeb-8318071b3f5d",
+ "requestSha256": "1a9b73b69dd567d3f63224f4aba5db04c80be1cef4c78eb821b32c5d76b15adf",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "2d18a70f659140f2c0c4ee22c1866165de9180f6bf5b5a28fae6903ba80ee695",
+   "digestVersion": "2",
+   "executorCommit": "7cac414a7964fe771090e44916011dde576410bb",
+   "mainCommit": "7cac414a7964fe771090e44916011dde576410bb",
+   "propositionDigests": {
+    "lk-0149e3cd-1bcb-4103-b00b-7ddd83bbf387": "20d37b199508b2201327e6d6d491f50cbbb7ec7104fb2ff38fccf4bd3105028c",
+    "lk-361a8202-b12d-45c0-b4c0-1ef23f679c93": "422271b074ff34169529b32867cdda756ed3b8642d023314a5f768360c8b50bd",
+    "lk-38f2bf6f-693c-4449-8968-15c819e9a432": "0b065cb8a6989bc149f012895b92f96c6c2b281cc14965993e6afe305b5868d2",
+    "lk-3bbabe7a-08ea-4b73-8829-5e0525d80a25": "07afbc0e5d1b272a8ae86052e270efdcd25bf4de8d5600f651a5714c6f9e94e9",
+    "lk-549362eb-1ca2-47ed-9b0a-dd4be7848b09": "601d86321e78cdbac7d2a1b5e1f7dc08311c9b31edd8aaf4ba87a0a627c7da47",
+    "lk-69851fdc-ced9-456e-86f0-5c1685dc143d": "7afb2e23b82afbec6bcfcedca36ecc6ffa643b97e419ef0d935fa816880cbb98",
+    "lk-90f6f82f-df56-4590-9650-c7e870e2037c": "9397fe8b4d17b793818e4abccbff84a72849e28dea5b7bb158a6f7c992134873",
+    "lk-973f8ede-2f38-43e8-ab1d-c1164f78f106": "ed3dc2435a8df392117f03a0811b0adc0845b16a42d7413fdca7f09b8f1ebb31",
+    "lk-c20d2f0c-a3dc-4076-8657-4621c6776516": "f6511a731d60d2253e3e2bf47e65cc0dbe72c3a019764ae13108d9e597acfa58",
+    "lk-cc320c03-a570-4c69-ab3d-14de69a1ab05": "71c2155c1f8ed42efb90e9288ddc88c49538d1251b4e74edab94ec5a42acc726",
+    "lk-d7dd6a88-2cb0-4543-8c8a-1cd8d18f4162": "c939b7aef5615959f51cab280da229af33125233310a1fbce29256c97eb128bc",
+    "lk-ee2abb0e-2006-4add-9c2c-d7a004c9d746": "1437517e3451fd02e16889bee6fadb35db40ce068fee833e15ececc8415c30cf"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "d1814bae7c7e87f3f044936a33ff74b9979ba583079aa668beb79cbc2224bc19",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b22a63836bd33521b904589efab3ad3b6c86ef4c892bb8b4b8b33841e1049013"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "3be081ad783cd46d24eec9ab9eb118e6970d39020e6d52e617ba1e4969142cd1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3be081ad783c; this record has f6511a731d60",
+      "propositionId": "lk-c20d2f0c-a3dc-4076-8657-4621c6776516",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f6511a731d60d2253e3e2bf47e65cc0dbe72c3a019764ae13108d9e597acfa58",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-95c9d2c4246e69f302e6fbd9",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-95c9d2c4246e69f302e6fbd9",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-95c9d2c4246e69f302e6fbd9",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-95c9d2c4246e69f302e6fbd9",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-27861bf59b3c5ef04e7b34d0",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-27861bf59b3c5ef04e7b34d0",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-c9377d0c3df0ab2ba98e7426",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-b293c82364029c9befa72259",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-71e84d16370dda74282c0e05",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-71e84d16370dda74282c0e05",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-e99ab5c9a81a95298db07760",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-8495c8a99acb297e84839ffd",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-8495c8a99acb297e84839ffd",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-0d7fe93b1330172fe6517217",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-27861bf59b3c5ef04e7b34d0",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-27861bf59b3c5ef04e7b34d0",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c20d2f0c-a3dc-4076-8657-4621c6776516",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "601d86321e78cdbac7d2a1b5e1f7dc08311c9b31edd8aaf4ba87a0a627c7da47",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-95c9d2c4246e69f302e6fbd9",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-95c9d2c4246e69f302e6fbd9",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-95c9d2c4246e69f302e6fbd9",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-95c9d2c4246e69f302e6fbd9",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-549362eb-1ca2-47ed-9b0a-dd4be7848b09",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "1437517e3451fd02e16889bee6fadb35db40ce068fee833e15ececc8415c30cf",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-27861bf59b3c5ef04e7b34d0",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-27861bf59b3c5ef04e7b34d0",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-27861bf59b3c5ef04e7b34d0",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-27861bf59b3c5ef04e7b34d0",
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ee2abb0e-2006-4add-9c2c-d7a004c9d746",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "9397fe8b4d17b793818e4abccbff84a72849e28dea5b7bb158a6f7c992134873",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1c4839a7bdee55a6279a9b36",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-90f6f82f-df56-4590-9650-c7e870e2037c",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ed3dc2435a8df392117f03a0811b0adc0845b16a42d7413fdca7f09b8f1ebb31",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b293c82364029c9befa72259",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-71e84d16370dda74282c0e05",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b293c82364029c9befa72259",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c9377d0c3df0ab2ba98e7426",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e99ab5c9a81a95298db07760",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e99ab5c9a81a95298db07760",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c9377d0c3df0ab2ba98e7426",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-71e84d16370dda74282c0e05",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-8495c8a99acb297e84839ffd",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-8495c8a99acb297e84839ffd",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0d7fe93b1330172fe6517217",
+      "sourceId": "cash-wage-payment-royal-decree-2015-12-26",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-973f8ede-2f38-43e8-ab1d-c1164f78f106",
+    "valid": true
+   },
+   {
+    "currentDigest": "eeaf46d1b6083b7922298ebb7f59ecbc1f2c36b11dd027d7211135b4eab3dfe1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest eeaf46d1b608; this record has 0b065cb8a698",
+      "propositionId": "lk-38f2bf6f-693c-4449-8968-15c819e9a432",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0b065cb8a6989bc149f012895b92f96c6c2b281cc14965993e6afe305b5868d2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-87eb9dd7bed8e7ac61130178",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-408aba2b2bdc7d3e78f698aa",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-408aba2b2bdc7d3e78f698aa",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-13894706699c67e8ae12d0c3",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-13894706699c67e8ae12d0c3",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-c2c0ae38e398888d86f59aae",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-413664857022c437399ab350",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-98757d8e8c1759f5d686f794",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-408aba2b2bdc7d3e78f698aa",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-408aba2b2bdc7d3e78f698aa",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-13894706699c67e8ae12d0c3",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-38f2bf6f-693c-4449-8968-15c819e9a432",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "422271b074ff34169529b32867cdda756ed3b8642d023314a5f768360c8b50bd",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-87eb9dd7bed8e7ac61130178",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-408aba2b2bdc7d3e78f698aa",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-408aba2b2bdc7d3e78f698aa",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-13894706699c67e8ae12d0c3",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-408aba2b2bdc7d3e78f698aa",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-408aba2b2bdc7d3e78f698aa",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-87eb9dd7bed8e7ac61130178",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-408aba2b2bdc7d3e78f698aa",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-13894706699c67e8ae12d0c3",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-c2c0ae38e398888d86f59aae",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-413664857022c437399ab350",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-98757d8e8c1759f5d686f794",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-361a8202-b12d-45c0-b4c0-1ef23f679c93",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "c939b7aef5615959f51cab280da229af33125233310a1fbce29256c97eb128bc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-13894706699c67e8ae12d0c3",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-afe74e8e30f4004fb79b57a3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-13894706699c67e8ae12d0c3",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-87eb9dd7bed8e7ac61130178",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c2c0ae38e398888d86f59aae",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-413664857022c437399ab350",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-98757d8e8c1759f5d686f794",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d7dd6a88-2cb0-4543-8c8a-1cd8d18f4162",
+    "valid": true
+   },
+   {
+    "currentDigest": "c324198a311bf28190c5a113cde97ec0c30dddf0c0e001006edb8518d409e392",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c324198a311b; this record has 7afb2e23b82a",
+      "propositionId": "lk-69851fdc-ced9-456e-86f0-5c1685dc143d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7afb2e23b82afbec6bcfcedca36ecc6ffa643b97e419ef0d935fa816880cbb98",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3a6513328c3023e00887e720",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3a6513328c3023e00887e720",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3a6513328c3023e00887e720",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3a6513328c3023e00887e720",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3a6513328c3023e00887e720",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e2e1a4df97b6e1e79fd13dcd",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d463442ba358d170b7a9b928",
+      "sourceId": "fps-employment-posting-sheet-pc124-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d463442ba358d170b7a9b928",
+      "sourceId": "fps-employment-posting-sheet-pc124-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-db02e47b4ea6e71e7522cf8d",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-db02e47b4ea6e71e7522cf8d",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-24216094460bde8cffb9b40e",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-4f2e07555a145042635f2497",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-7947a0d752725f55200be318",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-7947a0d752725f55200be318",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-7947a0d752725f55200be318",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-7ed1494b280638212ee21ad5",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-7ed1494b280638212ee21ad5",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-7ed1494b280638212ee21ad5",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-7ed1494b280638212ee21ad5",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-7ed1494b280638212ee21ad5",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-69851fdc-ced9-456e-86f0-5c1685dc143d",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "20d37b199508b2201327e6d6d491f50cbbb7ec7104fb2ff38fccf4bd3105028c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7947a0d752725f55200be318",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7947a0d752725f55200be318",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7947a0d752725f55200be318",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7947a0d752725f55200be318",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7947a0d752725f55200be318",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7947a0d752725f55200be318",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b9e32635c48d9dbfaa44adcd",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-24e406a644ff851ff24c1896",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-24e406a644ff851ff24c1896",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-4f2e07555a145042635f2497",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0149e3cd-1bcb-4103-b00b-7ddd83bbf387",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "07afbc0e5d1b272a8ae86052e270efdcd25bf4de8d5600f651a5714c6f9e94e9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d5274df2ba7ffa17e903f607",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-db02e47b4ea6e71e7522cf8d",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-db02e47b4ea6e71e7522cf8d",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-24216094460bde8cffb9b40e",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-4f2e07555a145042635f2497",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3bbabe7a-08ea-4b73-8829-5e0525d80a25",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "71c2155c1f8ed42efb90e9288ddc88c49538d1251b4e74edab94ec5a42acc726",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-edac956af605e33e22b2572b",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-4f2e07555a145042635f2497",
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cc320c03-a570-4c69-ab3d-14de69a1ab05",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 12,
+   "valid": 12
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-imp1298",
+ "status": "OK"
+}
