@@ -592,6 +592,38 @@ class FormatterTests(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             formatter.run(self.root, json.dumps([self.path]), self.head, command)
 
+    def test_format_failure_prints_the_correction_and_still_fails(self):
+        original = (self.root / self.path).read_text(encoding="utf-8")
+        def command(args, **kwargs):
+            if args[0] == "git":
+                return subprocess.CompletedProcess(args, 0, stdout=self.head + "\n")
+            if "--check" in args:
+                raise subprocess.CalledProcessError(1, args)
+            if "--list-different" in args:
+                return subprocess.CompletedProcess(args, 1, stdout=self.path + "\n")
+            if args[0] == "node":
+                return subprocess.CompletedProcess(args, 0, stdout="corrected\n")
+            return subprocess.CompletedProcess(args, 0)
+        with patch("builtins.print") as printed, self.assertRaises(subprocess.CalledProcessError):
+            formatter.run(self.root, json.dumps([self.path]), self.head, command)
+        output = "\n".join(str(call.args[0]) for call in printed.call_args_list)
+        self.assertIn(f"+++ b/{self.path}", output)
+        self.assertIn("+corrected", output)
+        self.assertEqual((self.root / self.path).read_text(encoding="utf-8"), original)
+
+    def test_full_check_keeps_its_exit_code_and_explains_only_reported_files(self):
+        def command(args, **kwargs):
+            if args[0] == "npm":
+                return subprocess.CompletedProcess(args, code, stdout=(
+                    f"\x1b[33m[warn]\x1b[39m {self.path}\n[warn] Code style issues found in the above file.\n"))
+            return subprocess.CompletedProcess(args, 0, stdout="corrected\n")
+        for code in (0, 1, 2):
+            with patch("builtins.print") as printed:
+                self.assertEqual(formatter.diff.check(["npm"], ["node"], self.root, command), code)
+            output = "\n".join(str(call.args[0]) for call in printed.call_args_list)
+            self.assertEqual("+corrected" in output, code != 0)
+        self.assertEqual(formatter.diff.failing_paths("[warn] Code style issues found.", self.root), [])
+
 
 if __name__ == "__main__":
     unittest.main()
