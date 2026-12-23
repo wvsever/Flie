@@ -1,0 +1,1048 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2397dfde340ce1290d8aeaa9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-im4"
+  },
+  "baseCommit": "7cac414a7964fe771090e44916011dde576410bb",
+  "startedAt": "2026-12-23T17:04:31Z",
+  "completedAt": "2026-12-23T17:18:57Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97"
+    },
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    }
+  ],
+  "assigned": [
+    "lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008",
+    "lk-ad601e83-a8d1-42b7-9c3e-ace8f13b0002",
+    "lk-bc91d7a2-73d2-48b6-9fa1-fc7ab2e10003",
+    "lk-c13e5b7d-c48a-49e1-8d72-b7c1a6e20006",
+    "lk-c5d12a90-a39d-4c72-9b56-8e21d4f9a000",
+    "lk-c9d2a17e-a37b-4ce2-9d81-b6c21f3a0004",
+    "lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009",
+    "lk-f2a6c9d1-a72c-4bd9-8e61-dc39a7b2000a",
+    "lk-f6a20c91-c48a-49e1-8d72-b7c1a6e20007"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008",
+      "inputSha256": "958e3955a104c3b384bdac21959f2fce18bc2db2359419d1efbfaede385d3e8f",
+      "outputSha256": "ed2c4b89e96e44de55cf1a52df5c53e3485900e0c14fec890d2adf174ddf287c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone. The rule is part of the instructions for the legacy Annex III declaration.",
+          "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. Article 95(8) lists articles, not annexes; the record says that the limit reaches Annex III through Article 6(4).",
+          "resolutionEvidence": ["e6", "e7", "e8", "e11", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[claude-20261223-b29-rv4 f2] The same point 7 continues with \"mag echter\": performance, in particular structural behaviour, may be expressed by reference to product documents or structural design calculations, if those documents are attached. The record does not mention this.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the exception and link lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception for product documents and structural design calculations, with the duty to attach them, is added with both quotations. The EXCEPTION_TO edge stands on the record for that permission (lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009), which the limitations name.",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-b29-rv4 f3] The next sentence also forbids showing levels or classes from the reference documents only by simple references to those documents. It is a parallel restriction that this record does not cover.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally record it separately.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The parallel prohibition of showing levels or classes only by simple references is added to the action with a quotation. It stays in this record: same actor, same subject, same exception.",
+          "resolutionEvidence": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60e46085affd611f54d758d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39c7382efb235c5d9cb52a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2457267a355bf37f9d3170d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e3af36dbb925f88cafd1f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bbd34437fd40b6eaf4159d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c84cc56b78ecb35871dfe4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8be3e2eeaf188a183105b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94c50eb987d20c318053d11b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7af5ab6bd41d10bc9f74ef15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+        "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-ad601e83-a8d1-42b7-9c3e-ace8f13b0002",
+      "inputSha256": "6cfc0af1a4281ae120aac270546e1145f58512e24372a6843b04f5b1620d243b",
+      "outputSha256": "6201d328377c0311922d34b2f564d0dbcc07aa9b140c9b4f60f4922b40fa1f4f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone. Art. 14(b) of Regulation 2024/3110 has a narrower wording for heritage products: made in a way suited exclusively to heritage conservation, in a non-series process.",
+          "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. Article 5 concerns only products covered by a harmonised standard, so the Article 95(4) route is left out. Article 14(b) of Regulation 2024/3110 and its narrower wording are named in the limitations.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-b29-rv4 f2] \"Officially protected works\" leaves out the two grounds in Art. 5(c): protection as part of a designated area, or because of special architectural or historic merit, both under applicable national rules. It also leaves out that the renovation must be adequate (\"deugdelijke renovatie\"). All cumulative conditions are joined in one sentence.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write out the two protection grounds and the adequate renovation purpose, and split the conditions, all required.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The conditions are separate entries, all required. The two alternative protection grounds, the national rules and the adequate renovation are written out.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-b29-rv4 f3] Without a declaration of performance the CE marking may not be affixed (Art. 8(2)).",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally add the consequence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The consequence of Article 8(2) is added to the action with a quotation.",
+          "resolutionEvidence": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-207cc40094fed988e22b6f34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1977f3824c7beae5273a959d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e3af36dbb925f88cafd1f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bbd34437fd40b6eaf4159d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c84cc56b78ecb35871dfe4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8be3e2eeaf188a183105b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a39c7382efb235c5d9cb52a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87108e84f0fba0e0bceb9d31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian or regional provisions that require essential characteristics to be declared, and the regional heritage rules that decide official protection: not checked.",
+        "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are."
+      ]
+    },
+    {
+      "propositionId": "lk-bc91d7a2-73d2-48b6-9fa1-fc7ab2e10003",
+      "inputSha256": "11d5060e76a86ae103e6eadc2a55657b472de4ec317d436184cdb911916bcab4",
+      "outputSha256": "2a8af80c2f040d13e6054d2cf835b40242c535c0d7ac87d1ffe76d180f4a4bff",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[claude-20261223-b29-rv4 f1] The record states a present obligation, but Art. 71(2) of the archived Regulation makes Art. 30 applicable only from 11 December 2027; the earlier dates concern only Art. 14 and Chapter IV. Under Art. 69(2), products placed on the market before 11 December 2027 are subject to the requirements only if substantially modified from that date. The limitation asks to verify the dates, although the archived text gives them.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add timing \"applies from 11 December 2027\" and the Art. 69(2) transition for earlier products, with evidence from passages p-3ea3848bfd46c583fe14ae28 and p-ba1646247e866b97c7381d0d.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked: Article 71(2) and Article 69(2) say this. The application date of 11 December 2027 and the transition for earlier products are now in timing and the date is in the title.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[claude-20261223-b29-rv4 f2] \"Covered software product\" is not defined. Art. 2(1) requires an intended or reasonably foreseeable direct or indirect data connection to a device or network, and Art. 2(2) to (7) exclude several product groups. Making available and placing on the market require a commercial activity (Art. 3).",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Art. 2 scope and the commercial activity condition with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The Article 2(1) scope, the exclusions of Article 2(2) to (7), and the definitions of manufacturer, placing on the market and making available (commercial activity) are added with quotations.",
+          "resolutionEvidence": ["e6", "e11", "e12", "e13", "e16", "e14", "e15", "e4", "e7", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-b29-rv4 f3] Art. 30(4) also requires the identification number of the notified body after the CE marking when that body is involved in the full quality assurance procedure (module H). The record does not mention this.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add it as a conditional addition or link a separate record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The identification number of the notified body under module H is added as a conditional requirement, including who affixes it.",
+          "resolutionEvidence": ["e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f35a479a4a1a4154b9473965",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70201ad3917d77b3225f5446",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2856719725e1360c89075a0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18602c49d135914bb55807d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Article 30 of Regulation (EC) No 765/2008, general principles of the CE marking: not archived.",
+        "Authentic Official Journal text of Regulation (EU) 2024/2847, corrigenda, delegated and implementing acts and later amendments: not archived (only the information-only Dutch consolidation)."
+      ]
+    },
+    {
+      "propositionId": "lk-c13e5b7d-c48a-49e1-8d72-b7c1a6e20006",
+      "inputSha256": "ce73e3d686467c01c71e8026c0dd1da3f276ca0c61a9177ecb914e44fdd57e56",
+      "outputSha256": "ccf165c97b4b0d63252a82548efa975f28e362aa09e7efefd14c54ef2db0c426",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone.",
+          "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. Article 95(8) lists articles, not annexes; the record says that the limit reaches Annex III through Article 6(4).",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-b29-rv4 f2] The wording can be read as a free choice. Under Art. 17(5), from the end of the coexistence period the harmonised standard is the only means for a product it covers, without prejudice to Arts. 36 to 38.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the basis follows from the product: point 6a where a harmonised standard covers it, point 6b where the declaration is based on a European technical assessment issued for it; link lk-c86f2a19-e4b7-4a2d-9f31-c1b8d7a20001.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action now ties each point to its basis, and a condition with the Article 17(5) quotation says that the harmonised standard is the only means from the end of the coexistence period. The Article 17(5) record is named in the limitations without an edge, because it is being split in another package.",
+          "resolutionEvidence": ["e5", "e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-b29-rv4 f3] The same instruction lists the data to fill in under each option (for 6a: standard reference and date, notified body number; for 6b: assessment document, technical assessment, assessment body, notified body number). The record only says \"complete\".",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally add these data or record them separately.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The data required under points 6a and 6b are added as conditions with quotations.",
+          "resolutionEvidence": ["e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60e46085affd611f54d758d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39c7382efb235c5d9cb52a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82682cb35a04b6fa866b93c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2457267a355bf37f9d3170d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e3af36dbb925f88cafd1f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bbd34437fd40b6eaf4159d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c84cc56b78ecb35871dfe4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8be3e2eeaf188a183105b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94c50eb987d20c318053d11b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7af5ab6bd41d10bc9f74ef15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e90ffcb715feae6d942a0e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecc13c86707b7afdf25a327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8a77e04073ce27ced9c91a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+        "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-c5d12a90-a39d-4c72-9b56-8e21d4f9a000",
+      "inputSha256": "cbc9523afa15c9b4bf5104a81da0625443f3fed93d81a1dc112e5bf8994dbe2f",
+      "outputSha256": "a53c259028dd58da283248b020df8741a1df1ba7b0aad17ec820f342aac764e4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[claude-20261223-b29-rv4 f1] \"Check website alternative under Article 7(3)\" is a work note, not a statement of law, and no evidence supports it. Art. 7(3), in the cited passage, is an express derogation from paragraphs 1 and 2: the copy may be made available on a website under conditions set by delegated act, which must keep it available for at least the Art. 11(2) period. It therefore changes both the main duty and the paper-copy rule.",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Replace the note with the Art. 7(3) derogation, quote it as evidence, and state that the conditions in the delegated act were not verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The work note is replaced by the Article 7(3) derogation with a quotation. No delegated act with the conditions was found in the archive; that is stated as unknown.",
+          "resolutionEvidence": ["e13"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[claude-20261223-b29-rv4 f2] The paper copy on request (Art. 7(2)) is an additional duty, not an exception. It is listed with the single copy per batch, which is a relaxation.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the paper copy on request to the action or conditions.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The paper copy on request is moved to the action.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[claude-20261223-b29-rv4 f3] Art. 7(1) is passive and names no actor. \"Supplier\" is not a term of the Regulation. Arts. 11, 13(2) and 14(2) give the roles of manufacturer, importer and distributor.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use \"economic operator making the product available on the market\" and mark it as derived from Arts. 13 and 14, or state that Art. 7(1) names no actor.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "\"Supplier\" is replaced by the economic operator that makes the product available. The record says that Article 7(1) names no actor and that this is derived from Articles 13(2) and 14(2), which are quoted.",
+          "resolutionEvidence": ["e1", "e4", "e5"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-b29-rv4 f4] The duty presupposes that a declaration of performance must exist (Art. 4(1)) and that no Art. 5 derogation was used. The language rule of Art. 7(4), the language or languages required by the Member State, is also missing.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both points as conditions, with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 4(1), the Article 5 derogations and the language rule of Article 7(4) are added as conditions with quotations. The Belgian language determination was not found in the archive and is stated as unknown.",
+          "resolutionEvidence": ["e6", "e7", "e9"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-b29-rv4 f5] The limitation names Arts. 94 and 95 of Regulation 2024/3110 and makes application depend on them, so the gap is flagged. The restriction itself (only products under the legacy standards or assessment documents of Art. 95(3) and (4), by Art. 95(8)) is archived and can be stated.",
+          "proposedCorrection": "Turn the limitation into a condition with evidence from passages p-b00b697c73e5c88ab1c28501 and p-a0e7fd422e46bd34110ee851.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bbdf6f0e1d06c809a7d446a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6da735cd94bc537ff30d551c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ad1fd343adb27cf46189bfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39c7382efb235c5d9cb52a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-207cc40094fed988e22b6f34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e1686134e6ec20da0b19ef3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e3af36dbb925f88cafd1f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bbd34437fd40b6eaf4159d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c84cc56b78ecb35871dfe4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8be3e2eeaf188a183105b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1977f3824c7beae5273a959d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2457267a355bf37f9d3170d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcb68ae8096fae7c27cef5cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb5c7cd097c01a0abdc9390d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission delegated act that sets the website conditions of Article 7(3) of Regulation 305/2011: not found in the archive.",
+        "Belgian rule on the language of the declaration of performance (Article 7(4)): not found in the archive.",
+        "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+        "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-c9d2a17e-a37b-4ce2-9d81-b6c21f3a0004",
+      "inputSha256": "0b56d18f88d47e3c1638acb2851e00b5aee25c93f18f671e002dfd635eafdebc",
+      "outputSha256": "dc1c3982e42cc1f8033f1ca14b9a77bfb4b17051cd094729e69168e2f3205a0c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone. Regulation 2024/3110 has its own continuity rule in Art. 87(6).",
+          "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. The continuity rule of Article 87(6) of Regulation 2024/3110 is named in the limitations. The tension with Article 38 quater(1)(a), products without a published harmonised standard, is recorded as open.",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-b29-rv4 f2] Art. 38 quater(6) protects declarations for products that have been placed on the market in line with the alternative standards or specifications. \"Existing declarations\" is wider: it also covers a declaration that was drawn up while the product was not yet placed on the market. Only the actor text hints at the limit. The wording \"in line with\" those standards is also only implied.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write: \"Declarations of performance for construction products placed on the market in accordance with those standards or specifications remain valid ...\".",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action is limited to declarations for products placed on the market in accordance with those standards or specifications, and a condition says that other declarations do not meet the wording.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[claude-20261223-b29-rv4 f3] The provision names no actor. \"Manufacturer or recipient\" is an inference that the record does not mark as such.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say that the rule concerns the declaration itself, or mark the actor as inferred.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The actor now says that the provision names no actor and marks the persons concerned as an inference.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-b29-rv4 f4] The rule derogates from Art. 38 bis(3) and stands beside the cut-off for new declarations in Art. 38 quater(5). The record names neither.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name Art. 38 bis(3) and link lk-7e4c2b01-a37b-4ce2-9d81-b6c21f3a0003.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 38 bis(3) is named and quoted, and recorded as an unresolved EXCEPTION_TO reference because no record exists for it. The cut-off of paragraph 5 is quoted and its record is named in the limitations. No edge to that record was added: paragraph 6 derogates from Article 38 bis(3), not from paragraph 5.",
+          "resolutionEvidence": ["e2", "e5", "e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d619f982065a3bb9535f9dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fae0e2843764e1bc65203aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e3af36dbb925f88cafd1f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bbd34437fd40b6eaf4159d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c84cc56b78ecb35871dfe4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8be3e2eeaf188a183105b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc423f2178b9677ffdab8c7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1406cbad7490704ea03d0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/2747: not archived.",
+        "Commission implementing acts under Articles 38 bis(4) and 38 quater of Regulation 305/2011: none found in the archive; existence unknown.",
+        "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+        "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009",
+      "inputSha256": "de2daee8a9b486f1c0da5a5ee11d53be77205c73afb320e621346528c2503a2f",
+      "outputSha256": "8bdb846b94f3cf4aa94c2748ab51a4bcdcb9e790c8e1e8059720fd9d797fb687",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone. The rule is part of the instructions for the legacy Annex III declaration.",
+          "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. Article 95(8) lists articles, not annexes; the record says that the limit reaches Annex III through Article 6(4).",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-b29-rv4 f2] The permission begins with \"echter\": it is an exception to the preceding rule that performance must be explicit and not given only by a formula or by simple references. The record states only the attachment duty and not that this way of expressing performance is itself a permission.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State the permission and the attachment duty together, and link lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action states the permission together with the duty to attach, the kind is now \"exception\", the preceding rule is quoted, and an EXCEPTION_TO edge links lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008.",
+          "resolutionEvidence": ["e1", "e2", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60e46085affd611f54d758d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39c7382efb235c5d9cb52a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2457267a355bf37f9d3170d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e3af36dbb925f88cafd1f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bbd34437fd40b6eaf4159d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c84cc56b78ecb35871dfe4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8be3e2eeaf188a183105b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94c50eb987d20c318053d11b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7af5ab6bd41d10bc9f74ef15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+        "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-f2a6c9d1-a72c-4bd9-8e61-dc39a7b2000a",
+      "inputSha256": "de2d56ef3b9be0565061024bc5debd5ab015ab6e7a2522948bde8e39f997dee8",
+      "outputSha256": "1bca8f8397ddb37bd27189851a1b456c0fff0299ded74102dd940ee9e3e730d7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone. The rule is part of the instructions for the legacy Annex III declaration.",
+          "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. Article 95(8) lists articles, not annexes; the record says that the limit reaches Annex III through Article 6(4).",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-b29-rv4 f2] The text says these items are the minimum (\"moeten minimaal\") to be stated separately for each variant. The action drops \"at least\", so the list can be read as complete.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write \"state at least ... separately and clearly for each product variant\".",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action and title now say \"at least\", and the action says that the list is a minimum.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94c50eb987d20c318053d11b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2457267a355bf37f9d3170d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e3af36dbb925f88cafd1f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bbd34437fd40b6eaf4159d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c84cc56b78ecb35871dfe4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8be3e2eeaf188a183105b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e90ffcb715feae6d942a0e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60e46085affd611f54d758d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+        "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-f6a20c91-c48a-49e1-8d72-b7c1a6e20007",
+      "inputSha256": "aa3606bf9ac4be9269ddc2f5d8d3e65fec885fce1fa4dcb958571266aac133a4",
+      "outputSha256": "a9304292ca749157453f067ce6a4c255f1e0da8c56b3a64673a832532b281f45",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone. The rule is part of the instructions for the legacy Annex III declaration.",
+          "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. Article 95(8) lists articles, not annexes; the record says that the limit reaches Annex III through Article 6(4).",
+          "resolutionEvidence": ["e11", "e12", "e13", "e14", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[claude-20261223-b29-rv4 f2] The record gives NPD without its limits, so a declaration with NPD for every characteristic would seem correct. Art. 6(3) requires the performance of at least one relevant essential characteristic (c), of characteristics linked to the intended use, taking account of the provisions where the manufacturer intends to make the product available (e), and, with a European technical assessment, of all characteristics in that assessment (g).",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add these limits from Art. 6(3)(c), (e) and (g) as conditions or exceptions, with evidence from passage p-2457267a355bf37f9d3170d7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limits of Article 6(3)(c), (e) and (g) are added as conditions with quotations, and Article 6(3)(b) and (f) are quoted for the duty itself. Which national provisions count under (e) is stated as unknown.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60e46085affd611f54d758d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39c7382efb235c5d9cb52a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87108e84f0fba0e0bceb9d31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2457267a355bf37f9d3170d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e3af36dbb925f88cafd1f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bbd34437fd40b6eaf4159d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c84cc56b78ecb35871dfe4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8be3e2eeaf188a183105b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94c50eb987d20c318053d11b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7af5ab6bd41d10bc9f74ef15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian or regional provisions that require the performance of a characteristic to be declared for an intended use: not identified.",
+        "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+        "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-795c19d4-268d-452e-b4b5-637685ddfd8d",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-795c19d4-268d-452e-b4b5-637685ddfd8d",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-4d7b00cf-f359-4e40-910a-db84c17cf023",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}
