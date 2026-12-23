@@ -64,3 +64,13 @@ The owner decided three points: the company sets its own number of years for pay
 - **Early deletion.** `POST /counterparty-payment-deletions` with the company number in the body, so it stays out of the URL, after a confirmation that names the company and the count. It removes every entry of that company with its audit events and cannot be undone. The audit keeps who, when and how many, not which company, since the number identifies a sole trader. The company's withholding checks are another record and stay until their own years end.
 - **Audit.** `counterparty-payment.recorded` and `counterparty-payment.corrected` hold the revision only.
 - **Not known.** Whether a company must keep these records, or may refuse an erasure request, has not been established or checked by a specialist. The page says that Flie does not know and to ask an accountant or adviser first. Files already downloaded and database backups are outside the deletion.
+
+## Correction, 23 December 2026: past payment days
+
+The page read only `GET /withholding-checks`, which returns the latest check per company. For a payment day before that check, it could say that no check was known when an earlier one had been recorded. The rule on which check counts is unchanged; the page now has the checks to apply it:
+
+- When the chosen company's latest check is later than the payment day, the page reads that company's checks with `GET /withholding-checks?companyNumber=…`, once per company per visit. Otherwise it still makes one request.
+- It gives no advice while they are being read, or when they cannot be read; it then says so and offers to try again.
+- The server returns at most 200 checks of a company, newest first. When it returns 200 and all are later than the payment day, an older one may exist, so the page says that and gives no advice.
+
+No migration and no API change. Still only `GET` requests, and nothing is stored.

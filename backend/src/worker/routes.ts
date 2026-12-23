@@ -40,6 +40,7 @@ export type RouteId =
   | 'projects.create'
   | 'project.chain.list'
   | 'project.chain.add'
+  | 'project.catena.read'
   | 'chainParty.update'
   | 'dossier.get'
   | 'dossierDocuments.create'
@@ -492,6 +493,7 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/projects/:id/chain',
     methods: { GET: 'project.chain.list', POST: 'project.chain.add' },
   },
+  { path: '/projects/:id/catena', methods: { POST: 'project.catena.read' } },
   { path: '/chain-parties/:id', methods: { PATCH: 'chainParty.update' } },
   {
     path: '/projects/:id/visits',
