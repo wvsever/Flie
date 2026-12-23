@@ -1,0 +1,679 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9a8e3abe-9daa-4a29-bb1f-53f34de1ca52",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1057,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b871c0264ab26c833e587b59",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+      "startedAt": "2026-12-23T19:35:12Z",
+      "completedAt": "2026-12-23T19:42:27Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+          "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45"
+        },
+        {
+          "sourceId": "flemish-traffic-regulation-start-date-decree-2026-06-26",
+          "sourceSha256": "1e033cb0c005746b5b58276951c230182a253db87e80460adc4c0a93e5e16a78"
+        },
+        {
+          "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+          "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+        },
+        {
+          "sourceId": "flemish-rainwater-decree-2023",
+          "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+        },
+        {
+          "sourceId": "flemish-rainwater-guidance",
+          "sourceSha256": "a5e1483596c1d6697e4a3c8111bcafb110925dce14f26ec15d6f6c017ebcd0d1"
+        },
+        {
+          "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+          "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+        },
+        {
+          "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+          "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        }
+      ],
+      "assigned": [
+        "lk-07fa74d0-855f-454c-8f7d-be38f9dea8db",
+        "lk-42f2777e-5ba6-4cf9-9f10-04007ccf4769",
+        "lk-727cf6b8-b0e5-4268-8fee-77964b08b099",
+        "lk-827f6d2e-8ad9-45f7-b71c-033530861c5d",
+        "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+        "lk-9fdbc1e4-c8e1-4a7a-938d-db983321bffa",
+        "lk-a055e6b9-683b-4583-9f2b-67a887388519",
+        "lk-a4721de7-c408-44a5-b7f1-ba6fb2b17a07",
+        "lk-a4b54a91-956c-4319-a413-b105d73b75c4",
+        "lk-af24bb53-dc42-4d59-bed9-dac3b857de36",
+        "lk-b3170017-b064-48d7-94f1-e17330faafda"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-07fa74d0-855f-454c-8f7d-be38f9dea8db",
+          "inputSha256": "c38b66672f4641be29387aea8d4eaa6bacf807e1767d387aaca1a4945f754d38",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/4",
+              "explanation": "The limitation says the royal decree of 3 June 2024 on the Code of the public road (whose definitions art. 2 of the Flemish regulation adopts) 'is not archived with this source'; it is archived as public-road-code-royal-decree-2024 (SHA-256 49f298bf\u2026). It was not read for this proposition, so the definitions (e.g. autosnelweg, openbare weg) remain unverified, but the note should not say the text is unavailable.",
+              "proposedCorrection": "Say that the federal royal decree of 3 June 2024 is archived as public-road-code-royal-decree-2024 but its definitions were not read for this record.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-07eb2ebb82cb67391885fc34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-57ae1811c145dda158379e08",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-340716f46485b863b2814211",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5f39022c3539bebdd0f242a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da66ec27b48244ef0bde6917",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e76976572aeebbd8240d5fb6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "public-road-code-royal-decree-2024 (archived; definitions of art. 2 adopted by art. 2, second paragraph, not read for this review)"
+          ],
+          "attestation": {
+            "propositionSha256": "c38b66672f4641be29387aea8d4eaa6bacf807e1767d387aaca1a4945f754d38",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 55 addresses whoever carries out works on the public road in the Flemish Region, typically a construction contractor, from 1 June 2027 (art. 62 as amended by the decree of 26 June 2026).",
+            "blind": true
+          },
+          "notes": "Art. 55 wording, art. 52 delegation, art. 53, art. 61 repeal and art. 62 (1 June 2027, BVR 2026-06-26/11) checked in the archived Justel HTML and the amending decree; the record correctly reads the rule as not yet in force on 23 December 2026. No ACTIVE duplicate found (lk-4decdd2d is a compound Ghent regulation record that only refers to art. 55)."
+        },
+        {
+          "propositionId": "lk-42f2777e-5ba6-4cf9-9f10-04007ccf4769",
+          "inputSha256": "ea29e37dce5725842c7a573578e137f753e6aa82b4466dacc4d6c67bbdaccb27",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6f4848c2cc4d55170fd4bb4f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ac52bfad5e28fefa8e518381",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-37b28655a808fcbd443e7d0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9d167620e95f83a986da6e62",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Later consolidations of the single-desk decree after the 20 June 2025 text update (none archived)",
+            "The agencies' approved form for the contractor certificate (not archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "ea29e37dce5725842c7a573578e137f753e6aa82b4466dacc4d6c67bbdaccb27",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company issues the invoices and the contractor certificate on the works carried out that its clients must attach to a request under art. 3.",
+            "blind": true
+          },
+          "notes": "Arts. 1, 2, 3 and 4 read in the archived Justel consolidation (8 archived versions, Inwerkingtreding 1 July 2022; art. 3 date '1 september 2025' inserted by BVR 2025-05-23/10). Quotations, the on-request duties and the scope of art. 1 match; currency beyond 20 June 2025 is correctly left unknown. Other single-desk records (art. 4 deadlines, art. 36 allowance, invoice eligibility) state different rules."
+        },
+        {
+          "propositionId": "lk-727cf6b8-b0e5-4268-8fee-77964b08b099",
+          "inputSha256": "9a36862665ced175705dbbad0e46eec06ac27fcbf9370a02bd110728eec5e9a2",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The transitional rule of art. 21 (applications and notifications filed, and exempt acts started, before 2 October 2023 are outside the regulation) and art. 22, second paragraph (public domain only for permit applications filed from 7 January 2025) are not mentioned; they are stated in the separate record lk-af24bb53-dc42-4d59-bed9-dac3b857de36, so this is a cross-reference gap, not a wrong claim.",
+              "proposedCorrection": "Add a limitation pointing to arts. 21-22 (lk-af24bb53-dc42-4d59-bed9-dac3b857de36) for the temporal scope.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b9bb62197a1b895e2d3ed92c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-80ac819dd79e2985fc3d1a7e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e230f7c7fa07d865dd073e3a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4734a86157a8be54a1371b6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d9be1dc2daecbd80806940c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-18a7fac83783015e8050afec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4d314f3b8558fb42708b064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79831a29e6baba146fb84b03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-733fdd85bb60889f2b3eebad",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "9a36862665ced175705dbbad0e46eec06ac27fcbf9370a02bd110728eec5e9a2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors building, extending or converting covered constructions or laying paving in Flanders install and connect the rainwater facilities that art. 10 requires.",
+            "blind": true
+          },
+          "notes": "Art. 10 wording, art. 7 \u00a7 5 (green roof, tank only), art. 8 \u00a7 2, art. 11 and art. 12 verified in the archived Codex consolidation applicable on 7 December 2026; all articles carry '02/10/2023 - ...'."
+        },
+        {
+          "propositionId": "lk-827f6d2e-8ad9-45f7-b71c-033530861c5d",
+          "inputSha256": "10581bca16c4412997c83cb8a213d97ccb0a9295509b7a58614d4c2a7932c838",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title locates the record at 'art. 8 \u00a7\u00a7 3-6', but the record now also states the art. 8 \u00a7 1 trigger and its 120 m\u00b2 exception (e6) and the art. 12 permit-authority exception (e7); the locator in the title is incomplete.",
+              "proposedCorrection": "Title the record 'art. 8 \u00a7\u00a7 1 and 3-6, with art. 12' or mention the trigger and exceptions in the title.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1e8423ac283d9964237eb30a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eadbb54f4e2b1e31f758349d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c0dde57d3fb24129a823557f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50078d8aa3150b14ad0ac494",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d4734a86157a8be54a1371b6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e230f7c7fa07d865dd073e3a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d9be1dc2daecbd80806940c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4d314f3b8558fb42708b064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79831a29e6baba146fb84b03",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM II art. 6.2.2.1.2 \u00a7 4 (emergency overflow rule to which art. 8 \u00a7 6 refers; not re-read for this review)"
+          ],
+          "attestation": {
+            "propositionSha256": "10581bca16c4412997c83cb8a213d97ccb0a9295509b7a58614d4c2a7932c838",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors who design and build infiltration facilities for works under art. 4 of the Rainwater Regulation 2023 in Flanders must meet these dimensions.",
+            "blind": true
+          },
+          "notes": "Art. 8 \u00a7\u00a7 1-6 and art. 12 verified in the archived Codex consolidation; the 120 m\u00b2 exception overlaps lk-67c68819 only as a cross-referenced condition, not a duplicate."
+        },
+        {
+          "propositionId": "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+          "inputSha256": "356159f0c7b1e6ee94b12f8d247230e933d489c037d8deb1b2326f772993f9a2",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12346bfad00a80e84e5d5947",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-37c8f90a224038a9194cf02e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1a6c1878665a1d1c69491ba2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e264f8112a3b8fd688c8f436",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-935f7a5cb9710798b75a4fd5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette text of the decree of 23 May 2025 (only the Codex open-data consolidation is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "356159f0c7b1e6ee94b12f8d247230e933d489c037d8deb1b2326f772993f9a2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The repealed decrees (stop-order fines, Milieuhandhavingsbesluit, Handhavingsbesluit Ruimtelijke Ordening) governed enforcement against construction sites in Flanders until 1 April 2026.",
+            "blind": false
+          },
+          "notes": "Arts. 18, 20, 21-25 read in the archived Codex text; art. 20 lists six repealed instruments, art. 25, 3\u00b0 brings the decree into force on 1 April 2026 except art. 18 (day after publication on 28 July 2025). Listed in knownReviewExposure, so attested non-blind; the law was verified independently."
+        },
+        {
+          "propositionId": "lk-9fdbc1e4-c8e1-4a7a-938d-db983321bffa",
+          "inputSha256": "3aae251732ed678aebe5da957176a82be7be875392e733f785e694839a43f37c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "explanation": "The limitation says the existing-tank rules are also stated in lk-5eb64146-ae50-4668-8dc3-f6dac509f450; that record is now SPLIT and the current art. 6.5.7.1 record is lk-48513488-4ec0-419b-862a-f3289e0ec0b7.",
+              "proposedCorrection": "Point the cross-reference to lk-48513488-4ec0-419b-862a-f3289e0ec0b7.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4c038979db98f02370a19dbc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0f774482b41e248fe316019b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ad2057b3fb29f367f1e29850",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2017aed61506e6027dc736dd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-59d3933244af80437ad06d9b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d947a77fef4f29dffe75fa28",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex 5.17.3 (leak-detection requirements) was not read",
+            "Belgian Official Gazette text of the amending decrees"
+          ],
+          "attestation": {
+            "propositionSha256": "3aae251732ed678aebe5da957176a82be7be875392e733f785e694839a43f37c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Heating installers and renovation contractors who place private above-ground heating-oil tanks under 5,000 kg for dwellings in Flanders must place them in a bund or use a qualifying double-walled tank.",
+            "blind": true
+          },
+          "notes": "Arts. 6.5.1.1, 6.5.2.1, 6.5.2.2 and 6.5.7.1 verified in both archived VLAREM II copies (Codex 13 December 2026 TOC shows open-ended versions); wording identical."
+        },
+        {
+          "propositionId": "lk-a055e6b9-683b-4583-9f2b-67a887388519",
+          "inputSha256": "41ff8e428a0543b896d6903efc27fce79a008df064a45c35d4a3e5aa0bf3995f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-32a956e5f9a96d92793b5555",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-163d5435da6cc55abca26505",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic annex 1 of VLAREM II in the Belgian Official Gazette"
+          ],
+          "attestation": {
+            "propositionSha256": "41ff8e428a0543b896d6903efc27fce79a008df064a45c35d4a3e5aa0bf3995f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Road-works and roofing contractors storing bitumen, tar or asphalt above 5000 kg at a yard operate a class 2 installation, while temporary storage on a building site is not classified.",
+            "blind": true
+          },
+          "notes": "Rubric 1.2 row checked in both archived VLAREM II copies and the 3 November 2026 annex 1 JSON (same wording). The VLAREBO 2007 rubric 1.2 records are different (historical soil-decree) rules."
+        },
+        {
+          "propositionId": "lk-a4721de7-c408-44a5-b7f1-ba6fb2b17a07",
+          "inputSha256": "dbacd85d53ca0a01c063734c68026d99c923f95c6246a126896a1c21323fdce4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/conditions/2",
+              "explanation": "The condition cites lk-4b4f4ae7-fdbe-4741-ae57-50ec43ae4344 for the art. 6.5.1.5 filling ban; that record is SPLIT and the ban is now stated in lk-0a39ecb5-862e-4489-92b6-a4fa49e8fcfb (which also cites art. 6.5.5.2 \u00a7 5).",
+              "proposedCorrection": "Point the cross-reference to lk-0a39ecb5-862e-4489-92b6-a4fa49e8fcfb.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a259ad0f5685d821a2f4d40b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0f774482b41e248fe316019b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c2725fe15e6d8116eaf96dcb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1d30507da1cb9fc087cb820c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d947a77fef4f29dffe75fa28",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREL rules on recognition of the erkende technicus (not checked)"
+          ],
+          "attestation": {
+            "propositionSha256": "dbacd85d53ca0a01c063734c68026d99c923f95c6246a126896a1c21323fdce4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The recognised technician who installs a private heating-oil tank in Flanders, often working for or with a heating or renovation contractor, must fix the green plate within one month.",
+            "blind": false
+          },
+          "notes": "Art. 6.5.4.3 (from 5 September 2016) and arts. 6.5.1.1, 6.5.1.5, 6.5.4.1, 6.5.4.4 and 6.5.5.2 read in both archived VLAREM II copies. Listed in knownReviewExposure, so attested non-blind; the law was verified independently."
+        },
+        {
+          "propositionId": "lk-a4b54a91-956c-4319-a413-b105d73b75c4",
+          "inputSha256": "8c1693a8d4c775650c390f73c2923d529e6849249f0f27b8fb93ea6c0a729a58",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e189e1e9e5f391b78cd6a01d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-89f7035e1410b6e3a3ecc445",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f3480a381e2960978446f584",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-856abbf196f87981d9073c1f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-054c6bfc59de173dcc4aaa1d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12b7640fec58a742f7080d15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9250e64cd084b951f8e0775",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREL rules on environmental-expert recognition (not checked)"
+          ],
+          "attestation": {
+            "propositionSha256": "8c1693a8d4c775650c390f73c2923d529e6849249f0f27b8fb93ea6c0a729a58",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that operates its own LPG refuelling station for its vehicles in Flanders is the operator addressed by art. 5.16.4.4.9.",
+            "blind": true
+          },
+          "notes": "Arts. 5.16.4.1.1, 5.16.4.4.0 and 5.16.4.4.9 (from 1 October 2019, open-ended in the 13 December 2026 Codex copy) verified; quotations and the 5.16.4.4.0, 6\u00b0 permit derogation correct."
+        },
+        {
+          "propositionId": "lk-af24bb53-dc42-4d59-bed9-dac3b857de36",
+          "inputSha256": "251e0636146c4e732bdc06cf8c17bef9c1b630fee8139fd901db5482c53bb379",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-79831a29e6baba146fb84b03",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4d314f3b8558fb42708b064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b5ff6c568c5d35ecafd135c4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "251e0636146c4e732bdc06cf8c17bef9c1b630fee8139fd901db5482c53bb379",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors doing building, paving and public-domain works in Flanders need the permit-application filing date to know whether the 2023 Rainwater Regulation applies.",
+            "blind": true
+          },
+          "notes": "Arts. 21 and 22 verified in the archived Codex consolidation; the guidance page is correctly kept as non-law and its divergent wording noted. Parts of the same dates appear inside the compound records lk-278071f6 and lk-79e5a18b, but neither states this temporal rule as its own, so there is no true duplicate."
+        },
+        {
+          "propositionId": "lk-b3170017-b064-48d7-94f1-e17330faafda",
+          "inputSha256": "72e9b681a69de1e8bf47295b5bb00705c667bd97b894f4d482cc3db2489ec55c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-4dc82e955b7e7db11736821e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8faf2910091eda98ca68b45c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ed6c05103523fcca6b93f65d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-db62df27f549c3d1595f9a97",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-198352833445d4dccfdc8429",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-38265b790236627d547b1344",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-965aafa027f24637f6687283",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9395120f0315534306b1017",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-efbc60f7dbbe2ee54ad7eb1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6594a863b1e57cb3f7822bc",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The decree of 7 June 2024 (BVR 2024-06-07/26) itself is not archived; only its Justel amendment notes were read"
+          ],
+          "attestation": {
+            "propositionSha256": "72e9b681a69de1e8bf47295b5bb00705c667bd97b894f4d482cc3db2489ec55c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors who laid driveways, uncovered constructions or outbuildings as permit-exempt works in Flanders between 2 October 2023 and 23 August 2024 relied on the 2023 natural-infiltration wording.",
+            "blind": true
+          },
+          "notes": "Rainwater Regulation arts. 13, 14 and 16 verified in the Codex consolidation; the Justel consolidation of the exemption decree (text updates to 26 November 2026) shows art. 2.1, 8\u00b0, 9\u00b0, 11\u00b0, art. 3.1, 8\u00b0 and art. 5.2, 3\u00b0 replaced by BVR 2024-06-07/26 (in force 24 August 2024) as stated."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 10.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.4
+        }
+      ],
+      "notes": "Final review of changed revisions. All members verified against the archived binding texts at base commit 4a1764bd; no MAJOR or CRITICAL findings. Members in knownReviewExposure attested blind false. The records' own LR5 improvement limitations name earlier review sessions; no review results, second opinions or run logs on these digests were read."
+    }
+  },
+  "baseCommit": "1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+  "createdAt": "2026-12-23T19:42:58Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
