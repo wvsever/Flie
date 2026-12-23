@@ -15,7 +15,7 @@ test.beforeEach(async ({ baseURL }) => {
   await setWorkerScreens(baseURL, true);
 });
 
-test('ten asked, ten ordered, eight delivered offline with a photographed note: counted once, two short, no price for the worker', async ({
+test('ten asked, ten ordered, eight delivered offline with a photographed note: counted once, two short, no price for the worker, and an invoice for ten waits for a person', async ({
   browser,
 }) => {
   const item = `Plasterboard ${String(Date.now())} (demo)`;
@@ -129,5 +129,44 @@ test('ten asked, ten ordered, eight delivered offline with a photographed note: 
       .first(),
   ).toBeVisible();
   await expect(supervisor.getByText('€')).toHaveCount(0);
+
+  // The supplier invoices all ten: unapproved until a person says why.
+  const invoiceId = await admin.evaluate(async (name) => {
+    const id = crypto.randomUUID();
+    const response = await fetch('/api/v1/supplier-invoices', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        id,
+        kind: 'invoice',
+        companyNumber: '0876543270',
+        supplierName: name,
+        number: `F-${id.slice(0, 6)}`,
+        issuedOn: new Date().toISOString().slice(0, 10),
+        netCents: 12_500,
+        vatCents: 2_625,
+      }),
+    });
+    if (!response.ok) throw new Error(`Recording failed: ${String(response.status)}`);
+    return id;
+  }, supplier);
+  await admin.goto(`/withholding-checks/supplier-invoices/${invoiceId}/order`);
+  const chosen = await admin.getByRole('option', { name: supplier }).getAttribute('value');
+  await admin.getByLabel('Order', { exact: true }).selectOption(chosen);
+  await admin.getByLabel(new RegExp(`${item.slice(0, 20)}.*quantity on the document`)).fill('10');
+  await admin.getByRole('button', { name: 'Save', exact: true }).click();
+  const comparison = admin.getByRole('region', { name: 'Comparison' });
+  await expect(comparison).toContainText('10 pieces invoiced in all, 8 pieces arrived');
+  await expect(comparison).toContainText('Not approved');
+  await expectNoAxeViolations(admin);
+  await admin.screenshot({ path: 'test-results/invoice-order.png', fullPage: true });
+  await admin.goto('/purchases');
+  await admin
+    .getByRole('region', { name: 'Invoices not approved yet' })
+    .getByRole('link', { name: supplier })
+    .click();
+  await comparison.getByLabel('Why do you approve it anyway?').fill('Two more on Friday (demo)');
+  await comparison.getByRole('button', { name: 'Approve' }).click();
+  await expect(comparison).toContainText('Approved by Alex Admin (demo)');
   await Promise.all([adminContext.close(), workerContext.close(), supervisorContext.close()]);
 });

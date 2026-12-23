@@ -4350,6 +4350,44 @@ export const pagesFr: PageMessages = {
   'purchases.refused.mutation-reused': 'Autre chose a déjà été envoyé à sa place. Réessayez.',
   'purchases.refused.http-404': 'Vous n’étiez pas sur ce chantier ce jour-là, ou il n’existe plus.',
   'purchases.refused.other': 'C’est refusé. Vérifiez et réessayez.',
+  'purchases.invoicesOpen': 'Factures pas encore approuvées',
+  'invoiceOrder.open': 'Commande',
+  'invoiceOrder.openNamed': 'Lier {number} à une commande',
+  'invoiceOrder.title': 'Facture et commande',
+  'invoiceOrder.hint':
+    'Choisissez la commande de ce document et ce qu’il facture. Flie le compare avec ce qui est arrivé et avec les prix de la commande. Approuver ne paie et ne comptabilise rien.',
+  'invoiceOrder.back': 'Retour aux factures de fournisseurs',
+  'invoiceOrder.toPurchases': 'Achats',
+  'invoiceOrder.choose': 'Commande',
+  'invoiceOrder.none': 'Choisissez une commande',
+  'invoiceOrder.sameSupplier': 'Commandes à ce fournisseur',
+  'invoiceOrder.others': 'Autres commandes',
+  'invoiceOrder.noOrders':
+    'Il n’y a pas de commande de l’année écoulée. Enregistrez-la d’abord sous Achats.',
+  'invoiceOrder.quantity': '{item} : quantité sur le document, en {unit}',
+  'invoiceOrder.lineHint':
+    '{ordered} commandés, {received} livrés. Laissez vide si ce n’est pas sur le document.',
+  'invoiceOrder.save': 'Enregistrer',
+  'invoiceOrder.quantityInvalid': 'Tapez une quantité comme 8 ou 2,5, ou laissez le champ vide.',
+  'invoiceOrder.empty': 'Tapez la quantité d’au moins une ligne.',
+  'invoiceOrder.compare': 'Comparaison',
+  'invoiceOrder.state.open': 'Pas approuvée',
+  'invoiceOrder.state.approved': 'Approuvée',
+  'invoiceOrder.approvedBy': 'Approuvée par {name}, {date}',
+  'invoiceOrder.excess': '{item} : {invoiced} facturés au total, {received} livrés',
+  'invoiceOrder.amount':
+    'Le document demande {asked} hors TVA ; ces quantités coûtent {expected} aux prix de la commande.',
+  'invoiceOrder.noPrice':
+    'La commande n’a pas de prix pour chaque ligne ; le montant n’a donc pas été comparé.',
+  'invoiceOrder.matches': 'Les quantités et le montant correspondent.',
+  'invoiceOrder.quantitiesMatch': 'On n’a pas facturé plus que ce qui est arrivé.',
+  'invoiceOrder.otherDocuments': 'Autres documents de cette commande',
+  'invoiceOrder.reason': 'Pourquoi l’approuvez-vous quand même ?',
+  'invoiceOrder.reasonNeeded': 'Il y a une différence. Dites pourquoi vous l’approuvez quand même.',
+  'invoiceOrder.approve': 'Approuver',
+  'invoiceOrder.reopen': 'Retirer l’approbation',
+  'invoiceOrder.clear': 'Détacher de cette commande',
+  'invoiceOrder.saved': 'Enregistré.',
   'deliveries.title': 'Livraisons',
   'deliveries.cardHint':
     'Du matériel commandé est arrivé ? Notez les quantités et photographiez le bon de livraison.',
@@ -5300,7 +5338,7 @@ export const pagesFr: PageMessages = {
   'supplierInvoices.hint':
     'Enregistrez une facture ou une note de crédit reçue, liez-la à un projet et préparez son paiement à partir d’ici.',
   'supplierInvoices.never':
-    'Flie ne conserve que les données principales. Conservez la facture elle-même dans votre comptabilité. Flie ne l’approuve pas, ne la comptabilise pas, ne la paie pas et ne dit pas qu’elle est valable.',
+    'Flie ne conserve que les données principales. Conservez la facture elle-même dans votre comptabilité. Flie ne la comptabilise pas, ne la paie pas et ne dit pas qu’elle est valable.',
   'supplierInvoices.addTitle': 'Enregistrer une facture',
   'supplierInvoices.file': 'Fichier de la facture (facultatif)',
   'supplierInvoices.fileHint':

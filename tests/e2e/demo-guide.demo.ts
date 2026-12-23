@@ -194,6 +194,13 @@ test('Kevin Vermeulen sees the prices and a request to order (BC13)', async ({ p
   await page.goto('/purchases');
   await expect(page.getByText('Isolatieplaat 10 cm (demo)').first()).toBeVisible();
   await expect(page.getByText(/11,45/)).toBeVisible();
+  await page
+    .getByRole('region', { name: 'Nog niet goedgekeurde facturen' })
+    .getByRole('link', { name: 'SYNTH-BOUW-0117' })
+    .click();
+  await expect(page.getByRole('region', { name: 'Vergelijking' })).toContainText(
+    /in totaal 10 .* gefactureerd, 8 .* geleverd/,
+  );
 });
 
 test('Dries Aerts finds the drain pipe to receive at Rijwoning Brugge (BC13)', async ({ page }) => {

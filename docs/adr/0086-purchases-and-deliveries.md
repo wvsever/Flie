@@ -4,7 +4,7 @@ Status: accepted by the agent on 23 December 2026 for a first slice of ticket [B
 
 ## Context
 
-BC13 asks that a foreman requests material from the phone, the office orders it from a supplier, whoever takes the delivery records what arrived with a photo of the note, and Flie shows the differences per project. Matching the supplier's invoice needs received invoices ([BC38](../belgian-construction-plan.md#ticket-bc38)), which are not on `main` yet.
+BC13 asks that a foreman requests material from the phone, the office orders it from a supplier, whoever takes the delivery records what arrived with a photo of the note, and Flie shows the differences per project. Matching the supplier's invoice needs received invoices ([BC38](../belgian-construction-plan.md#ticket-bc38)), which came later on 23 December 2026; see the amendment below.
 
 Two questions decide whether the agent may accept this ADR:
 
@@ -30,5 +30,16 @@ Two questions decide whether the agent may accept this ADR:
 
 ## Deferred
 
-- **The supplier's invoice.** "Receive an invoice for ten and keep it unapproved until a person resolves it" waits for BC38's received invoices and is BC13's next slice.
 - Sending an order to a supplier, prices with VAT, partial prices per delivery, and booking a delivery as material used on a work order.
+
+## Amendment: the supplier's invoice (23 December 2026)
+
+Accepted by the agent on 23 December 2026, on the same grounds as above: no new kind of personal data, and no legal rule as a block. Migration `0144_supplier_invoice_orders.sql`. It builds on received invoices ([ADR 0080](0080-supplier-invoices.md)).
+
+- **A person chooses.** An administrator picks the order a received invoice or credit note belongs to and types the quantities it charges. The page lists the supplier's own orders first and proposes nothing: ADR 0080 stores no invoice lines, so there is nothing to read them from. A document belongs to one order; an order can have several documents.
+- **The server compares.** Per order line, everything invoiced less everything credited is set against what arrived. The document's amount without VAT is set against its quantities at the order's prices, with one cent per line for rounding. While a price is missing the page says that the amount was not compared.
+- **Unapproved until a person approves it.** Every matched document starts unapproved. Approving one that differs needs a reason. Changing the order or the quantities makes it unapproved again, and an approval can be taken back. A later delivery or credit note changes the comparison shown, never a decision already made.
+- **Nothing follows from it.** Approving pays, books and blocks nothing. **Before a payment** does not look at it.
+- **Administrators only**, because it shows prices. A supervisor's list of purchases carries no invoices. **Purchases** shows an administrator the invoices not approved yet, and each order its documents.
+- **Records.** The audit trail says that a document was matched, approved, reopened or taken off its order, without the supplier, number, amount or reason. The match goes with its invoice when that is removed or its retention period ends. An order deleted by its own period takes its matches with it; the invoice stays.
+- **Not in this slice:** an invoice that covers several orders, reading quantities from a file, prices per delivery, and a role for approvers other than administrators.

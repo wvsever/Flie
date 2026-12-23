@@ -8,7 +8,12 @@ import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
 import { Session } from '../session/session.service';
 import { must } from '../testing/must';
-import { purchaseDelivery, purchaseOrder, purchaseRequest } from '../testing/purchases';
+import {
+  orderInvoice,
+  purchaseDelivery,
+  purchaseOrder,
+  purchaseRequest,
+} from '../testing/purchases';
 import { settle } from '../testing/settle';
 import Purchases from './purchases';
 
@@ -24,7 +29,7 @@ describe('Purchases (BC13)', () => {
   async function answerList(list: Partial<PurchaseList>) {
     http
       .expectOne((request) => isList(request.urlWithParams))
-      .flush({ from: '', to: '', complete: true, requests: [], orders: [], ...list });
+      .flush({ from: '', to: '', complete: true, requests: [], orders: [], invoices: [], ...list });
     await settle(fixture);
   }
 
@@ -88,6 +93,21 @@ describe('Purchases (BC13)', () => {
     expect(card.textContent).toContain('2 pieces');
     expect(root.textContent).toContain('12.50');
     expect(root.textContent).toContain('125.00');
+  });
+
+  it('lists the invoices a person still has to approve, with a link to compare them', async () => {
+    const invoice = orderInvoice();
+    await render('admin', {
+      orders: [purchaseOrder()],
+      invoices: [invoice, { ...invoice, invoiceId: 'i2', number: 'F-2', state: 'approved' }],
+    });
+    const card = must(root.querySelector('[aria-labelledby="purchase-invoices-heading"]'));
+    expect(card.querySelectorAll('a')).toHaveLength(1);
+    expect(card.querySelector('a')?.getAttribute('href')).toBe(
+      '/withholding-checks/supplier-invoices/i1/order',
+    );
+    expect(card.textContent).toContain('F-1');
+    expect(root.textContent).toContain('Approved');
   });
 
   it('lets a supervisor ask, but not order, decline or close', async () => {

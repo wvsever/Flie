@@ -4315,6 +4315,44 @@ export const pagesNl: PageMessages = {
     'Er werd al iets anders in de plaats verstuurd. Probeer opnieuw.',
   'purchases.refused.http-404': 'Je was die dag niet op deze werf, of ze bestaat niet meer.',
   'purchases.refused.other': 'Het werd geweigerd. Kijk het na en probeer opnieuw.',
+  'purchases.invoicesOpen': 'Nog niet goedgekeurde facturen',
+  'invoiceOrder.open': 'Bestelling',
+  'invoiceOrder.openNamed': '{number} aan een bestelling koppelen',
+  'invoiceOrder.title': 'Factuur en bestelling',
+  'invoiceOrder.hint':
+    'Kies bij welke bestelling dit document hoort en wat het aanrekent. Flie vergelijkt het met wat geleverd is en met de prijzen van de bestelling. Goedkeuren betaalt en boekt niets.',
+  'invoiceOrder.back': 'Terug naar leveranciersfacturen',
+  'invoiceOrder.toPurchases': 'Aankopen',
+  'invoiceOrder.choose': 'Bestelling',
+  'invoiceOrder.none': 'Kies een bestelling',
+  'invoiceOrder.sameSupplier': 'Bestellingen bij deze leverancier',
+  'invoiceOrder.others': 'Andere bestellingen',
+  'invoiceOrder.noOrders':
+    'Er is geen bestelling van het voorbije jaar. Leg ze eerst vast onder Aankopen.',
+  'invoiceOrder.quantity': '{item}: hoeveelheid op het document, in {unit}',
+  'invoiceOrder.lineHint':
+    '{ordered} besteld, {received} geleverd. Laat leeg als het niet op het document staat.',
+  'invoiceOrder.save': 'Bewaren',
+  'invoiceOrder.quantityInvalid': 'Typ een hoeveelheid zoals 8 of 2,5, of laat het veld leeg.',
+  'invoiceOrder.empty': 'Typ de hoeveelheid van minstens één lijn.',
+  'invoiceOrder.compare': 'Vergelijking',
+  'invoiceOrder.state.open': 'Niet goedgekeurd',
+  'invoiceOrder.state.approved': 'Goedgekeurd',
+  'invoiceOrder.approvedBy': 'Goedgekeurd door {name}, {date}',
+  'invoiceOrder.excess': '{item}: in totaal {invoiced} gefactureerd, {received} geleverd',
+  'invoiceOrder.amount':
+    'Het document vraagt {asked} zonder btw; deze hoeveelheden kosten {expected} tegen de prijzen van de bestelling.',
+  'invoiceOrder.noPrice':
+    'De bestelling heeft niet voor elke lijn een prijs, dus het bedrag is niet vergeleken.',
+  'invoiceOrder.matches': 'De hoeveelheden en het bedrag kloppen.',
+  'invoiceOrder.quantitiesMatch': 'Er is niet meer gefactureerd dan geleverd.',
+  'invoiceOrder.otherDocuments': 'Andere documenten bij deze bestelling',
+  'invoiceOrder.reason': 'Waarom keur je het toch goed?',
+  'invoiceOrder.reasonNeeded': 'Er is een verschil. Zeg waarom je het toch goedkeurt.',
+  'invoiceOrder.approve': 'Goedkeuren',
+  'invoiceOrder.reopen': 'Goedkeuring intrekken',
+  'invoiceOrder.clear': 'Loskoppelen van deze bestelling',
+  'invoiceOrder.saved': 'Bewaard.',
   'deliveries.title': 'Leveringen',
   'deliveries.cardHint':
     'Is er besteld materiaal geleverd? Noteer de hoeveelheden en fotografeer de leverbon.',
@@ -5254,7 +5292,7 @@ export const pagesNl: PageMessages = {
   'supplierInvoices.hint':
     'Leg een ontvangen factuur of creditnota vast, koppel ze aan een project en start de betaling van hieruit.',
   'supplierInvoices.never':
-    'Flie bewaart alleen de hoofdgegevens. Bewaar de factuur zelf in je boekhouding. Flie keurt ze niet goed, boekt of betaalt ze niet, en zegt niet dat ze geldig is.',
+    'Flie bewaart alleen de hoofdgegevens. Bewaar de factuur zelf in je boekhouding. Flie boekt of betaalt ze niet, en zegt niet dat ze geldig is.',
   'supplierInvoices.addTitle': 'Een factuur vastleggen',
   'supplierInvoices.file': 'Factuurbestand (optioneel)',
   'supplierInvoices.fileHint':

@@ -2316,6 +2316,26 @@ async function purchases(): Promise<number> {
       { orderLine: 2, quantityThousandths: 2_000 },
     ],
   });
+  // The supplier invoiced all ten boards: unapproved until the office says why (BC13).
+  const invoice = randomUUID();
+  await api('admin', 'POST', '/supplier-invoices', {
+    id: invoice,
+    kind: 'invoice',
+    companyNumber: '0102030439',
+    supplierName: words.boardSupplier,
+    number: 'SYNTH-BOUW-0117',
+    issuedOn: delivered,
+    netCents: 10 * 1_145 + 2 * 890,
+    vatCents: 2_778,
+  });
+  await api('admin', 'PUT', `/supplier-invoices/${invoice}/order`, {
+    orderId: boardOrder,
+    version: 0,
+    lines: [
+      { orderLine: 1, quantityThousandths: 10_000 },
+      { orderLine: 2, quantityThousandths: 2_000 },
+    ],
+  });
   const pipe = line(words.pipe, 12, 'metre');
   await order(
     await ask('bruges', addDays(today, 2), [pipe]),
@@ -4856,6 +4876,7 @@ async function main(): Promise<void> {
     const purchaseList = await api<{
       requests: { state: string }[];
       orders: { deliveries: { lines: { quantityThousandths: number }[] }[] }[];
+      invoices: { state: string }[];
     }>('admin', 'GET', `/purchases?from=${addDays(today, -30)}&to=${today}`);
     const houseVisits = (
       await api<{
@@ -5221,8 +5242,8 @@ async function main(): Promise<void> {
         paid.payments === 3 && paid.corrected === 1,
       ],
       [
-        'three documents received from suppliers, one linked to a project',
-        received.recorded === 3 && received.linked === 1,
+        'four documents received from suppliers, one linked to a project',
+        received.recorded === 4 && received.linked === 1,
       ],
       [
         'a company choice away from its default: evidence asked on every withholding check',
@@ -5270,8 +5291,9 @@ async function main(): Promise<void> {
           receiptStates.some((r) => r.state === 'submitted' && r.rejections.length === 1),
       ],
       [
-        'purchases: ten boards ordered and eight delivered, pipes expected, and a request to order',
+        'purchases: ten boards ordered and invoiced, eight delivered, pipes expected, and a request to order',
         purchased === 3 &&
+          purchaseList.invoices.filter((invoice) => invoice.state === 'open').length === 1 &&
           purchaseList.requests.filter((r) => r.state === 'open').length === 1 &&
           purchaseList.orders.length === 2 &&
           purchaseList.orders.some((o) => o.deliveries[0]?.lines[0]?.quantityThousandths === 8_000),

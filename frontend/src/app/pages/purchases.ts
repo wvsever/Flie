@@ -9,6 +9,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type {
+  OrderInvoice,
   PurchaseDelivery,
   PurchaseList,
   PurchaseOrder,
@@ -98,6 +99,21 @@ interface Asking {
             <p class="muted">{{ i18n.t('purchases.noDifferences') }}</p>
           }
         </section>
+
+        @if (unapproved().length > 0) {
+          <section class="card" aria-labelledby="purchase-invoices-heading">
+            <h2 id="purchase-invoices-heading">{{ i18n.t('purchases.invoicesOpen') }}</h2>
+            <ul class="rows">
+              @for (invoice of unapproved(); track invoice.invoiceId) {
+                <li class="row">
+                  <div class="row-main">
+                    <a [routerLink]="invoiceLink(invoice)">{{ invoiceText(invoice) }}</a>
+                  </div>
+                </li>
+              }
+            </ul>
+          </section>
+        }
 
         <section class="card" aria-labelledby="purchase-requests-heading">
           <h2 id="purchase-requests-heading">
@@ -262,6 +278,12 @@ interface Asking {
                   @if (total(order); as total) {
                     <span class="row-meta">{{ i18n.t('purchases.total', { amount: total }) }}</span>
                   }
+                  @for (invoice of invoicesOf(order); track invoice.invoiceId) {
+                    <span class="row-meta">
+                      <a [routerLink]="invoiceLink(invoice)">{{ invoiceText(invoice) }}</a>
+                      · {{ i18n.t(invoiceState(invoice)) }}
+                    </span>
+                  }
                   @if (order.reason) {
                     <span class="row-meta">{{
                       i18n.t('expenseReceipts.reasonWas', { reason: order.reason })
@@ -409,6 +431,10 @@ export default class Purchases implements OnInit {
   protected readonly finished = computed(() =>
     (this.list()?.requests ?? []).filter((request) => request.state !== 'open'),
   );
+  /** Matched invoices a person still has to approve; administrators only. */
+  protected readonly unapproved = computed(() =>
+    (this.list()?.invoices ?? []).filter((invoice) => invoice.state === 'open'),
+  );
   protected readonly differences = computed(() => differences(this.orders()));
   /** The request being ordered, 'new' for an order without one, or null. */
   protected readonly ordering = signal<string | null>(null);
@@ -537,6 +563,28 @@ export default class Purchases implements OnInit {
         supplier: order.supplierName,
       },
     );
+  }
+
+  protected invoicesOf(order: PurchaseOrder): readonly OrderInvoice[] {
+    return (this.list()?.invoices ?? []).filter((invoice) => invoice.orderId === order.id);
+  }
+
+  protected invoiceLink(invoice: OrderInvoice): string[] {
+    return ['/withholding-checks/supplier-invoices', invoice.invoiceId, 'order'];
+  }
+
+  protected invoiceText(invoice: OrderInvoice): string {
+    const order = this.orders().find((each) => each.id === invoice.orderId);
+    return [
+      `${this.i18n.t(`supplierInvoices.kind.${invoice.kind}`)} ${invoice.number}`,
+      order?.supplierName,
+      this.i18n.formatLocalDate(invoice.issuedOn),
+      formatEuro(invoice.netCents, this.i18n.locale()),
+    ].join(' · ');
+  }
+
+  protected invoiceState(invoice: OrderInvoice): MessageKey {
+    return `invoiceOrder.state.${invoice.state}`;
   }
 
   protected total(order: PurchaseOrder): string | null {
