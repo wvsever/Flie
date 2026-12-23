@@ -1,0 +1,471 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-52c62737-f33d-40c0-8e4f-e084f880129c",
+  "sessionId": "claude-20261223-b26-rv1",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 750,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b546f5be916da77da18a8d0f",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b26-rv1"
+      },
+      "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+      "startedAt": "2026-12-23T10:48:27Z",
+      "completedAt": "2026-12-23T10:53:50Z",
+      "assigned": [
+        "lk-1bd5a3d8-2465-4473-808c-daf7e71adea4",
+        "lk-3ac0d921-3f52-456a-9ae7-9ff5971f738b",
+        "lk-3af68da0-0648-4308-bd7d-ca5da78cd368",
+        "lk-510c1a3a-0552-412b-bb82-464147b6a031",
+        "lk-864272d3-0e10-4d82-86d8-40d917369d70"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1bd5a3d8-2465-4473-808c-daf7e71adea4",
+          "inputSha256": "f11a43b57c3188ead27b818b1eca5d270abacb764db9d12b4434da6cee6641a0",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title says 'authorisation prerequisites' without qualification, but the action covers only points 2.2.1-2.2.3. Points 2.2.4 (suitable, calibrated equipment) and 2.2.5 (manual and signed, dated declaration) are cumulative too. The first condition discloses that the list is partial but cites e1-e3, which do not show this.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Title: '... certification, damage cover and independence prerequisites'; add quotes of 2.2.4 and 2.2.5 as evidence for the first condition.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence/2/quote",
+              "explanation": "The quotation holds a replacement character (U+FFFD) in 'commerciële-', while the canonical passage text is readable.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Quote 'commerciële- en/of productieafdeling' as in the passage.",
+              "evidenceIds": [
+                "e3"
+              ],
+              "rootCause": "EXTRACTION"
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "'Applicable' ISO 9000-series certification drops the stated content: compatible with the intended activity and covering at least the production or shipping of dangerous goods.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State both qualifiers in the action.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f4",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The archived title note itself states that the rail provisions of this decree were repealed by the royal decree of 2 November 2017, art. 28, with effect from 7 December 2017. The record only asks to verify modal applicability and says no rail obligation is inferred; it does not give this archived fact.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation: rail provisions repealed from 7 December 2017 according to the archived title note; the archived annex can concern road (ADR) only since then.",
+              "evidenceIds": [
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f5",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Art. 2 of the decree excludes transport by vehicles of the armed forces and transport entirely within an enclosed area. The effect of these exclusions on the container-inspection annex is not stated in the text and is not mentioned in the record.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "ATOMICITY",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Not split: one actor, one trigger (seeking permission for own inspections), and cumulative conditions of a single authorisation.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-24531d00a08d286705c74e3e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d1decad2f0726a349dc29f0c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e12be6a0c759bbf409f16f5f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6b12832ab5eb6f850671ddf2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-93c9305fa485157711dcf44f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Start of the annex; art. 33 and Brussels repeal note."
+            }
+          ],
+          "unreadSources": [
+            "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not in the archived corpus and its host is blocked by this session's network settings; the limitation's article references were not verified.",
+            "ADR and RID annexes, in particular chapter 6.5 (IBC tests and inspections): not read."
+          ],
+          "notes": "Negative scenario: an owner who has the periodic inspections done by a recognised institution (the alternative in point 2.1) does not need these prerequisites.",
+          "attestation": {
+            "propositionSha256": "f11a43b57c3188ead27b818b1eca5d270abacb764db9d12b4434da6cee6641a0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-3ac0d921-3f52-456a-9ae7-9ff5971f738b",
+          "inputSha256": "8248df29584b0dee9ba8e9197ca567bb3535bb8aeb95c29fd3ebed2cf446445e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The archived title note itself states that the rail provisions of this decree were repealed by the royal decree of 2 November 2017, art. 28, with effect from 7 December 2017. The record only asks to verify modal applicability and says no rail obligation is inferred; it does not give this archived fact.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation: rail provisions repealed from 7 December 2017 according to the archived title note; the archived annex can concern road (ADR) only since then.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Art. 2 of the decree excludes transport by vehicles of the armed forces and transport entirely within an enclosed area. The effect of these exclusions on the container-inspection annex is not stated in the text and is not mentioned in the record.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e12be6a0c759bbf409f16f5f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-24531d00a08d286705c74e3e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d1decad2f0726a349dc29f0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6b12832ab5eb6f850671ddf2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9446543f63f186dd7122bcdd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-93c9305fa485157711dcf44f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Start of the annex; art. 33 and Brussels repeal note."
+            }
+          ],
+          "unreadSources": [
+            "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not in the archived corpus and its host is blocked by this session's network settings; the limitation's article references were not verified.",
+            "ADR and RID annexes, in particular chapter 6.5 (IBC tests and inspections): not read."
+          ],
+          "notes": "Point 2.5 supports at least five years and availability to the recognised institution. Negative scenario: an owner whose IBCs are inspected only by a recognised institution is not shown by this record to have the register duty. Base and Flemish annex wording compared for section 2: identical.",
+          "attestation": {
+            "propositionSha256": "8248df29584b0dee9ba8e9197ca567bb3535bb8aeb95c29fd3ebed2cf446445e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-3af68da0-0648-4308-bd7d-ca5da78cd368",
+          "inputSha256": "ba0535d50ff8c330fa45f60349775ab22be14f0f6e80194862d462433aa14d34",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The archived title note itself states that the rail provisions of this decree were repealed by the royal decree of 2 November 2017, art. 28, with effect from 7 December 2017. The record only asks to verify modal applicability and says no rail obligation is inferred; it does not give this archived fact.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation: rail provisions repealed from 7 December 2017 according to the archived title note; the archived annex can concern road (ADR) only since then.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Art. 2 of the decree excludes transport by vehicles of the armed forces and transport entirely within an enclosed area. The effect of these exclusions on the container-inspection annex is not stated in the text and is not mentioned in the record.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e12be6a0c759bbf409f16f5f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-24531d00a08d286705c74e3e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d1decad2f0726a349dc29f0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9446543f63f186dd7122bcdd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-93c9305fa485157711dcf44f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Start of the annex; art. 33 and Brussels repeal note."
+            }
+          ],
+          "unreadSources": [
+            "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not in the archived corpus and its host is blocked by this session's network settings; the limitation's article references were not verified.",
+            "ADR and RID annexes, in particular chapter 6.5 (IBC tests and inspections): not read."
+          ],
+          "notes": "Point 2.7 puts the cost of the recognised institution's controls on the owner or holder; no amount is given or claimed. Negative scenario: the external supervision of manufacturers has its own cost rule in point 1.5. Base and Flemish wording identical.",
+          "attestation": {
+            "propositionSha256": "ba0535d50ff8c330fa45f60349775ab22be14f0f6e80194862d462433aa14d34",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-510c1a3a-0552-412b-bb82-464147b6a031",
+          "inputSha256": "fcaa2cab100e4f2ac4e6d99ea275f80f568ae8e2e67bc3e7eb5c7abf50a3a904",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Three separate legal steps with different actors and triggers are in one record. (a) The recognised institution must revisit within three months after a control showing deficiencies and inform the minister's delegate; (b) it must inform the delegate immediately if deficiencies are found again; (c) the delegate then withdraws the permission. Withdrawal is an authority's decision on a different trigger, with its own legal effect, and has no time limit in the text, yet it sits in a 'deadline' record. The review protocol gives a distinct actor, trigger or consequence its own record.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split into: (1) recognised institution: follow-up visit within three months and informing the delegate; (2) recognised institution: immediate notification on repeated deficiencies; (3) minister's delegate: withdrawal of the permission on repeated deficiencies. Keep this record with successor links.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The archived title note itself states that the rail provisions of this decree were repealed by the royal decree of 2 November 2017, art. 28, with effect from 7 December 2017. The record only asks to verify modal applicability and says no rail obligation is inferred; it does not give this archived fact.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation: rail provisions repealed from 7 December 2017 according to the archived title note; the archived annex can concern road (ADR) only since then.",
+              "evidenceIds": [
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Art. 2 of the decree excludes transport by vehicles of the armed forces and transport entirely within an enclosed area. The effect of these exclusions on the container-inspection annex is not stated in the text and is not mentioned in the record.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e12be6a0c759bbf409f16f5f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-24531d00a08d286705c74e3e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d1decad2f0726a349dc29f0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9446543f63f186dd7122bcdd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-93c9305fa485157711dcf44f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Start of the annex; art. 33 and Brussels repeal note."
+            }
+          ],
+          "unreadSources": [
+            "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not in the archived corpus and its host is blocked by this session's network settings; the limitation's article references were not verified.",
+            "ADR and RID annexes, in particular chapter 6.5 (IBC tests and inspections): not read."
+          ],
+          "notes": "The individual statements are supported by the quotations; the defect is granularity. Base and Flemish wording identical."
+        },
+        {
+          "propositionId": "lk-864272d3-0e10-4d82-86d8-40d917369d70",
+          "inputSha256": "c7001341c8bf54d4406ebe23dd89cd0967c50ee8e7a0f5cd78f5de7a72178ec1",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Three separate legal steps with different actors and triggers are in one record. (a) The recognised institution checks the point 2.2 conditions and writes a report (2.3); (b) the owner or holder files a three-part dossier with the minister's delegate (2.4); (c) the delegate grants permission when the dossier shows all conditions are met. The actor field lists three parties and the record does not map each act to one main actor. The review protocol gives a distinct actor, trigger or consequence its own record.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split into: (1) recognised institution: check and report under 2.3; (2) owner or holder: dossier with its three elements under 2.4; (3) minister's delegate: grant of permission if all point 2.2 conditions are met. Link (2) to (1) and (3) to (2). Keep this record with successor links.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The archived title note itself states that the rail provisions of this decree were repealed by the royal decree of 2 November 2017, art. 28, with effect from 7 December 2017. The record only asks to verify modal applicability and says no rail obligation is inferred; it does not give this archived fact.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation: rail provisions repealed from 7 December 2017 according to the archived title note; the archived annex can concern road (ADR) only since then.",
+              "evidenceIds": [
+                "e7"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Art. 2 of the decree excludes transport by vehicles of the armed forces and transport entirely within an enclosed area. The effect of these exclusions on the container-inspection annex is not stated in the text and is not mentioned in the record.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e7"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-24531d00a08d286705c74e3e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d1decad2f0726a349dc29f0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e12be6a0c759bbf409f16f5f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6b12832ab5eb6f850671ddf2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-93c9305fa485157711dcf44f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Start of the annex; art. 33 and Brussels repeal note."
+            }
+          ],
+          "unreadSources": [
+            "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not in the archived corpus and its host is blocked by this session's network settings; the limitation's article references were not verified.",
+            "ADR and RID annexes, in particular chapter 6.5 (IBC tests and inspections): not read."
+          ],
+          "notes": "The individual statements are supported by the quotations; the defect is granularity. Base and Flemish wording identical."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.3
+        }
+      ],
+      "notes": "Findings of the earlier improvement result were read only after the records and archived text had been judged. Digest-bearing limitations and known exposure make these assessments non-blind."
+    }
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "createdAt": "2026-12-23T10:53:52Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
