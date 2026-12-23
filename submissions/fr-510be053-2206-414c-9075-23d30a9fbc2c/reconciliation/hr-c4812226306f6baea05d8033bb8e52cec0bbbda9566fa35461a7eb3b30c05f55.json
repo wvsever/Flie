@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-4d0903da1fc382317d00c85880528a27fb90d00df2dffb68e80ac529acf9f23e",
+        "assessmentSha256": "4d0903da1fc382317d00c85880528a27fb90d00df2dffb68e80ac529acf9f23e",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0fa6adc06c5a766e1946e2aa-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      },
+      {
+        "assessmentId": "qa-a6848ccb9b413cad2af717505fce8eb2ef64caf36444dcce093a6bdb3e78eb0b",
+        "assessmentSha256": "a6848ccb9b413cad2af717505fce8eb2ef64caf36444dcce093a6bdb3e78eb0b",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "41dc0b82ea4312c494f10c9b3db03d85aa63d3b509feebd254f1d1e15bd9eac3",
+    "propositionId": "lk-e682a680-4854-4652-84d4-d13325a6e583",
+    "results": [
+      {
+        "completedAt": "2026-12-17T19:55:24Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "134f37d2baf6cf46557a33dbd10abc6d0540e2856d24fd67f34a3aa6e1a38d81",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-0fa6adc06c5a766e1946e2aa-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "43026ff846a5509e899e933f773fd5d6106dfaf66d1426396cf18b179b6ab227",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-14T19:32:34.196Z",
+        "disposition": "REJECT",
+        "itemSha256": "be40cd2494f9e1071ab217e1b00d5afce8a83f4d937686be939805d219cf2829",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-dab9f56c3c01ca69251a663a",
+  "fence": 789,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "ACTOR",
+    "SCOPE",
+    "EVIDENCE_AVAILABILITY"
+  ],
+  "scope": "Energiedecreet art. 7.1/2.1: construction of cogeneration and renewable energy facilities as of societal interest, archived Codex version 1356267 (from 2018-12-24).",
+  "conclusion": "The article classifies the construction as of societal interest, subject to contrary provisions, and lets the Government set capacity conditions. It grants no permit and no exemption. Both reviews say this and differ in relevance and proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-0fa6adc06c5a766e1946e2aa-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Makes the same distinction, refers the consequences to planning law, and withholds a pass for present force.",
+    "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and asks for the limit that classification is not a permit. The wording supports that limit."
+  },
+  "evidence": [
+    {
+      "passageId": "p-cfc7bc71d6f26e9d4a2a057a",
+      "passageSha256": "bf595344bc386e96db4499b3b0e125df9346cd1afaef384ccb1aed2601af0890",
+      "provision": "Energiedecreet art. 7.1/2.1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1356267"
+    }
+  ],
+  "blockers": []
+}

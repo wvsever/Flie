@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+        "assessmentSha256": "120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+        "assessmentSha256": "c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "579ebfc6fb4d8017300f1d3fbaedce98f5ee452423c4a203b7ba148e4ff9a54d",
+    "propositionId": "lk-f69cbfb4-241c-4c94-b055-d292c2c26fa6",
+    "results": [
+      {
+        "completedAt": "2026-12-15T09:43:49.363Z",
+        "disposition": "REJECT",
+        "itemSha256": "59ecea1aeab356a8bcaf52b8fd615766b378c0e473f663bdb01e01f19a67211b",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c15776556a44cd196f9a111fe03c47a213cbe249f035822a26dfcb4d723af85f",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T20:29:24Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "d99a5eaeaf0bde6261c969f9eaf57f0b8eb8298bba999359408cac9db7efb4cf",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "59845f4b61e9c417fe14693addb08c81ad2b2aa3c44d41af4d42615bf71d64f0",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-dab9f56c3c01ca69251a663a",
+  "fence": 789,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "ACTOR",
+    "SCOPE",
+    "EVIDENCE_AVAILABILITY"
+  ],
+  "scope": "Energiedecreet art. 4/1.1.13 § 2: joint application for domain permission and environmental permit for thermal networks, archived Codex version 1490017 (from 2023-12-17).",
+  "conclusion": "The paragraph supports the joint application, the ten-day request, the thirty-day decision with two starting points, the single fifteen-day extension only for the second case, and tacit domain permission. Tacit permission does not extend to the environmental permit. Both reviews read it this way and differ in relevance and proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and spells out that the extension applies only outside a public inquiry. The text confirms this.",
+    "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Gives the same periods and the same limit on tacit permission, and withholds a pass for present force."
+  },
+  "evidence": [
+    {
+      "passageId": "p-5d18ae878df0162c81bbf12a",
+      "passageSha256": "f0800a010b2386bd42d6323e08882615c779cbe35fc9020e4c4f2e8ea003de35",
+      "provision": "Energiedecreet art. 4/1.1.13 § 2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1490017"
+    }
+  ],
+  "blockers": []
+}

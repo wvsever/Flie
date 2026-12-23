@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-23b073854fc452f1d20a7f10e8b770a4d72c9cf67f75aff76917019882ce3f8f",
+        "assessmentSha256": "23b073854fc452f1d20a7f10e8b770a4d72c9cf67f75aff76917019882ce3f8f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-9c21239b218ceaa5d9a5a37b76cc0dd3bfaeffe666684fea3f2fd34034ba4e35",
+        "assessmentSha256": "9c21239b218ceaa5d9a5a37b76cc0dd3bfaeffe666684fea3f2fd34034ba4e35",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "3402a3f944c8d8acad6fe910afeb44763b44c39fc31cac92e8164cf78255f9a9",
+    "propositionId": "lk-d37e5fa9-e7c3-4ad6-a91b-d528398440b8",
+    "results": [
+      {
+        "completedAt": "2026-12-15T09:43:49.363Z",
+        "disposition": "REJECT",
+        "itemSha256": "1c838d6569a94e82223a12b42d5e9f9e48f6a63ce5da2d5a8e7b15eddee6aba6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c15776556a44cd196f9a111fe03c47a213cbe249f035822a26dfcb4d723af85f",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T20:29:24Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "67ad1b8b3b90d2978f9c6692899df1ed9f57d24fccc69e39dc2f882468c49c02",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "59845f4b61e9c417fe14693addb08c81ad2b2aa3c44d41af4d42615bf71d64f0",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-dab9f56c3c01ca69251a663a",
+  "fence": 789,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "ACTOR",
+    "SCOPE",
+    "EVIDENCE_AVAILABILITY"
+  ],
+  "scope": "Energiedecreet art. 4.1.26 § 2: use of the regional public domain by the network operator, archived Codex version 1315788 (from 2018-01-01).",
+  "conclusion": "The paragraph is a power of the Flemish Government towards the network operator, exercised through the domain manager, as a derogation from § 1. No permit for a contractor follows. The reviews agree and differ in relevance and proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and notes that the link with § 1 and the three instruments should be explicit. The paragraph names all three.",
+    "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "States the same discretionary power and excludes any contractor entitlement; withholds a pass for present force."
+  },
+  "evidence": [
+    {
+      "passageId": "p-edcdce3b6fbc14d5990fd1b0",
+      "passageSha256": "37a737af34e725fe276046d55a03747337cf41ab17b128d26b74181e41da58e1",
+      "provision": "Energiedecreet art. 4.1.26 § 2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1315788"
+    }
+  ],
+  "blockers": []
+}

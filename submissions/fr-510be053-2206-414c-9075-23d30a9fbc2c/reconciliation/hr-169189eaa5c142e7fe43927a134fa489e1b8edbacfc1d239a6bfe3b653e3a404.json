@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-460647f4dac585cf13df81e65b530c9202414f93f66b64631fa6d225d6308ed6",
+        "assessmentSha256": "460647f4dac585cf13df81e65b530c9202414f93f66b64631fa6d225d6308ed6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-772616c561847c5e5bcd7e6d50beaa05758eaa0c895806e08e6a5ebcc3a3f089",
+        "assessmentSha256": "772616c561847c5e5bcd7e6d50beaa05758eaa0c895806e08e6a5ebcc3a3f089",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "bf4a4935b49ddcc54e1eaaa17b76d4656f269a7a3768eaa81bc0c19b508a2370",
+    "propositionId": "lk-c68de29f-98bd-4686-bf5a-64088950aba2",
+    "results": [
+      {
+        "completedAt": "2026-12-15T09:58:00Z",
+        "disposition": "REJECT",
+        "itemSha256": "73075f989f7e39284562b3cc8fe02c9f98c4e0fe7316bbcce1670431cb4afcce",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c8f7d5fac997f3768ec28b00b4551fbd3e1de68a5f096d942276f7bab127a589",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T20:10:33Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "759c9dd8277f3f5c208c5054725df397947010e5fcce7fd498b18a171d7a5208",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "21e5cd5ca60365d5ea77c9eab7b3860738f4aecaf1f1cf4213c078e00b3b45fe",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-dab9f56c3c01ca69251a663a",
+  "fence": 789,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "ACTOR",
+    "SCOPE",
+    "EVIDENCE_AVAILABILITY"
+  ],
+  "scope": "Energiedecreet art. 12.6.1 § 4: retention of grant-application data at the single desk, archived Codex version 1504095 (from 2024-05-27).",
+  "conclusion": "The paragraph allows retention up to fifteen years after the refusal or payment decision, and longer where necessary for once-only grants or intervals above fifteen years. It governs the desk, not the invoices or files of a contractor. The reviews agree on this and differ in relevance and proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and notes that \"single grant portal controller\" does not name the two controllers of § 3. That is a wording point the record still has to resolve.",
+    "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Supports the period and the exception, warns against using it as a general retention rule, and misses only proof of present force."
+  },
+  "evidence": [
+    {
+      "passageId": "p-0bdfd8764df95ba7b277d968",
+      "passageSha256": "24fed69baf7e60096734e267897f57e22c62d2141a20131f2b949b4dc53e5414",
+      "provision": "Energiedecreet art. 12.6.1 § 4",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1504095"
+    },
+    {
+      "passageId": "p-35218e4af3ce3dedd082daad",
+      "passageSha256": "80d13a134dffdbfa674a999625bb647e4c6adbc9d79262fe38801671ed447501",
+      "provision": "Energiedecreet art. 12.6.1 § 3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1504095"
+    }
+  ],
+  "blockers": []
+}
