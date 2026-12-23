@@ -5233,9 +5233,18 @@ class AssessmentTest(Fixture):
             conflicting = dict(rec, reviewerSession="claude-third", fence=fence+1,
                                outcome="UNRESOLVED", conclusion="Still disputed", blockers=["Scope uncertainty"])
             write_json(exact / hr.DIRECTORY / f"{hr.record_id(conflicting)}.json", conflicting)
-            report = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            # Two records, one pass over the passage files, and the same verdicts as reading them per record.
+            with mock.patch.object(quality, "index_passages", wraps=quality.index_passages) as reads:
+                report = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            self.assertEqual(reads.call_count, 1)
             self.assertEqual(report["counts"]["justifiedHistoryDifferences"], 0)
             self.assertEqual(report["counts"]["disputedHistoryReconciliations"], 1)
+            with mock.patch.object(hr, "passage_rows", return_value=None):
+                self.assertEqual(hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True), report)
+            shard = exact / passage_path.relative_to(self.seed)
+            shard.write_text(json.dumps(dict(row, article="2")) + "\n")
+            changed = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            self.assertEqual(changed["counts"]["authenticatedCurrentReconciliationRecords"], 0)
 
     def test_improvement_carries_no_assessment(self):
         ex = self.runner()
