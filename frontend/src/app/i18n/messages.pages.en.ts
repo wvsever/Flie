@@ -2505,6 +2505,16 @@ export const pagesEn = {
   'dossier.kind.qualification': 'Qualification',
   'dossier.kind.liability-insurance': 'Liability insurance',
   'dossier.kind.accident-insurance': 'Workplace accident insurance',
+  'dossier.kind.ten-year-insurance': 'Ten-year liability insurance',
+  'dossier.kind.recognition': 'Contractor recognition',
+  'dossier.label.ten-year-insurance': 'Insurer and its company number (optional)',
+  'dossier.label.recognition': 'Category and class (optional)',
+  'dossier.reference.ten-year-insurance': 'Policy number (optional)',
+  'dossier.reference.recognition': 'Register number (optional)',
+  'dossier.hint.ten-year-insurance':
+    'For works on a dwelling that need an architect, the contractor gives the client and the architect the certificate before starting (Act of 31 May 2017, art. 12).',
+  'dossier.hint.recognition':
+    'On works for a public authority, each subcontractor must meet the recognition rules for its share (royal decree of 14 January 2013, art. 78/1).',
   'dossier.kind.other': 'Other',
   'dossier.label': 'Name',
   'dossier.country': 'Issued by (optional)',

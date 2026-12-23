@@ -759,6 +759,41 @@ class BatchTests(unittest.TestCase):
             ci.assert_not_called()
             sync.assert_not_called()
 
+    def test_history_reconciliations_batch_unless_they_share_a_target(self):
+        first = "lk-11111111-1111-4111-8111-111111111111"
+        second = "lk-22222222-2222-4222-8222-222222222222"
+        directory = "docs/legal-knowledge/review/history-reconciliations/"
+        ids = ["hr-" + c * 64 for c in "ab"]
+        a, b = ({"path": directory + i + ".json", "sha": sha} for i, sha in zip(ids, (A, B)))
+        review = {"path": "docs/legal-knowledge/review/results/new-review.json", "sha": OLD}
+        self.assertTrue(batch.supported_paths([a["path"], b["path"], review["path"]]))
+        self.assertFalse(batch.supported_paths([a["path"], "scripts/legalfactory/quality.py"]))
+
+        def check(members, blobs):
+            encoded = {sha: json.dumps(value).encode() for sha, value in blobs.items()}
+            with patch.object(batch, "exact_blobs", return_value=encoded):
+                batch.member_dependency_check(SimpleNamespace(), members, {})
+
+        def target(pid):
+            return {"target": {"propositionId": pid}}
+
+        check([[a], [b]], {A: target(first), B: target(second)})
+        # An unlisted new review of the target invalidates the pinned history, in either order.
+        about_first = {"items": [{"propositionId": first}]}
+        for members, blobs in (
+            ([[a], [b]], {A: target(first), B: target(first)}),
+            ([[a], [review]], {A: target(first), OLD: about_first}),
+            ([[review], [a]], {A: target(first), OLD: about_first}),
+            ([[a], [b]], {A: target(first), B: dict(target(second), supersedes=ids[0])}),
+        ):
+            with self.assertRaisesRegex(batch.Ineligible, "cross-member legal proposition dependency"):
+                check(members, blobs)
+        check([[a], [review]], {A: target(first), OLD: {"items": [{"propositionId": second}]}})
+        check([[a, review], [b]], {A: target(first), OLD: about_first, B: target(second)})
+        for broken in ({}, {"target": None}, {"target": {"propositionId": "lk-x"}}):
+            with self.assertRaisesRegex(batch.Ineligible, "invalid legal record in batch"):
+                check([[a], [b]], {A: broken, B: target(second)})
+
     def test_navigation_regenerated_from_exact_combined_propositions(self):
         first = "lk-11111111-1111-4111-8111-111111111111"
         second = "lk-22222222-2222-4222-8222-222222222222"

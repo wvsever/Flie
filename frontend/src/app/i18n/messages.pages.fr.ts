@@ -2575,6 +2575,16 @@ export const pagesFr: PageMessages = {
   'dossier.kind.qualification': 'Qualification',
   'dossier.kind.liability-insurance': 'Assurance responsabilité',
   'dossier.kind.accident-insurance': 'Assurance accidents du travail',
+  'dossier.kind.ten-year-insurance': 'Assurance responsabilité décennale',
+  'dossier.kind.recognition': 'Agréation d’entrepreneur',
+  'dossier.label.ten-year-insurance': 'Assureur et son numéro d’entreprise (facultatif)',
+  'dossier.label.recognition': 'Catégorie et classe (facultatif)',
+  'dossier.reference.ten-year-insurance': 'Numéro de police (facultatif)',
+  'dossier.reference.recognition': 'Numéro d’enregistrement (facultatif)',
+  'dossier.hint.ten-year-insurance':
+    'Pour des travaux à une habitation qui exigent un architecte, l’entrepreneur remet l’attestation au maître de l’ouvrage et à l’architecte avant de commencer (loi du 31 mai 2017, art. 12).',
+  'dossier.hint.recognition':
+    'Pour des travaux d’un pouvoir public, chaque sous-traitant doit respecter les règles d’agréation pour sa part (arrêté royal du 14 janvier 2013, art. 78/1).',
   'dossier.kind.other': 'Autre',
   'dossier.label': 'Nom',
   'dossier.country': 'Délivré par (facultatif)',

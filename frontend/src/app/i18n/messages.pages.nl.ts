@@ -2539,6 +2539,16 @@ export const pagesNl: PageMessages = {
   'dossier.kind.qualification': 'Kwalificatie',
   'dossier.kind.liability-insurance': 'Aansprakelijkheidsverzekering',
   'dossier.kind.accident-insurance': 'Arbeidsongevallenverzekering',
+  'dossier.kind.ten-year-insurance': 'Tienjarige aansprakelijkheidsverzekering',
+  'dossier.kind.recognition': 'Erkenning als aannemer',
+  'dossier.label.ten-year-insurance': 'Verzekeraar en ondernemingsnummer (optioneel)',
+  'dossier.label.recognition': 'Categorie en klasse (optioneel)',
+  'dossier.reference.ten-year-insurance': 'Polisnummer (optioneel)',
+  'dossier.reference.recognition': 'Registratienummer (optioneel)',
+  'dossier.hint.ten-year-insurance':
+    'Voor werken aan een woning waarvoor een architect nodig is, geeft de aannemer het attest vóór de start aan de bouwheer en de architect (wet van 31 mei 2017, art. 12).',
+  'dossier.hint.recognition':
+    'Bij werken voor een overheid moet elke onderaannemer voor zijn deel aan de erkenningsregels voldoen (koninklijk besluit van 14 januari 2013, art. 78/1).',
   'dossier.kind.other': 'Ander',
   'dossier.label': 'Naam',
   'dossier.country': 'Uitgereikt door (optioneel)',
