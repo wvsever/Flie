@@ -148,6 +148,22 @@ import * as proposals from '../application/agent-proposals';
 import type { AgentActor } from '../application/agent-ports';
 import { D1AgentProposalStore } from './adapters/d1-agent-proposal-store';
 import { agentDeps, resolveAgent } from './agent-auth';
+import type { AgentOAuth, AssistantRequest } from './agent-oauth';
+import {
+  CONNECT_PAGE,
+  MCP_PATH,
+  RESOURCE_METADATA_PATH,
+  SERVER_METADATA_PATH,
+  oauthSettings,
+} from './agent-oauth-settings';
+import {
+  explain,
+  FlieError,
+  isRecord,
+  proposalIdFrom,
+  type AgentApi,
+} from '../agent-mcp/agent-api';
+import { deleteExpiredOAuthRecords } from './adapters/d1-oauth-store';
 import { D1DossierStore } from './adapters/d1-dossier-store';
 import * as safety from '../application/safety';
 import { D1SafetyStore } from './adapters/d1-safety-store';
@@ -289,8 +305,11 @@ import {
 import { OauthOidcProvider } from './adapters/oidc-provider';
 import {
   SESSION_COOKIE,
+  clearedConnectCookie,
   clearedSessionCookie,
+  connectCookie,
   isCrossSiteMutation,
+  readConnectCookie,
   readCookie,
   sessionCookie,
 } from './cookies';
@@ -356,6 +375,26 @@ interface Context {
   /** The agent behind a request to an agent route (ADR 0071); always null elsewhere. */
   readonly agent: AgentActor | null;
   readonly agents: agents.AgentDeps;
+  /** A secret of that agent, for the ids of its proposals. */
+  readonly agentIdSecret: string;
+  /** Connecting assistants by signing in (ADR 0076); null where it is off. */
+  readonly oauth: (() => Promise<AgentOAuth>) | null;
+}
+
+/** Loads the OAuth library only when a request needs it. Off on every demo. */
+function oauthLoader(
+  env: Env,
+  origin: string,
+  agentsDeps: agents.AgentDeps,
+  demo: DemoMode,
+): Context['oauth'] {
+  const settings = demo === 'none' ? oauthSettings(origin, env.AGENT_CLIENT_HOSTS) : null;
+  if (settings === null) return null;
+  let loaded: Promise<AgentOAuth> | null = null;
+  return () =>
+    (loaded ??= import('./agent-oauth').then(
+      (module) => new module.AgentOAuth(env.DB, settings, agentsDeps),
+    ));
 }
 
 type Handler = (context: Context) => Promise<Response>;
@@ -679,6 +718,69 @@ function callbackUrl(context: Context): string {
 }
 
 const id = (context: Context): string => context.params['id'] ?? '';
+/**
+ * The agent routes for the MCP tools: the same handlers, inputs, checks and answers as over HTTP.
+ * Limits were counted once, for the message.
+ */
+function agentApi(c: Context): AgentApi {
+  const call = async (
+    method: string,
+    path: string,
+    body?: unknown,
+  ): Promise<Record<string, unknown>> => {
+    const url = new URL(`${c.url.origin}/api/${API_VERSION}/agent${path}`);
+    const match = classifyRoute(method, url.pathname);
+    if (match.kind !== 'api' || !isAgentRoute(match.route) || match.route === 'agent.mcp')
+      throw new FlieError('Flie does not know this id.');
+    const response = await HANDLERS[match.route]({
+      ...c,
+      url,
+      params: match.params,
+      request: new Request(url, {
+        method,
+        ...(body === undefined
+          ? {}
+          : { body: JSON.stringify(body), headers: { 'content-type': 'application/json' } }),
+      }),
+    });
+    const answer: unknown = await response.json();
+    if (!response.ok) throw new FlieError(explain(response.status, isRecord(answer) ? answer : {}));
+    return isRecord(answer) ? answer : {};
+  };
+  return {
+    get: (path) => call('GET', path),
+    post: (path, body) => call('POST', path, body),
+    proposalId: (content) => proposalIdFrom(c.agentIdSecret, content),
+  };
+}
+
+/** Runs `use` with the request an assistant left in this browser, for an administrator. */
+async function withConnection(
+  c: Context,
+  use: (oauth: AgentOAuth, search: string) => Promise<Response>,
+): Promise<Response> {
+  const allowed = agents.mayConnect(c.actor);
+  if (!allowed.ok) return failureResponse(allowed.failure, c.requestId);
+  const search = readConnectCookie(c.request);
+  if (c.oauth === null || search === null)
+    return failureResponse({ kind: 'not-found' }, c.requestId);
+  const { RefusedRequest } = await import('./agent-oauth');
+  try {
+    return await use(await c.oauth(), search);
+  } catch (error) {
+    if (error instanceof RefusedRequest)
+      return failureResponse({ kind: 'conflict', reason: error.reason }, c.requestId);
+    throw error;
+  }
+}
+
+async function shownRequest(
+  oauth: AgentOAuth,
+  search: string,
+): Promise<AssistantRequest & { readonly id: string }> {
+  return { ...(await oauth.describe(search)), id: await sha256Hex(search) };
+}
+
 const proposalDeps = (context: Context): proposals.ProposalDeps => ({
   ...context.sites,
   proposals: new D1AgentProposalStore(context.env.DB),
@@ -2925,7 +3027,11 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
     }
     const { principal, session } = result.value;
     return redirect(
-      principal === 'customer' ? '/customer' : '/',
+      principal === 'customer'
+        ? '/customer'
+        : readConnectCookie(context.request) !== null
+          ? CONNECT_PAGE
+          : '/',
       context.requestId,
       sessionCookie(session.token, session.expiresAt),
     );
@@ -3079,7 +3185,11 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
 
   // ---- The company's agents (ADR 0071): administrators manage, an agent reads and proposes ----
   'agents.list': async (c) =>
-    respond(c, await agents.listAgents(c.agents, c.actor), (list) => ({ agents: list })),
+    respond(c, await agents.listAgents(c.agents, c.actor), (list) => ({
+      agents: list,
+      address: c.url.origin + MCP_PATH,
+      signIn: c.oauth !== null,
+    })),
   'agents.create': (c) =>
     demoRestricted(c.demo)
       ? Promise.resolve(demoDisabled(c))
@@ -3100,6 +3210,86 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         ),
   'agents.revoke': async (c) =>
     respond(c, await agents.revokeAgent(c.agents, c.actor, id(c)), (agent) => agent),
+  /** One MCP message, answered with the agent routes themselves (ADR 0076). */
+  'agent.mcp': (c) => {
+    if (c.url.search.includes('flie_agent_'))
+      return Promise.resolve(
+        problemResponse(
+          { status: 400, title: 'Bad Request', detail: 'Never put a key in an address.' },
+          c.requestId,
+        ),
+      );
+    if (c.agent === null) {
+      const response = failureResponse({ kind: 'unauthenticated' }, c.requestId);
+      if (c.oauth !== null)
+        response.headers.set(
+          'www-authenticate',
+          `Bearer realm="Flie", resource_metadata="${c.url.origin}${RESOURCE_METADATA_PATH}${MCP_PATH}"${
+            c.request.headers.has('authorization') ? ', error="invalid_token"' : ''
+          }`,
+        );
+      return Promise.resolve(response);
+    }
+    return withJson(c, async (message) => {
+      if (!isRecord(message))
+        return problemResponse(
+          { status: 400, title: 'Bad Request', detail: 'Send one message at a time.' },
+          c.requestId,
+        );
+      const { serveMcp } = await import('./agent-mcp');
+      const answer = await serveMcp(c.request, message, agentApi(c));
+      const response = new Response(answer.body, answer);
+      response.headers.set('cache-control', 'no-store');
+      response.headers.set('x-content-type-options', 'nosniff');
+      response.headers.set('x-request-id', c.requestId);
+      return response;
+    });
+  },
+
+  // Connecting an assistant by signing in (ADR 0076). The assistant sends the browser here; its
+  // request waits in a cookie while the administrator signs in, and is checked on the page.
+  'oauth.authorize': (c) => {
+    if (c.oauth === null)
+      return Promise.resolve(failureResponse({ kind: 'not-found' }, c.requestId));
+    const cookie = connectCookie(c.url.search);
+    return Promise.resolve(
+      cookie === null
+        ? problemResponse({ status: 400, title: 'Bad Request' }, c.requestId)
+        : redirect(CONNECT_PAGE, c.requestId, cookie),
+    );
+  },
+  'oauth.token': async (c) =>
+    c.oauth === null
+      ? failureResponse({ kind: 'not-found' }, c.requestId)
+      : (await c.oauth()).token(c.request),
+  'agentConnection.get': (c) =>
+    withConnection(c, async (oauth, search) =>
+      jsonResponse(await shownRequest(oauth, search), 200, c.requestId),
+    ),
+  'agentConnection.decide': (c) =>
+    withJson(c, (body) =>
+      withConnection(c, async (oauth, search) => {
+        const answer = isRecord(body) ? body : {};
+        const shown = await shownRequest(oauth, search);
+        // Another request may have come in since the page was shown.
+        if (answer['id'] !== shown.id)
+          return failureResponse({ kind: 'conflict', reason: 'stale-version' }, c.requestId);
+        let redirectTo: string;
+        if (answer['allow'] === false) redirectTo = await oauth.deny(search);
+        else if (answer['allow'] === true) {
+          const made = await agents.connectAgent(c.agents, c.actor, shown, answer);
+          if (!made.ok) return failureResponse(made.failure, c.requestId);
+          redirectTo = await oauth.allow(search, made.value.agentId, webRandom.token());
+        } else
+          return failureResponse(
+            { kind: 'invalid', field: 'allow', reason: 'boolean' },
+            c.requestId,
+          );
+        const response = jsonResponse({ redirectTo }, 200, c.requestId);
+        response.headers.append('set-cookie', clearedConnectCookie());
+        return response;
+      }),
+    ),
   'agent.self': (c) =>
     Promise.resolve(
       c.agent === null
@@ -3648,12 +3838,47 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
   };
 }
 
+/** How an assistant finds out how to sign in (RFC 9728 and RFC 8414, ADR 0076). */
+async function discovery(request: Request, env: Env): Promise<Response> {
+  const requestId = crypto.randomUUID();
+  const { origin, pathname } = new URL(request.url);
+  const deps: IdentityDeps = {
+    store: new D1IdentityStore(env.DB),
+    clock: { now: () => new Date().toISOString() },
+    random: webRandom,
+    hash: sha256Hex,
+  };
+  const demo = demoMode(env, signInProviders(env).offered.length > 0);
+  const oauth = oauthLoader(env, origin, agentDeps(env.DB, deps), demo);
+  try {
+    if (oauth !== null && request.method === 'GET') {
+      if ([RESOURCE_METADATA_PATH, RESOURCE_METADATA_PATH + MCP_PATH].includes(pathname))
+        return jsonResponse(
+          {
+            resource: origin + MCP_PATH,
+            authorization_servers: [origin],
+            bearer_methods_supported: ['header'],
+            resource_name: 'Flie',
+          },
+          200,
+          requestId,
+        );
+      if (pathname === SERVER_METADATA_PATH) return await (await oauth()).metadata(request);
+    }
+  } catch (error: unknown) {
+    logError(requestId, 'unhandled discovery error', error);
+    return problemResponse({ status: 500, title: 'Internal Server Error' }, requestId);
+  }
+  return problemResponse({ status: 404, title: 'Not Found' }, requestId);
+}
+
 // The entry module may export only handlers: workerd rejects any other named export.
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     const match = classifyRoute(request.method, url.pathname);
     if (match.kind === 'not-api') {
+      if (url.pathname.startsWith('/.well-known/oauth-')) return discovery(request, env);
       // Static assets normally answer before the Worker runs; this is a safety net.
       return env.ASSETS.fetch(request);
     }
@@ -3703,8 +3928,10 @@ export default {
               : null;
           // Agents exist only on a company's own installation, never on a demo.
           const agentsDeps = agentDeps(env.DB, deps);
-          const agent =
-            demo === 'none' ? await resolveAgent(match.route, request, agentsDeps) : null;
+          const oauth = oauthLoader(env, url.origin, agentsDeps, demo);
+          const resolved =
+            demo === 'none' ? await resolveAgent(match.route, request, agentsDeps, oauth) : null;
+          const agent = resolved?.actor ?? null;
           const limit = limitFor(
             match.route,
             request.method,
@@ -3758,6 +3985,8 @@ export default {
             customers: customersDeps,
             agent,
             agents: agentsDeps,
+            agentIdSecret: resolved?.idSecret ?? '',
+            oauth,
           };
           return await HANDLERS[match.route](context);
         }
@@ -3820,6 +4049,11 @@ export default {
     // Purchases (BC13, ADR 0086): the same period, from the year they were closed. Counts only.
     const purchased = await purchases.purchaseMaintenance(nightlySites, now, period.before);
     console.log(JSON.stringify({ level: 'info', message: 'purchase maintenance', ...purchased }));
+    const oauthRecords = await deleteExpiredOAuthRecords(
+      env.DB,
+      Math.floor(Date.parse(now) / 1000),
+    );
+    console.log(JSON.stringify({ level: 'info', message: 'oauth maintenance', oauthRecords }));
     const refusals = await deleteOldRefusals({
       refusals: new D1RefusalStore(env.DB),
       clock: deps.clock,
@@ -3830,8 +4064,12 @@ export default {
     );
     // Permit expiry reminders by e-mail (BC16, ADR 0052), before retention, so a permit about to
     // end is reminded of first. Counts only in the log.
+    // Read once for both kinds of reminder: a run may make fewer than 50 calls to D1.
+    const permitStore = new D1SitePermitStore(env.DB);
+    const reminderSettings = await permitStore.settings();
     const permitReminders = await sendPermitReminders({
-      permits: new D1SitePermitStore(env.DB),
+      permits: permitStore,
+      settings: () => Promise.resolve(reminderSettings),
       store: nightlySites.store,
       clock: deps.clock,
       random: webRandom,
@@ -3847,7 +4085,7 @@ export default {
       papers: new D1VehiclePaperStore(env.DB),
       reminders: new D1VehiclePaperReminderStore(env.DB),
       vehicles: new D1VehicleStore(env.DB),
-      settings: () => new D1SitePermitStore(env.DB).settings(),
+      settings: () => Promise.resolve(reminderSettings),
       clock: deps.clock,
       random: webRandom,
       mail: nightlySites.mail,

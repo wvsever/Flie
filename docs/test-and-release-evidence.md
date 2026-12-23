@@ -36,6 +36,7 @@
 | [EV-a390a359-9d61-44df-b924-cc607b22c636](test-and-release-evidence-details.md#ev-a390a359-9d61-44df-b924-cc607b22c636) | Company agents: identity, key and separate routes (ADR 0071, step 1) |
 | [EV-c7ce06f1-a245-4b79-86e2-675a239d392f](test-and-release-evidence-details.md#ev-c7ce06f1-a245-4b79-86e2-675a239d392f) | Company agents: proposals and their review (ADR 0071, step 2) |
 | [EV-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58](test-and-release-evidence-details.md#ev-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58) | Company agents: the connector, its guide and test papers (ADR 0071, step 3) |
+| [EV-8e2d6b17-4c3a-4f59-b0e1-95a7d3c8f264](test-and-release-evidence-details.md#ev-8e2d6b17-4c3a-4f59-b0e1-95a7d3c8f264) | Company agents: connecting by web address and by signing in (ADR 0076) |
 | [EV-410b0852-6813-4c2c-a881-6e42a213f3a8](test-and-release-evidence-details.md#ev-410b0852-6813-4c2c-a881-6e42a213f3a8) | Proposed withholding on a payment (BC34) |
 | [EV-876e9a05-6d1d-492e-a81c-3d44c42eda49](test-and-release-evidence-details.md#ev-876e9a05-6d1d-492e-a81c-3d44c42eda49) | Collective agreements behind Flie's figures (BC30) |
 | [EV-7a8a8845-fc88-4412-8bed-65cafbf5d03a](test-and-release-evidence-details.md#ev-7a8a8845-fc88-4412-8bed-65cafbf5d03a) | A site's days, crew and contractors counted from the plan (BC37) |

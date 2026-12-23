@@ -29,6 +29,7 @@ export async function resetDatabase(): Promise<void> {
     [
       'agent_proposals',
       'supplier_invoices',
+      'oauth_records',
       'audit_events',
       'agents',
       'snag_links',

@@ -1829,6 +1829,22 @@ This generalises how the Check in and out at work start date is already handled 
 
 **Owning detail** — [ADR 0071](adr/0071-company-agents.md).
 
+## D-3b8a51d6-90f7-4c1e-a2d4-7be06c95f318
+
+**An agent may connect by web address, with its key or by signing in**
+
+**Status** — Accepted by the project owner on 23 December 2026 ("Accept ADR 0075", now numbered 0076), item 194 of the [owner's checklist](owner-decisions.md), with all three recommendations; extended the same day ("Also implement OAuth").
+
+**Decision and reason** — A small company should not have to build and install a program. (a) Flie offers the agent's five tools at a web address, with the existing key. (b) Worker papers may be shared this way too, off by default and with a warning. (c) A temporary Cloudflare installation with invented data measured it and was deleted. (d) An administrator can also connect an assistant by signing in to Flie, which ChatGPT requires. An agent still only proposes.
+
+**Alternatives considered** — The key only, with OAuth when a company asks for it (the original recommendation); company papers only at the web address; only the local program.
+
+**Conditions** — Only administrators connect an assistant, and the connection stops with their role. Only known assistants' hosts are accepted. The OAuth library is kept up to date. A pilot with a real company needs separate approval.
+
+**Affected tickets** — BC4 (the dossier).
+
+**Owning detail** — [ADR 0076](adr/0076-remote-agent-connection.md).
+
 ## D-b4fd9533-628f-4c26-9410-2bdeb2d332c3
 
 **BC34, first slice: a proposed withholding on a payment, not stored**

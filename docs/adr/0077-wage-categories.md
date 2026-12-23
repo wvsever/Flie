@@ -8,7 +8,7 @@ Status: accepted by the project owner on 23 December 2026, who chose to record e
 
 ## Decision
 
-- **A category per worker, from a date** (`wage_categories`, migration 0109): I, I A, II, II A, III or IV (arts. 4 to 9), foreman (*meestergast*, art. 13), or none stated. A crew leader (*ploegbaas*, art. 14) is a mark beside a category, because a crew leader keeps one of their own. Each value counts until the worker's next one. A mistake is removed and recorded again.
+- **A category per worker, from a date** (`wage_categories`, migration 0131): I, I A, II, II A, III or IV (arts. 4 to 9), foreman (*meestergast*, art. 13), or none stated. A crew leader (*ploegbaas*, art. 14) is a mark beside a category, because a crew leader keeps one of their own. Each value counts until the worker's next one. A mistake is removed and recorded again.
 - **Administrators only**, on **Payroll export → Wage categories per worker** (`/payroll/wage-categories`), lazily loaded. The worker sees it in their data export, not on a screen.
 - **The payroll file repeats it.** Two columns, `wage_category` and `crew_leader`, come last on every line, so earlier columns keep their place. They follow the line's day, so a change within a week shows on the right days.
 - **A missing category never holds the file back.** The export names the workers marked as PC 124 blue-collar ([ADR 0039](0039-safety-qualifications.md)) who have none on some day of the file.
