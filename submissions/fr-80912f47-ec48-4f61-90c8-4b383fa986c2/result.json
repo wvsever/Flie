@@ -1,0 +1,800 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-229c0f556a0632c7c3655ad2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-im1"
+  },
+  "baseCommit": "56a5c23ed92ccc2aa02ac7e5b3a6c6eea587f048",
+  "startedAt": "2026-12-23T12:45:42Z",
+  "completedAt": "2026-12-23T12:55:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "sourceSha256": "5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab"
+    },
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    }
+  ],
+  "assigned": [
+    "lk-510c1a3a-0552-412b-bb82-464147b6a031",
+    "lk-864272d3-0e10-4d82-86d8-40d917369d70",
+    "lk-938b197c-c68d-42b8-822b-144ee1d31549",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000001",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000002",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000003",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000005",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000006"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-510c1a3a-0552-412b-bb82-464147b6a031",
+      "inputSha256": "fcaa2cab100e4f2ac4e6d99ea275f80f568ae8e2e67bc3e7eb5c7abf50a3a904",
+      "outputSha256": "b429fa78a05ab14939a0b297c2999bb1d43ab421b51f3aa2066f1d0fc27e12c0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Three separate legal steps with different actors and triggers are in one record. (a) The recognised institution must revisit within three months after a control showing deficiencies and inform the minister's delegate; (b) it must inform the delegate immediately if deficiencies are found again; (c) the delegate then withdraws the permission. Withdrawal is an authority's decision on a different trigger, with its own legal effect, and has no time limit in the text, yet it sits in a 'deadline' record. The review protocol gives a distinct actor, trigger or consequence its own record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into: (1) recognised institution: follow-up visit within three months and informing the delegate; (2) recognised institution: immediate notification on repeated deficiencies; (3) minister's delegate: withdrawal of the permission on repeated deficiencies. Keep this record with successor links.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: point 2.6 gives three steps, and the withdrawal is an act of the delegate without a time limit. Split into lk-b87b7a13-68e8-4060-97e5-a86d497f4c87, lk-aad3d82c-738f-4ace-b88d-ff5c1d7cc6b6 and lk-60b54cf4-1f77-4b86-be15-b758bed71af7; this record is kept with successor links.",
+          "resolutionEvidence": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived title note itself states that the rail provisions of this decree were repealed by the royal decree of 2 November 2017, art. 28, with effect from 7 December 2017. The record only asks to verify modal applicability and says no rail obligation is inferred; it does not give this archived fact.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation: rail provisions repealed from 7 December 2017 according to the archived title note; the archived annex can concern road (ADR) only since then.",
+          "evidenceIds": [
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title note is quoted and every successor states the rail repeal from 7 December 2017 as an exception. The Brussels repeal of the annex from 27 October 2022, also shown in the archive, is stated in the same way.",
+          "resolutionEvidence": [
+            "p-8bd8bf993a47b99be8c73b6c",
+            "p-e7b68433930361105849a232"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Art. 2 of the decree excludes transport by vehicles of the armed forces and transport entirely within an enclosed area. The effect of these exclusions on the container-inspection annex is not stated in the text and is not mentioned in the record.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e3"
+          ],
+          "resolutionNote": "Every successor quotes the Art. 2 exclusions. The text does not say whether they reach the container inspection rules of the annex; the successors keep this as UNKNOWN.",
+          "resolutionEvidence": [
+            "p-496b504088b9721cfc25943c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dadd6773e21a31e2d23a387",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b12832ab5eb6f850671ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9446543f63f186dd7122bcdd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not archived, not read.",
+        "ADR and RID, in particular chapter 6.5: not archived, not read."
+      ],
+      "successorIds": [
+        "lk-b87b7a13-68e8-4060-97e5-a86d497f4c87",
+        "lk-aad3d82c-738f-4ace-b88d-ff5c1d7cc6b6",
+        "lk-60b54cf4-1f77-4b86-be15-b758bed71af7"
+      ]
+    },
+    {
+      "propositionId": "lk-864272d3-0e10-4d82-86d8-40d917369d70",
+      "inputSha256": "c7001341c8bf54d4406ebe23dd89cd0967c50ee8e7a0f5cd78f5de7a72178ec1",
+      "outputSha256": "c8ca3ed20e4d0341035082e01bf0805771caaa7fabb54264757ed710b09a64d2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Three separate legal steps with different actors and triggers are in one record. (a) The recognised institution checks the point 2.2 conditions and writes a report (2.3); (b) the owner or holder files a three-part dossier with the minister's delegate (2.4); (c) the delegate grants permission when the dossier shows all conditions are met. The actor field lists three parties and the record does not map each act to one main actor. The review protocol gives a distinct actor, trigger or consequence its own record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into: (1) recognised institution: check and report under 2.3; (2) owner or holder: dossier with its three elements under 2.4; (3) minister's delegate: grant of permission if all point 2.2 conditions are met. Link (2) to (1) and (3) to (2). Keep this record with successor links.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: points 2.3 and 2.4 give three acts to three actors. Split into lk-f7af966f-df28-4c88-818f-26be9a448e9b, lk-a9602d90-0e27-4f3e-ac5b-d0d87f79b0e5 and lk-f793ddba-9b96-4760-b439-e4d89770c3f3, linked in that order; this record is kept with successor links.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived title note itself states that the rail provisions of this decree were repealed by the royal decree of 2 November 2017, art. 28, with effect from 7 December 2017. The record only asks to verify modal applicability and says no rail obligation is inferred; it does not give this archived fact.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation: rail provisions repealed from 7 December 2017 according to the archived title note; the archived annex can concern road (ADR) only since then.",
+          "evidenceIds": [
+            "e7"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title note is quoted and every successor states the rail repeal from 7 December 2017 as an exception. The Brussels repeal of the annex from 27 October 2022, also shown in the archive, is stated in the same way.",
+          "resolutionEvidence": [
+            "p-8bd8bf993a47b99be8c73b6c",
+            "p-e7b68433930361105849a232"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Art. 2 of the decree excludes transport by vehicles of the armed forces and transport entirely within an enclosed area. The effect of these exclusions on the container-inspection annex is not stated in the text and is not mentioned in the record.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e7"
+          ],
+          "resolutionNote": "Every successor quotes the Art. 2 exclusions. The text does not say whether they reach the container inspection rules of the annex; the successors keep this as UNKNOWN.",
+          "resolutionEvidence": [
+            "p-496b504088b9721cfc25943c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dadd6773e21a31e2d23a387",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b12832ab5eb6f850671ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9446543f63f186dd7122bcdd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not archived, not read.",
+        "ADR and RID, in particular chapter 6.5: not archived, not read."
+      ],
+      "successorIds": [
+        "lk-f7af966f-df28-4c88-818f-26be9a448e9b",
+        "lk-a9602d90-0e27-4f3e-ac5b-d0d87f79b0e5",
+        "lk-f793ddba-9b96-4760-b439-e4d89770c3f3"
+      ]
+    },
+    {
+      "propositionId": "lk-938b197c-c68d-42b8-822b-144ee1d31549",
+      "inputSha256": "1b45cba1372d32743e14b6f388889a4385b14ddb63f153947033188b91cf4622",
+      "outputSha256": "1ea6df9cf294a6e0872346ccea2f4440aba0109d6496b1b75e92f24c3f90128e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/0/quote",
+          "explanation": "The quotation stops after the first row (skin corrosion 1, 1A, 1B, 1C). The same entry continues with serious eye damage/eye irritation (3.3) category 1 and eye irritation (3.3) category 2, the hazard classes this eye statement mainly serves; Annex I table 3.3.5 confirms both. The record sends the reader to \"the listed classes and categories\" but shows only skin corrosion, so the scope of the statement is materially incomplete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote the two following rows as well and list all three class/category sets in conditions.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Confirmed: the entry continues with section 3.3 category 1 and eye irritation category 2. Both rows are quoted, all three sets are conditions, and Annex I table 3.3.5 is quoted as confirmation.",
+          "resolutionEvidence": [
+            "e4",
+            "e5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The entry is not a legal definition but a precautionary statement with selection criteria (Art. 22(3), Annex IV part 1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Use kind \"reference\".",
+          "rootCause": "OTHER",
+          "resolutionNote": "The kind is now reference; the selection criteria of Art. 22(3) and Art. 28(1) are quoted.",
+          "resolutionEvidence": [
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2b3ae4700b06d86d9453d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a0d20632333fecef5936a43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2feeb3bed86c4ad02a9375ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000001",
+      "inputSha256": "c2dd408f04f717d1253a37e69c733b253fddc64536d55f56c520bb7df57048db",
+      "outputSha256": "a9c5ee17e5772bc69ded51c769692c7114e903fa1bce738dcf89832f96fb0b2a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/0/quote",
+          "explanation": "The action refers to P371 and \"its listed hazard categories\", but the quotation holds only oxidising liquids category 1. The entry also lists oxidising solids (2.14) category 1 and desensitised explosives (2.17) category 4. Two of the three hazard classes are missing from the evidence and are not named anywhere in the record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote the complete P371 entry and list the three classes and categories in conditions.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Confirmed: the entry has three rows. The two missing rows are quoted and the three classes and categories are a condition.",
+          "resolutionEvidence": [
+            "e1",
+            "e4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "P371 is only an opening phrase (\"In geval van grote brand en grote hoeveelheden:\"). Annex IV table 6.3 gives the combination P371 + P380 + P375, and the Annex I table for oxidising liquids uses that combination.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State that P371 is used in the combination P371 + P380 + P375.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The action says that P371 is an opening phrase used in P371 + P380 + P375; the Annex IV entry and the Annex I tables of sections 2.13, 2.14 and 2.17 are quoted.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4858eb448e92a5557dd8b977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2b3ae4700b06d86d9453d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7335a09750685a3b206c495c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa26902f8ad12e68300d6829",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe3897055308980fe61eea9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000002",
+      "inputSha256": "b6f1a3ce2148ea4d3b2b0fc3e21fc4c1610ef2ccdbfb39676a2ae143fbd0dbc8",
+      "outputSha256": "7b91a90a8e646bf4482ccbb7ae8ddd695bdb9e322872a9873e73f3a7c1959429",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record is an obligation without its trigger: conditions are empty and the action says only \"applicable\". The quoted entry limits P308+P311 to specific target organ toxicity after single exposure (3.8), categories 1 and 2; Annex I table 3.8.4 confirms this and gives category 3 other statements. Without this a reader cannot tell which products the duty concerns.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a condition: STOT single exposure category 1 or 2, where P308+P311 is selected for the label under Art. 22 and 28.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Confirmed: the entry limits the statement to section 3.8 categories 1 and 2. The classes and the label selection under Arts. 22 and 28 are now conditions, with Annex I table 3.8.4 quoted.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-408b56968f0120fe50c6f5b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea07afca17f0c50500d3a31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000003",
+      "inputSha256": "149e36fb711761ab89ca521cff47082e670be7a80921987846709125fba352b1",
+      "outputSha256": "d468b5671ad472f102c5d628cefef904ec971fe7641eba9fb87eef9c3f4769dc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action ties the condition \"indien water het risico vergroot\" to the flammable-liquid row only. The archived copy is a plain-text conversion that prints a column 5 text once, on the first row of an entry. In this same cell stands the instruction to specify suitable media, which must serve every row because the \"…\" in column 2 is common to all classes. The text therefore does not support limiting the water condition to flammable liquids; whether the cell spans all rows must be checked in the original table layout.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Do not assign the water condition to flammable liquids alone. Check the cell span in the Official Journal or EUR-Lex table, then state its scope; until then record it as unresolved.",
+          "rootCause": "EXTRACTION",
+          "missingSource": "Original table layout (row spans) of Annex IV table 6.3, P370 + P378, as replaced by Regulation (EU) 2016/918",
+          "resolutionNote": "The archive does not settle it: the conversion prints the column 5 text once, on the first row, and keeps no row spans. The separate P378 entry has the same defect. In other entries the first row carries a text for that row only (P321) while later rows carry their own. The record no longer limits the water condition to flammable liquids and states its reach as UNKNOWN, with the missing source named.",
+          "resolutionEvidence": [
+            "e1",
+            "e5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The hazard classes for which P370+P378 is listed are absent: flammable liquids 1-3, flammable solids 1-2, self-reactive types C-F, pyrophoric liquids 1 and solids 1, water-reactive 1-3, oxidising liquids 1-3 and solids 1-3, organic peroxides types C-F. Only the first is quoted, so the obligation has no stated trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote the complete entry and list the classes and categories in conditions.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "The complete entry is quoted and all nine classes with their categories or types are listed as a condition.",
+          "resolutionEvidence": [
+            "e1",
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-258151f0bea1dd32bd5e8320",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-129f4bb15bc0e6fb0abfdb24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV: not archived.",
+        "Original table layout (row spans) of Annex IV table 6.3, P370 + P378, as replaced by Regulation (EU) 2016/918: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000005",
+      "inputSha256": "d02d17ff45e3b2174b8f655cfc2a610367d7b194e64f295db9b3fa74ae70b0ae",
+      "outputSha256": "f7227f244ae2d85404c343f45a7d5a66c765a8c25d50f42a9cabf723d435e6ab",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two different statements: the Dutch text of P101 and the English and French texts of P102. The title names neither, and the Dutch text is not identified as P101 although the preceding passage gives that heading. A reader could take the Dutch medical-advice text and the English/French children text for translations of one statement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Split into one record for P101 and one for P102, each with its code in the title, the \"P101 | Taal\" or \"P102 | Taal\" heading as evidence and the matching NL, FR and EN lines.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: the Dutch line belongs to P101, the English and French lines to P102. Split into lk-414d134f-dbb2-4d9c-b85c-73f1041cdbfa (P101) and lk-68597445-c612-47ae-8aba-ee85c3871606 (P102), each with its heading and its Dutch, English and French lines.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Part 1 table 6.1 of the same archive words P101 and P102 differently in Dutch (\"de verpakking of het etiket meenemen\"; \"Buiten bereik van kinderen houden\"). Art. 22(4) points to part 2 for the text to use. The record does not mention the difference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Note the difference and that Art. 22(4) refers to part 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor gives the different Dutch wording of part 1 and quotes Art. 22(4), which refers to part 2.",
+          "resolutionEvidence": [
+            "p-d888a7efaf28becda4cd1329",
+            "p-1b918ac944b9370e7e20fa24",
+            "p-fe7d606871564549a6b095a3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "\"Preserve the archived wording\" omits that the Annex IV introduction allows slight deviations that help communication and do not weaken the safety advice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Mention the permitted deviations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor states the permitted slight deviations as an exception with the quotation from the introduction to Annex IV.",
+          "resolutionEvidence": [
+            "p-d888a7efaf28becda4cd1329"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor \"Label localisation implementer\" is not a role in CLP. Label duties lie with the supplier (Art. 4(4); Art. 2(26)).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name the supplier (manufacturer, importer, downstream user or distributor placing the product on the market) and mention localisation work only as product context.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Each successor names the supplier, with Art. 2(26) and Art. 4(4) quoted.",
+          "resolutionEvidence": [
+            "p-42af2978fd14645258f6be37",
+            "p-d96e06a8aeaa6bdf07a449d1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1902055f643e6dd7d03e298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be11a0cf21bf10898bda2e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47634e71efa6cfd6a482a210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b918ac944b9370e7e20fa24",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV: not archived."
+      ],
+      "successorIds": [
+        "lk-414d134f-dbb2-4d9c-b85c-73f1041cdbfa",
+        "lk-68597445-c612-47ae-8aba-ee85c3871606"
+      ]
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000006",
+      "inputSha256": "93f412f5620efd65c62838091ef7c2567966be5e2f67fc5f708b47ad299f64ba",
+      "outputSha256": "8214ddf820d87affd6619ff685628215725e9ddb519087ca5af1fa39f987deb6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record does not say which statement it covers (\"this precautionary text range\") and leaves the identifier to be verified. The archive settles it: the heading \"P212\" stands in the preceding passage p-6fff5263bc2b08756e7764de, and part 1 gives the same Dutch sentence under P212 for desensitised explosives (2.17) categories 1-4. Without the code the wording cannot be mapped or used.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Name P212 in title and action, cite the \"P212 | Language\" heading as evidence, and remove the instruction to verify the identifier.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: the heading \"P212 | Language\" stands in the preceding passage and part 1 gives the same Dutch sentence under P212. Title and action name P212; the instruction to verify the identifier is removed.",
+          "resolutionEvidence": [
+            "e6",
+            "e8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor \"Label localisation implementer\" is not a role in CLP. Label duties lie with the supplier (Art. 4(4); Art. 2(26)).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name the supplier (manufacturer, importer, downstream user or distributor placing the product on the market) and mention localisation work only as product context.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The actor is the supplier, with Art. 2(26) and Art. 4(4) quoted.",
+          "resolutionEvidence": [
+            "e4",
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32096663bd6cb37ff2541aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fff5263bc2b08756e7764de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c946bf293af6800b68d8551",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV: not archived."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-69c85351-2287-4d78-af70-8c4037ef2e4d",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-69c85351-2287-4d78-af70-8c4037ef2e4d",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-a56d5c71-96bb-4d3e-978d-ea8607c0c6d6",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}
