@@ -7,6 +7,7 @@ on:
       - docs/legal-acquisition-*.json
       - docs/texts-to-download.md
       - .github/scripts/*acqui*.py
+      - .github/scripts/*legal*source*recopy*.py
       - .github/scripts/*import-reviewed-legal-sources*.py
       - .github/workflows/legal-source-acquisition.yml
   push:
@@ -14,6 +15,7 @@ on:
     paths:
       - docs/legal-acquisition-*.json
       - .github/scripts/*acqui*.py
+      - .github/scripts/*legal*source*recopy*.py
       - .github/workflows/legal-source-acquisition.yml
   workflow_run:
     workflows: ['Legal factory requests']
@@ -81,6 +83,7 @@ jobs:
           python3 .github/scripts/test-legal-acquisition-backlog.py
           python3 .github/scripts/test-import-reviewed-legal-sources.py
           python3 .github/scripts/test-legal-acquisition-requests.py
+          python3 .github/scripts/test-legal-source-recopy.py
       - name: Retrieve previous successful attempt metadata
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || steps.requests.outputs.count != '0')
         env:

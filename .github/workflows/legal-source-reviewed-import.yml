@@ -6,6 +6,7 @@ on:
       - '.github/scripts/*prepare-reviewed-legal-import*.py'
       - '.github/scripts/*import-reviewed-legal-sources*.py'
       - '.github/scripts/reviewed_legal_registry.py'
+      - '.github/scripts/*legal*source*recopy*.py'
       - '.prettierrc'
       - '.github/scripts/legal-acquisition-backlog.py'
       - '.github/workflows/legal-source-reviewed-import.yml'
@@ -19,6 +20,7 @@ on:
       - '.github/scripts/*prepare-reviewed-legal-import*.py'
       - '.github/scripts/*import-reviewed-legal-sources*.py'
       - '.github/scripts/reviewed_legal_registry.py'
+      - '.github/scripts/*legal*source*recopy*.py'
       - '.prettierrc'
       - '.github/scripts/legal-acquisition-backlog.py'
       - '.github/workflows/legal-source-reviewed-import.yml'
@@ -49,6 +51,7 @@ jobs:
       - run: |
           python3 .github/scripts/test-import-reviewed-legal-sources.py
           python3 .github/scripts/test-prepare-reviewed-legal-import.py
+          python3 .github/scripts/test-legal-source-recopy.py
 
   prepare:
     needs: tests

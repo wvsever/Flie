@@ -29,6 +29,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'obligations/inventory',
     loadComponent: () => import('./obligation-inventory').then((m) => m.ObligationInventoryPage),
   },
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment), linked from both.
+  {
+    path: 'withholding-checks/payments',
+    loadComponent: () => import('./counterparty-payments').then((m) => m.CounterpartyPaymentsPage),
+  },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   // Itemised quotations (B1, ADR 0067); one quotation is linked from the list.
   { path: 'quotations', loadComponent: () => import('./quotations').then((m) => m.Quotations) },
