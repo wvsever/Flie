@@ -16,9 +16,23 @@ export const INVITATION_GRACE_DAYS = 30;
 /**
  * A site's link from its coordinator to a person in Flie (BC23, ADR 0046 amendment of
  * 6 December 2026) is cleared this long after the site was archived; the coordinator's company
- * and the dates stay with the site under ended-record retention.
+ * and the dates stay with the site under ended-record retention. Since the ADR 0012 amendment of
+ * 7 December 2026 the company chooses the days under Settings → Record retention, within the
+ * range below; this is the default until it does, and also the longest: a longer period would
+ * keep personal data beyond what the owner accepted (D-a7dc4e58) and needs the owner.
  */
 export const COORDINATOR_LINK_DAYS = 365;
+export const COORDINATOR_LINK_DAYS_RANGE = [1, COORDINATOR_LINK_DAYS] as const;
+
+/** Whether a value is a whole number of days the coordinator's link may be kept for. */
+export function isCoordinatorLinkDays(value: unknown): value is number {
+  return (
+    typeof value === 'number' &&
+    Number.isInteger(value) &&
+    value >= COORDINATOR_LINK_DAYS_RANGE[0] &&
+    value <= COORDINATOR_LINK_DAYS_RANGE[1]
+  );
+}
 
 /** The same calendar day `years` earlier; 29 February becomes 28 February. */
 export function yearsBefore(date: LocalDate, years: number): LocalDate {
