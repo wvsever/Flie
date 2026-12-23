@@ -110,6 +110,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Contractor recognition decision | [docs/adr/0083-contractor-recognition.md](adr/0083-contractor-recognition.md) |
 | Prevention documents decision | [docs/adr/0084-prevention-documents.md](adr/0084-prevention-documents.md) |
 | Handover dossier decision | [docs/adr/0085-handover-dossier.md](adr/0085-handover-dossier.md) |
+| Structured invoice file decision | [docs/adr/0092-structured-invoice-file.md](adr/0092-structured-invoice-file.md) |
 | Supplier invoices decision | [docs/adr/0080-supplier-invoices.md](adr/0080-supplier-invoices.md) |
 | Asking RSZ's withholding service | [docs/adr/0081-billretainment-consultation.md](adr/0081-billretainment-consultation.md) |
 | Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |

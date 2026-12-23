@@ -4370,6 +4370,45 @@ export const pagesEn = {
     'Earlier invoices for the same work, if there are any: Flie finds only earlier progress claims',
   'invoices.particular.other-statements':
     'Statements that other VAT rules ask for, such as for the reduced rate for renovation',
+  'eInvoice.title': 'Structured e-invoice',
+  'eInvoice.noVatNumber':
+    'This customer has no VAT number on the invoice, so Flie offers no structured file. A business customer’s VAT number goes in the customer’s details before you issue the invoice.',
+  'eInvoice.intro':
+    'For a business customer in Belgium, the default is a structured invoice sent over the Peppol network. Flie makes the file and does not send it: load it into your own Peppol provider or invoicing tool.',
+  'eInvoice.reference': 'Reference your customer asked for',
+  'eInvoice.referenceHint':
+    'The format needs one, such as an order number or the name of the person who ordered. It goes into the file only.',
+  'eInvoice.unit': 'What does the unit “{unit}” mean?',
+  'eInvoice.choose': 'Choose…',
+  'eInvoice.zero': 'Why is there no VAT on “{label}”?',
+  'eInvoice.zero.reverse-charge': 'The customer owes the VAT (reverse charge)',
+  'eInvoice.zero.exempt': 'Exempt from VAT',
+  'eInvoice.needs': 'The file still needs:',
+  'eInvoice.needs.seller': 'Your company’s name and address, under Invoices',
+  'eInvoice.needs.seller-number':
+    'Your Belgian VAT number, with correct check digits, under Invoices',
+  'eInvoice.needs.customer': 'The customer’s name and address',
+  'eInvoice.needs.customer-number':
+    'A Belgian VAT number for the customer, with correct check digits. Flie makes no file for a customer abroad',
+  'eInvoice.needs.due-date': 'A payment term, so that there is a due date',
+  'eInvoice.needs.lines': 'At least one line, each with a description',
+  'eInvoice.needs.buyer-reference': 'The customer’s reference',
+  'eInvoice.needs.unit': 'What each unit you typed yourself means',
+  'eInvoice.needs.zero-reason': 'The reason for each 0% rate',
+  'eInvoice.needs.exempt-statement':
+    'The statement that says why the supply is exempt, on the tax code',
+  'eInvoice.needs.totals':
+    'Amounts that add up the way the format asks. Make this one in your invoicing tool',
+  'eInvoice.issuedAlready':
+    'An issued invoice no longer changes. If something is missing from the invoice itself, correct it with a credit note and issue a new one, or make the file in your invoicing tool.',
+  'eInvoice.afterIssue':
+    'Nothing is missing. You can download the file once the invoice has its number.',
+  'eInvoice.noIban':
+    'Your bank account is not in the file, because it is empty or not a valid IBAN.',
+  'eInvoice.download': 'Download the e-invoice file',
+  'eInvoice.about': 'About this file',
+  'eInvoice.hint':
+    'The file follows Peppol BIS Billing 3.0 as read by Flie. Your Peppol provider checks it against all the rules before sending; Flie does not. It states Belgium as the country of both addresses and uses both company numbers as Peppol addresses. The default comes from royal decree no. 1 on VAT, art. 13ter; exceptions exist, so ask your accountant.',
   'invoices.advice.no-due-date': 'There is no payment term, so no due date is printed.',
   'invoices.creditNotes': 'Credit notes for this invoice:',
   'invoices.lines': 'Lines',

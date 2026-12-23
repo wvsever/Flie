@@ -2814,3 +2814,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules:** `frontend/src/app/pages/handover-rules.spec.ts`: every part, what is not recorded, the file read back, another project's file refused, and the changes.
 - **Screen:** `project-handover.spec.ts`; `tests/e2e/project-certificates.spec.ts` downloads a dossier, changes a certificate and compares, on desktop and mobile, with Axe.
 - **Not covered:** a project at the server's list limits; a specialist's or a native speaker's review.
+
+## EV-24728521-40eb-4fe9-a060-fa44f71fb1ca
+
+**Structured invoice file (BC38)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/e-invoice.spec.ts`: the file read back as the invoice, VAT groups, a credit note's signs, earlier claims, everything that can be missing, addresses and bank accounts; the card on a draft and on an issued invoice.
+- **Screen:** `tests/e2e/invoices.spec.ts` downloads the file of an issued progress claim, on desktop and mobile, with Axe.
+- **Outside the repository, once:** six synthetic files against the UBL 2.1 schemas and OpenPeppol's rules of release 2026.11, without errors ([how](adr/0092-structured-invoice-file.md#how-it-was-checked)).
+- **Not covered:** a real provider or recipient; a specialist's or a native speaker's review.

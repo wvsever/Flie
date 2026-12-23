@@ -77,7 +77,9 @@ import { CATEGORY_CODES, renewBy, renewSoon, type CompanyRecognition } from './r
               </div>
             </li>
           } @empty {
-            <li>{{ i18n.t('recognitions.none') }}</li>
+            @if (loaded()) {
+              <li>{{ i18n.t('recognitions.none') }}</li>
+            }
           }
         </ul>
       </section>
@@ -162,6 +164,8 @@ export class CompanyRecognitions {
   protected readonly codes = CATEGORY_CODES;
   protected readonly classes = ['1', '2', '3', '4', '5', '6', '7', '8'];
   protected readonly recognitions = signal<readonly CompanyRecognition[]>([]);
+  /** Until the list has been read, an empty one says nothing. */
+  protected readonly loaded = signal(false);
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
   protected readonly busy = signal(false);
   protected readonly category = signal('D');
@@ -249,6 +253,7 @@ export class CompanyRecognitions {
         '/company-recognitions',
       );
       this.recognitions.set(recognitions);
+      this.loaded.set(true);
     } catch (error: unknown) {
       this.fail(error);
     }

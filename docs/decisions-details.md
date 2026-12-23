@@ -1966,3 +1966,34 @@ This generalises how the Check in and out at work start date is already handled 
 **Decision and reason** — The browser assembles the dossier from lists it may already read and compares it with an earlier file on the device, so Flie keeps no second record. What is not recorded is named, and the page never says a dossier is complete.
 
 **Owning detail** — [ADR 0085](adr/0085-handover-dossier.md).
+
+## D-8ce4f230-cb85-48c2-984a-689a435e2d48
+
+**A structured invoice file the company sends itself**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6).
+
+**Decision and reason** — The browser makes the Peppol BIS file of an issued invoice between Belgian businesses, and the company loads it into its own provider or tool. It is the first step of [D-3a9722da-0993-46f9-ab21-ba75ac04c46b](#d-3a9722da-0993-46f9-ab21-ba75ac04c46b). What the invoice does not hold is asked or listed, never guessed. The owner's questions for B4 stay open.
+
+**Owning detail** — [ADR 0092](adr/0092-structured-invoice-file.md).
+
+## D-4a2d0403-edbe-44a6-8e69-02d820db58e1
+
+**Six open questions become company settings**
+
+**Status** — Decided by the project owner on 23 December 2026, in answer to six questions put to them that day: "Make them all configuration settings so the administrator of the construction company can decide".
+
+**Decision and reason** — Flie builds each of these as a setting under **Company choices**, and the company's administrator decides:
+
+1. BC36 (item 36): record per posted worker that the Limosa receipt was seen.
+2. BC35 (item 37): count a driver's kilometres towards the yearly 28,500 km.
+3. BC37 (items 39 and 94): an accident and first-aid log with the facts for the insurer's declaration, and a register of equipment inspections.
+4. BC39: which regional rules Flie shows.
+5. BC27: the ready-to-start note that utility plans are not recorded as received ([ADR 0069](adr/0069-ground-works-gap-and-walloon-notice.md)).
+6. BC44: a first-aid card on the worker's phone.
+
+**How the agent reads it** — A new setting is off until the administrator switches it on, because the first three record facts about people. The utility-plans note is already shown and stays on by default. Switching a setting off stops new records and deletes nothing. For BC39, each further regional rule may be built with its own setting, without a separate yes; the conditions of [D-9adaa761-e128-4acb-9d71-4ce982a5802a](#d-9adaa761-e128-4acb-9d71-4ce982a5802a) still hold: one rule at a time, its text and effective date saved and recorded, advice only, marked as not validated.
+
+**What it does not settle** — How long health data is kept and who may see it needs the safeguards of the Act of 30 July 2018, art. 9 (item 94), and a specialist's view before real use.
+
+**Affected tickets** — BC27, BC35, BC36, BC37, BC39, BC44.

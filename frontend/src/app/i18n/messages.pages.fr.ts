@@ -4488,6 +4488,44 @@ export const pagesFr: PageMessages = {
     'Les factures antérieures pour les mêmes travaux, s’il y en a : Flie ne trouve que les états d’avancement antérieurs',
   'invoices.particular.other-statements':
     'Les mentions qu’exigent d’autres règles de TVA, par exemple pour le taux réduit de rénovation',
+  'eInvoice.title': 'Facture électronique structurée',
+  'eInvoice.noVatNumber':
+    'Cette facture n’indique pas de numéro de TVA du client, donc Flie ne propose pas de fichier structuré. Le numéro de TVA d’un client professionnel s’ajoute aux données du client avant l’émission de la facture.',
+  'eInvoice.intro':
+    'Pour un client professionnel en Belgique, la règle par défaut est une facture structurée envoyée par le réseau Peppol. Flie crée le fichier et ne l’envoie pas : chargez-le chez votre propre fournisseur Peppol ou dans votre outil de facturation.',
+  'eInvoice.reference': 'Référence demandée par votre client',
+  'eInvoice.referenceHint':
+    'Le format en exige une, comme un numéro de commande ou le nom de la personne qui a commandé. Elle figure uniquement dans le fichier.',
+  'eInvoice.unit': 'Que signifie l’unité « {unit} » ?',
+  'eInvoice.choose': 'Choisir…',
+  'eInvoice.zero': 'Pourquoi n’y a-t-il pas de TVA sur « {label} » ?',
+  'eInvoice.zero.reverse-charge': 'Le client doit la TVA (autoliquidation)',
+  'eInvoice.zero.exempt': 'Exonéré de TVA',
+  'eInvoice.needs': 'Il manque encore au fichier :',
+  'eInvoice.needs.seller': 'Le nom et l’adresse de votre entreprise, sous Factures',
+  'eInvoice.needs.seller-number':
+    'Votre numéro de TVA belge, avec des chiffres de contrôle corrects, sous Factures',
+  'eInvoice.needs.customer': 'Le nom et l’adresse du client',
+  'eInvoice.needs.customer-number':
+    'Un numéro de TVA belge pour le client, avec des chiffres de contrôle corrects. Flie ne crée pas de fichier pour un client à l’étranger',
+  'eInvoice.needs.due-date': 'Un délai de paiement, pour qu’il y ait une échéance',
+  'eInvoice.needs.lines': 'Au moins une ligne, chacune avec une description',
+  'eInvoice.needs.buyer-reference': 'La référence du client',
+  'eInvoice.needs.unit': 'La signification de chaque unité que vous avez saisie vous-même',
+  'eInvoice.needs.zero-reason': 'La raison de chaque taux de 0 %',
+  'eInvoice.needs.exempt-statement': 'La mention qui explique l’exonération, sur le code TVA',
+  'eInvoice.needs.totals':
+    'Des montants qui concordent comme le format le demande. Créez celle-ci dans votre outil de facturation',
+  'eInvoice.issuedAlready':
+    'Une facture émise ne change plus. S’il manque quelque chose sur la facture elle-même, corrigez-la par une note de crédit et émettez-en une nouvelle, ou créez le fichier dans votre outil de facturation.',
+  'eInvoice.afterIssue':
+    'Il ne manque rien. Vous pourrez télécharger le fichier dès que la facture aura son numéro.',
+  'eInvoice.noIban':
+    'Votre compte bancaire ne figure pas dans le fichier, car il est vide ou n’est pas un IBAN valide.',
+  'eInvoice.download': 'Télécharger le fichier de facture électronique',
+  'eInvoice.about': 'À propos de ce fichier',
+  'eInvoice.hint':
+    'Le fichier suit Peppol BIS Billing 3.0 tel que lu par Flie. Votre fournisseur Peppol le contrôle selon toutes les règles avant l’envoi ; Flie ne le fait pas. Il indique la Belgique comme pays des deux adresses et utilise les deux numéros d’entreprise comme adresses Peppol. La règle par défaut vient de l’arrêté royal n° 1 sur la TVA, art. 13ter ; il existe des exceptions, demandez donc à votre comptable.',
   'invoices.advice.no-due-date':
     'Il n’y a pas de délai de paiement, donc aucune échéance n’est imprimée.',
   'invoices.creditNotes': 'Notes de crédit pour cette facture :',

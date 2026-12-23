@@ -133,3 +133,5 @@
 | [D-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1](decisions-details.md#d-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1) | BC31, first slice: the company's recognitions against the class a public contract needs, and its chain (ADR 0083) |
 | [D-faa90762-5e83-4ffb-aeb1-3179daf410d7](decisions-details.md#d-faa90762-5e83-4ffb-aeb1-3179daf410d7) | BC37: the company's prevention plans and external service as references with dates (ADR 0084) |
 | [D-82809b75-fcc1-4fc0-82e4-bd8472cd7e3b](decisions-details.md#d-82809b75-fcc1-4fc0-82e4-bd8472cd7e3b) | BC40: a handover dossier assembled on the device, compared with an earlier file (ADR 0085) |
+| [D-8ce4f230-cb85-48c2-984a-689a435e2d48](decisions-details.md#d-8ce4f230-cb85-48c2-984a-689a435e2d48) | BC38: a structured invoice file the company sends itself (ADR 0092) |
+| [D-4a2d0403-edbe-44a6-8e69-02d820db58e1](decisions-details.md#d-4a2d0403-edbe-44a6-8e69-02d820db58e1) | The owner turns six open questions into company settings the administrator decides |

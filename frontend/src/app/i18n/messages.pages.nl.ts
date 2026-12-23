@@ -4441,6 +4441,45 @@ export const pagesNl: PageMessages = {
     'Eerdere facturen voor hetzelfde werk, als die er zijn: Flie vindt alleen eerdere vorderingen op het contract',
   'invoices.particular.other-statements':
     'Vermeldingen die andere btw-regels vragen, zoals bij het verlaagde tarief voor renovatie',
+  'eInvoice.title': 'Gestructureerde e-factuur',
+  'eInvoice.noVatNumber':
+    'Op deze factuur staat geen btw-nummer van de klant, dus biedt Flie geen gestructureerd bestand aan. Het btw-nummer van een zakelijke klant vul je in bij de klantgegevens voordat je de factuur uitreikt.',
+  'eInvoice.intro':
+    'Voor een zakelijke klant in België is een gestructureerde factuur via het Peppol-netwerk de standaard. Flie maakt het bestand en verstuurt het niet: laad het in bij je eigen Peppol-aanbieder of facturatieprogramma.',
+  'eInvoice.reference': 'Referentie die je klant vroeg',
+  'eInvoice.referenceHint':
+    'Het formaat vraagt er een, zoals een bestelnummer of de naam van wie bestelde. Ze komt alleen in het bestand.',
+  'eInvoice.unit': 'Wat betekent de eenheid “{unit}”?',
+  'eInvoice.choose': 'Kies…',
+  'eInvoice.zero': 'Waarom is er geen btw op “{label}”?',
+  'eInvoice.zero.reverse-charge': 'De klant is de btw verschuldigd (btw verlegd)',
+  'eInvoice.zero.exempt': 'Vrijgesteld van btw',
+  'eInvoice.needs': 'Het bestand heeft nog nodig:',
+  'eInvoice.needs.seller': 'De naam en het adres van je bedrijf, onder Facturen',
+  'eInvoice.needs.seller-number':
+    'Je Belgische btw-nummer, met een juist controlegetal, onder Facturen',
+  'eInvoice.needs.customer': 'De naam en het adres van de klant',
+  'eInvoice.needs.customer-number':
+    'Een Belgisch btw-nummer van de klant, met een juist controlegetal. Voor een klant in het buitenland maakt Flie geen bestand',
+  'eInvoice.needs.due-date': 'Een betalingstermijn, zodat er een vervaldag is',
+  'eInvoice.needs.lines': 'Minstens één lijn, elk met een omschrijving',
+  'eInvoice.needs.buyer-reference': 'De referentie van de klant',
+  'eInvoice.needs.unit': 'Wat elke eenheid betekent die je zelf typte',
+  'eInvoice.needs.zero-reason': 'De reden voor elk tarief van 0%',
+  'eInvoice.needs.exempt-statement':
+    'De vermelding die zegt waarom er vrijstelling is, op de btw-code',
+  'eInvoice.needs.totals':
+    'Bedragen die kloppen zoals het formaat het vraagt. Maak deze in je facturatieprogramma',
+  'eInvoice.issuedAlready':
+    'Een uitgereikte factuur verandert niet meer. Ontbreekt er iets op de factuur zelf, verbeter ze dan met een creditnota en reik een nieuwe uit, of maak het bestand in je facturatieprogramma.',
+  'eInvoice.afterIssue':
+    'Er ontbreekt niets. Je kunt het bestand downloaden zodra de factuur haar nummer heeft.',
+  'eInvoice.noIban':
+    'Je bankrekening staat niet in het bestand, omdat ze leeg is of geen geldige IBAN is.',
+  'eInvoice.download': 'E-factuurbestand downloaden',
+  'eInvoice.about': 'Over dit bestand',
+  'eInvoice.hint':
+    'Het bestand volgt Peppol BIS Billing 3.0 zoals Flie het las. Je Peppol-aanbieder controleert het vóór verzending op alle regels; Flie doet dat niet. Het vermeldt België als land van beide adressen en gebruikt beide ondernemingsnummers als Peppol-adres. De standaard komt uit koninklijk besluit nr. 1 over de btw, art. 13ter; er zijn uitzonderingen, dus vraag het aan je boekhouder.',
   'invoices.advice.no-due-date':
     'Er is geen betalingstermijn, dus er wordt geen vervaldag gedrukt.',
   'invoices.creditNotes': 'Creditnota’s voor deze factuur:',
