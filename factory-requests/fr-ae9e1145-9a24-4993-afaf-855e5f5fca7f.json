@@ -1,0 +1,2115 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ae9e1145-9a24-4993-afaf-855e5f5fca7f",
+  "sessionId": "claude-20261223-im10",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 922,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-e6d0799626ba3bfd34da7f2b",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-im10"
+      },
+      "baseCommit": "5f38170b089f83bfa82381b15fb668b4c7444b85",
+      "startedAt": "2026-12-23T14:51:19Z",
+      "completedAt": "2026-12-23T15:02:29Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+          "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+          "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+        }
+      ],
+      "assigned": [
+        "lk-0e36440c-21fd-4a27-816b-95aec6f18c8e",
+        "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+        "lk-a6750baf-7438-4b82-93de-b90df731c9ab",
+        "lk-df018c77-af11-41cb-8d6b-fc47c68560c7",
+        "lk-f55b626d-3033-44ed-8e1b-583cfce84d88"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0e36440c-21fd-4a27-816b-95aec6f18c8e",
+          "inputSha256": "72a1a573312833a775840f9336fb9cc096e589364aaacfe672f1aaf61c623de3",
+          "outputSha256": "a539643694ec85fec4ca82e069a2dbb400a7c099fa997c3e4b393f89d37ecb2d",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "The record presents small dewatering and other non-classified extractions only as 'outside chapter 5.53' and its limitation sends them to art. 6.9.1.1 alone. Art. 6.9.1.2 (version from 5 March 2010, p-06e50ffb12389ad913b211ba), which art. 6.9.0.1 (p-3891b22d79b716bd4e93370d) applies to non-classified groundwater extraction and boreholes, repeats the three sentences of art. 5.53.2.1 word for word, including the clay plugs or cementing. A contractor with a small site dewatering would wrongly conclude that this rule does not apply.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Keep the exemptions from classification, but state in the same exception that art. 6.9.1.2 imposes the same rule on non-classified extractions and boreholes. Cite p-06e50ffb12389ad913b211ba and p-3891b22d79b716bd4e93370d as evidence and link lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b in the limitation next to lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7",
+                "e2"
+              ],
+              "resolutionNote": "Verified: art. 6.9.1.2 repeats the rule and art. 6.9.0.1 applies chapter 6.9 to non-classified groundwater extraction and boreholes. Both exceptions now say so with quotations, and the limitation links lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b.",
+              "resolutionEvidence": [
+                "p-06e50ffb12389ad913b211ba",
+                "p-3891b22d79b716bd4e93370d"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "Exemption c of rubric 53 (at most 150 m³ net a year) covers only applications other than those classified in rubric 53.5, 1° (operation of public roads, tunnels included, or public transport infrastructure) and 53.5, 2° (water control in mining subsidence areas). The record says only 'needed for the listed uses', so it hides this carve-out. The quotation e7 contains it.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Write: 'dewatering of at most 150 m³ net a year needed to keep structures or sites in use or to maintain them, except the dewatering classified in rubric 53.5, 1° (public roads and public transport infrastructure) or 53.5, 2° (mining subsidence areas)'.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7"
+              ],
+              "resolutionNote": "Verified in rubric 53, exemption c, and rubric 53.5. The carve-out for 53.5, 1° and 2°, is stated.",
+              "resolutionEvidence": [
+                "p-616080d736b9a0de54f47319",
+                "p-c71c1ef07d662b2559e980e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-06e50ffb12389ad913b211ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-28087a67bb3a6c2f77d3d958",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3891b22d79b716bd4e93370d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-464746ec4d83dd7210468eb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5b539a484b5d330c5db0b562",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-616080d736b9a0de54f47319",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-add271578a63200e28dfba34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c71c1ef07d662b2559e980e2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c72543cbe603ddb9a990141e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Code of good practice of annex 5.53.1 (technical detail on sealing): not compared"
+          ]
+        },
+        {
+          "propositionId": "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+          "inputSha256": "5e08978a0725239cf83c6316d201b1188146b42c3d708927a7ace0c5912eebe4",
+          "outputSha256": "9734f58cc26955847fac6c0e6c077d771d5ab0db220408976bbbde320c201c4a",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The record names only existing installations and the chapter exclusions. VLAREM II also limits siting rules (inplantingsregels) in part 3. Art. 3.1.1 § 5 (version from 23 February 2017, p-78a75d56aafbb7ca60a2131d): unless the environmental conditions say otherwise, siting rules do not apply to a new installation, or a permitted change to it, if they would prevent the right to operate obtained by a permit or notification, nor at renewal of that permit; siting rules that apply only because the classification list or a spatial plan changed also do not apply to a new change of at most 100 % of the operation allowed on that date. Art. 3.2.1.1 (p-c838b76466f43dc529bb350a) gives the first exemption to existing installations and art. 3.2.2.2 (p-cafd1dadd5b56693fbddd637) exempts a change of an existing installation of at most 100 % of the operation allowed on 1 January 1993. A lawfully permitted plant next to which a residential area is later designated would be shown as prohibited. The archived text does not define 'inplantingsregels'; a prohibition based only on location or distance fits its ordinary meaning.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add an exception that states art. 3.1.1 § 5 for new installations with an acquired right to operate, and arts. 3.2.1.1 and 3.2.2.2 for existing installations and their changes, with those passages as evidence. State as a limitation that the text does not define 'inplantingsregels'. Mention art. 3.2.2.1 (parts added after 1 January 1993 do not share the transitional rules).",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolutionNote": "Verified in arts. 3.1.1 § 5, 3.2.1.1, 3.2.2.1 and 3.2.2.2. Two exceptions added with quotations and a DEPENDS_ON relation to lk-4183d9ab-3497-4013-acc8-fed04e61e406. That the prohibition is a siting rule is recorded as a reading, because the text does not define inplantingsregels. The individual deviation of art. 1.2.2.1 is added too.",
+              "resolutionEvidence": [
+                "p-78a75d56aafbb7ca60a2131d",
+                "p-c838b76466f43dc529bb350a",
+                "p-cafd1dadd5b56693fbddd637",
+                "p-b9a42b4b6ac6d8f803830a7d",
+                "p-34030665bb225dc0df366df5",
+                "p-b9fd31ffcfaa296b934e1f92"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The record says the boundaries of residential areas follow from spatial planning rules that were not read. Art. 1.1.2 itself defines 'gebied' (p-5bc786d2a6a49d8e08f51174, p-cd8809d6ece6341821f83a76): areas of the regional plans, and areas and designation categories of other plans, spatial implementation plans and valid subdivision permits, which are equated with the regional-plan areas.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add that art. 1.1.2 ('gebied') equates the corresponding categories of the later plans, such as 'wonen', and valid subdivision permits with the regional-plan areas; keep the statement that the plans themselves were not read.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in art. 1.1.2 (gebied). Condition added; the limitation keeps that the plans were not read and notes that the equation clause names points b, c and d, not e.",
+              "resolutionEvidence": [
+                "p-5bc786d2a6a49d8e08f51174",
+                "p-cd8809d6ece6341821f83a76"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title limits the permit deviation to 'ceramic products'. That is the heading of section 5.30.1, but art. 5.30.1.1 applies the section to subrubrics 20.3.5, 30.2.1° and 30.9, and 30.2.1° in annex 1 (version from 3 November 2026, p-fd06f9bf5107679ef9915583) also covers objects of clay, gypsum, concrete and similar materials. A concrete products plant would misread the title.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Write in the title: 'a permit may deviate for installations of subrubrics 20.3.5, 30.2.1° and 30.9', and add to the exception that 30.2.1° also names concrete and gypsum objects while the section heading speaks of ceramic products.",
+              "rootCause": "OVERGENERALISED",
+              "evidenceIds": [
+                "e7",
+                "e8"
+              ],
+              "resolutionNote": "Verified in art. 5.30.1.1 and rubric 30.2.1°. Title and exception use the subrubrics; whether the heading limits the section stays unsettled in the limitations.",
+              "resolutionEvidence": [
+                "p-440a23799222a08235b5ab85",
+                "p-fd06f9bf5107679ef9915583",
+                "p-301a03a32f49c17ef70950bb"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-301a03a32f49c17ef70950bb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-34030665bb225dc0df366df5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-440a23799222a08235b5ab85",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-490c1a0244a3d3f030797452",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5bc786d2a6a49d8e08f51174",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6dceb3596d9425eb3e4682ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78a75d56aafbb7ca60a2131d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-89c82018280a6de0ff658e82",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8dc654b5a70d1805a3779db4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9cc7bd580decffd86f33ddef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9fd31ffcfaa296b934e1f92",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c838b76466f43dc529bb350a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cafd1dadd5b56693fbddd637",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cbc7c775456b8f2dc64fc11f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cd8809d6ece6341821f83a76",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd06f9bf5107679ef9915583",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ffc6fab444f0ddab28846390",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Spatial plans and the decree of 24 January 1984 on groundwater: not read; they set the zone boundaries"
+          ]
+        },
+        {
+          "propositionId": "lk-a6750baf-7438-4b82-93de-b90df731c9ab",
+          "inputSha256": "06a247a8c768218649328fd84e5667fa258c8fada84829144215f42a03bbcf18",
+          "outputSha256": "e2c9f00d23f05fd242531a6dfcd698d145b3d3513117ffccf8ec8fc9446ddb1b",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The record names only existing installations and the chapter exclusions. VLAREM II also limits siting rules (inplantingsregels) in part 3. Art. 3.1.1 § 5 (version from 23 February 2017, p-78a75d56aafbb7ca60a2131d): unless the environmental conditions say otherwise, siting rules do not apply to a new installation, or a permitted change to it, if they would prevent the right to operate obtained by a permit or notification, nor at renewal of that permit; siting rules that apply only because the classification list or a spatial plan changed also do not apply to a new change of at most 100 % of the operation allowed on that date. Art. 3.2.1.1 (p-c838b76466f43dc529bb350a) gives the first exemption to existing installations and art. 3.2.2.2 (p-cafd1dadd5b56693fbddd637) exempts a change of an existing installation of at most 100 % of the operation allowed on 1 January 1993. A lawfully permitted plant next to which a residential area is later designated would be shown as prohibited. The archived text does not define 'inplantingsregels'; a prohibition based only on location or distance fits its ordinary meaning.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add an exception that states art. 3.1.1 § 5 for new installations with an acquired right to operate, and arts. 3.2.1.1 and 3.2.2.2 for existing installations and their changes, with those passages as evidence. State as a limitation that the text does not define 'inplantingsregels'. Mention art. 3.2.2.1 (parts added after 1 January 1993 do not share the transitional rules).",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolutionNote": "Verified in arts. 3.1.1 § 5, 3.2.1.1, 3.2.2.1 and 3.2.2.2. Two exceptions added with quotations and a DEPENDS_ON relation to lk-4183d9ab-3497-4013-acc8-fed04e61e406. That the prohibition is a siting rule is recorded as a reading, because the text does not define inplantingsregels. The individual deviation of art. 1.2.2.1 is added too.",
+              "resolutionEvidence": [
+                "p-78a75d56aafbb7ca60a2131d",
+                "p-c838b76466f43dc529bb350a",
+                "p-cafd1dadd5b56693fbddd637",
+                "p-b9a42b4b6ac6d8f803830a7d",
+                "p-34030665bb225dc0df366df5",
+                "p-b9fd31ffcfaa296b934e1f92"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The record says the boundaries of residential areas follow from spatial planning rules that were not read. Art. 1.1.2 itself defines 'gebied' (p-5bc786d2a6a49d8e08f51174, p-cd8809d6ece6341821f83a76): areas of the regional plans, and areas and designation categories of other plans, spatial implementation plans and valid subdivision permits, which are equated with the regional-plan areas.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add that art. 1.1.2 ('gebied') equates the corresponding categories of the later plans, such as 'wonen', and valid subdivision permits with the regional-plan areas; keep the statement that the plans themselves were not read.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in art. 1.1.2 (gebied). Condition added; the limitation keeps that the plans were not read and notes that the equation clause names points b, c and d, not e.",
+              "resolutionEvidence": [
+                "p-5bc786d2a6a49d8e08f51174",
+                "p-cd8809d6ece6341821f83a76"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-34030665bb225dc0df366df5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-490c1a0244a3d3f030797452",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5bc786d2a6a49d8e08f51174",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78a75d56aafbb7ca60a2131d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-89c82018280a6de0ff658e82",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8dc654b5a70d1805a3779db4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9cc7bd580decffd86f33ddef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9fd31ffcfaa296b934e1f92",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c838b76466f43dc529bb350a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cafd1dadd5b56693fbddd637",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cbc7c775456b8f2dc64fc11f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cd8809d6ece6341821f83a76",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ffc6fab444f0ddab28846390",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Spatial plans and the decree of 24 January 1984 on groundwater: not read; they set the zone boundaries"
+          ]
+        },
+        {
+          "propositionId": "lk-df018c77-af11-41cb-8d6b-fc47c68560c7",
+          "inputSha256": "3470a939d5b5e473336809d6ef07a675c3a95d218bb6282732170274a46870c1",
+          "outputSha256": "9503caa79dd3b2b0d1f350e418abcc1ac0208f0d84bd0d8f32381ccb68a6baec",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "The record presents small dewatering and other non-classified extractions only as 'outside chapter 5.53' and its limitation sends them to art. 6.9.1.1 alone. Art. 6.9.1.2 (version from 5 March 2010, p-06e50ffb12389ad913b211ba), which art. 6.9.0.1 (p-3891b22d79b716bd4e93370d) applies to non-classified groundwater extraction and boreholes, repeats the three sentences of art. 5.53.2.1 word for word, including the sealing of the top. A contractor with a small site dewatering would wrongly conclude that this rule does not apply.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Keep the exemptions from classification, but state in the same exception that art. 6.9.1.2 imposes the same rule on non-classified extractions and boreholes. Cite p-06e50ffb12389ad913b211ba and p-3891b22d79b716bd4e93370d as evidence and link lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b in the limitation next to lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7",
+                "e2"
+              ],
+              "resolutionNote": "Verified: art. 6.9.1.2 repeats the rule and art. 6.9.0.1 applies chapter 6.9 to non-classified groundwater extraction and boreholes. Both exceptions now say so with quotations, and the limitation links lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b.",
+              "resolutionEvidence": [
+                "p-06e50ffb12389ad913b211ba",
+                "p-3891b22d79b716bd4e93370d"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "Exemption c of rubric 53 (at most 150 m³ net a year) covers only applications other than those classified in rubric 53.5, 1° (operation of public roads, tunnels included, or public transport infrastructure) and 53.5, 2° (water control in mining subsidence areas). The record says only 'needed for the listed uses', so it hides this carve-out. The quotation e7 contains it.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Write: 'dewatering of at most 150 m³ net a year needed to keep structures or sites in use or to maintain them, except the dewatering classified in rubric 53.5, 1° (public roads and public transport infrastructure) or 53.5, 2° (mining subsidence areas)'.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7"
+              ],
+              "resolutionNote": "Verified in rubric 53, exemption c, and rubric 53.5. The carve-out for 53.5, 1° and 2°, is stated.",
+              "resolutionEvidence": [
+                "p-616080d736b9a0de54f47319",
+                "p-c71c1ef07d662b2559e980e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-06e50ffb12389ad913b211ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-28087a67bb3a6c2f77d3d958",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3891b22d79b716bd4e93370d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-464746ec4d83dd7210468eb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5b539a484b5d330c5db0b562",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-616080d736b9a0de54f47319",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-add271578a63200e28dfba34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c71c1ef07d662b2559e980e2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c72543cbe603ddb9a990141e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Code of good practice of annex 5.53.1 (technical detail on sealing): not compared"
+          ]
+        },
+        {
+          "propositionId": "lk-f55b626d-3033-44ed-8e1b-583cfce84d88",
+          "inputSha256": "84b8667b53c8150605df373458535246575e3a2d6102ceaa9520ee49a1a0ffd9",
+          "outputSha256": "5e20bb219ceaefe3fd0579e2f6d0da8ce1880d7f2c7b628a01afccf442c11a95",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "The record presents small dewatering and other non-classified extractions only as 'outside chapter 5.53' and its limitation sends them to art. 6.9.1.1 alone. Art. 6.9.1.2 (version from 5 March 2010, p-06e50ffb12389ad913b211ba), which art. 6.9.0.1 (p-3891b22d79b716bd4e93370d) applies to non-classified groundwater extraction and boreholes, repeats the three sentences of art. 5.53.2.1 word for word, including the ban on connecting aquifers. A contractor with a small site dewatering would wrongly conclude that this rule does not apply.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Keep the exemptions from classification, but state in the same exception that art. 6.9.1.2 imposes the same rule on non-classified extractions and boreholes. Cite p-06e50ffb12389ad913b211ba and p-3891b22d79b716bd4e93370d as evidence and link lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b in the limitation next to lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7",
+                "e2"
+              ],
+              "resolutionNote": "Verified: art. 6.9.1.2 repeats the rule and art. 6.9.0.1 applies chapter 6.9 to non-classified groundwater extraction and boreholes. Both exceptions now say so with quotations, and the limitation links lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b.",
+              "resolutionEvidence": [
+                "p-06e50ffb12389ad913b211ba",
+                "p-3891b22d79b716bd4e93370d"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "Exemption c of rubric 53 (at most 150 m³ net a year) covers only applications other than those classified in rubric 53.5, 1° (operation of public roads, tunnels included, or public transport infrastructure) and 53.5, 2° (water control in mining subsidence areas). The record says only 'needed for the listed uses', so it hides this carve-out. The quotation e7 contains it.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Write: 'dewatering of at most 150 m³ net a year needed to keep structures or sites in use or to maintain them, except the dewatering classified in rubric 53.5, 1° (public roads and public transport infrastructure) or 53.5, 2° (mining subsidence areas)'.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7"
+              ],
+              "resolutionNote": "Verified in rubric 53, exemption c, and rubric 53.5. The carve-out for 53.5, 1° and 2°, is stated.",
+              "resolutionEvidence": [
+                "p-616080d736b9a0de54f47319",
+                "p-c71c1ef07d662b2559e980e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-06e50ffb12389ad913b211ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-28087a67bb3a6c2f77d3d958",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3891b22d79b716bd4e93370d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-464746ec4d83dd7210468eb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5b539a484b5d330c5db0b562",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-616080d736b9a0de54f47319",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-add271578a63200e28dfba34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c71c1ef07d662b2559e980e2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c72543cbe603ddb9a990141e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Code of good practice of annex 5.53.1 (technical detail on sealing): not compared"
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-158e6294-beed-4b56-a107-18a32954301b (evidence check)",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "remote factory executor at 5f38170b089f83bfa82381b15fb668b4c7444b85, 5 corrected records, all valid"
+        },
+        {
+          "command": "validate.proposition fr-158e6294-beed-4b56-a107-18a32954301b (graph check)",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "remote factory executor at 5f38170b089f83bfa82381b15fb668b4c7444b85, 5 corrected records, all valid"
+        },
+        {
+          "command": "validate.proposition fr-158e6294-beed-4b56-a107-18a32954301b (schema check)",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "remote factory executor at 5f38170b089f83bfa82381b15fb668b4c7444b85, 5 corrected records, all valid"
+        }
+      ],
+      "notes": "Corrections after the initial review by claude-20261223-fr8 (package lp-3f196baf63d0aa65d26b9233, submission fr-735b925d-e619-4c6d-ba39-a9e2a3854e70). Five records corrected, none split."
+    },
+    "propositions": {
+      "lk-0e36440c-21fd-4a27-816b-95aec6f18c8e": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0e36440c-21fd-4a27-816b-95aec6f18c8e",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.53.2.1 (groundwater extraction, rubric 53): clay plugs at the separating layers or cementing of the space between the inserted pipes and the borehole wall is mandatory",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-28087a67bb3a6c2f77d3d958",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het plaatsen van kleistoppen ter hoogte van de scheidende lagen of het cementeren van de ruimte tussen de ingebrachte buizen en de wand van het boorgat is verplicht. (ing. B.V.R. 19 januari 1999, art. 240, I: 1 mei 1999) ]"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c72543cbe603ddb9a990141e",
+            "versionId": "",
+            "versionStart": "2022-11-26",
+            "versionEnd": "",
+            "quote": "§ 1. De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in ru-briek 53 van de indelingslijst."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "Winning van grondwater"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "bemaling die technisch noodzakelijk is voor de verwezenlijking van werken of de aanleg van nutsvoorzieningen"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-add271578a63200e28dfba34",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "De peilputten worden aangelegd volgens de regels van het goede vakmanschap, vermeld in artikel 5.53.1.2, 5.53.2.1 en 5.53.2.2."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-464746ec4d83dd7210468eb0",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "De peilputten worden aangelegd volgens de regels van het goede vakmanschap, vermeld in artikel 5.53.1.2, 5.53.2.1 en 5.53.2.2."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "Uitzondering: De hierna vermelde inrichtingen die buiten beschermingszone type III liggen zijn niet ingedeeld: a. een grondwaterwinning waaruit het water uitsluitend met een hand-, voet-, of neuspomp wordt opgepompt b. een grondwaterwinning tot maximaal 150 m³ per jaar, waarvan het water uitsluitend voor huishoudelijke doeleinden wordt gebruikt; c. een bemaling met een netto opgepompt debiet van maximaal 150 m³ per jaar, noodzakelijk om een van de volgende activiteiten uit te voeren: 1) het gebruik of de exploitatie van constructies of terreinen mogelijk maken of houden; 2) onderhoudswerken uitvoeren aan die constructies die op het terrein aanwezig zijn, en voor andere toepassingen dan de toepassingen die ingedeeld zijn in rubriek 53.5, 1°, of 53.5, 2°, van de indelingslijst; d. een bemaling die technisch noodzakelijk is voor de volledige verwezenlijking van werken of de aanleg van nutsvoorzieningen, of die uitgevoerd wordt in het kader van een archeologisch vooronderzoek als vermeld in en conform het Onroerenderfgoeddecreet van 12 juli 2013, met inbegrip van het opnieuw in de ondergrond brengen van bemalingswater, met een opgepompt debiet van minder dan 1000 m³ per dag en minder dan 10.000 m³ per jaar en een verlaging van het grondwaterpeil tot maximaal vier meter onder het maaiveld gedurende een periode van maximaal veertien dagen na de opstart van de bemaling. Het nuttige gebruik tot 5000 m³ bemalingswater per jaar is inbegrepen in deze uitzondering."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "De hierna vermelde inrichtingen zijn niet ingedeeld, ongeacht de ligging in beschermingszone type III: een drainering bij particuliere wooneenheden uitvoeren of ter naleving van wettelijke verplichtingen voor de exploitatie van inrichtingen of voor de exploitatie van openbare wegen (met inbegrip van tunnels) of infrastructuur voor openbaar vervoer"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-28087a67bb3a6c2f77d3d958",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(ing. B.V.R. 19 januari 1999, art. 240, I: 1 mei 1999) ]"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5.53.2.1. (... - ...)"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-5b539a484b5d330c5db0b562",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "(In afwijking van artikel 3.2.1.2, § 3, en tenzij anders vermeld in de desbetreffende bepalingen moeten bestaande inrichtingen aan de strengere en bijkomende voorschriften die door het B.V.R. 19 januari 1999 aan dit besluit worden toegevoegd, voldoen:\n1° vanaf 1 januari 2003 voor de strengere of bijkomende voorschriften die emissie- of constructienormen betreffen;\n2° vanaf 1 januari 2000 voor de strengere of bijkomende voorschriften die geen emissie- of constructienormen betreffen;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-06e50ffb12389ad913b211ba",
+            "versionId": "",
+            "versionStart": "2010-03-05",
+            "versionEnd": "",
+            "quote": "Het plaatsen van kleistoppen ter hoogte van de scheidende lagen of het cementeren van de ruimte tussen de ingebrachte buizen en de wand van het boorgat is verplicht."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-3891b22d79b716bd4e93370d",
+            "versionId": "",
+            "versionStart": "2010-03-05",
+            "versionEnd": "",
+            "quote": "Dit hoofdstuk is van toepassing op niet ingedeelde lozingen in grondwater, winning van grondwater en boringen."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-c71c1ef07d662b2559e980e2",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "de exploitatie van openbare wegen (met inbegrip van tunnels) of infrastructuur voor openbaar vervoer"
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-c71c1ef07d662b2559e980e2",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "de waterbeheersing van mijnverzakkingsgebieden"
+          }
+        ],
+        "actor": {
+          "text": "Operator of a classified groundwater extraction (rubric 53) and the company that drills or builds the well. The article names no addressee; both are inferred.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Place clay plugs at the level of the separating layers, or cement the space between the inserted pipes and the wall of the borehole (alternatives; one of them is mandatory).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Chapter 5.53 applies to the installations of rubric 53 of the classification list, groundwater extraction, which includes dewatering for works and utilities (rubric 53.2) (art. 5.53.1.1 § 1, version from 26 November 2022).",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "The rules also apply to the monitoring wells (peilputten) that arts. 5.53.4.1 and 5.53.6.2.5 require (versions from 8 April 2025).",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Not classified in rubric 53, and so outside chapter 5.53, if they lie outside protection zone type III: extraction only with a hand, foot or nose pump; extraction of at most 150 m³ a year used only for household purposes; dewatering of at most 150 m³ net a year needed to make or keep the use or operation of structures or sites possible, or for maintenance works on the structures on the site, except the dewatering classified in rubric 53.5, 1° (operation of public roads, tunnels included, or public transport infrastructure) or 53.5, 2° (water control in mining subsidence areas); and dewatering technically necessary for works, utilities or preliminary archaeological research with less than 1,000 m³ a day and less than 10,000 m³ a year, a lowering of the groundwater to at most 4 m below ground level and a period of at most 14 days after start-up (annex 1, version from 3 November 2026). This is no exemption from the rule itself: art. 6.9.1.2 (version from 5 March 2010) imposes the same rule, in the same words, on groundwater extractions and boreholes that are not classified (art. 6.9.0.1).",
+            "evidenceIds": [
+              "e7",
+              "e2",
+              "e12",
+              "e13",
+              "e14",
+              "e15"
+            ]
+          },
+          {
+            "text": "Drainage at private housing units, or to comply with legal duties for operating installations, public roads (tunnels included) or public transport infrastructure, is not classified in any zone. Chapter 5.53 then does not apply, but art. 6.9.1.2 imposes the same rule where non-classified groundwater extraction or a borehole is involved.",
+            "evidenceIds": [
+              "e8",
+              "e2",
+              "e12",
+              "e13"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Inserted by the decree of 19 January 1999, art. 240, in force on 1 May 1999 according to the Codex annotation.",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "The archived Codex lists art. 5.53.2.1 as one version without a recorded start or end date ('(... - ...)'), still listed in the copy with the versions in force on 13 December 2026.",
+            "evidenceIds": [
+              "e1",
+              "e10"
+            ]
+          },
+          {
+            "text": "Existing installations had to meet the stricter or additional rules added by the decree of 19 January 1999 from 1 January 2003 for emission or construction standards and from 1 January 2000 for other rules, unless otherwise provided (art. 3.2.1.2 § 3).",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: archived Codex Vlaanderen consolidation of VLAREM II (Flemish government decree of 1 June 1995). The text of art. 5.53.2.1 is identical in the archived copy with the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13). The Belgian Official Gazette text was not archived and not compared, so wording and dates rest on the publisher.",
+          "Drilling, building or changing the well may only be done by a recognised drilling company, unless the activity is outside that recognition: lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80 (art. 5.53.1.2). The code of good practice of annex 5.53.1 gives technical detail and was not compared here.",
+          "Groundwater extractions and boreholes that are not classified fall under chapter 6.9: lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f (art. 6.9.1.1, good practice, recognised drilling company and notification) and lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b (art. 6.9.1.2, the same three rules as art. 5.53.2.1, in one record). Other borings are the subject of chapter 5.55: lk-42f3425a-bbde-4d8d-8f8b-22b19d60f07d.",
+          "Whether this rule is a construction standard (1 January 2003) or another rule (1 January 2000) under the transition for existing installations is not settled by the text; both dates have passed.",
+          "The other rules of the article are the separate records lk-df018c77-af11-41cb-8d6b-fc47c68560c7 and lk-f55b626d-3033-44ed-8e1b-583cfce84d88.",
+          "LR5 improvement 2026-12-23 (after the independent review claude-20261223-rv18a): split from lk-7016b71a-2f4a-42a2-af92-000000000033; scope, start date and transition added.",
+          "LR5 improvement 2026-12-23 (after the independent review claude-20261223-fr8): the first exception now states that art. 6.9.1.2 imposes the same rule on non-classified extractions and boreholes, and names the dewatering of rubric 53.5, 1° and 2°, that the 150 m³ exemption leaves out.",
+          "Research proposition only; empty arrays do not establish the absence of conditions. Whether an installation is classified, its permit conditions and later changes must be checked before use. Not legal advice and no executable rule."
+        ],
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-7016b71a-2f4a-42a2-af92-000000000033",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 5.53.2.1, third sentence (clay plugs or cementing)."
+          }
+        ],
+        "review": null
+      },
+      "lk-2459b341-61ec-4221-8c61-a9434a0eebd4": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+        "kind": "prohibition",
+        "title": "VLAREM II art. 5.30.0.2 § 1, 2° (class 1 installations for building materials and mineral products): no operation with business buildings or storage areas less than 100 m from a residential area; not for existing installations, and a permit may deviate for installations of subrubrics 20.3.5, 30.2.1° and 30.9",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-490c1a0244a3d3f030797452",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 1. Het is verboden een inrichting die overeenkom­stig één of meer van de subrubrieken 30.2, 30.3, 30.4, 30.5, 30.7, 30.9 en 30.10 van de indelings­lijst in de eerste klasse is inge­deeld, te ex­ploi­teren:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-490c1a0244a3d3f030797452",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2° waarvan de bedrijfsgebouwen en/of opslagruimten gelegen zijn op minder dan 100 m afstand van een woonge­bied."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-8dc654b5a70d1805a3779db4",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "§ 1. De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in rubriek 30 van de indelingslijst."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-89c82018280a6de0ff658e82",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 2. De verbodsbepalingen van § 1 gelden niet voor bestaande inrich­tingen of gedeelten ervan."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-9cc7bd580decffd86f33ddef",
+            "versionId": "",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "- \"bestaande ingedeelde inrichting\": tenzij anders in de bepalingen (met inbegrip van de andere definities) van dit besluit vermeld, de ingedeelde inrichtingen of onderdelen van ingedeelde inrichtingen:\n- waarvoor de exploitatie op 1 januari 1993 was vergund, of waarvoor vóór 1 september 1991 een vergunningsaanvraag is ingedien;\n- of, die op 1 januari 1993 in bedrijf zijn gesteld, vóór 1 september 1991 niet vergunningsplichtig waren, en waarvoor voor 1 maart 1993 een vergunningsaanvraag is ingediend;\n- of, wanneer het in de derde klasse ingedeelde inrichtingen betreft, die op 1 januari 1993 in bedrijf zijn gesteld en waarvoor de melding gebeurde voor 1 maart 1993;\n- of, die op 1 januari 1993 niet ingedeeld waren, en het tengevolge een wijziging van of aanvulling op de indelingslijst nadien wel werden of worden, en die op dat ogenblik reeds in uitbating of gebruik waren of zijn."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-ffc6fab444f0ddab28846390",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "§ 2. De bepalingen van dit hoofdstuk zijn niet van toepassing op:\n1° het mechanisch behandelen van minerale produkten gekoppeld aan de uitvoering van eigenlijke bouw, sloop- of wegenwerken, zijnde handelingen die niet in de indelingslijst zijn ingedeeld;\n2° het bewerken van marmer, natuur- of kunststeen gekoppeld aan de uitvoering van eigenlijke bouw-, sloop- of wegenwerken, zijnde handelingen die niet in de indelingslijst zijn ingedeeld;\n3° beton- en mortelmolens."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-440a23799222a08235b5ab85",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "[De bepalingen van deze afdeling zijn van toepassing op de inrichtingen bedoeld in de sub-rubrieken 20.3.5, 30.2.1° en 30.9 van de indelingslijst. (verv. B.V.R. 21 maart 2003, art. 4, I: 11 augustus 2003) ]"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-6dceb3596d9425eb3e4682ad",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "[De afstandsregels vermeld in artikel 5.30.0.2, § 1, 2°, zijn van toepassing, tenzij anders bepaald in de vergunning. (verv. B.V.R. 21 maart 2003, art. 4, I: 11 augustus 2003)]"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-cbc7c775456b8f2dc64fc11f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5.30.0.2. (... - ...)"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-78a75d56aafbb7ca60a2131d",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "§ 5. Tenzij anders vermeld in de milieuvoorwaarden, zijn de inplantingsregels niet van toepassing op een nieuwe inrichting of op de toegelaten verandering eraan als die het recht tot exploitatie, verkregen uit een verleende vergunning of melding, verhinderen, en bij hernieuwing van die vergunning."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-78a75d56aafbb7ca60a2131d",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "De inplantingsregels waarvan de toepassing louter het gevolg is van een wijziging van de indelingslijst of van de plannen van aanleg of ruimtelijke uitvoeringsplannen, gelden evenmin voor elke nieuwe verandering van de vergunde of gemelde nieuwe inrichting die beperkt is tot maximaal 100 % van de exploitatie die op de datum van de inwerkingtreding van de wijzigende bepalingen was toegelaten."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c838b76466f43dc529bb350a",
+            "versionId": "",
+            "versionStart": "2012-03-31",
+            "versionEnd": "",
+            "quote": "Tenzij anders vermeld in de milieuvoorwaarden, zijn de inplantingsregels niet van toepassing op een bestaande inrichting of op de toegelaten verandering eraan als die het recht tot exploitatie, verkregen uit een verleende vergunning of melding, verhinderen, en bij hernieuwing van die vergunning."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-cafd1dadd5b56693fbddd637",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "De inplantingsregels zijn niet van toepassing op de verandering van een bestaande inrichting die beperkt is tot maximaal 100 % van de exploitatie die op 1 januari 1993 was toegelaten."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-cafd1dadd5b56693fbddd637",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "In afwijking van het eerste lid gelden de inplantingsregels waarvan de toepassing louter het gevolg is van een wijziging van de indelingslijst of van de plannen van aanleg of ruimtelijke uitvoeringsplannen, evenmin voor de verandering van de bestaande inrichting die beperkt is tot maximaal 100 % van de exploitatie die op de datum van de inwerkingtreding van de wijzigende bepalingen was toegelaten."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+            "versionId": "",
+            "versionStart": "2012-03-31",
+            "versionEnd": "",
+            "quote": "Met behoud van de afwijkende regeling inzake toepassing van de inplantingsregels, vermeld in artikel 3.2.1.1 en 3.2.2.2, gelden de overgangsbepalingen voor bestaande inrichtingen, vermeld in afdeling 3.2.1, niet voor onderdelen van een inrichting die na 1 januari 1993 bij een bestaande inrichting werden of worden gevoegd, ongeacht de grootte ervan."
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-5bc786d2a6a49d8e08f51174",
+            "versionId": "",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "- \"gebied\" : tenzij het anders is gepreciseerd in de indelingslijst of de desbetreffende hoofdstukken, afdelingen of subafdelingen, een van de volgende gebieden of categorieën van gebiedsaanduidingen :"
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-cd8809d6ece6341821f83a76",
+            "versionId": "",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "1) wonen;"
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-cd8809d6ece6341821f83a76",
+            "versionId": "",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "d) een gebied in behoorlijk vergunde, niet-vervallen verkavelingsvergunningen;"
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-cd8809d6ece6341821f83a76",
+            "versionId": "",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "Voor de toepassing van dit besluit worden de categorieën van gebiedsaanduiding, vermeld in punt sub b), c) en d), gelijkgesteld met de overeenkomstige gebieden, vermeld in punt a);"
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-34030665bb225dc0df366df5",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "§ 1. De Vlaamse minister kan bij gemotiveerd besluit individuele afwijkingen toestaan op de milieuvoorwaarden uit dit besluit, mits de aanvrager het bepaalde in het art. 4.1.2.1. naleeft."
+          },
+          {
+            "id": "e21",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-b9fd31ffcfaa296b934e1f92",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "Voor afwijkingsaanvragen als vermeld in artikel 1.2.2.1, § 1, die betrekking hebben op de inplantingsregels"
+          },
+          {
+            "id": "e22",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+            "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6",
+            "passageId": "p-fd06f9bf5107679ef9915583",
+            "versionId": "1553169",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "voorwerpen uit klei, gips, as enzovoort of keramiek, gebakken aarde, beton en andere dergelijke materialen, met uitzondering van de materialen, vermeld in rubriek 20.3.5, 30.2, 2°, en 30.9"
+          },
+          {
+            "id": "e23",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-301a03a32f49c17ef70950bb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "[Afdeling 5.30.1. Inrichtingen voor de fabricage van keramische producten]"
+          }
+        ],
+        "actor": {
+          "text": "Operator of an installation classified in class 1 under one or more of subrubrics 30.2, 30.3, 30.4, 30.5, 30.7, 30.9 and 30.10.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Do not operate the installation if its business buildings or storage areas lie less than 100 m from a residential area (woongebied).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The installation is classified in class 1 under one or more of subrubrics 30.2, 30.3, 30.4, 30.5, 30.7, 30.9 and 30.10 of the classification list.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Chapter 5.30 applies to installations of rubric 30 (art. 5.30.0.1 § 1, version from 23 February 2017).",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Residential area ('woongebied'): art. 1.1.2 defines 'gebied', unless specified otherwise, as an area of the regional plans, of the general or special land-use plans, of a designation category such as 'wonen' in a spatial implementation plan, or of a valid subdivision permit. It equates the areas of those later plans and permits with the corresponding regional-plan areas.",
+            "evidenceIds": [
+              "e16",
+              "e17",
+              "e18",
+              "e19"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The prohibitions of § 1 do not apply to existing installations or parts of them (§ 2). Art. 1.1.2 defines existing classified installations, in the main by a permit or operation on 1 January 1993, or by operation at the moment they later became classified.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Chapter 5.30 does not apply to mechanical treatment of mineral products, or working of marble, natural or artificial stone, tied to actual building, demolition or road works, being acts that are not in the classification list, nor to concrete and mortar mixers (art. 5.30.0.1 § 2).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "For the installations of section 5.30.1 (subrubrics 20.3.5, 30.2.1° and 30.9) the distance rule applies unless the permit provides otherwise (art. 5.30.1.2). The section heading speaks only of ceramic products, but subrubric 30.2.1° (annex 1, version from 3 November 2026) also names objects of clay, gypsum, concrete and similar materials.",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e22",
+              "e23"
+            ]
+          },
+          {
+            "text": "New installations with an acquired right to operate (art. 3.1.1 § 5, version from 23 February 2017): unless the environmental conditions say otherwise, siting rules (inplantingsregels) do not apply to a new installation, or a permitted change to it, if they would prevent the right to operate obtained by a permit or notification, nor at renewal of that permit. Siting rules that apply only because the classification list or a spatial plan changed also do not apply to a new change of at most 100 % of the operation allowed on the date that change took effect.",
+            "evidenceIds": [
+              "e10",
+              "e11"
+            ]
+          },
+          {
+            "text": "Existing installations and their changes: art. 3.2.1.1 (version from 31 March 2012) gives them the same exemption for an acquired right to operate. Under art. 3.2.2.2 (version from 23 February 2017) siting rules do not apply to a change of at most 100 % of the operation allowed on 1 January 1993 or, for rules that apply only because the classification list or a spatial plan changed, on the date that change took effect. Apart from these siting exemptions, parts added to an existing installation after 1 January 1993 do not share the transitional rules of section 3.2.1 (art. 3.2.2.1).",
+            "evidenceIds": [
+              "e12",
+              "e13",
+              "e14",
+              "e15"
+            ]
+          },
+          {
+            "text": "The Flemish minister may allow an individual deviation from the environmental conditions of VLAREM II by a reasoned decision (art. 1.2.2.1 § 1); art. 1.2.2ter.3 shows that this includes siting rules.",
+            "evidenceIds": [
+              "e20",
+              "e21"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The archived Codex lists art. 5.30.0.2 as one version without a recorded start or end date ('(... - ...)'), still listed in the copy with the versions in force on 13 December 2026. The start date is unknown.",
+            "evidenceIds": [
+              "e2",
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Less than 100 m from a residential area is prohibited (strict: exactly 100 m is allowed).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: archived Codex Vlaanderen consolidation of VLAREM II (Flemish government decree of 1 June 1995). The text of art. 5.30.0.2 is identical in the archived copy with the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13). The Belgian Official Gazette text was not archived and not compared, so wording and dates rest on the publisher.",
+          "In annex 1, version from 3 November 2026, subrubric 30.7 (working of marble and stone) has only classes 2 and 3 (p-a50a5af3cf235ae95b9a869f), so the class 1 condition can no longer be met for it, although the article still lists it.",
+          "The boundaries of residential areas follow from the spatial plans and subdivision permits that art. 1.1.2 ('gebied') refers to; these were not read. For a spatial implementation plan without a designation category, art. 1.1.2 looks at a comparable main use, but its equation clause does not name that case.",
+          "VLAREM II, as archived, does not define 'inplantingsregels'. That this prohibition is a siting rule is a reading of its content (it depends only on the location and distance of the installation), not a statement of the text. The conditions for an individual deviation (arts. 1.2.2.1 to 1.2.2ter.3) are not worked out here.",
+          "Art. 5.30.1.2 is also the subject of lk-6dceb359-6d94-45eb-be46-82adb8d51c00. The location rule of point 1° is the separate record lk-a6750baf-7438-4b82-93de-b90df731c9ab.",
+          "Section 5.30.1 also names subrubric 20.3.5, which § 1 of art. 5.30.0.2 does not list; whether class 1 is then still required is not settled by the text. Nor does it settle whether the heading limits the section to ceramic products, or whether art. 5.30.1.2, which declares the distance rule applicable unless the permit provides otherwise, is a condition that sets the siting exemptions of part 3 aside.",
+          "LR5 improvement 2026-12-23 (after the independent review claude-20261223-rv18a): split from lk-7016b71a-2f4a-42a2-af92-000000000024; § 2 exception, chapter exclusions and the permit deviation for ceramic products added.",
+          "The register link (water management and groundwater extraction) is inherited from the original research and does not describe this subject; no better register entry was chosen.",
+          "LR5 improvement 2026-12-23 (after the independent review claude-20261223-fr8): exceptions for acquired rights to operate and changes (arts. 3.1.1 § 5, 3.2.1.1 and 3.2.2.2) and for individual deviations (art. 1.2.2.1), and the definition of areas (art. 1.1.2) added; title and permit deviation follow the subrubrics of art. 5.30.1.1 instead of the heading.",
+          "Research proposition only; empty arrays do not establish the absence of conditions. Whether an installation is classified, its permit conditions and later changes must be checked before use. Not legal advice and no executable rule."
+        ],
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-7016b71a-2f4a-42a2-af92-000000000024",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Atomic successor: art. 5.30.0.2 § 1, 2° (distance)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-3856ef2e-f0c2-4ceb-b10f-0e85766febc1",
+            "evidenceIds": [
+              "e6"
+            ],
+            "note": "The chapter exclusions for work tied to building, demolition or road works are stated in the target."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-4183d9ab-3497-4013-acc8-fed04e61e406",
+            "evidenceIds": [
+              "e10",
+              "e11"
+            ],
+            "note": "The siting exemption for new installations with an acquired right to operate (art. 3.1.1 § 5) is stated in the target."
+          }
+        ],
+        "review": null
+      },
+      "lk-a6750baf-7438-4b82-93de-b90df731c9ab": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-a6750baf-7438-4b82-93de-b90df731c9ab",
+        "kind": "prohibition",
+        "title": "VLAREM II art. 5.30.0.2 § 1, 1° (class 1 installations for building materials and mineral products): no operation wholly or partly in a residential area, a water extraction area or protection zone I, II or III; not for existing installations",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-490c1a0244a3d3f030797452",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 1. Het is verboden een inrichting die overeenkom­stig één of meer van de subrubrieken 30.2, 30.3, 30.4, 30.5, 30.7, 30.9 en 30.10 van de indelings­lijst in de eerste klasse is inge­deeld, te ex­ploi­teren:\n1° die geheel of gedeel­te­lijk gelegen is in een woon­gebied, een water­win­gebied en/of beschermingszone I, II en III;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-490c1a0244a3d3f030797452",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 1. Het is verboden een inrichting die overeenkom­stig één of meer van de subrubrieken 30.2, 30.3, 30.4, 30.5, 30.7, 30.9 en 30.10 van de indelings­lijst in de eerste klasse is inge­deeld, te ex­ploi­teren:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-8dc654b5a70d1805a3779db4",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "§ 1. De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in rubriek 30 van de indelingslijst."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+            "versionId": "",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "- \"waterwingebied\" en \"beschermingszone type I, II en III\": het als dusdanig in toepassing van het decreet van 24 januari 1984 houdende maatregelen inzake het grondwaterbeheer afgebakende gebied, respectievelijk zone;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-89c82018280a6de0ff658e82",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 2. De verbodsbepalingen van § 1 gelden niet voor bestaande inrich­tingen of gedeelten ervan."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-9cc7bd580decffd86f33ddef",
+            "versionId": "",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "- \"bestaande ingedeelde inrichting\": tenzij anders in de bepalingen (met inbegrip van de andere definities) van dit besluit vermeld, de ingedeelde inrichtingen of onderdelen van ingedeelde inrichtingen:\n- waarvoor de exploitatie op 1 januari 1993 was vergund, of waarvoor vóór 1 september 1991 een vergunningsaanvraag is ingedien;\n- of, die op 1 januari 1993 in bedrijf zijn gesteld, vóór 1 september 1991 niet vergunningsplichtig waren, en waarvoor voor 1 maart 1993 een vergunningsaanvraag is ingediend;\n- of, wanneer het in de derde klasse ingedeelde inrichtingen betreft, die op 1 januari 1993 in bedrijf zijn gesteld en waarvoor de melding gebeurde voor 1 maart 1993;\n- of, die op 1 januari 1993 niet ingedeeld waren, en het tengevolge een wijziging van of aanvulling op de indelingslijst nadien wel werden of worden, en die op dat ogenblik reeds in uitbating of gebruik waren of zijn."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-ffc6fab444f0ddab28846390",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "§ 2. De bepalingen van dit hoofdstuk zijn niet van toepassing op:\n1° het mechanisch behandelen van minerale produkten gekoppeld aan de uitvoering van eigenlijke bouw, sloop- of wegenwerken, zijnde handelingen die niet in de indelingslijst zijn ingedeeld;\n2° het bewerken van marmer, natuur- of kunststeen gekoppeld aan de uitvoering van eigenlijke bouw-, sloop- of wegenwerken, zijnde handelingen die niet in de indelingslijst zijn ingedeeld;\n3° beton- en mortelmolens."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-cbc7c775456b8f2dc64fc11f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5.30.0.2. (... - ...)"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-78a75d56aafbb7ca60a2131d",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "§ 5. Tenzij anders vermeld in de milieuvoorwaarden, zijn de inplantingsregels niet van toepassing op een nieuwe inrichting of op de toegelaten verandering eraan als die het recht tot exploitatie, verkregen uit een verleende vergunning of melding, verhinderen, en bij hernieuwing van die vergunning."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-78a75d56aafbb7ca60a2131d",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "De inplantingsregels waarvan de toepassing louter het gevolg is van een wijziging van de indelingslijst of van de plannen van aanleg of ruimtelijke uitvoeringsplannen, gelden evenmin voor elke nieuwe verandering van de vergunde of gemelde nieuwe inrichting die beperkt is tot maximaal 100 % van de exploitatie die op de datum van de inwerkingtreding van de wijzigende bepalingen was toegelaten."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c838b76466f43dc529bb350a",
+            "versionId": "",
+            "versionStart": "2012-03-31",
+            "versionEnd": "",
+            "quote": "Tenzij anders vermeld in de milieuvoorwaarden, zijn de inplantingsregels niet van toepassing op een bestaande inrichting of op de toegelaten verandering eraan als die het recht tot exploitatie, verkregen uit een verleende vergunning of melding, verhinderen, en bij hernieuwing van die vergunning."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-cafd1dadd5b56693fbddd637",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "De inplantingsregels zijn niet van toepassing op de verandering van een bestaande inrichting die beperkt is tot maximaal 100 % van de exploitatie die op 1 januari 1993 was toegelaten."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-cafd1dadd5b56693fbddd637",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "In afwijking van het eerste lid gelden de inplantingsregels waarvan de toepassing louter het gevolg is van een wijziging van de indelingslijst of van de plannen van aanleg of ruimtelijke uitvoeringsplannen, evenmin voor de verandering van de bestaande inrichting die beperkt is tot maximaal 100 % van de exploitatie die op de datum van de inwerkingtreding van de wijzigende bepalingen was toegelaten."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+            "versionId": "",
+            "versionStart": "2012-03-31",
+            "versionEnd": "",
+            "quote": "Met behoud van de afwijkende regeling inzake toepassing van de inplantingsregels, vermeld in artikel 3.2.1.1 en 3.2.2.2, gelden de overgangsbepalingen voor bestaande inrichtingen, vermeld in afdeling 3.2.1, niet voor onderdelen van een inrichting die na 1 januari 1993 bij een bestaande inrichting werden of worden gevoegd, ongeacht de grootte ervan."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-5bc786d2a6a49d8e08f51174",
+            "versionId": "",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "- \"gebied\" : tenzij het anders is gepreciseerd in de indelingslijst of de desbetreffende hoofdstukken, afdelingen of subafdelingen, een van de volgende gebieden of categorieën van gebiedsaanduidingen :"
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-cd8809d6ece6341821f83a76",
+            "versionId": "",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "1) wonen;"
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-cd8809d6ece6341821f83a76",
+            "versionId": "",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "d) een gebied in behoorlijk vergunde, niet-vervallen verkavelingsvergunningen;"
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-cd8809d6ece6341821f83a76",
+            "versionId": "",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "Voor de toepassing van dit besluit worden de categorieën van gebiedsaanduiding, vermeld in punt sub b), c) en d), gelijkgesteld met de overeenkomstige gebieden, vermeld in punt a);"
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-34030665bb225dc0df366df5",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "§ 1. De Vlaamse minister kan bij gemotiveerd besluit individuele afwijkingen toestaan op de milieuvoorwaarden uit dit besluit, mits de aanvrager het bepaalde in het art. 4.1.2.1. naleeft."
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-b9fd31ffcfaa296b934e1f92",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "Voor afwijkingsaanvragen als vermeld in artikel 1.2.2.1, § 1, die betrekking hebben op de inplantingsregels"
+          }
+        ],
+        "actor": {
+          "text": "Operator of an installation classified in class 1 under one or more of subrubrics 30.2, 30.3, 30.4, 30.5, 30.7, 30.9 and 30.10.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Do not operate the installation if it lies wholly or partly in a residential area (woongebied), a water extraction area (waterwingebied) or protection zone I, II or III.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The installation is classified in class 1 under one or more of subrubrics 30.2, 30.3, 30.4, 30.5, 30.7, 30.9 and 30.10 of the classification list.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Chapter 5.30 applies to installations of rubric 30 (art. 5.30.0.1 § 1, version from 23 February 2017).",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "'Waterwingebied' and 'beschermingszone type I, II en III' are the areas and zones delimited under the groundwater decree of 24 January 1984 (art. 1.1.2).",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Residential area ('woongebied'): art. 1.1.2 defines 'gebied', unless specified otherwise, as an area of the regional plans, of the general or special land-use plans, of a designation category such as 'wonen' in a spatial implementation plan, or of a valid subdivision permit. It equates the areas of those later plans and permits with the corresponding regional-plan areas.",
+            "evidenceIds": [
+              "e15",
+              "e16",
+              "e17",
+              "e18"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The prohibitions of § 1 do not apply to existing installations or parts of them (§ 2). Art. 1.1.2 defines existing classified installations, in the main by a permit or operation on 1 January 1993, or by operation at the moment they later became classified.",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          },
+          {
+            "text": "Chapter 5.30 does not apply to mechanical treatment of mineral products, or working of marble, natural or artificial stone, tied to actual building, demolition or road works, being acts that are not in the classification list, nor to concrete and mortar mixers (art. 5.30.0.1 § 2).",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "New installations with an acquired right to operate (art. 3.1.1 § 5, version from 23 February 2017): unless the environmental conditions say otherwise, siting rules (inplantingsregels) do not apply to a new installation, or a permitted change to it, if they would prevent the right to operate obtained by a permit or notification, nor at renewal of that permit. Siting rules that apply only because the classification list or a spatial plan changed also do not apply to a new change of at most 100 % of the operation allowed on the date that change took effect.",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          },
+          {
+            "text": "Existing installations and their changes: art. 3.2.1.1 (version from 31 March 2012) gives them the same exemption for an acquired right to operate. Under art. 3.2.2.2 (version from 23 February 2017) siting rules do not apply to a change of at most 100 % of the operation allowed on 1 January 1993 or, for rules that apply only because the classification list or a spatial plan changed, on the date that change took effect. Apart from these siting exemptions, parts added to an existing installation after 1 January 1993 do not share the transitional rules of section 3.2.1 (art. 3.2.2.1).",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ]
+          },
+          {
+            "text": "The Flemish minister may allow an individual deviation from the environmental conditions of VLAREM II by a reasoned decision (art. 1.2.2.1 § 1); art. 1.2.2ter.3 shows that this includes siting rules.",
+            "evidenceIds": [
+              "e19",
+              "e20"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The archived Codex lists art. 5.30.0.2 as one version without a recorded start or end date ('(... - ...)'), still listed in the copy with the versions in force on 13 December 2026. The start date is unknown.",
+            "evidenceIds": [
+              "e1",
+              "e8"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: archived Codex Vlaanderen consolidation of VLAREM II (Flemish government decree of 1 June 1995). The text of art. 5.30.0.2 is identical in the archived copy with the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13). The Belgian Official Gazette text was not archived and not compared, so wording and dates rest on the publisher.",
+          "In annex 1, version from 3 November 2026, subrubric 30.7 (working of marble and stone) has only classes 2 and 3 (p-a50a5af3cf235ae95b9a869f), so the class 1 condition can no longer be met for it, although the article still lists it.",
+          "The boundaries of residential areas follow from the spatial plans and subdivision permits that art. 1.1.2 ('gebied') refers to; these were not read. For a spatial implementation plan without a designation category, art. 1.1.2 looks at a comparable main use, but its equation clause does not name that case.",
+          "VLAREM II, as archived, does not define 'inplantingsregels'. That this prohibition is a siting rule is a reading of its content (it depends only on the location of the installation), not a statement of the text. The conditions for an individual deviation (arts. 1.2.2.1 to 1.2.2ter.3) are not worked out here.",
+          "The 100 m distance rule is the separate record lk-2459b341-61ec-4221-8c61-a9434a0eebd4.",
+          "LR5 improvement 2026-12-23 (after the independent review claude-20261223-rv18a): split from lk-7016b71a-2f4a-42a2-af92-000000000024; locations named, § 2 exception, chapter exclusions and zone definition added.",
+          "The register link (water management and groundwater extraction) is inherited from the original research and does not describe this subject; no better register entry was chosen.",
+          "LR5 improvement 2026-12-23 (after the independent review claude-20261223-fr8): exceptions for acquired rights to operate and changes (arts. 3.1.1 § 5, 3.2.1.1 and 3.2.2.2) and for individual deviations (art. 1.2.2.1), and the definition of areas (art. 1.1.2) added.",
+          "Research proposition only; empty arrays do not establish the absence of conditions. Whether an installation is classified, its permit conditions and later changes must be checked before use. Not legal advice and no executable rule."
+        ],
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-7016b71a-2f4a-42a2-af92-000000000024",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 5.30.0.2 § 1, 1° (location)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-3856ef2e-f0c2-4ceb-b10f-0e85766febc1",
+            "evidenceIds": [
+              "e7"
+            ],
+            "note": "The chapter exclusions for work tied to building, demolition or road works are stated in the target."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-4183d9ab-3497-4013-acc8-fed04e61e406",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ],
+            "note": "The siting exemption for new installations with an acquired right to operate (art. 3.1.1 § 5) is stated in the target."
+          }
+        ],
+        "review": null
+      },
+      "lk-df018c77-af11-41cb-8d6b-fc47c68560c7": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-df018c77-af11-41cb-8d6b-fc47c68560c7",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.53.2.1 (groundwater extraction, rubric 53): the borehole is sealed at the top to prevent pollution of the aquifers",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-28087a67bb3a6c2f77d3d958",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het boorgat wordt bovenaan afgedicht om verontreiniging van de grondwaterlagen te voor-komen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c72543cbe603ddb9a990141e",
+            "versionId": "",
+            "versionStart": "2022-11-26",
+            "versionEnd": "",
+            "quote": "§ 1. De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in ru-briek 53 van de indelingslijst."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "Winning van grondwater"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "bemaling die technisch noodzakelijk is voor de verwezenlijking van werken of de aanleg van nutsvoorzieningen"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-add271578a63200e28dfba34",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "De peilputten worden aangelegd volgens de regels van het goede vakmanschap, vermeld in artikel 5.53.1.2, 5.53.2.1 en 5.53.2.2."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-464746ec4d83dd7210468eb0",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "De peilputten worden aangelegd volgens de regels van het goede vakmanschap, vermeld in artikel 5.53.1.2, 5.53.2.1 en 5.53.2.2."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "Uitzondering: De hierna vermelde inrichtingen die buiten beschermingszone type III liggen zijn niet ingedeeld: a. een grondwaterwinning waaruit het water uitsluitend met een hand-, voet-, of neuspomp wordt opgepompt b. een grondwaterwinning tot maximaal 150 m³ per jaar, waarvan het water uitsluitend voor huishoudelijke doeleinden wordt gebruikt; c. een bemaling met een netto opgepompt debiet van maximaal 150 m³ per jaar, noodzakelijk om een van de volgende activiteiten uit te voeren: 1) het gebruik of de exploitatie van constructies of terreinen mogelijk maken of houden; 2) onderhoudswerken uitvoeren aan die constructies die op het terrein aanwezig zijn, en voor andere toepassingen dan de toepassingen die ingedeeld zijn in rubriek 53.5, 1°, of 53.5, 2°, van de indelingslijst; d. een bemaling die technisch noodzakelijk is voor de volledige verwezenlijking van werken of de aanleg van nutsvoorzieningen, of die uitgevoerd wordt in het kader van een archeologisch vooronderzoek als vermeld in en conform het Onroerenderfgoeddecreet van 12 juli 2013, met inbegrip van het opnieuw in de ondergrond brengen van bemalingswater, met een opgepompt debiet van minder dan 1000 m³ per dag en minder dan 10.000 m³ per jaar en een verlaging van het grondwaterpeil tot maximaal vier meter onder het maaiveld gedurende een periode van maximaal veertien dagen na de opstart van de bemaling. Het nuttige gebruik tot 5000 m³ bemalingswater per jaar is inbegrepen in deze uitzondering."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "De hierna vermelde inrichtingen zijn niet ingedeeld, ongeacht de ligging in beschermingszone type III: een drainering bij particuliere wooneenheden uitvoeren of ter naleving van wettelijke verplichtingen voor de exploitatie van inrichtingen of voor de exploitatie van openbare wegen (met inbegrip van tunnels) of infrastructuur voor openbaar vervoer"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-28087a67bb3a6c2f77d3d958",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(ing. B.V.R. 19 januari 1999, art. 240, I: 1 mei 1999) ]"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5.53.2.1. (... - ...)"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-5b539a484b5d330c5db0b562",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "(In afwijking van artikel 3.2.1.2, § 3, en tenzij anders vermeld in de desbetreffende bepalingen moeten bestaande inrichtingen aan de strengere en bijkomende voorschriften die door het B.V.R. 19 januari 1999 aan dit besluit worden toegevoegd, voldoen:\n1° vanaf 1 januari 2003 voor de strengere of bijkomende voorschriften die emissie- of constructienormen betreffen;\n2° vanaf 1 januari 2000 voor de strengere of bijkomende voorschriften die geen emissie- of constructienormen betreffen;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-06e50ffb12389ad913b211ba",
+            "versionId": "",
+            "versionStart": "2010-03-05",
+            "versionEnd": "",
+            "quote": "Het boorgat wordt bovenaan afgedicht om verontreiniging van de grondwaterlagen te voorkomen."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-3891b22d79b716bd4e93370d",
+            "versionId": "",
+            "versionStart": "2010-03-05",
+            "versionEnd": "",
+            "quote": "Dit hoofdstuk is van toepassing op niet ingedeelde lozingen in grondwater, winning van grondwater en boringen."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-c71c1ef07d662b2559e980e2",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "de exploitatie van openbare wegen (met inbegrip van tunnels) of infrastructuur voor openbaar vervoer"
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-c71c1ef07d662b2559e980e2",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "de waterbeheersing van mijnverzakkingsgebieden"
+          }
+        ],
+        "actor": {
+          "text": "Operator of a classified groundwater extraction (rubric 53) and the company that drills or builds the well. The article names no addressee; both are inferred.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Seal the borehole at the top to prevent pollution of the aquifers.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Chapter 5.53 applies to the installations of rubric 53 of the classification list, groundwater extraction, which includes dewatering for works and utilities (rubric 53.2) (art. 5.53.1.1 § 1, version from 26 November 2022).",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "The rules also apply to the monitoring wells (peilputten) that arts. 5.53.4.1 and 5.53.6.2.5 require (versions from 8 April 2025).",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Not classified in rubric 53, and so outside chapter 5.53, if they lie outside protection zone type III: extraction only with a hand, foot or nose pump; extraction of at most 150 m³ a year used only for household purposes; dewatering of at most 150 m³ net a year needed to make or keep the use or operation of structures or sites possible, or for maintenance works on the structures on the site, except the dewatering classified in rubric 53.5, 1° (operation of public roads, tunnels included, or public transport infrastructure) or 53.5, 2° (water control in mining subsidence areas); and dewatering technically necessary for works, utilities or preliminary archaeological research with less than 1,000 m³ a day and less than 10,000 m³ a year, a lowering of the groundwater to at most 4 m below ground level and a period of at most 14 days after start-up (annex 1, version from 3 November 2026). This is no exemption from the rule itself: art. 6.9.1.2 (version from 5 March 2010) imposes the same rule, in the same words, on groundwater extractions and boreholes that are not classified (art. 6.9.0.1).",
+            "evidenceIds": [
+              "e7",
+              "e2",
+              "e12",
+              "e13",
+              "e14",
+              "e15"
+            ]
+          },
+          {
+            "text": "Drainage at private housing units, or to comply with legal duties for operating installations, public roads (tunnels included) or public transport infrastructure, is not classified in any zone. Chapter 5.53 then does not apply, but art. 6.9.1.2 imposes the same rule where non-classified groundwater extraction or a borehole is involved.",
+            "evidenceIds": [
+              "e8",
+              "e2",
+              "e12",
+              "e13"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Inserted by the decree of 19 January 1999, art. 240, in force on 1 May 1999 according to the Codex annotation.",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "The archived Codex lists art. 5.53.2.1 as one version without a recorded start or end date ('(... - ...)'), still listed in the copy with the versions in force on 13 December 2026.",
+            "evidenceIds": [
+              "e1",
+              "e10"
+            ]
+          },
+          {
+            "text": "Existing installations had to meet the stricter or additional rules added by the decree of 19 January 1999 from 1 January 2003 for emission or construction standards and from 1 January 2000 for other rules, unless otherwise provided (art. 3.2.1.2 § 3).",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: archived Codex Vlaanderen consolidation of VLAREM II (Flemish government decree of 1 June 1995). The text of art. 5.53.2.1 is identical in the archived copy with the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13). The Belgian Official Gazette text was not archived and not compared, so wording and dates rest on the publisher.",
+          "Drilling, building or changing the well may only be done by a recognised drilling company, unless the activity is outside that recognition: lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80 (art. 5.53.1.2). The code of good practice of annex 5.53.1 gives technical detail and was not compared here.",
+          "Groundwater extractions and boreholes that are not classified fall under chapter 6.9: lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f (art. 6.9.1.1, good practice, recognised drilling company and notification) and lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b (art. 6.9.1.2, the same three rules as art. 5.53.2.1, in one record). Other borings are the subject of chapter 5.55: lk-42f3425a-bbde-4d8d-8f8b-22b19d60f07d.",
+          "Whether this rule is a construction standard (1 January 2003) or another rule (1 January 2000) under the transition for existing installations is not settled by the text; both dates have passed.",
+          "The other rules of the article are the separate records lk-f55b626d-3033-44ed-8e1b-583cfce84d88 and lk-0e36440c-21fd-4a27-816b-95aec6f18c8e.",
+          "LR5 improvement 2026-12-23 (after the independent review claude-20261223-rv18a): split from lk-7016b71a-2f4a-42a2-af92-000000000033; scope, start date and transition added.",
+          "LR5 improvement 2026-12-23 (after the independent review claude-20261223-fr8): the first exception now states that art. 6.9.1.2 imposes the same rule on non-classified extractions and boreholes, and names the dewatering of rubric 53.5, 1° and 2°, that the 150 m³ exemption leaves out.",
+          "Research proposition only; empty arrays do not establish the absence of conditions. Whether an installation is classified, its permit conditions and later changes must be checked before use. Not legal advice and no executable rule."
+        ],
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-7016b71a-2f4a-42a2-af92-000000000033",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 5.53.2.1, first sentence (sealing the top)."
+          }
+        ],
+        "review": null
+      },
+      "lk-f55b626d-3033-44ed-8e1b-583cfce84d88": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f55b626d-3033-44ed-8e1b-583cfce84d88",
+        "kind": "prohibition",
+        "title": "VLAREM II art. 5.53.2.1 (groundwater extraction, rubric 53): different aquifers may not be connected, neither through several filters in one borehole nor through the space between the well and the borehole wall",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-28087a67bb3a6c2f77d3d958",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het is verboden om verschillende watervoerende lagen met elkaar in verbinding te brengen, zowel via meerdere filters in één boorgat als via de ruimte tussen de boorput en de wand van het boorgat."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c72543cbe603ddb9a990141e",
+            "versionId": "",
+            "versionStart": "2022-11-26",
+            "versionEnd": "",
+            "quote": "§ 1. De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in ru-briek 53 van de indelingslijst."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "Winning van grondwater"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "bemaling die technisch noodzakelijk is voor de verwezenlijking van werken of de aanleg van nutsvoorzieningen"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-add271578a63200e28dfba34",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "De peilputten worden aangelegd volgens de regels van het goede vakmanschap, vermeld in artikel 5.53.1.2, 5.53.2.1 en 5.53.2.2."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-464746ec4d83dd7210468eb0",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "De peilputten worden aangelegd volgens de regels van het goede vakmanschap, vermeld in artikel 5.53.1.2, 5.53.2.1 en 5.53.2.2."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "Uitzondering: De hierna vermelde inrichtingen die buiten beschermingszone type III liggen zijn niet ingedeeld: a. een grondwaterwinning waaruit het water uitsluitend met een hand-, voet-, of neuspomp wordt opgepompt b. een grondwaterwinning tot maximaal 150 m³ per jaar, waarvan het water uitsluitend voor huishoudelijke doeleinden wordt gebruikt; c. een bemaling met een netto opgepompt debiet van maximaal 150 m³ per jaar, noodzakelijk om een van de volgende activiteiten uit te voeren: 1) het gebruik of de exploitatie van constructies of terreinen mogelijk maken of houden; 2) onderhoudswerken uitvoeren aan die constructies die op het terrein aanwezig zijn, en voor andere toepassingen dan de toepassingen die ingedeeld zijn in rubriek 53.5, 1°, of 53.5, 2°, van de indelingslijst; d. een bemaling die technisch noodzakelijk is voor de volledige verwezenlijking van werken of de aanleg van nutsvoorzieningen, of die uitgevoerd wordt in het kader van een archeologisch vooronderzoek als vermeld in en conform het Onroerenderfgoeddecreet van 12 juli 2013, met inbegrip van het opnieuw in de ondergrond brengen van bemalingswater, met een opgepompt debiet van minder dan 1000 m³ per dag en minder dan 10.000 m³ per jaar en een verlaging van het grondwaterpeil tot maximaal vier meter onder het maaiveld gedurende een periode van maximaal veertien dagen na de opstart van de bemaling. Het nuttige gebruik tot 5000 m³ bemalingswater per jaar is inbegrepen in deze uitzondering."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "De hierna vermelde inrichtingen zijn niet ingedeeld, ongeacht de ligging in beschermingszone type III: een drainering bij particuliere wooneenheden uitvoeren of ter naleving van wettelijke verplichtingen voor de exploitatie van inrichtingen of voor de exploitatie van openbare wegen (met inbegrip van tunnels) of infrastructuur voor openbaar vervoer"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-28087a67bb3a6c2f77d3d958",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(ing. B.V.R. 19 januari 1999, art. 240, I: 1 mei 1999) ]"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+            "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+            "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5.53.2.1. (... - ...)"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-5b539a484b5d330c5db0b562",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "(In afwijking van artikel 3.2.1.2, § 3, en tenzij anders vermeld in de desbetreffende bepalingen moeten bestaande inrichtingen aan de strengere en bijkomende voorschriften die door het B.V.R. 19 januari 1999 aan dit besluit worden toegevoegd, voldoen:\n1° vanaf 1 januari 2003 voor de strengere of bijkomende voorschriften die emissie- of constructienormen betreffen;\n2° vanaf 1 januari 2000 voor de strengere of bijkomende voorschriften die geen emissie- of constructienormen betreffen;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-06e50ffb12389ad913b211ba",
+            "versionId": "",
+            "versionStart": "2010-03-05",
+            "versionEnd": "",
+            "quote": "Het is verboden om verschillende watervoerende lagen met elkaar in verbinding te brengen, zowel via meerdere filters in één boorgat als via de ruimte tussen de boorput en de wand van het boorgat."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-3891b22d79b716bd4e93370d",
+            "versionId": "",
+            "versionStart": "2010-03-05",
+            "versionEnd": "",
+            "quote": "Dit hoofdstuk is van toepassing op niet ingedeelde lozingen in grondwater, winning van grondwater en boringen."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-c71c1ef07d662b2559e980e2",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "de exploitatie van openbare wegen (met inbegrip van tunnels) of infrastructuur voor openbaar vervoer"
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-c71c1ef07d662b2559e980e2",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "de waterbeheersing van mijnverzakkingsgebieden"
+          }
+        ],
+        "actor": {
+          "text": "Operator of a classified groundwater extraction (rubric 53) and the company that drills or builds the well. The article names no addressee; both are inferred.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Do not connect different aquifers with each other, neither through several filters in one borehole nor through the space between the well and the wall of the borehole.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Chapter 5.53 applies to the installations of rubric 53 of the classification list, groundwater extraction, which includes dewatering for works and utilities (rubric 53.2) (art. 5.53.1.1 § 1, version from 26 November 2022).",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "The rules also apply to the monitoring wells (peilputten) that arts. 5.53.4.1 and 5.53.6.2.5 require (versions from 8 April 2025).",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Not classified in rubric 53, and so outside chapter 5.53, if they lie outside protection zone type III: extraction only with a hand, foot or nose pump; extraction of at most 150 m³ a year used only for household purposes; dewatering of at most 150 m³ net a year needed to make or keep the use or operation of structures or sites possible, or for maintenance works on the structures on the site, except the dewatering classified in rubric 53.5, 1° (operation of public roads, tunnels included, or public transport infrastructure) or 53.5, 2° (water control in mining subsidence areas); and dewatering technically necessary for works, utilities or preliminary archaeological research with less than 1,000 m³ a day and less than 10,000 m³ a year, a lowering of the groundwater to at most 4 m below ground level and a period of at most 14 days after start-up (annex 1, version from 3 November 2026). This is no exemption from the rule itself: art. 6.9.1.2 (version from 5 March 2010) imposes the same rule, in the same words, on groundwater extractions and boreholes that are not classified (art. 6.9.0.1).",
+            "evidenceIds": [
+              "e7",
+              "e2",
+              "e12",
+              "e13",
+              "e14",
+              "e15"
+            ]
+          },
+          {
+            "text": "Drainage at private housing units, or to comply with legal duties for operating installations, public roads (tunnels included) or public transport infrastructure, is not classified in any zone. Chapter 5.53 then does not apply, but art. 6.9.1.2 imposes the same rule where non-classified groundwater extraction or a borehole is involved.",
+            "evidenceIds": [
+              "e8",
+              "e2",
+              "e12",
+              "e13"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Inserted by the decree of 19 January 1999, art. 240, in force on 1 May 1999 according to the Codex annotation.",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "The archived Codex lists art. 5.53.2.1 as one version without a recorded start or end date ('(... - ...)'), still listed in the copy with the versions in force on 13 December 2026.",
+            "evidenceIds": [
+              "e1",
+              "e10"
+            ]
+          },
+          {
+            "text": "Existing installations had to meet the stricter or additional rules added by the decree of 19 January 1999 from 1 January 2003 for emission or construction standards and from 1 January 2000 for other rules, unless otherwise provided (art. 3.2.1.2 § 3).",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: archived Codex Vlaanderen consolidation of VLAREM II (Flemish government decree of 1 June 1995). The text of art. 5.53.2.1 is identical in the archived copy with the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13). The Belgian Official Gazette text was not archived and not compared, so wording and dates rest on the publisher.",
+          "Drilling, building or changing the well may only be done by a recognised drilling company, unless the activity is outside that recognition: lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80 (art. 5.53.1.2). The code of good practice of annex 5.53.1 gives technical detail and was not compared here.",
+          "Groundwater extractions and boreholes that are not classified fall under chapter 6.9: lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f (art. 6.9.1.1, good practice, recognised drilling company and notification) and lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b (art. 6.9.1.2, the same three rules as art. 5.53.2.1, in one record). Other borings are the subject of chapter 5.55: lk-42f3425a-bbde-4d8d-8f8b-22b19d60f07d.",
+          "Whether this rule is a construction standard (1 January 2003) or another rule (1 January 2000) under the transition for existing installations is not settled by the text; both dates have passed.",
+          "The other rules of the article are the separate records lk-df018c77-af11-41cb-8d6b-fc47c68560c7 and lk-0e36440c-21fd-4a27-816b-95aec6f18c8e.",
+          "LR5 improvement 2026-12-23 (after the independent review claude-20261223-rv18a): split from lk-7016b71a-2f4a-42a2-af92-000000000033; scope, start date and transition added.",
+          "LR5 improvement 2026-12-23 (after the independent review claude-20261223-fr8): the first exception now states that art. 6.9.1.2 imposes the same rule on non-classified extractions and boreholes, and names the dewatering of rubric 53.5, 1° and 2°, that the 150 m³ exemption leaves out.",
+          "Research proposition only; empty arrays do not establish the absence of conditions. Whether an installation is classified, its permit conditions and later changes must be checked before use. Not legal advice and no executable rule."
+        ],
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-7016b71a-2f4a-42a2-af92-000000000033",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 5.53.2.1, second sentence (no connection of aquifers)."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "f7bb6791c566f22b119011d87b05871b85023a2e",
+  "createdAt": "2026-12-23T15:02:31Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
