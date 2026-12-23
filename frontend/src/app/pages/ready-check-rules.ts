@@ -124,6 +124,21 @@ export interface AbroadMonths {
  */
 export const A1_POSTING_MONTHS: number | null = 24;
 
+/**
+ * An own worker planned at a site abroad for the first time after an own colleague's last planned
+ * day there (BC28, ADR 0048 amendment of 23 December 2026). A question, never a finding: the plan
+ * does not say whether one replaces the other.
+ */
+export interface PossibleReplacement {
+  readonly workerId: string;
+  readonly name: string;
+  readonly site: string;
+  readonly firstOn: string;
+  /** Those who left last before that day, by name. */
+  readonly earlier: readonly string[];
+  readonly lastOn: string;
+}
+
 export interface ReadyCheck {
   readonly date: string;
   readonly items: readonly ReadyItem[];
@@ -137,6 +152,7 @@ export interface ReadyCheck {
   readonly abroadSites?: readonly string[];
   /** For administrators only, where the answer carries the days (ADR 0048 amendment). */
   readonly abroadMonths?: readonly AbroadMonths[];
+  readonly replacements?: readonly PossibleReplacement[];
 }
 
 /** A planned worker as the check reads them: whether active, and the engagement on the day. */
@@ -242,9 +258,20 @@ export interface AbroadDay {
   readonly source: 'planned' | 'worked';
 }
 
+/** An own worker's first and last day, planned or worked, at a site abroad planned that day (BC28). */
+export interface AbroadStay {
+  readonly worksiteId: string;
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly firstOn: string;
+  readonly lastOn: string;
+}
+
 export interface AbroadAnswer {
   readonly from: string;
   readonly days: readonly AbroadDay[];
+  /** Absent in an answer kept from before the amendment of 23 December 2026. */
+  readonly stays?: readonly AbroadStay[];
 }
 
 /** A planned site's prior notice and coordination facts, as the check reads them (BC23). */
@@ -635,7 +662,9 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     readyWorkers,
     readySites,
     abroadSites,
-    ...(abroadMonths === null ? {} : { abroadMonths }),
+    ...(abroadMonths === null
+      ? {}
+      : { abroadMonths, replacements: possibleReplacements(shifts, inputs) }),
   };
 }
 
@@ -686,6 +715,41 @@ function monthsAbroad(
     }
   }
   return result;
+}
+
+/**
+ * For each worker planned that day at a site abroad: the own colleagues whose last planned day
+ * there came before the worker's first, and of those only who left last. Colleagues whose days
+ * overlapped worked side by side, so they raise nothing.
+ */
+function possibleReplacements(
+  shifts: readonly PlannedShift[],
+  inputs: ReadyInputs,
+): PossibleReplacement[] {
+  const stays = inputs.abroad?.stays ?? [];
+  return stays
+    .filter((stay) =>
+      shifts.some(
+        (shift) => shift.workerId === stay.workerId && shift.worksiteId === stay.worksiteId,
+      ),
+    )
+    .flatMap((stay) => {
+      const left = stays.filter(
+        (other) => other.worksiteId === stay.worksiteId && other.lastOn < stay.firstOn,
+      );
+      if (left.length === 0) return [];
+      const lastOn = left.reduce((last, other) => (other.lastOn > last ? other.lastOn : last), '');
+      return [
+        {
+          workerId: stay.workerId,
+          name: stay.workerName,
+          site: shifts.find((shift) => shift.worksiteId === stay.worksiteId)?.worksiteLabel ?? '',
+          firstOn: stay.firstOn,
+          earlier: left.filter((other) => other.lastOn === lastOn).map((other) => other.workerName),
+          lastOn,
+        },
+      ];
+    });
 }
 
 /** How many gaps and open questions a check found. */
