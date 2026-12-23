@@ -1,0 +1,540 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-aea50614865fca801debc244",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b38-im1"
+  },
+  "baseCommit": "5ac7c4f1db20dd768d879ad1dd00b5507ac701bd",
+  "startedAt": "2026-12-23T12:07:23Z",
+  "completedAt": "2026-12-23T12:12:19Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-11d4fd1e-f401-41e6-b12d-e7ee859d5e58",
+    "lk-2aecf1f9-ced3-45a9-a852-10dad86c9f64",
+    "lk-2d26baee-df96-453a-88ee-2652b5b67ee1",
+    "lk-596c8184-ccab-4527-9e90-d5cf23b79eb5",
+    "lk-6c50c814-9bdd-4476-8ca1-6f7a310d531c",
+    "lk-6d1afe1e-ece2-4648-84b2-965609b5fbe3",
+    "lk-ab1a8be4-052d-4778-b6fd-bcd35a1094b7",
+    "lk-bab95e9a-bd04-452a-8da5-d61079ef3482",
+    "lk-c7dccb2c-a0d8-4500-9c70-4c297c1e3ac0",
+    "lk-ed7d6a53-727d-46c5-983d-1a3b6b318c48"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-11d4fd1e-f401-41e6-b12d-e7ee859d5e58",
+      "inputSha256": "37288e2857dbfe380c428bb96713272daee6fd6351b9b113a4bb8b458a6127bf",
+      "outputSha256": "eee327ef9f9c992c73c451971bd1ffe3ebefc1c6f9642abeee7323b6d48a366b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[chatgpt-p1-007-20261212-0951 f1] Annex II 8.2 permits the required information to be supplied in an exposure scenario attached to the safety data sheet; the unqualified hand-protection duty omits this alternative.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The general rule of section 8.2 is quoted and stated as an exception, limited to a scenario that contains the information.",
+          "resolutionEvidence": [
+            "e4"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[chatgpt-p1-007-20261212-0951 f2] The last sentence of 8.2.2.2(b)(i) also requires additional hand protection measures where necessary.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The conditional additional-measures sentence is quoted and added to the action.",
+          "resolutionEvidence": [
+            "e5"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[chatgpt-p1007-20261214-2110 f1] Annex II 8.2 permits the required information to be supplied in an exposure scenario attached to the safety data sheet; the unqualified hand-protection duty omits this alternative. 8.2.2.2(b)(i) also requires additional hand protection measures where necessary.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The general rule of section 8.2 is quoted and stated as an exception, limited to a scenario that contains the information. The additional-measures sentence is in the action.",
+          "resolutionEvidence": [
+            "e4",
+            "e5"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-736cec6fbf22529b53010540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba08d1badd0503cace5f551",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Commission Regulation (EU) 2020/878 and the full amendment chain of Annex II; only the archived Dutch consolidation was read"
+      ]
+    },
+    {
+      "propositionId": "lk-2aecf1f9-ced3-45a9-a852-10dad86c9f64",
+      "inputSha256": "8d42d6a83b81584e31876646e16b2d4ac3a605e1b7aa2c6ccd0c99beab6e6195",
+      "outputSha256": "85198079f3d6ed811e87cb67a46cdaa74015f8cd4a5520598ae3caeeb55e9b66",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[chatgpt-p1007-20261214-2110 f1] The sentence that follows immediately requires reasons where a property is not applicable or information is unavailable. The action omits this mandatory content.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The second sentence of the introduction to section 10 is quoted and stated in the action and as a condition; subsections 10.1 to 10.6 are named as outside this record.",
+          "resolutionEvidence": [
+            "e2"
+          ],
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7bcb613fb53ea509d4aa879b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Commission Regulation (EU) 2020/878 and the full amendment chain of Annex II; only the archived Dutch consolidation was read"
+      ]
+    },
+    {
+      "propositionId": "lk-2d26baee-df96-453a-88ee-2652b5b67ee1",
+      "inputSha256": "5c8f7c98dd180fd9c28baddf9a3480b5752a1cd6574a99f2004f0a689b91d474",
+      "outputSha256": "04d8cac1b1fffd7b48523834f10588ba63306ea0e68ba8fec671665ebbba9f05",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[chatgpt-p1-007-20261212-0951 f1] The full address and telephone number belong to the supplier, the email to a competent person responsible for the sheet; the phrasing is ambiguous. 1.3 also requires details of a designated responsible person and consistency with the registration.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action assigns address and telephone to the supplier and the email to the competent person. The designated responsible person, the registrant consistency rule and the optional non-Union manufacturer details are quoted as separate conditions, the last as a permission.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e5",
+            "e4"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[chatgpt-p1007-20261214-2110 f1] The subsection also requires address and telephone of a nominated responsible person when the supplier is not located in the market Member State, and consistency with the registration identity for registrants.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both mandatory conditional details are now quoted and stated as conditions; the text does not require the appointment itself, and the record says so.",
+          "resolutionEvidence": [
+            "e3",
+            "e5"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-127c37fec4b6ef97ddaf44bc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Commission Regulation (EU) 2020/878 and the full amendment chain of Annex II; only the archived Dutch consolidation was read"
+      ]
+    },
+    {
+      "propositionId": "lk-596c8184-ccab-4527-9e90-d5cf23b79eb5",
+      "inputSha256": "dbcc34da5e7fa0e418c9eea4e2bd10982c3dedbb48d8ac5d61dda7de0c1723a2",
+      "outputSha256": "4ecd37434c16a36ad5dafd1aabfe1ad0f5f9c0f793bb591a17fd97e595085f2b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[chatgpt-p1-007-20261212-0951 f1] 0.2.5 also requires the first-page compilation date marked as a revision and at least one indication of the version replaced. The action does not expressly require first-page revision-date identification or the marking.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action now separates the first compilation date from the first-page metadata of a revised sheet, including the \"Herziening: (datum)\" marking and at least one identifier of the replaced version. The supply condition for the change notice is a separate condition.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[chatgpt-p1-007-20261212-0951 f2] Section 16 is not mandatory for the change notice when the changes are indicated elsewhere; this is only expressed inline.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated as an exception.",
+          "resolutionEvidence": [
+            "e2"
+          ],
+          "evidenceIds": [
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Commission Regulation (EU) 2020/878 and the full amendment chain of Annex II; only the archived Dutch consolidation was read"
+      ]
+    },
+    {
+      "propositionId": "lk-6c50c814-9bdd-4476-8ca1-6f7a310d531c",
+      "inputSha256": "9c07bd8c129717ab0f4ad68b217acb2ec580c01c643cc7808c3a9f0ee3f87a86",
+      "outputSha256": "894eedb163e1a57e442e672b9102e917dca22f46eb9558c42ab2e23b05d24126",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[chatgpt-p1007-20261214-2110 f1] The section 6 introduction contains a third mandatory sentence on differing containment and recovery practices, which the title and action omit.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The third sentence is quoted and added to the action and as its own condition; no numerical spill threshold is stated.",
+          "resolutionEvidence": [
+            "e3"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5bd50b8d2ba24ae9a01b9f17",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Commission Regulation (EU) 2020/878 and the full amendment chain of Annex II; only the archived Dutch consolidation was read"
+      ]
+    },
+    {
+      "propositionId": "lk-6d1afe1e-ece2-4648-84b2-965609b5fbe3",
+      "inputSha256": "761258b4eca33724a7e31fa7f30f6e43653f935e1d617ce19db9fae17d55ad53",
+      "outputSha256": "27ab5d5285abe500af4e9ef92892e8bfe9ac2294125e634701f2edbc0053b9b1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[chatgpt-p1-007-20261212-0951 f1] 8.1.1 applies to the substance or each substance in the mixture and covers specified Union-derived and other national occupational and biological limit categories with notations. The action omits the per-substance scope and the categories.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "All five categories 8.1.1.1 to 8.1.1.5 are quoted and listed in the action with the per-substance scope, notations and legal basis. The availability condition is kept and no numeric value is stated.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3577b4ca0b9a45932bc6a66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba08d1badd0503cace5f551",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Commission Regulation (EU) 2020/878 and the full amendment chain of Annex II; only the archived Dutch consolidation was read",
+        "Belgian limit values currently in force (not needed for this content rule and not read)"
+      ]
+    },
+    {
+      "propositionId": "lk-ab1a8be4-052d-4778-b6fd-bcd35a1094b7",
+      "inputSha256": "1e735a112a6391a17b71e934b62b791cd2a67794829f2dbf1edb00a82d752117",
+      "outputSha256": "e8657545f82bee30de51a9378423e082282df027016bddc42ad5a92495570a7a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[chatgpt-p1007-20261214-2110 f1] The empty exception field and a verify-later note leave open the Article 67 scientific R&D scope and the limited export-handling derogation in the introduction to Annex XVII, which is not a blanket permission to use or market propellant aerosols.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The Article 67(1) research exemption with the Article 3(23) definition, the export-handling derogation for entries 1 to 58 with its limits, Article 67(2) and the entry-specific product and process research rule are quoted as exceptions. The CAS and EC numbers are quoted; use and placing on the market are stated as two prohibitions, with an explicit statement that PVC is not covered.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e6",
+            "e9",
+            "e10",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34dc636b313514263b5e8708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f06b49443e3e56821b12955",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full amendment chain of Annex XVII; only the archived Dutch consolidation was read",
+        "Any act replacing the reference to Directive 76/768/EEC"
+      ]
+    },
+    {
+      "propositionId": "lk-bab95e9a-bd04-452a-8da5-d61079ef3482",
+      "inputSha256": "89687e184fd1518f9a70803d3bff7ddd5ab762c4503cb47076dadeb0e1ecd68d",
+      "outputSha256": "28f331a9c496845516c7b2ed4988aa577587c39dc9afe1067c9147d7e77ca0fa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[chatgpt-p1-007-20261212-0951 f1] Annex II 1.1 permits omission of only the individual registrant part by a distributor or downstream user, subject to cumulative conditions (a) and (b). The record does not represent the undertaking or the Article 39 safeguard.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The permission sentence with the Article 39 safeguard and condition (a) are quoted; the conditions state who may omit what and that (a) and (b) are cumulative.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e1"
+          ],
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[chatgpt-p1-007-20261212-0951 f2] The two time triggers and the simultaneous notice are not distinguished.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing now has two entries: supply within seven days of receipt of the request, and forwarding within seven days of the request with simultaneous notice. The day type is recorded as not specified.",
+          "resolutionEvidence": [
+            "e1"
+          ],
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-847365c0b6b7cf4bcbbe2c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Commission Regulation (EU) 2020/878 and the full amendment chain of Annex II; only the archived Dutch consolidation was read"
+      ]
+    },
+    {
+      "propositionId": "lk-c7dccb2c-a0d8-4500-9c70-4c297c1e3ac0",
+      "inputSha256": "f79d16f61c2e0f797dd58c6b00d279e4ac2657e768858e579115f270e77dfb3c",
+      "outputSha256": "1e6056d373dec81656c54ec16e93164881eafb2ac13b6f89f1c78801d3d3807a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[chatgpt-p1-007-20261212-0951 f1] When a chemical safety report is required, the section 1.2 information must match the identified uses in the report and its exposure scenarios attached to the sheet. The limitation mentions this without evidence or structured content.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The final paragraph of 1.2 is quoted and stated as a condition that applies only when a report is required; the non-exhaustive advised-against uses with reasons are kept.",
+          "resolutionEvidence": [
+            "e3"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-847365c0b6b7cf4bcbbe2c88",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Commission Regulation (EU) 2020/878 and the full amendment chain of Annex II; only the archived Dutch consolidation was read"
+      ]
+    },
+    {
+      "propositionId": "lk-ed7d6a53-727d-46c5-983d-1a3b6b318c48",
+      "inputSha256": "12a5cb61bc2610ade428918b6a7192bba795d68a4c6958ad1c2081963e467e3c",
+      "outputSha256": "044d7c1e3ba06bb74b7c1219953c2932ea78fb58d0c04b3dc5a99388c1dc2a08",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[chatgpt-p1-007-20261212-0951 f1] Annex II 8.2 allows the required respiratory-protection information in an attached exposure scenario. The record lacks this alternative.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The general rule of section 8.2 is quoted and stated as an exception, limited to a scenario that contains the information. The dependence on hazard and exposure risk is kept.",
+          "resolutionEvidence": [
+            "e2"
+          ],
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-736cec6fbf22529b53010540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba08d1badd0503cace5f551",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Commission Regulation (EU) 2020/878 and the full amendment chain of Annex II; only the archived Dutch consolidation was read"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-087f0bdc-d00c-48d5-b761-3a428de609a1",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.history fr-446c78e6-a408-4c8e-afe0-c9b6a3caeb1d",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "notes": "Improvement of ten REACH Annex II and Annex XVII records after the independent reviews of 12 and 14 December 2026."
+}
