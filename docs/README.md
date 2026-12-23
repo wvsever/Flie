@@ -96,7 +96,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Ground works and utility plans decision | [docs/adr/0066-ground-works-and-utility-plans.md](adr/0066-ground-works-and-utility-plans.md) |
 | Ground works plans note and Walloon notice decision (accepted, built) | [docs/adr/0069-ground-works-gap-and-walloon-notice.md](adr/0069-ground-works-gap-and-walloon-notice.md) |
 | Company agents decision (accepted, first three steps built) | [docs/adr/0071-company-agents.md](adr/0071-company-agents.md) |
-| Connecting an agent by web address decision (proposed) | [docs/adr/0075-remote-agent-connection.md](adr/0075-remote-agent-connection.md) |
+| Connecting an agent by web address decision (accepted, built) | [docs/adr/0076-remote-agent-connection.md](adr/0076-remote-agent-connection.md) |
 | Site diary decision | [docs/adr/0051-site-diary.md](adr/0051-site-diary.md) |
 | Permit reminders by e-mail decision | [docs/adr/0052-permit-reminders-by-email.md](adr/0052-permit-reminders-by-email.md) |
 | Another company's crew decision | [docs/adr/0047-another-companys-crew.md](adr/0047-another-companys-crew.md) |

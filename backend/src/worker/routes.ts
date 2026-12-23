@@ -317,6 +317,11 @@ export type RouteId =
   | 'agents.key.replace'
   | 'agents.revoke'
   // Agent routes: only these ids start with `agent.`, and only these accept an agent's key.
+  | 'agent.mcp'
+  | 'agentConnection.get'
+  | 'agentConnection.decide'
+  | 'oauth.authorize'
+  | 'oauth.token'
   | 'agent.self'
   | 'agent.papers'
   | 'agent.proposals.list'
@@ -362,6 +367,13 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/agents', methods: { GET: 'agents.list', POST: 'agents.create' } },
   { path: '/agents/:id/key', methods: { POST: 'agents.key.replace' } },
   { path: '/agents/:id/revoke', methods: { POST: 'agents.revoke' } },
+  { path: '/agent/mcp', methods: { POST: 'agent.mcp' } },
+  {
+    path: '/agent-connections/pending',
+    methods: { GET: 'agentConnection.get', POST: 'agentConnection.decide' },
+  },
+  { path: '/oauth/authorize', methods: { GET: 'oauth.authorize' } },
+  { path: '/oauth/token', methods: { POST: 'oauth.token' } },
   { path: '/agent/self', methods: { GET: 'agent.self' } },
   { path: '/agent/papers', methods: { GET: 'agent.papers' } },
   {

@@ -1,7 +1,8 @@
 /**
- * The agent's operations as MCP tools (ADR 0071, step 3). The connector holds no rules of its own:
- * Flie decides what a key may read and checks every proposal. The texts here only help an agent
- * use it well; nothing depends on the agent following them.
+ * The agent's operations as MCP tools (ADR 0071, step 3), shared by the local program and the web
+ * address (ADR 0076). They hold no rules of their own: Flie decides what an agent may read and
+ * checks every proposal. The texts here only help an agent use it well; nothing depends on the
+ * agent following them.
  */
 import {
   fromJsonSchema,
@@ -9,9 +10,9 @@ import {
   type CallToolResult,
   type JsonSchemaType,
 } from '@modelcontextprotocol/server';
-import { SOURCE_MAX } from '../../domain/agent-proposals';
-import { A1_COUNTRIES, EMPLOYER_DOCUMENT_KINDS, WORKER_DOCUMENT_KINDS } from '../../domain/dossier';
-import { FlieError, type FlieApi } from './flie-api';
+import { SOURCE_MAX } from '../domain/agent-proposals';
+import { A1_COUNTRIES, EMPLOYER_DOCUMENT_KINDS, WORKER_DOCUMENT_KINDS } from '../domain/dossier';
+import { FlieError, type AgentApi } from './agent-api';
 
 const INSTRUCTIONS = `Flie is a construction company's administration. You help fill in its dossier: insurance certificates and other papers of subcontractors, and Limosa, A1, work permit and qualification papers of workers.
 
@@ -76,7 +77,7 @@ const OUTCOMES: Readonly<Record<string, string>> = {
 
 const READS = { readOnlyHint: true, openWorldHint: false } as const;
 
-export function createConnector(api: FlieApi): McpServer {
+export function createConnector(api: AgentApi): McpServer {
   const server = new McpServer(
     { name: 'flie', title: 'Flie', version: '1.0.0' },
     { instructions: INSTRUCTIONS },
@@ -179,7 +180,10 @@ export function createConnector(api: FlieApi): McpServer {
     },
     (paper) =>
       answer(async () => {
-        const proposal = await api.post('/proposals', { ...paper, id: api.proposalId(paper) });
+        const proposal = await api.post('/proposals', {
+          ...paper,
+          id: await api.proposalId(paper),
+        });
         return { outcome: OUTCOMES[String(proposal['state'])] ?? 'Unknown.', proposal };
       }),
   );

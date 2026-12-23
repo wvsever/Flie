@@ -127,6 +127,10 @@ npm run bootstrap:admin -- --name "<their name>" --url https://<your-host> --rem
 ## Cloudflare target
 Use distinct dev/staging/production resources. Start from `infrastructure/wrangler.example.jsonc`, which has placeholder resource IDs, the `assets`, `DB` and `FILES` bindings, the rate-limit bindings `AUTH_RATE_LIMIT`, `MUTATION_RATE_LIMIT` and `AGENT_RATE_LIMIT` (for the [company's agents](adr/0071-company-agents.md); a demo has none), and staging and production environments. Without the rate-limit bindings, each Worker instance counts in its own memory, which is only a backstop ([ADR 0015](adr/0015-rate-limits.md)). Check the current Cloudflare terms for the rate-limiting binding on your plan before production. Keep the filled-in copy outside the repository. Never commit real resource credentials. Create private EU-jurisdiction storage if required, validate actual processing locations separately. Avoid enabling public R2 access.
 
+### Connecting an assistant by web address
+
+An installation made before [ADR 0076](adr/0076-remote-agent-connection.md) needs two lines from `infrastructure/wrangler.example.jsonc` in its own configuration: `"compatibility_flags": ["global_fetch_strictly_public"]` and `/.well-known/oauth-*` in `run_worker_first`. Without the flag, connecting by signing in is off; a key still works. `AGENT_CLIENT_HOSTS` optionally adds hosts, separated by commas, whose assistants may ask to connect beside `claude.ai` and `chatgpt.com`. Add only a host you trust to publish that description. The OAuth library checks sign-ins to your data: install its updates promptly.
+
 ### Rate limits
 
 Sign-in steps are limited to 600 a minute per client address, and changes to 300 a minute per member ([ADR 0015](adr/0015-rate-limits.md)). When a limit refuses requests, the Worker logs a `rate limit hit` warning with the limit's kind, and administrators see the minutes in which it happened, over the last 24 hours, on the **Overview** card on Today. Changes are listed by member; sign-in is not, and the client address is never stored. To act on it:

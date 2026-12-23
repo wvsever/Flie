@@ -2079,7 +2079,7 @@ export const pagesFr: PageMessages = {
   'agents.linkHint': 'une clé pour l’assistant IA de votre entreprise',
   'agents.back': 'Paramètres',
   'agents.intro':
-    'Donnez à l’assistant IA de votre entreprise sa propre clé plutôt que la connexion d’un collègue. Un agent lit seulement les champs ci-dessous et propose des documents pour le dossier. Rien ne compte avant que vous l’enregistriez sous À vérifier.',
+    'Connectez l’assistant IA de votre entreprise par adresse web, ou donnez-lui sa propre clé. Un agent lit seulement les champs ci-dessous et propose des documents pour le dossier. Rien ne compte avant que vous l’enregistriez sous À vérifier.',
   'agents.active': 'Actif',
   'agents.expired': 'Clé expirée',
   'agents.revoked': 'Retiré',
@@ -2119,6 +2119,35 @@ export const pagesFr: PageMessages = {
   'agents.confirmRevoke':
     'Retirer {name} ? Sa clé cesse aussitôt de fonctionner et l’agent ne pourra plus être utilisé. Ce qu’il a proposé et qui attend encore est supprimé.',
   'agents.tooMany': 'Cinq agents au maximum. Retirez-en un que vous n’utilisez plus.',
+  'agents.paused': 'En pause : la personne qui l’a connecté n’est plus administrateur',
+  'agents.connectedWith': 'connecté avec {host}',
+  'agents.connectedUntil': 'connecté jusqu’au {date}',
+  'agents.address': 'Connecter par adresse web',
+  'agents.addressSignIn':
+    'Ajoutez cette adresse à votre assistant comme connecteur. Dans Claude ou ChatGPT, vous vous connectez ensuite à Flie et choisissez ce qu’il peut lire. Pour d’autres assistants, créez une clé ci-dessous et donnez-la à l’assistant avec cette adresse.',
+  'agents.addressKey':
+    'Ajoutez cette adresse à votre assistant comme connecteur, avec une clé que vous créez ci-dessous.',
+  'agents.addressShared':
+    'Toute personne qui peut utiliser le connecteur dans l’assistant peut lire ce que l’agent peut lire, même si elle ne peut pas le voir dans Flie. Ne le partagez qu’avec les personnes autorisées. Le fournisseur d’IA conserve la clé ou la connexion.',
+  'agents.copyAddress': 'Copier l’adresse',
+  'connect.title': 'Connecter un assistant',
+  'connect.asks':
+    'Cet assistant, publié par {host}, demande à se connecter à Flie. Il peut seulement proposer des documents : un administrateur enregistre ou refuse chacun d’eux.',
+  'connect.returns':
+    'Vous retournez vers {host}. Ne continuez que si vous venez de lancer cette demande depuis votre propre assistant.',
+  'connect.local':
+    'Vous retournez vers un programme sur cet ordinateur. Ne continuez que si vous venez de le lancer vous-même.',
+  'connect.ends':
+    'La connexion dure 90 jours, ou jusqu’à ce que vous la révoquiez sous Paramètres, Agents. Elle s’arrête aussitôt si vous n’êtes plus administrateur.',
+  'connect.allow': 'Connecter',
+  'connect.refuse': 'Ne pas connecter',
+  'connect.none': 'Aucun assistant n’attend. Commencez dans votre assistant et ajoutez-y Flie.',
+  'connect.unknown':
+    'Flie ne connaît pas cet assistant et ne l’a pas connecté. Créez une clé pour lui sous Paramètres, Agents.',
+  'connect.invalid':
+    'Cette demande de connexion n’est pas valable. Recommencez depuis votre assistant.',
+  'connect.unreachable':
+    'Flie n’a pas pu vérifier qui est cet assistant. Réessayez plus tard depuis votre assistant.',
   'links.title': 'Partager un lien en lecture seule',
   'links.intro':
     'Pour un petit chantier, envoyez au client un lien plutôt qu’une invitation. Il montre les passages confirmés, ce qu’il faut préparer et les photos choisies pour le client, rien d’autre, et ne permet aucune modification.',

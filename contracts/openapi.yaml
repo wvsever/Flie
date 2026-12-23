@@ -1189,11 +1189,18 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [agents]
+                required: [agents, address, signIn]
                 properties:
                   agents:
                     type: array
                     items: { $ref: '#/components/schemas/Agent' }
+                  address:
+                    { type: string, description: The web address assistants connect to (ADR 0076). }
+                  signIn:
+                    {
+                      type: boolean,
+                      description: Whether an assistant may connect by signing in here.,
+                    }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
     post:
@@ -1240,7 +1247,9 @@ paths:
     post:
       operationId: replaceAgentKey
       summary: Give an agent a new key; the old one stops at once. Administrators only.
-      description: 409 stale-version against another version, 409 agent-revoked for a revoked agent. Audited.
+      description: >-
+        409 stale-version against another version, 409 agent-revoked for a revoked agent, 409 agent-has-no-key for
+        an assistant connected by signing in. Audited.
       requestBody:
         required: true
         content:
@@ -1277,6 +1286,131 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /agent/mcp:
+    post:
+      operationId: sendAgentMcpMessage
+      summary: The agent's tools for assistants that connect by web address (ADR 0076).
+      description: >-
+        One Model Context Protocol message over Streamable HTTP, without a session. The tools do what the other
+        /agent routes do, with the same checks. Takes an agent's key, or a token from /oauth/token where
+        connecting by signing in is on; the 401 then says where to start. A key in the address is refused (400).
+      security:
+        - agentKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, description: One JSON-RPC message; never an array. }
+      responses:
+        '200':
+          description: The answer, as JSON or as one short event stream.
+          content:
+            application/json:
+              schema: { type: object }
+            text/event-stream:
+              schema: { type: string }
+        '202': { description: A notification was accepted. }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /oauth/authorize:
+    get:
+      operationId: startAgentConnection
+      summary: Where an assistant sends the browser to be connected (ADR 0076).
+      description: >-
+        An OAuth 2.1 authorization request. It is kept in a cookie for ten minutes and checked on the page where
+        an administrator decides. 404 where connecting by signing in is off, as on every demo.
+      security: []
+      responses:
+        '302': { description: To Settings, Agents, Connect an assistant. }
+        '400': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /oauth/token:
+    post:
+      operationId: getAgentToken
+      summary: Tokens for a connected assistant, and their revocation (ADR 0076).
+      description: >-
+        The OAuth 2.1 token endpoint for public clients with PKCE. Assistants are known by the address of their
+        published description, on a host Flie accepts. Errors have the OAuth form, not the problem form.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema: { type: object }
+      responses:
+        '200':
+          description: The tokens.
+          content:
+            application/json:
+              schema: { type: object }
+        '400': { description: An OAuth error. }
+        '401': { description: An unknown assistant. }
+        '404': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /agent-connections/pending:
+    get:
+      operationId: getPendingAgentConnection
+      summary: The assistant that asks to connect in this browser (ADR 0076). Administrators only.
+      description: >-
+        404 when none waits. 409 unknown-assistant, invalid-request or assistant-unreachable when the request
+        cannot be used. The names come from the assistant - show them as plain text.
+      responses:
+        '200':
+          description: Who asks, and where the browser goes next.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, clientId, clientName, clientHost, redirectHost, local]
+                properties:
+                  id: { type: string }
+                  clientId: { type: string, format: uri }
+                  clientName: { type: string }
+                  clientHost: { type: string }
+                  redirectHost: { type: string }
+                  local: { type: boolean, description: A program on this computer. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: decideAgentConnection
+      summary: Allow or refuse that assistant (ADR 0076). Administrators only.
+      description: >-
+        Allowing makes an agent without a key, or renews this administrator's earlier connection with the same
+        assistant; it needs at least one permission and sharingConfirmed. 409 stale-version when another request
+        came in since. Audited.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, allow]
+              properties:
+                id: { type: string }
+                allow: { type: boolean }
+                companyPapers: { type: boolean }
+                workerPapers: { type: boolean }
+                sharingConfirmed: { type: boolean }
+      responses:
+        '200':
+          description: Where to send the browser.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [redirectTo]
+                properties:
+                  redirectTo: { type: string, format: uri }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /agent/self:
     get:
       operationId: getAgentSelf
@@ -10964,7 +11098,13 @@ components:
             description: "The office's own note, such as who it was sent to.",
           }
         expiresOn: { type: string, format: date, description: The last local date the link works. }
-        state: { type: string, enum: [active, expired, revoked] }
+        state:
+          type: string
+          enum: [active, paused, expired, revoked]
+          description: Paused when who connected it is no longer an active administrator.
+        connectedWith:
+          type: [string, 'null']
+          description: The address of an assistant connected by signing in (ADR 0076); null for an agent with a key.
         createdAt: { type: string, format: date-time }
         createdByName: { type: string }
         revokedAt: { type: [string, 'null'], format: date-time }
@@ -11011,6 +11151,7 @@ components:
           lastUsedAt,
           revokedAt,
           version,
+          connectedWith,
         ]
       properties:
         id: { type: string, format: uuid }

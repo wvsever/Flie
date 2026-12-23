@@ -255,6 +255,7 @@ describe('the agent boundary', () => {
       'GET /agent/papers',
       'GET /agent/proposals',
       'GET /agent/self',
+      'POST /agent/mcp',
       'POST /agent/proposals',
       'POST /agent/proposals/:id/withdraw',
     ]);

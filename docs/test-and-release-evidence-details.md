@@ -2508,6 +2508,25 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Size:** first download 299.29 kB of 300 kB, unchanged. The library is in neither the app nor the Worker bundle.
 - **Not covered:** an assistant's own MCP settings, other makes of agent, scans, PDF files or real mail, Windows and macOS, a deployed installation, a native speaker's review of the Dutch and French sentence, and the other browser tests (left to hosted CI).
 
+## EV-8e2d6b17-4c3a-4f59-b0e1-95a7d3c8f264
+
+**Company agents: connecting by web address and by signing in (ADR 0076)**
+
+**Gate** — [ADR 0076](adr/0076-remote-agent-connection.md).
+
+**Required evidence** — The tools do what the agent routes do; nothing but a working key or token is accepted; only an administrator connects an assistant, and only a known one; an ended connection stops at once; the processing time is measured on Cloudflare.
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Synthetic data. Migration 0109. Hosted CI has not run on this change.
+
+- **Routes:** `backend/test/worker/agent-remote-api.test.ts`, 19 tests, with the MCP client library for the tools: a paper proposed twice is one proposal; a missing, wrong, revoked or misplaced key, another origin, several messages and a body that is too large are refused; limits count; off on a demo. Signing in: discovery; what the administrator sees; other roles refused; tokens that work at the web address only and are not stored readably; six unknown assistants refused without a fetch, also at the token endpoint; another way back, missing PKCE and another resource refused; a code used once; renewal; the end by revoking, by losing the role and by date; connecting again; the return after signing in with the company's provider.
+- **Pages:** `agent-connect.spec.ts` and `agents.spec.ts`; `tests/e2e/agents.spec.ts` on mobile and desktop Chromium, with the accessibility check.
+- **Cloudflare:** a temporary Worker and D1 database, deleted afterwards. All migrations applied to an empty database. The whole sign-in worked with the descriptions ChatGPT, Claude and Claude Code publish. Processing time is in the ADR: 2 to 17 ms when running, about 50 to 210 ms when a copy starts.
+- **Suites:** backend 570 unit, 1,088 in workerd and 29 on Node.js; Angular 1,033; type checks, lint, build and repository checks, licences included, passed.
+- **Size:** first download 299.45 kB of 300 kB, unchanged.
+- **Not covered:** a real assistant account of any make, how an assistant opens the sign-in window, the free plan over time, an external review of the OAuth library, a native speaker's review of the Dutch and French, and the other browser tests (left to hosted CI).
+
 ## EV-410b0852-6813-4c2c-a881-6e42a213f3a8
 
 **Proposed withholding on a payment (BC34)**
