@@ -1,0 +1,86 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T23:56:51Z",
+  "executorCommit": "331afddc76900a1e271b8c3893cb1b28d443cc11",
+  "requestCommit": "070cc620f4ca6b85a7aa0660586501d5a1104c89",
+  "resourceUsage": {
+   "processCpuNanoseconds": 287892283,
+   "processPeakRssBytes": 756547584,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 287892076,
+   "waitedChildCpuNanoseconds": 138760000,
+   "waitedChildPeakRssBytes": 756547584
+  },
+  "runAttempt": "1",
+  "runId": "51468014819",
+  "startedAt": "2026-12-23T23:56:50Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 1567,
+   "path": "responses/fr-d6118a49-265e-4b85-b3f5-9c5cd8b2b238/plan.json",
+   "sha256": "f3ddf8b5636f9045e1d8ade2ea397eb593614f66ebd50e52f37ccd850b43a174"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-d6118a49-265e-4b85-b3f5-9c5cd8b2b238",
+ "requestSha256": "4a178fd6a0959516b4d56a954e2d3f8075506a8e76f8c630b9ccc4446601dcd7",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 1,
+   "NO_EDIT": 0,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "currentDigest": "a32dbfe0f81e6a0b01cb44da846fd294d64d9dd96ef6a1505a3029355ab111f5",
+    "id": "lk-20cffc52-5887-45ff-84c7-ec9fce35f550",
+    "pinnedDigest": "a32dbfe0f81e6a0b01cb44da846fd294d64d9dd96ef6a1505a3029355ab111f5",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-aaa04c225a7c6a2d3141bcd3-INITIAL_REVIEW-run-lr5-opus-aaa0-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-aaa04c225a7c6a2d3141bcd3-INITIAL_REVIEW-run-lr5-opus-aaa0-b.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-f34d15634f117b7e8c066f83-FINAL_REVIEW-run-lr5-opus-fullctx-w12p124-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-f34d15634f117b7e8c066f83-FINAL_REVIEW-run-lr5-opus-fullctx-w12p124-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "a32dbfe0f81e6a0b01cb44da846fd294d64d9dd96ef6a1505a3029355ab111f5",
+      "id": "lk-20cffc52-5887-45ff-84c7-ec9fce35f550"
+     }
+    ],
+    "packageId": "lp-8172f8da12967f828fddff74",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-042648ea15a10d2c7ad9c066"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
