@@ -1,0 +1,896 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-d88098e8-c423-4fba-9f48-af597168d6a2",
+  "sessionId": "claude-20261223-b29-rv8",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1034,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-cd53ecb513247e0d87fc8613",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b29-rv8"
+      },
+      "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+      "startedAt": "2026-12-23T18:31:27Z",
+      "completedAt": "2026-12-23T18:37:28Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-32026d0284-nl-original",
+          "sourceSha256": "58a1400629e1ca3abc6810723423f2ba087e92ea81afaa36b9a27a6c0e1402da"
+        },
+        {
+          "sourceId": "eu-construction-products-regulation-2024-3110",
+          "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+        },
+        {
+          "sourceId": "eu-construction-products-regulation-305-2011",
+          "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97"
+        }
+      ],
+      "assigned": [
+        "lk-7cdb5a31-c48a-49e1-8d72-b7c1a6e2000a",
+        "lk-827a904b-0c9d-4ad2-91b5-ade8b4e10000",
+        "lk-ad601e83-a8d1-42b7-9c3e-ace8f13b0002",
+        "lk-bb3fa720-a8d1-42b7-9c3e-ace8f13b0000",
+        "lk-c13e5b7d-c48a-49e1-8d72-b7c1a6e20006",
+        "lk-c6c22eb9-47c0-476f-b2d2-3e11f1366771",
+        "lk-c9d2a17e-a37b-4ce2-9d81-b6c21f3a0004",
+        "lk-ce27b9d1-a8d1-42b7-9c3e-ace8f13b0001",
+        "lk-f029db62-e25a-4b13-8c40-8df9b31c0001",
+        "lk-f2a6c9d1-a72c-4bd9-8e61-dc39a7b2000a"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-7cdb5a31-c48a-49e1-8d72-b7c1a6e2000a",
+          "inputSha256": "a860ac1f60ddddf8d464a584e9ba14976575b86665d4d36136419fbf9d17cfeb",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The action says without qualification that the manufacturer must itself assess performance on the basis of tests, calculation, tabulated values or descriptive documentation. The kept Articles 36 to 38 contain derogations that apply directly to system 4 and are neither stated nor listed as a limitation. (1) Article 38(1): for a product covered by a harmonised standard, made individually or to order in a non-series process for a specific order and installed in one identified work, the manufacturer may replace the performance assessment of the applicable Annex V system by specific technical documentation. (2) Article 37, first sentence: micro-enterprises may replace the determination of the product type based on type testing under systems 3 and 4 by other methods. The record quotes only the start of that sentence (e7) and then the system 3 route (e8), so the part on system 4 is lost. (3) Article 36(1): type testing or calculation may be replaced by appropriate technical documentation. The first derogation is typical for custom work by construction companies.",
+              "proposedCorrection": "Add exceptions for Article 38(1), Article 37 first sentence (quoted in full) and Article 36(1), each with its conditions, in particular the documentation that shows compliance and equivalence; or name them as derogations not worked out here, as was done in the record on Article 17(5).",
+              "id": "f1",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e7",
+                "e8"
+              ]
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/1",
+              "explanation": "The record ties the assessment-document route to a document 'that is still valid' and gives 9 January 2031 as its end. Article 95(8) refers to products covered by the documents of Article 95(4) without that qualifier, and the second sentence of Article 95(4) separately limits placing on the market on the basis of European technical assessments with the date 9 January 2036. The record does not mention that second date, so a reader may conclude that the legacy regime ends in 2031 for every product on the assessment route. No effect before 2031.",
+              "proposedCorrection": "Add that Article 95(4), second sentence, sets a separate limit (9 January 2036) for placing products on the market on the basis of European technical assessments, and that what applies to such products after 9 January 2031 is not settled in the archived text.",
+              "id": "f2",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e11"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e2effd20b5787ca8a03789d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-14f1576c7bf586a06a2c96fe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b43477c1003a671fe14de012",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bb28bd9c6c22d854474604c8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-132c33e1951d9c7e51a577ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ecc13c86707b7afdf25a327",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2cded81e6f95a7d0fdb0b6fe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec8a77e04073ce27ced9c91a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Main Article 17(5) list (OJ C 92, 9.3.2018, p. 139), entries 7 to 12 of Decision (EU) 2019/451 and the Article 22 list of European assessment documents: not archived. Which products remain in the legacy regime is UNKNOWN."
+          ],
+          "notes": "Annex V points 1.4 bis to 2 and Articles 27, 28, 36, 37 and 38 read. Prior MAJOR scope finding is resolved: the legacy-regime condition matches Article 95(3) and (8), and the 2040 repeal matches Article 94. The prior MAJOR finding on point 1.6 is also resolved. The missing derogations of Articles 36 to 38 are a new finding. Non-trigger: a product under system 1, 1+, 2+, 3 or 3+."
+        },
+        {
+          "propositionId": "lk-827a904b-0c9d-4ad2-91b5-ade8b4e10000",
+          "inputSha256": "ceadca9cf01414a5210180bceb9d2b268e781ded3e42bdd7dee3fb4334902814",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/1",
+              "explanation": "The record ties the assessment-document route to a document 'that is still valid' and gives 9 January 2031 as its end. Article 95(8) refers to products covered by the documents of Article 95(4) without that qualifier, and the second sentence of Article 95(4) separately limits placing on the market on the basis of European technical assessments with the date 9 January 2036. The record does not mention that second date, so a reader may conclude that the legacy regime ends in 2031 for every product on the assessment route. No effect before 2031.",
+              "proposedCorrection": "Add that Article 95(4), second sentence, sets a separate limit (9 January 2036) for placing products on the market on the basis of European technical assessments, and that what applies to such products after 9 January 2031 is not settled in the archived text.",
+              "id": "f1",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d40528407bac64826ed4123e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-660343a3d5673f67601c8d5e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e1686134e6ec20da0b19ef3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fe63ab735fc3d03de8f81ddd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b7b42960d84f0e265c4c0031",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d280928a2a8c580ab0ff56da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6c6e992fbe69df93d9286223",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Main Article 17(5) list (OJ C 92, 9.3.2018, p. 139), entries 7 to 12 of Decision (EU) 2019/451 and the Article 22 list of European assessment documents: not archived. Which products remain in the legacy regime is UNKNOWN."
+          ],
+          "notes": "Prior MAJOR scope finding is resolved: the legacy-regime condition matches Article 95(3) and (8), and the 2040 repeal matches Article 94. Definition matches Article 2(1) word for word in substance; kit, construction works and placing on the market match Article 2(2), (3) and (17); the contrast with Article 3(1) of Regulation 2024/3110 is correct. The missing Annex I text is disclosed. Non-trigger: a product whose performance does not affect the works.",
+          "attestation": {
+            "propositionSha256": "ceadca9cf01414a5210180bceb9d2b268e781ded3e42bdd7dee3fb4334902814",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-ad601e83-a8d1-42b7-9c3e-ace8f13b0002",
+          "inputSha256": "6201d328377c0311922d34b2f564d0dbcc07aa9b140c9b4f60f4922b40fa1f4f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a39c7382efb235c5d9cb52a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-207cc40094fed988e22b6f34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-87108e84f0fba0e0bceb9d31",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bbdf6f0e1d06c809a7d446a6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1977f3824c7beae5273a959d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d4fef4314664ab4e5830bc4b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d27db463c9c43826ba194f26",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Main Article 17(5) list (OJ C 92, 9.3.2018, p. 139), entries 7 to 12 of Decision (EU) 2019/451 and the Article 22 list of European assessment documents: not archived. Which products remain in the legacy regime is UNKNOWN."
+          ],
+          "notes": "Prior MAJOR scope finding is resolved: the legacy-regime condition matches Article 95(3) and (8), and the 2040 repeal matches Article 94. Chapeau and point (c) of Article 5 read with Articles 4, 6, 8 and 9. Both protection grounds, the adequate renovation and the national rules are stated; the ambiguity of 'non-industrial process' is kept as unknown. The comparison with Article 14(b) of Regulation 2024/3110 was checked in the archived text. Non-trigger: renovation of works without official protection.",
+          "attestation": {
+            "propositionSha256": "6201d328377c0311922d34b2f564d0dbcc07aa9b140c9b4f60f4922b40fa1f4f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-bb3fa720-a8d1-42b7-9c3e-ace8f13b0000",
+          "inputSha256": "254164384cb39e10001ab149ed98ac335d8c646f3673966a5943b1510aff356b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a39c7382efb235c5d9cb52a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-207cc40094fed988e22b6f34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-87108e84f0fba0e0bceb9d31",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bbdf6f0e1d06c809a7d446a6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1977f3824c7beae5273a959d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d4fef4314664ab4e5830bc4b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d27db463c9c43826ba194f26",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Main Article 17(5) list (OJ C 92, 9.3.2018, p. 139), entries 7 to 12 of Decision (EU) 2019/451 and the Article 22 list of European assessment documents: not archived. Which products remain in the legacy regime is UNKNOWN."
+          ],
+          "notes": "Prior MAJOR scope finding is resolved: the legacy-regime condition matches Article 95(3) and (8), and the 2040 repeal matches Article 94. Prior MAJOR finding on installation by the manufacturer is resolved: installation by a manufacturer responsible for safe incorporation is a separate condition. All conditions of Article 5(a) are present. Article 14(a) of Regulation 2024/3110 checked. Non-trigger: a workshop that only supplies the product for another party to install.",
+          "attestation": {
+            "propositionSha256": "254164384cb39e10001ab149ed98ac335d8c646f3673966a5943b1510aff356b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-c13e5b7d-c48a-49e1-8d72-b7c1a6e20006",
+          "inputSha256": "ccf165c97b4b0d63252a82548efa975f28e362aa09e7efefd14c54ef2db0c426",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "The condition says that point 6a must give the identification number of the notified body or bodies. That follows the wording of the instruction, but Annex V point 1.5(b) provides no notified-body task under system 4, and Article 9(2) speaks of the number 'where applicable'. Read alone, the condition suggests that every declaration needs such a number.",
+              "proposedCorrection": "Add that a notified body number can be given only where the applicable system involves a notified body; system 4 does not (Annex V point 1.5(b)).",
+              "id": "f1",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-94c50eb987d20c318053d11b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-60e46085affd611f54d758d4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7af5ab6bd41d10bc9f74ef15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3910e0e3fb94c43ea34a5e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a39c7382efb235c5d9cb52a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-207cc40094fed988e22b6f34",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7525164ddf25a8189a7df9b1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-82682cb35a04b6fa866b93c5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fcba70975d1bbe4067e5d859",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-87108e84f0fba0e0bceb9d31",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2457267a355bf37f9d3170d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bbdf6f0e1d06c809a7d446a6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-14f1576c7bf586a06a2c96fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4fef4314664ab4e5830bc4b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e90ffcb715feae6d942a0e0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Main Article 17(5) list (OJ C 92, 9.3.2018, p. 139), entries 7 to 12 of Decision (EU) 2019/451 and the Article 22 list of European assessment documents: not archived. Which products remain in the legacy regime is UNKNOWN."
+          ],
+          "notes": "Prior MAJOR scope finding is resolved: the legacy-regime condition matches Article 95(3) and (8), and the 2040 repeal matches Article 94. Annex III model, sections 1 to 3, read with Articles 4, 6 and 17(5). The either-or rule and the data for 6a and 6b match the instruction; section 2, point 4 (irrelevant points may be left out) is consistent. The limits of Article 95(4), second sentence, and 95(5) are disclosed. Non-trigger: no declaration of performance is drawn up under Article 5.",
+          "attestation": {
+            "propositionSha256": "ccf165c97b4b0d63252a82548efa975f28e362aa09e7efefd14c54ef2db0c426",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-c6c22eb9-47c0-476f-b2d2-3e11f1366771",
+          "inputSha256": "979190829b899f20fce08a0bd31af96d10f0fabc767bd3b189f2559cc843a045",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title has no indication that the rule concerns legacy products only, unlike the sibling records. The condition states the limit, so the operative content is correct.",
+              "proposedCorrection": "Add '(legacy products only)' to the title.",
+              "id": "f1",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions/0",
+              "explanation": "Article 38 quater(5) allows, during an activated emergency phase and under a Commission implementing act, the use of other standards or common specifications to assess and declare performance. This is a further route beside the harmonised standard that the record does not mention. No activation was found in the archive.",
+              "proposedCorrection": "Optionally mention Article 38 quater(5).",
+              "id": "f2",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7525164ddf25a8189a7df9b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-82682cb35a04b6fa866b93c5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fcba70975d1bbe4067e5d859",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f75f403bf8766fdac31b6d2a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4caf5d6600b0e7fe0009b0bb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7bab6a0adf3ffd3dd9588eeb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bbd34437fd40b6eaf4159d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75c638d60c421fae3afddfe9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b48186828c2f845fabb0e62a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0d619f982065a3bb9535f9dd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Main Article 17(5) list (OJ C 92, 9.3.2018, p. 139), entries 7 to 12 of Decision (EU) 2019/451 and the Article 22 list of European assessment documents: not archived. Which products remain in the legacy regime is UNKNOWN."
+          ],
+          "notes": "Successor of the split of lk-c86f2a19; the split finding is resolved for this part. Prior MAJOR scope finding is resolved: the legacy-regime condition matches Article 95(3) and (8), and the 2040 repeal matches Article 94. Exclusive use from the end date, the reservation for Articles 36 to 38 and the publication of dates match Article 17(5). The dates for EN 1-2:2025 and EN 17235:2024 were checked in the annex table of Decision 2026/284. Non-trigger: the coexistence period is still running.",
+          "attestation": {
+            "propositionSha256": "979190829b899f20fce08a0bd31af96d10f0fabc767bd3b189f2559cc843a045",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-c9d2a17e-a37b-4ce2-9d81-b6c21f3a0004",
+          "inputSha256": "dc1c3982e42cc1f8033f1ca14b9a77bfb4b17051cd094729e69168e2f3205a0c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/2",
+              "explanation": "The record ties the assessment-document route to a document 'that is still valid' and gives 9 January 2031 as its end. Article 95(8) refers to products covered by the documents of Article 95(4) without that qualifier, and the second sentence of Article 95(4) separately limits placing on the market on the basis of European technical assessments with the date 9 January 2036. The record does not mention that second date, so a reader may conclude that the legacy regime ends in 2031 for every product on the assessment route. No effect before 2031.",
+              "proposedCorrection": "Add that Article 95(4), second sentence, sets a separate limit (9 January 2036) for placing products on the market on the basis of European technical assessments, and that what applies to such products after 9 January 2031 is not settled in the archived text.",
+              "id": "f1",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e8"
+              ]
+            },
+            {
+              "code": "TIME",
+              "severity": "INFO",
+              "path": "/timing/1",
+              "explanation": "Articles 38 bis to 38 quinquies were inserted by Regulation (EU) 2024/2748 (M5 in the consolidation of 29 May 2026). The record does not say from which date the inserted articles apply, and that Regulation is not archived.",
+              "proposedCorrection": "Name Regulation (EU) 2024/2748 as the inserting act and state that its application date was not read.",
+              "id": "f2",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fc423f2178b9677ffdab8c7d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0d619f982065a3bb9535f9dd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fe1406cbad7490704ea03d0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ec8a77e04073ce27ced9c91a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3fae0e2843764e1bc65203aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-37d727bb2e8ceb1b03a25814",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2024/2747 and Regulation (EU) 2024/2748: not archived. Activation of an emergency phase and the application date of the inserted articles are not established.",
+            "Article 17(5) main list and Article 22 list: not archived."
+          ],
+          "notes": "Prior MAJOR scope finding is resolved: the legacy-regime condition matches Article 95(3) and (8), and the 2040 repeal matches Article 94. Articles 38 bis to 38 quinquies read in full. The rule is limited to products placed on the market, the derogation from Article 38 bis(3), the cut-off of paragraph 5 and the risk or underperformance exception match the text; the actor is marked as inference. Article 87(6) of Regulation 2024/3110 checked. Non-trigger: a new declaration drawn up after the emergency phase.",
+          "attestation": {
+            "propositionSha256": "dc1c3982e42cc1f8033f1ca14b9a77bfb4b17051cd094729e69168e2f3205a0c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-ce27b9d1-a8d1-42b7-9c3e-ace8f13b0001",
+          "inputSha256": "696cb1c7c1b7dd01289c3d19cab00fb47a4854fcd95e522da62b9ccefabe3494",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a39c7382efb235c5d9cb52a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-207cc40094fed988e22b6f34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-87108e84f0fba0e0bceb9d31",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bbdf6f0e1d06c809a7d446a6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1977f3824c7beae5273a959d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d4fef4314664ab4e5830bc4b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d27db463c9c43826ba194f26",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Main Article 17(5) list (OJ C 92, 9.3.2018, p. 139), entries 7 to 12 of Decision (EU) 2019/451 and the Article 22 list of European assessment documents: not archived. Which products remain in the legacy regime is UNKNOWN."
+          ],
+          "notes": "Prior MAJOR scope finding is resolved: the legacy-regime condition matches Article 95(3) and (8), and the 2040 repeal matches Article 94. Chapeau and point (b) of Article 5 match; the responsibility condition is written out. Article 14 of Regulation 2024/3110 was read and has no ground for manufacture on site, as the record says. Non-trigger: a product made in a workshop and brought to the site.",
+          "attestation": {
+            "propositionSha256": "696cb1c7c1b7dd01289c3d19cab00fb47a4854fcd95e522da62b9ccefabe3494",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-f029db62-e25a-4b13-8c40-8df9b31c0001",
+          "inputSha256": "887f2e3f6640a779c8b23e78a71f00ee7909b3ba700a075686953892c7485bc1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Article 15 treats an importer or distributor as manufacturer, with the duties of Article 11, when it places a product on the market under its own name or trade mark or changes a product already on the market so that conformity with the declaration may be affected. The record names only the manufacturer and does not disclose this extension.",
+              "proposedCorrection": "Add that importers and distributors in the cases of Article 15 are treated as manufacturer.",
+              "id": "f1",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/1",
+              "explanation": "The record ties the assessment-document route to a document 'that is still valid' and gives 9 January 2031 as its end. Article 95(8) refers to products covered by the documents of Article 95(4) without that qualifier, and the second sentence of Article 95(4) separately limits placing on the market on the basis of European technical assessments with the date 9 January 2036. The record does not mention that second date, so a reader may conclude that the legacy regime ends in 2031 for every product on the assessment route. No effect before 2031.",
+              "proposedCorrection": "Add that Article 95(4), second sentence, sets a separate limit (9 January 2036) for placing products on the market on the basis of European technical assessments, and that what applies to such products after 9 January 2031 is not settled in the archived text.",
+              "id": "f2",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d4fef4314664ab4e5830bc4b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dcb68ae8096fae7c27cef5cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-621816e026078526076cc968",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-87432543e1424e29c42dd832",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Main Article 17(5) list (OJ C 92, 9.3.2018, p. 139), entries 7 to 12 of Decision (EU) 2019/451 and the Article 22 list of European assessment documents: not archived. Which products remain in the legacy regime is UNKNOWN."
+          ],
+          "notes": "Prior MAJOR scope finding is resolved: the legacy-regime condition matches Article 95(3) and (8), and the 2040 repeal matches Article 94. Article 11(1) to (8) read, and Article 15 in the archived consolidation. Marking duty and fallback location match paragraph 4. Article 22(5) of Regulation 2024/3110 checked. Non-trigger: a distributor that sells the product unchanged under the manufacturer's name.",
+          "attestation": {
+            "propositionSha256": "887f2e3f6640a779c8b23e78a71f00ee7909b3ba700a075686953892c7485bc1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-f2a6c9d1-a72c-4bd9-8e61-dc39a7b2000a",
+          "inputSha256": "1bca8f8397ddb37bd27189851a1b456c0fff0299ded74102dd940ee9e3e730d7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/1",
+              "explanation": "The record ties the assessment-document route to a document 'that is still valid' and gives 9 January 2031 as its end. Article 95(8) refers to products covered by the documents of Article 95(4) without that qualifier, and the second sentence of Article 95(4) separately limits placing on the market on the basis of European technical assessments with the date 9 January 2036. The record does not mention that second date, so a reader may conclude that the legacy regime ends in 2031 for every product on the assessment route. No effect before 2031.",
+              "proposedCorrection": "Add that Article 95(4), second sentence, sets a separate limit (9 January 2036) for placing products on the market on the basis of European technical assessments, and that what applies to such products after 9 January 2031 is not settled in the archived text.",
+              "id": "f1",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6e90ffcb715feae6d942a0e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94c50eb987d20c318053d11b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60e46085affd611f54d758d4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-87108e84f0fba0e0bceb9d31",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2457267a355bf37f9d3170d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bbdf6f0e1d06c809a7d446a6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Main Article 17(5) list (OJ C 92, 9.3.2018, p. 139), entries 7 to 12 of Decision (EU) 2019/451 and the Article 22 list of European assessment documents: not archived. Which products remain in the legacy regime is UNKNOWN."
+          ],
+          "notes": "Prior MAJOR scope finding is resolved: the legacy-regime condition matches Article 95(3) and (8), and the 2040 repeal matches Article 94. Annex III section 2 read in full. The three items, 'at least', 'separately and clearly' and 'for each product variant' match the sentence. Non-trigger: a declaration for one single product type.",
+          "attestation": {
+            "propositionSha256": "1bca8f8397ddb37bd27189851a1b456c0fff0299ded74102dd940ee9e3e730d7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.6
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 6.0
+        }
+      ]
+    }
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "createdAt": "2026-12-23T18:37:29Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
