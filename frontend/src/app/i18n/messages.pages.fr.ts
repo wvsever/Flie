@@ -3586,6 +3586,11 @@ export const pagesFr: PageMessages = {
   // Advice before a payment to a counterparty (BC3, ADR 0053).
   'withholding.beforePayment':
     'Avant un paiement : ce que disent vos contrôles le jour où vous payez',
+  'paymentAdvice.earlierReading': 'Lecture des vérifications antérieures de cette entreprise…',
+  'paymentAdvice.earlierFailed':
+    'Les vérifications antérieures de cette entreprise n’ont pas pu être lues : Flie ne dit rien sur ce jour.',
+  'paymentAdvice.earlierCut':
+    'Flie a lu les {count} dernières vérifications de cette entreprise, toutes postérieures à ce jour. Une vérification plus ancienne peut exister : Flie ne dit rien sur ce jour.',
   'paymentAdvice.title': 'Avant un paiement',
   'paymentAdvice.titleFor': 'Avant un paiement à {name}',
   'paymentAdvice.hint':

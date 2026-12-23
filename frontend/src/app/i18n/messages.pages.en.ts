@@ -3486,6 +3486,11 @@ export const pagesEn = {
     'Your company keeps checks {years} years (Company choices): until 31 December of the year that many years after the check, then the nightly cleanup deletes them.',
   // Advice before a payment to a counterparty (BC3, ADR 0053).
   'withholding.beforePayment': 'Before a payment: what your checks say on the day you pay',
+  'paymentAdvice.earlierReading': 'Reading this company’s earlier checks…',
+  'paymentAdvice.earlierFailed':
+    'This company’s earlier checks could not be read, so Flie says nothing about this day.',
+  'paymentAdvice.earlierCut':
+    'Flie read this company’s latest {count} checks, and all are later than this day. An older check may exist, so Flie says nothing about this day.',
   'paymentAdvice.title': 'Before a payment',
   'paymentAdvice.titleFor': 'Before a payment to {name}',
   'paymentAdvice.hint':
