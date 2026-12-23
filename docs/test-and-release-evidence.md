@@ -53,3 +53,4 @@
 | [EV-146c5ffe-f84f-45ee-821e-f639e8f95d57](test-and-release-evidence-details.md#ev-146c5ffe-f84f-45ee-821e-f639e8f95d57) | Public works contracts, claims and periods (BC25) |
 | [EV-4d9b8a71-15a6-419d-831d-3748b9b9e79c](test-and-release-evidence-details.md#ev-4d9b8a71-15a6-419d-831d-3748b9b9e79c) | Contractor recognition and the chain (BC31) |
 | [EV-2fdf8acb-2480-4115-b7bf-80aa08ce066c](test-and-release-evidence-details.md#ev-2fdf8acb-2480-4115-b7bf-80aa08ce066c) | References to prevention documents (BC37) |
+| [EV-8bf37272-f7d0-43d0-ae76-0081edb9f958](test-and-release-evidence-details.md#ev-8bf37272-f7d0-43d0-ae76-0081edb9f958) | Cold and heat tick list in the site diary (BC37) |

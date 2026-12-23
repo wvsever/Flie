@@ -29,7 +29,8 @@ export type ChoiceCard =
   | 'invoiceArchive'
   | 'workerInvoiceFields'
   | 'workerScreens'
-  | 'economicNotice';
+  | 'economicNotice'
+  | 'diaryTemperature';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -93,7 +94,9 @@ export interface CompanyChoices {
   /** The company's own notice count, or null (unknown); absent from an older server. */
   readonly economicNoticeCount?: EconomicNoticeCount | null;
   readonly economicNoticeAdvice?: ChoiceAdvice | null;
-  readonly changes: Readonly<Record<ChoiceCard, ChoiceChange | null>>;
+  /** The site diary's cold and heat tick list (BC37); absent from an older server. */
+  readonly diaryTemperature?: boolean;
+  readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
 
@@ -458,6 +461,24 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('workerScreens') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-diary">
+            <h2 id="choice-diary">{{ i18n.t('choices.diary.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.diary.question') }}</legend>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="diaryTemperature"
+                  [checked]="draftTemperature()"
+                  (change)="draftTemperature.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.diary.temperature') }}</span>
+              </label>
+            </fieldset>
+            <p class="muted small">{{ i18n.t('choices.diary.note') }}</p>
+            <p class="muted small" data-changed>{{ changed('diaryTemperature') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-economic">
             <h2 id="choice-economic">{{ i18n.t('choices.economic.title') }}</h2>
             <fieldset>
@@ -586,6 +607,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftArchive = signal(false);
   protected readonly draftWorkerFields = signal(false);
   protected readonly draftScreens = signal<WorkerScreenValues>(NO_SCREENS);
+  protected readonly draftTemperature = signal(false);
   protected readonly draftNoticeCount = signal<EconomicNoticeCount | null>(null);
   protected readonly draftNoticeAdvice = signal<ChoiceAdvice | null>(null);
   protected readonly receiptYears = signal<number | null>(null);
@@ -706,6 +728,7 @@ export class CompanyChoicesPage implements OnInit {
         WORKER_SCREEN_FIELDS.map((field) => [field, choices[field] === true]),
       ) as WorkerScreenValues,
     );
+    this.draftTemperature.set(choices.diaryTemperature === true);
     this.draftNoticeCount.set(choices.economicNoticeCount ?? null);
     this.draftNoticeAdvice.set(choices.economicNoticeAdvice ?? null);
   }
@@ -740,6 +763,7 @@ export class CompanyChoicesPage implements OnInit {
           ...this.draftScreens(),
           economicNoticeCount: this.draftNoticeCount(),
           economicNoticeAdvice: this.draftNoticeCount() === null ? null : this.draftNoticeAdvice(),
+          diaryTemperature: this.draftTemperature(),
           version: current.version,
         }),
       );

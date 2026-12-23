@@ -3893,6 +3893,12 @@ export const pagesNl: PageMessages = {
   'choices.workerFields.on': 'Ja: werknemers mogen ze invullen, nooit verplicht',
   'choices.workerFields.note':
     'Hoe dan ook kan het kantoor beide invullen of verbeteren bij de goedkeuring, en ze staan in het bestand voor de boekhouder en in de facturen van een periode. De schermen van een werknemer blijven eenvoudig, tenzij het bedrijf meer nodig heeft.',
+  'choices.diary.title': 'Werfdagboek: koude en warme dagen',
+  'choices.diary.question': 'Wat biedt het werfdagboek aan?',
+  'choices.diary.temperature':
+    'Een afvinklijst met maatregelen voor een dag die als koud of warm is aangeduid',
+  'choices.diary.note':
+    'Standaard uit. De ploegbaas of het kantoor duidt de dag aan; Flie meet niets en toont geen temperatuur. Dagen die al zijn aangeduid, blijven in het dagboek als je dit uitzet.',
   'choices.workerScreens.title': 'Wat de telefoon van een werknemer toont',
   'choices.workerScreens.question':
     'In- en uitchecken is de hoofdtaak van een werknemer, dus Vandaag toont alleen dat en de plichten van de dag. Zet aan wat uw werknemers ook op de telefoon doen.',
@@ -4290,6 +4296,26 @@ export const pagesNl: PageMessages = {
     'Wat er op de werf gebeurde: uitgevoerd werk, bezoeken, problemen. Schrijf niets over iemands gezondheid.',
   'diary.save': 'Opslaan',
   'diary.saved': 'Opgeslagen.',
+  'diary.mark': 'Koude of warme dag',
+  'diary.mark.none': 'Niet aangeduid',
+  'diary.mark.cold': 'Koude dag',
+  'diary.mark.hot': 'Warme dag',
+  'diary.measures': 'Genomen maatregelen',
+  'diary.measuresHint':
+    'Jij beslist of de dag als koud of warm telt. Een leeg vakje zegt niet dat een maatregel nodig was of ontbrak. Artikelen van de codex over het welzijn op het werk; geen specialist heeft deze lijst nagekeken.',
+  'diary.noMeasures': 'geen maatregelen aangevinkt',
+  'diary.measure.cold.heating':
+    'Verwarming op arbeidsplaatsen in open lucht, van 1 november tot 31 maart (art. V.1-6)',
+  'diary.measure.cold.heating-on': 'Verwarming aangezet (art. V.1-6)',
+  'diary.measure.cold.clothing': 'Kledij die tegen de kou beschermt (art. V.1-4)',
+  'diary.measure.cold.warm-drinks': 'Warme dranken, gratis (art. V.1-4)',
+  'diary.measure.cold.less-exposure': 'Kortere blootstelling of andere werkmethodes (art. V.1-4)',
+  'diary.measure.hot.cool-drinks': 'Verfrissende dranken, gratis (art. V.1-11)',
+  'diary.measure.hot.rest': 'Werk afgewisseld met rusttijden (art. V.1-11)',
+  'diary.measure.hot.sun-shelter': 'Beschutting tegen de zon of aangepast werk (art. V.1-12)',
+  'diary.measure.hot.sun-gear': 'Beschermingsmiddelen tegen rechtstreekse zon (art. V.1-12)',
+  'diary.measure.hot.clothing': 'Kledij die tegen de warmte beschermt (art. V.1-4)',
+  'diary.measure.hot.lighter-work': 'Lichter werk of aangepaste uren (art. V.1-4)',
   'diary.noNote': 'Geen notitie geschreven.',
   'diary.readOnly':
     'Een notitie kan worden geschreven voor vandaag en de zes dagen ervoor, op een actieve werf.',

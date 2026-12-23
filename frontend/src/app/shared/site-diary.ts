@@ -14,9 +14,24 @@ export const DIARY_NOTE_MAX = 1000;
 export const isDiaryWeather = (value: unknown): value is DiaryWeather =>
   typeof value === 'string' && (DIARY_WEATHER as readonly string[]).includes(value);
 
+/**
+ * The cold and heat tick list (BC37, ADR 0051 amendment): the measures the Code of well-being at
+ * work names for a cold or hot day, as the server knows them. Flie knows no temperature.
+ */
+export const DAY_MEASURES = {
+  cold: ['heating', 'heating-on', 'clothing', 'warm-drinks', 'less-exposure'],
+  hot: ['cool-drinks', 'rest', 'sun-shelter', 'sun-gear', 'clothing', 'lighter-work'],
+} as const;
+export type DayMark = keyof typeof DAY_MEASURES;
+export type DayMeasure = (typeof DAY_MEASURES)[DayMark][number];
+export const isDayMark = (value: unknown): value is DayMark => value === 'cold' || value === 'hot';
+
 export interface DiaryEntry {
   readonly weather: DiaryWeather | null;
   readonly note: string;
+  /** Absent from an older server. */
+  readonly dayMark?: DayMark | null;
+  readonly measures?: readonly DayMeasure[];
   readonly version: number;
   readonly updatedByName: string;
   readonly updatedAt: string;
@@ -39,6 +54,8 @@ export interface SiteDiaryDay {
   readonly entry: DiaryEntry | null;
   readonly sessions: readonly DiarySession[];
   readonly canWrite: boolean;
+  /** Whether the company offers the cold and heat tick list; absent from an older server. */
+  readonly temperatureList?: boolean;
 }
 
 /** One person's time at the site that day. */

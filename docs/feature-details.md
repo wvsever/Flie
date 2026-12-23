@@ -964,9 +964,9 @@ An administrator records a written notice from the social inspection about a con
 
 **Cold and heat days as a foreman's checklist**
 
-**Status** — Planned as part of [BC37](belgian-construction-plan.md#ticket-bc37): proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`; on the same day the project owner folded it into BC37 as an optional tick list in the site diary, with no temperature or WBGT number shown, instead of a ticket of its own ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
+**Status** — Implemented locally as part of [BC37](belgian-construction-plan.md#ticket-bc37): proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`; on the same day the project owner folded it into BC37 as an optional tick list in the site diary, with no temperature or WBGT number shown, instead of a ticket of its own ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)). Built locally on 23 December 2026 on the site diary page ([ADR 0051 amendment](adr/0051-site-diary.md#amendment-the-cold-and-heat-tick-list-23-december-2026)); nothing validated by a specialist.
 
-On a day marked cold or hot, the site page lists the measures the Code of well-being at work names (heating from 1 November to 31 March and switched on below 5 °C outside, clothing, drinks, rest, sun protection; arts. V.1-6, V.1-11 and V.1-12) as optional ticks that land in the site diary. Flie measures nothing and computes no WBGT. Off by default; nothing on the worker's Today. Folded into BC37 on 6 December 2026.
+On a day marked cold or hot, the site diary lists the measures the Code of well-being at work names (heating from 1 November to 31 March and switched on below 5 °C outside, clothing, drinks, rest, sun protection; arts. V.1-6, V.1-11 and V.1-12) as optional ticks that land in the site diary. Flie measures nothing and computes no WBGT. Off by default; nothing on the worker's Today. Folded into BC37 on 6 December 2026.
 
 **Delivery tickets** [BC37](belgian-construction-plan.md#ticket-bc37) (folded in from [BC47](belgian-construction-plan.md#ticket-bc47)).
 

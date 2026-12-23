@@ -120,6 +120,54 @@ describe('SiteDiary (BC7)', () => {
     expect(root.textContent).toContain('Last changed by Sam Supervisor');
   });
 
+  it('offers the tick list only where the company switched it on, and saves what is ticked', async () => {
+    await render(DAY);
+    expect(root.querySelector('#diary-mark')).toBeNull();
+    TestBed.resetTestingModule();
+    await render({ ...DAY, temperatureList: true });
+    expect(root.querySelector('[name="heating"]')).toBeNull();
+    const mark = must(root.querySelector<HTMLSelectElement>('#diary-mark'));
+    mark.value = 'cold';
+    mark.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    must(root.querySelector<HTMLInputElement>('[name="heating"]')).click();
+    expect(root.textContent).toContain('art. V.1-6');
+    expect(root.textContent).not.toMatch(/°|WBGT/);
+    must(root.querySelector<HTMLFormElement>('form')).dispatchEvent(new Event('submit'));
+    const put = http.expectOne('/api/v1/worksites/s1/diary');
+    expect(put.request.body).toMatchObject({ dayMark: 'cold', measures: ['heating'] });
+    put.flush({
+      entry: {
+        weather: null,
+        note: '',
+        dayMark: 'cold',
+        measures: ['heating'],
+        version: 1,
+        updatedByName: 'Sam Supervisor',
+        updatedAt: '2026-06-01T15:00:00.000Z',
+      },
+    });
+    await settle(fixture);
+    expect(must(root.querySelector<HTMLInputElement>('[name="heating"]')).checked).toBe(true);
+  });
+
+  it('shows the ticks of a day that can no longer be written', async () => {
+    await render({
+      ...DAY,
+      canWrite: false,
+      entry: {
+        weather: 'heat',
+        note: '',
+        dayMark: 'hot',
+        measures: ['cool-drinks'],
+        version: 1,
+        updatedByName: 'Sam Supervisor',
+        updatedAt: '2026-06-01T15:00:00.000Z',
+      },
+    });
+    expect(root.textContent).toContain('Hot day: Cool drinks');
+  });
+
   it('shows a read-only day when the server says it can no longer be written', async () => {
     await render({ ...DAY, canWrite: false, sessions: [] });
     expect(root.querySelector('form')).toBeNull();

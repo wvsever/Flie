@@ -3828,6 +3828,11 @@ export const pagesEn = {
   'choices.workerFields.on': 'Yes: workers may type them, never required',
   'choices.workerFields.note':
     'Either way the office can fill in or correct both at approval, and they appear in the accountant’s file and in the invoices for a period. A worker’s screens stay simple unless the company needs more.',
+  'choices.diary.title': 'Site diary: cold and hot days',
+  'choices.diary.question': 'What does the site diary offer?',
+  'choices.diary.temperature': 'A tick list of measures for a day marked as cold or hot',
+  'choices.diary.note':
+    'Off by default. The foreman or the office marks the day; Flie measures nothing and shows no temperature. Days already marked stay in the diary when you switch it off.',
   'choices.workerScreens.title': 'What a worker’s phone shows',
   'choices.workerScreens.question':
     'Checking in and out is a worker’s main task, so Today shows only that and the day’s duties. Switch on what your workers should also do on the phone.',
@@ -4222,6 +4227,26 @@ export const pagesEn = {
     'What happened on the site: work done, visits, problems. Do not write about anyone’s health.',
   'diary.save': 'Save',
   'diary.saved': 'Saved.',
+  'diary.mark': 'Cold or hot day',
+  'diary.mark.none': 'Not marked',
+  'diary.mark.cold': 'Cold day',
+  'diary.mark.hot': 'Hot day',
+  'diary.measures': 'Measures taken',
+  'diary.measuresHint':
+    'You decide whether the day counts as cold or hot. An empty box does not say a measure was required or missing. Articles of the Code of well-being at work; no specialist has checked this list.',
+  'diary.noMeasures': 'no measures ticked',
+  'diary.measure.cold.heating':
+    'Heaters at outdoor workplaces, from 1 November to 31 March (art. V.1-6)',
+  'diary.measure.cold.heating-on': 'Heaters switched on (art. V.1-6)',
+  'diary.measure.cold.clothing': 'Clothing that protects against the cold (art. V.1-4)',
+  'diary.measure.cold.warm-drinks': 'Warm drinks, free of charge (art. V.1-4)',
+  'diary.measure.cold.less-exposure': 'Shorter exposure or other working methods (art. V.1-4)',
+  'diary.measure.hot.cool-drinks': 'Cool drinks, free of charge (art. V.1-11)',
+  'diary.measure.hot.rest': 'Work alternated with rest periods (art. V.1-11)',
+  'diary.measure.hot.sun-shelter': 'Shelter from the sun or adapted work (art. V.1-12)',
+  'diary.measure.hot.sun-gear': 'Protective equipment against direct sun (art. V.1-12)',
+  'diary.measure.hot.clothing': 'Clothing that protects against the heat (art. V.1-4)',
+  'diary.measure.hot.lighter-work': 'Lighter work or adapted hours (art. V.1-4)',
   'diary.noNote': 'No note written.',
   'diary.readOnly': 'A note can be written for today and the six days before, on an active site.',
   'diary.lastChanged': 'Last changed by {name}, {when}.',

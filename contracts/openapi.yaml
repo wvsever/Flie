@@ -3620,7 +3620,8 @@ paths:
         stored again changes nothing and answers 200 as a replay; another change against an older version is 409
         stale-version. 409 site-archived; 422 for a day after today or more than six days ago (diary-window), an unknown
         weather, a note longer than 1 000 characters, or a first entry with neither weather nor note. The audit event
-        holds the weather and the note's length, never its text.
+        holds the weather, the measures and the note's length, never its text. A body without dayMark keeps the
+        stored mark and measures; a measure of the other list, or one without a mark, is 422.
       requestBody:
         required: true
         content:
@@ -3634,6 +3635,13 @@ paths:
                 version: { type: integer, minimum: 0 }
                 weather: { $ref: '#/components/schemas/DiaryWeather' }
                 note: { type: string, maxLength: 1000 }
+                dayMark:
+                  type: [string, 'null']
+                  enum: [cold, hot, null]
+                  description: Whether somebody marked the day as cold or hot (BC37); Flie measures nothing.
+                measures:
+                  type: array
+                  items: { $ref: '#/components/schemas/DiaryMeasure' }
       responses:
         '200':
           description: Written, or a replay of what is stored.
@@ -7305,7 +7313,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
+        holds for paymentYears, diaryTemperature, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
         and economicNoticeAdvice; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -7348,6 +7356,7 @@ paths:
                     type: [string, 'null'],
                     enum: [social-secretariat, accountant, lawyer, other, null],
                   }
+                diaryTemperature: { type: boolean }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -10665,6 +10674,7 @@ components:
           workerSignature,
           economicNoticeCount,
           economicNoticeAdvice,
+          diaryTemperature,
           changes,
           version,
         ]
@@ -10718,6 +10728,9 @@ components:
           type: [string, 'null']
           enum: [social-secretariat, accountant, lawyer, other, null]
           description: On whose advice the count was chosen, as a kind of adviser; null when not given or no count.
+        diaryTemperature:
+          type: boolean
+          description: Whether the site diary offers the cold and heat tick list (BC37); off by default.
         changes:
           type: object
           required:
@@ -10730,6 +10743,7 @@ components:
               workerInvoiceFields,
               workerScreens,
               economicNotice,
+              diaryTemperature,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -10740,6 +10754,7 @@ components:
             workerInvoiceFields: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerScreens: { $ref: '#/components/schemas/CompanyChoiceChange' }
             economicNotice: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            diaryTemperature: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object
@@ -12427,19 +12442,47 @@ components:
       description: The day's weather, picked from a fixed list; null while nobody recorded it.
       type: [string, 'null']
       enum: [dry, rain, wind, frost, snow, heat, null]
+    DiaryMeasure:
+      description: >-
+        A measure the Code of well-being at work names; the first five go with a cold day, the others and clothing
+        with a hot one.
+      type: string
+      enum:
+        [
+          heating,
+          heating-on,
+          clothing,
+          warm-drinks,
+          less-exposure,
+          cool-drinks,
+          rest,
+          sun-shelter,
+          sun-gear,
+          lighter-work,
+        ]
     SiteDiaryEntry:
       type: object
-      required: [weather, note, version, updatedByName, updatedAt]
+      required: [weather, note, dayMark, measures, version, updatedByName, updatedAt]
       properties:
         weather: { $ref: '#/components/schemas/DiaryWeather' }
         note: { type: string, maxLength: 1000 }
+        dayMark:
+          type: [string, 'null']
+          enum: [cold, hot, null]
+          description: Whether somebody marked the day as cold or hot (BC37); Flie measures nothing.
+        measures:
+          type: array
+          items: { $ref: '#/components/schemas/DiaryMeasure' }
         version: { type: integer, minimum: 1 }
         updatedByName: { type: string, description: The member who last changed it. }
         updatedAt: { type: string, format: date-time, description: When Flie received the change. }
     SiteDiaryDay:
       type: object
-      required: [worksiteId, siteLabel, date, entry, sessions, canWrite]
+      required: [worksiteId, siteLabel, date, entry, sessions, canWrite, temperatureList]
       properties:
+        temperatureList:
+          type: boolean
+          description: Whether the company offers the cold and heat tick list; it shapes the page only.
         worksiteId: { type: string, format: uuid }
         siteLabel: { type: string }
         date: { type: string, format: date }

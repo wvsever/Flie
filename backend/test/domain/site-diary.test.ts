@@ -3,6 +3,7 @@ import {
   isDiaryDay,
   isEmptyDiary,
   isWritableDay,
+  NO_MEASURES,
   readDiaryContent,
   sameDiaryContent,
   sessionsAtSite,
@@ -33,11 +34,11 @@ describe('diary content', () => {
   it('trims the note and accepts a missing weather as not recorded', () => {
     expect(readDiaryContent({ note: '  Formwork east wall done.  ' })).toEqual({
       ok: true,
-      content: { weather: null, note: 'Formwork east wall done.' },
+      content: { weather: null, note: 'Formwork east wall done.', ...NO_MEASURES },
     });
     expect(readDiaryContent({ weather: 'frost', note: '' })).toEqual({
       ok: true,
-      content: { weather: 'frost', note: '' },
+      content: { weather: 'frost', note: '', ...NO_MEASURES },
     });
   });
 
@@ -57,14 +58,43 @@ describe('diary content', () => {
   });
 
   it('compares and recognises empty content', () => {
-    expect(sameDiaryContent({ weather: 'rain', note: 'a' }, { weather: 'rain', note: 'a' })).toBe(
-      true,
-    );
-    expect(sameDiaryContent({ weather: 'rain', note: 'a' }, { weather: null, note: 'a' })).toBe(
-      false,
-    );
-    expect(isEmptyDiary({ weather: null, note: '' })).toBe(true);
-    expect(isEmptyDiary({ weather: 'dry', note: '' })).toBe(false);
+    const rain = { weather: 'rain', note: 'a', ...NO_MEASURES } as const;
+    expect(sameDiaryContent(rain, { ...rain })).toBe(true);
+    expect(sameDiaryContent(rain, { ...rain, weather: null })).toBe(false);
+    expect(sameDiaryContent(rain, { ...rain, dayMark: 'cold' })).toBe(false);
+    expect(
+      sameDiaryContent(
+        { ...rain, dayMark: 'cold', measures: ['heating'] },
+        { ...rain, dayMark: 'cold', measures: [] },
+      ),
+    ).toBe(false);
+    expect(isEmptyDiary({ weather: null, note: '', ...NO_MEASURES })).toBe(true);
+    expect(isEmptyDiary({ weather: 'dry', note: '', ...NO_MEASURES })).toBe(false);
+    expect(isEmptyDiary({ weather: null, note: '', dayMark: 'hot', measures: [] })).toBe(false);
+  });
+
+  it("takes the measures of the day's own list, in its order, and keeps them when left out", () => {
+    const cold = { dayMark: 'cold', measures: ['heating', 'warm-drinks'] } as const;
+    expect(
+      readDiaryContent({ note: '', dayMark: 'cold', measures: ['warm-drinks', 'heating'] }),
+    ).toEqual({ ok: true, content: { weather: null, note: '', ...cold } });
+    expect(readDiaryContent({ note: 'x' }, cold)).toEqual({
+      ok: true,
+      content: { weather: null, note: 'x', ...cold },
+    });
+    expect(readDiaryContent({ note: 'x', dayMark: null }, cold)).toMatchObject({
+      content: NO_MEASURES,
+    });
+    for (const wrong of [
+      { dayMark: 'mild' },
+      { dayMark: 'hot', measures: ['heating'] },
+      { dayMark: 'cold', measures: 'heating' },
+      { dayMark: null, measures: ['heating'] },
+    ])
+      expect(readDiaryContent({ note: 'x', ...wrong })).toEqual({
+        ok: false,
+        refusal: { field: 'measures', reason: 'unknown' },
+      });
   });
 });
 

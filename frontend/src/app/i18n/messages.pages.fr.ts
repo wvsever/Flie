@@ -3934,6 +3934,12 @@ export const pagesFr: PageMessages = {
   'choices.workerFields.on': 'Oui : les travailleurs peuvent les saisir, jamais obligatoires',
   'choices.workerFields.note':
     'Dans les deux cas, le bureau peut compléter ou corriger les deux lors de l’approbation, et ils figurent dans le fichier du comptable et dans les factures d’une période. Les écrans d’un travailleur restent simples, sauf si l’entreprise a besoin de plus.',
+  'choices.diary.title': 'Journal de chantier : journées froides et chaudes',
+  'choices.diary.question': 'Que propose le journal de chantier ?',
+  'choices.diary.temperature':
+    'Une liste de mesures à cocher pour une journée marquée froide ou chaude',
+  'choices.diary.note':
+    'Désactivé par défaut. Le chef d’équipe ou le bureau marque la journée ; Flie ne mesure rien et n’affiche aucune température. Les journées déjà marquées restent dans le journal si vous désactivez ce choix.',
   'choices.workerScreens.title': 'Ce que montre le téléphone d’un travailleur',
   'choices.workerScreens.question':
     'Pointer l’arrivée et le départ est la tâche principale d’un travailleur : Aujourd’hui ne montre que cela et les obligations du jour. Activez ce que vos travailleurs font aussi sur le téléphone.',
@@ -4337,6 +4343,27 @@ export const pagesFr: PageMessages = {
     'Ce qui s’est passé sur le chantier : travaux faits, visites, problèmes. N’écrivez rien sur la santé de quelqu’un.',
   'diary.save': 'Enregistrer',
   'diary.saved': 'Enregistré.',
+  'diary.mark': 'Journée froide ou chaude',
+  'diary.mark.none': 'Non indiqué',
+  'diary.mark.cold': 'Journée froide',
+  'diary.mark.hot': 'Journée chaude',
+  'diary.measures': 'Mesures prises',
+  'diary.measuresHint':
+    'Vous décidez si la journée compte comme froide ou chaude. Une case vide ne dit pas qu’une mesure était requise ou manquait. Articles du Code du bien-être au travail ; aucun spécialiste n’a vérifié cette liste.',
+  'diary.noMeasures': 'aucune mesure cochée',
+  'diary.measure.cold.heating':
+    'Chauffage aux lieux de travail en plein air, du 1er novembre au 31 mars (art. V.1-6)',
+  'diary.measure.cold.heating-on': 'Chauffage allumé (art. V.1-6)',
+  'diary.measure.cold.clothing': 'Vêtements protégeant du froid (art. V.1-4)',
+  'diary.measure.cold.warm-drinks': 'Boissons chaudes, gratuites (art. V.1-4)',
+  'diary.measure.cold.less-exposure':
+    'Exposition plus courte ou autres méthodes de travail (art. V.1-4)',
+  'diary.measure.hot.cool-drinks': 'Boissons rafraîchissantes, gratuites (art. V.1-11)',
+  'diary.measure.hot.rest': 'Travail alterné avec des temps de repos (art. V.1-11)',
+  'diary.measure.hot.sun-shelter': 'Abri contre le soleil ou travail adapté (art. V.1-12)',
+  'diary.measure.hot.sun-gear': 'Équipements de protection contre le soleil direct (art. V.1-12)',
+  'diary.measure.hot.clothing': 'Vêtements protégeant de la chaleur (art. V.1-4)',
+  'diary.measure.hot.lighter-work': 'Travail plus léger ou horaire adapté (art. V.1-4)',
   'diary.noNote': 'Aucune note écrite.',
   'diary.readOnly':
     'Une note peut être écrite pour aujourd’hui et les six jours précédents, sur un chantier actif.',

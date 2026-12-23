@@ -2556,6 +2556,8 @@ async function companyChoices(): Promise<{
     workerSignature: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
+    // The site diary's cold and heat tick list (BC37); off in a new installation.
+    diaryTemperature: true,
     version: 0,
   });
 }
@@ -3699,6 +3701,10 @@ async function siteDiary(): Promise<number> {
       version: 0,
       weather: entry.weather,
       note: entry.note,
+      // The frost day's tick list (BC37), as the foreman left it.
+      ...(entry.weather === 'frost'
+        ? { dayMark: 'cold', measures: ['heating', 'heating-on', 'warm-drinks'] }
+        : {}),
     });
   }
   return days.length;

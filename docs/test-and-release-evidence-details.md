@@ -2790,3 +2790,15 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Server:** `backend/test/worker/prevention-documents-api.test.ts`: roles, bounds, a replay, removal and the audit.
 - **Screen:** `prevention-documents.spec.ts`; `tests/e2e/prevention-documents.spec.ts` on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-8bf37272-f7d0-43d0-ae76-0081edb9f958
+
+**Cold and heat tick list in the site diary (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0119. Hosted CI for the pull request is the authoritative result.
+
+- **Rules and server:** `backend/test/domain/site-diary.test.ts`, `backend/test/worker/site-diary-api.test.ts`: each day's own list, ticks kept when a page leaves them out, a replay, a wrong measure refused; `company-choices` tests for the choice.
+- **Screen:** `site-diary.spec.ts` (no list by default, no temperature shown), `company-choices.spec.ts`; `tests/e2e/site-diary.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.

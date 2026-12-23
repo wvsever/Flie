@@ -3258,6 +3258,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     visits: new D1VisitStore(env.DB),
     crewMessages: new D1CrewMessageStore(env.DB),
     siteDiary: new D1SiteDiaryStore(env.DB),
+    choices: new D1CompanyChoicesStore(env.DB),
     snags: new D1SnagStore(env.DB),
     groundWorks: new D1GroundWorksStore(env.DB),
     photos: new D1PhotoStore(env.DB),

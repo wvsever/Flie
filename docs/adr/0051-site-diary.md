@@ -38,3 +38,16 @@ The diary stores no new kind of personal data, and the existing rules apply unch
 One table (migration 0084), one route with GET and PUT, the **Site diary** page in English, Dutch and French, a button on the site page, demo data with notes on the two last working days at the Mechelen flats, unit tests for the rules and the browser's summary, API tests for another site, an unknown and a malformed id, a day before the supervisor's assignment, a worker, a future and an out-of-window day, a replay and a stale version, the audit event, retention and the export, and browser tests on a phone and a laptop with Axe.
 
 Not in this slice: the inspection dossier and its export, the cold and heat tick list (BC47 in BC37), quantities and deliveries (BC13), offline writing, printing, the planned crew from published shifts, crew messages of the day, and showing the diary to workers.
+
+## Amendment: the cold and heat tick list (23 December 2026)
+
+Accepted by the agent on 23 December 2026: the owner folded [BC47](../belgian-construction-plan.md#ticket-bc47)'s tick list into BC37 on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](../decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)) as optional, off by default and without a temperature or WBGT number. Built locally with synthetic data (migration 0119).
+
+- **The company switches it on** under **Settings → Company choices** (`diaryTemperature`, [ADR 0045](0045-company-choices.md)). Off, the diary looks as before; a day already marked still shows its ticks.
+- **The foreman or the office marks the day** as cold or hot in the diary's own form, and ticks the measures taken. Flie never marks a day itself, from the weather field or otherwise.
+- **The list** comes from the saved Code of well-being at work, book V, title 1. *Cold:* heaters at outdoor workplaces and heaters switched on (art. V.1-6), protective clothing, free warm drinks, shorter exposure (art. V.1-4). *Hot:* free cool drinks and rest periods (art. V.1-11), shelter from the sun and protective equipment (art. V.1-12), clothing, lighter work or adapted hours (art. V.1-4). The ticket named arts. V.1-6, V.1-11 and V.1-12; clothing and warm drinks outdoors are in art. V.1-4.
+- **What a tick means.** The measure was taken. An empty box does not say it was required or missing: arts. V.1-4 and V.1-11 depend on action values Flie does not know, and some measures on how long they are exceeded. The page says so.
+- **Stored** with the day's entry (`day_mark`, `measures`), under the same version, days, roles, retention, erasure and export. The server accepts only the codes of the day's own list. A page that does not send them keeps them. The audit event holds the codes.
+- **Workers' screens are unchanged.**
+
+No specialist has checked the list, and the Dutch and French texts need a native speaker's review.

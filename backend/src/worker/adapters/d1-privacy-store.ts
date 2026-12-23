@@ -79,6 +79,7 @@ const SECTIONS: readonly {
     name: 'siteDiaryEntries',
     by: 'user',
     sql: `SELECT d.id, s.label AS worksite, d.diary_date AS date, d.weather, d.note,
+            d.day_mark AS dayMark, d.measures,
             d.updated_at AS updatedAt
           FROM site_diary_entries d JOIN worksites s ON s.id = d.worksite_id
           WHERE d.updated_by = ?1 ORDER BY d.diary_date, d.updated_at`,

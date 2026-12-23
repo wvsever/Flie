@@ -96,6 +96,7 @@ describe('CompanyChoicesPage', () => {
       'Invoices: Flie as the company’s archive',
       'Receipts: supplier and invoice number from workers',
       'What a worker’s phone shows',
+      'Site diary: cold and hot days',
       'Economic unemployment: which days count for the notice',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
@@ -126,6 +127,7 @@ describe('CompanyChoicesPage', () => {
       'workerTrips',
       'workerMaterials',
       'workerSignature',
+      'diaryTemperature',
     ]);
     expect(boxes.every((box) => !box.checked)).toBe(true);
     expect(boxes.map((box) => box.closest('label')?.textContent.trim())).toEqual([
@@ -135,6 +137,7 @@ describe('CompanyChoicesPage', () => {
       'Drivers record trips on the phone',
       'Workers book material on work orders',
       'Customer signs on the worker’s phone',
+      'A tick list of measures for a day marked as cold or hot',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
@@ -147,7 +150,7 @@ describe('CompanyChoicesPage', () => {
     radio('subcontractorCounting', 'direct-only').click();
     radio('invoiceArchive', 'true').click();
     radio('workerInvoiceFields', 'true').click();
-    for (const name of ['workerTimeOff', 'workerSignature'])
+    for (const name of ['workerTimeOff', 'workerSignature', 'diaryTemperature'])
       root.querySelector<HTMLInputElement>(`input[type="checkbox"][name="${name}"]`)?.click();
     fixture.detectChanges();
     expect(root.querySelector('[data-archive-note]')?.textContent).toContain(
@@ -175,6 +178,7 @@ describe('CompanyChoicesPage', () => {
       workerSignature: true,
       economicNoticeCount: null,
       economicNoticeAdvice: null,
+      diaryTemperature: true,
       version: 0,
     });
     request.flush({

@@ -72,6 +72,8 @@ export interface CompanyChoiceValues {
   readonly economicNoticeCount: EconomicNoticeCount | null;
   /** On whose advice the count was chosen, where given. */
   readonly economicNoticeAdvice: ChoiceAdvice | null;
+  /** Whether the site diary offers the cold and heat tick list (BC37, ADR 0051 amendment). */
+  readonly diaryTemperature: boolean;
 }
 
 /** The six worker-screen choices, in page order; one card on the page holds them. */
@@ -115,7 +117,8 @@ export type ChoiceCard =
   | 'invoiceArchive'
   | 'workerInvoiceFields'
   | 'workerScreens'
-  | 'economicNotice';
+  | 'economicNotice'
+  | 'diaryTemperature';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -125,6 +128,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'workerInvoiceFields',
   'workerScreens',
   'economicNotice',
+  'diaryTemperature',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -156,6 +160,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerSignature: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
+  diaryTemperature: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -169,6 +174,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     workerInvoiceFields: null,
     workerScreens: null,
     economicNotice: null,
+    diaryTemperature: null,
   },
   version: 0,
 };
@@ -177,7 +183,7 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `paymentYears`, `workerInvoiceFields`, a worker-screen choice or the economic-unemployment count,
+ * `paymentYears`, `workerInvoiceFields`, `diaryTemperature`, a worker-screen choice or the notice count,
  * from a page saved before that choice existed, keeps the current value; null clears the count to
  * unknown.
  */
@@ -230,6 +236,8 @@ export function readChoiceValues(
     'economicNoticeAdvice' in body ? body['economicNoticeAdvice'] : current.economicNoticeAdvice;
   if (advice !== null && !(CHOICE_ADVICES as readonly unknown[]).includes(advice))
     return { ok: false, field: 'economicNoticeAdvice' };
+  const temperature = body['diaryTemperature'] ?? current.diaryTemperature;
+  if (typeof temperature !== 'boolean') return { ok: false, field: 'diaryTemperature' };
   return {
     ok: true,
     values: {
@@ -244,6 +252,7 @@ export function readChoiceValues(
       economicNoticeCount: count as EconomicNoticeCount | null,
       // An adviser without a count says nothing: unknown stays without one.
       economicNoticeAdvice: count === null ? null : (advice as ChoiceAdvice | null),
+      diaryTemperature: temperature,
     },
   };
 }
@@ -272,6 +281,7 @@ export function changedCards(
     before.economicNoticeAdvice !== after.economicNoticeAdvice
   )
     changed.push('economicNotice');
+  if (before.diaryTemperature !== after.diaryTemperature) changed.push('diaryTemperature');
   return changed;
 }
 
