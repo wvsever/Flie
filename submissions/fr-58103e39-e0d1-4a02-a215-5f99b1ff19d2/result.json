@@ -1,0 +1,1490 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2d95b02d727979f345a396ac",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-rv2a"
+  },
+  "baseCommit": "27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+  "startedAt": "2026-12-23T11:38:15Z",
+  "completedAt": "2026-12-23T11:45:46Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c"
+    }
+  ],
+  "assigned": [
+    "lk-807c8edb-c78c-4986-8277-95ddc27f9184",
+    "lk-817088d2-f4b7-4c6a-a1ba-68ace2e49878",
+    "lk-81c25356-4c21-4aab-9a77-9875111d1d4f",
+    "lk-89c13456-a739-4959-83cc-033e6f04e107",
+    "lk-8a636701-8aee-4a95-962b-656af14e6cf8",
+    "lk-8b03454c-a8d3-4347-8f79-7e7d5058fae0",
+    "lk-90783a34-b213-47b9-b3b4-0bc03c7dae4c",
+    "lk-978dc713-d885-47e6-bf37-9d15120b45e3",
+    "lk-98744cf4-4fa4-47c3-b7b9-264b4a74ef15",
+    "lk-997efe95-68dc-4667-8d2a-6208181c0ba1",
+    "lk-a1b10115-2fae-4c13-9457-a6d185faefee",
+    "lk-a2964e6e-d022-412f-928d-96ac4a6fbb2b",
+    "lk-a3758a1b-af31-43ea-9c6a-a3d3103b36c5",
+    "lk-a39c280a-9e1e-4a53-9004-990d59220bd7",
+    "lk-a6010b72-2277-4e65-a5e6-b5186ace6219",
+    "lk-a648c473-f87d-4f95-9904-21f54f3528fe",
+    "lk-a649b47f-2cba-4fce-97e2-d0c5ad040f59",
+    "lk-a6e78ffd-32bc-4cda-90bd-51b2e7591801",
+    "lk-a8083196-fa39-4ddb-96a2-7539c692c2e4",
+    "lk-ab2f2a28-9f87-4ce9-a5fd-0a579f92b710"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-807c8edb-c78c-4986-8277-95ddc27f9184",
+      "inputSha256": "4861911516b78d94dcb8a258ff8ffc9e60d260b18a18c90343df38a0765a9b36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The second sentence of Article 11.2.36 is recorded only as an application in writing or through the platform. The third sentence lists what that application contains, where applicable: the order for the works or services, a copy of the order to commence, the proof of security, the account number and the dates of the site meetings. The action text also reads as an instruction, while the article gives an option (\"kan\").",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write \"may request\" and add the five content items, each \"where applicable\", with the exact quotation.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88dd710a28962393d0a5e720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0271f1cea554d337fc53ddc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdf9a33f4a7128579a1a079a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6142820a8d5c16f71b97202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6e80181ad0c2f1d712c3fef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-897e00855ef8e063928ba92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bccc3917c0762e46b4b037d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree that inserted Articles 10.1.44-10.1.55 and amended Articles 11.2.27/2, 11.2.27/5 and 11.2.28 (publisher start 3 December 2026): not archived, so its transitional provisions for calls launched earlier and the previous text could not be read."
+      ],
+      "attestation": {
+        "propositionSha256": "4861911516b78d94dcb8a258ff8ffc9e60d260b18a18c90343df38a0765a9b36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The advance is open to any beneficiary of a heritage premium via call, including a company that commissions and pays for the works.",
+        "blind": true
+      },
+      "notes": "Rate of 50%, base (premium awarded), moment and channel match. Article 11.2.35 can lower the awarded amount after the works are let. Negative scenario: the standard procedure (Articles 11.2.23 to 11.2.26) has no advance."
+    },
+    {
+      "propositionId": "lk-817088d2-f4b7-4c6a-a1ba-68ace2e49878",
+      "inputSha256": "35aa2a40628736ccb14072d722a3e6386239effb4357033f07a70d26b152a524",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12ce13a2bcfa48d9512c7c28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02d7a34c81b894e1c92135f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bac4a744f9f81e57bce4ed7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-061c4657a18aae944a0f6e5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26969830ebd9ebb8216dbea8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecee38801f303ad1c00e3c30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77fe6f8a602c328974197906",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "35aa2a40628736ccb14072d722a3e6386239effb4357033f07a70d26b152a524",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a rights holder or manager, which can be a company, that voluntarily concluded a management agreement; it does not address a contractor merely carrying out works.",
+        "blind": true
+      },
+      "notes": "Actor, trigger and the three duties match Article 10.2.3. No split proposed: the article states them in one sentence with one actor and one trigger. Site access (Article 10.2.10) and sanctions (Article 10.2.11) are separate rules. Negative scenario: without a concluded agreement there is no duty."
+    },
+    {
+      "propositionId": "lk-81c25356-4c21-4aab-9a77-9875111d1d4f",
+      "inputSha256": "ff30de626066f11dde6640a4f5f83176939fa4f2196e8a04d4636647aba76fb8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 11.11.2, 3°, allows the premium only if the amount calculated for the examination carried out is at least EUR 25,000. The record gives the calculation and the EUR 500,000 ceiling but not this floor, which acts directly on the calculated amount: a result below EUR 25,000 gives no premium. No other record holds Article 11.11.2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the condition that the calculated amount is at least EUR 25,000, quoting Article 11.11.2, 3°, and note that this point refers to Article 11.11.4 although the calculation is in Article 11.11.3. Record the other cumulative conditions of Article 11.11.2 (compliant excavation, no final finding of guilt in the last ten years) here or in a linked record.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 88 of the decree of 2 September 2022 opens the premium only for examinations whose fieldwork starts after 1 January 2023. The record does not say this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the condition with a quotation of Article 88 (flemish-heritage-local-policy-amendment-2022-09-02, passage p-60af0d4f696b2d05997e535a).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9a2cba640566331b10c008a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cc720d16bdf288ec3e83d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af2591d9175b9e3374a1020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eceecaddcf1ae61c5292ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22ab96f8afee967a364b0a6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af0d4f696b2d05997e535a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf818ff501e3fafd31dd7e68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree fixing the variables for the human inhumation remains premium: not archived; the amounts behind the calculation are UNKNOWN."
+      ],
+      "notes": "Percentage, ceiling, reference moment for the variables and the minister as the authority fixing them match Article 11.11.3."
+    },
+    {
+      "propositionId": "lk-89c13456-a739-4959-83cc-033e6f04e107",
+      "inputSha256": "10c94ff81602aa99f272822189892c3de45d4db914e9adabac306a607f11bd7d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The record gives EUR 250,000 excluding VAT as the maximum cost base of the standard procedure. Article 11.2.7, second paragraph, lets the minister lower that maximum, to not less than EUR 50,000 excluding VAT, for an indefinite time, while admissible applications filed before the lowering or change keep the earlier maximum. The amount in force on a given date therefore depends on a ministerial decision that the record neither mentions nor limits as unknown.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the power to lower the maximum, the EUR 50,000 floor and the rule for earlier admissible applications, quoting Article 11.2.7. State that the existence of a ministerial decision is UNKNOWN.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins the cost base of the standard procedure, the cost base of the call procedure and a duty of the beneficiary, after a call award, to let the works and file the quotations with the agency. The duty has another trigger and consequence and can be amended separately; its actor is the beneficiary, not the applicant.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into the cost base per procedure and the post-award duty under Article 11.2.5, 2°, linked to Articles 11.2.34 (award file) and 11.2.35 (recalculation when the quotation is lower).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "COMPOUND",
+          "id": "f2"
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "For the call procedure the accepted actual estimate is not always unlimited: in the version from 3 December 2026, Article 11.2.27/2, second paragraph, 4°, c), lets the call set a minimum and, where applicable, a maximum acceptable estimate.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the call may set a minimum and a maximum amount.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cf4d27a0f8726370bccb463",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-529aad8212086a9a778037f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80513826d57eb928397caffd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a8fd9f820797d657e666aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-897e00855ef8e063928ba92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88dd710a28962393d0a5e720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27be64831982b30a913b27e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ministerial decision under Article 11.2.7, second paragraph, lowering the EUR 250,000 maximum: not archived.",
+        "Flemish Government decree that inserted Articles 10.1.44-10.1.55 and amended Articles 11.2.27/2, 11.2.27/5 and 11.2.28 (publisher start 3 December 2026): not archived, so its transitional provisions for calls launched earlier and the previous text could not be read."
+      ],
+      "notes": "The word \"Archived\" in the title and the quantity suggests a repealed text; the archived version has no end date."
+    },
+    {
+      "propositionId": "lk-8a636701-8aee-4a95-962b-656af14e6cf8",
+      "inputSha256": "6952913cdada877510ea481c176167f9876442854545191edb8c225d43105cb8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 11.10.1: The article excludes four categories. The record names only 1° and 2° and says \"further exclusions may apply\". Missing are 3°, projects whose client belongs to the real estate sector, and 4°, projects with an agreement to transfer ownership of a house or apartment to be built or under construction, for housing or for professional purposes and housing, under which the buyer or client must make one or more payments before completion. These are the exclusions that most concern construction companies and developers, and no other record holds them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add exclusions 3° and 4° with exact quotations, here or in linked records, and replace \"further exclusions may apply\". Also name the public clients listed under 1°, or state that the quoted list is exhaustive.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 87 of the decree of 2 September 2022 provides that, if the archaeology note or the note was notified before 1 January 2023, the application for this premium is handled under the rules that applied before that date. With deferred research an old archaeology note can still lead to an application now (Article 11.10.8, second paragraph), so the exclusions of the version from 1 January 2023 are not universal.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception quoting Article 87 (flemish-heritage-local-policy-amendment-2022-09-02, passage p-ce46be4facd1c609f4b68412) and state that the earlier text is not archived here.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb052cbe03d786e48850146d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50ec3d7bdd948fc56bdb34e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-021d499dd05e11edb897b204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93d20ce1dd64621e1cac9a02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-297194025d36ab07855d1f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce46be4facd1c609f4b68412",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf818ff501e3fafd31dd7e68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Version of Article 11.10.1 before 1 January 2023: not archived. The term \"vastgoedsector\" is not defined in the decree."
+      ],
+      "notes": "The quoted lists under 1° and 2° are exact."
+    },
+    {
+      "propositionId": "lk-8b03454c-a8d3-4347-8f79-7e7d5058fae0",
+      "inputSha256": "e210d579eb46356c981533d5d965cbdd8c7f12754d9d61b6aa9827f9df798152",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two rules with different actors that can be amended separately: the applicant includes at least a current heritage policy plan (first paragraph), and the agency makes a model form available on its website (second paragraph). The only actor recorded is the municipality.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into the content duty of the applicant and the act of the agency, or keep the first rule here and move the model form to a separate record with the agency as actor.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The subsidy is open only to a recognised heritage municipality under a cooperation agreement (Articles 10.1.29 and 10.1.31), or one that applies for recognition at the same time (Article 10.1.32). The text says \"at least\" the plan; an incomplete application that is not completed within fourteen days after notice is inadmissible (Article 10.1.34).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the recognised municipality and the simultaneous applicant, write \"at least\", and link the application deadline in lk-64bfe8f3-9f60-4c5d-8c71-359d132893c8.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0fd1508f81da67b19dbf755f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fb9997e0e0af8f4e4428df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e303573950ab09ff9096e27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-292410884955fab14f0c7f0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8206755bd00c21209306e2af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d4e1708303a07c48419d413",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "The rule addresses municipalities, not construction companies."
+    },
+    {
+      "propositionId": "lk-90783a34-b213-47b9-b3b4-0bc03c7dae4c",
+      "inputSha256": "5a636e0589bc43418907a6b058f2c473f231dc4820dc287097c5e2645812f9d2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record gives Article 10.1.8, version from 1 January 2026, as the rule for every recognised intermunicipal heritage service. Article 92 of the Flemish Government decree of 2 September 2022 keeps services recognised before 1 January 2026, or with a cooperation agreement concluded before that date and still running, under the recognition and subsidy provisions that applied at the recognition or the conclusion, until 1 January 2027. For those services the stated version does not govern on the review date, 23 December 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception quoting Article 92 (flemish-heritage-local-policy-amendment-2022-09-02, passage p-3cf81165dfd58070517cc72a) and state that the earlier version that applies until 1 January 2027 is not covered by this record.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins the decision of the minister, with a deadline of 30 April, and the written notice by the agency, for which Article 10.1.8 sets no deadline. They have different actors and triggers and can be amended separately. The deadline kind can make the notice look bound to 30 April as well.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into the decision deadline of the minister and the notice duty of the agency, and state that the article sets no term for the notice.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "COMPOUND",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93af13f9cfe0bdeea42077d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74b10038dce24cfd9db04557",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-798bdbf3d81c48168e9818bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a9477eef7b5422f448b026e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0312a5e83c656965f9bcf6df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51a4019b0855c4e25ba7219d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cf81165dfd58070517cc72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Versions of Articles 10.1.2 to 10.1.13 before 1 January 2026: not archived."
+      ],
+      "notes": "Date, year of filing and admissibility condition match. The rule addresses public authorities, not construction companies."
+    },
+    {
+      "propositionId": "lk-978dc713-d885-47e6-bf37-9d15120b45e3",
+      "inputSha256": "bfa1f09b3a0beca20538f412cdab00e54e53d843956c090ef85d4483f0e2e421",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Article 11.2.22 speaks of \"a premium beneficiary\" and \"a heritage premium\" in general, but it stands in subsection 8 on applications under the standard procedure. The call procedure (subsections 10 to 11) has no matching provision. Whether the duty also covers a premium via call is not settled by the text. The power of the minister to issue guidelines, in the quoted passage, is not recorded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add as a limitation the place of the article and the open question for premiums via call, and add that the minister may set further guidelines.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da82019de8efe7b13f5c36e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d30d097e1e11ce7d3a2d0d07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49b990578d022e01fea68fed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc60617f9b73de5640e9f8f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd64420a76bc80ae93d2bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6e80181ad0c2f1d712c3fef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d683ab1aa5e5df0271eb00d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial guidelines under Article 11.2.22, if any: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "bfa1f09b3a0beca20538f412cdab00e54e53d843956c090ef85d4483f0e2e421",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The notice is placed at the construction site; a company is bound when it is the client that receives the premium, not as contractor.",
+        "blind": true
+      },
+      "notes": "Actor, duty and place match. Negative scenario: a research premium has its own rule in Article 11.3.11."
+    },
+    {
+      "propositionId": "lk-98744cf4-4fa4-47c3-b7b9-264b4a74ef15",
+      "inputSha256": "636e37217f0761f939bcfb07750208d673e76dc11920ef464c5f143df8ce6494",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins the duty of the beneficiary to file the plan or report, the payment request and the proof of payment (first paragraph) with the duty of the agency to pay after approval of the management plan or a finding that the research was correctly carried out (second paragraph). Actor, trigger and consequence differ; only the beneficiary is recorded as actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into the filing duty of the beneficiary and the payment by the agency, linked to each other.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The third and fourth paragraphs are missing: the agency may ask for missing documents within 60 days from the day after filing and set a term, and failure to supply them in time means the request is deemed refused; works not accepted lead to a reasoned refusal. Article 11.3.15 also treats the premium as waived if payment is not requested within two years, with one possible extension.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Record the completion request and deemed refusal, and link the two-year term of Article 11.3.15.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The management plan alternative is still in Article 11.3.12, but Article 11.3.1 covers only necessary prior research and category 1° of Article 11.3.5 is deleted in the version from 1 January 2025. Whether new research premiums for a management plan are still possible is not shown by the archived text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the management plan alternative may matter only for earlier premiums, pending the text deleted from Article 11.3.5, 1°.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f31a7d404c83790e195858ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a8ad461cfc3f39bb19ef64e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ed86bc489fcfbbe4bf57fa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-063dd092c4408f1cf6d334e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8860d0190905c1e2f89a303",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36899770fff8194f9e5f44dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b22a87927cd505a937a3d86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text of Article 11.3.5, 1°, before 1 January 2025 and the transitional provisions of its deletion: not archived."
+      ],
+      "notes": "Documents, channel, full payment and the either-or payment condition match the text."
+    },
+    {
+      "propositionId": "lk-997efe95-68dc-4667-8d2a-6208181c0ba1",
+      "inputSha256": "a257bc986ccabf20ec375ba931c0a7eaeb929158bda3d7cff7cb9ca165767d3c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record gives the conditions of Article 11.7.3 but not that Article 11.7.1 refuses this premium for projects of listed public clients, for projects of utility or network operators, where the client belongs to the real estate sector, and for certain sales of a house or apartment to be built or under construction with payments before completion. A developer that meets both recorded conditions would wrongly appear eligible.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the four exclusions of Article 11.7.1 as an exception, or link them with an EXCEPTION_TO relation. The record on Article 11.7.1, lk-a39c280a-9e1e-4a53-9004-990d59220bd7, now covers only two of the four.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "\"Compliant excavation\" and \"specified findings\" do not say with what the excavation must comply (the Heritage Decree, the government decree and the description in the archaeology note or note of which formal notice was taken) or that the finding concerns the beneficiary and participation in an infringement or offence, by final judicial or administrative decision.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State both conditions in full; the quotations e3 and e4 already contain them.",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "rootCause": "OTHER",
+          "id": "f2"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Under Article 86 of the decree of 2 September 2022, applications whose archaeology report was delivered before 1 January 2023 follow the earlier rules. With the 120-day application term of Article 11.7.8 this is now mainly historical.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the transitional rule (flemish-heritage-local-policy-amendment-2022-09-02, passage p-3da58d345204887cdccd5510).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ed86bc489fcfbbe4bf57fa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb052cbe03d786e48850146d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50ec3d7bdd948fc56bdb34e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64f38d079e786e65f3b1e90f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c59a7e995790836363052c9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9050505082f6f37c7ae63d9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec6d03273a888d12ed1e738c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da58d345204887cdccd5510",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf818ff501e3fafd31dd7e68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Article 11.7.2 also limits the premium to the available budget. Article 11.7.10 suspends it on an accusation."
+    },
+    {
+      "propositionId": "lk-a1b10115-2fae-4c13-9457-a6d185faefee",
+      "inputSha256": "e3edf321a762475530110e8eae0c1f1bf144a1264d50be7623414128f58983ad",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record gives Article 3.3.9, version from 1 January 2026, as the rule for every recognised intermunicipal heritage service. Article 92 of the Flemish Government decree of 2 September 2022 keeps services recognised before 1 January 2026, or with a cooperation agreement concluded before that date and still running, under the recognition and subsidy provisions that applied at the recognition or the conclusion, until 1 January 2027. For those services the stated version does not govern on the review date, 23 December 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception quoting Article 92 (flemish-heritage-local-policy-amendment-2022-09-02, passage p-3cf81165dfd58070517cc72a) and state that the earlier version that applies until 1 January 2027 is not covered by this record.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "\"Except if recognition applied for the preceding year\" is unclear: the text exempts the service when the application for recognition was filed in the year before the reporting year. The local policy cycle is a defined term (Article 2, 13°): six years, starting in the second year after the local elections.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write \"except if the application for recognition was filed in the previous year\" and add the definition of the local policy cycle.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "TRANSLATION",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-119ddcca6ba7ae1f2d2ebaf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c3070287d6332dd4df57add",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49b4984aa0701d94703309c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dab705f6f8be445ebc8d379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf6b82922ffbc318adf3997a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f08b50d4fb362637d64f88e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e66d658ac1d467a329734f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cf81165dfd58070517cc72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Version of Article 3.3.9 before 1 January 2026: not archived."
+      ],
+      "notes": "Dates and the derogation for services with a cooperation agreement match. The rule addresses intermunicipal services, not construction companies."
+    },
+    {
+      "propositionId": "lk-a2964e6e-d022-412f-928d-96ac4a6fbb2b",
+      "inputSha256": "7a5613f97c1e6b0038052aef016690f4e65db5edbb8a80ec1d1c9c698fe085d5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception refers to \"the specified deferred-investigation procedure\" without specifying it, and quotation e2 begins after the condition. Article 11.10.8, second paragraph, applies only if the archaeology note contains deferred intrusive preliminary research as a measure because the procedure of Articles 5.4.12 to 5.4.19 of the Heritage Decree was used. The later window also requires that the research was carried out first. A reader cannot tell which start date applies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend quotation e2 to the start of the sentence and state the condition: deferred intrusive preliminary research included as a measure under Articles 5.4.12 to 5.4.19 of the Heritage Decree; the window then runs from the formal notice taken of the note that follows that research.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c39ca5babedd770b0edf13f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-297194025d36ab07855d1f0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02add0d9ea5c60ac718ae954",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50ec3d7bdd948fc56bdb34e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-021d499dd05e11edb897b204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce46be4facd1c609f4b68412",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Window start and length of 120 days match both paragraphs."
+    },
+    {
+      "propositionId": "lk-a3758a1b-af31-43ea-9c6a-a3d3103b36c5",
+      "inputSha256": "199d78316d9d1515c91d46b350e807764169fa55c5993879bdb5001d35805916",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Article 4.2.7 governs only the authorisation of Article 4.1.10/1 of the Heritage Decree: acts on immovable property in an established inventory of architectural or landscape heritage, where the recognised heritage municipality imposed an authorisation duty and no environmental or nature or forest permit is required. Title, actor and conditions speak of a heritage authorisation in general. Protected property follows Article 6.3.3, where the agency can also be the authority (held in lk-608a44c2-22b8-46b3-bbb6-00ca56383ab9).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit title and conditions to authorisations for inventoried property under Article 4.1.10/1 of the decree and Article 4.2.4 of the government decree, with quotations, and refer to Article 6.3.3 for protected property.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The request is also possible when the file is complete but does not permit an assessment on the merits. The duty to inform the applicant of the deemed refusal is quoted but not recorded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the second trigger and the notice of the deemed refusal.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "rootCause": "OTHER",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd0d60ea34323f9a86625ceb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4da9103c9bcc56953abc13c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1680c77ef0978984a66b57a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c8a3b01de3da80c489e53c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-318d73ecc59d95c4b2f64cc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cbfb509860fc3fa49aebb6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805fbfb4f46c6145ebb86833",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-594963e020bc05018a7b2659",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a219c3b1945528a37c6dc6bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb84cc4a554a6b08d51e4faa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Twenty days, the start on the day after filing, the option for the municipality and the deemed refusal match."
+    },
+    {
+      "propositionId": "lk-a39c280a-9e1e-4a53-9004-990d59220bd7",
+      "inputSha256": "b8e9220644976281fe5e2ee1d218aecdc867feecd29cd9c7702cd24eeb0726af",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 11.7.1: The article excludes four categories. The record names only 1° and 2° and says \"further exclusions may apply\". Missing are 3°, projects whose client belongs to the real estate sector, and 4°, projects with an agreement to transfer ownership of a house or apartment to be built or under construction, for housing or for professional purposes and housing, under which the buyer or client must make one or more payments before completion. These are the exclusions that most concern construction companies and developers, and no other record holds them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add exclusions 3° and 4° with exact quotations, here or in linked records, and replace \"further exclusions may apply\". Also name the public clients listed under 1°, or state that the quoted list is exhaustive.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Under Article 86 of the decree of 2 September 2022, applications whose archaeology report was delivered before 1 January 2023 follow the earlier rules. With the 120-day application term of Article 11.7.8 this is now mainly historical.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the transitional rule (flemish-heritage-local-policy-amendment-2022-09-02, passage p-3da58d345204887cdccd5510).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a8ad461cfc3f39bb19ef64e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ed86bc489fcfbbe4bf57fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb052cbe03d786e48850146d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64f38d079e786e65f3b1e90f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9050505082f6f37c7ae63d9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da58d345204887cdccd5510",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf818ff501e3fafd31dd7e68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The term \"vastgoedsector\" is not defined in the decree."
+      ],
+      "notes": "The quoted lists under 1° and 2° are exact."
+    },
+    {
+      "propositionId": "lk-a6010b72-2277-4e65-a5e6-b5186ace6219",
+      "inputSha256": "ee742a176852a5ab1ea7486aab6461dbcbe7a69fdefdd1deaf18d5acc0414dca",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record cites the version of Article 10.3.7 from 15 April 2026 without a limit. Article 30 of the Flemish Government decree of 3 April 2026 provides that calls under Article 10.3.6 launched before that decree entered into force on 15 April 2026 stay under the earlier rules. For those calls the filing rule of this version is not the applicable text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception quoting Article 30 (flemish-heritage-subsidy-amendment-2026-04-03, passage p-7dd6385670316275e32659bc) and state that the earlier text of Article 10.3.7 is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The dossier must contain all elements of the second paragraph, and an application that is not completed in time after a request, or that does not meet the participation conditions, is declared inadmissible.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Refer to the required contents and add the inadmissibility as a consequence, here or in a linked record.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44b62fc537ca20622ba62e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98c6f44056d44dea4cedb7bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f711f36dd8a991feffb13f01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6494cb0507b74b5a1c9b1320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e400b4feb485097dc06fd806",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f9810c74fc1742a3ef2d40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ab3c055b908df02664e0955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a60d94269add89c9e541fa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72595d9cb3b4855121149cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6aba67d1b6b25826325e8b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Version of Article 10.3.7 before 15 April 2026: not archived."
+      ],
+      "notes": "Deadline, channel and addressee match. Negative scenario: a project subsidy on the initiative of the minister (Article 10.3.19) has no call deadline."
+    },
+    {
+      "propositionId": "lk-a648c473-f87d-4f95-9904-21f54f3528fe",
+      "inputSha256": "bc5a981a3e3278abc3d07411ba1459651053070cfad95313ae17283c2a1023a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-820345ccf8b2d808f58f2cd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe9cf2492bb78ddb18ec208",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbb746f23df7306ca7cdea96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ed86bc489fcfbbe4bf57fa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb052cbe03d786e48850146d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c59a7e995790836363052c9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf818ff501e3fafd31dd7e68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "bc5a981a3e3278abc3d07411ba1459651053070cfad95313ae17283c2a1023a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A company that commissions and pays for a compulsory excavation can be the premium beneficiary, unless Article 11.7.1 excludes the project.",
+        "blind": true
+      },
+      "notes": "The cap and its unit, one compulsory excavation, match Article 11.7.6. It is a cap, not an entitlement: Articles 11.7.1 to 11.7.3 govern eligibility and are outside this record. Negative scenario: two separate compulsory excavations are not limited to one premium together."
+    },
+    {
+      "propositionId": "lk-a649b47f-2cba-4fce-97e2-d0c5ad040f59",
+      "inputSha256": "9f830c71f4d340da59163ae938376fd674483514990c953c9094eee0b51dee9a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record says the calculation applies the specified percentages. Article 11.2.27/2, second paragraph, 2°, in the version from 3 December 2026, lets the call set deviating premium percentages. Article 11.2.27, fourth paragraph, also lets the call admit energy-saving measures, security works and works imposed by other rules or contributing to the aim of the call, in derogation from Article 11.2.1. Both are missing, so percentage and eligible works can be wrong for a given call.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the call may set deviating percentages (Article 11.2.27/2) and may admit the extra works listed in the fourth paragraph under its own conditions, with quotations.",
+          "evidenceIds": [
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins three separately amendable rules: selection by a preselection round with a jury, the eligibility limit to heritage protected in its entirety, and the calculation of the premium. The actor field mixes the minister and the applicant, and the title covers only the eligibility limit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into the selection procedure, the eligibility limit and the calculation. In the last, write \"acceptable cost estimate\" for \"aanvaardbare kostenraming\".",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "rootCause": "COMPOUND",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9c2c16004c48336cd251d0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f31a7d404c83790e195858ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13178f1dc933d56b5c16d326",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a8fd9f820797d657e666aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ff0c2fda25ee176a8890ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d77919e2dd92b0c4e63bd22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7325e8e5d016e5634481ffb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01d03c028596980b0e05e7b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24554707c56825446098b599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f194f58342c6316a88d3aed0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree that inserted Articles 10.1.44-10.1.55 and amended Articles 11.2.27/2, 11.2.27/5 and 11.2.28 (publisher start 3 December 2026): not archived, so its transitional provisions for calls launched earlier and the previous text could not be read."
+      ],
+      "notes": "The three quotations are exact."
+    },
+    {
+      "propositionId": "lk-a6e78ffd-32bc-4cda-90bd-51b2e7591801",
+      "inputSha256": "676b9746aa09714fe74da45ff5c1f3ba97f6590993a9be088f1409a854aa4695",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Article 4.2.10 belongs to the procedure for the authorisation of Article 4.1.10/1 of the Heritage Decree, for acts on property in an established inventory for which a recognised heritage municipality imposed an authorisation duty. The record speaks of any heritage authorisation and any applicant. For protected property Article 6.3.7 has a different rule: a ten-day notice at the site or secured delivery to a wider group (held in lk-296adfe5-9744-4dbf-a4ac-9b82e7d897bd). Applied there, this record would give the wrong duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit title, actor and a new condition to authorisations for inventoried property under Article 4.1.10/1 of the decree, and refer to Article 6.3.7 for protected property.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c917d24742eb9b9326f3d9ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca96182dff1cc7eb76ef971a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd5b4c20648952c51a58139",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c8a3b01de3da80c489e53c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1680c77ef0978984a66b57a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3352869d63c2d2c14d08e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-594963e020bc05018a7b2659",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a219c3b1945528a37c6dc6bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb84cc4a554a6b08d51e4faa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Explicit or tacit grant, \"where applicable\", rights holder or user, and secured delivery match the text."
+    },
+    {
+      "propositionId": "lk-a8083196-fa39-4ddb-96a2-7539c692c2e4",
+      "inputSha256": "aabdc14fc7f063eff2477c04c8375501376f0c1eb5deb8569635f99d4e9920a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record allows a start once the authorisation is held. Article 6.3.8 lets the applicant use the authorisation only if they were not informed, within thirty days from the day after the posting or the last delivery of the notice, of a suspensive administrative appeal.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a reference to Articles 6.3.7 and 6.3.8, or link lk-296adfe5-9744-4dbf-a4ac-9b82e7d897bd, so that \"with authorisation\" is not read as \"may start at once\".",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b31cb4cab469d51deb5f5793",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c82bf749c3857115034677b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bf5c0cb421b99248dfff61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e283504d6da9fccb48f70a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d70a887ea9bba5ba202708",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25031aee02581756effd238e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49750c41df18e486690dea3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7286bd402b1b79438f205a89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60c57b5c54c6146e56e8d18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e5a990d3a474372ddb8b232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366c27092409ec55fde17112",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-108654efafecca40f6170072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae70e6a17960a6029a6dd71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0cdeb3df3fe6aa0e2e4f79a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3352869d63c2d2c14d08e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-195bf4a666d85a9101e82877",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77efab05f3a9ad6abad53142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-096b4426d63c78a1329f4601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0c03d4edc3b3291524088a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "aabdc14fc7f063eff2477c04c8375501376f0c1eb5deb8569635f99d4e9920a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies place structures in protected cultural landscapes; the rule binds whoever carries out the act.",
+        "blind": false
+      },
+      "notes": "Both cumulative thresholds are inclusive minimums and match Article 6.2.6, 1°; the 30-metre exception needs a structure that is both non-permanent and movable. Decree Article 6.4.4, version from 23 July 2026, supports the permit and management plan limits. Protected includes provisionally protected (decree Article 2.1, 14°). Negative scenario: a structure of 5 m² and 5 m high does not fall under item 1°. Not attested blind: a limitation in the record itself describes an earlier targeted correction."
+    },
+    {
+      "propositionId": "lk-ab2f2a28-9f87-4ce9-a5fd-0a579f92b710",
+      "inputSha256": "56ed465079aea5eab3a6d4319345a9133b0578caed9be17534dffa6faccc61ad",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Article 11.2.21 stands in subsection 8 on the standard procedure and builds on the decision of Article 11.2.20. The record speaks of any heritage premium and any beneficiary. For a premium via call, Article 11.2.33 has its own notice rule: at least fifteen days in advance, but only of the start, not of the fixed execution term. The recorded duty is therefore too wide for call premiums.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit title, actor and a new condition to the heritage premium under the standard procedure, and record Article 11.2.33 separately for the call procedure.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dfd527d85eb22ef07f06cfcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd64420a76bc80ae93d2bda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-605529a659812006b0cb54e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc60617f9b73de5640e9f8f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6e80181ad0c2f1d712c3fef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Fifteen days, channel, addressee and content match the second paragraph. The one-year start term is held in lk-21e5db3d-bbee-424c-831f-090c527c9160."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.2,
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.5,
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe"
+    }
+  ]
+}
