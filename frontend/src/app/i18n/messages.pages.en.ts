@@ -2094,7 +2094,7 @@ export const pagesEn = {
   'agents.linkHint': 'a key for your company’s own AI assistant',
   'agents.back': 'Settings',
   'agents.intro':
-    'Give your company’s own AI assistant its own key instead of a colleague’s sign-in. An agent reads only the fields listed below and proposes papers for the dossier. Nothing it proposes counts until you record it under To review.',
+    'Connect your company’s own AI assistant by web address, or give it a key of its own. An agent reads only the fields listed below and proposes papers for the dossier. Nothing it proposes counts until you record it under To review.',
   'agents.active': 'Active',
   'agents.expired': 'Key ended',
   'agents.revoked': 'Revoked',
@@ -2132,6 +2132,34 @@ export const pagesEn = {
   'agents.confirmRevoke':
     'Revoke {name}? Its key stops at once and the agent cannot be used again. What it proposed and still waits is deleted.',
   'agents.tooMany': 'At most five agents. Revoke one you no longer use.',
+  'agents.paused': 'Paused: who connected it is no longer an administrator',
+  'agents.connectedWith': 'connected with {host}',
+  'agents.connectedUntil': 'connected until {date}',
+  'agents.address': 'Connect by web address',
+  'agents.addressSignIn':
+    'Add this address to your assistant as a connector. In Claude or ChatGPT you then sign in to Flie and choose what it may read. For other assistants, make a key below and give it to the assistant with this address.',
+  'agents.addressKey':
+    'Add this address to your assistant as a connector, with a key you make below.',
+  'agents.addressShared':
+    'Everyone who can use the connector in the assistant can read what the agent may read, also people who may not see it in Flie. Share it only with them if they may. The AI provider keeps the key or the connection.',
+  'agents.copyAddress': 'Copy address',
+  'connect.title': 'Connect an assistant',
+  'connect.asks':
+    'This assistant, published by {host}, asks to connect to Flie. It can only propose papers: an administrator records or rejects each one.',
+  'connect.returns':
+    'You go back to {host}. Continue only if you just started this from your own assistant.',
+  'connect.local':
+    'You go back to a program on this computer. Continue only if you just started this yourself.',
+  'connect.ends':
+    'The connection lasts 90 days, or until you revoke it under Settings, Agents. It stops at once if you are no longer an administrator.',
+  'connect.allow': 'Connect',
+  'connect.refuse': 'Do not connect',
+  'connect.none': 'No assistant is waiting. Start from your assistant and add Flie there.',
+  'connect.unknown':
+    'Flie does not know this assistant, so it was not connected. Make a key for it under Settings, Agents.',
+  'connect.invalid': 'This request to connect is not valid. Start again from your assistant.',
+  'connect.unreachable':
+    'Flie could not check who this assistant is. Try again later from your assistant.',
   'links.title': 'Share a read-only link',
   'links.intro':
     'For a small job, send the customer a link instead of an invitation. It shows the confirmed visits, what to prepare and the photos you chose for the customer, nothing else, and allows no changes.',

@@ -2124,7 +2124,7 @@ export const pagesNl: PageMessages = {
   'agents.linkHint': 'een sleutel voor de eigen AI-assistent van je bedrijf',
   'agents.back': 'Instellingen',
   'agents.intro':
-    'Geef de eigen AI-assistent van je bedrijf een eigen sleutel in plaats van de aanmelding van een collega. Een agent leest alleen de velden hieronder en stelt papieren voor het dossier voor. Niets daarvan telt tot jij het vastlegt onder Na te kijken.',
+    'Verbind de eigen AI-assistent van je bedrijf via een webadres, of geef hem een eigen sleutel. Een agent leest alleen de velden hieronder en stelt papieren voor het dossier voor. Niets daarvan telt tot jij het vastlegt onder Na te kijken.',
   'agents.active': 'Actief',
   'agents.expired': 'Sleutel verlopen',
   'agents.revoked': 'Ingetrokken',
@@ -2163,6 +2163,34 @@ export const pagesNl: PageMessages = {
   'agents.confirmRevoke':
     '{name} intrekken? De sleutel stopt meteen en de agent kan niet meer gebruikt worden. Wat hij voorstelde en nog wacht, wordt verwijderd.',
   'agents.tooMany': 'Hoogstens vijf agents. Trek er een in die je niet meer gebruikt.',
+  'agents.paused': 'Gepauzeerd: wie hem verbond, is geen beheerder meer',
+  'agents.connectedWith': 'verbonden met {host}',
+  'agents.connectedUntil': 'verbonden tot {date}',
+  'agents.address': 'Verbinden via een webadres',
+  'agents.addressSignIn':
+    'Voeg dit adres toe aan je assistent als connector. In Claude of ChatGPT meld je je daarna aan bij Flie en kies je wat hij mag lezen. Maak voor andere assistenten hieronder een sleutel en geef die samen met dit adres aan de assistent.',
+  'agents.addressKey':
+    'Voeg dit adres toe aan je assistent als connector, met een sleutel die je hieronder maakt.',
+  'agents.addressShared':
+    'Iedereen die de connector in de assistent kan gebruiken, kan lezen wat de agent mag lezen, ook wie dat in Flie niet mag zien. Deel hem alleen met wie dat mag. De AI-leverancier bewaart de sleutel of de verbinding.',
+  'agents.copyAddress': 'Adres kopiëren',
+  'connect.title': 'Een assistent verbinden',
+  'connect.asks':
+    'Deze assistent, gepubliceerd door {host}, vraagt om met Flie te verbinden. Hij kan alleen papieren voorstellen: een beheerder legt elk papier vast of wijst het af.',
+  'connect.returns':
+    'Je gaat terug naar {host}. Ga alleen verder als je dit net zelf vanuit je eigen assistent startte.',
+  'connect.local':
+    'Je gaat terug naar een programma op deze computer. Ga alleen verder als je dit net zelf startte.',
+  'connect.ends':
+    'De verbinding duurt 90 dagen, of tot je ze intrekt onder Instellingen, Agents. Ze stopt meteen als je geen beheerder meer bent.',
+  'connect.allow': 'Verbinden',
+  'connect.refuse': 'Niet verbinden',
+  'connect.none': 'Er wacht geen assistent. Begin in je assistent en voeg Flie daar toe.',
+  'connect.unknown':
+    'Flie kent deze assistent niet en heeft hem niet verbonden. Maak een sleutel voor hem onder Instellingen, Agents.',
+  'connect.invalid': 'Deze vraag om te verbinden is niet geldig. Begin opnieuw in je assistent.',
+  'connect.unreachable':
+    'Flie kon niet nagaan wie deze assistent is. Probeer het later opnieuw vanuit je assistent.',
   'links.title': 'Een leeslink delen',
   'links.intro':
     'Stuur de klant voor een kleine klus een link in plaats van een uitnodiging. Die toont de bevestigde bezoeken, wat voor te bereiden en de foto’s die u voor de klant koos, verder niets, en laat geen wijzigingen toe.',

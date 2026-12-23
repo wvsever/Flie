@@ -24,6 +24,35 @@ export function clearedSessionCookie(): string {
   return `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 }
 
+/**
+ * An assistant's request to connect, while the administrator signs in and decides (ADR 0076). It
+ * holds no secret: the assistant put it in the browser's address.
+ */
+export const CONNECT_COOKIE = '__Host-flie_connect';
+const CONNECT_SECONDS = 600;
+/** Browsers keep about 4 kB per cookie. */
+const CONNECT_MAX = 3500;
+
+/** Null when the request is too long to keep. */
+export function connectCookie(search: string): string | null {
+  const value = encodeURIComponent(search);
+  return value.length > CONNECT_MAX
+    ? null
+    : `${CONNECT_COOKIE}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${String(CONNECT_SECONDS)}`;
+}
+
+export function readConnectCookie(request: Request): string | null {
+  try {
+    return decodeURIComponent(readCookie(request, CONNECT_COOKIE) ?? '') || null;
+  } catch {
+    return null;
+  }
+}
+
+export function clearedConnectCookie(): string {
+  return `${CONNECT_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+}
+
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 /**
