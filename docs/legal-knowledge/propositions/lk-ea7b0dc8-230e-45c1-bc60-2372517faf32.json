@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32",
   "kind": "obligation",
-  "title": "REACH Article 32(1)(c)–(d) — information when no safety data sheet is required",
+  "title": "REACH Article 32(1)(c) and (d): the supplier informs the recipient of restrictions and risk management when no safety data sheet is required",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -65,6 +65,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "na 1 juni 2007."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-a7ea385996f766e3e8ff88ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het bepaalde in titel IV is niet van toepassing op de volgende voor de eindgebruiker bestemde ►M3 mengsels ◄ in afgewerkte vorm:"
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-a7ea385996f766e3e8ff88ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "geneesmiddelen voor menselijk en diergeneeskundig gebruik die binnen het toepassingsgebied van Verordening (EG) nr. 726/2004 en Richtlijn 2001/82/EG vallen en die gedefinieerd zijn in Richtlijn 2001/83/EG;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-21c708815638de2519f21b00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "cosmetische producten, als gedefinieerd in Richtlijn 76/768/EEG;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-21c708815638de2519f21b00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "medische hulpmiddelen die binnendringend zijn of in direct contact komen met het lichaam, voor zover er communautaire voorschriften voor de indeling en kenmerking van gevaarlijke stoffen en ►M3 mengsels ◄ voorhanden zijn die eenzelfde niveau van informatie en bescherming verzekeren als Richtlijn 1999/45/EG;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-21c708815638de2519f21b00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in levensmiddelen of veevoeder overeenkomstig Verordening (EG) nr. 178/2002, mede bij gebruik:"
+    },
+    {
+      "id": "e12",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-2e4a24c202e00d56f870bdd5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "„afnemer van een stof of een ►M3 mengsel ◄ ”: downstreamgebruiker of distributeur aan wie een stof of een ►M3 mengsel ◄ geleverd wordt;"
     }
   ],
   "actor": {
@@ -72,16 +132,25 @@
     "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
-    "text": "Communicate applicable Title VIII restriction details and other available relevant information necessary to identify and apply appropriate risk-management measures, including specific conditions resulting from Annex XI section 3, free on paper or electronically.",
+    "text": "Must provide the recipient with the details of any restriction imposed under Title VIII and with other available and relevant information about the substance that is necessary to enable appropriate risk management measures to be identified and applied, including specific conditions resulting from the application of Annex XI, section 3; free of charge, on paper or electronically.",
     "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
   },
   "conditions": [
     {
       "text": "No safety data sheet required under Article 31.",
       "evidenceIds": ["e1", "e2", "e3"]
+    },
+    {
+      "text": "Recipient of a substance or mixture means a downstream user or distributor to whom it is supplied.",
+      "evidenceIds": ["e12"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Article 2(6): Title IV, which contains Articles 31 to 36, does not apply to the following mixtures in the finished state intended for the final user: medicinal products for human or veterinary use; cosmetic products; medical devices that are invasive or used in direct contact with the body, in so far as Community rules on classification and labelling ensure the same level of information and protection; and food or feedingstuffs, each within the legislation named there.",
+      "evidenceIds": ["e7", "e8", "e9", "e10", "e11"]
+    }
+  ],
   "timing": [
     {
       "text": "No later than the first delivery of the substance on its own or in a mixture after 1 June 2007.",
