@@ -1,0 +1,529 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T13:29:38Z",
+  "executorCommit": "95244c72abc0ef92e2067ad3052279227c409446",
+  "requestCommit": "a8051a9fece0f92b948c8b25016f00eeebe4d32d",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1129582520,
+   "processPeakRssBytes": 695009280,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1129582109,
+   "waitedChildCpuNanoseconds": 1287940000,
+   "waitedChildPeakRssBytes": 695009280
+  },
+  "runAttempt": "1",
+  "runId": "51343788693",
+  "startedAt": "2026-12-23T13:29:36Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-3e38faea-8ffe-4326-aa41-d5adbd436b14",
+ "requestSha256": "4552a6e72d163c5bcd3a98d643afcd6aae1d19e221dc1b9d593212dd3921b58a",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "a71c0b4015a7a3e93b0a66312f6fbc7ba83302dab8c6b54427327691ffd264cd",
+   "digestVersion": "2",
+   "executorCommit": "95244c72abc0ef92e2067ad3052279227c409446",
+   "mainCommit": "95244c72abc0ef92e2067ad3052279227c409446",
+   "propositionDigests": {
+    "lk-95bdd858-f8cf-4fc6-9cd4-dfc29534df40": "ba3c3a09359dc7b973d1f9a116c6147314391a565e91e2f9650b40febc4a822e",
+    "lk-a81f3b7c-c7b1-48d3-9a2e-b7c1d9a30002": "0d40011da06061f21d5afd250bb64a47ef330d68b0cd839af64033519b279e02",
+    "lk-b813ec4a-0c9d-4ad2-91b5-ade8b4e10005": "1a0ceaf1c0be512385ae563c97f4d126075b0fbff39fd683fa3ce6fa1b7910f8",
+    "lk-c48b09ae-e25a-4b13-8c40-8df9b31c0003": "2958fa81b90d108181c2af2d486193a3e626d2f856c3d0bb8eeefeda67f3d011",
+    "lk-e19307e4-c795-49e3-9436-524d9eb01b78": "4d22226c4be4c41e986371ab9582b2e7f56bb5562295c5597f71e1a7aac664be"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "aad9052592e61894c98008eadb16a9970656d048e319d14449d1032519585fe6",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against b394cb1458c2; main is 95244c72abc0",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "9ae68d9fe0801d7239aaf22eb534752da60a49de49e61f094759f3b29c38b9ec",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9ae68d9fe080; this record has ba3c3a09359d",
+      "propositionId": "lk-95bdd858-f8cf-4fc6-9cd4-dfc29534df40",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ba3c3a09359dc7b973d1f9a116c6147314391a565e91e2f9650b40febc4a822e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f0820b479ce8cfc03bd5bf42",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-42af2978fd14645258f6be37",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d888a7efaf28becda4cd1329",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f0820b479ce8cfc03bd5bf42",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f7e8df47803097d7a4dbd92c",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b2b3ae4700b06d86d9453d8a",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d146310f1f6688d219cf0aa9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-95bdd858-f8cf-4fc6-9cd4-dfc29534df40",
+    "valid": true
+   },
+   {
+    "currentDigest": "8e54d04cd0b8870f5b5d6ee9bd810d153c87a315363a46dc4c3ec1d0451d0b5c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8e54d04cd0b8; this record has 4d22226c4be4",
+      "propositionId": "lk-e19307e4-c795-49e3-9436-524d9eb01b78",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4d22226c4be4c41e986371ab9582b2e7f56bb5562295c5597f71e1a7aac664be",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-12d41c9d7b0c551719a8df73",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-42af2978fd14645258f6be37",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d888a7efaf28becda4cd1329",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d888a7efaf28becda4cd1329",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-12d41c9d7b0c551719a8df73",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fdde5280676a246e50af76aa",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d146310f1f6688d219cf0aa9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d146310f1f6688d219cf0aa9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d146310f1f6688d219cf0aa9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e19307e4-c795-49e3-9436-524d9eb01b78",
+    "valid": true
+   },
+   {
+    "currentDigest": "5ee8b1ca41021ac9499cdd2fec8f144f57f26fa178bf39d8472484f381f211e5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5ee8b1ca4102; this record has 0d40011da060",
+      "propositionId": "lk-a81f3b7c-c7b1-48d3-9a2e-b7c1d9a30002",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0d40011da06061f21d5afd250bb64a47ef330d68b0cd839af64033519b279e02",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c8c6a2a7b7f4ca0d2a5813e5",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a441e697c0c565a64799de71",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a441e697c0c565a64799de71",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6e4ee6ae619c3255f475cb79",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-810fdaa040c5f111c8b93982",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9797ebe4ab52c529f4c0f0bc",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0a2750c0987d3ded74abc714",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-07edfd88e344f10e7d5daf5c",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-5bad7717db48338aaf5c2266",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-fe3f9ceedadfcfb69e47f634",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a81f3b7c-c7b1-48d3-9a2e-b7c1d9a30002",
+    "valid": true
+   },
+   {
+    "currentDigest": "00bbe1af0d52f103a62012a39a078abb75866a21589518ac952c33e7a7a4de1a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 00bbe1af0d52; this record has 1a0ceaf1c0be",
+      "propositionId": "lk-b813ec4a-0c9d-4ad2-91b5-ade8b4e10005",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1a0ceaf1c0be512385ae563c97f4d126075b0fbff39fd683fa3ce6fa1b7910f8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-932661a36c657c87d0cd444c",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-932661a36c657c87d0cd444c",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-932661a36c657c87d0cd444c",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b6516009617b218514f78b9a",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-932661a36c657c87d0cd444c",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b813ec4a-0c9d-4ad2-91b5-ade8b4e10005",
+    "valid": true
+   },
+   {
+    "currentDigest": "2299b7dfdfb3f66d18a354e75b10a1dcdc96f2cfdd805666c9ab6418f5b85dd1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2299b7dfdfb3; this record has 2958fa81b90d",
+      "propositionId": "lk-c48b09ae-e25a-4b13-8c40-8df9b31c0003",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2958fa81b90d108181c2af2d486193a3e626d2f856c3d0bb8eeefeda67f3d011",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b6516009617b218514f78b9a",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-033a198a79f41609190697cb",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d9a2c1519d91f97512bc7eb3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c48b09ae-e25a-4b13-8c40-8df9b31c0003",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 5
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 6,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 5,
+   "valid": 5
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-b26-im2",
+ "status": "OK"
+}
