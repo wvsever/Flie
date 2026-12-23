@@ -1,0 +1,692 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T13:19:28Z",
+  "executorCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+  "requestCommit": "2fb836e55dd30c013905701fdb40eec2049e252a",
+  "resourceUsage": {
+   "processCpuNanoseconds": 986681141,
+   "processPeakRssBytes": 681787392,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 986681091,
+   "waitedChildCpuNanoseconds": 1211098000,
+   "waitedChildPeakRssBytes": 681787392
+  },
+  "runAttempt": "1",
+  "runId": "51341609501",
+  "startedAt": "2026-12-23T13:19:25Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-e5b88475-c86a-436a-abb1-38df9975e34d",
+ "requestSha256": "a71fda692dae7af00c8d640bbb9f09d2cfe2af68cd8fa24c6b1071fabdbb6756",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "88e43b242bfcedf4fdc8b80feb317c6fd3b98c1a7e1b39d33a199f790b2444ca",
+   "digestVersion": "2",
+   "executorCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+   "mainCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+   "propositionDigests": {
+    "lk-19ae14de-2fca-4fdc-bbef-19e4f6b98262": "4edcbb8f588ef5e63dd7cb4ff71a134c6ff78852d854a39f8bfdc9187367c7aa",
+    "lk-33ff05f3-fe20-499f-a8fd-d6e6a686a26e": "8cd45106f94491c93fa22137888dff9d57e59d08d7d134029bab6dd6e8096519",
+    "lk-617d7841-2697-495a-ba4d-e642b3b1e8e0": "14f66a4a579199022ea003e9ae604382450b3b0e1618406290defc604358e1db",
+    "lk-6ac9dac5-2658-45c1-8c46-c285a2d4d7f0": "1768949b71e6c7160e1e838a927c1221e5926c7a8dbfd70daa0806cbcfbe937a",
+    "lk-9617c33c-aec5-4780-a530-76ea183da52f": "7198f49c6f9a7d21af7aa6294798e6cb2ecc077deed5207a4c8b8c75beebbce3",
+    "lk-b4a3a24a-1f86-4f0e-aecf-2258445a5537": "2f0860aa63e789e48509138abe746fbb88ef34d549701e715e1ea67b19dcc27f",
+    "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9": "6f43649151e8e8371ed6531f8ebfc24f7baa0bd164eba9442197608864f3d27f",
+    "lk-ecc3f7f8-290d-4268-9af6-9e8ccf735c4f": "a1ccc22a4d0e81af43becb1b18acb6144acb45c2cd50ebb2f6a98ad275a80391",
+    "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae": "d3a091ea2e42baa029054203b7a1a310c08cfaece4da21726d75380d45e2ea01",
+    "lk-f29c3e69-d28c-4803-bc26-3ba87548b12d": "3a7e1a63ab34ebb57aacfdfb50c328e3ebf11afd6dab3a5e22267f91af3db9e9"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "ce01bbc7244c91b6cafe7cc4be8d2867a8346944f7b9ab8a4be25fc59838f9eb",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "5aecf21129d4cddb1fd713f5415c9b5822a98673f99c4de64ee84be943e30e05",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5aecf21129d4; this record has 4edcbb8f588e",
+      "propositionId": "lk-19ae14de-2fca-4fdc-bbef-19e4f6b98262",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4edcbb8f588ef5e63dd7cb4ff71a134c6ff78852d854a39f8bfdc9187367c7aa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-32b0234a62f79f82921db7d8",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-32b0234a62f79f82921db7d8",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-826fa182177189b5be79d432",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-32b0234a62f79f82921db7d8",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-19ae14de-2fca-4fdc-bbef-19e4f6b98262",
+    "valid": true
+   },
+   {
+    "currentDigest": "462e82ac1f7dcca8c3aa9cdf9db211d65b63c008b51c848ab62c758d5f365c30",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 462e82ac1f7d; this record has 6f43649151e8",
+      "propositionId": "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6f43649151e8e8371ed6531f8ebfc24f7baa0bd164eba9442197608864f3d27f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-79996dc48743b4ef480cbd57",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9",
+    "valid": true
+   },
+   {
+    "currentDigest": "4611a788ddd06ec9754dd5d9cf100d9326ba2f14593b97f68bbeb5e69a2d6410",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4611a788ddd0; this record has 1768949b71e6",
+      "propositionId": "lk-6ac9dac5-2658-45c1-8c46-c285a2d4d7f0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1768949b71e6c7160e1e838a927c1221e5926c7a8dbfd70daa0806cbcfbe937a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7aca8284f01699e612a0c91d",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7aca8284f01699e612a0c91d",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7aca8284f01699e612a0c91d",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7aca8284f01699e612a0c91d",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7aca8284f01699e612a0c91d",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7aca8284f01699e612a0c91d",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7aca8284f01699e612a0c91d",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6ac9dac5-2658-45c1-8c46-c285a2d4d7f0",
+    "valid": true
+   },
+   {
+    "currentDigest": "f57e6751be3ff5574258ea0bd30273f4059e9cb78f75da1a36b5b4633f5a4986",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f57e6751be3f; this record has 3a7e1a63ab34",
+      "propositionId": "lk-f29c3e69-d28c-4803-bc26-3ba87548b12d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3a7e1a63ab34ebb57aacfdfb50c328e3ebf11afd6dab3a5e22267f91af3db9e9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-83059fe26d5bf1956c357bfb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f29c3e69-d28c-4803-bc26-3ba87548b12d",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "14f66a4a579199022ea003e9ae604382450b3b0e1618406290defc604358e1db",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bdeef1367d5a51839c3aade9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bdeef1367d5a51839c3aade9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-015b2cae79a8fbfe893a95e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-015b2cae79a8fbfe893a95e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-015b2cae79a8fbfe893a95e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-05c4f8219beb25e4e766c489",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-bdeef1367d5a51839c3aade9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-05c4f8219beb25e4e766c489",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b082dc361adc270efaf212cf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-617d7841-2697-495a-ba4d-e642b3b1e8e0",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "d3a091ea2e42baa029054203b7a1a310c08cfaece4da21726d75380d45e2ea01",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bdeef1367d5a51839c3aade9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bdeef1367d5a51839c3aade9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-05c4f8219beb25e4e766c489",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bdeef1367d5a51839c3aade9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-05c4f8219beb25e4e766c489",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b082dc361adc270efaf212cf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae",
+    "valid": true
+   },
+   {
+    "currentDigest": "6f9d62ed5b68cd4e8e972ff7223e131d2a9220c4d2364f20d1dd72515e68914f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6f9d62ed5b68; this record has a1ccc22a4d0e",
+      "propositionId": "lk-ecc3f7f8-290d-4268-9af6-9e8ccf735c4f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a1ccc22a4d0e81af43becb1b18acb6144acb45c2cd50ebb2f6a98ad275a80391",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ecc3f7f8-290d-4268-9af6-9e8ccf735c4f",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "2f0860aa63e789e48509138abe746fbb88ef34d549701e715e1ea67b19dcc27f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-43610a61a2fdbf902244602e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d631ed0d495f6858076b7ea0",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-43610a61a2fdbf902244602e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b4a3a24a-1f86-4f0e-aecf-2258445a5537",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "8cd45106f94491c93fa22137888dff9d57e59d08d7d134029bab6dd6e8096519",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-43610a61a2fdbf902244602e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-43610a61a2fdbf902244602e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-43610a61a2fdbf902244602e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-33ff05f3-fe20-499f-a8fd-d6e6a686a26e",
+    "valid": true
+   },
+   {
+    "currentDigest": "0a16e7fdec963daf8df42b081dd74ef9fd92f983fce94ad640a03e171b30b889",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0a16e7fdec96; this record has 7198f49c6f9a",
+      "propositionId": "lk-9617c33c-aec5-4780-a530-76ea183da52f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7198f49c6f9a7d21af7aa6294798e6cb2ecc077deed5207a4c8b8c75beebbce3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-43610a61a2fdbf902244602e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-43610a61a2fdbf902244602e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9617c33c-aec5-4780-a530-76ea183da52f",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 6
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 6,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 10,
+   "valid": 10
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-b26-im2",
+ "status": "OK"
+}
