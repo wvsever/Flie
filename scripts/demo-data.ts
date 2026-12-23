@@ -2810,6 +2810,7 @@ async function companyChoices(): Promise<{
     regionalGasProof: true,
     federalAsbestos: true,
     federalElectricalCheck: true,
+    regionalBrusselsWaste: true,
     version: 0,
   });
 }

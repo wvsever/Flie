@@ -3739,6 +3739,29 @@ export const pagesFr: PageMessages = {
   'siteWater.source':
     'VLAREM II, annexe 1, rubrique 53 (version à partir du 3 novembre 2026) et art. 5.53.6.1.1 à 5.53.6.1.6 (à partir du 8 avril 2025), lus le 23 décembre 2026. Non validé par un spécialiste. Flie ne classe, n’enregistre et n’introduit rien.',
   'siteCrusher.jump': 'Concasseur',
+  'siteWaste.jump': 'Déchets de construction',
+  'siteWaste.title': 'Déchets de construction (Bruxelles)',
+  'siteWaste.hazardous':
+    'Gardez toujours les déchets dangereux à part, même sur un chantier sans permis ni déclaration.',
+  'siteWaste.sort':
+    'Triez les autres déchets de construction, ou faites-les conduire vers une installation autorisée qui les trie.',
+  'siteWaste.document':
+    'Les déchets partent avec un document de traçabilité, rempli et signé avant le départ. Il est dans le véhicule, ou vous pouvez le montrer immédiatement.',
+  'siteWaste.own':
+    'Vos propres déchets, jusqu’à 500 kg, vers une installation de collecte ou de traitement : pas de document dans le véhicule ni d’enregistrement comme transporteur. Au-delà de 500 kg, il faut les deux.',
+  'siteWaste.depot':
+    'Vers le point de collecte de votre propre entreprise à Bruxelles, sous le même numéro d’entreprise : pas de document ni d’enregistrement comme transporteur. Tenez une liste des lieux d’où viennent les déchets.',
+  'siteWaste.office': 'Ce que le bureau organise et conserve',
+  'siteWaste.fields':
+    'Le document indique la date, vous comme détenteur et le lieu de collecte, le collecteur et le transporteur avec leurs numéros, l’installation, le code de traitement (D ou R), la quantité, la description et le code déchet. Les déchets dangereux demandent davantage. Une facture qui reprend tout cela peut le remplacer.',
+  'siteWaste.handover':
+    'Celui qui accepte les déchets signe le document. Pour des déchets non dangereux collectés chez vous, au moins un document par an suffit.',
+  'siteWaste.customer':
+    'Si vous prenez en charge les déchets de travaux chez un client, remettez un document de traçabilité au propriétaire ou au gestionnaire du lieu.',
+  'siteWaste.register':
+    'Conservez les documents dans votre registre de déchets à votre siège d’exploitation, au moins cinq ans (ordonnance, art. 45, § 3).',
+  'siteWaste.source':
+    'Arrêté du gouvernement bruxellois du 1er décembre 2016 (Brudalex) et ordonnance déchets du 14 juin 2012, lus dans le texte néerlandais conservé pour Flie. Une sélection : les terres excavées et les granulats recyclés ont leurs propres règles, et les règles sur les déchets d’amiante n’y figurent pas. Non validé par un spécialiste.',
   'siteAsbestos.title': 'Amiante avant et pendant les travaux',
   'siteAsbestos.jump': 'Amiante',
   'siteAsbestos.scope':
@@ -5105,6 +5128,7 @@ export const pagesFr: PageMessages = {
   'choices.regional.brusselsSoil': 'Bruxelles : terres excavées',
   'choices.regional.flemishSoil': 'Flandre : terres excavées',
   'choices.regional.flemishCrusher': 'Flandre : concasseur sur chantier',
+  'choices.regional.brusselsWaste': 'Bruxelles : déchets de construction',
   'choices.regional.gasProof':
     'Nouvelle installation de gaz : ce que demande le gestionnaire de réseau',
   'choices.regional.asbestos': 'Belgique : amiante avant et pendant les travaux',

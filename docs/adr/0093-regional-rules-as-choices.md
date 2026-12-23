@@ -76,3 +76,16 @@ Read in the Code of well-being at work (`wellbeing-at-work-code-2017`), Book VI,
 - **For any firm, not only asbestos removers.** What a firm does before it starts, and when a crew finds suspect material that the inventory does not list, comes first. What applies when the works themselves involve asbestos sits below, folded.
 - **"You may not start" is the law's wording** (art. VI.3-10, § 1), shown as advice. Flie does not know whether the inventory was received, and it blocks nothing.
 - **What the card leaves open:** the three regions' own asbestos rules, the exposure limit and measurements, the annexes, and the separate prior notice of a temporary or mobile site.
+
+## Amendment, 23 December 2026: construction waste in Brussels
+
+Status: accepted by the agent on 23 December 2026 on the same terms: one more rule with its own choice, off until the administrator switches it on (`regional_brussels_waste`, migration 0137). Built locally with synthetic data; not legal advice, and not validated by a specialist.
+
+Read in Brudalex (`brussels-brudalex-2016`), arts. 1.4 to 1.7, 3.1.1, 3.5.15 and 3.7.1, and the waste ordinance (`brussels-waste-ordinance-2012`), arts. 3, 23 and 45, in the texts saved:
+
+- **What a crew meets comes first:** hazardous waste apart on every site, sorting or sending to a facility that sorts, the signed document before transport, own waste up to 500 kg, and the firm's own collection point. What the office arranges sits below, folded.
+- **500 kg is about transport, not about delivery.** Up to that weight a firm carries its own waste without a document in the vehicle and without registering as a carrier (arts. 1.5, § 2, 4°, and 3.1.1). The delivery is still shown by a document signed on receipt (art. 1.6, § 1), except at the firm's own collection point.
+- **Works at a customer's place:** a firm that takes care of the waste gives the owner or manager a document (art. 1.6, § 4).
+- **What the card leaves open.** The sixteen streams of art. 3.7.1, § 1, which bind sites with an environmental permit or notification, are not listed; the extra fields for hazardous waste are only mentioned; asbestos waste, soil and recycled aggregates are outside it. Flie weighs nothing and keeps no register.
+
+This replaces "Not built: the Brussels waste transport document" above as far as the advice goes; Flie still makes no such document.

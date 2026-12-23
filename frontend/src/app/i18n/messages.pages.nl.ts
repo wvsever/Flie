@@ -3703,6 +3703,29 @@ export const pagesNl: PageMessages = {
   'siteWater.source':
     'VLAREM II, bijlage 1, rubriek 53 (versie vanaf 3 november 2026) en art. 5.53.6.1.1 tot 5.53.6.1.6 (vanaf 8 april 2025), zoals gelezen op 23 december 2026. Niet gevalideerd door een specialist. Flie deelt niets in, legt niets vast en dient niets in.',
   'siteCrusher.jump': 'Puinbreker',
+  'siteWaste.jump': 'Bouwafval',
+  'siteWaste.title': 'Bouwafval (Brussel)',
+  'siteWaste.hazardous':
+    'Hou gevaarlijk afval altijd apart, ook op een werf zonder vergunning of melding.',
+  'siteWaste.sort':
+    'Sorteer het andere bouwafval, of laat het naar een toegelaten inrichting brengen die het sorteert.',
+  'siteWaste.document':
+    'Afval vertrekt met een traceerbaarheidsdocument, ingevuld en ondertekend voor u vertrekt. Het zit in het voertuig, of u kunt het onmiddellijk tonen.',
+  'siteWaste.own':
+    'Uw eigen afval, tot 500 kg, naar een inzamel- of verwerkingsinrichting: geen document in het voertuig en geen registratie als vervoerder. Boven 500 kg is allebei nodig.',
+  'siteWaste.depot':
+    'Naar het inzamelpunt van uw eigen bedrijf in Brussel, met hetzelfde ondernemingsnummer: geen document en geen registratie als vervoerder. Hou een lijst bij van de plaatsen waar het afval vandaan komt.',
+  'siteWaste.office': 'Wat het kantoor regelt en bewaart',
+  'siteWaste.fields':
+    'Het document vermeldt de datum, u als houder en de plaats van ophaling, de inzamelaar en vervoerder met hun nummers, de inrichting, de verwerkingscode (D of R), de hoeveelheid, de omschrijving en de afvalcode. Voor gevaarlijk afval is meer nodig. Een factuur met dit alles kan het vervangen.',
+  'siteWaste.handover':
+    'Wie het afval aanvaardt, ondertekent het document. Voor niet-gevaarlijk afval dat bij u wordt opgehaald, volstaat minstens één document per jaar.',
+  'siteWaste.customer':
+    'Neemt u bij werken bij een klant de verwijdering van het afval op u, geef de eigenaar of beheerder daar dan een traceerbaarheidsdocument.',
+  'siteWaste.register':
+    'Bewaar de documenten in uw afvalstoffenregister op uw uitbatingszetel, minstens vijf jaar (ordonnantie, art. 45, § 3).',
+  'siteWaste.source':
+    'Besluit van de Brusselse regering van 1 december 2016 (Brudalex) en afvalstoffenordonnantie van 14 juni 2012, gelezen in de tekst die voor Flie is bewaard. Een selectie: uitgegraven grond en gerecycleerde granulaten hebben eigen regels, en de regels over asbestafval staan er niet in. Niet gevalideerd door een specialist.',
   'siteAsbestos.title': 'Asbest voor en tijdens de werken',
   'siteAsbestos.jump': 'Asbest',
   'siteAsbestos.scope':
@@ -5063,6 +5086,7 @@ export const pagesNl: PageMessages = {
   'choices.regional.brusselsSoil': 'Brussel: uitgegraven grond',
   'choices.regional.flemishSoil': 'Vlaanderen: uitgegraven bodem',
   'choices.regional.flemishCrusher': 'Vlaanderen: puinbreker op de werf',
+  'choices.regional.brusselsWaste': 'Brussel: bouwafval',
   'choices.regional.gasProof': 'Nieuwe gasinstallatie: wat de netbeheerder vraagt',
   'choices.regional.asbestos': 'België: asbest voor en tijdens de werken',
   'choices.regional.electrical': 'België: keuring van een elektrische installatie vóór gebruik',

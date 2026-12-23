@@ -52,6 +52,7 @@ describe('company choices', () => {
       regionalGasProof: false,
       federalAsbestos: false,
       federalElectricalCheck: false,
+      regionalBrusselsWaste: false,
     });
   });
 

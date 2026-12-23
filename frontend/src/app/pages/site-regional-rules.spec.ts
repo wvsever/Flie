@@ -99,6 +99,23 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
     expect(root().querySelector('input, button, form, select')).toBeNull();
   });
 
+  it('shows the Brussels waste rules: carrying it yourself, and what the office keeps', async () => {
+    render('brussels');
+    http.expectOne(URL).flush({ rules: ['brussels-waste'] });
+    await settle(fixture);
+    expect(headings()).toEqual(['Construction waste (Brussels)']);
+    for (const part of [
+      'Always keep hazardous waste apart',
+      'up to 500 kg',
+      'signed before you drive',
+      'at least five years',
+      '(art. 1.6, § 4)',
+      'Not validated by a specialist',
+    ])
+      expect(root().textContent).toContain(part);
+    expect(root().querySelector('input, button, form, select')).toBeNull();
+  });
+
   it('shows the asbestos rules without a region, and nothing on a site abroad', async () => {
     render(null);
     http.expectOne(URL).flush({ rules: ['asbestos'] });

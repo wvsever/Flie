@@ -15,6 +15,7 @@ import { SiteCrusherCard } from './site-crusher';
 import { SiteDewateringCard } from './site-dewatering';
 import { hasDustRules, SiteDustCard } from './site-dust';
 import { SiteSoilCard } from './site-soil';
+import { SiteWasteCard } from './site-waste';
 
 /**
  * The regional and federal rules the company shows on a site's page (BC39, ADR 0093). The server answers which
@@ -23,7 +24,14 @@ import { SiteSoilCard } from './site-soil';
  */
 @Component({
   selector: 'flie-site-regional-rules',
-  imports: [SiteAsbestosCard, SiteDustCard, SiteDewateringCard, SiteSoilCard, SiteCrusherCard],
+  imports: [
+    SiteAsbestosCard,
+    SiteDustCard,
+    SiteDewateringCard,
+    SiteSoilCard,
+    SiteCrusherCard,
+    SiteWasteCard,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (shown().includes('asbestos')) {
@@ -46,6 +54,9 @@ import { SiteSoilCard } from './site-soil';
     }
     @if (shown().includes('brussels-soil')) {
       <flie-site-soil region="brussels" />
+    }
+    @if (shown().includes('brussels-waste')) {
+      <flie-site-waste />
     }
   `,
 })

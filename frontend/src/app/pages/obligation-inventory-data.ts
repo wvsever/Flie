@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 10, date: '2026-12-23' } as const;
+export const INVENTORY_VERSION = { number: 11, date: '2026-12-23' } as const;
 
 export interface Text {
   readonly en: string;
@@ -1866,25 +1866,38 @@ export const INVENTORY: readonly Obligation[] = [
     ),
     instruments: [
       'Brussels waste ordinance of 14 June 2012',
-      'Brudalex of 1 December 2016, arts. 1.4 and 3.1.1',
+      'Brudalex of 1 December 2016, arts. 1.4 to 1.7, 3.1.1, 3.5.15 and 3.7.1',
     ],
     from: null,
     until: null,
     region: 'brussels',
     actors: [],
-    trigger: null,
-    deadline: null,
+    trigger: text(
+      'Waste from works leaves a site or is handed over.',
+      'Afval van werken verlaat een werf of wordt afgegeven.',
+      'Des déchets de travaux quittent un chantier ou sont remis.',
+    ),
+    deadline: text(
+      'The document is filled in and signed before transport.',
+      'Het document is ingevuld en ondertekend vóór het vervoer.',
+      'Le document est rempli et signé avant le transport.',
+    ),
     evidence: text(
       'A traceability document, or an invoice with the same fields.',
       'Een traceerbaarheidsdocument, of een factuur met dezelfde velden.',
       'Un document de traçabilité, ou une facture avec les mêmes champs.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
+    note: text(
+      'Once the company switches it on, Flie shows this on an active site in Brussels. It makes no document, keeps no waste register and reports nothing. Asbestos waste is not included.',
+      'Zodra het bedrijf het aanzet, toont Flie dit op een actieve werf in Brussel. Het maakt geen document, houdt geen afvalstoffenregister bij en meldt niets. Asbestafval zit er niet in.',
+      'Une fois activé par l’entreprise, Flie le montre sur un chantier actif à Bruxelles. Il n’établit aucun document, ne tient pas de registre de déchets et ne déclare rien. Les déchets d’amiante n’y figurent pas.',
+    ),
     rules: [],
     registers: ['REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a'],
     tickets: ['BC39'],
-    adrs: [],
+    adrs: ['0093'],
   },
   {
     id: 'OBL-618069e8-4e24-4075-9cce-a2f7ccb632ca',

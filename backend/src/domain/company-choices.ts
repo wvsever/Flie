@@ -130,6 +130,7 @@ export interface CompanyChoiceValues {
   readonly federalAsbestos: boolean;
   /** When an electrical installation is checked, beside a project's certificates (BC40). */
   readonly federalElectricalCheck: boolean;
+  readonly regionalBrusselsWaste: boolean;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -261,6 +262,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   regionalGasProof: false,
   federalAsbestos: false,
   federalElectricalCheck: false,
+  regionalBrusselsWaste: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -389,6 +391,8 @@ export function readChoiceValues(
   if (typeof asbestos !== 'boolean') return { ok: false, field: 'federalAsbestos' };
   const electrical = body['federalElectricalCheck'] ?? current.federalElectricalCheck;
   if (typeof electrical !== 'boolean') return { ok: false, field: 'federalElectricalCheck' };
+  const brusselsWaste = body['regionalBrusselsWaste'] ?? current.regionalBrusselsWaste;
+  if (typeof brusselsWaste !== 'boolean') return { ok: false, field: 'regionalBrusselsWaste' };
   return {
     ok: true,
     values: {
@@ -420,6 +424,7 @@ export function readChoiceValues(
       regionalGasProof: gasProof,
       federalAsbestos: asbestos,
       federalElectricalCheck: electrical,
+      regionalBrusselsWaste: brusselsWaste,
     },
   };
 }
@@ -530,6 +535,7 @@ export type RegionalRule =
   | 'dewatering'
   | 'walloon-soil'
   | 'brussels-soil'
+  | 'brussels-waste'
   | 'flemish-soil'
   | 'flemish-crusher'
   | 'asbestos';
@@ -541,6 +547,7 @@ export const REGIONAL_RULE_FIELDS = [
   'regionalBrusselsSoil',
   'regionalFlemishSoil',
   'regionalFlemishCrusher',
+  'regionalBrusselsWaste',
   'federalAsbestos',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 
@@ -553,6 +560,7 @@ const REGIONAL_RULES: Readonly<
   regionalBrusselsSoil: { rule: 'brussels-soil', region: 'brussels' },
   regionalFlemishSoil: { rule: 'flemish-soil', region: 'flanders' },
   regionalFlemishCrusher: { rule: 'flemish-crusher', region: 'flanders' },
+  regionalBrusselsWaste: { rule: 'brussels-waste', region: 'brussels' },
   // Federal: in every region, and on a site whose region is not recorded.
   federalAsbestos: { rule: 'asbestos', region: null },
 };

@@ -660,6 +660,8 @@ Proposed, not built ([BC40](belgian-construction-plan.md#ticket-bc40), [BC27](be
 
 **Progress:** 6 December 2026 ([analysis](legal-analysis-2026-12-05.md#waste-soil-energy-heritage-and-premiums), [legal sources](legal-sources.md)). The status line's "nothing read" is outdated. Read on 5 December 2026: the Brussels waste ordinance of 14 June 2012 and Brudalex of 1 December 2016 (texts to February 2025). Brudalex sets a traceability document with listed fields (art. 1.4), which an invoice with those fields can replace (art. 1.4, § 3), and a producer carrying its own waste up to 500 kg does not register as a waste carrier (art. 3.1.1). Brussels asbestos rules were not read. Status: research candidate; no rule.
 
+**Progress:** 23 December 2026: sorting, the traceability document, the 500 kg limit for own waste, the firm's own collection point and the waste register are shown as advice on a Brussels site when the company switches it on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-23-december-2026-construction-waste-in-brussels)). Flie records no waste streams and no disposal evidence. No engine rule, not validated by a specialist.
+
 ## REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740
 
 **Asbestos by region (P1)**

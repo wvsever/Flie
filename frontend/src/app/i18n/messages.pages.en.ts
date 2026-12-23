@@ -3645,6 +3645,29 @@ export const pagesEn = {
   'siteWater.source':
     'VLAREM II, annex 1, rubric 53 (version from 3 November 2026) and arts. 5.53.6.1.1 to 5.53.6.1.6 (from 8 April 2025), as read on 23 December 2026. Not validated by a specialist. Flie classifies, records and files nothing.',
   'siteCrusher.jump': 'Rubble crusher',
+  'siteWaste.jump': 'Construction waste',
+  'siteWaste.title': 'Construction waste (Brussels)',
+  'siteWaste.hazardous':
+    'Always keep hazardous waste apart, also on a site without a permit or notification.',
+  'siteWaste.sort':
+    'Sort the other construction waste, or have it taken to a permitted facility that sorts it.',
+  'siteWaste.document':
+    'Waste leaves with a traceability document, filled in and signed before you drive. Have it in the vehicle, or be able to show it at once.',
+  'siteWaste.own':
+    'Your own waste, up to 500 kg, to a collection or processing facility: no document in the vehicle and no registration as a carrier. Above 500 kg, both are needed.',
+  'siteWaste.depot':
+    'To your own company’s collection point in Brussels, under the same company number: no document and no registration as a carrier. Keep a list of the places the waste comes from.',
+  'siteWaste.office': 'What the office arranges and keeps',
+  'siteWaste.fields':
+    'The document states the date, you as the holder and the place of collection, the collector and carrier with their numbers, the facility, the treatment code (D or R), the amount, the description and the waste code. Hazardous waste needs more. An invoice with all of this can replace it.',
+  'siteWaste.handover':
+    'Whoever accepts the waste signs the document. For non-hazardous waste collected from you, one document a year at least is enough.',
+  'siteWaste.customer':
+    'When you take care of the waste from works at a customer’s place, give the owner or manager there a traceability document.',
+  'siteWaste.register':
+    'Keep the documents in your waste register at your place of business, for at least five years (ordinance, art. 45, § 3).',
+  'siteWaste.source':
+    'Brussels government decree of 1 December 2016 (Brudalex) and waste ordinance of 14 June 2012, read in the text saved for Flie. A selection: excavated soil and recycled aggregates have their own rules, and the rules on asbestos waste are not included. Not validated by a specialist.',
   'siteAsbestos.title': 'Asbestos before and during works',
   'siteAsbestos.jump': 'Asbestos',
   'siteAsbestos.scope':
@@ -4969,6 +4992,7 @@ export const pagesEn = {
   'choices.regional.brusselsSoil': 'Brussels: excavated soil',
   'choices.regional.flemishSoil': 'Flanders: excavated soil',
   'choices.regional.flemishCrusher': 'Flanders: rubble crusher on site',
+  'choices.regional.brusselsWaste': 'Brussels: construction waste',
   'choices.regional.gasProof': 'New gas installation: what the network operator asks',
   'choices.regional.asbestos': 'Belgium: asbestos before and during works',
   'choices.regional.electrical': 'Belgium: check of an electrical installation before use',
