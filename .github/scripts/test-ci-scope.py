@@ -129,6 +129,28 @@ class ScopeTests(unittest.TestCase):
             self.assertEqual(scope.classify_ci(["docs/legal-knowledge/review/temporal-attestations/" + invalid]),
                              "full")
 
+    def test_history_reconciliation_content_routes_legal_only(self):
+        # PR 1239 added only these records and ran the full application suite.
+        directory = "docs/legal-knowledge/review/history-reconciliations/"
+        path = directory + "hr-" + "a" * 64 + ".json"
+        self.assertEqual(scope.classify([path]), "legal")
+        self.assertEqual(scope.classify_ci([path]), "legal")
+        self.assertEqual(scope.classify_ci([path, "frontend/src/app/app.ts"]), "full")
+        self.assertEqual(scope.classify_ci([path, "scripts/legalfactory/history_reconciliation.py"]), "legal-tooling")
+        for invalid in ("hr-bad.json", "hr-" + "a" * 63 + ".json", "hr-" + "A" * 64 + ".json",
+                        "history-reconciliation.schema.json", "nested/hr-" + "a" * 64 + ".json"):
+            self.assertEqual(scope.classify_ci([directory + invalid]), "full", invalid)
+
+    def test_evidence_repair_content_routes_legal_only(self):
+        # PR 1256 added one such record and ran the full application suite.
+        directory = "docs/legal-knowledge/review/evidence-repairs/"
+        path = directory + "er-" + "a" * 64 + ".json"
+        self.assertEqual(scope.classify([path]), "legal")
+        self.assertEqual(scope.classify_ci([path, "backend/src/index.ts"]), "full")
+        self.assertEqual(scope.classify_ci([path, "scripts/legalfactory/repair_publication.py"]), "legal-tooling")
+        for invalid in ("er-bad.json", "er-" + "a" * 63 + ".json", "repair.schema.json", "nested/er-" + "a" * 64 + ".json"):
+            self.assertEqual(scope.classify_ci([directory + invalid]), "full", invalid)
+
     def test_lr7_assessment_records(self):
         # PR 374 ran all six browser shards for digest-bound assessment data.
         assessment = "docs/legal-knowledge/review/assessments/qa-" + "a" * 64 + ".json"
@@ -261,7 +283,7 @@ class ScopeTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[1] / "workflows/ci.yml").read_text()
         block = workflow.split("- name: Require every selected job to succeed", 1)[1]
         script = "\n".join(line[10:] for line in block.split("        run: |\n", 1)[1].splitlines())
-        env = dict(os.environ, SCOPE_RESULT="success", MODE="queue-tooling", BROWSER_REQUIRED="false",
+        env = dict(os.environ, SCOPE_RESULT="success", POLICY_RESULT="success", MODE="queue-tooling", BROWSER_REQUIRED="false",
                    REDUCED_LEGAL_RESULT="success", **{k + "_RESULT": "skipped" for k in
                        ("STATIC", "BACKEND", "FRONTEND", "OPERATIONS", "BROWSER", "DEMO", "LEGAL_INDEX")})
         def run(**changes):
@@ -270,12 +292,18 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(run(), 0)
         self.assertNotEqual(run(REDUCED_LEGAL_RESULT="skipped"), 0)
         self.assertNotEqual(run(SCOPE_RESULT="failure"), 0)
+        # The history guard and policy tests are required in every scope, reduced ones included.
+        for mode in ({}, {"MODE": "markdown", "REDUCED_LEGAL_RESULT": "skipped"}):
+            self.assertEqual(run(**mode), 0)
+            for result in ("failure", "cancelled", "skipped", ""):
+                self.assertNotEqual(run(**mode, POLICY_RESULT=result), 0)
         self.assertNotEqual(run(BROWSER_RESULT="failure"), 0)
         self.assertNotEqual(run(MODE="unknown"), 0)
         full = {k + "_RESULT": "success" for k in
                 ("STATIC", "BACKEND", "FRONTEND", "OPERATIONS", "DEMO", "LEGAL_INDEX")}
         full.update(MODE="full", REDUCED_LEGAL_RESULT="skipped")
         self.assertEqual(run(**full), 0)
+        self.assertNotEqual(run(**full, POLICY_RESULT="failure"), 0)
         self.assertNotEqual(run(**full, BROWSER_REQUIRED="true"), 0)
         self.assertEqual(run(**full, BROWSER_REQUIRED="true", BROWSER_RESULT="success"), 0)
         self.assertNotEqual(run(**full, BROWSER_REQUIRED=""), 0)
