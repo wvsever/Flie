@@ -182,6 +182,14 @@ function holidays(year: number): Set<string> {
 const isWorkday = (date: string): boolean =>
   isoWeekday(date) <= 5 && !holidays(Number(date.slice(0, 4))).has(date);
 
+// Every date below counts from one Brussels day, and the server refuses a trip more than seven days
+// old. A build that starts just before midnight would end on the next day, so it waits for that day.
+const MIDNIGHT_MARGIN_MINUTES = 3;
+while (localParts(Date.now()).minutes >= 24 * 60 - MIDNIGHT_MARGIN_MINUTES) {
+  console.log('Waiting for midnight in Brussels, so that the whole build falls on one day.');
+  await new Promise((resolve) => setTimeout(resolve, 60_000 - (Date.now() % 60_000)));
+}
+
 const now = Date.now();
 const today = localParts(now).date;
 const nowMinutes = localParts(now).minutes;
