@@ -1,0 +1,771 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-5e0e94a5-7f55-4239-a981-bd17af8015f1",
+  "sessionId": "claude-20261223-b39-rv4",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 956,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-61a6dc0aee81fa7bc866b9e8",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b39-rv4"
+      },
+      "baseCommit": "503d431a7ab7fa62d660e838cb6f9d4b19fa28b8",
+      "startedAt": "2026-12-23T16:20:14Z",
+      "completedAt": "2026-12-23T16:29:06Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-reach-regulation-1907-2006",
+          "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+        },
+        {
+          "sourceId": "eu-clp-regulation-1272-2008",
+          "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+        }
+      ],
+      "assigned": [
+        "lk-bc51185e-f36e-4e79-845f-7704a932bf01",
+        "lk-bc51185e-f36e-4e79-845f-7704a932bf05",
+        "lk-bc51185e-f36e-4e79-845f-7704a932bf06",
+        "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227105",
+        "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107",
+        "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227110",
+        "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111",
+        "lk-f52c9128-6e8d-4c45-8847-1da915c0bb08",
+        "lk-f52c9128-6e8d-4c45-8847-1da915c0bb11",
+        "lk-f52c9128-6e8d-4c45-8847-1da915c0bb12"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227105",
+          "inputSha256": "d54927b7994c99796e859c4c15b59178be397986ecb9e6c736339f71b39c0db9",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "For a definition record the action does not give the definition, and what it says misstates its breadth. It speaks of \"the listed polymer ... categories\", which reads as a closed list. The text covers four named polymers (first indent) and also \"alle andere polymeren\", including foams and rubber (second indent). The silicone rubber and natural latex coating exclusions stand only in that second indent, but the action attaches them to all categories, including surface coatings and adhesives. Anti-slip coatings, finishes, decals and printed designs are not mentioned. A user could wrongly leave an unlisted polymer out of the assessment.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State the definition: any one of these homogeneous materials: (i) PVC, the polymer written as PVDC, PVA, polyurethanes; (ii) any other polymer, including polymer foams and rubber material, except silicone rubber and natural latex coatings; (iii) surface coatings, anti-slip coatings, finishes, decals, printed designs; (iv) adhesives, sealants, paints and inks. The linked record lk-32c087e1-4fa2-43e8-912d-ad5c696170e1 already states it this way.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "rootCause": "OVERGENERALISED"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "explanation": "The defined term and its reach are not quoted. \"Voor de toepassing van de punten 1, 2, 3 en 4, onder a), wordt verstaan onder: a) „weekgemaakt materiaal”:\" stands at the end of the preceding passage p-f1ae219f6e8f5d7819f9ff20, which the record does not cite. The claim itself is correct.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add that quotation from p-f1ae219f6e8f5d7819f9ff20 and cite it for the action.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "The archived Dutch text does read \"polyvinylideenfluoride (PVDC)\", as stated. The comparison with Dutch recital 11 and the English point 5(a) of Regulation (EU) 2018/2005 could not be checked: that regulation is not in the archive. Keeping the polymer identity unresolved is right.",
+              "resolution": "OPEN",
+              "missingSource": "Regulation (EU) 2018/2005, Dutch and English Official Journal texts",
+              "proposedCorrection": "Keep the limitation; archive Regulation (EU) 2018/2005 (NL and EN) to verify it.",
+              "evidenceIds": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f1ae219f6e8f5d7819f9ff20",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Points 1-4 and opening words of point 5(a)"
+            },
+            {
+              "passageId": "p-3283a1a37ed602e833085afa",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Point 5"
+            },
+            {
+              "passageId": "p-69f8d5c827be5c21503d2891",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "Entry 52 and following"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2018/2005 (Dutch and English): not in the archive; the multilingual comparison in the limitations is unverified.",
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the Dutch consolidation of 22 June 2026 (02006R1907, 069.002) is archived."
+          ],
+          "dependencyDigests": {
+            "lk-32c087e1-4fa2-43e8-912d-ad5c696170e1": "3a428d998f4bda31091fc528df72517637d69947f8c9031a8e5aef8343935dcb"
+          }
+        },
+        {
+          "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227110",
+          "inputSha256": "05bd5a91e5d2160d8e4356af3231b7b8f854e7db9def9d9362128038c176300b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "MINOR",
+              "path": "/quantities/0",
+              "explanation": "The source has a comma before \"per dag\" (\"..., per dag;\"), so the daily reference closes both alternatives. The record drops the comma, and the text can be read as tying \"per day\" only to the intermittent contact.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Write: \"continuous contact of more than 10 minutes, or intermittent contact over a period of 30 minutes, per day\".",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "TRANSLATION"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence/0",
+              "explanation": "The quotation leaves out the defined term \"„langdurig contact met de menselijke huid”:\", which directly precedes it in the same passage, and the application clause (points 1, 2, 3 and 4(a)) in p-f1ae219f6e8f5d7819f9ff20. The title and action are correct in context.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Extend the quotation to the defined term, and name point 4(a) in the action instead of \"the relevant derogation\".",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f1ae219f6e8f5d7819f9ff20",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Points 1-4 and opening words of point 5(a)"
+            },
+            {
+              "passageId": "p-3283a1a37ed602e833085afa",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Point 5"
+            },
+            {
+              "passageId": "p-69f8d5c827be5c21503d2891",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "Entry 52 and following"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the Dutch consolidation of 22 June 2026 (02006R1907, 069.002) is archived."
+          ],
+          "notes": "The figures, the OR and the link to the point 4(a) derogation agree with the archived text. The term is used only in point 4(a).",
+          "dependencyDigests": {
+            "lk-32c087e1-4fa2-43e8-912d-ad5c696170e1": "3a428d998f4bda31091fc528df72517637d69947f8c9031a8e5aef8343935dcb"
+          },
+          "attestation": {
+            "propositionSha256": "05bd5a91e5d2160d8e4356af3231b7b8f854e7db9def9d9362128038c176300b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107",
+          "inputSha256": "a7884eef1780edc0d5a89fc054ca9c5dcd4ee285d763271d0fb3a143d6027218",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The prohibition on placing covered articles on the market is stated without any exception, and no limitation discloses one. Article 67(1), the provision that gives Annex XVII its force, says the restriction does not apply to the manufacture, placing on the market and use of a substance in scientific research and development (\"Dit geldt niet voor de vervaardiging, het in de handel brengen en het gebruik van een stof bij wetenschappelijk onderzoek en wetenschappelijke ontwikkeling\", p-4b433aad6f1dd344db8bc976). As written, the record overstates the ban.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the Article 67(1) exemption as an exception with that exact quotation, or name it in the limitations and link the existing record lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840 that the entry 51 record already cites for it.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The condition relies on the listed compounds, but the only quotation says \"deze stoffen\" or gives just the limit; neither the identity nor the number of the compounds is quoted. The five entries (a)-(e) are phenylmercury acetate (CAS 62-38-4), propionate (103-27-5), 2-ethylhexanoate (13302-00-6), octanoate (13864-38-5) and neodecanoate (26545-49-3). Without them the condition cannot be applied from the record.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Quote column 1 (a)-(c) from p-c64b487f6aa3e2dfa6dba707 and (d)-(e) from p-46c46a51c2c5640cdde3e617 and name the five compounds in the condition.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c64b487f6aa3e2dfa6dba707",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Entry 62 column 1, substances (a)-(c)"
+            },
+            {
+              "passageId": "p-46c46a51c2c5640cdde3e617",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Entry 62 substances (d)-(e) and points 1-2"
+            },
+            {
+              "passageId": "p-e8d415cc09a077246f72cd17",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "Entry 63"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 67(1): scientific research and development exemption"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 3 definitions, part"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the Dutch consolidation of 22 June 2026 (02006R1907, 069.002) is archived."
+          ],
+          "notes": "Threshold (0.01% or more mercury, in the article or any part) and date (after 10 October 2017) agree with point 2."
+        },
+        {
+          "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111",
+          "inputSha256": "872b94d37461e68987aac0f2463c202f6d005e8c2b9206d7db1014a25410f579",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The prohibition on use of covered mixtures is stated without any exception, and no limitation discloses one. Article 67(1), the provision that gives Annex XVII its force, says the restriction does not apply to the manufacture, placing on the market and use of a substance in scientific research and development (\"Dit geldt niet voor de vervaardiging, het in de handel brengen en het gebruik van een stof bij wetenschappelijk onderzoek en wetenschappelijke ontwikkeling\", p-4b433aad6f1dd344db8bc976). As written, the record overstates the ban.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the Article 67(1) exemption as an exception with that exact quotation, or name it in the limitations and link the existing record lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840 that the entry 51 record already cites for it.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The condition relies on the listed compounds, but the only quotation says \"deze stoffen\" or gives just the limit; neither the identity nor the number of the compounds is quoted. The five entries (a)-(e) are phenylmercury acetate (CAS 62-38-4), propionate (103-27-5), 2-ethylhexanoate (13302-00-6), octanoate (13864-38-5) and neodecanoate (26545-49-3). Without them the condition cannot be applied from the record.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Quote column 1 (a)-(c) from p-c64b487f6aa3e2dfa6dba707 and (d)-(e) from p-46c46a51c2c5640cdde3e617 and name the five compounds in the condition.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Point 1 is written without a personal limit and Article 67(1) prohibits use as such. \"Professional user\" is a narrowing by the author that the quotation does not support and the limitations do not explain.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use \"Anyone using a mixture that contains a substance listed in entry 62\", and keep the professional user in the applicability block.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c64b487f6aa3e2dfa6dba707",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Entry 62 column 1, substances (a)-(c)"
+            },
+            {
+              "passageId": "p-46c46a51c2c5640cdde3e617",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Entry 62 substances (d)-(e) and points 1-2"
+            },
+            {
+              "passageId": "p-e8d415cc09a077246f72cd17",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "Entry 63"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 67(1): scientific research and development exemption"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 3 definitions, part"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the Dutch consolidation of 22 June 2026 (02006R1907, 069.002) is archived."
+          ],
+          "notes": "Threshold and date agree with point 1. The restriction to mixture use is disclosed."
+        },
+        {
+          "propositionId": "lk-bc51185e-f36e-4e79-845f-7704a932bf01",
+          "inputSha256": "f01da5a429b2ddc0ee0b4cd8c0baf72c6825b23ab3928c1cdd4e9f67860151ff",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations/0",
+              "explanation": "The archive answers a point the record leaves open: the row stands in Appendix 2 (entry 28, carcinogenic category 1B) and the archived CLP Annex VI, Part 3 row carries the same index, EC and CAS numbers with Carc. 1B and note L.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State Appendix 2, entry 28, category 1B, as a bounded context fact in the limitations."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-de39ea0b83fb4ff53d85752c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-844b6dc5e3cf6223ca5e45b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3798714e1290a6474354a1e9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68ce7d4b9541d89bf537a728",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Appendix foreword: notes L and M"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Entries 28-30, opening part"
+            },
+            {
+              "passageId": "p-c36ff17f3850c8b3ed873315",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Heading of Appendix 2, entry 28, category 1B"
+            },
+            {
+              "passageId": "p-5c6ec5c92d1ef05d9bc90557",
+              "outcome": "CONTEXT_ONLY",
+              "note": "CLP Annex VI, Part 3: row for this index number"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the Dutch consolidation of 22 June 2026 (02006R1907, 069.002) is archived."
+          ],
+          "notes": "Name, index, EC and CAS numbers stand in the same row, checked against the rows before and after and against the archived CLP Annex VI row.",
+          "attestation": {
+            "propositionSha256": "f01da5a429b2ddc0ee0b4cd8c0baf72c6825b23ab3928c1cdd4e9f67860151ff",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-bc51185e-f36e-4e79-845f-7704a932bf05",
+          "inputSha256": "bfd43ab305035d244753478b607eea5c92a60a6c050ae59f8b5ec01b3b7f664d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations/0",
+              "explanation": "The archive answers a point the record leaves open: the row stands in Appendix 2 (entry 28, carcinogenic category 1B) and the archived CLP Annex VI, Part 3 row carries the same index, EC and CAS numbers with Carc. 1B and note L.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State Appendix 2, entry 28, category 1B, as a bounded context fact in the limitations."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4c87669bdd7732c307cb0b7e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-895660e7a42e4a259637913f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8266be2dc1a9216bfe4185f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68ce7d4b9541d89bf537a728",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Appendix foreword: notes L and M"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Entries 28-30, opening part"
+            },
+            {
+              "passageId": "p-c36ff17f3850c8b3ed873315",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Heading of Appendix 2, entry 28, category 1B"
+            },
+            {
+              "passageId": "p-1820b60e4ca2ebac5cc5175e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "CLP Annex VI, Part 3: row for this index number"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the Dutch consolidation of 22 June 2026 (02006R1907, 069.002) is archived."
+          ],
+          "notes": "Name, index, EC and CAS numbers stand in the same row, checked against the rows before and after and against the archived CLP Annex VI row.",
+          "attestation": {
+            "propositionSha256": "bfd43ab305035d244753478b607eea5c92a60a6c050ae59f8b5ec01b3b7f664d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-bc51185e-f36e-4e79-845f-7704a932bf06",
+          "inputSha256": "3b1f651e2124399dc54d44a2382372994f66c6799b20f765c55d85b03dcb50f2",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations/0",
+              "explanation": "The archive answers a point the record leaves open: the row stands in Appendix 2 (entry 28, carcinogenic category 1B) and the archived CLP Annex VI, Part 3 row carries the same index, EC and CAS numbers with Carc. 1B and note L.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State Appendix 2, entry 28, category 1B, as a bounded context fact in the limitations."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-895660e7a42e4a259637913f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8266be2dc1a9216bfe4185f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7fb78afb58789c4b0efe869d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68ce7d4b9541d89bf537a728",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Appendix foreword: notes L and M"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Entries 28-30, opening part"
+            },
+            {
+              "passageId": "p-c36ff17f3850c8b3ed873315",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Heading of Appendix 2, entry 28, category 1B"
+            },
+            {
+              "passageId": "p-1820b60e4ca2ebac5cc5175e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "CLP Annex VI, Part 3: row for this index number"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the Dutch consolidation of 22 June 2026 (02006R1907, 069.002) is archived."
+          ],
+          "notes": "Name, index, EC and CAS numbers stand in the same row, checked against the rows before and after and against the archived CLP Annex VI row.",
+          "attestation": {
+            "propositionSha256": "3b1f651e2124399dc54d44a2382372994f66c6799b20f765c55d85b03dcb50f2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f52c9128-6e8d-4c45-8847-1da915c0bb08",
+          "inputSha256": "677525797c84152915e625b2ef0cce66e6bfd646da306da2243d220f7ff071ce",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title says only \"base oil\". The row name ends \"niet of licht geraffineerde basisolie\" (unrefined or mildly refined). That qualifier separates this Appendix 1 group from the \"basisolie — niet gespecificeerd\" rows of Appendix 2, which carry note L. The quotation keeps it and the identifiers are exact, so the identity itself is not wrong.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Title: \"... Chemically neutralized heavy naphthenic distillate; unrefined or mildly refined base oil\".",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "TRANSLATION"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations/0",
+              "explanation": "The archive answers a point the record leaves open: the row stands in Appendix 1 (entry 28, carcinogenic category 1A) and the archived CLP Annex VI, Part 3 row carries the same index, EC and CAS numbers with Carc. 1A and no note.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State Appendix 1, entry 28, category 1A, as a bounded context fact in the limitations."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-32d749ff62005a73ad427020",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f29fffdd246ff3ce5bafc743",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-804d56b616c05a832817d66c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68ce7d4b9541d89bf537a728",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Appendix foreword: notes L and M"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Entries 28-30, opening part"
+            },
+            {
+              "passageId": "p-8cca7611dc25f0337878d39b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Heading of Appendix 1, entry 28, category 1A"
+            },
+            {
+              "passageId": "p-6b345d7f106ce33e37a5aee6",
+              "outcome": "CONTEXT_ONLY",
+              "note": "CLP Annex VI, Part 3: row for this index number"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the Dutch consolidation of 22 June 2026 (02006R1907, 069.002) is archived."
+          ],
+          "notes": "Name, index, EC and CAS numbers stand in the same row, checked against the rows before and after and against the archived CLP Annex VI row.",
+          "attestation": {
+            "propositionSha256": "677525797c84152915e625b2ef0cce66e6bfd646da306da2243d220f7ff071ce",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f52c9128-6e8d-4c45-8847-1da915c0bb11",
+          "inputSha256": "ddcb2c3b0dbd07feee8ac7a849cbabbc5b8e10b1d80ab2ca3ed92733d30b03dc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The row carries note M, which the record does not mention; it refers only to \"applicable notes\". Note M: classification as carcinogenic is not needed if the substance is shown to contain less than 0.005% by weight benzo[a]pyrene.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name note M and its benzo[a]pyrene criterion in the limitations.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title does not single out one row: \"zware antraceenolie\" from coal tar distillates also names 648-044-00-5, 648-048-00-7 and 648-049-00-2, with other CAS numbers. Only the identifiers in the action distinguish this one.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the CAS number 65996-92-1 to the title or warn about the similarly named rows.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations/0",
+              "explanation": "The archive answers a point the record leaves open: the row stands in Appendix 2 (entry 28, carcinogenic category 1B) and the archived CLP Annex VI, Part 3 row carries the same index, EC and CAS numbers with Carc. 1B and note M.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State Appendix 2, entry 28, category 1B, as a bounded context fact in the limitations."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-40e8e67ab3fd330ebcb22d32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a07c9f138dfc7b36ad469023",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1fb2240571361a22422f66f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68ce7d4b9541d89bf537a728",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Appendix foreword: notes L and M"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Entries 28-30, opening part"
+            },
+            {
+              "passageId": "p-c36ff17f3850c8b3ed873315",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Heading of Appendix 2, entry 28, category 1B"
+            },
+            {
+              "passageId": "p-835d5dcf3f6b81de83375790",
+              "outcome": "CONTEXT_ONLY",
+              "note": "CLP Annex VI, Part 3: row for this index number"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the Dutch consolidation of 22 June 2026 (02006R1907, 069.002) is archived."
+          ],
+          "notes": "Name, index, EC and CAS numbers stand in the same row, checked against the rows before and after and against the archived CLP Annex VI row.",
+          "attestation": {
+            "propositionSha256": "ddcb2c3b0dbd07feee8ac7a849cbabbc5b8e10b1d80ab2ca3ed92733d30b03dc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f52c9128-6e8d-4c45-8847-1da915c0bb12",
+          "inputSha256": "01acae5d5341c62d025e6f776135340b077b74f02aa71fb956e6681b4851050f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations/0",
+              "explanation": "The archive answers a point the record leaves open: the row stands in Appendix 2 (entry 28, carcinogenic category 1B) and the archived CLP Annex VI, Part 3 row carries the same index, EC and CAS numbers with Carc. 1B and no note.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State Appendix 2, entry 28, category 1B, as a bounded context fact in the limitations."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-83498585d16588c619b56914",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-292e74b3e0471f0fbdf411e2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5e4f8f92c945eb4f7733f606",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68ce7d4b9541d89bf537a728",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Appendix foreword: notes L and M"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Entries 28-30, opening part"
+            },
+            {
+              "passageId": "p-c36ff17f3850c8b3ed873315",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Heading of Appendix 2, entry 28, category 1B"
+            },
+            {
+              "passageId": "p-021d16deb5d31a72ce973017",
+              "outcome": "CONTEXT_ONLY",
+              "note": "CLP Annex VI, Part 3: row for this index number"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the Dutch consolidation of 22 June 2026 (02006R1907, 069.002) is archived."
+          ],
+          "notes": "Name, index, EC and CAS numbers stand in the same row, checked against the rows before and after and against the archived CLP Annex VI row.",
+          "attestation": {
+            "propositionSha256": "01acae5d5341c62d025e6f776135340b077b74f02aa71fb956e6681b4851050f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 503d431a7ab7fa62d660e838cb6f9d4b19fa28b8",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.3
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 503d431a7ab7fa62d660e838cb6f9d4b19fa28b8",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.0
+        }
+      ]
+    }
+  },
+  "baseCommit": "cc1c190ba67b4a823fef7584514161e626dc92d1",
+  "createdAt": "2026-12-23T16:29:08Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
