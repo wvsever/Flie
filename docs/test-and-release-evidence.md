@@ -37,3 +37,4 @@
 | [EV-c7ce06f1-a245-4b79-86e2-675a239d392f](test-and-release-evidence-details.md#ev-c7ce06f1-a245-4b79-86e2-675a239d392f) | Company agents: proposals and their review (ADR 0071, step 2) |
 | [EV-410b0852-6813-4c2c-a881-6e42a213f3a8](test-and-release-evidence-details.md#ev-410b0852-6813-4c2c-a881-6e42a213f3a8) | Proposed withholding on a payment (BC34) |
 | [EV-876e9a05-6d1d-492e-a81c-3d44c42eda49](test-and-release-evidence-details.md#ev-876e9a05-6d1d-492e-a81c-3d44c42eda49) | Collective agreements behind Flie's figures (BC30) |
+| [EV-7a8a8845-fc88-4412-8bed-65cafbf5d03a](test-and-release-evidence-details.md#ev-7a8a8845-fc88-4412-8bed-65cafbf5d03a) | A site's days, crew and contractors counted from the plan (BC37) |
