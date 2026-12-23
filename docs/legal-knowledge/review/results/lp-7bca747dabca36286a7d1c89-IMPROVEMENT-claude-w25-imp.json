@@ -1,0 +1,1241 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7bca747dabca36286a7d1c89",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "c6dbf556dbe6004841e78ce18de9cceb26b8389f",
+  "startedAt": "2026-12-23T10:13:35Z",
+  "completedAt": "2026-12-23T10:27:50Z",
+  "assigned": [
+    "lk-554d663e-8b4d-455a-8365-baf03cd53cee",
+    "lk-706711d3-e828-4e53-9730-a88642876483",
+    "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c",
+    "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+    "lk-9171b990-599f-4633-b210-92e067e9ce47",
+    "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+    "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+    "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63",
+    "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+    "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-554d663e-8b4d-455a-8365-baf03cd53cee",
+      "inputSha256": "91795cad2cf4ad332e5d3757f34cda709841cf8647e439623db5d4871801c64a",
+      "outputSha256": "8cbf8a40db5e947477b89b5a84bdd4661299c43a3bb1ad82a307eb87cdcf0112",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "missingSource": "Confirm whether article 173/1 §2 or §3 affects the after-works quantity report, and whether quantities are per destination; verify official versions.",
+          "explanation": "[gpt62-20261217-vlarebo-a9 f1] Article 200 second paragraph requires the works contractor to notify delivered quantity after works; no fixed deadline. The first-paragraph notification and quantity report are distinct; application of the vehicle-mass derogation or mutual agreement to the latter is unresolved.",
+          "resolutionNote": "The after-works report is kept separate from the pre-transport report (lk-706711d3); whether art. 173/1, § 2 or § 3 affects it and whether 'geleverde' means per destination are recorded as unknown, and the version limitation names the Codex versions read.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "[chatgpt-20261220-1724-c9e8 f1] The condition referring to already-reported transport could be read as automatically excluding exempt small-vehicle transport. The text of article 200 paragraph 2 does not expressly make that conclusion; resolve or explicitly bound the trigger.",
+          "resolutionNote": "Title and first condition no longer make a transport report under art. 200, first paragraph the trigger of the quantity report; the condition states that art. 200, second paragraph names no such trigger and that its reach where art. 173/1, § 2 (below 3.5 t) or § 3 applies stays unknown.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-295fd8943f03fcd11670796f"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Authoritative amendment chain and any interpretive or implementing basis resolving the interaction of sections 2-3 with the after-works report; dependency record and full statutory context.",
+          "explanation": "[chatgpt-20261220-1724-c9e8 f2] The 2025 archived article and prior versions are not a complete current-law verification.",
+          "resolutionNote": "The first limitation lists every archived Codex version read (arts. 158, 159, 173, 173/1, 190, 200), says no later or future version is archived, that the 16 October 2026 decree does not touch them, and that the Official Gazette amendment chain was not checked; the interaction with § 2-§ 3 stays unknown.",
+          "resolutionEvidence": ["e1", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "missingSource": "Authentic commencement and amendments of arts. 158–200; authoritative clarification of post-works quantities and derogations, including statutory cross-references.",
+          "explanation": "[gpt62-lr7c-20261220-1731-a7c9 f1] The after-works duty, actor, addressee and no fixed number of days are supported. It is distinct from the pre-transport report. Art. 173 exemptions, art. 173/1 §2 and §3, and art. 174/1 registration remain important; the record appropriately does not infer a quantity-report exemption from a transport-report derogation. The exact treatment of regular-removal agreements and exempt vehicles and the meaning of delivered quantity require authoritative clarification. No new substantive error established in the bounded assertion.",
+          "resolutionNote": "Art. 174/1 registration and the client's declaration (lk-dc60ac27) are now named as separate rules; regular-removal agreements, small vehicles and the meaning of 'geleverde' stay unknown and Flie must not treat the report as waived.",
+          "resolutionEvidence": ["e1", "p-b8f6596f4517a004d3865321"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f6596f4517a004d3865321",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-706711d3-e828-4e53-9730-a88642876483": "d5cb6285cc0717fbcad35f6cebfdbcba8ce14ac004e5164fea1cf093f4c22c70"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publication of the VLAREBO articles read and of their amending decrees: not archived; the Codex Vlaanderen consolidation was relied on.",
+        "OVAM and recognised soil management organisation procedures, forms and codes of good practice: guidance, not read and not used as law."
+      ],
+      "notes": "Findings verified against the archived binding text and resolved or bounded; no split, merge or supersession."
+    },
+    {
+      "propositionId": "lk-706711d3-e828-4e53-9730-a88642876483",
+      "inputSha256": "faadd40d3606390895a5b8486f92368a07bbb505475f0a8a69e38734502a0499",
+      "outputSha256": "d5cb6285cc0717fbcad35f6cebfdbcba8ce14ac004e5164fea1cf093f4c22c70",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7", "e8", "e9", "e10", "e11"],
+          "missingSource": "Verify article 173 exceptions and aggregation, code-of-practice conditions and current official version; no general exemption beyond the stated notification.",
+          "explanation": "[gpt62-20261217-vlarebo-a9 f1] Article 200 first paragraph names the contractor and six reporting fields before transport. Article 173/1 §2 exempts vehicles below 3.5 tonnes maximum authorised mass; §3 allows agreement form for specified regular utility or slurry removal.",
+          "resolutionNote": "The six data items, the § 2 strict below-3.5 t maximum-mass exception and the § 3 agreement form were checked against arts. 173/1 and 200; the first condition now names the art. 173 cases and quotes the composite-batch override.",
+          "resolutionEvidence": ["e1", "e2", "e6", "e7", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "[chatgpt-20261220-1724-c9e8 f1] The linked art. 173 conditions require the four exceptions and combined-batch override, and the contractor must hold the client's declaration under art. 173/1. This is separate from notification, not established as waived by section 2.",
+          "resolutionNote": "The first condition now states that one of the art. 173, first paragraph, 1° to 4° cases must apply and quotes the art. 173, second paragraph override for composite batches above 250 m3 (e12); a limitation names the client's declaration (lk-dc60ac27) and art. 174/1 registration as separate duties that § 2 by its words does not lift.",
+          "resolutionEvidence": ["e1", "e11", "e12", "p-b8f6596f4517a004d3865321"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Authoritative current amendment chain, verified application of art. 173 exemption and aggregate override to project facts, referenced dependency and any implementing measures.",
+          "explanation": "[chatgpt-20261220-1724-c9e8 f2] The archived 2025 version and linked 2019 provisions do not independently establish the full current amendment and commencement chain.",
+          "resolutionNote": "The version limitation lists the Codex versions read, states that no later or future version is archived and that the Official Gazette chain was not checked; application of the art. 173 exemptions to project facts and the codes of good practice are outside the archive and stay unknown.",
+          "resolutionEvidence": ["e1", "e2", "e11"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7", "e8", "e9", "e10", "e11"],
+          "missingSource": "Authentic amendment and commencement chain; statutory incorporated technical-report exemptions and relevant approved codes of good practice; precise treatment of regular-removal agreements.",
+          "explanation": "[gpt62-lr7c-20261220-1731-a7c9 f1] The six required data items, trigger, actor, strict authorised-mass exception and regular-removal alternative are confirmed in the original passages. Art. 173 has four technical-report exemptions and an aggregation exception; §1 also separately requires the client's declaration and art. 174/1 contractor/carrier registration. The record distinguishes the separate after-works duty and does not treat the exception as broad permission. Authentic commencement and the incorporated exemption conditions remain open. No new material substantive error established in the narrow duty.",
+          "resolutionNote": "The art. 173 cases and override, the client's declaration and art. 174/1 registration are now named; authentic commencement, codes of good practice and the treatment of regular-removal agreements beyond § 3's words stay unknown.",
+          "resolutionEvidence": ["e7", "e8", "e12", "p-b8f6596f4517a004d3865321"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f6596f4517a004d3865321",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publication of the VLAREBO articles read and of their amending decrees: not archived; the Codex Vlaanderen consolidation was relied on.",
+        "OVAM and recognised soil management organisation procedures, forms and codes of good practice: guidance, not read and not used as law."
+      ],
+      "notes": "Findings verified against the archived binding text and resolved or bounded; no split, merge or supersession."
+    },
+    {
+      "propositionId": "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c",
+      "inputSha256": "2a238cca83b64ba37c48d5b5d8b74b90835b345e4e40ffea7662b76675eded66",
+      "outputSha256": "9b2818be3cd7b9ce4c1f78e276387ba6cf6cde6ec86a6c7ec6caf6990722c5da",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Identify any binding implementing procedure or controlling provision assigning the reporting actor and deadline; preserve UNKNOWN until evidenced.",
+          "explanation": "[chatgpt-lr7c-bulk-20261220-1723 f1] The legal reporting actor and any further reporting deadline cannot be determined from the passive wording of Article 190 §2; adjacent named actors do not establish this assignment. This is an evidence gap, not a demonstrated false actor assertion.",
+          "resolutionNote": "Kept UNKNOWN: art. 190, § 2 is passive and the VLAREBO articles referring to art. 190 (arts. 173/1, 201, 201/3) name no reporter and no deadline; no other archived binding provision was found. A limitation now forbids assigning the report to the works contractor or carrier from the data items.",
+          "resolutionEvidence": ["e1", "p-8aa9def2dcd80669b66cd5f3"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e12"],
+          "proposedCorrection": "Add a limitation naming art. 173/1, § 3 (mutual-agreement form) and stating that its reach to reports made directly under art. 190, § 2 stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[run-lr5-opus-w19-g3-fa f1] Art. 173/1, § 3 (version 1356545) lets the report be made by mutual agreement with the recognised soil management organisation for organised regular removal of utility-works soil to a fixed permitted installation and of grondbrij. The record discusses the § 2 vehicle-mass exemption but not this alternative form; like § 2, whether it reaches reports made directly under art. 190, § 2 is not settled by the text.",
+          "resolutionNote": "The limitation now names the art. 173/1, § 3 mutual-agreement form for organised regular removal of utility-works soil and grondbrij and states that its reach to reports made directly under art. 190, § 2 stays unknown.",
+          "resolutionEvidence": ["e1", "p-dcf381ee159f8c2e0a5c57d3"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e10", "e11", "e12"],
+          "missingSource": "Identify reporting actor from authoritative linked provisions; determine whether article 173/1 §2 applies directly to article 190 §2; confirm timing and official version.",
+          "explanation": "[gpt62-20261217-vlarebo-a9 f1] Article 190 §2 first paragraph lists seven fields including conformity reference only if present, and names three destination types. Passive wording does not assign notifier. Receipt notification is a separate duty of facility.",
+          "resolutionNote": "Seven data items and three destination types confirmed; the reporter, timing and the reach of art. 173/1, §§ 2-3 to direct art. 190, § 2 reports remain unknown and are stated as such; the receipt report is the separate record lk-dbc794ce.",
+          "resolutionEvidence": ["e1", "e4"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e10", "e11", "e12"],
+          "proposedCorrection": "Preserve the seven-field checklist and distinct receipt duty; bind operational routing only after actor/time and exception scope are established.",
+          "explanation": "[chatgpt-lr7c-20261220-1725-e7b3 f1] All seven report fields and the three destination types match the archived clause. Art.173 distinguishes four report exemptions and the composite batch override; art.173/1 includes the delayed-report route, under-3.5t derogation for §1 and mutual agreement option. The record correctly leaves the reporter and deadline unnamed and acknowledges uncertainty about applying the mass exception directly to art.190 §2. No actor assignment or blanket exemption may be inferred from the passive text. Operational routing needs these unresolved actor/time and exception questions.",
+          "resolutionNote": "The seven-field list and the separate receipt duty are kept; the record does not assign a reporter or deadline and now says Flie must not do so; the art. 173 cases and composite-batch override are in the limitations and in lk-3b97731e (DEPENDS_ON).",
+          "resolutionEvidence": ["e1", "e11"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Drop the art. 173/1 sentence from /conditions/0 and keep it only as a cross-reference in the limitations to lk-8a600daa-36c3-4f97-9be4-e180f6b4565d.",
+          "rootCause": "COMPOUND",
+          "explanation": "[claude-w25-rev-a f1] The second sentence of the first condition restates the rule of art. 173/1, paragraph 1, first paragraph (transport report where the technical report is drawn up only after the works), which is the separate record lk-8a600daa-36c3-4f97-9be4-e180f6b4565d and is already mentioned in the limitations. As a condition it blurs the scope of this art. 190, paragraph 2 record.",
+          "resolutionNote": "The art. 173/1, § 1, first-paragraph sentence and its quotation (e12) were removed from the first condition; that route is cross-referenced in the limitations to lk-8a600daa.",
+          "resolutionEvidence": ["e1", "p-8aa9def2dcd80669b66cd5f3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c291e6e0fa839e4a512a9b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5e98eef7c06a9d9ab5010b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publication of the VLAREBO articles read and of their amending decrees: not archived; the Codex Vlaanderen consolidation was relied on.",
+        "OVAM and recognised soil management organisation procedures, forms and codes of good practice: guidance, not read and not used as law."
+      ],
+      "notes": "Findings verified against the archived binding text and resolved or bounded; no split, merge or supersession."
+    },
+    {
+      "propositionId": "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+      "inputSha256": "3d35efa3772ae134a27736399c18fa041a451a16c013ab83dda470e8948610b6",
+      "outputSha256": "acc397d6a34efe554d88eda84192c27c4c8632ee3c8189b1dd88c46254080073",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Retain unknown actor until the binding procedural source is located; confirm exact current scope and linked procedure without merging separate duties.",
+          "explanation": "[chatgpt-lr7c-bulk-20261220-1723 f1] The reporter remains unspecified in the two passive statutory clauses, and legally operative incorporated procedure and full current version chain are not evidenced; no assertion of a particular actor is justified.",
+          "resolutionNote": "Actor kept unnamed; a limitation now states that no archived binding provision naming the reporter or a deadline was found (arts. 173/1, 190, 201, 201/3 read) and that Flie must not infer a works contractor duty or deadline. Version chain bounded in the version limitation.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "missingSource": "Verify reporting actor, article 173 threshold and exceptions, facility facts and official amendment chain.",
+          "explanation": "[gpt62-20261217-vlarebo-a9 f1] Article 173/1 §1 first paragraph invokes article 190 §2 first paragraph for technical reports prepared after works in specified facilities. The notifier is unnamed; §2 and §3 apply within their stated scopes.",
+          "resolutionNote": "Route, § 2 and § 3 confirmed against art. 173/1; reporter and timing stay unknown and are now stated as such; art. 173 dependency kept (lk-3b97731e).",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Retain separate routing condition and data dependency; do not infer a contractor filing duty or mandatory deadline solely from the passive wording.",
+          "explanation": "[chatgpt-lr7c-20261220-1725-e7b3 f1] The delayed-technical-report route and the strict less-than-3.5-tonne maximum authorised mass exception match the text. Mutual agreement is permitted for regular organised utility-work removal to a fixed permitted installation or regular removal of grondbrij. The separate no-report-required route in art.173/1 §1 second paragraph is not this rule. The reporter is not expressly identified in first paragraph or art.190 §2; no deadline is established there. Dependencies are bound but actor-specific reporting remains unresolved.",
+          "resolutionNote": "A limitation now states that no deadline and no reporter are set, forbids inferring a contractor filing duty, and separates the no-technical-report route (lk-706711d3); the routing condition and the data-items dependency are kept.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c": "9b2818be3cd7b9ce4c1f78e276387ba6cf6cde6ec86a6c7ec6caf6990722c5da",
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publication of the VLAREBO articles read and of their amending decrees: not archived; the Codex Vlaanderen consolidation was relied on.",
+        "OVAM and recognised soil management organisation procedures, forms and codes of good practice: guidance, not read and not used as law."
+      ],
+      "notes": "Findings verified against the archived binding text and resolved or bounded; no split, merge or supersession."
+    },
+    {
+      "propositionId": "lk-9171b990-599f-4633-b210-92e067e9ce47",
+      "inputSha256": "cd774b949cce3d445d25dc52f4bc72e2e0ec5c0f833810e3f1881eb6f757cf9e",
+      "outputSha256": "11b4b09c52eb95a3d2a2c1703cb52abbd9e8886c9e5fe813f0b2a8e0e318c362",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Identify executor, issuer and initiator in linked procedure records, and retain the conjunctive/disjunctive condition structure, strict volume boundary and unchanged report obligation.",
+          "explanation": "[chatgpt-lr7c-bulk-20261220-1723 f1] The generic user of material does not capture distinct actors in Articles 198–199 and the cross-referenced eligibility criteria are not represented beyond article numbers.",
+          "resolutionNote": "Art. 197 now has its own actor reading (passive; the art. 198-199 steps fall on the works contractor, the issuing recognised body and the initiator, quoted), the strict below-250 m3 bound and the two alternative condition sets are conditions, the action says the soil management report is not lifted, and the technical-report check (arts. 161, § 4 and 168, § 5) and art. 159 scope are added.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "missingSource": "Read all four qualification provisions and articles 192, 196, 198, 199 in applicable versions and verify actor/site facts.",
+          "explanation": "[gpt62-20261217-vlarebo-a9 f1] Simplified procedure is permissive and requires strictly less than 250 m³ plus either articles 161 §1 and 162 or articles 168 and 169. It does not abolish the soil management report.",
+          "resolutionNote": "Action states the option is permissive ('kan') and does not lift the soil management report; conditions state the strict below-250 m3 bound and the alternatives; arts. 161, 162, 168, 169, 192, 196, 198 and 199 were read.",
+          "resolutionEvidence": ["e1", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the works executor and the issuing recognised body as the parties of the simplified procedure.",
+          "rootCause": "OTHER",
+          "explanation": "[run-lr5-opus-w19-6dd2-a f1] Art. 197 is an impersonal option ('kan ... gevolgd worden'); under arts. 198-199 the works executor (uitvoerder van de werken) delivers the receipt declaration and the recognised organisation issues the report. 'Person using qualifying soil materials' is imprecise; the strict '<250 m³' boundary and the alternative condition sets (161 § 1 + 162, or 168 + 169) are read correctly.",
+          "resolutionNote": "Actor now states art. 197 is impersonal and names the works contractor and the issuing recognised body with quotations of arts. 198 and 199.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the strict volume condition, explicit alternative material branches, and distinguish simplified report issuance from other earth-moving obligations.",
+          "explanation": "[chatgpt-lr7c-20261220-1725-e7b3 f1] Art.197 permits the alternative procedure only for a quantity strictly below 250 m³ AND either the art.161 §1/162 branch or the art.168/169 branch. The proposition omits the volume requirement, allowing an overbroad eligibility inference. Arts.198–199 still require a receipt declaration tied to the earth-moving authorisation and a report based on it and a destination list, with copy to the work initiator. Material qualification includes concentration and foreign-material rules; the procedure is not a general exemption from authorisation.",
+          "resolutionNote": "The volume bound was already in quantities; it is now also a condition, with the two material branches as a separate condition, the receipt-declaration and destination-list basis (arts. 198-199) and the copy to the initiator quoted, and the action says the option is not a general exemption.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that art. 197 designates no actor; describe the art. 198-199 steps (works contractor delivers the receipt declaration to the body that issued the grondverzettoelating; that body issues the soil management report on the basis of the receipt declaration and a list of destinations; works contractor sends a copy to the initiator), quoting arts. 198 and 199.",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[claude-w25-rev-a f1] Art. 197 is passive ('kan ... de procedure, vermeld in artikel 198 en 199, gevolgd worden') and names no actor. The record invents 'Person using qualifying soil materials'. The steps of the small-quantities procedure fall on the works contractor (art. 198: 'De uitvoerder van de werken bezorgt een ontvangstverklaring'; art. 199: copy to the initiator) and on the recognised soil management organisation, intermediate storage site, soil-cleaning centre or dredging-spoil facility that issues the soil management report. Flie would assign the option to the wrong role.",
+          "resolutionNote": "The invented actor was replaced: art. 197 names no actor; the works contractor delivers the receipt declaration to the body that issued the grondverzettoelating (art. 198), the recognised body issues the report (art. 199), and the works contractor sends a copy to the initiator.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e8"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'VLAREBO art. 197' to the title, add the art. 159 chapter scope and the art. 173 technical-report context, and add EXCEPTION_TO links to any records stating arts. 192 and 196.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-a f2] The record omits its context: VLAREBO Title III, Chapter XIII, Section IV, Subsection III, C 'Procedure voor kleine hoeveelheden'; it derogates from the receipt-declaration procedures of arts. 192 and 196, which presuppose works with a technical report and grondverzettoelating (art. 173). Title gives no article number.",
+          "resolutionNote": "Title names art. 197; the art. 159 scope and the technical-report check are conditions; a limitation names the sub-section and art. 182. No ACTIVE record states arts. 192 or 196, so no EXCEPTION_TO link could be added.",
+          "resolutionEvidence": ["e1", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f7",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that art. 197 names no actor and that the art. 198-199 steps fall on the works contractor (uitvoerder van de werken, art. 158, 10°) and the recognised body that issued the soil-moving permit.",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[claude-w25-rev-b f1] Art. 197 is passive ('kan ... de procedure ... gevolgd worden') and names no actor; the art. 198-199 procedure it opens is carried out by the uitvoerder van de werken (delivers the receipt declaration, art. 198; passes the soil management report to the initiator, art. 199) and the issuing body. 'Person using qualifying soil materials' is not in the text.",
+          "resolutionNote": "Same change as claude-w25-rev-a f1: passive reading of art. 197 with the art. 198-199 roles quoted.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e8"]
+        },
+        {
+          "id": "f8",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name art. 197 in the title, add the art. 159 scope and note that compliance with arts. 161/162 or 168/169 is still verified through a technical report.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-b f2] Title and conditions omit the article (VLAREBO art. 197, version 1356629, sub-section C 'Procedure voor kleine hoeveelheden') and the art. 159 chapter scope; the procedure only replaces arts. 192 and 196 for issuing the soil management report and does not lift the technical report that arts. 161, § 4 and 168, § 5 use to verify the conditions.",
+          "resolutionNote": "Title names art. 197 and its version; the art. 159 scope and the art. 161, § 4 / 168, § 5 technical-report check are now conditions.",
+          "resolutionEvidence": ["e1", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-211a0a16ab69d9fd54fad1d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adb0e26abd8d88e0c81e6d97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81a5676c58d5407c79e14f09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219013ce0d38d0a56b7e895d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f35e07cd7ab84c0668ecf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66a364bca7a1fddfb08cebcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d3e56c52256521450770ea3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-190e473b2c77fe39c29bc926",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65f4a05bd43f104430b3bc88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication of the VLAREBO articles read and of their amending decrees: not archived; the Codex Vlaanderen consolidation was relied on.",
+        "OVAM and recognised soil management organisation procedures, forms and codes of good practice: guidance, not read and not used as law."
+      ],
+      "notes": "Findings verified against the archived binding text and resolved or bounded; no split, merge or supersession."
+    },
+    {
+      "propositionId": "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+      "inputSha256": "b84cfcb4e1e86549c04b64ce36f82e26e2bccf70a17e28845e7c3be0b0bc3193",
+      "outputSha256": "fbac87131bc07ac5bb1aedcd8ca19f81a79ea465730ceda80d92357307e40713",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Qualify the report context using Article 180 first paragraph and Article 173 report trigger; do not convert the assessment of potential into mandatory reuse.",
+          "explanation": "[chatgpt-lr7c-bulk-20261220-1723 f1] The generic person preparing a report omits the explicit requirement that preparation occur under leadership of a soil remediation expert, on representative sampling and under the established procedure.",
+          "resolutionNote": "Actor is now the initiator of the works (art. 175) with the report drawn up under a soil remediation expert on representative sampling under the standard procedure (art. 180, first paragraph, quoted); the technical-report trigger (arts. 173 and 159) is a condition with DEPENDS_ON lk-3b97731e, and the action says the assessment does not require reuse.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Verify the complete technical-report article and responsible report author, article 173 applicability and official commencement of the 2025 version.",
+          "explanation": "[gpt62-20261217-vlarebo-a9 f1] The technical-report item requires an assessment of alternative primary surface mineral potential when more than 2500 m³ is excavated deeper than 2 m below ground; it is not a requirement to use the material as mineral substitute.",
+          "resolutionNote": "Action now says the item requires an assessment, not use as a mineral substitute; actor rests on arts. 175 and 180; the art. 180 version is stated and the amending act and any transitional rule are recorded as not archived.",
+          "resolutionEvidence": ["e3", "e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Actor: soil remediation expert directing the technical report; note that the duty applies only where a technical report is required (art. 173).",
+          "explanation": "[run-lr5-opus-w19-c4c2-a f1] Art. 180 (version 1526757 from 2 June 2025) requires the technical report to be drawn up under the direction of a soil remediation expert (bodemsaneringsdeskundige) under the ministerial standard procedure; 'person preparing technical report' is vague. No transitional provision for item 18deg was found in the archived transitional chapter.",
+          "resolutionNote": "Actor names the soil remediation expert direction (art. 180, first paragraph) beside the initiator's duty (art. 175); the art. 173 condition was added.",
+          "resolutionEvidence": ["e4", "e5", "e7"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Bind actor, action, condition and quantity to e3 only (keep e1/e2 as context or drop them).",
+          "rootCause": "EXTRACTION",
+          "explanation": "[run-lr5-opus-w19-c4c2-b f1] Evidence e1 and e2 (items 16 and 17) do not support the claim; only e3 (item 18) does.",
+          "resolutionNote": "Condition and quantity now rest on e3 (item 18°) only; e1 and e2 are kept only in the action to show 18° is a separate item from 16° and 17°.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Bind requirement to technical-report applicability and expert-led process; preserve strict depth/volume thresholds and distinguish the report trigger.",
+          "explanation": "[chatgpt-lr7c-20261220-1725-e7b3 f1] Item18 expressly requires the mineral potential assessment when more than 2500 m³ is excavated deeper than 2 m below ground level, both strict thresholds. The opening clause requires technical report preparation under leadership of a soil remediation expert with representative sampling and the prescribed standard procedure. The threshold is a report-content requirement, not an independently established universal technical-report trigger. Generic person preparing report does not capture professional supervision.",
+          "resolutionNote": "Actor is now the initiator of the works (art. 175) with the report drawn up under a soil remediation expert on representative sampling under the standard procedure (art. 180, first paragraph, quoted); the technical-report trigger (arts. 173 and 159) is a condition with DEPENDS_ON lk-3b97731e, and the action says the assessment does not require reuse.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e7"]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Actor: the soil remediation expert (bodemsaneringsdeskundige) under whose direction the technical report is drawn up (art. 180, first paragraph), quoting that sentence.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-a f1] Art. 180, first paragraph says the technical report is drawn up 'onder leiding van een bodemsaneringsdeskundige'; the record's 'Person preparing technical report' is vague.",
+          "resolutionNote": "Actor now quotes art. 180, first paragraph ('onder leiding van een bodemsaneringsdeskundige') together with the initiator's duty of art. 175.",
+          "resolutionEvidence": ["e4", "e5"]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Replace e1/e2 with the art. 180 opening words from p-4613ac0cc13557defaa4b94f, cite 'VLAREBO art. 180, second paragraph, 18 deg (version from 2 June 2025)' in the title, and add the art. 173 technical-report context.",
+          "rootCause": "EXTRACTION",
+          "explanation": "[claude-w25-rev-a f2] e1 and e2 (items 16 deg and 17 deg) do not support the claim, and the operative opening words 'Het technisch verslag bevat al de volgende gegevens' are not quoted; only e3 (18 deg) supports it. The title gives no article number and the version start (2 June 2025) is not stated.",
+          "resolutionNote": "The opening words 'Het technisch verslag bevat al de volgende gegevens :' are quoted (e6) from p-4613ac0cc13557defaa4b94f; the title cites art. 180, second paragraph, 18° (version from 2 June 2025); claims rest on e3.",
+          "resolutionEvidence": ["e3", "e6"]
+        },
+        {
+          "id": "f8",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Actor: the initiator of the works (art. 175), with the report drawn up under the direction of a soil remediation expert (art. 180, first paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-b f1] Art. 180 says the technical report is drawn up under the direction of a soil remediation expert (bodemsaneringsdeskundige); art. 175 puts the duty to have it drawn up on the initiator of the works (initiatiefnemer), transferable to the listed facilities. 'Person preparing technical report' blurs this.",
+          "resolutionNote": "Actor: the initiator of the works (art. 175, transferable to the listed installations) with the report drawn up under a soil remediation expert (art. 180, first paragraph).",
+          "resolutionEvidence": ["e4", "e5"]
+        },
+        {
+          "id": "f9",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Replace e1/e2 with the art. 180 opening sentence of the second paragraph, keep e3, and use kind 'obligation' with the 2500 m3 / 2 m-mv trigger as a quantity.",
+          "rootCause": "EXTRACTION",
+          "explanation": "[claude-w25-rev-b f2] Evidence e1 and e2 quote items 16° and 17° (excavation and use conditions), which do not support the 18° mineral-potential requirement; the opening words 'Het technisch verslag bevat al de volgende gegevens' are not quoted. Kind 'threshold' fits poorly: the rule is a content requirement of the technical report triggered by a quantity.",
+          "resolutionNote": "Opening sentence quoted (e6), e3 kept for the claim, kind changed from threshold to obligation with the 2500 m3 / 2 m-mv trigger as condition and quantity.",
+          "resolutionEvidence": ["e3", "e6"]
+        },
+        {
+          "id": "f10",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 159/173 scope, name art. 180, 18° and its version, and record that the amending act and any transitional rule were not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-b f3] The record does not state that a technical report is needed only where art. 173 requires one (chapter scope art. 159), nor the article number and version (art. 180, version 1526757 from 2 June 2025; the amending act and any transitional rule for item 18° are not archived).",
+          "resolutionNote": "Added the art. 173/159 technical-report condition, the art. 180, 18° version in the title, and a limitation that the amending act and any transitional rule were not archived.",
+          "resolutionEvidence": ["e7", "e8", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffd2c1bd1894b612c1eaa928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4613ac0cc13557defaa4b94f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf45410f94ed1d44358ad3be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publication of the VLAREBO articles read and of their amending decrees: not archived; the Codex Vlaanderen consolidation was relied on.",
+        "OVAM and recognised soil management organisation procedures, forms and codes of good practice: guidance, not read and not used as law."
+      ],
+      "notes": "Findings verified against the archived binding text and resolved or bounded; no split, merge or supersession."
+    },
+    {
+      "propositionId": "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+      "inputSha256": "7bced2a07bf6ecabb77c267dd92bf273abef5b0f473b82029b187f0e7b12f4f0",
+      "outputSha256": "6cf5da607fc8630746b5e8b562bbaa7be10f9e2940c9d61bf807947d60919f7b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "missingSource": "Verify actor and site conditions, article 173 exceptions and whether declaration duty extends to no offsite transport; official version history.",
+          "explanation": "[gpt62-20261217-vlarebo-a9 f1] The contractor must hold the client's declaration when a technical report is not mandatory. The small-vehicle derogation expressly concerns transport notification, not declaration possession. Form, retention and no-offsite-transport applicability remain unresolved.",
+          "resolutionNote": "The duty and its § 2 distinction are confirmed; form, retention and application without transport off site stay unknown and are stated as such.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Keep the reporting exemption separate; resolve no-transport scope from the complete applicable legal framework and official guidance without treating guidance as law.",
+          "explanation": "[chatgpt-20261220-1731-a7e4 f1] Article 173/1 §1 second paragraph explicitly requires the contractor to hold the client's declaration when a technical report is not mandatory. Section 2 only expressly exempts reporting transport below 3.5 t; it does not expressly exempt holding the declaration. Whether the declaration applies when material is reused entirely on-site with no transport is unresolved by the provision and must not be inferred.",
+          "resolutionNote": "The second condition now states only the literal reading (§ 2 lifts the transport report and does not mention the declaration); the limitation says application where no soil leaves the site is unknown and must not be treated as established or lifted.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "missingSource": "Current arts. 158–159,173,173/1,190,200, relevant legally adopted code of good practice and authoritative scope of no-transport cases; temporal and dependency validity.",
+          "proposedCorrection": "Keep the narrow declaration duty and <3.5 t notification distinction, use exact art. 173 conditional exemption dependency, mark off-site/no-transport applicability UNKNOWN and verify the legally applicable code/procedure without inventing fields or deadlines.",
+          "explanation": "[chatgpt-20261220-1725-6d3e f1] Art. 173/1 §1 second paragraph supports the separate duty of the works executor to hold the client's declaration when no technical report is required; §2 waives only the transport notification for vehicle/combination maximum authorised mass strictly below 3.5 t. The bound art. 173 dependency correctly captures the four exemptions and composite-batch override. However the action's unconditional vehicle-mass statement must not establish a general duty for works with no movement off site: the declaration is embedded in the transport procedure and applicability to no-transport/on-site-only cases remains explicitly unresolved. No form, timing or retention term established.",
+          "resolutionNote": "The unconditional 'whatever the vehicle mass' wording was replaced by the literal reading; no-transport applicability is marked unknown in both directions; form, timing and retention stay unknown; the art. 173 dependency is kept.",
+          "resolutionEvidence": ["e1", "e2", "e5"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Phrase /conditions/1 as the literal reading ('Art. 173/1, paragraph 2 by its words only lifts the transport report; it does not mention the declaration') rather than as an established rule.",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[claude-w25-rev-a f1] That the art. 173/1, paragraph 2 derogation does not lift the duty to hold the client's declaration is a reasonable literal reading (paragraph 2 only says the transport need not be reported), but it is stated as a settled condition, while the companion record lk-554d663e treats the reach of paragraph 2 as unknown for the after-works report. The limitation correctly says 'on its words'.",
+          "resolutionNote": "Condition 2 rephrased as the literal reading of art. 173/1, § 2, as proposed.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publication of the VLAREBO articles read and of their amending decrees: not archived; the Codex Vlaanderen consolidation was relied on.",
+        "OVAM and recognised soil management organisation procedures, forms and codes of good practice: guidance, not read and not used as law."
+      ],
+      "notes": "Findings verified against the archived binding text and resolved or bounded; no split, merge or supersession."
+    },
+    {
+      "propositionId": "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63",
+      "inputSha256": "68fcb5dec92994377f734df60927d940bb130b8a18a54563b3da24f0e920fe21",
+      "outputSha256": "1863675b7e9f06f562cd84162d700f4da5e3331eb7b1945579b3f7ef7c34cf52",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a separate deadline record for the two-year admissibility limit (and optionally the dossier content list); leave this record as the submission-route rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[run-lr5-opus-w24-18f1-b f1] Art. 6.2.2 § 1, last paragraph (version 1482778, in force since 7 September 2023, no future version archived) requires the final application to be filed at the latest two years after commissioning (or after completion of the major modification), on pain of inadmissibility. No ACTIVE record states this deadline; the dossier content list (1°-5°) is also uncaptured.",
+          "resolutionNote": "The two-year inadmissibility deadline is now timing in this record (quoted, e9) and the dossier content list is in the action.",
+          "resolutionEvidence": ["e9", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "explanation": "[gpt62-lr7c-20261220-1731-a7c9 f1] Sending the application dossier to VEKA is correct. §4 prohibits submission for projects starting from 1 January 2020 where the certificate beneficiary is an undertaking in difficulty. §1 also specifies contents according to 200 kW threshold, waste use and a two-year definitive application deadline. Explicitly constrain the submission route and cross-reference distinct dossier content/deadline propositions; do not imply all projects qualify.",
+          "resolutionNote": "Dossier items § 1, 1° to 5° are quoted and stated in the action, the two-year inadmissibility deadline is quoted as timing, the § 4 undertakings-in-difficulty bar is a quoted exception with a cross-reference to lk-723b0032, and the art. 6.2.3 scope is context; principle application and VEKA decision rules are named in a limitation.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6", "e8", "e9", "e10", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic current dossier provisions, Annex I, ministerial reference efficiencies and forms, project dates, power, applicant financial status and actual measurements.",
+          "proposedCorrection": "Bind application type, eligibility prohibition, evidence and power thresholds, separate final two-year admissibility deadline and linked technical conditions; avoid promising certificates from simple submission.",
+          "explanation": "[chatgpt-20261220-lr7c-8d29b4 f1] Submission of an expert dossier by sending an application dossier to VEKA is supported. The dossier is not merely an unqualified submission: paragraph 1 requires complete form, different technical evidence at or below 200 kW and above 200 kW, accredited inspection report above 200 kW, OVAM form for waste installations. Final applications must be submitted within two years of commissioning or completion of substantial modification on pain of inadmissibility. Paragraph 4 prohibits expert dossiers for projects starting from 1 January 2020 if the certificate-entitled person is an undertaking in difficulty. Article 6.2.3 limits certificates to qualifying Flemish installations and Annex I conditions; Article 6.2.5 specifies measurements. Distinguish principle application from definitive approval, and separate VEKA decision/notification duties.",
+          "resolutionNote": "Dossier items § 1, 1° to 5° are quoted and stated in the action, the two-year inadmissibility deadline is quoted as timing, the § 4 undertakings-in-difficulty bar is a quoted exception with a cross-reference to lk-723b0032, and the art. 6.2.3 scope is context; principle application and VEKA decision rules are named in a limitation.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6", "e8", "e9", "e10", "e11"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic Flemish Government decision and Belgian Official Gazette amendment chain through 2026-12-21; Codex publisher version dates are metadata, registry validity interval unset. No current legal force or executable entitlement established.",
+          "proposedCorrection": "Verify authentic current text, version interval and applicability before operational use.",
+          "explanation": "[chatgpt-20261220-lr7c-8d29b4 f2] Authentic Flemish Government decision and Belgian Official Gazette amendment chain through 2026-12-21; Codex publisher version dates are metadata, registry validity interval unset. No current legal force or executable entitlement established. Archived publisher version begins 2023-09-07 with no recorded end; commencement, amendments and current applicability not independently authenticated.",
+          "resolutionNote": "A limitation states that only version 1482778 of art. 6.2.2 is archived with no later or future version, that the Codex is a reading aid and that the authentic Official Gazette text and amendment chain stay unknown.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "missingSource": "flemish-energy-decree-2010 p-0b2205b0fa5c00b10c7caea2 (art. 6.2.2, paragraph 4)",
+          "proposedCorrection": "Add the paragraph 4 exclusion as an exception, quoting p-0b2205b0fa5c00b10c7caea2.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-a f1] Art. 6.2.2, paragraph 4 of the same article excludes the submission altogether: 'Voor projecten met een startdatum vanaf 1 januari 2020 kunnen geen expertisedossiers worden ingediend als de certificaatgerechtigde een onderneming in moeilijkheden is.' The record states the submission with no exclusion.",
+          "resolutionNote": "Added the § 4 exclusion as an exception quoting p-0b2205b0fa5c00b10c7caea2 (e10).",
+          "resolutionEvidence": ["e10"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the two-year inadmissibility deadline as timing (quote 'De definitieve aanvraag ... ten laatste twee jaar na de datum van indienstneming ... ingediend'), or split it into its own record and link it.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-a f2] Paragraph 1, last paragraph sets a deadline for this submission on pain of inadmissibility: the definitive application is filed at the latest two years after the date the new CHP installation is put into service, or two years after completion of a substantial modification. The record has no timing, and no other ACTIVE record states this deadline (lk-103c20a0 holds only VEKA's incompleteness notice).",
+          "resolutionNote": "Added the two-year inadmissibility deadline as timing, quoting § 1, last paragraph (e9).",
+          "resolutionEvidence": ["e9"]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention in the action or limitations that the dossier must contain the items of paragraph 1, second paragraph, 1 deg-5 deg (VEKA and OVAM form models are guidance), and cite art. 6.2.2, paragraph 1 in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-a f3] The required contents of the application dossier (paragraph 1, second paragraph, 1 deg-5 deg: VEKA form; technical evidence up to 200 kW; measurement results and calculation note and an accredited NBN EN ISO/IEC 17020 inspection report above 200 kW; OVAM information form where waste is used) and the optional principe-aanvraag are not mentioned; the title gives no article number.",
+          "resolutionNote": "Action lists the § 1 items 1° to 5° with quotations; the VEKA and OVAM form models are named as not law; the principle application is in a limitation; title cites art. 6.2.2, § 1.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f8",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the dossier components of § 1, second paragraph, 1° to 5° as conditions, the two-year inadmissibility deadline as timing (or a separate deadline record linked here), and an exception/relationship to lk-723b0032 for the § 4 bar; add the CHP scope of art. 6.2.3 (installation in the Flemish Region meeting annex I quality conditions) and name art. 6.2.2, § 1 in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-b f1] The record states only the first sentence of art. 6.2.2, § 1 and leaves out the conditions that give the submission legal effect: the application dossier must consist of the items in § 1, second paragraph, 1° to 5° (form, technical proof or measurement results and calculation note depending on 200 kW, accredited inspection report above 200 kW, OVAM form where waste is used), and the final application must be filed, on pain of inadmissibility, at the latest two years after commissioning or after completion of the substantial modification (§ 1, last paragraph). No ACTIVE record holds the two-year inadmissibility deadline, and the § 4 bar for undertakings in difficulty (projects with start date from 1 January 2020, held in lk-723b0032) is neither stated nor linked.",
+          "resolutionNote": "Dossier items § 1, 1° to 5° are quoted and stated in the action, the two-year inadmissibility deadline is quoted as timing, the § 4 undertakings-in-difficulty bar is a quoted exception with a cross-reference to lk-723b0032, and the art. 6.2.3 scope is context; principle application and VEKA decision rules are named in a limitation.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6", "e8", "e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eea9bafb0106b803be1ddab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b2205b0fa5c00b10c7caea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fcb983536f16b0c5bfc1f7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8ffea5390e2e603f823a234",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication of the Energiebesluit articles read and their amendment chain: not archived; the Codex Vlaanderen consolidation was relied on.",
+        "VEKA, OVAM and Vlaamse Nutsregulator forms and procedures: not law, not read."
+      ],
+      "notes": "Findings verified against the archived binding text and resolved or bounded; no split, merge or supersession."
+    },
+    {
+      "propositionId": "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+      "inputSha256": "33e05fd4b8a07138be206899c9d0364c92e4e8d86cacb524d63a2b989be3766c",
+      "outputSha256": "e011231854a5d58b49942c2c4fc1dbb9bb95d50675107379fa1bfeb12b70b7be",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: applies where large consumers or grouped consumers as defined in Energy Decree art. 7.1.10 §3 5° surrender green certificates themselves under art. 6.1.15.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[run-lr5-opus-w24-18f1-a f1] The prohibition sits in the paragraph on self-surrender by large or grouped consumers within the meaning of Energy Decree art. 7.1.10 §3 5° (more than 5 GWh); the record says only 'under the described procedure' and leaves conditions empty.",
+          "resolutionNote": "Conditions now state that the prohibition concerns self-surrender by large or grouped consumers of Energiedecreet art. 7.1.10, § 3, 5° (above 5 GWh, quoted) and their notification route; the action separates the supplier's statutory fine recourse; the regulator's procedure is named as not read; title cites art. 6.1.15.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition naming the large/grouped consumers of Energiedecreet art. 7.1.10 § 3, 5° and the notification route, so the record is self-contained.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[run-lr5-opus-w24-18f1-b f1] The prohibition only operates in the self-surrender situation of art. 6.1.15, second paragraph: large or grouped consumers within Energiedecreet art. 7.1.10 § 3, 5° (total consumption above 5 GWh; still present in the archived Energiedecreet version to 31 October 2027 and the version from 1 November 2027) who notified self-surrender before 1 October of year n-2 or when concluding a new supply contract. The record leaves conditions empty and refers only to \"the described procedure\".",
+          "resolutionNote": "Conditions now state that the prohibition concerns self-surrender by large or grouped consumers of Energiedecreet art. 7.1.10, § 3, 5° (above 5 GWh, quoted) and their notification route; the action separates the supplier's statutory fine recourse; the regulator's procedure is named as not read; title cites art. 6.1.15.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "explanation": "[gpt62-lr7c-20261220-1731-a7c9 f1] The prohibition is supported within the self-surrender procedure. It concerns large or grouped consumers with total consumption exceeding 5 GWh under Energiedecreet art. 7.1.10 §3 5°, acting on behalf of the certificate-obligated party, with prescribed advance notification or new supply contract and reporting requirements. The article also preserves recovery of the statutory shortfall fine in specified circumstances. The parent decree's 31 October annual deadline and the implementing provision's 30 April round wording require temporal reconciliation; do not derive an operational deadline from this isolated clause.",
+          "resolutionNote": "Scope, notification and the fine recourse are now stated; a limitation says the record sets no surrender deadline and that the Energiedecreet deadlines were not reconciled and must not be derived from this clause.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic current and future Article 7.1.10 and Article 6.1.15, regulator procedure, applicable fine provision and actual consumer and notice facts.",
+          "proposedCorrection": "Bind large/grouped consumer and >5 GWh scope, statutory notification routes and permitted recourse, distinguish supplier prohibition from regulator procedure and consumer reporting.",
+          "explanation": "[chatgpt-20261220-lr7c-8d29b4 f1] The prohibition on supplier additional conditions is supported only in the defined self-surrender procedure. Energiedecreet Article 7.1.10(3)(5) covers large or grouped consumers with total consumption more than 5 GWh submitting on behalf of the certificate-obligated party. Article 6.1.15 requires notification for the surrender round ending 30 April year n before 1 October year n-2 or at conclusion of a new supply contract. Supplier may recover the statutory shortage fine if certificates are not surrendered as notified before that October date; that is not an additional contractual condition. Consumers also report access points, periods, consumption and certificate count to regulator. The record refers only to the described procedure without explicit scope or distinction from statutory recourse. The archived 2027-11-01 future version of the decree retains the >5 GWh rule, but is not current on the assessment date.",
+          "resolutionNote": "Conditions now state that the prohibition concerns self-surrender by large or grouped consumers of Energiedecreet art. 7.1.10, § 3, 5° (above 5 GWh, quoted) and their notification route; the action separates the supplier's statutory fine recourse; the regulator's procedure is named as not read; title cites art. 6.1.15.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic Flemish Government decision and Belgian Official Gazette amendment chain through 2026-12-21; Codex publisher version dates are metadata, registry validity interval unset. No current legal force or executable entitlement established.",
+          "proposedCorrection": "Verify authentic current text, version interval and applicability before operational use.",
+          "explanation": "[chatgpt-20261220-lr7c-8d29b4 f2] Authentic Flemish Government decision and Belgian Official Gazette amendment chain through 2026-12-21; Codex publisher version dates are metadata, registry validity interval unset. No current legal force or executable entitlement established. Archived publisher version begins 2025-01-01 with no recorded end; commencement, amendments and current applicability not independently authenticated.",
+          "resolutionNote": "A limitation states that only version 1512720 of art. 6.1.15 is archived and that Energiedecreet art. 7.1.10, § 3, 5° has the same wording in version 1540849 and in the future version 1547375 from 1 November 2027; the authentic Gazette text and amendment chain stay unknown.",
+          "resolutionEvidence": ["e1", "e3"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "missingSource": "flemish-energy-decree-2009 p-883643dd6a8a7fb2e7bd4929 (Energiedecreet art. 7.1.10, paragraph 3, 5 deg)",
+          "proposedCorrection": "Add a condition quoting the opening of art. 6.1.15, second paragraph (large or grouped consumers under Energiedecreet art. 7.1.10, paragraph 3, 5 deg, more than 5 GWh total consumption) and their notification to the supplier; replace 'under the described procedure' with that scope; cite art. 6.1.15, second paragraph in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-a f1] The prohibition sits in art. 6.1.15, second paragraph, which concerns only self-surrender by 'grote verbruikers of gegroepeerde verbruikers zoals bepaald in artikel 7.1.10, § 3, 5° van het Energiedecreet' (large or grouped consumers with a total consumption above 5 GWh), who notify their supplier before 1 October of year n-2 or when concluding a new supply contract. The record has no conditions and its action refers to 'the described procedure' that it never describes, so the protected beneficiary and the scope are missing.",
+          "resolutionNote": "Conditions now state that the prohibition concerns self-surrender by large or grouped consumers of Energiedecreet art. 7.1.10, § 3, 5° (above 5 GWh, quoted) and their notification route; the action separates the supplier's statutory fine recourse; the regulator's procedure is named as not read; title cites art. 6.1.15.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention the fine-recovery sentence as a related separate rule and that the regulator's procedure was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-a f2] Related context is not mentioned: the supplier may recover the fine for too few certificates (art. 13.3.5, paragraph 1, 1 deg) from the consumer if certificates are not surrendered as notified, and the procedure itself is set by the Vlaamse Nutsregulator (first paragraph; not law in this archive).",
+          "resolutionNote": "The fine-recovery sentence is quoted (e4) and stated as statutory recourse, and the Nutsregulator procedure (e5) is named as not read.",
+          "resolutionEvidence": ["e4", "e5"]
+        },
+        {
+          "id": "f8",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add as conditions: self-surrender by large or grouped consumers with total consumption above 5 GWh (Energy Decree 2009 art. 7.1.10, § 3, 5°) who have notified the supplier under art. 6.1.15, second paragraph; state that the procedure is set by the Vlaamse Nutsregulator (first paragraph); name art. 6.1.15 in the title; note the supplier's separate right to recover the fine where notified certificates are not surrendered.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-b f1] The prohibition in art. 6.1.15, second paragraph applies to self-surrender ('zelf inleveren') by large consumers or grouped consumers within the meaning of Energy Decree art. 7.1.10, § 3, 5° (total consumption above 5 GWh) who notify the supplier before 1 October of year n-2 or when concluding a new supply contract. The record has no conditions and its action refers to 'the described procedure', which the record never describes, so it reads as a general bar on any supplier condition for any self-surrender.",
+          "resolutionNote": "Conditions now state that the prohibition concerns self-surrender by large or grouped consumers of Energiedecreet art. 7.1.10, § 3, 5° (above 5 GWh, quoted) and their notification route; the action separates the supplier's statutory fine recourse; the regulator's procedure is named as not read; title cites art. 6.1.15.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa8bf92af0effead3587a19b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-883643dd6a8a7fb2e7bd4929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-937640800d04b535c6073c73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication of the Energiebesluit articles read and their amendment chain: not archived; the Codex Vlaanderen consolidation was relied on.",
+        "VEKA, OVAM and Vlaamse Nutsregulator forms and procedures: not law, not read."
+      ],
+      "notes": "Findings verified against the archived binding text and resolved or bounded; no split, merge or supersession."
+    },
+    {
+      "propositionId": "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+      "inputSha256": "4de929e6b5f684af75c427532d3818ed922de5707495d46b1836389344cfc674",
+      "outputSha256": "035bccef05a468047d2d5d6b52e557b85831f94a2bed65644a505f0d1bd7ade4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: for standard dossiers changes are reported to the network operator under art. 6.1.5 last paragraph; this record covers expertise dossiers only.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[run-lr5-opus-w24-18f1-a f1] Art. 6.1.5 last paragraph routes changes in standard dossiers to the network operator (art. 6.1.2 §4), not VEKA; the record is correctly limited to expertise dossiers but does not mention the parallel standard-dossier rule.",
+          "resolutionNote": "A condition now states that the record covers expertise dossiers only and that standard-dossier changes go to the network operator (quoted, e6).",
+          "resolutionEvidence": ["e6", "e1"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that standard-dossier holders notify the network operator under the last paragraph of art. 6.1.5, and that >1 MW installations add a new inspection report for 2° changes.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[run-lr5-opus-w24-18f1-b f1] Art. 6.1.5, last paragraph, sends changes in standard dossiers to the network operator (art. 6.1.2 § 4) instead of VEKA, and the >1 MW paragraph requires a new inspection report with a 2° notification. The record is correctly limited to expertise dossiers but does not say so explicitly against the standard-dossier route.",
+          "resolutionNote": "Standard-dossier route quoted as a condition (e6) and the above-1 MW inspection report for 2° changes quoted as a condition (e5).",
+          "resolutionEvidence": ["e5", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSource": "Art. 6.1.2–4, 6.1.8–13 and Energiedecreet arts. 7.1.1 and 7.1.6; dated amendments and authentic publication.",
+          "proposedCorrection": "Keep the expertise-dossier actor and potential-impact threshold; distinguish standard dossiers, link the >1 MW inspection-report obligation and the referenced rules rather than imply a general VEKA notification.",
+          "explanation": "[chatgpt-20261220-1725-6d3e f1] The cited first paragraph of art. 6.1.5 supports immediate notification of all three enumerated categories, but the record does not expose the referenced eligibility and quantity conditions, the standard-dossier distinction (notification to the grid manager rather than VEKA), or the linked mandatory new inspection report for a >1 MW renewable installation reporting a point 2 change. The narrow reporting rule is supported, but not a complete operational rule.",
+          "resolutionNote": "A condition now quotes the above-1 MW new inspection report that accompanies a notification of a 2° change (the text names 2° only), another condition quotes the standard-dossier route to the network operator, and a limitation names VEKA's revocation and amendment powers, the appeal and the unrestated referenced conditions; title cites art. 6.1.5.",
+          "resolutionEvidence": ["e5", "e6", "e1", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "[chatgpt-20261220-1724-c9e8 f1] For point 2 changes and installations above 1 MW, a new art. 6.1.4 inspection report must accompany notification. Link this distinct conditional evidence duty and distinguish standard dossiers.",
+          "resolutionNote": "A condition now quotes the above-1 MW new inspection report that accompanies a notification of a 2° change (the text names 2° only), another condition quotes the standard-dossier route to the network operator, and a limitation names VEKA's revocation and amendment powers, the appeal and the unrestated referenced conditions; title cites art. 6.1.5.",
+          "resolutionEvidence": ["e5", "e6", "e1", "e3"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Current authentic art. 6.1.5 and amendment chain; arts. 6.1.2-6.1.4 and 6.1.8-6.1.13, Energy Decree arts. 7.1.1 and 7.1.6.",
+          "explanation": "[chatgpt-20261220-1724-c9e8 f2] Current operative legal force and authoritative amendment/transition chain remain unresolved; recorded archive version dates alone do not establish applicability.",
+          "resolutionNote": "A limitation states that only version 1414437 of art. 6.1.5 is archived with no later or future version and that the authentic Gazette text and amendment chain stay unknown; arts. 6.1.2-6.1.4, 6.1.8-6.1.13 and Energiedecreet arts. 7.1.1 and 7.1.6 are named as not restated.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite 'Energiebesluit art. 6.1.5, first paragraph' in the title and mention in the limitations the above-1 MW inspection-report addition, the standard-dossier route to the network operator, and VEKA's power to revoke or amend.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-a f1] Related rules in the same article are not cross-referenced: a beneficiary of an installation above 1 MW must submit a new inspection report when notifying a change under item 2 deg (seventh paragraph); changes in standard dossiers go to the network operator, not VEKA (last paragraph); VEKA may revoke or amend its decision. The title gives no article number.",
+          "resolutionNote": "A condition now quotes the above-1 MW new inspection report that accompanies a notification of a 2° change (the text names 2° only), another condition quotes the standard-dossier route to the network operator, and a limitation names VEKA's revocation and amendment powers, the appeal and the unrestated referenced conditions; title cites art. 6.1.5.",
+          "resolutionEvidence": ["e5", "e6", "e1", "e3"]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name 'Energiebesluit art. 6.1.5, first paragraph' in the title and note in limitations the > 1 MW inspection-report duty and the standard-dossier route as separate rules not stated here.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-b f1] Art. 6.1.5 also requires a certificate beneficiary of an installation above 1 MW to submit a new inspection report with a 1°/2° change notification (seventh paragraph) and routes changes in standard dossiers to the grid operator (last paragraph); neither is mentioned, and the title does not name art. 6.1.5 or the Energiebesluit.",
+          "resolutionNote": "Title names art. 6.1.5; the above-1 MW inspection report is stated for 2° changes only, as the text says ('bij de melding van een wijziging als vermeld in het eerste lid, 2°'), not for 1° changes; the standard-dossier route is a quoted condition.",
+          "resolutionEvidence": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication of the Energiebesluit articles read and their amendment chain: not archived; the Codex Vlaanderen consolidation was relied on.",
+        "VEKA, OVAM and Vlaamse Nutsregulator forms and procedures: not law, not read."
+      ],
+      "notes": "Findings verified against the archived binding text and resolved or bounded; no split, merge or supersession."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8580 propositions; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8580 records, 2516 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-d70a222d-28f2-45db-a55e-fc7a48bf3cb2 and validate.history fr-2270403e-9ca5-42c4-8a5a-cb8b847c6f24",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for all ten records; history requires an IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Findings-only improvement routed by improvement.plan fr-897b08ee-edcc-4ee1-984f-3f973b648835 for parent package lp-02250b452d9f942e2e0a0b15; ten records edited, no splits or merges. Findings copied from the published results named in the plan and from the unpublished Opus INITIAL_REVIEW results of claude-w25-rev-a and claude-w25-rev-b."
+}

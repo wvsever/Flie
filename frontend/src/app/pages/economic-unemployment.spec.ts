@@ -22,6 +22,7 @@ const CHOICES: CompanyChoices = {
     subcontractorCounting: null,
     agencyAttendance: null,
     withholding: null,
+    payments: null,
     invoiceArchive: null,
     workerInvoiceFields: null,
     workerScreens: null,
