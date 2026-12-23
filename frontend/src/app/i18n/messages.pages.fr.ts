@@ -3782,14 +3782,37 @@ export const pagesFr: PageMessages = {
   'invoices.correct': 'Corriger par une note de crédit',
   'invoices.print': 'Imprimer',
   'invoices.csv': 'Télécharger le CSV pour la comptabilité',
-  'invoices.adviceTitle': 'À vérifier avec votre comptable',
-  'invoices.advice.seller-vat-number': 'Votre numéro de TVA n’est pas renseigné.',
-  'invoices.advice.seller-address': 'Votre adresse n’est pas renseignée.',
-  'invoices.advice.customer-address': 'L’adresse du client est vide.',
+  'invoices.particulars.title': 'Ce que la facture doit mentionner',
+  'invoices.particulars.summary': 'Manquant : {missing}. À vérifier vous-même : {check}.',
+  'invoices.particulars.rest': 'Afficher le reste de la liste',
+  'invoices.particulars.missing': 'Manquant',
+  'invoices.particulars.check': 'À vérifier',
+  'invoices.particulars.present': 'Rempli',
+  'invoices.particulars.article': 'art. 5, § 1er, {number}',
+  'invoices.particulars.hint':
+    'D’après l’arrêté royal n° 1 sur la TVA, art. 5, tel que Flie le lit, sans vérification par un spécialiste. Les cas particuliers, comme un vendeur ou un client hors de Belgique, n’y figurent pas. Vous pouvez toujours émettre la facture, et une liste complète ne signifie pas qu’elle est valable. Demandez à votre comptable.',
+  'invoices.particular.number-and-date': 'Numéro et date d’émission',
+  'invoices.particular.number-on-issue': 'Numéro et date : Flie les remplit à l’émission',
+  'invoices.particular.seller': 'Votre nom et votre adresse',
+  'invoices.particular.seller-vat-number': 'Votre numéro de TVA',
+  'invoices.particular.customer': 'Le nom et l’adresse du client',
+  'invoices.particular.customer-vat-number': 'Le numéro de TVA du client, s’il en a un',
+  'invoices.particular.other-date':
+    'Le jour des travaux ou d’un acompte, s’il est connu et diffère de la date de la facture : indiquez-le dans la remarque',
+  'invoices.particular.description': 'Ce qui a été fourni et en quelle quantité',
+  'invoices.particular.amounts': 'Prix unitaires, montant par taux de TVA, taux et total de la TVA',
+  'invoices.particular.zero-rate':
+    'Une ligne à 0 % n’a pas de mention expliquant pourquoi aucune TVA n’est facturée. Ajoutez-la au code TVA',
+  'invoices.particular.zero-rate-wording':
+    'La mention pour les lignes à 0 % : « Btw verlegd » (en néerlandais) si le client doit la TVA, « Bijzondere vrijstellingsregeling van belasting » (en néerlandais) pour le régime des petites entreprises, ou le motif de l’exemption. Demandez la mention française à votre comptable',
+  'invoices.particular.earlier-documents':
+    'Le numéro de la ou des factures antérieures pour les mêmes travaux',
+  'invoices.particular.earlier-documents-unknown':
+    'Les factures antérieures pour les mêmes travaux, s’il y en a : Flie ne trouve que les états d’avancement antérieurs',
+  'invoices.particular.other-statements':
+    'Les mentions qu’exigent d’autres règles de TVA, par exemple pour le taux réduit de rénovation',
   'invoices.advice.no-due-date':
     'Il n’y a pas de délai de paiement, donc aucune échéance n’est imprimée.',
-  'invoices.advice.zero-rate-without-statement':
-    'Une ligne a un code TVA à 0 % sans mention à imprimer, comme la raison pour laquelle aucune TVA n’est facturée.',
   'invoices.creditNotes': 'Notes de crédit pour cette facture :',
   'invoices.lines': 'Lignes',
   'invoices.noLines': 'Pas encore de lignes.',
