@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-a2369e6b-9d01-4427-9ec1-55d158c03fc2",
+  "kind": "exception",
+  "title": "Permit-free acts decree art. 11.1, first subparagraph, with art. 11.9 (Justel text updated to 26 November 2026): no environmental permit for urban-development acts is needed for small-scale technical infrastructure placed by or on behalf of the government to collect or publish data on health, environmental or safety aspects, insofar as the acts are not listed in annex 1 of the Flemish Government decree of 24 October 2025 on environmental impact assessment",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+      "passageId": "p-5b36c2d9b6f1ccd35642071a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is niet nodig voor door de overheid of in opdracht van de overheid geplaatste kleinschalige technische infrastructuur, om gegevens over gezondheids-, milieu- of veiligheidsaspecten te verzamelen of bekend te maken."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+      "passageId": "p-b3a030b9950e11441a623c65",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 11.9.De vrijstelling, vermeld in artikel 11.1, tot en met artikel 11.8. geldt enkel voor zover deze [1 handelingen niet voor komen]1 op [2 bijlage 1 van het besluit van de Vlaamse Regering van 24 oktober 2025 tot uitvoering van titel IV van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid, wat betreft de milieueffectrapportage]2."
+    }
+  ],
+  "actor": {
+    "text": "The government, or a contractor placing the infrastructure on its behalf (in opdracht van de overheid).",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "May place small-scale technical infrastructure for collecting or publishing health, environmental or safety data without an environmental permit for urban-development acts.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The infrastructure is placed by or on behalf of the government and serves to collect or publish data on health, environmental or safety aspects.",
+      "evidenceIds": [
+        "e1"
+      ]
+    },
+    {
+      "text": "The acts are not listed in annex 1 of the EIA decree of 24 October 2025 (art. 11.9, which applies to arts. 11.1 to 11.8).",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Justel consolidation of the Flemish Government decree of 16 July 2010 on urban-development acts for which no environmental permit is needed (vrijstellingsbesluit, SHA-256 6a35a78a…); its header states text updates up to 26 November 2026. The passages carry no version dates. Whether the quoted text is the one in force on 23 December 2026 was not verified.",
+    "'Small-scale technical infrastructure' is not defined in the passages read; the Council of State advice of 2010 (same source, non-normative) called the term vague. Annex 1 of the EIA decree of 24 October 2025 was not read.",
+    "The general limits of arts. 1.2 to 1.6 apply to every exemption in this decree (other legislation such as heritage and archaeology, conflicting permit conditions, plans and recent subdivision permits, acts needing an EIA, appropriate assessment or mobility study, watercourse strips); see the companion proposition on those articles.",
+    "For Flie: whether a job is permit-free depends on facts Flie cannot verify (zoning, whether the building is mainly permitted or deemed permitted, heritage status, distances, plans). Flie may at most record the company's own assessment for a site as unvalidated office data; it must not decide that no permit is needed.",
+    "LR5 improvement 2026-12-23: split from the compound record lk-37918b28-150f-45ba-89e1-b637527bc4bf, which a GPT-6.2 initial review (gpt62-lr7c-20261220-1723) and a blind Opus initial review (claude-w25-rev-b) found joined the two distinct exemptions of the first and second subparagraphs of art. 11.1; this record states the first subparagraph (government data infrastructure). Quotations re-checked against the archived Justel text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-37918b28-150f-45ba-89e1-b637527bc4bf",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: art. 11.1, first subparagraph (government data infrastructure)."
+    }
+  ],
+  "review": null
+}

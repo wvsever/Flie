@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-d491b912-9082-4c32-a582-e86456ffb3f9",
+  "kind": "exception",
+  "title": "Permit-free acts decree art. 2.1, 15°, with art. 2.2 (Justel text updated to 26 November 2026): at mainly permitted or deemed-permitted dwellings no environmental permit for urban-development acts is needed to place electric charging points, provided no permit-bound change of function is made and the number of dwelling units stays unchanged; the 30 m radius list of art. 2.2, 1°, does not name item 15°",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+      "passageId": "p-198352833445d4dccfdc8429",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "15° de plaatsing van elektrische laadpalen;"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+      "passageId": "p-db62df27f549c3d1595f9a97",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is niet nodig voor de volgende handelingen [6 in, aan en bij hoofdzakelijk vergunde of vergund geachte woningen]6 :"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+      "passageId": "p-2c42d51a7592efffe0efb834",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[4 8° tot en met 9°]4, [5 11° tot en met 14°]5 en 16°, worden volledig uitgevoerd binnen een straal van 30 meter van [4 de betrokken hoofdzakelijk]4 vergunde of vergund geachte residentiële woning of bedrijfswoning;]3"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+      "passageId": "p-2c42d51a7592efffe0efb834",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2° er wordt geen vergunningsplichtige functiewijziging doorgevoerd;\n3° het aantal woongelegenheden blijft ongewijzigd;"
+    }
+  ],
+  "actor": {
+    "text": "Owner of a mainly permitted or deemed-permitted dwelling and the electrical installer placing a charging point there.",
+    "evidenceIds": [
+      "e2"
+    ]
+  },
+  "action": {
+    "text": "May place electric charging points without an environmental permit for urban-development acts, within the conditions.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "No permit-bound change of function is made and the number of dwelling units stays unchanged (art. 2.2, 2° and 3°).",
+      "evidenceIds": [
+        "e4"
+      ]
+    },
+    {
+      "text": "The 30 m radius condition of art. 2.2, 1°, lists items 1° to 5°, 8° to 9°, 11° to 14° and 16°, not 15°.",
+      "evidenceIds": [
+        "e3"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Justel consolidation of the Flemish Government decree of 16 July 2010 on urban-development acts for which no environmental permit is needed (vrijstellingsbesluit, SHA-256 6a35a78a…); its header states text updates up to 26 November 2026. The passages carry no version dates. Whether the quoted text is the one in force on 23 December 2026 was not verified.",
+    "Electrical safety and grid-connection rules for charging points (AREI/RGIE, VLAREM II chapter 6.13) are separate and were not assessed here.",
+    "The general limits of arts. 1.2 to 1.6 apply to every exemption in this decree (other legislation such as heritage and archaeology, conflicting permit conditions, plans and recent subdivision permits, acts needing an EIA, appropriate assessment or mobility study, watercourse strips); see the companion proposition on those articles.",
+    "For Flie: whether a job is permit-free depends on facts Flie cannot verify (zoning, whether the building is mainly permitted or deemed permitted, heritage status, distances, plans). Flie may at most record the company's own assessment for a site as unvalidated office data; it must not decide that no permit is needed.",
+    "LR5 improvement 2026-12-23: split from the compound record lk-35b1e930-5f1d-48d5-9bd7-472391689055, which a GPT-6.2 initial review (gpt62-lr7c-20261220-1724-6f9c) and a blind Opus initial review (claude-w25-rev-b) found joined three independently amendable exemptions of art. 2.1 with different conditions; this record states item 15° (electric charging points). Quotations re-checked against the archived Justel text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-35b1e930-5f1d-48d5-9bd7-472391689055",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: art. 2.1, 15° (electric charging points)."
+    }
+  ],
+  "review": null
+}
