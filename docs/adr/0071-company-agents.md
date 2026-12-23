@@ -1,0 +1,123 @@
+# ADR 0071 — The company's own agent proposes, a person decides
+
+Status: proposed on 23 December 2026, not built. It adds a way to sign in and lets software outside Flie read company records, so it waits for the project owner ([D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6)); item 193 of the [owner's checklist](../owner-decisions.md). Nothing here is legal advice.
+
+## Context
+
+On 23 December 2026 the owner described the direction: Flie lowers the administrative burden of construction companies, and a company uses its own AI agent to fill in Flie. The agent, its provider and its cost are the company's. Flie contains no AI model and calls none.
+
+A company's agent already helps to install Flie ([company deployment](../company-deployment.md)). It has no supported way to use it:
+
+- The API accepts only a member's session cookie ([ADR 0004](0004-provider-neutral-sign-in.md)). An agent would have to borrow a person's session, with all of that person's rights, and the audit trail would name the person.
+- The roles are employee, supervisor and administrator. Subcontractor papers need an administrator, who can also change members, settings and invoices.
+- What the API accepts is recorded at once. There is no general step between "prepared" and "recorded".
+
+An agent reads e-mails and documents written by others. Such a text can contain instructions meant to mislead it, and an agent also makes ordinary mistakes. The design must hold when the agent is wrong or has been misled, without relying on the agent to notice.
+
+The first job is subcontractor papers ([ADR 0031](0031-subcontractor-dossier.md)): the office copies references and dates from certificates into the dossier. The fields are few, a mistake is visible beside the paper, and no rule blocks anyone because of them.
+
+## Options
+
+**How the agent signs in**
+
+| | A. A member's session | B. An agent key | C. OAuth with a remote MCP server |
+|---|---|---|---|
+| Rights | All of the member's | Only what the key allows | Only what the grant allows |
+| Audit trail | Names the member | Names the agent | Names the agent |
+| Works with | A browser the agent controls | Agents that can run a local program or send a header | Hosted assistants too |
+| Hosts | Both | Cloudflare and the [Node.js host](0022-node-host.md) | Needs an authorization server; Cloudflare's library needs Workers KV, a new binding |
+| New security surface | None, but the widest rights | One hashed secret, handled as sessions and invitations are | Client registration, consent, token issue and refresh |
+
+**Where the agent's work waits**
+
+| | D. A draft state on each record | E. One list of proposals |
+|---|---|---|
+| Change | Every table, query, export and rule must learn to skip drafts | One new table; existing records are untouched |
+| If something is forgotten | An unchecked record is counted as real | Nothing: a proposal is not a record |
+
+Recommended: **B first, C later under its own decision, and E.**
+
+## Decision
+
+### The agent's identity
+
+- **An agent is not a member.** It has its own record: a name, what it may do, who made it, when its key ends and when it was last used. It has no role, cannot sign in to the app, and never counts as an administrator.
+- **Off by default.** An administrator makes an agent under **Settings → Agents**. At most five are active. Without one, every agent route answers 401.
+- **The key** is a 256-bit random token with a recognisable prefix, shown once. D1 keeps only its SHA-256 hash. It lasts 90 days unless the administrator chooses another period, up to 365. A new key replaces the old one at once; revoking takes effect on the next request.
+- **Separate routes.** The key goes in the `Authorization` header and works only on `/api/v1/agent/…`. Staff and customer routes ignore it, and agent routes ignore every cookie, as staff and customer sessions are already kept apart ([ADR 0029](0029-customer-access.md)). There is no cross-origin access.
+- **Limits.** 60 requests a minute per agent, reads included, using the port of [ADR 0015](0015-rate-limits.md), and at most 200 proposals waiting per agent.
+
+### What an agent may do
+
+Each permission is given separately; none is on by default.
+
+| Permission | The agent reads | The agent proposes |
+|---|---|---|
+| Company papers | Subcontractors' ids and names; their current insurance and other documents: kind, name, reference and dates | A document for a subcontractor |
+| Worker papers | Ids and names of workers currently engaged or starting within 30 days, and their employer; their current documents, with the same fields and an A1's country | A document for a worker |
+
+- **Company papers alone** needs no worker data. Subcontractors' names can still be personal data, for example of a sole trader.
+- The agent never gets national numbers, contact data, notes, hours, prices, posting statuses, photos or audit events.
+- An agent sees and can withdraw its own proposals, and sees whether each was accepted or rejected.
+
+**An agent never** approves or records hours, attendance or breaks; signs; sends an invoice, quotation or message; makes or confirms a government filing; makes a payment; changes members, settings, company choices or agents; exports or erases data; marks a paper as seen; or decides what the law requires. There is no route for these, whatever the permission. Another kind of proposal needs an amendment to this ADR.
+
+### Proposals
+
+- **A proposal is not a record.** It waits in its own table. The dossier, the ready-to-start check, reminders, counts and exports of dossier records do not read it.
+- **Its content** is the fields of a new dossier document, whose it is, and a short plain text saying where the agent found it (up to 160 characters, for example "mail of 12 December, attachment 2"). Flie shows that text as the agent's words and never as a link. It takes no file, so *no copies of documents* in ADR 0031 stands.
+- **The server checks it on arrival** with the same rules as a document typed by a person. The agent chooses the id, so a repeated request is recorded once; the same id with other content is `409 mutation-reused`. Dates and references that cannot be read are left out: the agent is told to say so, never to guess.
+- **It cannot say that a person saw the paper.** `checkedOn` and `checkedBy` are refused.
+
+### The person's decision
+
+- **To review**, a page for administrators under **More**, with a count on the Overview, lists what waits. Each proposal shows the agent, the source, the proposed values, the subject's current documents of that kind and whether one looks the same.
+- The administrator opens the paper where the company keeps it, corrects the fields if needed, and **records** or **rejects** it, one at a time. There is no *accept all*. Ticking that the original was seen stays a separate act, empty at first.
+- **Recording** runs the existing "add a document" operation as that administrator, with all its checks run again, and marks the proposal in the same D1 batch. A proposal is recorded once, even if two administrators press at the same time.
+- **The audit trail** names the agent for the proposal and the administrator for the record, with the names of the fields the administrator changed and never their values. `audit_events` gets an agent column beside the member column.
+
+### How the agent connects
+
+- **The API contract** in `contracts/openapi.yaml` describes the agent routes.
+- **A small MCP program** in this repository offers the same operations as tools: list subjects, list papers, propose, list my proposals, withdraw. It runs beside the company's agent over standard input and output, takes the key from its environment and holds no rules of its own. This follows the MCP specification of 28 July 2026, which asks such programs to take credentials from the environment instead of using its OAuth flow ([authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)).
+- **A limit of this first step:** an assistant that can only connect to a web address cannot use it. That needs option C: the same specification defines OAuth for HTTP. If companies ask for it, a later ADR compares audited libraries, among them Cloudflare's MIT-licensed [workers-oauth-provider](https://github.com/cloudflare/workers-oauth-provider). Flie writes no OAuth server of its own.
+
+### Personal data
+
+- What an agent reads goes to the AI provider the company chose. **Settings → Agents** says so before a key is made, names the fields each permission shares, and asks for confirmation. The [deployment guide](../company-deployment.md) already asks for a written contract with an agent service that gets production data; the company decides with its adviser what else it needs.
+- Whether and how the AI Act applies to this use is not analysed ([REG-e969177c-6815-4727-8dd5-6e1d6b6f2274](../regulations-details.md#reg-e969177c-6815-4727-8dd5-6e1d6b6f2274)).
+- **Retention.** A proposal's fields and source text are deleted when it is decided or withdrawn, or after 30 days without a decision. The id, agent, kind, outcome and dates stay as long as audit events do.
+- A worker's waiting proposals are in their data export and are deleted when the worker is erased. The [personal data inventory](../privacy-inventory.md) lists both tables.
+- The hosted demo makes no keys. It may show invented proposals.
+
+## Threats and answers
+
+| Threat | Answer | What remains |
+|---|---|---|
+| A document tells the agent to act against the company | It can only propose; a person records | A false proposal that a tired person accepts |
+| A misled agent sends what it read elsewhere | Few fields, separate permissions, worker data off by default | Flie cannot control the agent's other tools |
+| A key leaks | Hash only, expiry, revocation, last use shown, narrow rights | Its reads until it is revoked |
+| An agent floods the list | Request limit and 200 waiting proposals | Time spent rejecting or revoking |
+| People stop checking | One at a time, current papers beside it, *seen* never pre-ticked | Habit; the pilot measures it |
+| Text from an agent attacks the page | Shown as plain text, never as HTML or a link | None known |
+
+## Consequences
+
+- One migration: agents, proposals and the audit column. New are a review page, a settings page, the agent routes and the MCP program with one dependency, an MCP library whose licence is checked first.
+- The first download has almost no room left under its 300 kB limit. Both pages load lazily; the menu entry must fit or something else must shrink.
+- ADR 0031 gets an amendment: an administrator still records every document, but the values may come from an agent's proposal.
+- Other jobs, such as expense receipts, purchase invoices, permits and quotations, can use the same list later, each with its own permission and amendment. None is promised here.
+- Companies without an agent notice nothing. No page needs one.
+
+## Delivery and acceptance
+
+1. **Identity and routes.** Tests: a missing, expired, revoked or replaced key gets 401; a key is refused on every staff and customer route, and a session on every agent route, checked over the whole route list so that a new route is covered; each permission shows only its listed fields; limits hold.
+2. **Proposals and review.** Tests: a waiting proposal changes nothing on the dossier, ready-to-start check or Overview counts except its own; a replay is recorded once; two administrators record once; supervisors, workers and customers are refused; erasure, export and expiry; HTML in a source text stays text; the three languages and the accessibility gate.
+3. **The MCP program and a guide** for the company's agent. A synthetic set of invented certificates includes unreadable dates, a name matching two workers, and a paper with hidden instructions. The company's agent varies, so this set shows how to try one and proves nothing about others.
+4. **A pilot** with a real company, only after separate approval. It measures minutes per paper with and without the agent, the share of proposals corrected or rejected, and wrong records found afterwards. If it does not save time, the second job is not built.
+
+## What the owner decides
+
+1. **The principle:** an agent only proposes, and a person records each item. *Recommended: yes.*
+2. **Worker papers in the first version,** as a separate permission that is off by default. *Recommended: yes; the alternative is company papers only, which shares less personal data but leaves out Limosa and A1.*
+3. **Local MCP program first,** with web-only assistants waiting for a later decision. *Recommended: yes; the alternative is OAuth from the start, which reaches more assistants but is a larger security change.*
