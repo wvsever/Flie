@@ -34,3 +34,4 @@
 | [EV-eb51871d-53ad-4836-9237-c3f576ec5c75](test-and-release-evidence-details.md#ev-eb51871d-53ad-4836-9237-c3f576ec5c75) | Obligation inventory and coverage matrix (BC32) |
 | [EV-a390a359-9d61-44df-b924-cc607b22c636](test-and-release-evidence-details.md#ev-a390a359-9d61-44df-b924-cc607b22c636) | Company agents: identity, key and separate routes (ADR 0071, step 1) |
 | [EV-c7ce06f1-a245-4b79-86e2-675a239d392f](test-and-release-evidence-details.md#ev-c7ce06f1-a245-4b79-86e2-675a239d392f) | Company agents: proposals and their review (ADR 0071, step 2) |
+| [EV-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58](test-and-release-evidence-details.md#ev-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58) | Company agents: the connector, its guide and test papers (ADR 0071, step 3) |
