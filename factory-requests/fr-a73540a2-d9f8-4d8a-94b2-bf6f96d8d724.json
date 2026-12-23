@@ -1,0 +1,552 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-a73540a2-d9f8-4d8a-94b2-bf6f96d8d724",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 828,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-f7dd546be9bd8cf63aa70de7",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "startedAt": "2026-12-23T11:52:53Z",
+      "completedAt": "2026-12-23T11:58:26Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-heritage-decree-2013",
+          "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+        }
+      ],
+      "assigned": [
+        "lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3",
+        "lk-9a679cc0-65bd-4581-98f5-96e2351f7695",
+        "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+        "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e",
+        "lk-d00297ce-8b00-49bd-b636-0989a40a2161",
+        "lk-f25f2a8b-9b57-4754-989c-35c95b09a9ad"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3",
+          "inputSha256": "742bda1e485521e649afee296eff90d20655e89c480051bf5a3fd8540f340d58",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/5",
+              "explanation": "The temporal account overlaps the timing entries of lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2 (art. 2.1) and lk-fb7f3634-2929-4dc1-a733-20ca35877d34 (arts. 3.1 and 3.2), which also state that the architect condition was added by the decree of 10 July 2026; this record is the dedicated amendment/transition record, so it is not a true duplicate, but the relationship is only named in a limitation.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally add explicit relationship edges to the two current-text records."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c3f15c4b9fc86725c1d9fe40",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-241d78e420519f38a6642a94",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c31a0b43a5a54e9b870430c0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5bdd3ceba6c2aa7471c5fa5c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-96fa612104af220317177dd4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f00e2a788c2e6ac134a12140",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6ec7e2272857d66f9ddc5c96",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d54638ea71939790ebb0e894",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f1ceaf5104b91dd7644a623a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-71edb344e542537ab763445b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-da2dda6a8509d14dfed9e7f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9385cba007452095d9522776",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0642fcdaf89b6abda839df3c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e07906a3f54ffa68effa23da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fdaea196e15016d3124e004a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9577bc8fee6fbbd1487ca55a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a0260a992b8ec440126864a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2cace99cd11983f6afba920a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4855c3f73881fb555dd4389d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e692e8f95ca8cde8928c88f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7dc524ad72e237ef25b30b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be6b9043b17948e01a76cc64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-87223fdbb060612463d5769a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8ad178910dd10b6d4d08324b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bdb6328e58f4f655ae2c666b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e5b9988c96211d03e3368f6b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publications (only Codex Vlaanderen consolidations archived) were not read.",
+            "Council of State advice 79.481/1 and the report to the government on the decree of 10 July 2026 are not archived.",
+            "Default commencement rule for Flemish Government decrees (tenth day after publication) is not archived; 5 September 2026 rests on the Codex Vlaanderen dating.",
+            "Council of State annulment proceedings G/A 249.568 and G/A 249.573 (outcome unknown; only the Codex publisher note was read)."
+          ],
+          "attestation": {
+            "propositionSha256": "742bda1e485521e649afee296eff90d20655e89c480051bf5a3fd8540f340d58",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Fa\u00e7ade, roof and interior renovation works at permitted buildings in Flanders are core construction-company work, and the architect condition decides whether the permit exemption applies.",
+            "blind": false
+          },
+          "notes": "Verified against Codex texts at base commit: decree of 6 February 2026 arts. 2, 4 and 27 (in force 1 March 2026, points 2\u00b0 and 4\u00b0 without architect sentence); decree of 10 July 2026 arts. 14, 15 (Codex start 5 September 2026) and art. 19 (retroactivity only for arts. 1, 11, 12, 13 and 16, 2\u00b0); consolidated arts. 2.1 and 3.1 (versions 1549449 and 1549452 from 5 September 2026, no future version); 1939 Act art. 4 read in full including the governor derogation and the royal-decree power; the annulment-action statement is correctly attributed to the Codex publisher note. Not blind: listed in knownReviewExposure; the law was verified independently."
+        },
+        {
+          "propositionId": "lk-9a679cc0-65bd-4581-98f5-96e2351f7695",
+          "inputSha256": "696d31b4de4bd2a95b0948d4d8e3f67678a649fdda91d545c7f629bc9d61518d",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The record says the text does not say who delivers the acknowledged archaeology note and that the applicant's role is only a consequence, and its limitations point only to a future version of Immovable Heritage Decree art. 5.4.4 (lk-f82ea037). But the version of art. 5.4.4 in force now (Codex version 1349469, from 1 April 2019, passage p-807c5b5f940d34543805490c), third paragraph, states the same limit on deciding (citing arts. 32, \u00a7\u00a7 1-3, 46, \u00a7 1, and 66, \u00a7\u00a7 1, 2, 2/1 and 3 of the Environmental Permit Decree) and names the applicant: 'als de aktename van de gemelde archeologienota bezorgd is door de vergunningsaanvrager voorafgaand aan het verlenen van de vergunning'. The linked binding instrument therefore does say who delivers the acknowledgement and requires delivery before the permit is granted; the record's actor/action reading and its limitation are materially incomplete for the applicant (typically the construction client or the company).",
+              "resolution": "OPEN",
+              "missingSource": "flemish-heritage-decree-2013 art. 5.4.4, third paragraph, version 1349469 (from 2019-04-01) not cited",
+              "proposedCorrection": "Cite Heritage Decree art. 5.4.4, third paragraph (version from 1 April 2019), as the parallel binding rule; state that under it the acknowledgement of the notified archaeology note is delivered by the permit applicant before the permit is granted; remove the claim that the texts do not say who delivers it (limit that remark to the wording of arts. 32, 46 and 66), and correct the limitation that refers only to the future version of art. 5.4.4.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9856e452169670efc4733eea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72c994614513dcb9b281b3f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-76e4c6d4c5ae51654ebc23b9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8c9c0d4eed013ddfb5ec081b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a77a479231826045aa2c6cc5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a3e48f4ba13b6778a0ebb9ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6c370962acb60aab9b1f43be",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5fa12f6fa730a830228e15f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9d6194507b1bd2ca50552488",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f0046b67956f7b92789e26e3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1dd1060a16d434ee26a4d8d2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0c200269f70319e1d1e85938",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d1588154ee4060d3068365af",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3188a82876cc4636881d9417",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9274dbbcf961708418b994e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ed72058c13c007c47c4b1c8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2390d1505751b65120a93aa3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fa6f21db0e855a01bb7fcdb2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0f77dcbe07519063462cf1d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-807c5b5f940d34543805490c",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Heritage Decree art. 5.4.4, version 1349469 from 2019-04-01: third paragraph names the applicant as the one who delivers the acknowledgement before the permit is granted"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publications (only Codex Vlaanderen consolidations archived) were not read."
+          ],
+          "attestation": {
+            "propositionSha256": "696d31b4de4bd2a95b0948d4d8e3f67678a649fdda91d545c7f629bc9d61518d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction projects in Flanders covered by Heritage Decree arts. 5.4.1 and 5.4.2 cannot obtain a permit until the acknowledged archaeology note is delivered, which affects project start planning.",
+            "blind": false
+          },
+          "notes": "Arts. 32, \u00a7 5, 46, \u00a7 3, and 66, \u00a7 5 (versions 1495836, 1495837, 1495840) and the decision periods match the binding text; future versions 1513472/1513473/1513488/1513499 are placeholders as stated. Heritage Decree arts. 5.4.1 and 5.4.4 read. Not blind: listed in knownReviewExposure."
+        },
+        {
+          "propositionId": "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+          "inputSha256": "faa2e594a82ebc1fd9d5646747be6f7dfe8a362aeeacee322a93880d47d554b9",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/timing/2",
+              "evidenceIds": [
+                "e5"
+              ],
+              "explanation": "The record joins the extension procedure of art. 99, \u00a7 1, second to fourth subparagraphs (request by the holder, external cause, secured mail three months before expiry, limited refusal grounds, deemed approval, extension of points 3\u00b0 to 6\u00b0) with the per-phase counting rule of the fifth subparagraph. The record itself calls the latter a 'separate rule ..., not a condition of the extension'. It has a different trigger (the permit expressly mentions phases) and a different consequence (all two-, three- and five-year lapse periods of the first subparagraph are counted per phase, whether or not any extension is requested), and it is independently amendable. No other ACTIVE record states the per-phase rule (lk-90cdd325 only points to it), so it needs its own record rather than deletion.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split: keep this record for the extension of the two-year start period (second to fourth subparagraphs) and create a successor record for art. 99, \u00a7 1, fifth subparagraph (version from 20 August 2026), the per-phase counting of the lapse periods; remove the phase rule from the title and timing here and link the two records.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68dc43fc54eb7879ec94127b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6f46bbba925346795895dd90",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2cf5ce0b2338df0fb7bf02f0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publications (only Codex Vlaanderen consolidations archived) were not read."
+          ],
+          "attestation": {
+            "propositionSha256": "faa2e594a82ebc1fd9d5646747be6f7dfe8a362aeeacee322a93880d47d554b9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies and their clients rely on the start period of a building permit and its extension when planning works.",
+            "blind": false
+          },
+          "notes": "Art. 99 version 1548810 (from 20 August 2026, no future version in the archive) read in full; the extension text, refusal grounds, deemed approval and the 3\u00b0 to 6\u00b0 extension match. Not blind: listed in knownReviewExposure."
+        },
+        {
+          "propositionId": "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e",
+          "inputSha256": "7ac71cc125bd883dc731433568bd6366912dd29c6f3f2ce41278f37ce2893132",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "evidenceIds": [
+                "e3"
+              ],
+              "explanation": "Art. 14/1, fourth paragraph, is a distinct obligation: where the authority finds that documents of an application, request, notification or administrative appeal filed on paper were drafted digitally, it may ask the filer to provide them digitally and the filer complies without delay. Its trigger (an authority request after a paper filing), its actors (including the appellant, who is outside the second-paragraph list) and its consequence differ from the digital-filing duty of the second paragraph and its French-language derogation; it is independently amendable.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split the fourth paragraph (request to provide digitally drafted documents, compliance without delay) into a successor record and keep this record for the second-paragraph digital-filing list with the third-paragraph French-language derogation.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e4"
+              ],
+              "explanation": "The action and title also state as this record's own rule that all notifications are filed digitally under art. 153/1 of the Government decree of 27 November 2015, which is the main rule of lk-5af706ec-9856-4523-a1bf-4cf1ef270479. Mentioning it as a linked derogation is useful, but stating it as part of this record's action duplicates that record.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Keep art. 153/1 as a cross-referenced derogation (relationship to lk-5af706ec) and drop it from the action/title as a rule of this record.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-319ec940cf677ae41494fea4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ac10a81ee6d0f7df915f403",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-75a23442e2d54ae00cf79261",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ea88ce358a89afbddf8f88a2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b033d1d21b53676655cc739a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e66cd6e0167741ef6015116b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publications (only Codex Vlaanderen consolidations archived) were not read.",
+            "Flemish Government implementing rules on the Omgevingsloket and system outages were not read."
+          ],
+          "attestation": {
+            "propositionSha256": "7ac71cc125bd883dc731433568bd6366912dd29c6f3f2ce41278f37ce2893132",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction projects that are not exempt from an architect's cooperation must be filed digitally, which affects the company's and client's permit filings.",
+            "blind": false
+          },
+          "notes": "Art. 14/1 version 1479317 read in full (seven paragraphs; fifth paragraph is the power to change the list, matching art. 153/1's reference); future version 1513320 is a placeholder; art. 153/1 version 1406315 read. Not blind: listed in knownReviewExposure."
+        },
+        {
+          "propositionId": "lk-d00297ce-8b00-49bd-b636-0989a40a2161",
+          "inputSha256": "2a7914bf3ce09927e33b109f35dd2c50854d035be5aecb5b6ef3c8dbc1d97b90",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/timing/2",
+              "evidenceIds": [
+                "e6"
+              ],
+              "explanation": "The record joins the art. 111 decision period with the deemed acknowledgement and the art. 112 start rule. That chain is a justified composite (it fixes the moment from which a notified project may start). The analogous application of the lapse rules of arts. 99 and 101 to the acknowledgement (art. 112, second paragraph) is a separate consequence, but it is stated only as a pointer and the record says its effects were not researched.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally move the art. 112, second paragraph, lapse analogy to its own record or a relationship to the art. 99/101 records."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-91bef2037fdc781c4c7f8a9b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aaf7a43a8c67347255d1795a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6013a581d810fb30d3308212",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-46771a9dc3f2b05ce4723aa3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-486431e605800772d58b67e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-61b929ef99b3b85b3066adb3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2fee2248ac7d0e19526ef05a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publications (only Codex Vlaanderen consolidations archived) were not read.",
+            "DABM art. 5.4.3, \u00a7 3, and VCRO arts. 4.2.2 and 4.2.4 (the notification-duty and prohibition criteria named in art. 111) were not read for this review."
+          ],
+          "attestation": {
+            "propositionSha256": "2a7914bf3ce09927e33b109f35dd2c50854d035be5aecb5b6ef3c8dbc1d97b90",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Notifiable urban-development acts are common small construction works in Flanders, and the notifier may start only after acknowledgement or the deemed acknowledgement.",
+            "blind": false
+          },
+          "notes": "Arts. 107, 110, 111, 112 and 113 read (current versions 1376587, 1254650, 1376588, 1376589, 1254653) with the placeholder future versions of arts. 110 and 111 (1513573, 1513574); periods, counting start, deemed acknowledgement, art. 110 derogation and art. 112 wording match. Not blind: listed in knownReviewExposure."
+        },
+        {
+          "propositionId": "lk-f25f2a8b-9b57-4754-989c-35c95b09a9ad",
+          "inputSha256": "fc9a4c32c0060ba1d8fe84586062ae6aeacc08bbf7ab4183c845153f5312e361",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-988dc4c72408495f3856d134",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e94f33cee78e11eff55837ee",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-09737c60d8985ff9d9cdce5a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b61ad2b39abea164f53e6f87",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-07e8b00b06f43ccf494c63df",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d23a5c972c481915d0e78b4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publications (only Codex Vlaanderen consolidations archived) were not read."
+          ],
+          "attestation": {
+            "propositionSha256": "fc9a4c32c0060ba1d8fe84586062ae6aeacc08bbf7ab4183c845153f5312e361",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company may not execute a contested building permit while an organised administrative appeal suspends it.",
+            "blind": false
+          },
+          "notes": "Art. 55 version 1254580 and art. 69 version 1254595 read; future versions 1513497 and 1513514 are placeholders as stated; suspension, its end and the three non-suspensive cases match. Not blind: listed in knownReviewExposure."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 33.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.8
+        }
+      ]
+    }
+  },
+  "baseCommit": "3e1cdcc14b2ea566a6dc81f6a6a054b3481ae2dd",
+  "createdAt": "2026-12-23T11:58:44Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
