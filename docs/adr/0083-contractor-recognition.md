@@ -40,3 +40,15 @@ Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decision
 - **On the Overview,** administrators see a provisional recognition whose extension must be asked soon, from a month before the last day to ask (art. 14, § 6), and one that has ended. Nothing is e-mailed.
 
 Still not built: the cap on works run at the same time, temporary partnerships, equivalence without a recognition, and a reminder by e-mail.
+
+## Amendment, 23 December 2026: works at the same time
+
+Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Worked out in the browser from what administrators already see; no migration and nothing stored.
+
+- **The limit.** Art. 3, § 3 of the royal decree of 26 September 1991 sets, per class, the most works without VAT one contractor may carry out at the same time when a contract is awarded: public and private, in Belgium and abroad. The page uses the amounts from 1 June 2024 and the class held for the contract's category.
+- **The sum** adds the recorded contract values of the company's active projects and says how many it counted and how many have no value. Above the limit it says so; it does not block.
+- **A rough sum, and the page says it.** Flie does not know how much of each project is still to be carried out, works outside Flie, or the company's share in a temporary partnership. An active project can also be one that is not yet awarded.
+- **Not shown** without a class for the category, for a contract ordered before 1 June 2024, or below the recognition threshold.
+- **The exemption** an authority can ask for when the limit is exceeded (the decree's derogation procedure) is not explained on the page.
+
+Still not built: temporary partnerships, equivalence without a recognition, and a reminder by e-mail.

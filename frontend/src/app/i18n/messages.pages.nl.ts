@@ -1587,6 +1587,12 @@ export const pagesNl: PageMessages = {
   'publicChain.noSubcontractors': 'Geen onderaannemers in de keten van bedrijven van dit project.',
   'publicChain.source':
     'Wet van 20 maart 1991, art. 3; koninklijk besluit van 26 september 1991, art. 2 tot 5; koninklijk besluit van 14 januari 2013, art. 12/1, 12/3 en 78/1. De beperking van de niveaus geldt voor opdrachten in een fraudegevoelige sector die een aanbestedende overheid plaatst. Leveranciers zonder plaatsing, controle-instellingen en uitzendkantoren tellen daar niet als onderaannemer. Geen specialist heeft dit nagekeken.',
+  'publicChain.together':
+    'Werken tegelijk: klasse {held} laat {max} zonder btw toe. De vastgelegde contractwaarden van uw actieve projecten zijn samen {total} ({count} geteld).',
+  'publicChain.together.withoutValue': 'Actieve projecten zonder vastgelegde waarde: {count}.',
+  'publicChain.together.over': 'Dat is boven de grens.',
+  'publicChain.together.note':
+    'De grens geldt voor al uw werken in uitvoering bij de gunning, openbare en private, ook in het buitenland. Flie weet niet hoe ver elk project staat, dus dit is een ruwe som (koninklijk besluit van 26 september 1991, art. 3, § 3).',
   'publicChain.tooDeep':
     'Dieper dan {max} niveaus. Eén extra niveau kan met voorafgaand schriftelijk akkoord van de overheid, of na onvoorzienbare omstandigheden die binnen dertig dagen schriftelijk gemeld zijn.',
   'publicChain.siteTitle': 'Onderaannemers op deze opdracht',

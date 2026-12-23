@@ -7,6 +7,7 @@ import {
   maxLevels,
   renewBy,
   renewSoon,
+  simultaneousWorks,
   subcontractors,
   type CompanyRecognition,
 } from './recognition-rules';
@@ -138,4 +139,22 @@ it('counts levels under the main contractor, three for a category and two for a 
   ]);
   expect(maxLevels('D')).toBe(3);
   expect(maxLevels('D13')).toBe(2);
+});
+
+it('adds up the active projects against the limit of the class (art. 3, § 3)', () => {
+  const project = (contractValueExclVatCents: number | null, state = 'active') => ({
+    state,
+    contractValueExclVatCents,
+  });
+  const projects = [project(81_900_000), project(null), project(900_000_000, 'archived')];
+  expect(simultaneousWorks(1, projects)).toEqual({
+    maxCents: 81_900_000,
+    totalCents: 81_900_000,
+    counted: 1,
+    withoutValue: 1,
+    over: false,
+  });
+  expect(simultaneousWorks(1, [...projects, project(1)])?.over).toBe(true);
+  expect(simultaneousWorks(8, projects)?.maxCents).toBe(31_200_000_000);
+  expect(simultaneousWorks(9, projects)).toBeNull();
 });

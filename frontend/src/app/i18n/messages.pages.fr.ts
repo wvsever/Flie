@@ -1605,6 +1605,12 @@ export const pagesFr: PageMessages = {
   'publicChain.noSubcontractors': 'Aucun sous-traitant dans la chaîne d’entreprises de ce projet.',
   'publicChain.source':
     'Loi du 20 mars 1991, art. 3 ; arrêté royal du 26 septembre 1991, art. 2 à 5 ; arrêté royal du 14 janvier 2013, art. 12/1, 12/3 et 78/1. La limite des niveaux vaut pour les marchés dans un secteur sensible à la fraude passés par un pouvoir adjudicateur. Les fournisseurs sans installation, les organismes de contrôle et les agences d’intérim n’y comptent pas comme sous-traitants. Aucun spécialiste ne l’a vérifié.',
+  'publicChain.together':
+    'Travaux simultanés : la classe {held} permet {max} hors TVA. Les valeurs de contrat enregistrées de vos projets actifs totalisent {total} ({count} comptés).',
+  'publicChain.together.withoutValue': 'Projets actifs sans valeur enregistrée : {count}.',
+  'publicChain.together.over': 'C’est au-dessus de la limite.',
+  'publicChain.together.note':
+    'La limite couvre tous vos travaux en cours lors de l’attribution du marché, publics et privés, aussi à l’étranger. Flie ne sait pas où en est chaque projet : c’est donc une somme approximative (arrêté royal du 26 septembre 1991, art. 3, § 3).',
   'publicChain.tooDeep':
     'Plus de {max} niveaux. Un niveau de plus est possible avec l’accord écrit préalable de l’autorité, ou après des circonstances imprévisibles signalées par écrit dans les trente jours.',
   'publicChain.siteTitle': 'Sous-traitants de ce marché',
