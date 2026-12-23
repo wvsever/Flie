@@ -20,6 +20,7 @@ interface Entry {
   paidOn: string;
   amountCents: number;
   invoiceReference: string | null;
+  withheld: { rszCents: number; taxCents: number; rsvzCents: number } | null;
   check: { id: string; outcome: string } | null;
   recordedByName: string;
 }
@@ -215,6 +216,17 @@ describe('recording payments', () => {
     expect((await post({ corrects: { paymentId: crypto.randomUUID(), revision: 1 } })).status).toBe(
       404,
     );
+  });
+
+  it('keeps the amounts withheld with each revision, and none for a payment not made', async () => {
+    const withheld = { rszCents: 137_550, taxCents: 58_950, rsvzCents: 0 };
+    const first = await recorded(await post({ withheld }));
+    expect(first.withheld).toEqual(withheld);
+    const corrects = { paymentId: first.id, revision: 1 };
+    expect((await post({ amountCents: 0, withheld, corrects })).status).toBe(422);
+    const undone = await recorded(await post({ amountCents: 0, corrects }));
+    expect(undone.withheld).toBeNull();
+    expect((await list(ROOFER)).entries.map((entry) => entry.withheld)).toEqual([null, withheld]);
   });
 
   it('lets only one of two corrections sent together through', async () => {

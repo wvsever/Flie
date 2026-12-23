@@ -28,6 +28,7 @@ export async function resetDatabase(): Promise<void> {
   await env.DB.batch(
     [
       'agent_proposals',
+      'supplier_invoices',
       'audit_events',
       'agents',
       'snag_links',
@@ -97,6 +98,8 @@ export async function resetDatabase(): Promise<void> {
       'schedule_revisions',
       'calendar_entries',
       'working_time_arrangements',
+      'wage_categories',
+      'travel_days',
       'joint_committees',
       'work_rules_hours',
       'absences',
@@ -121,6 +124,11 @@ export async function resetDatabase(): Promise<void> {
       'worksites',
       'low_emission_zones',
       'project_chain_parties',
+      'project_certificates',
+      'public_claims',
+      'public_contracts',
+      'company_recognitions',
+      'prevention_documents',
       'dossier_documents',
       'agency_invoice_lines',
       'invoice_lines',

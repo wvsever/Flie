@@ -72,6 +72,16 @@ export interface CompanyChoiceValues {
   readonly economicNoticeCount: EconomicNoticeCount | null;
   /** On whose advice the count was chosen, where given. */
   readonly economicNoticeAdvice: ChoiceAdvice | null;
+  /** Whether the site diary offers the cold and heat tick list (BC37, ADR 0051 amendment). */
+  readonly diaryTemperature: boolean;
+  /**
+   * Whether the daily travel page adds up each worker's kilometres of a year towards the PC 124
+   * mobility day (ADR 0077 amendment); off by default.
+   */
+  readonly mobilityCount: boolean;
+  /** Regional rules shown on a site's page, each its own choice (BC39, ADR 0093). */
+  readonly regionalDust: boolean;
+  readonly regionalDewatering: boolean;
 }
 
 /** The six worker-screen choices, in page order; one card on the page holds them. */
@@ -115,7 +125,10 @@ export type ChoiceCard =
   | 'invoiceArchive'
   | 'workerInvoiceFields'
   | 'workerScreens'
-  | 'economicNotice';
+  | 'economicNotice'
+  | 'diaryTemperature'
+  | 'mobilityCount'
+  | 'regionalRules';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -125,6 +138,9 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'workerInvoiceFields',
   'workerScreens',
   'economicNotice',
+  'diaryTemperature',
+  'mobilityCount',
+  'regionalRules',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -156,6 +172,11 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerSignature: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
+  diaryTemperature: false,
+  mobilityCount: false,
+  // Shown since ADR 0075, before the choice existed; a further rule starts off.
+  regionalDust: true,
+  regionalDewatering: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -169,6 +190,9 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     workerInvoiceFields: null,
     workerScreens: null,
     economicNotice: null,
+    diaryTemperature: null,
+    mobilityCount: null,
+    regionalRules: null,
   },
   version: 0,
 };
@@ -177,7 +201,7 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `paymentYears`, `workerInvoiceFields`, a worker-screen choice or the economic-unemployment count,
+ * `paymentYears`, `workerInvoiceFields`, `diaryTemperature`, `mobilityCount`, a regional rule, a worker-screen choice or the notice count,
  * from a page saved before that choice existed, keeps the current value; null clears the count to
  * unknown.
  */
@@ -230,6 +254,14 @@ export function readChoiceValues(
     'economicNoticeAdvice' in body ? body['economicNoticeAdvice'] : current.economicNoticeAdvice;
   if (advice !== null && !(CHOICE_ADVICES as readonly unknown[]).includes(advice))
     return { ok: false, field: 'economicNoticeAdvice' };
+  const temperature = body['diaryTemperature'] ?? current.diaryTemperature;
+  if (typeof temperature !== 'boolean') return { ok: false, field: 'diaryTemperature' };
+  const mobility = body['mobilityCount'] ?? current.mobilityCount;
+  if (typeof mobility !== 'boolean') return { ok: false, field: 'mobilityCount' };
+  const dust = body['regionalDust'] ?? current.regionalDust;
+  if (typeof dust !== 'boolean') return { ok: false, field: 'regionalDust' };
+  const dewatering = body['regionalDewatering'] ?? current.regionalDewatering;
+  if (typeof dewatering !== 'boolean') return { ok: false, field: 'regionalDewatering' };
   return {
     ok: true,
     values: {
@@ -244,6 +276,10 @@ export function readChoiceValues(
       economicNoticeCount: count as EconomicNoticeCount | null,
       // An adviser without a count says nothing: unknown stays without one.
       economicNoticeAdvice: count === null ? null : (advice as ChoiceAdvice | null),
+      diaryTemperature: temperature,
+      mobilityCount: mobility,
+      regionalDust: dust,
+      regionalDewatering: dewatering,
     },
   };
 }
@@ -272,6 +308,13 @@ export function changedCards(
     before.economicNoticeAdvice !== after.economicNoticeAdvice
   )
     changed.push('economicNotice');
+  if (before.diaryTemperature !== after.diaryTemperature) changed.push('diaryTemperature');
+  if (before.mobilityCount !== after.mobilityCount) changed.push('mobilityCount');
+  if (
+    before.regionalDust !== after.regionalDust ||
+    before.regionalDewatering !== after.regionalDewatering
+  )
+    changed.push('regionalRules');
   return changed;
 }
 
@@ -332,4 +375,19 @@ export function issuedInvoiceArchiveUntilSql(
   years = String(INVOICE_ARCHIVE_YEARS),
 ): string {
   return `printf('%04d-12-31', CAST(${year} AS INTEGER) + ${years})`;
+}
+
+/** The regional site rules Flie holds; each is shown only where its region and its choice allow. */
+export type RegionalRule = 'dust' | 'dewatering';
+
+/** The rules a site's page shows; none while the site's region is not recorded. */
+export function regionalRulesFor(
+  region: string | null,
+  choices: Pick<CompanyChoiceValues, 'regionalDust' | 'regionalDewatering'>,
+): readonly RegionalRule[] {
+  if (region !== 'flanders') return [];
+  const rules: RegionalRule[] = [];
+  if (choices.regionalDust) rules.push('dust');
+  if (choices.regionalDewatering) rules.push('dewatering');
+  return rules;
 }

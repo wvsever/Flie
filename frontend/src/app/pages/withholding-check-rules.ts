@@ -5,7 +5,7 @@
  * a fresh check is a record of what a person read, not a clearance.
  */
 
-/** The official service a person consults; Flie fetches nothing from it. */
+/** The official service's page, where a person consults it. */
 export const WITHHOLDING_SERVICE =
   'https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm';
 
@@ -42,7 +42,11 @@ export interface WithholdingListing {
   readonly projects: readonly CheckProject[];
   readonly staleAfterDays: number;
   readonly settingsVersion: number;
+  /** Whether this installation can ask RSZ's service itself (ADR 0081); null when it is off. */
+  readonly service?: RetainmentMode | null;
 }
+
+export type RetainmentMode = 'mock' | 'simulation' | 'production';
 
 export interface CheckProject {
   readonly id: string;

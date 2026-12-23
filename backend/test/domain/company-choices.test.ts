@@ -31,7 +31,23 @@ describe('company choices', () => {
       // No legal instrument defines the notice's working days: unknown until the company chooses.
       economicNoticeCount: null,
       economicNoticeAdvice: null,
+      diaryTemperature: false,
+      mobilityCount: false,
+      regionalDust: true,
+      regionalDewatering: false,
     });
+  });
+
+  it('keeps the current diary tick list when a body leaves the choice out', () => {
+    const on = { ...DEFAULT_CHOICES, diaryTemperature: true };
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['diaryTemperature'];
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    expect(readChoiceValues({ ...older, diaryTemperature: 1 })).toEqual({
+      ok: false,
+      field: 'diaryTemperature',
+    });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['diaryTemperature']);
   });
 
   it('keeps the current worker-screen choices when a body leaves them out, as one card', () => {

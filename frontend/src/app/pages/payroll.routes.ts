@@ -10,4 +10,14 @@ export default [
     path: 'agency-invoices',
     loadComponent: () => import('./agency-invoices').then((m) => m.AgencyInvoices),
   },
+  // Each worker's wage category, from a date (BC35, ADR 0077).
+  {
+    path: 'wage-categories',
+    loadComponent: () => import('./wage-categories').then((m) => m.WageCategories),
+  },
+  // Each worker's daily travel (BC35, ADR 0077 amendment).
+  {
+    path: 'travel-days',
+    loadComponent: () => import('./travel-days').then((m) => m.TravelDays),
+  },
 ] satisfies Routes;

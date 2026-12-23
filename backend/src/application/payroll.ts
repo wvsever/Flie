@@ -16,16 +16,19 @@ import {
 } from '../domain/payroll';
 import { hasPermission } from '../domain/roles';
 import { addDays, isWeekStart } from '../domain/timesheets';
+import type { WageCategory } from '../domain/wage-categories';
 import type { Actor } from './identity-ports';
 import type { PayrollMapping, PayrollStore } from './payroll-ports';
 import type { DayOff } from './planning';
 import type { PlanningStore } from './planning-ports';
 import { fail, ok, type Result } from './result';
 import { listTimesheets, type TimesheetDeps } from './timesheets';
+import type { WageCategoryStore } from './wage-categories';
 
 export interface PayrollDeps extends TimesheetDeps {
   readonly payroll: PayrollStore;
   readonly planning: Pick<PlanningStore, 'calendarBetween'>;
+  readonly wageCategories: Pick<WageCategoryStore, 'between'>;
 }
 
 export interface MappingOutcome {
@@ -149,6 +152,17 @@ export interface PayrollWorker {
    * rest-day line (ADR 0024 amendment). The company's mark; Flie decides no coverage.
    */
   readonly pc124BlueCollar: boolean;
+  /**
+   * The wage categories the company recorded that count on a day of the week, oldest first (BC35,
+   * ADR 0077), as recorded now. Each counts until the next; null states none.
+   */
+  readonly wageCategories: readonly PayrollWageCategory[];
+}
+
+export interface PayrollWageCategory {
+  readonly category: WageCategory | null;
+  readonly crewLeader: boolean;
+  readonly startsOn: string;
 }
 
 export interface PayrollWeek {
@@ -193,18 +207,29 @@ export async function payrollWeek(
   }
 
   const range = { startsOn: week, endsOn: addDays(week, 6) };
-  const [rows, records, absenceDays, timeZone, engagements, employers, policy, calendar, marked] =
-    await Promise.all([
-      listTimesheets(deps, actor, week),
-      deps.timesheets.listWeek(week),
-      deps.payroll.approvedAbsenceDays(week, range.endsOn),
-      deps.companyTimeZone(),
-      deps.store.listEngagements(),
-      deps.store.listEmployers(),
-      deps.payroll.getPolicy(),
-      deps.planning.calendarBetween(week, range.endsOn),
-      deps.payroll.pc124Workers(),
-    ]);
+  const [
+    rows,
+    records,
+    absenceDays,
+    timeZone,
+    engagements,
+    employers,
+    policy,
+    calendar,
+    marked,
+    categories,
+  ] = await Promise.all([
+    listTimesheets(deps, actor, week),
+    deps.timesheets.listWeek(week),
+    deps.payroll.approvedAbsenceDays(week, range.endsOn),
+    deps.companyTimeZone(),
+    deps.store.listEngagements(),
+    deps.store.listEmployers(),
+    deps.payroll.getPolicy(),
+    deps.planning.calendarBetween(week, range.endsOn),
+    deps.payroll.pc124Workers(),
+    deps.wageCategories.between(week, range.endsOn),
+  ]);
   const pc124 = new Set(marked);
   if (!rows.ok) return rows;
   const employerOf = new Map(employers.map((employer) => [employer.id, employer]));
@@ -222,6 +247,11 @@ export async function payrollWeek(
           endsOn: engagement.endsOn,
         };
       });
+
+  const categoriesOf = (workerId: string): PayrollWageCategory[] =>
+    categories
+      .filter((value) => value.workerId === workerId)
+      .map(({ category, crewLeader, startsOn }) => ({ category, crewLeader, startsOn }));
 
   const workers = new Map<string, PayrollWorker>();
   const absent = (workerId: string): PayrollAbsenceDay[] =>
@@ -252,6 +282,7 @@ export async function payrollWeek(
       absences: absent(record.workerId),
       engagements: engaged(record.workerId),
       pc124BlueCollar: pc124.has(record.workerId),
+      wageCategories: categoriesOf(record.workerId),
     });
   }
   for (const row of rows.value) {
@@ -269,6 +300,7 @@ export async function payrollWeek(
       absences,
       engagements: engaged(row.workerId),
       pc124BlueCollar: pc124.has(row.workerId),
+      wageCategories: categoriesOf(row.workerId),
     });
   }
   // A worker with approved absence days but no engagement listed this week is still exported.
@@ -285,6 +317,7 @@ export async function payrollWeek(
       absences: absent(day.workerId),
       engagements: engaged(day.workerId),
       pc124BlueCollar: pc124.has(day.workerId),
+      wageCategories: categoriesOf(day.workerId),
     });
   }
   return ok({

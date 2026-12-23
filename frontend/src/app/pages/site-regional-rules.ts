@@ -1,0 +1,65 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { Api } from '../api/api';
+import type { Worksite } from '../api/models';
+import { SiteDewateringCard } from './site-dewatering';
+import { hasDustRules, SiteDustCard } from './site-dust';
+
+/**
+ * The regional rules the company shows on a site's page (BC39, ADR 0093). The server answers which
+ * ones it switched on. Without an answer, offline or from an older server, the page keeps what it
+ * showed before the choice existed: the dust rules.
+ */
+@Component({
+  selector: 'flie-site-regional-rules',
+  imports: [SiteDustCard, SiteDewateringCard],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @if (shown().includes('dust')) {
+      <flie-site-dust [site]="site()" />
+    }
+    @if (shown().includes('dewatering')) {
+      <flie-site-dewatering />
+    }
+  `,
+})
+export class SiteRegionalRules {
+  private readonly api = inject(Api);
+  readonly site = input.required<Worksite>();
+  /** The rules on the page now, so it can link to their cards. */
+  readonly shownRules = output<readonly string[]>();
+  private readonly siteId = computed(() => this.site().id);
+  /** Every rule built so far is Flemish, so no other site asks. */
+  private readonly asks = computed(() => hasDustRules(this.site()));
+  private readonly rules = signal<readonly string[]>([]);
+  protected readonly shown = computed(() => (this.asks() ? this.rules() : []));
+
+  constructor() {
+    effect(() => {
+      this.shownRules.emit(this.shown());
+    });
+    effect(() => {
+      if (this.asks()) void this.load(this.siteId());
+    });
+  }
+
+  private async load(siteId: string): Promise<void> {
+    let rules: readonly string[] = ['dust'];
+    try {
+      rules = (
+        await this.api.get<{ rules: readonly string[] }>(`/worksites/${siteId}/regional-rules`)
+      ).rules;
+    } catch {
+      // Advice that cannot be read is no reason for an error on the site's page.
+    }
+    if (this.siteId() === siteId) this.rules.set(rules);
+  }
+}

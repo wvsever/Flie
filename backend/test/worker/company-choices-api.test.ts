@@ -24,6 +24,10 @@ const DEFAULTS = {
   workerSignature: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
+  diaryTemperature: false,
+  mobilityCount: false,
+  regionalDust: true,
+  regionalDewatering: false,
 };
 
 let admin = '';
@@ -55,6 +59,9 @@ describe('company choices (ADR 0045)', () => {
         workerInvoiceFields: null,
         workerScreens: null,
         economicNotice: null,
+        diaryTemperature: null,
+        mobilityCount: null,
+        regionalRules: null,
       },
       version: 0,
     });
@@ -164,6 +171,10 @@ describe('company choices (ADR 0045)', () => {
         workerSignature: 0,
         economicNoticeCount: null,
         economicNoticeAdvice: null,
+        diaryTemperature: 0,
+        mobilityCount: 0,
+        regionalDust: 1,
+        regionalDewatering: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -182,6 +193,10 @@ describe('company choices (ADR 0045)', () => {
         workerSignature: 0,
         economicNoticeCount: null,
         economicNoticeAdvice: null,
+        diaryTemperature: 0,
+        mobilityCount: 0,
+        regionalDust: 1,
+        regionalDewatering: 0,
       },
     ]);
   });

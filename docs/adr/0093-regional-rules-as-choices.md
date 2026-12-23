@@ -1,0 +1,35 @@
+# ADR 0093 — Regional site rules as company choices, and groundwater in Flanders (BC39)
+
+Status: **accepted by the agent on 23 December 2026** under the owner's answer of that day that open questions become company settings ([D-4a2d0403-edbe-44a6-8e69-02d820db58e1](../decisions-details.md#d-4a2d0403-edbe-44a6-8e69-02d820db58e1), point 4). Built locally with synthetic data; nothing is deployed. It follows [ADR 0075](0075-flemish-dust-rules.md) and [D-9adaa761-e128-4acb-9d71-4ce982a5802a](../decisions-details.md#d-9adaa761-e128-4acb-9d71-4ce982a5802a): one regional rule at a time, as dated advice that blocks nothing. This is an AI reading of the saved text, not legal advice, and no specialist has validated it.
+
+## Context
+
+The owner wants the company's administrator to decide which regional rules Flie shows. The next rule of [BC39](../belgian-construction-plan.md#ticket-bc39) is the Flemish one on lowering groundwater, because its text and dates are saved and it concerns many excavations. Read in VLAREM II:
+
+- **Classification** (annex 1, rubric 53, `flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03`; the version from 26 September 2027 leaves these parts unchanged). A dewatering needed for works is not classified outside a type III protection zone when it pumps less than 1,000 m³ a day and less than 10,000 m³ a year, lowers the groundwater to at most 4 m below ground level, and lasts at most 14 days after its start (exception d). Otherwise rubric 53.2 sets class 3, 2 or 1 by the net volume, the depth and the daily volume.
+- **Conditions** (arts. 5.53.6.1.1 to 5.53.6.1.6, `flemish-vlarem-ii-1995-codex-2026-12-13`, versions from 8 April 2025). They apply to activities under rubric 53.2 only: a recognised drilling company, meter readings, monitoring wells, automatic control, the order in which pumped water is kept, used or discharged, a plan after a stop of four weeks, and sampling near plots with a pollution risk. Some have other dates for a dewatering permitted or notified before 1 July 2025.
+
+## Decision
+
+- **One card on Company choices, "Regional rules on a site's page"**, with a choice per rule (migration 0128, [ADR 0045](0045-company-choices.md)). The dust rules start **on**, because sites already showed them. Groundwater, and any later rule, starts **off**.
+- **The server says which rules a site shows** (`GET /worksites/{id}/regional-rules`): those of the site's recorded region that are switched on, for administrators and the site's supervisors. A supervisor cannot read the company choices themselves. An archived site and an unknown region show none.
+- **A card "Lowering groundwater (Flanders)"** on the site page: the four limits, the three classes, and below them the conditions with their articles.
+- **Nothing to fill in.** Flie asks for no volume or depth, classifies nothing, records nothing, files nothing and blocks nothing.
+- **When the answer cannot be read**, offline for example, a Flemish site keeps the dust rules it showed before and shows no other rule.
+- **The obligation inventory** marks the row as advice (version 4).
+
+## Consequences
+
+A further rule needs its own saved text, a column, a line on the card and an amendment here. It needs no separate yes from the owner, but the conditions of D-9adaa761 still hold.
+
+The site page of a Flemish site makes one more request. The text sits in lazily loaded code, so the first download does not grow.
+
+The Dutch text paraphrases the decree and the French is Flie's own translation; both need a native speaker's review.
+
+Not built: a record of the notification or permit for a dewatering, the quality norms for water returned to the ground, the discharge rubrics, and the rules of Brussels and Wallonia, which have not been read.
+
+## Alternatives considered
+
+- **One switch for all regional rules.** The owner asked for the administrator to decide on each.
+- **A calculator for the class.** Rubric 53 counts all groundwater extractions of the same site together, which Flie does not know, so its answer could be wrong in a way that costs the company a permit.
+- **Sending the choices with the site itself.** The offline copy and every site list would then carry a setting that only one card reads.

@@ -743,7 +743,9 @@ The Brussels code was not read for this entry. Proposed, not built: per site, a 
 - **Rubric 53.2:** a net pumped volume of at most 30,000 m³ is class 3 (a notification). From 30,000 to 180,000 m³ it is class 3 when the lowering stays within four metres and the volume is at most 1,000 m³ a day, and class 2 (a permit) otherwise. Above 180,000 m³ it is class 1.
 - **Conditions:** the pump may be placed only by a drilling company recognised under VLAREL, which reports the placing, and later the dismantling, by the third working day in the web application of Databank Ondergrond Vlaanderen (art. 5.53.6.1.2).
 
-Not read: Brussels and Walloon rules, the code of good practice for dewatering, and the discharge rubric in detail. Proposed, not built: a "dewatering" permit kind with the notification or permit reference and the days the pump was placed and removed, and these limits as advice; Flie records the volumes the office types and classifies nothing. Status: research candidate; Flanders read in part; no rule.
+Not read: Brussels and Walloon rules, the code of good practice for dewatering, and the discharge rubric in detail. Proposed, not built: a "dewatering" permit kind with the notification or permit reference and the days the pump was placed and removed, and these limits as advice; Flie records the volumes the office types and classifies nothing.
+
+**Built on 23 December 2026:** the limits, classes and conditions as advice on a Flemish site, switched on by the company ([ADR 0093](adr/0093-regional-rules-as-choices.md)). Read again that day in the version of rubric 53 from 3 November 2026 and arts. 5.53.6.1.1 to 5.53.6.1.6 from 8 April 2025, with other dates for a dewatering permitted or notified before 1 July 2025. No record of a permit and no compliance rule. Status: Flanders read in part; not validated.
 
 ## REG-8e5fec06-2c21-4866-a437-72607cea98c9
 

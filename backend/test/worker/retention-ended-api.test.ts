@@ -123,6 +123,21 @@ describe('retention of ended and archived records', () => {
   it('deletes a former worker with their ended engagement and assignment, and the archived site and project, in one run', async () => {
     await setEndedYears(admin, 1);
     const old = await former(addDays(cutoff(), -1));
+    // The project's certificate checklist (BC40) goes with it.
+    await env.DB.prepare(
+      "INSERT INTO project_certificates (id, project_id, kind, state, created_at) VALUES (?, ?, 'asbestos', 'not-applicable', ?)",
+    )
+      .bind(crypto.randomUUID(), old.project, on(cutoff()))
+      .run();
+    // So do its public contract and claims (BC25).
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO public_contracts (project_id, authority, guarantee_basis_points, warranty_months, processing_days, updated_at) VALUES (?, 'Town (synthetic)', 500, 12, 30, ?)",
+      ).bind(old.project, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO public_claims (id, project_id, label, amount_cents, received_on, updated_at) VALUES (?, ?, '1', 100, '2020-01-02', ?)",
+      ).bind(crypto.randomUUID(), old.project, on(cutoff())),
+    ]);
     await runMaintenance();
     expect(await exists('assignments', old.assignment)).toBe(false);
     expect(await exists('engagements', old.engagement)).toBe(false);
@@ -194,6 +209,25 @@ describe('retention of ended and archived records', () => {
     expect(await exists('workers', old.worker)).toBe(false);
     expect(await exists('worksites', old.site)).toBe(false);
     expect(await lastSweep()).toMatchObject({ ended: { workers: 1, worksites: 1 } });
+  });
+
+  it("deletes a former worker's overtime agreement and wage category with them", async () => {
+    await setEndedYears(admin, 1);
+    const old = await former(addDays(cutoff(), -1));
+    const agreement = crypto.randomUUID();
+    const category = crypto.randomUUID();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO working_time_arrangements (id, kind, worker_id, starts_on, created_at) VALUES (?, 'overtime-agreement', ?, '2020-01-06', ?)",
+      ).bind(agreement, old.worker, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO wage_categories (id, worker_id, category, starts_on, created_at) VALUES (?, ?, 'III', '2020-01-06', ?)",
+      ).bind(category, old.worker, on(cutoff())),
+    ]);
+    await runMaintenance();
+    expect(await exists('working_time_arrangements', agreement)).toBe(false);
+    expect(await exists('wage_categories', category)).toBe(false);
+    expect(await exists('workers', old.worker)).toBe(false);
   });
 
   it("deletes an archived site's declarations of works with the site", async () => {

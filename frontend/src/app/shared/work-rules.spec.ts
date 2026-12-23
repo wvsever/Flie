@@ -63,6 +63,23 @@ describe('work rules hours on the plan', () => {
     expect(notes[3]).toMatchObject({ minutes: 53.5 * 60, limitMinutes: 2700 });
   });
 
+  it('checks a shorter Friday against its own hours, and asks no more than they allow', () => {
+    const friday = {
+      ...framework,
+      hours: {
+        ...hours,
+        minDailyMinutes: 480,
+        dayWindows: [{ day: 5, windowStart: '07:00', windowEnd: '13:00' }],
+      },
+    };
+    const kinds = (endsAt: string): string[] =>
+      planWeekNotes([friday], monday, [shift('2026-12-11', '07:00', endsAt)]).map((n) => n.kind);
+    expect(kinds('13:00')).toEqual([]);
+    expect(kinds('15:00')).toEqual(['late']);
+    expect(kinds('12:00')).toEqual(['daily-min']);
+    expect(planWeekNotes([friday], monday, [shift('2026-12-10', '06:00', '15:00')])).toEqual([]);
+  });
+
   it('notes an end after the window and adds two shifts of one day together', () => {
     const notes = planWeekNotes([framework], monday, [
       shift('2026-12-07', '06:00', '11:00', 'w2'),

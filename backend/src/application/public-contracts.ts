@@ -1,0 +1,205 @@
+/**
+ * A project's public works contract and its claims (BC25, ADR 0082), for administrators. The facts
+ * are stored with a version and an audit event; no rule on the server reads them, nothing is
+ * refused because a deadline passed and nothing is sent to an authority.
+ */
+import { localDateIn } from '../domain/dates';
+import {
+  CLAIMS_PER_CONTRACT,
+  readPublicClaim,
+  readPublicContract,
+  sameClaim,
+  type PublicClaim,
+  type PublicContract,
+} from '../domain/public-contracts';
+import { hasPermission } from '../domain/roles';
+import type { Actor } from './identity-ports';
+import { fail, ok, type Result } from './result';
+import type { SiteStore } from './site-ports';
+
+export interface PublicContractStore {
+  contract(projectId: string): Promise<PublicContract | null>;
+  /** Writes `value` over the version before it (none for version 1); false when that changed. */
+  saveContract(value: PublicContract, actorId: string, at: string): Promise<boolean>;
+  /** Removes a contract without claims; false when there was none to remove. */
+  removeContract(projectId: string, actorId: string, at: string): Promise<boolean>;
+  /** The project's claims, latest first. */
+  claims(projectId: string): Promise<PublicClaim[]>;
+  claim(id: string): Promise<PublicClaim | null>;
+  /** As `saveContract`, for one claim. */
+  saveClaim(value: PublicClaim, actorId: string, at: string): Promise<boolean>;
+  removeClaim(id: string, actorId: string, at: string): Promise<boolean>;
+}
+
+export interface PublicContractDeps {
+  readonly contracts: PublicContractStore;
+  readonly store: Pick<SiteStore, 'getProject' | 'getWorksite' | 'worksiteIdsForUser'>;
+  readonly clock: { now(): string };
+  readonly companyTimeZone: () => Promise<string>;
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const asBody = (raw: unknown): Readonly<Record<string, unknown>> =>
+  typeof raw === 'object' && raw !== null && !Array.isArray(raw)
+    ? (raw as Readonly<Record<string, unknown>>)
+    : {};
+const nowOf = (deps: PublicContractDeps): string => new Date(deps.clock.now()).toISOString();
+const isVersion = (raw: unknown): raw is number =>
+  typeof raw === 'number' && Number.isSafeInteger(raw) && raw >= 0;
+
+function administrator(actor: Actor | null): Result<Actor> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  return hasPermission(actor.role, 'sites:manage') ? ok(actor) : fail({ kind: 'forbidden' });
+}
+
+/** An administrator, and a project that exists. */
+async function allowedFor(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  projectId: unknown,
+): Promise<Result<{ actorId: string; projectId: string }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  if (
+    typeof projectId !== 'string' ||
+    !UUID.test(projectId) ||
+    (await deps.store.getProject(projectId)) === null
+  )
+    return fail({ kind: 'not-found' });
+  return ok({ actorId: allowed.value.userId, projectId });
+}
+
+export async function getPublicContract(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  projectId: string,
+): Promise<Result<{ contract: PublicContract | null; claims: PublicClaim[] }>> {
+  const allowed = await allowedFor(deps, actor, projectId);
+  if (!allowed.ok) return allowed;
+  const contract = await deps.contracts.contract(projectId);
+  return ok({ contract, claims: contract === null ? [] : await deps.contracts.claims(projectId) });
+}
+
+/** What a site's supervisor may read: the days, never an amount, the reference or the guarantee. */
+export interface SitePublicContract {
+  readonly contract: Pick<
+    PublicContract,
+    'authority' | 'processingDays' | 'warrantyMonths' | 'completedOn' | 'provisionalOn' | 'finalOn'
+  > | null;
+  readonly claims: readonly Omit<PublicClaim, 'id' | 'projectId' | 'amountCents' | 'version'>[];
+}
+
+/** For administrators and the site's supervisors today; another site is "not found". */
+export async function getSitePublicContract(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<SitePublicContract>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const site = UUID.test(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
+  if (site === null) return fail({ kind: 'not-found' });
+  if (!admin) {
+    const today = localDateIn(new Date(deps.clock.now()), await deps.companyTimeZone());
+    const supervised = await deps.store.worksiteIdsForUser(actor.userId, today, 'supervisor');
+    if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
+  }
+  const contract = site.projectId === null ? null : await deps.contracts.contract(site.projectId);
+  if (contract === null) return ok({ contract: null, claims: [] });
+  const { authority, processingDays, warrantyMonths, completedOn, provisionalOn, finalOn } =
+    contract;
+  return ok({
+    contract: { authority, processingDays, warrantyMonths, completedOn, provisionalOn, finalOn },
+    claims: (await deps.contracts.claims(contract.projectId)).map(
+      ({ label, receivedOn, recordOn, invoiceOn, suspendedDays, paidOn }) => ({
+        label,
+        receivedOn,
+        recordOn,
+        invoiceOn,
+        suspendedDays,
+        paidOn,
+      }),
+    ),
+  });
+}
+
+/** Marks a project as a public contract (version 0) or changes its terms (the version read). */
+export async function savePublicContract(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  projectId: string,
+  raw: unknown,
+): Promise<Result<{ contract: PublicContract }>> {
+  const allowed = await allowedFor(deps, actor, projectId);
+  if (!allowed.ok) return allowed;
+  const body = asBody(raw);
+  if (!isVersion(body['version']))
+    return fail({ kind: 'invalid', field: 'version', reason: 'required' });
+  const read = readPublicContract(body);
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  const contract = { projectId, ...read.fields, version: body['version'] + 1 };
+  return (await deps.contracts.saveContract(contract, allowed.value.actorId, nowOf(deps)))
+    ? ok({ contract })
+    : fail({ kind: 'conflict', reason: 'stale-version' });
+}
+
+/** Undoes the marking; refused while claims are recorded, so none is lost with it. */
+export async function removePublicContract(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  projectId: string,
+): Promise<Result<{ removed: true }>> {
+  const allowed = await allowedFor(deps, actor, projectId);
+  if (!allowed.ok) return allowed;
+  if ((await deps.contracts.contract(projectId)) === null) return fail({ kind: 'not-found' });
+  return (await deps.contracts.removeContract(projectId, allowed.value.actorId, nowOf(deps)))
+    ? ok({ removed: true })
+    : fail({ kind: 'conflict', reason: 'has-claims' });
+}
+
+/** Records a claim (version 0) or changes it. The browser chooses the id; a repeat answers alike. */
+export async function savePublicClaim(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<Result<{ claim: PublicClaim }>> {
+  const body = asBody(raw);
+  const allowed = await allowedFor(deps, actor, body['projectId']);
+  if (!allowed.ok) return allowed;
+  if (!UUID.test(id)) return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
+  const { projectId, actorId } = allowed.value;
+  if (!isVersion(body['version']))
+    return fail({ kind: 'invalid', field: 'version', reason: 'required' });
+  const read = readPublicClaim(body);
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  const claim: PublicClaim = { id, projectId, ...read.fields, version: body['version'] + 1 };
+  const stored = await deps.contracts.claim(id);
+  if (stored !== null && stored.projectId !== projectId) return fail({ kind: 'not-found' });
+  if (stored?.version === claim.version && sameClaim(stored, claim)) return ok({ claim: stored });
+  if ((stored?.version ?? 0) !== body['version'])
+    return fail({ kind: 'conflict', reason: 'stale-version' });
+  if (stored === null) {
+    if ((await deps.contracts.contract(projectId)) === null)
+      return fail({ kind: 'conflict', reason: 'no-public-contract' });
+    if ((await deps.contracts.claims(projectId)).length >= CLAIMS_PER_CONTRACT)
+      return fail({ kind: 'conflict', reason: 'too-many-claims' });
+  }
+  return (await deps.contracts.saveClaim(claim, actorId, nowOf(deps)))
+    ? ok({ claim })
+    : fail({ kind: 'conflict', reason: 'stale-version' });
+}
+
+export async function removePublicClaim(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  id: string,
+): Promise<Result<{ removed: true }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  return UUID.test(id) && (await deps.contracts.removeClaim(id, allowed.value.userId, nowOf(deps)))
+    ? ok({ removed: true })
+    : fail({ kind: 'not-found' });
+}

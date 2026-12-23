@@ -118,3 +118,15 @@ Supervisors and administrators keep every card on their own Today. Migration 007
 ## Amendment: the notice count of economic unemployment (16 December 2026)
 
 Accepted by the agent on 16 December 2026 with [ADR 0064's amendment](0064-economic-unemployment-pc124.md#amendment-part-a-as-built-and-the-notice-count-16-december-2026). A seventh card asks which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment suspension in PC 124: no legal instrument defines the working day, so its default is *unknown* (not a careful reading, unlike the other cards), and the RVA's leaflet E21 (Monday to Saturday) and the Monday-to-Friday reading are offered as the company's own value ([D-047877e9-2593-41f5-8123-bc55b8264a28](../decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28), [Q-815241d0-7ca9-43fa-af7e-952bc450058d](../open-questions-details.md#q-815241d0-7ca9-43fa-af7e-952bc450058d)). The card also records, optionally, on whose advice, as a kind of adviser and never a person's name. Migration 0098 adds `economic_notice_count`, `economic_notice_advice` and the card's change stamp; the save is audited like the others, and a body without the two fields keeps the stored values. The value changes the economic-unemployment page's advice only.
+
+## Amendment: the site diary's cold and heat tick list (23 December 2026)
+
+Accepted by the agent on 23 December 2026 with [ADR 0051's amendment](0051-site-diary.md#amendment-the-cold-and-heat-tick-list-23-december-2026). One more card, off by default, decides whether the site diary offers the tick list (`diary_temperature`, migration 0119). It shapes the page only; the server refuses nothing because it is off.
+
+## Amendment: the year's kilometres (23 December 2026)
+
+Follows from the owner's answer of 23 December 2026 ([D-4a2d0403-edbe-44a6-8e69-02d820db58e1](../decisions-details.md#d-4a2d0403-edbe-44a6-8e69-02d820db58e1)) and [ADR 0077's amendment](0077-wage-categories.md#amendment-23-december-2026-the-years-kilometres). One more card, off by default, decides whether the daily travel page adds up each worker's kilometres of a year towards the PC 124 mobility day (`mobility_count`, migration 0127). Only administrators see the count, and nothing is refused because it is on or off.
+
+## Amendment: regional rules (23 December 2026)
+
+With [ADR 0093](0093-regional-rules-as-choices.md), one more card holds a choice per regional rule shown on a site's page (`regional_dust`, on by default because it was already shown; `regional_dewatering`, off; migration 0128), with one change stamp. They shape the site page only.

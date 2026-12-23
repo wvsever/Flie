@@ -628,7 +628,7 @@ test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom
   await roofer.getByRole('button', { name: /^Eerdere controles/ }).click();
   await expect(roofer).toContainText('Dienst niet beschikbaar, geen antwoord');
   // The project each check is for, and which companies a project links (ADR 0041 update).
-  await expect(roofer).toContainText('Project: Nieuwbouw appartementen');
+  await expect(roofer).toContainText(/Project: .*Nieuwbouw appartementen/);
   await expect(roofer).toContainText('voor Nieuwbouw appartementen');
   await expect(card(page, 'Gevelwerken Voorbeeld')).toContainText(
     'Geen project verbindt dit bedrijf',
@@ -636,9 +636,10 @@ test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom
   await card(page, 'Dakwerken Voorbeeld')
     .getByRole('button', { name: /^Controle vastleggen/ })
     .click();
-  await expect(page.getByLabel('Project (optioneel)').locator('option:checked')).toContainText(
-    'Nieuwbouw appartementen',
-  );
+  // Two projects link the roofer, so the office chooses; one project would be filled in.
+  const forProject = page.getByLabel('Project (optioneel)');
+  await expect(forProject.locator('option:checked')).toContainText('Geen project');
+  await expect(forProject.locator('option', { hasText: 'Nieuwbouw appartementen' })).toHaveCount(1);
   // The company asks for evidence on every check (ADR 0045): a reminder, never a block.
   await expect(
     page.getByText('Uw bedrijf vraagt bij elke controle het bewijs van de dienst.'),

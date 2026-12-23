@@ -24,6 +24,7 @@ describe('reading a payment', () => {
         paidOn: '2026-12-22',
         amountCents: 125_050,
         invoiceReference: 'INV 2026-14',
+        withheld: null,
         corrects: null,
       },
     });
@@ -70,6 +71,7 @@ it('recognises a repeated request, and tells a payment from its correction', () 
     paidOn: '2026-12-22',
     amountCents: 125_050,
     invoiceReference: 'INV 2026-14',
+    withheld: null,
     check: null,
     recordedBy: 'u',
     recordedByName: 'Alex Admin (demo)',
@@ -77,7 +79,36 @@ it('recognises a repeated request, and tells a payment from its correction', () 
   };
   expect(samePayment(stored, read.fields)).toBe(true);
   expect(samePayment(stored, { ...read.fields, amountCents: 1 })).toBe(false);
+  const withheld = { rszCents: 0, taxCents: 0, rsvzCents: 0 };
+  expect(samePayment(stored, { ...read.fields, withheld })).toBe(false);
+  expect(samePayment({ ...stored, withheld }, { ...read.fields, withheld })).toBe(true);
   const corrects = { paymentId: PAYMENT_ID, revision: 1 };
   expect(samePayment(stored, { ...read.fields, corrects })).toBe(false);
   expect(samePayment({ ...stored, revision: 2 }, { ...read.fields, corrects })).toBe(true);
+});
+
+describe('amounts withheld (BC34)', () => {
+  const amounts = { rszCents: 35_000, taxCents: 0, rsvzCents: 0 };
+
+  it('keeps what the office confirmed, and nothing when it recorded nothing', () => {
+    expect(readPayment({ ...body, withheld: amounts }, TODAY)).toMatchObject({
+      ok: true,
+      fields: { withheld: amounts },
+    });
+    expect(readPayment(body, TODAY)).toMatchObject({ ok: true, fields: { withheld: null } });
+  });
+
+  it.each([{}, 'x', { ...amounts, taxCents: -1 }, { ...amounts, rsvzCents: 1.5 }])(
+    'refuses incomplete or impossible amounts: %j',
+    (withheld) => {
+      expect(readPayment({ ...body, withheld }, TODAY)).toMatchObject({ ok: false });
+    },
+  );
+
+  it('refuses them on a payment that was not made', () => {
+    const corrects = { paymentId: PAYMENT_ID, revision: 1 };
+    expect(
+      readPayment({ ...body, amountCents: 0, corrects, withheld: amounts }, TODAY),
+    ).toMatchObject({ ok: false });
+  });
 });

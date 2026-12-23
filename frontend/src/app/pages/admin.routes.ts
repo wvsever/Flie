@@ -34,6 +34,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'withholding-checks/payments',
     loadComponent: () => import('./counterparty-payments').then((m) => m.CounterpartyPaymentsPage),
   },
+  // Invoices received from suppliers (BC38, ADR 0080), linked from the withholding checks.
+  {
+    path: 'withholding-checks/supplier-invoices',
+    loadComponent: () => import('./supplier-invoices').then((m) => m.SupplierInvoicesPage),
+  },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   // Itemised quotations (B1, ADR 0067); one quotation is linked from the list.
   { path: 'quotations', loadComponent: () => import('./quotations').then((m) => m.Quotations) },
@@ -48,6 +53,22 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
+  },
+  // A project's handover dossier (BC40, ADR 0085), linked from Projects & sites.
+  {
+    path: 'projects/:id/handover',
+    loadComponent: () => import('./project-handover').then((m) => m.ProjectHandover),
+  },
+  // References to the company's prevention documents (BC37, ADR 0084), linked from Settings.
+  {
+    path: 'settings/prevention',
+    loadComponent: () => import('./prevention-documents').then((m) => m.PreventionDocuments),
+  },
+  // The company's contractor recognitions (BC31, ADR 0083), linked from Settings and from a
+  // public works contract.
+  {
+    path: 'settings/recognitions',
+    loadComponent: () => import('./company-recognitions').then((m) => m.CompanyRecognitions),
   },
   // The company's working-time arrangements (BC22, ADR 0044 amendment), linked from Settings
   // and from the working-time notes on Hours.
