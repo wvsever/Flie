@@ -1,0 +1,619 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-db2e9febf49ff77c796c4f6a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-fr-b"
+  },
+  "baseCommit": "95244c72abc0ef92e2067ad3052279227c409446",
+  "startedAt": "2026-12-23T13:39:06Z",
+  "completedAt": "2026-12-23T13:48:58Z",
+  "assigned": [
+    "lk-47f4364c-db3f-4846-b262-8988321a843c",
+    "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+    "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+    "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+    "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-47f4364c-db3f-4846-b262-8988321a843c",
+      "inputSha256": "5c7b793ca9de4b6044bb4e3cb9a6337751179e1381c9255c0dbf1f8e0ff0aa21",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The registration duty is recorded without the scope conditions of its section. Welfare Act art. 31bis § 2 (p-d03fc06e3dd6188a0260f476) limits section 4, including art. 31sexies, to 'tijdelijke of mobiele bouwplaatsen waar werken worden uitgevoerd waarvan het totale bedrag exclusief btw gelijk is aan of hoger is dan 500.000 euro'. Neither conditions nor quantities states it and no evidence cites it; a limitation only says the threshold is elsewhere. As structured, a site below EUR 500,000 appears to carry the duty. The sibling obligations for arts. 125 and 126 of the same section do record it.",
+          "proposedCorrection": "Add the art. 31bis § 2 condition and the EUR 500,000 excluding VAT quantity (boundary included), with evidence from welfare-act-1996 p-d03fc06e3dd6188a0260f476.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 31sexies § 1 binds 'Elke persoon bedoeld in artikel 31bis, § 1, eerste lid, die zich aanbiedt op een tijdelijke of mobiele bouwplaats' (p-8e9bd7ac6be1801242e271d9), i.e. the eight listed categories. 'Each person who presents himself ... within the registration scheme of art. 31sexies' does not name that restriction, and the cited quotes e1 and e2 do not show it.",
+          "proposedCorrection": "Name the persons of art. 31bis § 1, first paragraph, and cite art. 31sexies § 1.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The amended § 1 keeps 'onmiddellijk' (immediately) and 'op de bouwplaats': only 'en dagelijks' is deleted. The action records the frequency but not that each registration is immediate and on the site.",
+          "proposedCorrection": "Add that registration remains immediate and on the site.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The former § 3 is available in the archived Act of 8 December 2013, art. 11 (p-91d278f8b0e1fb6715456796): 'Indien de registratie gebeurt op een andere plaats dan de bouwplaats, is § 1 niet van toepassing.' Its repeal ends that exception from 1 January 2027. The record only says its content is not in this source.",
+          "proposedCorrection": "State that art. 127, 4° ends the former off-site exception to § 1 and cite the 2013 Act.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Programme Act art. 129: date set by the King, at the latest 1 January 2027"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Royal decree of 16 September 2026 art. 8: whole chapter 1 of title 6 in force on 1 January 2027"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Welfare Act art. 31bis: persons covered and EUR 500,000 threshold"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RSZ guidance: 1 April 2027"
+        },
+        {
+          "passageId": "p-43d2cc7ea641ddd3ef34418a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Erratum concerns only a French annex text"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Heading of title 6, chapter 1"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Programme Act art. 127, read in full"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Welfare Act art. 31sexies; consolidation omits the added words"
+        },
+        {
+          "passageId": "p-91d278f8b0e1fb6715456796",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2013 text of art. 31sexies with former § 3"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 31octies: user undertaking bears employer obligations for temporary agency work"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette after 25 September 2026: the live Justel page of the royal decree of 16 September 2026 could not be read (automated-access challenge). Web searches found no legal instrument moving 1 January 2027, only RSZ guidance and commentary giving 1 April 2027; absence of a later amending or postponing instrument is therefore not certified."
+      ],
+      "notes": "Start 1 January 2027 rests on Programme Act art. 129 and royal decree of 16 September 2026 art. 8 (chapter 1 of title 6), not on guidance; no end date in the texts read. The wording of art. 127, the own-means derogation from the preceding paragraphs of § 2 and the date are correct. Not blind: the bundle lists this member in knownReviewExposure and its limitations mention a correction after an earlier review. No result, assessment, publication or other session's request was opened; an initial judgement on the operative fields was formed before the limitations were read."
+    },
+    {
+      "propositionId": "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+      "inputSha256": "f1693af6e6f8d65643428561f24c5f6f9c7d47405d01a514eb5751e086f87352",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Two duties of different content are combined: enabling persons to register (art. 31quinquies, third paragraph) and ensuring that the undertaking's own data are actually and correctly registered and immediately sent (first paragraph). The actor text ('for each person who enters ... on its instructions') describes only the first. The action text attributes each correctly, so meaning is not changed.",
+          "proposedCorrection": "Extend the actor to both duties or split the record.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The unamended second paragraph of art. 31quinquies (measures so that the subcontractor registers and sends all data) also applies but is not mentioned; art. 126 does not change it.",
+          "proposedCorrection": "Optionally link the record that covers it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Programme Act art. 129: date set by the King, at the latest 1 January 2027"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Royal decree of 16 September 2026 art. 8: whole chapter 1 of title 6 in force on 1 January 2027"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Welfare Act art. 31bis: persons covered and EUR 500,000 threshold"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RSZ guidance: 1 April 2027"
+        },
+        {
+          "passageId": "p-43d2cc7ea641ddd3ef34418a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Erratum concerns only a French annex text"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Heading of title 6, chapter 1"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Programme Act art. 126, read in full"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Consolidated art. 31quinquies"
+        },
+        {
+          "passageId": "p-4f62e14a21f716067c3ed15c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2013 wording of art. 31quinquies"
+        },
+        {
+          "passageId": "p-8632a5194e337feac5cf1771",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal decree 2026 art. 5: only immediate registration"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette after 25 September 2026: the live Justel page of the royal decree of 16 September 2026 could not be read (automated-access challenge). Web searches found no legal instrument moving 1 January 2027, only RSZ guidance and commentary giving 1 April 2027; absence of a later amending or postponing instrument is therefore not certified."
+      ],
+      "notes": "Start 1 January 2027 rests on Programme Act art. 129 and royal decree of 16 September 2026 art. 8 (chapter 1 of title 6), not on guidance; no end date in the texts read. Not blind: the bundle lists this member in knownReviewExposure and its limitations mention a correction after an earlier review. No result, assessment, publication or other session's request was opened; an initial judgement on the operative fields was formed before the limitations were read.",
+      "attestation": {
+        "propositionSha256": "f1693af6e6f8d65643428561f24c5f6f9c7d47405d01a514eb5751e086f87352",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Welfare Act art. 31bis (contractors and subcontractors; sites from EUR 500,000 excluding VAT) with art. 129 and royal decree of 16 September 2026 art. 8: applies from 1 January 2027.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+      "inputSha256": "cc566ade7077dd78bc71c48dc04251bb4ed435aae8b2cceb90478820bfbbad14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The EUR 500,000 excluding VAT threshold of Welfare Act art. 31bis § 2 governs art. 31ter too but is not recorded. The record is an amendment of the list of registered data and says it concerns registration under art. 31ter § 2, so it does not itself create a duty for smaller sites.",
+          "proposedCorrection": "Add the art. 31bis § 2 scope condition for consistency with the records on arts. 125 and 126.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Programme Act art. 129: date set by the King, at the latest 1 January 2027"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Royal decree of 16 September 2026 art. 8: whole chapter 1 of title 6 in force on 1 January 2027"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Welfare Act art. 31bis: persons covered and EUR 500,000 threshold"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RSZ guidance: 1 April 2027"
+        },
+        {
+          "passageId": "p-43d2cc7ea641ddd3ef34418a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Erratum concerns only a French annex text"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Heading of title 6, chapter 1"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Programme Act art. 124, read in full"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Consolidated art. 31ter § 2: 1° to 7°"
+        },
+        {
+          "passageId": "p-b90ddd7a25bc1dc89bc84294",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal decree 2026 art. 4: registration time is the RSZ receipt timestamp"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette after 25 September 2026: the live Justel page of the royal decree of 16 September 2026 could not be read (automated-access challenge). Web searches found no legal instrument moving 1 January 2027, only RSZ guidance and commentary giving 1 April 2027; absence of a later amending or postponing instrument is therefore not certified."
+      ],
+      "notes": "Start 1 January 2027 rests on Programme Act art. 129 and royal decree of 16 September 2026 art. 8 (chapter 1 of title 6), not on guidance; no end date in the texts read. Not blind: the bundle lists this member in knownReviewExposure and its limitations mention a correction after an earlier review. No result, assessment, publication or other session's request was opened; an initial judgement on the operative fields was formed before the limitations were read.",
+      "attestation": {
+        "propositionSha256": "cc566ade7077dd78bc71c48dc04251bb4ed435aae8b2cceb90478820bfbbad14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Welfare Act arts. 31bis and 31ter § 2 with Programme Act art. 129 and royal decree of 16 September 2026 art. 8: applies from 1 January 2027.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+      "inputSha256": "7c3ebf92b91381617d99fb3c91628c82809b691314033ab26fe92dd12cb56cdb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor is only a cross-reference. Art. 31quater § 1 (p-08e7192b9c52777d0f568d10) identifies the site management in charge of execution ('bouwdirectie belast met de uitvoering'), each contractor it engages and each subcontractor down the chain. The record gives this only in a limitation; the reference itself is accurate.",
+          "proposedCorrection": "Name these persons in the actor and cite art. 31quater § 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Before art. 125 the duty applied only 'Indien de registratie gebeurt via een registratieapparaat op de bouwplaats' and the repealed second paragraph covered registration elsewhere (p-bd136e3cdc14d2d1361e6f8d). The record does not say that this condition disappears; its statement of the new text is right.",
+          "proposedCorrection": "Optionally describe the former condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Programme Act art. 129: date set by the King, at the latest 1 January 2027"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Royal decree of 16 September 2026 art. 8: whole chapter 1 of title 6 in force on 1 January 2027"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Welfare Act art. 31bis: persons covered and EUR 500,000 threshold"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RSZ guidance: 1 April 2027"
+        },
+        {
+          "passageId": "p-43d2cc7ea641ddd3ef34418a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Erratum concerns only a French annex text"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Heading of title 6, chapter 1"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Programme Act art. 125, read in full"
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Consolidated art. 31quater"
+        },
+        {
+          "passageId": "p-bd136e3cdc14d2d1361e6f8d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2013 wording of art. 31quater"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 31ter § 1: device defined to include a system"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette after 25 September 2026: the live Justel page of the royal decree of 16 September 2026 could not be read (automated-access challenge). Web searches found no legal instrument moving 1 January 2027, only RSZ guidance and commentary giving 1 April 2027; absence of a later amending or postponing instrument is therefore not certified."
+      ],
+      "notes": "Start 1 January 2027 rests on Programme Act art. 129 and royal decree of 16 September 2026 art. 8 (chapter 1 of title 6), not on guidance; no end date in the texts read. Not blind: the bundle lists this member in knownReviewExposure and its limitations mention a correction after an earlier review. No result, assessment, publication or other session's request was opened; an initial judgement on the operative fields was formed before the limitations were read.",
+      "attestation": {
+        "propositionSha256": "7c3ebf92b91381617d99fb3c91628c82809b691314033ab26fe92dd12cb56cdb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Welfare Act arts. 31bis § 2 and 31quater § 1 with Programme Act art. 129 and royal decree of 16 September 2026 art. 8: applies from 1 January 2027.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+      "inputSha256": "68ad84b471ad3d7e43aaea1b037a1157bddee7ed2dc200dce2da6feb1bf8507a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "Advice 2.465 of 21 October 2025 concerns the preliminary draft. Its employers' members also say that adding only the arrival and departure words 'volstaat niet' to change inspection practice and that a full rewrite of arts. 31bis to 31octies is 'onvermijdelijk' (p-4285dc389eb540e669b39235). The record gives their view of a deliberate shift without this reservation or the draft status. It does label the advice preparatory and records the split.",
+          "proposedCorrection": "Add that the advice concerned the preliminary draft and that the employers' members considered its wording insufficient to achieve the shift.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e17"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The summary of the enacted text leaves out art. 31sexies § 2, first and second paragraphs (p-8e9bd7ac6be1801242e271d9): 'De werkgever is verantwoordelijk voor de aflevering van het registratiemiddel aan zijn werknemers', and the equivalent duty towards self-employed persons, from which the own-means rule derogates only when the social security online application is used. It also omits the EUR 500,000 site threshold of art. 31bis § 2. Both bear on who is responsible, though the statutory duties are recorded elsewhere.",
+          "proposedCorrection": "Add the retained delivery duty and the threshold, or link the records that hold them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/11/quote",
+          "explanation": "Quote e12 ('dat de werkgever zijn werknemers een smartphone moet') omits the governing negation 'Het is niet voorzien' and the verb, so the quote alone suggests the opposite. The cited passage supports the claim.",
+          "proposedCorrection": "Add the preceding line containing 'Het is niet voorzien' as evidence.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Programme Act art. 129: date set by the King, at the latest 1 January 2027"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Royal decree of 16 September 2026 art. 8: whole chapter 1 of title 6 in force on 1 January 2027"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Welfare Act art. 31bis: persons covered and EUR 500,000 threshold"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RSZ guidance: 1 April 2027"
+        },
+        {
+          "passageId": "p-43d2cc7ea641ddd3ef34418a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Erratum concerns only a French annex text"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Heading of title 6, chapter 1"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Programme Act art. 127"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Programme Act art. 126"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated art. 31sexies, delivery duties"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Memorandum on art. 31sexies"
+        },
+        {
+          "passageId": "p-976cc57040869f2d6e6edf55",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Memorandum, continued: employer not responsible if duties met; no smartphone duty"
+        },
+        {
+          "passageId": "p-e01b3160d1def5dbaedfc178",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Advice 2.465: explanation of the shift"
+        },
+        {
+          "passageId": "p-79e9124f888cb4daa6157adf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Advice 2.465: no unanimity"
+        },
+        {
+          "passageId": "p-ee8fc2c1e72eb88af9e1a09f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Workers' members"
+        },
+        {
+          "passageId": "p-ee04b3b8141936e8c30f75e0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Employers' members"
+        },
+        {
+          "passageId": "p-4285dc389eb540e669b39235",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Employers' members on fines in practice"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "RSZ: responsibility on both"
+        },
+        {
+          "passageId": "p-21f732a0a8e2cc773b8ef4da",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Liantis"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Programme Act art. 130 amending Social Penal Code art. 132/1"
+        },
+        {
+          "passageId": "p-d8fab7e6a3a2eb27b5c68cf8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Future text of Social Penal Code art. 132/1"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette after 25 September 2026: the live Justel page of the royal decree of 16 September 2026 could not be read (automated-access challenge). Web searches found no legal instrument moving 1 January 2027, only RSZ guidance and commentary giving 1 April 2027; absence of a later amending or postponing instrument is therefore not certified."
+      ],
+      "notes": "Start 1 January 2027 rests on Programme Act art. 129 and royal decree of 16 September 2026 art. 8 (chapter 1 of title 6), not on guidance; no end date in the texts read. The readings are correctly labelled as not law. The dependency lk-47f4364c receives CORRECT in this same result (missing threshold); that does not make the statements here wrong. The Factory flags the bill, advice and Liantis passages as PASSAGE_UNVERIFIED (secondary sources); I read them in the archived extractions.",
+      "attestation": {
+        "propositionSha256": "68ad84b471ad3d7e43aaea1b037a1157bddee7ed2dc200dce2da6feb1bf8507a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A record of non-binding readings; the enacted duties it describes apply from 1 January 2027 (Programme Act art. 129, royal decree of 16 September 2026 art. 8).",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-47f4364c-db3f-4846-b262-8988321a843c": "5c7b793ca9de4b6044bb4e3cb9a6337751179e1381c9255c0dbf1f8e0ff0aa21"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "seconds": 11.1,
+      "kind": "EVIDENCE",
+      "detail": "run by the remote factory executor at 95244c72abc0ef92e2067ad3052279227c409446"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "seconds": 4.6,
+      "kind": "GRAPH",
+      "detail": "run by the remote factory executor at 95244c72abc0ef92e2067ad3052279227c409446"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "sourceSha256": "2e40852b69f8cd1faf0b91100ace71667e1f24a6175f00c1171b094e4c97600b"
+    },
+    {
+      "sourceId": "liantis-checkinatwork-postponement-2026-09-11",
+      "sourceSha256": "04fdfcd8f74411e5784e799027b9bea5c7803e3d3a2fd41fac19ee7bec3f0bd7"
+    },
+    {
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "sourceSha256": "7e2f88f747051ae8a9c4305a39c23df7db767a4020584c117fecd97b1462d956"
+    },
+    {
+      "sourceId": "presence-registration-act-2013-12-08",
+      "sourceSha256": "16af5bc9785fe0429514606a3279cb95a7756fb80593e658bc7a3ede55a54c8e"
+    },
+    {
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd"
+    },
+    {
+      "sourceId": "programme-act-2026-erratum-gazette-2026-06-19",
+      "sourceSha256": "299be4c2defa70c295d1e5cdd0f0850aca7f0efe3d2f75820250faf0da747640"
+    },
+    {
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35"
+    },
+    {
+      "sourceId": "rsz-ciao-employer-page",
+      "sourceSha256": "d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a"
+    }
+  ]
+}
