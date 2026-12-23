@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-38c37932-d611-4c88-b6bf-24869964fa10",
   "kind": "obligation",
   "title": "Flemish Environmental Permit Government Decree 2015, arts. 55, 56 and 59 (art. 59 in its version from 23 October 2020): an express or tacit decision on an environmental permit is published by, where applicable, a poster on the site, the municipal website, a newspaper where applicable, individual notice where applicable and inspection at the town hall; a poster is required when a permit is granted or refused after the ordinary procedure; the applicant posts a yellow poster of at least A2 format with black letters headed 'BEKENDMAKING BESLISSING OMGEVINGSVERGUNNING' within ten days of receiving the decision, for thirty days, where the site borders each public road, at most 2 m high, readable from the road, and informs the municipality of the start date with a declaration, the date being entered in the omgevingsloket; for projects consisting exclusively of mobile or movable installations or activities the poster, where applicable, is put up at the town hall (one municipality) or the provincial house (supra-municipal), publication on the competent authority's website counts as the posting, and the decision is inspected at that town hall or provincial house",
@@ -170,6 +170,7 @@
     "Art. 59, §§ 1 and 2 (passages p-146cd936… and p-3b64baba…) were read as context; they belong to another research batch. Art. 57 (the municipality provides the text of the poster, which includes how to appeal) was read at review and is not quoted; art. 58 is quoted from its version of 23 February 2017. The poster declaration refers to 'artikel 20 van het Omgevingsvergunningenbesluit' as written in the archived text; art. 20 of this decree sets the same placement rules for the public-inquiry poster, and whether the reference in art. 59 is meant or a drafting remnant is not settled by the saved text.",
     "The legal consequences of late or defective posting (for example for appeal periods under art. 54 of the decree of 25 April 2014) were not examined.",
     "LR5 improvement 2026-12-23: added art. 56, second paragraph (passage p-34daacbe…, version from 23 February 2017), the derogating publication for projects consisting exclusively of mobile or movable installations or activities, after the INITIAL_REVIEW findings of claude-w25-rev-a, claude-w25-rev-b and chatgpt-20261220-1724-lr7c-f93b; the record previously gave only the supra-municipal case of art. 59, § 3, and so was wrong for mobile or movable projects in one municipality. Individual notice is now marked 'where applicable' (art. 56, 4°) and the poster format 'at least A2'. The record still joins the publication channels of art. 56, the applicant's poster duty of art. 59 and art. 58; it was not split.",
+    "LR5 improvement 2026-12-23: split into lk-3f9e418e-779b-4035-9e8a-0bb0de7d9426 (arts. 55 and 56: forms of publication of a decision, with the derogation for exclusively mobile or movable projects), lk-795e0b5b-5484-4db8-9478-0dfd59ddb284 (art. 59: the applicant's decision poster, with the § 3 derogation) and lk-81eb4f8e-b5d3-46e1-a693-4e5b3dd2b391 (art. 58: declarations or evidence on request in disputes about the publication), after the FINAL_REVIEW ATOMICITY findings of claude-w25-rev-a and claude-w25-rev-b; the earlier statement that the record was not split no longer holds. Use the successors.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -186,5 +187,14 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the forms of publication of a decision (arts. 55 and 56), the permit applicant's poster duty (art. 59) and the rule on disputes about the publication (art. 58), with different actors and triggers; two Opus FINAL_REVIEW results (claude-w25-rev-a and claude-w25-rev-b, package lp-d85915f1d03953e2e9375b71) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-3f9e418e-779b-4035-9e8a-0bb0de7d9426",
+      "lk-795e0b5b-5484-4db8-9478-0dfd59ddb284",
+      "lk-81eb4f8e-b5d3-46e1-a693-4e5b3dd2b391"
+    ]
+  }
 }
