@@ -154,7 +154,9 @@ import { D1InvoiceStore } from './adapters/d1-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
+import { REMINDERS_PER_NIGHT } from '../application/reminder-mail';
 import { sendPermitReminders } from '../application/site-permit-reminders';
+import { sendVehiclePaperReminders } from '../application/vehicle-paper-reminders';
 import * as lendingNotes from '../application/lending-notes';
 import * as welcome from '../application/welcome';
 import { D1WelcomeStore } from './adapters/d1-welcome-store';
@@ -164,7 +166,10 @@ import * as taxCodes from '../application/tax-codes';
 import { D1TaxCodeStore } from './adapters/d1-tax-code-store';
 import { D1LendingNoteStore } from './adapters/d1-lending-note-store';
 import * as vehiclePapers from '../application/vehicle-papers';
-import { D1VehiclePaperStore } from './adapters/d1-vehicle-paper-store';
+import {
+  D1VehiclePaperReminderStore,
+  D1VehiclePaperStore,
+} from './adapters/d1-vehicle-paper-store';
 import * as siteCoordination from '../application/site-coordination';
 import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as withholdingChecks from '../application/withholding-checks';
@@ -914,6 +919,10 @@ const SITE_HANDLERS = {
         result.ok && result.value.replayed ? 200 : 201,
       );
     }),
+  'worksite.crewMessages.crew': siteRead(
+    (c) => crewMessages.readCrewEmployers(c.sites, c.actor, id(c), c.url.searchParams.get('date')),
+    (value) => value,
+  ),
   'me.crewMessages': siteRead(
     (c) => crewMessages.myMessages(c.sites, c.actor),
     (messages) => ({ messages }),
@@ -1528,6 +1537,7 @@ const SITE_PERMIT_HANDLERS = {
           ...c.sites,
           permits: new D1SitePermitStore(c.env.DB),
           welcome: new D1WelcomeStore(c.env.DB),
+          coordination: new D1SiteCoordinationStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -1634,6 +1644,7 @@ function vehiclePaperDeps(c: Context): vehiclePapers.VehiclePaperDeps {
   const permits = new D1SitePermitStore(c.env.DB);
   return {
     papers: new D1VehiclePaperStore(c.env.DB),
+    reminders: new D1VehiclePaperReminderStore(c.env.DB),
     vehicles: new D1VehicleStore(c.env.DB),
     reminderDays: async () => (await permits.settings())?.reminderDays ?? null,
     clock: c.sites.clock,
@@ -1655,6 +1666,10 @@ const VEHICLE_PAPER_HANDLERS = {
   ),
   'vehiclePaper.remove': siteMutation((c, b) =>
     vehiclePapers.removeVehiclePaper(vehiclePaperDeps(c), c.actor, id(c), b),
+  ),
+  'vehiclePaperReminders.list': siteRead(
+    (c) => vehiclePapers.listVehiclePaperReminders(vehiclePaperDeps(c), c.actor),
+    (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -1827,6 +1842,13 @@ const ECONOMIC_UNEMPLOYMENT_HANDLERS = {
       const result = await economicUnemployment.addEconomicDay(economicDeps(c), c.actor, body);
       // A replay answers 200 with the stored day, so a retried request is safe.
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'economicUnemployment.crewDays.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await economicUnemployment.addCrewEconomicDays(economicDeps(c), c.actor, body);
+      // 200 when nothing was written: a repeat, or nobody could be planned.
+      const wrote = result.ok && result.value.planned.length > 0;
+      return respond(c, result, (value) => value, wrote ? 201 : 200);
     }),
   'economicUnemployment.day.delete': siteRead(
     (c) => economicUnemployment.removeEconomicDay(economicDeps(c), c.actor, id(c)),
@@ -3204,6 +3226,24 @@ export default {
       company: () => deps.store.getCompany(),
     });
     console.log(JSON.stringify({ level: 'info', message: 'permit reminders', ...permitReminders }));
+    // Vehicle paper reminders by e-mail (BC45, ADR 0049 amendment of 7 December 2026), through
+    // the same mailer, with what the permits left of the nightly number. Counts only.
+    const permitMails =
+      permitReminders.run === 'done' ? permitReminders.sent + permitReminders.failed : 0;
+    const paperReminders = await sendVehiclePaperReminders({
+      papers: new D1VehiclePaperStore(env.DB),
+      reminders: new D1VehiclePaperReminderStore(env.DB),
+      vehicles: new D1VehicleStore(env.DB),
+      settings: () => new D1SitePermitStore(env.DB).settings(),
+      clock: deps.clock,
+      random: webRandom,
+      mail: nightlySites.mail,
+      company: () => deps.store.getCompany(),
+      limit: Math.max(0, REMINDERS_PER_NIGHT - permitMails),
+    });
+    console.log(
+      JSON.stringify({ level: 'info', message: 'vehicle paper reminders', ...paperReminders }),
+    );
     const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
     console.log(
       JSON.stringify({

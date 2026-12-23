@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-617ba38cea8f5cfd4942cd5b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b38-im1"
+  },
+  "baseCommit": "3e1cdcc14b2ea566a6dc81f6a6a054b3481ae2dd",
+  "startedAt": "2026-12-23T11:59:50Z",
+  "completedAt": "2026-12-23T12:06:12Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    }
+  ],
+  "assigned": [
+    "lk-340d6feb-27b4-4cee-8b60-813c207649ad",
+    "lk-ba2598b6-b294-4b12-9abc-4eb3898f0998",
+    "lk-d37908bd-6a41-47d8-a8bc-1290f2f47b2b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-340d6feb-27b4-4cee-8b60-813c207649ad",
+      "inputSha256": "4d9850ae33d77d544c565bd77b51f7d4e2249e2a4ac50c0690f7dd7156a4434c",
+      "outputSha256": "257e9536cd7ddcc97d3b9e99c80b4cbae509338dedae362422940570160cd92a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[chatgpt-p1-004-20261212-0950 f1] The website derogation is substantively close, but e3 only quotes the introduction; it does not evidence the six conditions asserted. Point (f) also qualifies the optional data carrier/permalink by condition (a).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each of points (a) to (f) of Article 16(2) is now quoted separately, the exception states them as cumulative, and the data carrier/permalink option is tied to point (a) as the text does.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[chatgpt-p1-004-20261212-0950 f2] Article 16(4) applies the Member State language requirement across electronic copies, passports and website provision; the record has no explicit boundary. Article 13(1) is the baseline declaration trigger.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The manufacturer language duty of Article 16(4) is in the action and in a condition covering all three delivery routes; the Article 13(1) trigger (mandatory and voluntary declaration) is a condition. The translation duty of other economic operators is quoted and kept apart in a limitation.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13"],
+          "evidenceIds": ["e1", "e3"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8901699a91abd21595c31ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45c6a694aaa9c18704fec33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "National rules fixing the languages required by each Member State",
+        "Implementing acts that make Article 16 applicable to a product family (Article 95(9))"
+      ],
+      "notes": "Batch and digital product passport alternatives kept unchanged."
+    },
+    {
+      "propositionId": "lk-ba2598b6-b294-4b12-9abc-4eb3898f0998",
+      "inputSha256": "657947a61219775a7749e2d76d319c6b60530c741b12f449f7a3f92cd05d5451",
+      "outputSha256": "46478b3a080ae00a0b87fd6d2c1775c05e5dd3e117ee734f0f714af0f300631e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[chatgpt-p1-004-20261212-0950 f1] The quoted first and last sentences of Article 91(2) are accurate, but omit the intervening mandatory DPP delivery route once Article 22(7) establishes the obligation for the Article 76(2) documents. Electronic information is otherwise permitted unless specified differently; the free paper copies are requested by the end user at purchase, not by any recipient at any time.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The middle sentence of Article 91(2) is quoted and stated as a conditional passport route with its Article 22(7) and 76(2) dependencies; the 18-month term is in timing without a calendar date. The action now says that electronic delivery is permitted unless otherwise stated, names the four paper document categories and limits them to an end-user request at purchase.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1167034017daba6ff7f9da2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a45c6a694aaa9c18704fec33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca0b2b5c209728695bbf2364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any delegated act adopted under Article 75(1) of Regulation (EU) 2024/3110 (not in the bundle; existence and date unknown)"
+      ]
+    },
+    {
+      "propositionId": "lk-d37908bd-6a41-47d8-a8bc-1290f2f47b2b",
+      "inputSha256": "f9b955b4e905a1b2b5bba9f1fccaf273427271de0b407d00188ee17e69e4b47d",
+      "outputSha256": "d28af52f920f9444841847bbe1a597ff9d76c461adb1c58cbebb371694eaf0ad",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[chatgpt-p1-004-20261212-0950 f1] Article 61(1) is an optional alternative for a product satisfying Article 14(a), requiring a specific part of the Article 22(3) technical documentation and equivalent data. Article 61(2) additionally requires assessment and certification by a notified body or TAB when the applicable AV system includes notified-body performance assessment. The generic wording may be read as a self-certification substitute.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action names the Article 22(3) documentation and the full equivalent-data requirement; the four cumulative Article 14(a) conditions and the conditional third-party assessment and certification of Article 61(2) are quoted as conditions, and a limitation says the option is not a waiver of the declaration.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72d6e65c487b00ab20cc3034",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Harmonised technical specifications and delegated or implementing acts that fix the assessment and verification system per product family"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-be8cfe13-cfac-458c-abc8-2881df91ba4b",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.history fr-f4c6f306-e662-4ecd-8c4a-eed3fd348175",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "notes": "Improvement of three CPR records after the independent review of 12 December 2026."
+}
