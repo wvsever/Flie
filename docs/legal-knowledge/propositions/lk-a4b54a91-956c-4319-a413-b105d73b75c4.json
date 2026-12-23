@@ -48,11 +48,41 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "Er dient eveneens een controle plaats te vinden na elke be­langrijke wijzi­ging van de betrokken installa­ties."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f3480a381e2960978446f584",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze afdeling zijn van toepassing op de inrichtingen bedoeld in subru-briek 16.4 van de indelingslijst."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-856abbf196f87981d9073c1f",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Voor niet-huishoudelijk vullen van verplaatsbare recipiënten en bevoorrading van motorvoertuigen met lpg, gelden de volgende algemene voorwaarden:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-856abbf196f87981d9073c1f",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "6° in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit kunnen voor het bevoorraden van motorvoertuigen die binnen het bedrijf blijven en die ter plaatse met lpg worden bevoorraad, voorwaarden worden opgelegd die afwijken van deze subafdeling."
     }
   ],
   "actor": {
-    "text": "Operator of an LPG refuelling station.",
-    "evidenceIds": ["e1"]
+    "text": "Operator of an LPG refuelling station (section 5.16.4, subrubric 16.4).",
+    "evidenceIds": ["e1", "e5"]
   },
   "action": {
     "text": "Obtain, before commissioning, a report of a recognised environmental expert (discipline pressure equipment, or containers for gases or dangerous substances) showing compliance; have the compliance check renewed periodically and after important modifications.",
@@ -62,9 +92,18 @@
     {
       "text": "The expert bases the report on own examinations or on relevant certificates drawn up by an expert that the operator can produce.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Scope: section 5.16.4 applies to installations of subrubric 16.4 of the classification list (art. 5.16.4.1.1), and subsection 5.16.4.4 sets conditions for the non-household filling of portable containers and the refuelling of motor vehicles with LPG (art. 5.16.4.4.0, opening words).",
+      "evidenceIds": ["e5", "e6"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "For refuelling motor vehicles that stay within the company and are refuelled with LPG on site, the environmental permit may impose conditions that derogate from subsection 5.16.4.4, which includes this article (art. 5.16.4.4.0, 6°). The derogation exists only as far as the permit imposes it.",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "timing": [
     {
       "text": "Before the station is put into service.",
@@ -86,8 +125,9 @@
     }
   ],
   "limitations": [
-    "Archived VLAREM II consolidation (Codex Vlaanderen open data) as plain text; the article header shows '(vanaf 2019-10-01)' but the archive records no effective dates and holds several historical versions. Force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
+    "Archived VLAREM II consolidation (Codex Vlaanderen open data) as plain text; the article header shows '(vanaf 2019-10-01)'. Force: the Codex Vlaanderen copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists arts. 5.16.4.4.9 and 5.16.4.4.0 (from 1 October 2019) with an open end date and no later or future version (table of contents, p-054c6bfc59de173dcc4aaa1d and p-12b7640fec58a742f7080d15), and its text of both articles is identical to the archived copy quoted here; art. 5.16.4.1.1 is shown without a version date in both copies ('(... - ...)', p-b9250e64cd084b951f8e0775). A Codex consolidation is not the Belgian Official Gazette; the authentic Gazette text and the amending decrees were not read.",
     "What counts as an 'important modification' is not defined in the passage. Expert recognition rules are in VLAREL (not checked). A company could track these dates for its own station, but the passage does not make the station the company's responsibility unless the company is the operator.",
+    "LR5 improvement 2026-12-23: after a blind Opus initial review (claude-w25-rev-a f1, f2 and f3), added the permit derogation for company-internal LPG refuelling of art. 5.16.4.4.0, 6° as an exception and the scope of arts. 5.16.4.1.1 and 5.16.4.4.0 as a condition, with quotations, and updated the force note to the Codex copy of 13 December 2026.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company's installation is classified, which class or rubric applies, or that it complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [
@@ -98,14 +138,5 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "33573d9318feede6fc34e2a3204881bedb145c5212cde38f38a5bbcef07b21c9",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 5.16.4.4.9 §§ 1 and 2 of VLAREM II (version from 1 October 2019) were read under their heading in subsection 5.16.4.4 on LPG stations; the report before commissioning, the five-yearly renewal and the check after an important modification are as quoted. It concerns a company only where it operates its own LPG refuelling station."
-  }
+  "review": null
 }

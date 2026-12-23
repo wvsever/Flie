@@ -40,6 +40,8 @@ import {
   type VehicleAssignment,
 } from '../domain/vehicles';
 import type { Actor, Clock, Random } from './identity-ports';
+import type { CompanyChoicesStore } from './company-choices';
+import type { VehiclePaperStore } from './vehicle-papers';
 import { fail, ok, type Result } from './result';
 import type { SiteStore } from './site-ports';
 
@@ -427,6 +429,11 @@ export interface MyVehicle {
   readonly unit: OdometerUnit;
   /** The highest reading recorded on the vehicle, by anyone: where the next trip starts. */
   readonly lastReading: number | null;
+  /**
+   * The last day of the latest inspection certificate the office recorded, or null when it
+   * recorded none; present only while the company choice for the driver's note is on (BC45).
+   */
+  readonly inspectionValidUntil?: LocalDate | null;
 }
 
 export interface MyVehicles {
@@ -438,9 +445,32 @@ export interface MyVehicles {
   readonly vehicles: readonly MyVehicle[];
 }
 
+/** What the driver's note needs: the company's choice and the papers the office typed. */
+export interface DriverNoteDeps {
+  readonly choices: Pick<CompanyChoicesStore, 'get'>;
+  readonly papers: Pick<VehiclePaperStore, 'list'>;
+}
+
+/**
+ * The latest inspection certificate per vehicle, or null while the choice is off (ADR 0049
+ * amendment of 23 December 2026). Only the last day leaves here: no reference and no other paper.
+ */
+async function inspectionDays(note: DriverNoteDeps): Promise<Map<string, LocalDate> | null> {
+  const choices = await note.choices.get();
+  if (choices?.workerVehiclePapers !== true) return null;
+  const latest = new Map<string, LocalDate>();
+  for (const paper of await note.papers.list()) {
+    if (paper.kind !== 'inspection-certificate') continue;
+    const known = latest.get(paper.vehicleId);
+    if (known === undefined || paper.validUntil > known)
+      latest.set(paper.vehicleId, paper.validUntil);
+  }
+  return latest;
+}
+
 /** The vehicles the signed-in member holds today, for the trip form on Today. */
 export async function myVehicles(
-  deps: VehicleDeps,
+  deps: VehicleDeps & { readonly driverNote: DriverNoteDeps },
   actor: Actor | null,
 ): Promise<Result<MyVehicles>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
@@ -459,9 +489,10 @@ export async function myVehicles(
     ),
   ];
   if (ids.length === 0) return ok({ date, earliestDate, workerId: worker.id, vehicles: [] });
-  const [vehicles, readings] = await Promise.all([
+  const [vehicles, readings, inspections] = await Promise.all([
     deps.vehicles.listVehicles(),
     deps.vehicles.lastReadings(ids),
+    inspectionDays(deps.driverNote),
   ]);
   return ok({
     date,
@@ -475,6 +506,9 @@ export async function myVehicles(
         plate: vehicle.plate,
         unit: vehicle.unit,
         lastReading: readings.get(vehicle.id) ?? null,
+        ...(inspections === null
+          ? {}
+          : { inspectionValidUntil: inspections.get(vehicle.id) ?? null }),
       })),
   });
 }

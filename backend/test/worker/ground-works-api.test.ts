@@ -234,6 +234,46 @@ describe("the office's ground-works record", () => {
     expect(await reason(long)).toBe('length');
   });
 
+  it('keeps the steps near a transport pipeline, read by the crew, and audits no day (ADR 0090)', async () => {
+    const steps = {
+      nearPipeline: true,
+      operatorsNotifiedOn: addDays(today(), -30),
+      operatorsAnsweredOn: addDays(today(), -10),
+      startConfirmedOn: null,
+      findingsSignedOn: null,
+      nearGas: true,
+    };
+    const first = await save(admin, steps);
+    expect(first.status).toBe(200);
+    expect(await json(first)).toMatchObject({ ...steps, version: 1 });
+    // Sent again after a lost answer: unchanged. Without the fields, from an older page: kept.
+    expect((await json<Record_>(await save(admin, steps))).version).toBe(1);
+    expect(await json(await save(admin, { version: 1, plansReceivedOn: today() }))).toMatchObject({
+      ...steps,
+      version: 2,
+    });
+    expect((await json<{ record: unknown }>(await page(robin))).record).toMatchObject(steps);
+    const wrong = await save(admin, {
+      ...steps,
+      version: 2,
+      operatorsAnsweredOn: addDays(today(), -31),
+    });
+    expect(wrong.status).toBe(422);
+    expect(await reason(wrong)).toBe('before-notice');
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'ground-works.save' AND resource_id = ? ORDER BY rowid LIMIT 1",
+    )
+      .bind(order.id)
+      .first<{ metadata: string }>();
+    expect(JSON.parse(audit?.metadata ?? '{}')).toMatchObject({
+      nearPipeline: 1,
+      operatorsNotified: 1,
+      startConfirmed: 0,
+      nearGas: 1,
+    });
+    expect(audit?.metadata).not.toContain(steps.operatorsNotifiedOn);
+  });
+
   it('is typed only by administrators and seen only by those who see the order', async () => {
     expect((await save(sam)).status).toBe(403);
     expect((await save(robin)).status).toBe(403);

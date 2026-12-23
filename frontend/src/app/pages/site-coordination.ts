@@ -11,6 +11,7 @@ import { Api, ApiError } from '../api/api';
 import type { Member, Worker } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { PriorNotice } from './prior-notice';
 import { SiteCoordinationPlan, type CountedFacts } from './site-coordination-plan';
 import {
   coordinatorAdvice,
@@ -86,7 +87,7 @@ function draftOf(facts: SiteCoordination): Draft {
  */
 @Component({
   selector: 'flie-site-coordination',
-  imports: [SiteCoordinationPlan],
+  imports: [PriorNotice, SiteCoordinationPlan],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     fieldset {
@@ -157,6 +158,7 @@ function draftOf(facts: SiteCoordination): Draft {
             [startsOn]="facts.startsOn"
             (taken)="takeOver($event)"
           />
+          <flie-prior-notice [facts]="facts" [address]="address()" [projectId]="projectId()" />
           <form class="form" (submit)="$event.preventDefault(); save()">
             <div class="form-row">
               <div class="field grow">
@@ -377,6 +379,8 @@ export class SiteCoordinationCard {
   readonly canManage = input(false);
   /** The site's project, whose chain names the contractors. */
   readonly projectId = input<string | null>(null);
+  /** The site's address, item 2 of the prior notice. */
+  readonly address = input('');
 
   protected readonly activities = RISK_ACTIVITIES;
   protected readonly countFields = COUNT_FIELDS;
