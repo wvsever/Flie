@@ -1944,6 +1944,12 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `CHECK_PORT_OFFSET=800 npm run check`, first run: every step passed (backend 438 unit tests, 855 in workerd and 21 on Node.js; Angular 778 in 113 files; workloads, build, bundle, smoke 14/14, backup rehearsal 18/18, bootstrap 10/10, Node.js host 15/15, demo browser tests 25) except one browser test of 258: `shell.spec.ts` *every screen fits the viewport* on mobile did not find the sign-in page's persona button within 5 seconds, a page this change does not touch; it passed on desktop in the same run and on both projects when `shell.spec.ts` was rerun alone (28 passed). Two more full runs after the commit, with the machine's load average between 37 and 73 on 4 cores: the second failed on 9 backend tests in unchanged files (5-second test and 10-second hook timeouts, one `cloudflare-pool` start timeout) and 4 demo-walk tests; the third, with `CHECK_JOBS=2`, passed every step except the browser tests, where 68 of 220 failed across 32 spec files, most at sign-in (*Hello* not found) or on timeouts. `withholding-checks.spec.ts` rerun alone right after passed 8 of 8. So no run of `npm run check` passed completely for this change.
 - **Not proven:** payments recorded in Flie (proposed to the owner), a deployed installation, physical phones.
 
+**Results: past payment days on Before a payment, 23 December 2026** — [ADR 0053 correction](adr/0053-advice-before-a-payment.md#correction-23-december-2026-past-payment-days). Local only, synthetic companies and checks; no migration and no API change.
+
+- **Screens:** `payment-advice.spec.ts`, 8 tests, 3 of them new: the earlier check that counted on a past day is found and the company's checks are read once; no advice when they cannot be read, until a retry; no advice when 200 checks came back and all are later than the day.
+- **Browser:** `tests/e2e/withholding-checks.spec.ts`, 10 passed on mobile and desktop; its past payment day now reads the company's checks from the server. No browser test has an earlier check on that day; the component test covers it.
+- **Not run:** the backend tests and the full frontend suite, because only this page and its texts changed.
+
 ## EV-18787110-b1a9-4b9c-a51b-b0c50902b5cd
 
 **Working-time advice**
@@ -2625,6 +2631,45 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screen:** `frontend/src/app/pages/dossier.spec.ts`: the form's own words and the law it names, and what it sends.
 - **Browser:** `tests/e2e/dossier.spec.ts`: a recognition recorded with its class, with Axe on the open form.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-f4885a1c-ed18-425f-a435-5578e19250ab
+
+**Work rules' hours from the plan, and the daily minimum (BC41)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/work-rules-suggestion-rules.spec.ts`: days, window, hours per person and week, rounding and the ranges read.
+- **Screens:** `work-rules-hours.spec.ts`: the form is filled in without names and without saving. `plan-work-rules.spec.ts`: a day below the minimum.
+- **Browser:** `tests/e2e/work-rules-hours.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-d1937b1d-90b4-4aed-a0c2-7981ef2217c7
+
+**Dust rules on Flemish sites (BC39)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Screen:** `frontend/src/app/pages/site-dust.spec.ts`: the measures, limits and source on an active Flemish site; nothing for another region, no region or an archived site; nothing to fill in.
+- **Browser:** `tests/e2e/site-dust.spec.ts`: a supervisor reads the card on a Flemish site, with Axe; it is absent when the site is Walloon.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-ca2b2707-b677-463c-97bd-7ff3b85dff69
+
+**Reading Catena and comparing it with the chain (BC33)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, invented answers, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Adapter:** `backend/test/integrations/catena-reader.test.ts`: the three searches and their bodies, paging, a refusal, a lost, late or malformed answer, no token, no contact person passed on, and every missing setting.
+- **Server:** `backend/test/worker/chain-api.test.ts`: off by default, administrators only, the company's own number, and an unchanged chain after reading.
+- **Screen:** `frontend/src/app/pages/catena-compare.spec.ts` and `project-catena.spec.ts`: matching by number, the differences, incomplete answers and each failure.
+- **Browser:** `tests/e2e/project-catena.spec.ts`: comparing and taking over a reference through the local mock, with Axe.
+- **Not covered:** any call to RSZ, in simulation or production.
 
 ## EV-24a86d49-8e62-444f-a570-ac0e40d17ba3
 

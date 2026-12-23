@@ -1857,6 +1857,20 @@ This generalises how the Check in and out at work start date is already handled 
 
 **Owning detail** — [ADR 0074](adr/0074-collective-agreement-sources.md).
 
+## D-4a08e122-f78b-4614-8c07-c063a3cdf607
+
+**The owner accepts the Flemish dust rules as BC39's first regional rule**
+
+**Status** — Accepted by the project owner on 23 December 2026, choosing "Yes, office and supervisors" to the question "Show the Flemish dust rules on Flemish sites, as the first rule for BC39?".
+
+**Decision and reason** — A site recorded in Flanders shows a short card with the dust measures and speed limits of VLAREM II, chapter 6.12, to administrators and supervisors, marked as not validated by a specialist. Nothing is recorded or blocked. The text and its dates are saved, it needs no new data, and supervisors apply it on site. It meets the conditions of [D-9adaa761-e128-4acb-9d71-4ce982a5802a](#d-9adaa761-e128-4acb-9d71-4ce982a5802a).
+
+**Alternatives considered** — Showing it to administrators only; no regional rule for now.
+
+**Affected tickets** — BC39.
+
+**Owning detail** — [ADR 0075](adr/0075-flemish-dust-rules.md).
+
 ## D-75489898-6fb7-4381-b1e6-c61d8d14176a
 
 **BC27: works near a transport pipeline or a gas pipe, and a choice for the note on utility plans**

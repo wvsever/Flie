@@ -3618,13 +3618,28 @@ def check_fresh_publication(root, paths, stage):
                       {"stage": stage, "blockers": blockers})
 
 
+def live_objections(result, digests):
+    """Propositions whose current digest this review objects to or could not review; readiness must keep seeing them."""
+    found = {i["propositionId"] for i in result.get("items", [])
+             if i["inputSha256"] == digests.get(i["propositionId"])
+             and (i["disposition"] != "PASS" or any(f["severity"] in protocol.BLOCKING and f["resolution"] == "OPEN"
+                                                    for f in i["findings"]))}
+    for b in result.get("blocked", []):
+        current = digests.get(b["propositionId"])
+        if b.get("inputSha256", current) == current:
+            found.add(b["propositionId"])
+    return sorted(found)
+
+
 def withhold_stale_reviews(ex, wt, base_ref, paths):
     """Drop independent reviews whose dependency changed on main from a bulk publication, or change nothing.
 
     One such review used to block every other review of its publication. Only a publication of nothing but new ordinary
-    INITIAL_REVIEW results qualifies, and only for a changed dependency digest. Each result is a separate accepted
-    submission: a withheld one is never edited or published and stays staged as evidence, so its propositions still
-    need a new review. Every remaining file passes the complete publication checks. Returns the withheld rows.
+    initial or final review results qualifies, and only for a changed dependency digest. A result with an objection to
+    a current proposition is never withheld: readiness would no longer see the objection. So withholding can only
+    remove passes. Each result is a separate accepted submission: a withheld one is never edited or published and stays
+    staged as evidence, so its propositions still need a new review. Every remaining file passes the complete
+    publication checks. Returns the withheld rows.
     """
     from . import quality
     paths = [path for path in paths if path]
@@ -3638,9 +3653,13 @@ def withhold_stale_reviews(ex, wt, base_ref, paths):
         return []
     if ex.git("ls-tree", "-r", "--name-only", base_ref, "--", *stale, cwd=wt):
         return []  # never remove a result that main already holds
+    if any(not RESULT_FILE.fullmatch(pathlib.PurePosixPath(path).name) or "-IMPROVEMENT-" in path for path in paths):
+        return []
+    digests = {pid: record["digest"] for pid, record in queue.snapshot(wt)["records"].items()}
     for path in stale:
         result = json.loads((wt / path).read_bytes())
-        if result.get("phase") != "INITIAL_REVIEW" or result.get("reviewPurpose") == "ADVERSARIAL":
+        if (result.get("phase") not in REVIEW_PHASES or result.get("reviewPurpose") == "ADVERSARIAL"
+                or live_objections(result, digests)):
             return []
     ex.git("rm", "--quiet", "--", *stale, cwd=wt)
     ex.git("commit", "--quiet", "--no-verify", "-m",

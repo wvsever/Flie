@@ -477,6 +477,17 @@ export const pagesNl: PageMessages = {
   'workRules.none': 'Nog niets ingevuld.',
   'workRules.remove': 'Verwijderen',
   'workRules.removeOne': 'De uren vanaf {from} verwijderen',
+  'workRules.suggest.title': 'Vertrekken van je planning',
+  'workRules.suggest.hint':
+    'Flie kan tonen binnen welke dagen en uren je planning van de laatste 26 weken past, als vertrekpunt voor het formulier hieronder. Dat is wat gepland was, niet wat je arbeidsreglement zegt of mag zeggen.',
+  'workRules.suggest.look': 'De laatste 26 weken bekijken',
+  'workRules.suggest.none': 'In de laatste 26 weken was niets gepland.',
+  'workRules.suggest.days': 'Geplande shifts: {count}. Per dag: {days}.',
+  'workRules.suggest.hours':
+    'Van {start} tot {end}. Per persoon: {min} tot {max} u per dag, hoogstens {week} u per week, pauzes inbegrepen.',
+  'workRules.suggest.take': 'Het formulier invullen',
+  'workRules.suggest.taken':
+    'Hieronder ingevuld. Vergelijk het met je arbeidsreglement, verbeter het en sla op.',
   'workRules.addTitle': 'De uren vanaf een datum invullen',
   'workRules.from': 'Vanaf',
   'workRules.days': 'Dagen van de week',
@@ -510,6 +521,7 @@ export const pagesNl: PageMessages = {
   'planWorkRules.early': '{name}, {date} {time}: begint vóór {limit}',
   'planWorkRules.late': '{name}, {date} {time}: eindigt na {limit}',
   'planWorkRules.dailyMax': '{name}, {date}: {hours} u gepland, boven {limit} u',
+  'planWorkRules.dailyMin': '{name}, {date}: {hours} u gepland, onder {limit} u',
   'planWorkRules.weeklyMax': '{name}, deze week: {hours} u gepland, boven {limit} u',
   'planWorkRules.next':
     'Buiten de uren van je arbeidsreglement: een rooster daarbuiten vraagt een wijziging van het arbeidsreglement (Arbeidsreglementenwet art. 11 en 12) of een afwijking.',
@@ -1041,6 +1053,47 @@ export const pagesNl: PageMessages = {
   'copy.error.rejected': 'De maildienst weigerde het bericht of het adres.',
   'copy.error.rate-limited': 'De limiet van de maildienst is bereikt; probeer later opnieuw.',
   'copy.error.unavailable': 'De maildienst was niet bereikbaar; probeer later opnieuw.',
+  'catena.title': 'Vergelijken met Catena (RSZ)',
+  'catena.hint':
+    'Leest de aangiften van je bedrijf bij de RSZ en vergelijkt ze met de keten hierboven. Er wordt niets bewaard, en bij de RSZ wordt niets aangegeven of gewijzigd.',
+  'catena.mock': 'Testgegevens: niets komt van de RSZ',
+  'catena.simulation': 'Simulatie van de RSZ',
+  'catena.fetch': 'Ophalen uit Catena',
+  'catena.busy': 'Bezig met lezen…',
+  'catena.none': 'Catena toont geen aangifte waaraan je bedrijf deelneemt.',
+  'catena.choose': 'Kies de aangifte van dit project.',
+  'catena.from': 'vanaf {day}',
+  'catena.compare': 'Vergelijken',
+  'catena.compareWith': 'Vergelijken met {reference}',
+  'catena.more':
+    'De eerste {shown} van {total} worden getoond. Zoek een andere op in de dienst van de RSZ zelf.',
+  'catena.compared': 'Vergeleken met {reference}',
+  'catena.notJudged':
+    'Bedrijven worden herkend aan hun ondernemingsnummer. Beide kanten kunnen verouderd zijn; Flie oordeelt niet welke.',
+  'catena.status': 'Status bij de RSZ: {status}.',
+  'catena.partial': 'Niet alles kon worden gelezen, dus hier kan een bedrijf ontbreken.',
+  'catena.both': 'In beide',
+  'catena.same': 'geen verschillen gevonden',
+  'catena.onlyCatena': 'Alleen in Catena',
+  'catena.onlyFlie': 'Alleen in Flie',
+  'catena.withoutNumber': 'In Flie zonder ondernemingsnummer, dus niet vergeleken',
+  'catena.use': 'Deze referentie gebruiken',
+  'catena.useFor': 'Deze referentie gebruiken voor {name}',
+  'catena.unnamed': 'Een bedrijf zonder naam of nummer',
+  'catena.notShown': 'Catena toont je bedrijf geen aangifte {reference}.',
+  'catena.ownNumber': 'Voeg eerst je eigen bedrijf toe aan de keten, met het ondernemingsnummer.',
+  'catena.refused': 'De RSZ weigerde de vraag ({code}). Er is niets gelezen.',
+  'catena.unreadable':
+    'Het antwoord van de RSZ had niet de gepubliceerde vorm, dus Flie toont er niets van.',
+  'catena.unavailable': 'De RSZ gaf geen antwoord. Er is niets gelezen; je kunt opnieuw proberen.',
+  'catena.noToken':
+    'De RSZ gaf geen toegang. Wie deze installatie beheert, kijkt de instellingen van Catena na.',
+  'catena.differs.starts': 'Begint op {flie} in Flie, op {catena} in Catena.',
+  'catena.differs.ends': 'Eindigt op {flie} in Flie, op {catena} in Catena.',
+  'catena.differs.amount':
+    '{flie} zonder btw in Flie, {catena} in Catena, dat niet zegt of de btw inbegrepen is.',
+  'catena.differs.hiredBy':
+    'Ingeschakeld door {flie} in Flie, door ondernemingsnummer {catena} in Catena.',
   'chain.title': 'Keten van bedrijven ({count})',
   'chain.empty': 'Nog geen bedrijven vastgelegd. Begin met de opdrachtgever.',
   'chain.own': 'ons bedrijf',
@@ -2820,6 +2873,29 @@ export const pagesNl: PageMessages = {
   'coordination.person.hint':
     'Alleen als de coördinator al een werknemer of gebruiker in Flie is. De werfleider ziet de naam, om te weten wie te contacteren. Wie de persoon wist, verwijdert de koppeling; het bedrijf blijft.',
   'coordination.person.contact': 'Te contacteren coördinator op de werf: {name}.',
+  'siteDust.title': 'Stof op de werf (Vlaanderen)',
+  'siteDust.scope':
+    'Voor bouw-, sloop- en infrastructuurwerken in openlucht die een aannemer uitvoert.',
+  'siteDust.oneOf':
+    'Neem bij breken, zandstralen, polijsten, slijpen, boren, frezen, zagen of slopen minstens een van deze maatregelen, voor zover de veiligheid het toelaat. Dit geldt niet als de werken op de werf in totaal minder dan een dag duren (art. 6.12.3).',
+  'siteDust.screen': 'Scherm de plaats van het werk af met doeken of zeilen',
+  'siteDust.mist': 'Benevel de plaats waar gewerkt wordt',
+  'siteDust.wet': 'Bevochtig ter hoogte van het toestel dat stof maakt',
+  'siteDust.extract':
+    'Gebruik rechtstreekse stofafzuiging op breekhamers, polijstmachines, slijpschijven, boormachines, freesmachines en schuurmachines',
+  'siteDust.more': 'Andere stofregels',
+  'siteDust.low': 'Houd het stof van de werken zo laag mogelijk.',
+  'siteDust.demolition':
+    'Slopen bij droog weer, of bij wind die zichtbaar stof verspreidt: vernevel of bevochtig voor zover de veiligheid het toelaat, behalve bij sloopwerk dat minder dan een dag duurt.',
+  'siteDust.speed':
+    'Voertuigen rijden op een bouwwerf hoogstens 20 km/u. Bij wegwerkzaamheden: hoogstens 30 km/u vanaf 3.500 kg brutogewicht en hoogstens 40 km/u daaronder.',
+  'siteDust.equipment':
+    'Onderhoud en controleer installaties die stof veroorzaken of beperken, en vervang stoffilters op tijd.',
+  'siteDust.instructions':
+    'Geef het eigen personeel en dat van derden procedures en instructies voor stoffig werk en voor het vervoeren, laden en lossen van stuivende stoffen, met de relevante punten uit bijlage 6.12.',
+  'siteDust.article': '(art. {articles})',
+  'siteDust.source':
+    'VLAREM II, hoofdstuk 6.12, verplicht voor aannemers sinds 1 januari 2017, zoals gelezen op 23 december 2026. Niet gevalideerd door een specialist. Flie legt hier niets vast en blokkeert niets.',
   'siteDossier.title': 'Papieren in het dossier',
   'siteDossier.hint':
     'Het kantoor houdt het dossier bij. Referenties en kopieën worden hier niet getoond. Vraag het kantoor om een document in te vullen of te verbeteren.',
@@ -3559,6 +3635,11 @@ export const pagesNl: PageMessages = {
   // Advice before a payment to a counterparty (BC3, ADR 0053).
   'withholding.beforePayment':
     'Vóór een betaling: wat je controles zeggen op de dag dat je betaalt',
+  'paymentAdvice.earlierReading': 'Eerdere controles van dit bedrijf worden gelezen…',
+  'paymentAdvice.earlierFailed':
+    'De eerdere controles van dit bedrijf konden niet worden gelezen, dus Flie zegt niets over deze dag.',
+  'paymentAdvice.earlierCut':
+    'Flie las de laatste {count} controles van dit bedrijf, en ze zijn allemaal van na deze dag. Er kan een oudere controle bestaan, dus Flie zegt niets over deze dag.',
   'paymentAdvice.title': 'Vóór een betaling',
   'paymentAdvice.titleFor': 'Vóór een betaling aan {name}',
   'paymentAdvice.hint':

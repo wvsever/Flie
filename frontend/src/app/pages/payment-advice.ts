@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
   signal,
@@ -19,10 +20,14 @@ import {
   counterpartyLines,
   readCompanyNumber,
   type CheckOutcome,
+  type WithholdingCheck,
   type WithholdingListing,
   WITHHOLDING_SERVICE,
 } from './withholding-check-rules';
 import { WithholdingProposal } from './withholding-proposal';
+
+/** The server returns at most this many checks of one company, newest first. */
+const HISTORY_LIMIT = 200;
 
 /**
  * Advice before a payment to a counterparty (BC3, ADR 0053). The office chooses the company and
@@ -115,6 +120,24 @@ import { WithholdingProposal } from './withholding-proposal';
             <p class="small notice-error" role="status">{{ i18n.t('paymentAdvice.badDay') }}</p>
           }
         </form>
+      }
+
+      @if (historyNeeded() !== null) {
+        @if (historyFailed()) {
+          <div class="notice notice-error" role="alert">
+            <p>{{ i18n.t('paymentAdvice.earlierFailed') }}</p>
+            <button type="button" class="btn btn-secondary" (click)="retryHistory()">
+              {{ i18n.t('common.retry') }}
+            </button>
+          </div>
+        } @else {
+          <p class="muted" role="status">{{ i18n.t('paymentAdvice.earlierReading') }}</p>
+        }
+      }
+      @if (historyCut()) {
+        <p class="notice" role="note" data-history-cut>
+          {{ i18n.t('paymentAdvice.earlierCut', { count: historyLimit }) }}
+        </p>
       }
 
       @if (advice(); as advice) {
@@ -224,24 +247,58 @@ export class PaymentAdvicePage implements OnInit {
   protected readonly chosen = computed(
     () => this.options().find((option) => option.companyNumber === this.companyNumber()) ?? null,
   );
-  protected readonly advice = computed(() => {
+  protected readonly historyLimit = HISTORY_LIMIT;
+  /** Every check read of a company, by number, once a day before its latest one was asked for. */
+  private readonly histories = signal<ReadonlyMap<string, readonly WithholdingCheck[]>>(new Map());
+  protected readonly historyFailed = signal(false);
+  /**
+   * The company whose earlier checks must be read first: the listing holds only the latest one,
+   * which says nothing about a payment day before it.
+   */
+  protected readonly historyNeeded = computed(() => {
+    const listing = this.listing();
+    const number = this.chosen()?.companyNumber;
+    if (listing === null || number === undefined || !this.dayValid()) return null;
+    if (this.histories().has(number)) return null;
+    const latest = listing.checks.find((check) => check.companyNumber === number);
+    if (latest === undefined) return null;
+    const day = localToday(this.company.timeZone(), new Date(latest.checkedAt));
+    return day > this.paymentDay() ? number : null;
+  });
+  private readonly judged = computed(() => {
     const listing = this.listing();
     const chosen = this.chosen();
-    if (listing === null || chosen === null || !this.dayValid()) return null;
+    if (listing === null || chosen === null || !this.dayValid() || this.historyNeeded() !== null)
+      return null;
     return paymentAdvice(
-      listing.checks,
+      this.histories().get(chosen.companyNumber) ?? listing.checks,
       chosen.companyNumber,
       this.paymentDay(),
       listing.staleAfterDays,
       this.company.timeZone(),
     );
   });
+  /** All checks read are later than the payment day, and older ones were not read. */
+  protected readonly historyCut = computed(
+    () =>
+      this.judged()?.latest === null &&
+      (this.histories().get(this.companyNumber())?.length ?? 0) >= HISTORY_LIMIT,
+  );
+  /** Nothing is said about a day whose checks were not all read. */
+  protected readonly advice = computed(() => (this.historyCut() ? null : this.judged()));
   /** The check an amount may be proposed on: an obligation, and not stale on the payment day. */
   protected readonly proposalCheck = computed(() => {
     const advice = this.advice();
     if (advice === null || advice.latest?.outcome !== 'obligation') return null;
     return advice.lines.some((line) => line.kind === 'stale') ? null : advice.latest;
   });
+
+  constructor() {
+    effect(() => {
+      const number = this.historyNeeded();
+      if (number !== null) void this.readHistory(number);
+    });
+  }
 
   ngOnInit(): void {
     this.paymentDay.set(localToday(this.company.timeZone()));
@@ -258,6 +315,23 @@ export class PaymentAdvicePage implements OnInit {
       this.error.set(null);
     } catch (error: unknown) {
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
+    }
+  }
+
+  protected retryHistory(): void {
+    const number = this.historyNeeded();
+    if (number !== null) void this.readHistory(number);
+  }
+
+  private async readHistory(number: string): Promise<void> {
+    this.historyFailed.set(false);
+    try {
+      const { checks } = await this.api.get<WithholdingListing>(
+        `/withholding-checks?companyNumber=${number}`,
+      );
+      this.histories.update((known) => new Map(known).set(number, checks));
+    } catch {
+      this.historyFailed.set(true);
     }
   }
 
