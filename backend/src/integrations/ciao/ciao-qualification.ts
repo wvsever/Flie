@@ -512,7 +512,7 @@ export function evidencePack(
 ): string {
   const count = (result: CaseResult): string =>
     String(outcomes.filter((item) => item.result === result).length);
-  const cell = (text: string): string => text.replace(/\|/g, '\\|').replace(/\s+/g, ' ');
+  const cell = (text: string): string => text.replace(/[\\|]/g, '\\$&').replace(/\s+/g, ' ');
   return [
     '# CIaO simulation evidence',
     '',

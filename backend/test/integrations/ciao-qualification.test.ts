@@ -221,6 +221,14 @@ describe('the evidence pack', () => {
     expect(pack).toContain('not an approval by RSZ');
   });
 
+  it('keeps a pipe or a backslash inside its table cell', () => {
+    const [first] = emptyPack(String.raw`a\|b`);
+    if (first === undefined) throw new Error('no case');
+    expect(evidencePack([first], { day: '2026-12-23', release: 'abc' })).toContain(
+      String.raw`| a\\\|b |`,
+    );
+  });
+
   it('lists every case as not run, with a reason, when nothing ran', () => {
     const pack = emptyPack('No credentials configured');
     expect(pack).toHaveLength(CASES.length);
