@@ -1,0 +1,1769 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-735b925d-e619-4c6d-ba39-a9e2a3854e70",
+  "sessionId": "claude-20261223-fr8",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 921,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-3f196baf63d0aa65d26b9233",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-fr8"
+      },
+      "baseCommit": "ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+      "startedAt": "2026-12-23T14:36:49Z",
+      "completedAt": "2026-12-23T14:47:21Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+          "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+          "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+          "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+        }
+      ],
+      "assigned": [
+        "lk-0e36440c-21fd-4a27-816b-95aec6f18c8e",
+        "lk-15694e69-38aa-4299-8663-5f19ae70dda4",
+        "lk-177d9586-5d5a-4e4d-bdc3-be58c912f44c",
+        "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+        "lk-276fa364-6fcc-48a3-a368-3c26e0304f33",
+        "lk-2b4ff33b-0431-4ecf-b502-cbcb7579e34a",
+        "lk-5e15ae5c-27fd-4b32-bf04-beae1d834248",
+        "lk-8e8f155e-d451-4942-ad8e-1d1913385c4b",
+        "lk-a27dba35-1cf4-4a2c-8c6b-a10a379ccf33",
+        "lk-a6750baf-7438-4b82-93de-b90df731c9ab",
+        "lk-b409baf7-dc52-459d-92e5-d08604d27107",
+        "lk-b4b61ee8-c736-4b84-8c86-c4371dfd74b5",
+        "lk-da2cbc9e-60de-49ef-b66a-17b4884915a1",
+        "lk-df018c77-af11-41cb-8d6b-fc47c68560c7",
+        "lk-e0d0614d-fb08-4ee8-8581-971931b7ee3b",
+        "lk-f55b626d-3033-44ed-8e1b-583cfce84d88"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0e36440c-21fd-4a27-816b-95aec6f18c8e",
+          "inputSha256": "72a1a573312833a775840f9336fb9cc096e589364aaacfe672f1aaf61c623de3",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "The record presents small dewatering and other non-classified extractions only as 'outside chapter 5.53' and its limitation sends them to art. 6.9.1.1 alone. Art. 6.9.1.2 (version from 5 March 2010, p-06e50ffb12389ad913b211ba), which art. 6.9.0.1 (p-3891b22d79b716bd4e93370d) applies to non-classified groundwater extraction and boreholes, repeats the three sentences of art. 5.53.2.1 word for word, including the clay plugs or cementing. A contractor with a small site dewatering would wrongly conclude that this rule does not apply.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Keep the exemptions from classification, but state in the same exception that art. 6.9.1.2 imposes the same rule on non-classified extractions and boreholes. Cite p-06e50ffb12389ad913b211ba and p-3891b22d79b716bd4e93370d as evidence and link lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b in the limitation next to lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7",
+                "e2"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "Exemption c of rubric 53 (at most 150 m³ net a year) covers only applications other than those classified in rubric 53.5, 1° (operation of public roads, tunnels included, or public transport infrastructure) and 53.5, 2° (water control in mining subsidence areas). The record says only 'needed for the listed uses', so it hides this carve-out. The quotation e7 contains it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Write: 'dewatering of at most 150 m³ net a year needed to keep structures or sites in use or to maintain them, except the dewatering classified in rubric 53.5, 1° (public roads and public transport infrastructure) or 53.5, 2° (mining subsidence areas)'.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-71769b721271d454f9ad3a02",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-28087a67bb3a6c2f77d3d958",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e3e9f070588e63ce582bb01d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-428476a844aaeede9f702335",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c72543cbe603ddb9a990141e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-68bbf34722ac16e9d3759fd5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-616080d736b9a0de54f47319",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c71c1ef07d662b2559e980e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5105981344cd985ee9aa7db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-add271578a63200e28dfba34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-937b9f0f68830b2270d5dd03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a8b6ecdf5bb49eccf7dff64f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-464746ec4d83dd7210468eb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-026bb255a560453825cf219a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76d00d45014823a3166ae1f0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cf4220667155f539c1545c86",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-231bb9ab807d78c21f35c16c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5b539a484b5d330c5db0b562",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-998d2c6ee921c6e952179e6c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06e50ffb12389ad913b211ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3891b22d79b716bd4e93370d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Code of good practice of annex 5.53.1 (technical detail on sealing): not compared"
+          ],
+          "notes": "The rule itself, its alternatives, date and transition match the text."
+        },
+        {
+          "propositionId": "lk-15694e69-38aa-4299-8663-5f19ae70dda4",
+          "inputSha256": "aca4bb68796ff3df95f88f12e41cb807679040e8a21b8461c8f52d18d5b5d8dd",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7b40982828d8ec64ad03fa23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da61c8f00bf927f7bcbc6c11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c462901c78f480a5c0c5d1bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8f3d86b3f8a916990ed963d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e6602274ca4bd4c996879389",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3308133f00125722077959d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb76c6223931f657d2208031",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce52cfd9497f351fdaef3518",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-081202e24445298f0ca0ddb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6a4b54a66d9e265033677127",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d61bf950d32e1e584cb2b8be",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-daba1ad11a1c421daa62aa5a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Product rules on heating fuels (sulphur content): not archived; they may be stricter than this article, so its practical effect stays unknown"
+          ],
+          "notes": "Limit, zones and scope checked against arts. 4.4.1.2, 1.1.2 and 3.1.1 § 1. The dependency was read.",
+          "dependencyDigests": {
+            "lk-19e8ad1c-ca99-4be5-b4b4-65aed6aae8da": "bfed834030b294ad4b5634351230babe7f13d466922938d6a559b78ac10980ad"
+          },
+          "attestation": {
+            "propositionSha256": "aca4bb68796ff3df95f88f12e41cb807679040e8a21b8461c8f52d18d5b5d8dd",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a classified installation in the Flemish Region that heats buildings in a protection zone or special protection zone of art. 1.1.2; a construction company can operate one.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-177d9586-5d5a-4e4d-bdc3-be58c912f44c",
+          "inputSha256": "e35ab7501c0f616877437e57fbea54e54ce2498b2ac64c636281e17f71280284",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f3480a381e2960978446f584",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a376648d0ab0d76ba372635d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ba11f56aec238238b457aeb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f587e773f780f5c9fe9d66f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b69f0973f014722afc544290",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1da3ef29fe149a95025b832b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-628a88590184136c92f453f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a18d37738d655e332f8a2a0e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2baa2427b24a0171c9ae06fb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-057439a9494883b3b4b750ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c0d9e370c39e0b3a60adb8a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9250e64cd084b951f8e0775",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12b7640fec58a742f7080d15",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Rules that set the permitted load and the product rules for movable gas containers (ADR, pressure-equipment rules): not read; the record states this"
+          ],
+          "notes": "Arts. 5.16.4.1.1, 5.16.4.2.1, 5.16.4.2.2 and 5.17.3.2.11 read. The actor names only the subrubric 16.4 operator while the second condition extends the subsection to gas stores; the linked target covers that operator.",
+          "dependencyDigests": {
+            "lk-322ffdd6-2134-44c2-9349-c4c4fe18e1cc": "831706f3f7a8b99a198061e9c557567a7d45b38bec2c960b69b53e0545486d56"
+          },
+          "attestation": {
+            "propositionSha256": "e35ab7501c0f616877437e57fbea54e54ce2498b2ac64c636281e17f71280284",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to an operator in the Flemish Region that fills movable gas containers in an installation of subrubric 16.4; most construction companies only store or use such containers.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+          "inputSha256": "5e08978a0725239cf83c6316d201b1188146b42c3d708927a7ace0c5912eebe4",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The record names only existing installations and the chapter exclusions. VLAREM II also limits siting rules (inplantingsregels) in part 3. Art. 3.1.1 § 5 (version from 23 February 2017, p-78a75d56aafbb7ca60a2131d): unless the environmental conditions say otherwise, siting rules do not apply to a new installation, or a permitted change to it, if they would prevent the right to operate obtained by a permit or notification, nor at renewal of that permit; siting rules that apply only because the classification list or a spatial plan changed also do not apply to a new change of at most 100 % of the operation allowed on that date. Art. 3.2.1.1 (p-c838b76466f43dc529bb350a) gives the first exemption to existing installations and art. 3.2.2.2 (p-cafd1dadd5b56693fbddd637) exempts a change of an existing installation of at most 100 % of the operation allowed on 1 January 1993. A lawfully permitted plant next to which a residential area is later designated would be shown as prohibited. The archived text does not define 'inplantingsregels'; a prohibition based only on location or distance fits its ordinary meaning.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add an exception that states art. 3.1.1 § 5 for new installations with an acquired right to operate, and arts. 3.2.1.1 and 3.2.2.2 for existing installations and their changes, with those passages as evidence. State as a limitation that the text does not define 'inplantingsregels'. Mention art. 3.2.2.1 (parts added after 1 January 1993 do not share the transitional rules).",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The record says the boundaries of residential areas follow from spatial planning rules that were not read. Art. 1.1.2 itself defines 'gebied' (p-5bc786d2a6a49d8e08f51174, p-cd8809d6ece6341821f83a76): areas of the regional plans, and areas and designation categories of other plans, spatial implementation plans and valid subdivision permits, which are equated with the regional-plan areas.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add that art. 1.1.2 ('gebied') equates the corresponding categories of the later plans, such as 'wonen', and valid subdivision permits with the regional-plan areas; keep the statement that the plans themselves were not read.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title limits the permit deviation to 'ceramic products'. That is the heading of section 5.30.1, but art. 5.30.1.1 applies the section to subrubrics 20.3.5, 30.2.1° and 30.9, and 30.2.1° in annex 1 (version from 3 November 2026, p-fd06f9bf5107679ef9915583) also covers objects of clay, gypsum, concrete and similar materials. A concrete products plant would misread the title.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Write in the title: 'a permit may deviate for installations of subrubrics 20.3.5, 30.2.1° and 30.9', and add to the exception that 30.2.1° also names concrete and gypsum objects while the section heading speaks of ceramic products.",
+              "rootCause": "OVERGENERALISED",
+              "evidenceIds": [
+                "e7",
+                "e8"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f6942fb1a66f21d939c13b5e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-490c1a0244a3d3f030797452",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-89c82018280a6de0ff658e82",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50ff4804ab6b4750bdcecfb1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8dc654b5a70d1805a3779db4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ffc6fab444f0ddab28846390",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-440a23799222a08235b5ab85",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9cc7bd580decffd86f33ddef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c8c3e4088f66bbb9c889cb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9242c87a8c046d2b1ec924e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03bb45cd283eda9c97502b53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c05e259734733020e3ca5643",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6dceb3596d9425eb3e4682ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f11dbeca1cf713857882727",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-05dcdc37b8350926846e49dd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cbc7c775456b8f2dc64fc11f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a88a5a66c2f693425aeb5a2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78a75d56aafbb7ca60a2131d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c838b76466f43dc529bb350a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cafd1dadd5b56693fbddd637",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5bc786d2a6a49d8e08f51174",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cd8809d6ece6341821f83a76",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd06f9bf5107679ef9915583",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Spatial plans and the decree of 24 January 1984 on groundwater: not read; they set the zone boundaries"
+          ],
+          "notes": "The prohibition, the strict 100 m limit, § 2 and the chapter exclusions match the text.",
+          "dependencyDigests": {
+            "lk-3856ef2e-f0c2-4ceb-b10f-0e85766febc1": "c08cd1d0005666a8b157e17812ad46447b5e8136685ee2b8fe77e6a75ff3f5d7"
+          }
+        },
+        {
+          "propositionId": "lk-276fa364-6fcc-48a3-a368-3c26e0304f33",
+          "inputSha256": "2368dcbae4b45992d78b9fd634f0fb7bb4d40a4039fed5e34ccc7a20e31a20f6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-8d0ffaeaf86966438f146ba1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-34e0627868d6a6683164dae7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0bc58555fbbb6bf7b895d74",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f587e773f780f5c9fe9d66f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f3480a381e2960978446f584",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a376648d0ab0d76ba372635d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7154dd605119aa7d0498048c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-522dacacc5141a0894b839f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bff240903245902c40108b56",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b69f0973f014722afc544290",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1da3ef29fe149a95025b832b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-628a88590184136c92f453f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-637a1a9ef5859b06378deeb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba11f56aec238238b457aeb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1bf5e024841236a2a25747f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-454f1418c0b7bd43c8494a72",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e2901c5de158e68d05139612",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ea26e5b91cc1b5abae5f619b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9250e64cd084b951f8e0775",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12b7640fec58a742f7080d15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-054c6bfc59de173dcc4aaa1d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation"
+          ],
+          "notes": "Art. 5.16.4.3.1 read in full. The open point on §§ 4 and 5 is stated as unsettled.",
+          "dependencyDigests": {
+            "lk-7016b71a-2f4a-42a2-af92-000000000071": "0e4b9747d21234a8b72a7be73ec548805db875baadcd53d0ae784e17a31afa16"
+          },
+          "attestation": {
+            "propositionSha256": "2368dcbae4b45992d78b9fd634f0fb7bb4d40a4039fed5e34ccc7a20e31a20f6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to an operator in the Flemish Region of a filling centre for movable LPG containers (subrubric 16.4); this is rare for a construction company.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-2b4ff33b-0431-4ecf-b502-cbcb7579e34a",
+          "inputSha256": "5c29c0f14a9296a808fcac74c6fd9278f27bf14abf1c1e204e71d7609ba78c98",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b284926b546801ce1f27dda8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ed03c5cc9766e97797175b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-141d075708fe6a7a8c356640",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f587e773f780f5c9fe9d66f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f3480a381e2960978446f584",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a376648d0ab0d76ba372635d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7154dd605119aa7d0498048c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-522dacacc5141a0894b839f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bff240903245902c40108b56",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b69f0973f014722afc544290",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1da3ef29fe149a95025b832b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-628a88590184136c92f453f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-637a1a9ef5859b06378deeb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba11f56aec238238b457aeb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1bf5e024841236a2a25747f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-454f1418c0b7bd43c8494a72",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e2901c5de158e68d05139612",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ea26e5b91cc1b5abae5f619b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8d0ffaeaf86966438f146ba1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9250e64cd084b951f8e0775",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12b7640fec58a742f7080d15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-054c6bfc59de173dcc4aaa1d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation"
+          ],
+          "notes": "Arts. 5.16.4.3.1, 5.16.4.3.3 and 5.16.4.3.7 read in full. One sentence, one zone and one addressee; keeping the four prohibitions together is explained.",
+          "dependencyDigests": {
+            "lk-7016b71a-2f4a-42a2-af92-000000000071": "0e4b9747d21234a8b72a7be73ec548805db875baadcd53d0ae784e17a31afa16",
+            "lk-b409baf7-dc52-459d-92e5-d08604d27107": "b6f6fdb0df7c457b1db946e5da4ed63b2e4fae40bf77ebc2397d34dcbc6b5714"
+          },
+          "attestation": {
+            "propositionSha256": "5c29c0f14a9296a808fcac74c6fd9278f27bf14abf1c1e204e71d7609ba78c98",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to an operator in the Flemish Region of a filling centre for movable LPG containers (subrubric 16.4); this is rare for a construction company.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-5e15ae5c-27fd-4b32-bf04-beae1d834248",
+          "inputSha256": "3c2e561a11649e020723ebb6d9db13568249ca442d252e5fd50e785099fc8c99",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7129ccafae14db76a2b47a44",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f4c6e7add427974e0a8752f5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-93aa58bf82172f74882bb71d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-440a23799222a08235b5ab85",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03bb45cd283eda9c97502b53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92279ebd0cde43d48ec0d600",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a969a7b615e4aa654c03e17e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d36e56dc9d1e611c8d8e99e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8c8f4a37d3cee0bcfccd9a14",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-39b336b16847afda14b7141e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-945987c178061e6f5023bffc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f4dac1c096c19567b1e9141",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "General Regulations on Electrical Installations: not read; their inspection intervals may apply"
+          ],
+          "notes": "Chapter 5.36 read in full. The text gives no interval and no definition of the expert.",
+          "attestation": {
+            "propositionSha256": "3c2e561a11649e020723ebb6d9db13568249ca442d252e5fd50e785099fc8c99",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a classified rubber installation (rubric 36) in the Flemish Region; this is rare for a construction company.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-8e8f155e-d451-4942-ad8e-1d1913385c4b",
+          "inputSha256": "2c527146bfa6e9110faa2d112ff1b2b2ac72ea61b53c723a872f0314b5b520cf",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7129ccafae14db76a2b47a44",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f4c6e7add427974e0a8752f5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-93aa58bf82172f74882bb71d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-440a23799222a08235b5ab85",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03bb45cd283eda9c97502b53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92279ebd0cde43d48ec0d600",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a969a7b615e4aa654c03e17e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d36e56dc9d1e611c8d8e99e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8c8f4a37d3cee0bcfccd9a14",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-39b336b16847afda14b7141e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-945987c178061e6f5023bffc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f4dac1c096c19567b1e9141",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "General Regulations on Electrical Installations: not read; their inspection intervals may apply"
+          ],
+          "notes": "Chapter 5.36 read in full. The dependency was read.",
+          "dependencyDigests": {
+            "lk-5e15ae5c-27fd-4b32-bf04-beae1d834248": "3c2e561a11649e020723ebb6d9db13568249ca442d252e5fd50e785099fc8c99"
+          },
+          "attestation": {
+            "propositionSha256": "2c527146bfa6e9110faa2d112ff1b2b2ac72ea61b53c723a872f0314b5b520cf",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a classified rubber installation (rubric 36) in the Flemish Region; this is rare for a construction company.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-a27dba35-1cf4-4a2c-8c6b-a10a379ccf33",
+          "inputSha256": "d69a532d1ac9dbda3ad54c7ceeb6d716d726ca599e73e7e1f9b801719cceae1d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7b40982828d8ec64ad03fa23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da61c8f00bf927f7bcbc6c11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c462901c78f480a5c0c5d1bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8f3d86b3f8a916990ed963d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e6602274ca4bd4c996879389",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3308133f00125722077959d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb76c6223931f657d2208031",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce52cfd9497f351fdaef3518",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-081202e24445298f0ca0ddb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6a4b54a66d9e265033677127",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d61bf950d32e1e584cb2b8be",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-daba1ad11a1c421daa62aa5a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Product rules on heating fuels (sulphur content): not archived; they may be stricter than this article, so its practical effect stays unknown"
+          ],
+          "notes": "Limit, zones and scope checked against arts. 4.4.1.2, 1.1.2 and 3.1.1 § 1. The dependency was read.",
+          "dependencyDigests": {
+            "lk-19e8ad1c-ca99-4be5-b4b4-65aed6aae8da": "bfed834030b294ad4b5634351230babe7f13d466922938d6a559b78ac10980ad"
+          },
+          "attestation": {
+            "propositionSha256": "d69a532d1ac9dbda3ad54c7ceeb6d716d726ca599e73e7e1f9b801719cceae1d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a classified installation in the Flemish Region that heats buildings in a protection zone or special protection zone of art. 1.1.2; a construction company can operate one.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-a6750baf-7438-4b82-93de-b90df731c9ab",
+          "inputSha256": "06a247a8c768218649328fd84e5667fa258c8fada84829144215f42a03bbcf18",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The record names only existing installations and the chapter exclusions. VLAREM II also limits siting rules (inplantingsregels) in part 3. Art. 3.1.1 § 5 (version from 23 February 2017, p-78a75d56aafbb7ca60a2131d): unless the environmental conditions say otherwise, siting rules do not apply to a new installation, or a permitted change to it, if they would prevent the right to operate obtained by a permit or notification, nor at renewal of that permit; siting rules that apply only because the classification list or a spatial plan changed also do not apply to a new change of at most 100 % of the operation allowed on that date. Art. 3.2.1.1 (p-c838b76466f43dc529bb350a) gives the first exemption to existing installations and art. 3.2.2.2 (p-cafd1dadd5b56693fbddd637) exempts a change of an existing installation of at most 100 % of the operation allowed on 1 January 1993. A lawfully permitted plant next to which a residential area is later designated would be shown as prohibited. The archived text does not define 'inplantingsregels'; a prohibition based only on location or distance fits its ordinary meaning.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add an exception that states art. 3.1.1 § 5 for new installations with an acquired right to operate, and arts. 3.2.1.1 and 3.2.2.2 for existing installations and their changes, with those passages as evidence. State as a limitation that the text does not define 'inplantingsregels'. Mention art. 3.2.2.1 (parts added after 1 January 1993 do not share the transitional rules).",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The record says the boundaries of residential areas follow from spatial planning rules that were not read. Art. 1.1.2 itself defines 'gebied' (p-5bc786d2a6a49d8e08f51174, p-cd8809d6ece6341821f83a76): areas of the regional plans, and areas and designation categories of other plans, spatial implementation plans and valid subdivision permits, which are equated with the regional-plan areas.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add that art. 1.1.2 ('gebied') equates the corresponding categories of the later plans, such as 'wonen', and valid subdivision permits with the regional-plan areas; keep the statement that the plans themselves were not read.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f6942fb1a66f21d939c13b5e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-490c1a0244a3d3f030797452",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-89c82018280a6de0ff658e82",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50ff4804ab6b4750bdcecfb1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8dc654b5a70d1805a3779db4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ffc6fab444f0ddab28846390",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b0b6ffa160c0c2ee06a933d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9cc7bd580decffd86f33ddef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-440a23799222a08235b5ab85",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7c8c3e4088f66bbb9c889cb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9242c87a8c046d2b1ec924e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-05dcdc37b8350926846e49dd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cbc7c775456b8f2dc64fc11f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a88a5a66c2f693425aeb5a2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78a75d56aafbb7ca60a2131d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c838b76466f43dc529bb350a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cafd1dadd5b56693fbddd637",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5bc786d2a6a49d8e08f51174",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cd8809d6ece6341821f83a76",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Spatial plans and the decree of 24 January 1984 on groundwater: not read; they set the zone boundaries"
+          ],
+          "notes": "The prohibition, the zones, § 2 and the chapter exclusions match the text.",
+          "dependencyDigests": {
+            "lk-3856ef2e-f0c2-4ceb-b10f-0e85766febc1": "c08cd1d0005666a8b157e17812ad46447b5e8136685ee2b8fe77e6a75ff3f5d7"
+          }
+        },
+        {
+          "propositionId": "lk-b409baf7-dc52-459d-92e5-d08604d27107",
+          "inputSha256": "b6f6fdb0df7c457b1db946e5da4ed63b2e4fae40bf77ebc2397d34dcbc6b5714",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b284926b546801ce1f27dda8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ed03c5cc9766e97797175b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-141d075708fe6a7a8c356640",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f587e773f780f5c9fe9d66f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f3480a381e2960978446f584",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a376648d0ab0d76ba372635d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7154dd605119aa7d0498048c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-522dacacc5141a0894b839f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bff240903245902c40108b56",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b69f0973f014722afc544290",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1da3ef29fe149a95025b832b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-628a88590184136c92f453f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-637a1a9ef5859b06378deeb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba11f56aec238238b457aeb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1bf5e024841236a2a25747f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-454f1418c0b7bd43c8494a72",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e2901c5de158e68d05139612",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ea26e5b91cc1b5abae5f619b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8d0ffaeaf86966438f146ba1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9250e64cd084b951f8e0775",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12b7640fec58a742f7080d15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-054c6bfc59de173dcc4aaa1d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation"
+          ],
+          "notes": "Arts. 5.16.4.3.1 to 5.16.4.3.3 and 5.16.4.4.0 read in full. The fence of art. 5.16.4.4.0 concerns the storage tank, not the filling post.",
+          "dependencyDigests": {
+            "lk-7016b71a-2f4a-42a2-af92-000000000071": "0e4b9747d21234a8b72a7be73ec548805db875baadcd53d0ae784e17a31afa16"
+          },
+          "attestation": {
+            "propositionSha256": "b6f6fdb0df7c457b1db946e5da4ed63b2e4fae40bf77ebc2397d34dcbc6b5714",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to an operator in the Flemish Region of a filling centre for movable LPG containers (subrubric 16.4); this is rare for a construction company.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b4b61ee8-c736-4b84-8c86-c4371dfd74b5",
+          "inputSha256": "4c49702a5a410a35a515ec3d720b48ca46514b41c59e65fe50e055c78cca946a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/1",
+              "explanation": "Point a) was replaced by the decree of 19 January 1999. The transition rule at art. 3.2.1.2 § 3 gave existing installations until 1 January 2000 (other rules) or 1 January 2003 (emission or construction standards) for stricter or additional rules added by that decree. The record does not mention it. Both dates have passed.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the transition for existing installations with p-5b539a484b5d330c5db0b562 as evidence, or name it in the limitations.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7b40982828d8ec64ad03fa23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da61c8f00bf927f7bcbc6c11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c462901c78f480a5c0c5d1bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8f3d86b3f8a916990ed963d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e6602274ca4bd4c996879389",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3308133f00125722077959d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb76c6223931f657d2208031",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce52cfd9497f351fdaef3518",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-081202e24445298f0ca0ddb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6a4b54a66d9e265033677127",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d61bf950d32e1e584cb2b8be",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-daba1ad11a1c421daa62aa5a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5b539a484b5d330c5db0b562",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Product rules on heating fuels (sulphur content): not archived; they may be stricter than this article, so its practical effect stays unknown"
+          ],
+          "notes": "Ban, zones and scope checked against arts. 4.4.1.2, 1.1.2 and 3.1.1 § 1. The dependency was read.",
+          "dependencyDigests": {
+            "lk-19e8ad1c-ca99-4be5-b4b4-65aed6aae8da": "bfed834030b294ad4b5634351230babe7f13d466922938d6a559b78ac10980ad"
+          },
+          "attestation": {
+            "propositionSha256": "4c49702a5a410a35a515ec3d720b48ca46514b41c59e65fe50e055c78cca946a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a classified installation in the Flemish Region that heats buildings in a protection zone or special protection zone of art. 1.1.2; a construction company can operate one.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-da2cbc9e-60de-49ef-b66a-17b4884915a1",
+          "inputSha256": "c6c6af2382678b84c8ab969278e4cf5eb2d2420a16ac4bae6c65fa59e6bc7b88",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f3480a381e2960978446f584",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a376648d0ab0d76ba372635d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ba11f56aec238238b457aeb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f587e773f780f5c9fe9d66f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b69f0973f014722afc544290",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1da3ef29fe149a95025b832b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-628a88590184136c92f453f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a18d37738d655e332f8a2a0e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2baa2427b24a0171c9ae06fb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-057439a9494883b3b4b750ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c0d9e370c39e0b3a60adb8a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9250e64cd084b951f8e0775",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12b7640fec58a742f7080d15",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Rules that set the permitted load and the product rules for movable gas containers (ADR, pressure-equipment rules): not read; the record states this"
+          ],
+          "notes": "Arts. 5.16.4.1.1, 5.16.4.2.1, 5.16.4.2.2 and 5.17.3.2.11 read. The actor names only the subrubric 16.4 operator while the second condition extends the subsection to gas stores; the linked target covers that operator.",
+          "dependencyDigests": {
+            "lk-322ffdd6-2134-44c2-9349-c4c4fe18e1cc": "831706f3f7a8b99a198061e9c557567a7d45b38bec2c960b69b53e0545486d56"
+          },
+          "attestation": {
+            "propositionSha256": "c6c6af2382678b84c8ab969278e4cf5eb2d2420a16ac4bae6c65fa59e6bc7b88",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to an operator in the Flemish Region that fills movable gas containers in an installation of subrubric 16.4; most construction companies only store or use such containers.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-df018c77-af11-41cb-8d6b-fc47c68560c7",
+          "inputSha256": "3470a939d5b5e473336809d6ef07a675c3a95d218bb6282732170274a46870c1",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "The record presents small dewatering and other non-classified extractions only as 'outside chapter 5.53' and its limitation sends them to art. 6.9.1.1 alone. Art. 6.9.1.2 (version from 5 March 2010, p-06e50ffb12389ad913b211ba), which art. 6.9.0.1 (p-3891b22d79b716bd4e93370d) applies to non-classified groundwater extraction and boreholes, repeats the three sentences of art. 5.53.2.1 word for word, including the sealing of the top. A contractor with a small site dewatering would wrongly conclude that this rule does not apply.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Keep the exemptions from classification, but state in the same exception that art. 6.9.1.2 imposes the same rule on non-classified extractions and boreholes. Cite p-06e50ffb12389ad913b211ba and p-3891b22d79b716bd4e93370d as evidence and link lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b in the limitation next to lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7",
+                "e2"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "Exemption c of rubric 53 (at most 150 m³ net a year) covers only applications other than those classified in rubric 53.5, 1° (operation of public roads, tunnels included, or public transport infrastructure) and 53.5, 2° (water control in mining subsidence areas). The record says only 'needed for the listed uses', so it hides this carve-out. The quotation e7 contains it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Write: 'dewatering of at most 150 m³ net a year needed to keep structures or sites in use or to maintain them, except the dewatering classified in rubric 53.5, 1° (public roads and public transport infrastructure) or 53.5, 2° (mining subsidence areas)'.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-71769b721271d454f9ad3a02",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-28087a67bb3a6c2f77d3d958",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e3e9f070588e63ce582bb01d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-428476a844aaeede9f702335",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c72543cbe603ddb9a990141e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-68bbf34722ac16e9d3759fd5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-616080d736b9a0de54f47319",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c71c1ef07d662b2559e980e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5105981344cd985ee9aa7db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-add271578a63200e28dfba34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-937b9f0f68830b2270d5dd03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a8b6ecdf5bb49eccf7dff64f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-464746ec4d83dd7210468eb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-026bb255a560453825cf219a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76d00d45014823a3166ae1f0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cf4220667155f539c1545c86",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-231bb9ab807d78c21f35c16c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5b539a484b5d330c5db0b562",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-998d2c6ee921c6e952179e6c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06e50ffb12389ad913b211ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3891b22d79b716bd4e93370d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Code of good practice of annex 5.53.1 (technical detail on sealing): not compared"
+          ],
+          "notes": "The rule itself, date and transition match the text."
+        },
+        {
+          "propositionId": "lk-e0d0614d-fb08-4ee8-8581-971931b7ee3b",
+          "inputSha256": "567ccb8f744e2be4757a11a1b63f88f347efff34ad4beaf039927e20a93bc8a3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-8d0ffaeaf86966438f146ba1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-34e0627868d6a6683164dae7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0bc58555fbbb6bf7b895d74",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f587e773f780f5c9fe9d66f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f3480a381e2960978446f584",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a376648d0ab0d76ba372635d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7154dd605119aa7d0498048c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-522dacacc5141a0894b839f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bff240903245902c40108b56",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b69f0973f014722afc544290",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1da3ef29fe149a95025b832b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-628a88590184136c92f453f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-637a1a9ef5859b06378deeb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba11f56aec238238b457aeb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1bf5e024841236a2a25747f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-454f1418c0b7bd43c8494a72",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e2901c5de158e68d05139612",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ea26e5b91cc1b5abae5f619b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9250e64cd084b951f8e0775",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12b7640fec58a742f7080d15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-054c6bfc59de173dcc4aaa1d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation"
+          ],
+          "notes": "Art. 5.16.4.3.1 read in full. The openings only specify the ventilation duty, so one record is acceptable.",
+          "dependencyDigests": {
+            "lk-7016b71a-2f4a-42a2-af92-000000000071": "0e4b9747d21234a8b72a7be73ec548805db875baadcd53d0ae784e17a31afa16"
+          },
+          "attestation": {
+            "propositionSha256": "567ccb8f744e2be4757a11a1b63f88f347efff34ad4beaf039927e20a93bc8a3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to an operator in the Flemish Region of a filling centre for movable LPG containers (subrubric 16.4); this is rare for a construction company.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f55b626d-3033-44ed-8e1b-583cfce84d88",
+          "inputSha256": "84b8667b53c8150605df373458535246575e3a2d6102ceaa9520ee49a1a0ffd9",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "The record presents small dewatering and other non-classified extractions only as 'outside chapter 5.53' and its limitation sends them to art. 6.9.1.1 alone. Art. 6.9.1.2 (version from 5 March 2010, p-06e50ffb12389ad913b211ba), which art. 6.9.0.1 (p-3891b22d79b716bd4e93370d) applies to non-classified groundwater extraction and boreholes, repeats the three sentences of art. 5.53.2.1 word for word, including the ban on connecting aquifers. A contractor with a small site dewatering would wrongly conclude that this rule does not apply.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Keep the exemptions from classification, but state in the same exception that art. 6.9.1.2 imposes the same rule on non-classified extractions and boreholes. Cite p-06e50ffb12389ad913b211ba and p-3891b22d79b716bd4e93370d as evidence and link lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b in the limitation next to lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7",
+                "e2"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "Exemption c of rubric 53 (at most 150 m³ net a year) covers only applications other than those classified in rubric 53.5, 1° (operation of public roads, tunnels included, or public transport infrastructure) and 53.5, 2° (water control in mining subsidence areas). The record says only 'needed for the listed uses', so it hides this carve-out. The quotation e7 contains it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Write: 'dewatering of at most 150 m³ net a year needed to keep structures or sites in use or to maintain them, except the dewatering classified in rubric 53.5, 1° (public roads and public transport infrastructure) or 53.5, 2° (mining subsidence areas)'.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-71769b721271d454f9ad3a02",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-28087a67bb3a6c2f77d3d958",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e3e9f070588e63ce582bb01d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-428476a844aaeede9f702335",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c72543cbe603ddb9a990141e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-68bbf34722ac16e9d3759fd5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-616080d736b9a0de54f47319",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c71c1ef07d662b2559e980e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5105981344cd985ee9aa7db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-add271578a63200e28dfba34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-937b9f0f68830b2270d5dd03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a8b6ecdf5bb49eccf7dff64f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-464746ec4d83dd7210468eb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-026bb255a560453825cf219a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76d00d45014823a3166ae1f0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cf4220667155f539c1545c86",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-231bb9ab807d78c21f35c16c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5b539a484b5d330c5db0b562",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-998d2c6ee921c6e952179e6c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06e50ffb12389ad913b211ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3891b22d79b716bd4e93370d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+            "Code of good practice of annex 5.53.1 (technical detail on sealing): not compared"
+          ],
+          "notes": "The rule itself, date and transition match the text."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 13.8,
+          "detail": "run by the remote factory executor at ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 5.0,
+          "detail": "run by the remote factory executor at ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c"
+        }
+      ],
+      "notes": "Reviewed from the archived Codex text and the prepared bundle. The records name an earlier review of their parent records; that review was not opened."
+    }
+  },
+  "baseCommit": "375be8105b87f16bded7bff5e489c6a4b919f3df",
+  "createdAt": "2026-12-23T14:47:22Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
