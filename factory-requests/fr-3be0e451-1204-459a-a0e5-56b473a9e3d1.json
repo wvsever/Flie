@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3be0e451-1204-459a-a0e5-56b473a9e3d1",
+  "sessionId": "claude-20261223-b28-im1",
+  "operation": "validate.history",
+  "parameters": {
+    "propositions": {
+      "lk-bc7a8418-d815-43d9-a866-c7b5ca1bce2a": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-bc7a8418-d815-43d9-a866-c7b5ca1bce2a",
+        "kind": "obligation",
+        "title": "REACH Annex II 11.1.1 and 11.1.4: section 11 of a safety data sheet must give information for every hazard class or differentiation, state the reason when it says the product is not classified, and substantiate that the classification criteria are not met",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-3fedf88ea9421417e85d8bb9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor elke gevarenklasse of onderverdeling daarvan moet informatie worden verstrekt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-3fedf88ea9421417e85d8bb9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer niet is voldaan aan de indelingscriteria voor een specifieke gevarenklasse, moet informatie voor onderbouwing van die conclusie worden verstrekt."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-3fedf88ea9421417e85d8bb9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer wordt vermeld dat de stof of het mengsel niet is ingedeeld voor een specifieke gevarenklasse of onderverdeling daarvan, moet op het veiligheidsinformatieblad duidelijk worden vermeld of dat toe te schrijven is aan een gebrek aan gegevens, de technische onmogelijkheid om de gegevens te verkrijgen, geen afdoende gegevens of afdoende gegevens die niet volstaan voor indeling; in het laatste geval moet op het veiligheidsinformatieblad worden gespecificeerd: “gebaseerd op beschikbare gegevens; aan de indelingscriteria is niet voldaan.”."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-f39ceeea96378d640f295354",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "11.1. Informatie over gevarenklassen als omschreven in Verordening (EG) nr. 1272/2008\nVerstrek informatie over de volgende relevante gevarenklassen:"
+          }
+        ],
+        "actor": {
+          "text": "Supplier compiling a safety data sheet under REACH Annex II.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Must give information for every hazard class or differentiation (11.1.1). When the sheet states that the substance or mixture is not classified for a hazard class or differentiation, it must clearly state whether this is due to a lack of data, the technical impossibility of obtaining the data, inconclusive data, or conclusive data that are not sufficient for classification; in the last case it must carry the statement \"gebaseerd op beschikbare gegevens; aan de indelingscriteria is niet voldaan\" (based on available data, the classification criteria are not met) (11.1.1). When the classification criteria for a hazard class are not met, it must give information that substantiates that conclusion (11.1.4).",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Subsection 11.1 concerns the health hazard classes it lists, as defined in Regulation (EC) No 1272/2008.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The duty to state a reason applies when the sheet states that the substance or mixture is not classified for a specific hazard class or differentiation; the prescribed statement applies only when the reason is conclusive data that are not sufficient for classification.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "The duty to substantiate applies when the classification criteria for a specific hazard class are not met.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "The four reasons are alternatives. Lack of data or inconclusive data is not the same as criteria not met, and the prescribed statement must not be used for it. No classification decision can be derived solely from this proposition.",
+          "Kept as one record on purpose: points 11.1.1 and 11.1.4 are content rules for the same subsection of the same document, with the same actor, and together answer one question (how section 11.1 deals with a hazard class for which the product is not classified). Each trigger is a separate condition.",
+          "Actual place: Annex II, not the mechanical Art. 135 index label. When a safety data sheet must be supplied (Art. 31) and the rest of Annex II are outside this record. The English wording is a translation of the archived Dutch text; use the official text of the language of the sheet.",
+          "Read in the archived Dutch consolidated text of 22 June 2026 (source eu-reach-regulation-1907-2006). The authentic Official Journal texts of the Regulation and its amending acts are not archived and were not read; later changes are not excluded.",
+          "No executable rule. Empty arrays do not establish absence of conditions or exceptions.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b28-im1): the second sentence of 11.1.1 with its four reasons and prescribed statement was added, and the triggers were recorded as conditions. Not yet independently reviewed."
+        ],
+        "review": null
+      },
+      "lk-e63a1027-ef58-41d1-b7b3-41c23cd90fd8": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-e63a1027-ef58-41d1-b7b3-41c23cd90fd8",
+        "kind": "prohibition",
+        "title": "REACH Annex XVII entry 1: polychlorinated terphenyls (PCTs) must not be placed on the market or used as a substance, or in mixtures (including waste oils) or equipment in a concentration above 50 mg/kg (0.005% by weight)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-34dc636b313514263b5e8708",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Polychloorterfenylen (pct’s)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-34dc636b313514263b5e8708",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Mogen niet in de handel worden gebracht of worden gebruikt:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-34dc636b313514263b5e8708",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "in mengsels, met inbegrip van afgewerkte oliën, of in apparaten, in een concentratie van meer dan 50 mg/kg (0,005 gewichtsprocent)."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-34dc636b313514263b5e8708",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Mogen niet in de handel worden gebracht of worden gebruikt:\n— als stof,"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-4b433aad6f1dd344db8bc976",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "mag niet worden vervaardigd, in de handel worden gebracht of worden gebruikt tenzij aan de voorwaarden van die beperking wordt voldaan."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-34dc636b313514263b5e8708",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor stoffen die in deze bijlage zijn opgenomen omdat hiervoor beperkingen waren vastgesteld in Richtlijn 76/769/EEG (de vermeldingen 1 tot en met 58) gelden de beperkingen niet voor de opslag, bewaring, behandeling, overbrenging in recipiënten of overbrenging van de ene recipiënt naar de andere van die stoffen met het oog op uitvoer, tenzij de vervaardiging van die stoffen verboden is."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-4b433aad6f1dd344db8bc976",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit geldt niet voor de vervaardiging, het in de handel brengen en het gebruik van een stof bij wetenschappelijk onderzoek en wetenschappelijke ontwikkeling."
+          }
+        ],
+        "actor": {
+          "text": "Anyone who places polychlorinated terphenyls on the market or uses them, as a substance, in mixtures or in equipment.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Must not place polychlorinated terphenyls on the market or use them (1) as a substance, without any concentration threshold, or (2) in mixtures, including waste oils, or in equipment, in a concentration above 50 mg/kg.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4",
+            "e3",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The substance is a polychlorinated terphenyl, on its own or in a mixture (including waste oils) or equipment.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e4",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The restrictions of entries 1 to 58 do not apply to storage, keeping, treatment, filling into containers or transfer from one container to another with a view to export, unless the manufacture of the substance is prohibited (Annex XVII, introduction).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "The restriction does not apply to manufacture, placing on the market or use of a substance in scientific research and development (Art. 67(1)).",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Mixtures and equipment only: more than 50 mg/kg (0.005% by weight). The entry gives no threshold for the substance itself.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "limitations": [
+          "UNKNOWN: whether the manufacture of PCTs is prohibited by another rule, which would remove the export exception. Entry 1 itself names only placing on the market and use. Other exemptions in the Regulation, including its general scope exclusions, were not analysed here.",
+          "Do not confuse PCT with PCB.",
+          "Actual place: Annex XVII, not the mechanical Art. 135 index label.",
+          "Read in the archived Dutch consolidated text of 22 June 2026 (source eu-reach-regulation-1907-2006). The authentic Official Journal texts of the Regulation and its amending acts are not archived and were not read; later changes are not excluded.",
+          "No executable rule. Empty arrays do not establish absence of conditions or exceptions.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b28-im1): the first indent (PCTs as a substance, without a threshold) and the two exceptions were added with evidence. Not yet independently reviewed."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "56a5c23ed92ccc2aa02ac7e5b3a6c6eea587f048",
+  "createdAt": "2026-12-23T13:00:29Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
