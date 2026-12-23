@@ -15,7 +15,8 @@ const code = {
   id: CODE,
   label: 'Company rate',
   rateBasisPoints: 2100,
-  archived: false,
+  invoiceNote: null,
+  active: true,
   version: 1,
 };
 const empty = {

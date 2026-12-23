@@ -348,6 +348,106 @@ class ClaimTests(unittest.TestCase):
         self.assertEqual(claims.FileBackend(root / "missing.json").read(), claims.empty_ledger())
         self.assertEqual(claims.FileBackend(target).read(), claims.empty_ledger())
 
+    def test_file_ledger_cli_refuses_invalid_paths_without_success_output(self):
+        import os
+        import subprocess
+
+        root = pathlib.Path(self.dir.name)
+        directory = root / "directory"
+        directory.mkdir()
+        fifo = root / "fifo"
+        os.mkfifo(fifo)
+        target = root / "target.json"
+        target.write_bytes(claims.encode(claims.empty_ledger()))
+        link = root / "link"
+        link.symlink_to(target)
+        missing_target = root / "missing-target"
+        dangling = root / "dangling"
+        dangling.symlink_to(missing_target)
+        package_file = root / "package.json"
+        package_file.write_text(json.dumps(self.pkg))
+
+        def run(command, path, *args):
+            return subprocess.run(
+                [sys.executable, str(HERE / "legal-factory.py"), command,
+                 "--ledger", str(path), *args],
+                capture_output=True, text=True, timeout=15, check=False)
+
+        claim_args = ("--queue", str(package_file), "--package", self.pkg["packageId"],
+                      "--session", "reviewer-1", "--role", "REVIEWER", "--ttl", "60")
+        for path in (directory, fifo, link, dangling):
+            before = path.lstat()
+            for command, args in (("status", ()), ("expire", ()), ("claim", claim_args)):
+                with self.subTest(path=path.name, command=command):
+                    done = run(command, path, *args)
+                    self.assertEqual(done.returncode, 4, done.stderr)
+                    self.assertEqual(done.stdout, "")
+                    self.assertIn("ledger: file ledger path is not a regular file", done.stderr)
+                    after = path.lstat()
+                    self.assertEqual((after.st_dev, after.st_ino, after.st_mode),
+                                     (before.st_dev, before.st_ino, before.st_mode))
+            self.assertEqual(list(root.glob(path.name + ".*.tmp")), [])
+        self.assertEqual(target.read_bytes(), claims.encode(claims.empty_ledger()))
+        self.assertFalse(missing_target.exists())
+
+        # Missing and regular storage paths remain valid through the same CLI.
+        fresh = root / "fresh.json"
+        done = run("status", fresh)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("0 live", done.stdout)
+        self.assertFalse(fresh.exists())
+        done = run("expire", fresh)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("ledger revision 0", done.stdout)
+        self.assertFalse(fresh.exists())
+        done = run("claim", fresh, *claim_args)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("ledger revision 1", done.stdout)
+        data = claims.FileBackend(fresh).read()
+        self.assertEqual(data["revision"], 1)
+        self.assertEqual(data["claims"][0]["state"], "CLAIMED")
+        self.assertEqual(data["claims"][0]["fence"], 1)
+
+    def test_file_ledger_detects_substitution_between_inspection_and_open(self):
+        import os
+        from unittest import mock
+
+        root = pathlib.Path(self.dir.name)
+        path = root / "ledger.json"
+        original = claims.encode(claims.empty_ledger())
+        other = claims.encode(dict(claims.empty_ledger(), revision=17))
+        real_open = os.open
+
+        for kind in ("regular", "symlink", "fifo"):
+            with self.subTest(kind=kind):
+                path.write_bytes(original)
+                saved = root / ("saved-" + kind)
+                target = root / ("replacement-" + kind)
+                if kind == "fifo":
+                    os.mkfifo(target)
+                elif kind == "symlink":
+                    destination = root / "destination.json"
+                    destination.write_bytes(other)
+                    target.symlink_to(destination)
+                else:
+                    target.write_bytes(other)
+
+                def substitute(name, flags, *args, **kwargs):
+                    if pathlib.Path(name) == path:
+                        path.rename(saved)
+                        target.rename(path)
+                        self.assertTrue(flags & os.O_NOFOLLOW)
+                        self.assertTrue(flags & os.O_NONBLOCK)
+                    return real_open(name, flags, *args, **kwargs)
+
+                with mock.patch.object(claims.os, "open", side_effect=substitute):
+                    with self.assertRaises(claims.LedgerError):
+                        claims.FileBackend(path).read()
+                self.assertEqual(saved.read_bytes(), original)
+                path.rename(target)
+                saved.rename(path)
+                path.unlink()
+
     def test_file_ledger_empty_noop_does_not_create_revision(self):
         path = pathlib.Path(self.dir.name) / "empty" / "claims.json"
         ledger = claims.Ledger(path, self.clock)

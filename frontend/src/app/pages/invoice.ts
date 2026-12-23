@@ -22,15 +22,20 @@ import { hoursAndMinutes } from '../shared/payroll';
 import { InvoicePrint } from './invoice-print';
 import {
   formatMoney,
+  formatQuantity,
   invoiceAdvice,
   invoiceCsv,
   type InvoiceAdvice,
+  overQuoted,
   parseBasisPoints,
   parseCents,
   parseMinutes,
   parseThousandths,
+  type QuotedLine,
   unbilledMinutes,
+  unbilledThousandths,
   unclaimedCents,
+  unitKey,
 } from './invoice-rules';
 
 /** Refusals the page explains in its own words; anything else gets the general message. */
@@ -43,6 +48,8 @@ const REFUSALS = [
   'order-not-accepted',
   'no-contract-value',
   'tax-code-inactive',
+  'quotation-not-accepted',
+  'stale-quotation',
   'stale-version',
   'issued',
   'no-lines',
@@ -51,9 +58,12 @@ const REFUSALS = [
   'mutation-reused',
 ] as const;
 
-const ADDABLE: readonly Exclude<InvoiceLineKind, 'credit'>[] = [
+/** What the office bills. An accepted quotation line becomes a fixed-price line that names it. */
+type Billed = Exclude<InvoiceLineKind, 'credit'> | 'quotation';
+const ADDABLE: readonly Billed[] = [
   'labour',
   'material',
+  'quotation',
   'fixed',
   'progress',
   'other',
@@ -66,7 +76,8 @@ const text = (form: FormData, name: string): string => {
 
 /**
  * One invoice or credit note (B3, ADR 0068). A draft takes lines from what the project offers to
- * bill (approved weeks, material, accepted orders, a share of the contract value) or as typed;
+ * bill (approved weeks, material, accepted orders and quotation lines, a share of the contract
+ * value) or as typed; what was billed of a quotation line is shown beside what was quoted;
  * the page shows the totals it works out, and the server recomputes them when it issues the
  * invoice with the next number. Print uses the browser's print dialog; the CSV is for the
  * company's accounting tool. Nothing is sent to the customer or to any service.
@@ -172,7 +183,12 @@ const text = (form: FormData, name: string): string => {
             <ul class="rows">
               @for (line of detail.lines; track line.id) {
                 <li class="row line-row">
-                  <span>{{ line.description }} · {{ money(line.netCents) }}</span>
+                  <span>
+                    <span>{{ line.description }} · {{ money(line.netCents) }}</span>
+                    @if (quotedText(line); as quoted) {
+                      <span class="small muted" data-quoted> · {{ quoted }}</span>
+                    }
+                  </span>
                   <button
                     type="button"
                     class="btn btn-secondary"
@@ -282,6 +298,50 @@ const text = (form: FormData, name: string): string => {
                       }
                     </div>
                   }
+                  @case ('quotation') {
+                    <div class="field">
+                      <label class="field-label" for="line-quoted">{{
+                        i18n.t('invoices.quotationLine')
+                      }}</label>
+                      <select id="line-quoted" required (change)="chooseQuoted($event)">
+                        @for (line of quotedLines(); track line.id) {
+                          <option [value]="line.id" [selected]="line.id === quoted()?.id">
+                            {{ line.description }} · {{ line.quotationTitle }}
+                          </option>
+                        }
+                      </select>
+                      @if (quotedLines().length === 0) {
+                        <p class="small muted">{{ i18n.t('invoices.noQuotationLines') }}</p>
+                      }
+                    </div>
+                    @if (quoted(); as line) {
+                      <p class="small" data-quoted-status>{{ quotedStatus(line) }}</p>
+                      @if (line.billedInOtherUnit) {
+                        <p class="small">{{ i18n.t('invoices.quotedOtherUnit') }}</p>
+                      }
+                    }
+                    <div class="field">
+                      <label class="field-label" for="line-quoted-quantity">{{
+                        i18n.t('invoices.quantity')
+                      }}</label>
+                      <input
+                        id="line-quoted-quantity"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        aria-describedby="line-quoted-hint"
+                        [value]="quotedQuantity()"
+                        (input)="quotedQuantity.set($any($event.target).value)"
+                      />
+                      <p class="small muted" id="line-quoted-hint">
+                        {{ i18n.t('invoices.quotedQuantityHint') }}
+                      </p>
+                    </div>
+                    <div role="status">
+                      @if (quotedAdvice(); as advice) {
+                        <p class="notice small" data-over-quoted>{{ advice }}</p>
+                      }
+                    </div>
+                  }
                   @case ('progress') {
                     <p class="small">{{ progressText() }}</p>
                     <div class="field">
@@ -338,7 +398,7 @@ const text = (form: FormData, name: string): string => {
                     </div>
                   }
                 }
-                @if (kind() !== 'material') {
+                @if (kind() !== 'material' && kind() !== 'quotation') {
                   <div class="field">
                     <label class="field-label" for="line-description">{{
                       i18n.t('invoices.description')
@@ -351,7 +411,7 @@ const text = (form: FormData, name: string): string => {
                     />
                   </div>
                 }
-                @if (kind() !== 'progress') {
+                @if (kind() !== 'progress' && kind() !== 'quotation') {
                   <div class="field">
                     <label class="field-label" for="line-price">{{
                       i18n.t(kind() === 'labour' ? 'invoices.hourlyRate' : 'invoices.unitPrice')
@@ -361,9 +421,16 @@ const text = (form: FormData, name: string): string => {
                 }
                 <div class="field">
                   <label class="field-label" for="line-tax">{{ i18n.t('invoices.tax') }}</label>
-                  <select id="line-tax" name="taxCodeId" required>
+                  <select
+                    id="line-tax"
+                    name="taxCodeId"
+                    required
+                    (change)="taxCodeId.set($any($event.target).value)"
+                  >
                     @for (code of activeTaxCodes(); track code.id) {
-                      <option [value]="code.id">{{ code.label }}</option>
+                      <option [value]="code.id" [selected]="code.id === shownTaxCode()">
+                        {{ code.label }}
+                      </option>
                     }
                   </select>
                 </div>
@@ -479,7 +546,7 @@ export class InvoicePage implements OnInit {
   protected readonly detail = signal<InvoiceDetail | null>(null);
   protected readonly overview = signal<InvoiceOverview | null>(null);
   private readonly sources = signal<BillableSources | null>(null);
-  protected readonly kind = signal<Exclude<InvoiceLineKind, 'credit'>>('labour');
+  protected readonly kind = signal<Billed>('labour');
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
@@ -508,6 +575,31 @@ export class InvoicePage implements OnInit {
   protected readonly openOrders = computed(() =>
     (this.sources()?.workOrders ?? []).filter((order) => order.billedOn === null),
   );
+  protected readonly quotedLines = computed(() => this.sources()?.quotationLines ?? []);
+  private readonly quotedId = signal('');
+  protected readonly quotedQuantity = signal('');
+  /** The quotation line chosen, or the first; a line of a version replaced since is not kept. */
+  protected readonly quoted = computed<QuotedLine | null>(
+    () =>
+      this.quotedLines().find((line) => line.id === this.quotedId()) ??
+      this.quotedLines()[0] ??
+      null,
+  );
+  /** The code the person chose, and until then a quotation line's own. */
+  protected readonly taxCodeId = signal<string | null>(null);
+  protected readonly shownTaxCode = computed(
+    () => this.taxCodeId() ?? (this.kind() === 'quotation' ? this.quoted()?.taxCodeId : null),
+  );
+  /** What billing the typed quantity would pass; never a refusal. */
+  protected readonly quotedAdvice = computed(() => {
+    const line = this.quoted();
+    if (line === null) return null;
+    const typed = this.quotedQuantity().trim();
+    const over = overQuoted(line, typed === '' ? 0 : (parseThousandths(typed) ?? 0));
+    return over === 0
+      ? null
+      : this.i18n.t('invoices.overQuoted', { over: this.amountOf(over, line.unit) });
+  });
   protected readonly advice = computed(() => {
     const detail = this.detail();
     return detail === null ? [] : invoiceAdvice(detail, this.overview()?.settings ?? null);
@@ -563,8 +655,42 @@ export class InvoicePage implements OnInit {
     return this.i18n.t(`invoices.advice.${item}` as MessageKey);
   }
 
-  protected kindText(kind: InvoiceLineKind): string {
+  protected kindText(kind: Billed): string {
     return this.i18n.t(`invoices.kind.${kind}` as MessageKey);
+  }
+
+  private amountOf(thousandths: number, unit: string): string {
+    const key = unitKey(unit);
+    return `${formatQuantity(thousandths, this.i18n.locale())} ${key === null ? unit : this.i18n.t(key)}`;
+  }
+
+  protected quotedStatus(line: QuotedLine): string {
+    return this.i18n.t('invoices.quotedStatus', {
+      quoted: this.amountOf(line.quantityThousandths, line.unit),
+      price: this.money(line.unitPriceCents),
+      version: line.quotationRevision,
+      billed: this.amountOf(line.billedThousandths, line.unit),
+      left: this.amountOf(unbilledThousandths(line), line.unit),
+    });
+  }
+
+  /** For a draft's line that bills a quotation line: billed so far beside quoted, or null. */
+  protected quotedText(line: InvoiceLine): string | null {
+    if (line.sourceKind !== 'quotation-line') return null;
+    const quoted = this.quotedLines().find((each) => each.key === line.sourceKey);
+    if (quoted === undefined) return null;
+    return this.i18n.t(
+      overQuoted(quoted) > 0 ? 'invoices.billedOverQuoted' : 'invoices.billedOfQuoted',
+      {
+        billed: this.amountOf(quoted.billedThousandths, quoted.unit),
+        quoted: this.amountOf(quoted.quantityThousandths, quoted.unit),
+      },
+    );
+  }
+
+  protected chooseQuoted(event: Event): void {
+    this.quotedId.set((event.target as HTMLSelectElement).value);
+    this.taxCodeId.set(null);
   }
 
   protected unbilled(week: BillableSources['weeks'][number]): number {
@@ -572,7 +698,8 @@ export class InvoicePage implements OnInit {
   }
 
   protected chooseKind(event: Event): void {
-    this.kind.set((event.target as HTMLSelectElement).value as Exclude<InvoiceLineKind, 'credit'>);
+    this.kind.set((event.target as HTMLSelectElement).value as Billed);
+    this.taxCodeId.set(null);
   }
 
   /** The request body for the chosen kind, from the form; a message key when something is wrong. */
@@ -581,6 +708,22 @@ export class InvoicePage implements OnInit {
     const description = text(form, 'description');
     const taxCodeId = text(form, 'taxCodeId');
     if (taxCodeId === '') return 'invoices.taxNeeded';
+    if (kind === 'quotation') {
+      const line = this.quoted();
+      if (line === null) return 'invoices.quotationLineNeeded';
+      const typed = this.quotedQuantity().trim();
+      const quantityThousandths =
+        typed === '' ? unbilledThousandths(line) : parseThousandths(typed);
+      if (quantityThousandths === null) return 'invoices.quantityWrong';
+      if (quantityThousandths === 0) return 'invoices.quotedAllBilled';
+      return {
+        kind: 'fixed',
+        quotationLineId: line.id,
+        quotationRevision: line.quotationRevision,
+        quantityThousandths,
+        taxCodeId,
+      };
+    }
     const price = parseCents(text(form, 'price'), kind === 'other');
     if (kind !== 'progress' && price === null) return 'invoices.priceWrong';
     switch (kind) {
@@ -659,8 +802,14 @@ export class InvoicePage implements OnInit {
           ...body,
         }),
       )
-    )
-      element.reset();
+    ) {
+      this.quotedQuantity.set('');
+      // The quotation line and its tax code stay chosen; every other kind starts afresh.
+      if (this.kind() !== 'quotation') {
+        element.reset();
+        this.taxCodeId.set(null);
+      }
+    }
   }
 
   protected async remove(line: InvoiceLine): Promise<void> {

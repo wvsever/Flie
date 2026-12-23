@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type { Project } from '../api/models';
+import type { Project, TaxCode } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
@@ -28,7 +28,6 @@ import {
   type QuotationDetail,
   type QuotationUnit,
   type RevisionView,
-  type TaxCode,
   type TotalsLine,
 } from '../shared/quotations';
 import { parseQuantity } from './materials';
@@ -593,9 +592,9 @@ export class QuotationPage implements OnInit {
     return `${number.format(thousandths / 1000)} ${this.unitLabel(unit)}`;
   }
 
-  /** Active codes, and the line's own code when it was archived after it was chosen. */
+  /** Active codes, and the line's own code when it was switched off after it was chosen. */
   protected codesFor(line: EditLine): TaxCode[] {
-    return this.taxCodes().filter((code) => !code.archived || code.id === line.taxCodeId);
+    return this.taxCodes().filter((code) => code.active || code.id === line.taxCodeId);
   }
 
   protected lineAmount(index: number): string {
@@ -614,7 +613,7 @@ export class QuotationPage implements OnInit {
   }
 
   protected addLine(): void {
-    const code = this.taxCodes().find((each) => !each.archived);
+    const code = this.taxCodes().find((each) => each.active);
     this.lines.update((lines) => [
       ...lines,
       {

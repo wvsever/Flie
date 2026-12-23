@@ -1413,7 +1413,8 @@ export interface InvoiceLine {
   readonly taxLabel: string;
   readonly taxRateBasisPoints: number;
   readonly taxNote: string | null;
-  readonly sourceKind: 'approved-week' | 'material-booking' | 'work-order' | 'progress' | null;
+  readonly sourceKind:
+    'approved-week' | 'material-booking' | 'work-order' | 'progress' | 'quotation-line' | null;
   readonly sourceId: string | null;
   readonly sourceKey: string | null;
   readonly sourceQuantity: number | null;
@@ -1451,7 +1452,8 @@ export interface InvoiceDetail {
   }[];
 }
 
-export interface InvoiceTaxCode {
+/** One of the company's own tax codes, for quotation and invoice lines alike. */
+export interface TaxCode {
   readonly id: string;
   readonly label: string;
   readonly rateBasisPoints: number;
@@ -1470,7 +1472,7 @@ export interface InvoiceSettings {
 
 export interface InvoiceOverview {
   readonly invoices: readonly InvoiceSummary[];
-  readonly taxCodes: readonly InvoiceTaxCode[];
+  readonly taxCodes: readonly TaxCode[];
   readonly settings: InvoiceSettings | null;
 }
 
@@ -1505,6 +1507,22 @@ export interface BillableSources {
     readonly state: string;
     readonly signedVersion: number | null;
     readonly billedOn: string | null;
+  }[];
+  /** The lines of each quotation's current accepted version, with what invoices bill of them. */
+  readonly quotationLines: readonly {
+    readonly id: string;
+    readonly quotationId: string;
+    readonly quotationTitle: string;
+    readonly quotationRevision: number;
+    /** The same over every version the line was copied through; an invoice line's `sourceKey`. */
+    readonly key: string;
+    readonly description: string;
+    readonly quantityThousandths: number;
+    readonly unit: string;
+    readonly unitPriceCents: number;
+    readonly taxCodeId: string;
+    readonly billedThousandths: number;
+    readonly billedInOtherUnit: boolean;
   }[];
   readonly progressClaimedCents: number;
 }

@@ -17,7 +17,6 @@ import {
   readDescription,
   readPaymentTerm,
   readQuantity,
-  readRate,
   readShare,
   readText,
   readUnit,
@@ -29,6 +28,7 @@ import {
   type Read,
 } from '../domain/invoices';
 import { hasPermission } from '../domain/roles';
+import type { TaxCode } from '../domain/tax-codes';
 import { isWeekStart } from '../domain/timesheets';
 import type { Actor } from './identity-ports';
 import type {
@@ -41,13 +41,14 @@ import type {
   InvoiceSettings,
   InvoiceStore,
   InvoiceSummary,
-  TaxCode,
 } from './invoice-ports';
 import { fail, ok, type Result } from './result';
 import type { SiteDeps } from './sites';
+import type { TaxCodeStore } from './tax-codes';
 
 export interface InvoiceDeps extends SiteDeps {
   readonly invoices: InvoiceStore;
+  readonly taxCodes: Pick<TaxCodeStore, 'list' | 'get'>;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -84,7 +85,7 @@ export async function listInvoices(
   if (!allowed.ok) return allowed;
   const [invoices, taxCodes, settings] = await Promise.all([
     deps.invoices.list(),
-    deps.invoices.taxCodes(),
+    deps.taxCodes.list(),
     deps.invoices.settings(),
   ]);
   return ok({ invoices, taxCodes, settings });
@@ -158,7 +159,7 @@ async function detail(deps: InvoiceDeps, invoice: Invoice): Promise<InvoiceDetai
   };
 }
 
-/** What the project offers to bill: approved weeks, material, accepted orders and progress. */
+/** What the project offers to bill: weeks, material, orders, quotation lines and progress. */
 export async function readBillable(
   deps: InvoiceDeps,
   actor: Actor | null,
@@ -401,7 +402,7 @@ interface TaxSnapshot {
 async function readTax(deps: InvoiceDeps, raw: unknown): Promise<Result<TaxSnapshot>> {
   const id = idOf(raw);
   if (id === null) return invalid({ field: 'taxCodeId', reason: 'required' });
-  const code = await deps.invoices.taxCode(id);
+  const code = await deps.taxCodes.get(id);
   if (code === null) return fail({ kind: 'not-found' });
   if (!code.active) return fail({ kind: 'conflict', reason: 'tax-code-inactive' });
   return ok({
@@ -563,6 +564,38 @@ async function planLine(
     }
     case 'fixed':
     case 'other': {
+      if (body['quotationLineId'] !== undefined && body['quotationLineId'] !== null) {
+        if (kind === 'other') return invalid({ field: 'quotationLineId', reason: 'fixed-only' });
+        if (body['workOrderId'] !== undefined && body['workOrderId'] !== null)
+          return invalid({ field: 'quotationLineId', reason: 'one-source' });
+        const lineId = idOf(body['quotationLineId']);
+        if (lineId === null) return invalid({ field: 'quotationLineId', reason: 'uuid' });
+        const revision = body['quotationRevision'];
+        if (typeof revision !== 'number' || !Number.isSafeInteger(revision))
+          return invalid({ field: 'quotationRevision', reason: 'required' });
+        const quantity = readQuantity(body['quantityThousandths']);
+        if (!quantity.ok) return invalid(quantity);
+        const quoted = await deps.invoices.quotationLine(lineId);
+        if (quoted === null || quoted.projectId !== invoice.projectId)
+          return fail({ kind: 'not-found' });
+        if (!quoted.accepted) return fail({ kind: 'conflict', reason: 'quotation-not-accepted' });
+        if (quoted.revision !== revision || quoted.currentRevision !== revision)
+          return fail({ kind: 'conflict', reason: 'stale-quotation' });
+        const text =
+          body['description'] === undefined
+            ? { ok: true as const, value: quoted.description }
+            : readDescription(body['description']);
+        if (!text.ok) return invalid(text);
+        // Unit and price are the accepted ones. More than was quoted is not refused: whether a
+        // quotation caps billing is the company's question (ADR 0068), so the page only shows it.
+        return priced('fixed', text.value, quantity.value, quoted.unit, quoted.unitPriceCents, {
+          sourceKind: 'quotation-line',
+          sourceId: quoted.id,
+          sourceKey: quoted.key,
+          sourceQuantity: quantity.value,
+          sourceRevision: quoted.revision,
+        });
+      }
       const description = readDescription(body['description']);
       if (!description.ok) return invalid(description);
       const quantity = readQuantity(body['quantityThousandths']);
@@ -633,6 +666,7 @@ function sameLine(stored: InvoiceLine, planned: Planned): boolean {
     stored.unitPriceCents === planned.unitPriceCents &&
     stored.taxCodeId === planned.taxCodeId &&
     stored.sourceKind === planned.sourceKind &&
+    stored.sourceId === planned.sourceId &&
     stored.sourceKey === planned.sourceKey &&
     stored.sourceQuantity === planned.sourceQuantity &&
     stored.creditsLineId === planned.creditsLineId
@@ -642,9 +676,10 @@ function sameLine(stored: InvoiceLine, planned: Planned): boolean {
 /**
  * Adds a line to a draft, against the draft's version. The server works out the quantity, unit
  * and net from the record billed: approved minutes of a worker's week, a material booking, an
- * accepted work order, a share of the contract value, or what the office typed. Each source is
- * billed once: a booking or an order on one line, a week's minutes and the contract value up to
- * their totals, over every invoice not credited. Credit note lines copy an issued line, negated.
+ * accepted work order, a share of the contract value, an accepted quotation line, or what the
+ * office typed. Each source is billed once: a booking or an order on one line, a week's minutes and
+ * the contract value up to their totals, over every invoice not credited. A quotation line has no
+ * such limit. Credit note lines copy an issued line, negated.
  */
 export async function addInvoiceLine(
   deps: InvoiceDeps,
@@ -724,6 +759,8 @@ export async function addInvoiceLine(
       });
     case 'over-cap':
       return fail({ kind: 'conflict', reason: 'over-cap' });
+    case 'stale-quotation':
+      return fail({ kind: 'conflict', reason: 'stale-quotation' });
     case 'stale':
       return fail({ kind: 'conflict', reason: 'stale-version' });
   }
@@ -813,100 +850,6 @@ export async function issueInvoice(
   if (after !== null && after.state === 'issued' && after.version === version + 1)
     return ok(await detail(deps, after));
   return fail({ kind: 'conflict', reason: 'stale-version' });
-}
-
-/** Adds one of the company's own tax codes: a label, a rate and an optional printed statement. */
-export async function addTaxCode(
-  deps: InvoiceDeps,
-  actor: Actor | null,
-  raw: unknown,
-): Promise<Result<{ readonly taxCode: TaxCode; readonly replayed: boolean }>> {
-  const allowed = administrator(actor);
-  if (!allowed.ok) return allowed;
-  const body = asBody(raw);
-  const id = idOf(body['id']);
-  if (id === null) return invalid({ field: 'id', reason: 'uuid' });
-  const fields = readTaxFields(body, null);
-  if (!fields.ok) return invalid(fields);
-  const code: TaxCode = { id, ...fields.value, active: true, version: 1 };
-  const replay = async (): Promise<Result<{ taxCode: TaxCode; replayed: boolean }> | null> => {
-    const existing = await deps.invoices.taxCode(id);
-    if (existing === null) return null;
-    return existing.label === code.label &&
-      existing.rateBasisPoints === code.rateBasisPoints &&
-      existing.invoiceNote === code.invoiceNote
-      ? ok({ taxCode: existing, replayed: true })
-      : fail({ kind: 'conflict', reason: 'mutation-reused' });
-  };
-  const replayed = await replay();
-  if (replayed !== null) return replayed;
-  if (
-    (await deps.invoices.createTaxCode(allowed.value.userId, code, deps.clock.now())) ===
-    'duplicate'
-  )
-    return (await replay()) ?? fail({ kind: 'conflict', reason: 'mutation-reused' });
-  return ok({ taxCode: code, replayed: false });
-}
-
-function readTaxFields(
-  body: Body,
-  current: TaxCode | null,
-): Read<Pick<TaxCode, 'label' | 'rateBasisPoints' | 'invoiceNote'>> {
-  const label =
-    body['label'] === undefined && current !== null
-      ? { ok: true as const, value: current.label }
-      : readText(body['label'], 'label', 40, true);
-  if (!label.ok) return label;
-  const rate =
-    body['rateBasisPoints'] === undefined && current !== null
-      ? { ok: true as const, value: current.rateBasisPoints }
-      : readRate(body['rateBasisPoints']);
-  if (!rate.ok) return rate;
-  const note =
-    body['invoiceNote'] === undefined && current !== null
-      ? { ok: true as const, value: current.invoiceNote }
-      : readText(body['invoiceNote'], 'invoiceNote', 300, false);
-  if (!note.ok) return note;
-  return {
-    ok: true,
-    value: { label: label.value ?? '', rateBasisPoints: rate.value, invoiceNote: note.value },
-  };
-}
-
-/**
- * Changes a tax code or switches it off. Lines already added keep the label and rate they were
- * added with; only lines added afterwards use the change.
- */
-export async function updateTaxCode(
-  deps: InvoiceDeps,
-  actor: Actor | null,
-  id: string,
-  raw: unknown,
-): Promise<Result<TaxCode>> {
-  const allowed = administrator(actor);
-  if (!allowed.ok) return allowed;
-  const body = asBody(raw);
-  const current = UUID.test(id) ? await deps.invoices.taxCode(id) : null;
-  if (current === null) return fail({ kind: 'not-found' });
-  const version = versionOf(body);
-  if (version === null) return invalid({ field: 'version', reason: 'required' });
-  const fields = readTaxFields(body, current);
-  if (!fields.ok) return invalid(fields);
-  const active = body['active'] === undefined ? current.active : body['active'];
-  if (typeof active !== 'boolean') return invalid({ field: 'active', reason: 'boolean' });
-  const next: TaxCode = { ...current, ...fields.value, active, version: current.version + 1 };
-  const same = (a: TaxCode, b: TaxCode): boolean =>
-    a.label === b.label &&
-    a.rateBasisPoints === b.rateBasisPoints &&
-    a.invoiceNote === b.invoiceNote &&
-    a.active === b.active;
-  if (current.version === version + 1 && same(current, { ...next, version: current.version }))
-    return ok(current);
-  if (current.version !== version) return fail({ kind: 'conflict', reason: 'stale-version' });
-  if (same(current, next)) return fail({ kind: 'conflict', reason: 'no-change' });
-  return (await deps.invoices.updateTaxCode(allowed.value.userId, next, version, deps.clock.now()))
-    ? ok(next)
-    : fail({ kind: 'conflict', reason: 'stale-version' });
 }
 
 /** The seller details printed on every invoice issued from now on. */

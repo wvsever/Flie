@@ -87,15 +87,6 @@ export interface InvoiceLineView extends InvoiceLine {
   } | null;
 }
 
-export interface TaxCode {
-  readonly id: string;
-  readonly label: string;
-  readonly rateBasisPoints: number;
-  readonly invoiceNote: string | null;
-  readonly active: boolean;
-  readonly version: number;
-}
-
 export interface InvoiceSettings {
   readonly sellerName: string;
   readonly sellerAddress: string;
@@ -144,11 +135,38 @@ export interface BillableWorkOrder {
   readonly billedOn: string | null;
 }
 
+/**
+ * A line of a quotation's current accepted version, with what invoices bill of it. No cost or
+ * margin: an invoice has no use for them.
+ */
+export interface BillableQuotationLine {
+  readonly id: string;
+  readonly quotationId: string;
+  readonly quotationTitle: string;
+  /** The number of the accepted version, which a request to bill the line states. */
+  readonly quotationRevision: number;
+  /** The first line this one was copied from; the same over every version of the quotation. */
+  readonly key: string;
+  readonly description: string;
+  readonly quantityThousandths: number;
+  readonly unit: string;
+  readonly unitPriceCents: number;
+  readonly taxCodeId: string;
+  /**
+   * The quantity in this unit on lines not released, drafts and lines billed from an earlier
+   * accepted version included. It may pass the quoted quantity: that is advice, never a refusal.
+   */
+  readonly billedThousandths: number;
+  /** Whether an earlier version's line in another unit was billed too, which is not added up. */
+  readonly billedInOtherUnit: boolean;
+}
+
 export interface BillableSources {
   readonly project: BillingProject;
   readonly weeks: readonly BillableWeek[];
   readonly materials: readonly BillableMaterial[];
   readonly workOrders: readonly BillableWorkOrder[];
+  readonly quotationLines: readonly BillableQuotationLine[];
   /** Progress claimed on lines not released, drafts included. */
   readonly progressClaimedCents: number;
 }
@@ -171,6 +189,20 @@ export interface WorkOrderFacts {
   readonly signedVersion: number | null;
 }
 
+/** A quotation line as billing checks it. */
+export interface QuotationLineFacts {
+  readonly id: string;
+  readonly key: string;
+  readonly projectId: string;
+  readonly revision: number;
+  readonly accepted: boolean;
+  /** The quotation's accepted version with the highest number; null when none is accepted. */
+  readonly currentRevision: number | null;
+  readonly description: string;
+  readonly unit: string;
+  readonly unitPriceCents: number;
+}
+
 export interface ApprovedWeekFacts {
   readonly approvedMinutes: number;
   readonly sequence: number;
@@ -183,7 +215,14 @@ export interface Cap {
   readonly cap: number;
 }
 
-export type AddLineOutcome = 'added' | 'duplicate-id' | 'already-billed' | 'over-cap' | 'stale';
+export type AddLineOutcome =
+  | 'added'
+  | 'duplicate-id'
+  | 'already-billed'
+  | 'over-cap'
+  /** The quotation line's version is no longer the accepted one. */
+  | 'stale-quotation'
+  | 'stale';
 
 /** What the issue batch writes on top of the stored draft. */
 export interface Issue {
@@ -228,6 +267,7 @@ export interface InvoiceStore {
   project(id: string): Promise<BillingProject | null>;
   booking(id: string): Promise<BookingFacts | null>;
   workOrder(id: string): Promise<WorkOrderFacts | null>;
+  quotationLine(id: string): Promise<QuotationLineFacts | null>;
   approvedWeek(workerId: string, weekStart: string): Promise<ApprovedWeekFacts | null>;
   billable(projectId: string): Promise<Omit<BillableSources, 'project'>>;
 
@@ -239,7 +279,8 @@ export interface InvoiceStore {
   /**
    * Adds a line to a draft at the version read and moves the version on, in one batch. A whole
    * source already on a line not released answers `already-billed`; a capped one that would pass
-   * its cap answers `over-cap`.
+   * its cap answers `over-cap`. A quotation line answers `stale-quotation` once its version is
+   * no longer the accepted one; how much of it is billed is never checked.
    */
   addLine(
     actorId: string,
@@ -262,15 +303,6 @@ export interface InvoiceStore {
    */
   issue(actorId: string, issue: Issue, expectedVersion: number, now: string): Promise<boolean>;
 
-  taxCodes(): Promise<TaxCode[]>;
-  taxCode(id: string): Promise<TaxCode | null>;
-  createTaxCode(actorId: string, code: TaxCode, now: string): Promise<'created' | 'duplicate'>;
-  updateTaxCode(
-    actorId: string,
-    code: TaxCode,
-    expectedVersion: number,
-    now: string,
-  ): Promise<boolean>;
   settings(): Promise<InvoiceSettings | null>;
   saveSettings(
     actorId: string,

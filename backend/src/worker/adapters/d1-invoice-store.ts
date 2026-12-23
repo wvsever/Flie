@@ -1,6 +1,7 @@
 import type {
   AddLineOutcome,
   ApprovedWeekFacts,
+  BillableQuotationLine,
   BillableSources,
   BillingProject,
   BookingFacts,
@@ -13,7 +14,7 @@ import type {
   InvoiceStore,
   InvoiceSummary,
   Issue,
-  TaxCode,
+  QuotationLineFacts,
   WorkOrderFacts,
 } from '../../application/invoice-ports';
 import {
@@ -23,6 +24,7 @@ import {
   type LineKind,
   type SourceKind,
 } from '../../domain/invoices';
+import { mirrorTaxCodes } from './d1-tax-code-store';
 import { INVOICE_ARCHIVE_YEARS, issuedInvoiceArchiveUntilSql } from '../../domain/company-choices';
 
 interface InvoiceRow {
@@ -131,24 +133,6 @@ const toLine = (r: LineRow): InvoiceLine => ({
   createdAt: r.created_at,
 });
 
-interface TaxRow {
-  id: string;
-  label: string;
-  rate_basis_points: number;
-  invoice_note: string | null;
-  active: number;
-  version: number;
-}
-
-const toTax = (r: TaxRow): TaxCode => ({
-  id: r.id,
-  label: r.label,
-  rateBasisPoints: r.rate_basis_points,
-  invoiceNote: r.invoice_note,
-  active: r.active === 1,
-  version: r.version,
-});
-
 /** The invoice number that bills a source while no issued credit note released it. */
 const BILLED_ON = (kind: string, key: string): string => `(
   SELECT COALESCE(i.number, 'draft') FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id
@@ -157,6 +141,11 @@ const BILLED_ON = (kind: string, key: string): string => `(
 
 /** The project a work order's site belongs to. */
 const ORDER_PROJECT = `(SELECT s.project_id FROM worksites s WHERE s.id = o.worksite_id)`;
+
+/** The highest accepted version of the quotation that `quotation` names, or null. */
+const CURRENT_REVISION = (quotation: string): string => `(
+  SELECT MAX(n.number) FROM quotation_revisions n
+  WHERE n.quotation_id = ${quotation} AND n.state = 'accepted')`;
 
 /**
  * Invoices and credit notes (B3, ADR 0068). Every change writes an audit event in the same batch
@@ -373,6 +362,47 @@ export class D1InvoiceStore implements InvoiceStore {
         };
   }
 
+  async quotationLine(id: string): Promise<QuotationLineFacts | null> {
+    const row = await this.db
+      .prepare(
+        `WITH RECURSIVE origin (id, source_id) AS (
+           SELECT id, source_line_id FROM quotation_lines WHERE id = ?1
+           UNION ALL
+           SELECT p.id, p.source_line_id FROM origin o JOIN quotation_lines p ON p.id = o.source_id)
+         SELECT l.id, (SELECT o.id FROM origin o WHERE o.source_id IS NULL) AS key, q.project_id,
+           r.number, r.state, ${CURRENT_REVISION('q.id')} AS current_revision,
+           l.description, l.unit, l.unit_price_cents
+         FROM quotation_lines l JOIN quotation_revisions r ON r.id = l.revision_id
+           JOIN quotations q ON q.id = r.quotation_id
+         WHERE l.id = ?1`,
+      )
+      .bind(id)
+      .first<{
+        id: string;
+        key: string;
+        project_id: string;
+        number: number;
+        state: string;
+        current_revision: number | null;
+        description: string;
+        unit: string;
+        unit_price_cents: number;
+      }>();
+    return row === null
+      ? null
+      : {
+          id: row.id,
+          key: row.key,
+          projectId: row.project_id,
+          revision: row.number,
+          accepted: row.state === 'accepted',
+          currentRevision: row.current_revision,
+          description: row.description,
+          unit: row.unit,
+          unitPriceCents: row.unit_price_cents,
+        };
+  }
+
   async approvedWeek(workerId: string, weekStart: string): Promise<ApprovedWeekFacts | null> {
     const row = await this.db
       .prepare(
@@ -400,7 +430,7 @@ export class D1InvoiceStore implements InvoiceStore {
       OR EXISTS (SELECT 1 FROM time_adjustments d JOIN worksites s ON s.id = d.worksite_id
                  WHERE d.worker_id = t.worker_id AND s.project_id = ?1 AND d.kind = 'add'
                    AND d.occurred_at >= t.week_start AND d.occurred_at < date(t.week_start, '+8 days')))`;
-    const [weeks, materials, orders, progress] = await this.db.batch([
+    const [weeks, materials, orders, progress, quoted] = await this.db.batch([
       this.db
         .prepare(
           `SELECT t.worker_id, w.display_name, t.week_start, t.snapshot,
@@ -439,6 +469,34 @@ export class D1InvoiceStore implements InvoiceStore {
            WHERE source_kind = 'progress' AND source_key = ?1 AND released_by_line_id IS NULL`,
         )
         .bind(projectId),
+      // Each quotation's current accepted version. What was billed is counted over the versions a
+      // line was copied through, by the first line of that chain.
+      this.db
+        .prepare(
+          `WITH RECURSIVE accepted (id, quotation_id, number, title, created_at) AS (
+             SELECT r.id, r.quotation_id, r.number, r.title, q.created_at
+             FROM quotations q JOIN quotation_revisions r ON r.quotation_id = q.id
+             WHERE q.project_id = ?1 AND r.state = 'accepted'
+               AND r.number = ${CURRENT_REVISION('q.id')}),
+           origin (line_id, id, source_id) AS (
+             SELECT l.id, l.id, l.source_line_id
+             FROM accepted a JOIN quotation_lines l ON l.revision_id = a.id
+             UNION ALL
+             SELECT o.line_id, p.id, p.source_line_id
+             FROM origin o JOIN quotation_lines p ON p.id = o.source_id)
+           SELECT l.id, a.quotation_id, a.title, a.number, o.id AS key, l.description,
+             l.quantity_thousandths, l.unit, l.unit_price_cents, l.tax_code_id,
+             (SELECT COALESCE(SUM(b.source_quantity), 0) FROM invoice_lines b
+              WHERE b.source_kind = 'quotation-line' AND b.source_key = o.id
+                AND b.released_by_line_id IS NULL AND b.unit = l.unit) AS billed,
+             EXISTS (SELECT 1 FROM invoice_lines b
+              WHERE b.source_kind = 'quotation-line' AND b.source_key = o.id
+                AND b.released_by_line_id IS NULL AND b.unit <> l.unit) AS other_unit
+           FROM accepted a JOIN quotation_lines l ON l.revision_id = a.id
+             JOIN origin o ON o.line_id = l.id AND o.source_id IS NULL
+           ORDER BY a.created_at, a.quotation_id, l.position LIMIT 2000`,
+        )
+        .bind(projectId),
     ]);
     type WeekRow = {
       worker_id: string;
@@ -465,6 +523,20 @@ export class D1InvoiceStore implements InvoiceStore {
       state: string;
       signed_version: number | null;
       billed_on: string | null;
+    };
+    type QuotedRow = {
+      id: string;
+      quotation_id: string;
+      title: string;
+      number: number;
+      key: string;
+      description: string;
+      quantity_thousandths: number;
+      unit: string;
+      unit_price_cents: number;
+      tax_code_id: string;
+      billed: number;
+      other_unit: number;
     };
     return {
       weeks: ((weeks?.results ?? []) as WeekRow[]).map((r) => ({
@@ -493,6 +565,20 @@ export class D1InvoiceStore implements InvoiceStore {
         signedVersion: r.signed_version,
         billedOn: r.billed_on,
       })),
+      quotationLines: ((quoted?.results ?? []) as QuotedRow[]).map((r): BillableQuotationLine => ({
+        id: r.id,
+        quotationId: r.quotation_id,
+        quotationTitle: r.title,
+        quotationRevision: r.number,
+        key: r.key,
+        description: r.description,
+        quantityThousandths: r.quantity_thousandths,
+        unit: r.unit,
+        unitPriceCents: r.unit_price_cents,
+        taxCodeId: r.tax_code_id,
+        billedThousandths: r.billed,
+        billedInOtherUnit: r.other_unit === 1,
+      })),
       progressClaimedCents: ((progress?.results ?? []) as { claimed: number }[])[0]?.claimed ?? 0,
     };
   }
@@ -501,7 +587,7 @@ export class D1InvoiceStore implements InvoiceStore {
   private audit(
     actorId: string,
     action: string,
-    resourceType: 'invoice' | 'invoice-line' | 'invoice-tax-code' | 'invoice-settings',
+    resourceType: 'invoice' | 'invoice-line' | 'invoice-settings',
     resourceId: string,
     now: string,
     metadata: Readonly<Record<string, string | number | null>>,
@@ -617,8 +703,16 @@ export class D1InvoiceStore implements InvoiceStore {
         ? '1'
         : `(SELECT COALESCE(SUM(source_quantity), 0) FROM invoice_lines
             WHERE source_kind = ?22 AND source_key = ?23 AND released_by_line_id IS NULL) + ?24 <= ?25`;
+    // A quotation line is billed at the version stated only while that is the accepted one, so a
+    // version accepted at the same moment is not passed by.
+    const quoted =
+      line.sourceKind === 'quotation-line'
+        ? `EXISTS (SELECT 1 FROM quotation_lines ql JOIN quotation_revisions qr ON qr.id = ql.revision_id
+            WHERE ql.id = ?14 AND qr.number = ?17 AND qr.number = ${CURRENT_REVISION('qr.quotation_id')})`
+        : '1';
     try {
-      const [inserted] = await this.db.batch([
+      const [, , inserted] = await this.db.batch([
+        ...mirrorTaxCodes(this.db),
         this.db
           .prepare(
             `INSERT INTO invoice_lines (id, invoice_id, position, kind, description, quantity_thousandths,
@@ -629,7 +723,7 @@ export class D1InvoiceStore implements InvoiceStore {
                ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19
              WHERE EXISTS (SELECT 1 FROM invoices WHERE id = ?2 AND version = ?20 AND state = 'draft')
                AND (SELECT COUNT(*) FROM invoice_lines WHERE invoice_id = ?2) < ?21
-               AND ${capped}`,
+               AND ${capped} AND ${quoted}`,
           )
           .bind(
             line.id,
@@ -677,9 +771,9 @@ export class D1InvoiceStore implements InvoiceStore {
       throw error;
     }
     const invoice = await this.get(line.invoiceId);
-    return invoice === null || invoice.version !== expectedVersion || invoice.state !== 'draft'
-      ? 'stale'
-      : 'over-cap';
+    if (invoice === null || invoice.version !== expectedVersion || invoice.state !== 'draft')
+      return 'stale';
+    return line.sourceKind === 'quotation-line' ? 'stale-quotation' : 'over-cap';
   }
 
   async removeLine(
@@ -793,74 +887,6 @@ export class D1InvoiceStore implements InvoiceStore {
         .bind(issue.invoiceId, expectedVersion, now),
     ]);
     return (results[2]?.meta.changes ?? 0) === 1;
-  }
-
-  async taxCodes(): Promise<TaxCode[]> {
-    const rows = await this.db
-      .prepare('SELECT * FROM invoice_tax_codes ORDER BY active DESC, label LIMIT 200')
-      .all<TaxRow>();
-    return rows.results.map(toTax);
-  }
-
-  async taxCode(id: string): Promise<TaxCode | null> {
-    const row = await this.db
-      .prepare('SELECT * FROM invoice_tax_codes WHERE id = ?')
-      .bind(id)
-      .first<TaxRow>();
-    return row === null ? null : toTax(row);
-  }
-
-  async createTaxCode(
-    actorId: string,
-    code: TaxCode,
-    now: string,
-  ): Promise<'created' | 'duplicate'> {
-    try {
-      await this.db.batch([
-        this.db
-          .prepare(
-            `INSERT INTO invoice_tax_codes (id, label, rate_basis_points, invoice_note, active, version, created_at, updated_at)
-             VALUES (?, ?, ?, ?, 1, 1, ?, ?)`,
-          )
-          .bind(code.id, code.label, code.rateBasisPoints, code.invoiceNote, now, now),
-        this.audit(actorId, 'invoice-tax-code.created', 'invoice-tax-code', code.id, now, {
-          version: 1,
-        }),
-      ]);
-      return 'created';
-    } catch (error: unknown) {
-      if (error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message)) return 'duplicate';
-      throw error;
-    }
-  }
-
-  async updateTaxCode(
-    actorId: string,
-    code: TaxCode,
-    expectedVersion: number,
-    now: string,
-  ): Promise<boolean> {
-    const [updated] = await this.db.batch([
-      this.db
-        .prepare(
-          `UPDATE invoice_tax_codes SET label = ?, rate_basis_points = ?, invoice_note = ?, active = ?,
-             version = version + 1, updated_at = ?
-           WHERE id = ? AND version = ?`,
-        )
-        .bind(
-          code.label,
-          code.rateBasisPoints,
-          code.invoiceNote,
-          code.active ? 1 : 0,
-          now,
-          code.id,
-          expectedVersion,
-        ),
-      this.audit(actorId, 'invoice-tax-code.changed', 'invoice-tax-code', code.id, now, {
-        version: expectedVersion + 1,
-      }),
-    ]);
-    return (updated?.meta.changes ?? 0) === 1;
   }
 
   async settings(): Promise<InvoiceSettings | null> {

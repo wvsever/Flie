@@ -24,15 +24,6 @@ export const QUOTATION_UNITS: readonly QuotationUnit[] = [
 
 export type RevisionState = 'draft' | 'in-review' | 'accepted' | 'rejected';
 
-export interface TaxCode {
-  readonly id: string;
-  readonly label: string;
-  /** Hundredths of a percent: 2100 is 21%. */
-  readonly rateBasisPoints: number;
-  readonly archived: boolean;
-  readonly version: number;
-}
-
 export interface QuotationLine {
   readonly id: string;
   readonly revisionId: string;

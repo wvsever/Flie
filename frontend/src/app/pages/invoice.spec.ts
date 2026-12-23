@@ -79,6 +79,7 @@ const OVERVIEW: InvoiceOverview = {
   invoices: [],
   taxCodes: [
     { id: 't1', label: '21%', rateBasisPoints: 2100, invoiceNote: null, active: true, version: 1 },
+    { id: 't2', label: '6%', rateBasisPoints: 600, invoiceNote: null, active: true, version: 1 },
   ],
   settings: {
     sellerName: 'Flie Demo Builders',
@@ -102,6 +103,36 @@ const SOURCES: BillableSources = {
   ],
   materials: [],
   workOrders: [],
+  quotationLines: [
+    {
+      id: 'q1',
+      quotationId: 'q',
+      quotationTitle: 'Terrace (synthetic)',
+      quotationRevision: 2,
+      key: 'q0',
+      description: 'Lay slabs',
+      quantityThousandths: 40_000,
+      unit: 'square-metre',
+      unitPriceCents: 6500,
+      taxCodeId: 't2',
+      billedThousandths: 25_000,
+      billedInOtherUnit: false,
+    },
+    {
+      id: 'q2',
+      quotationId: 'q',
+      quotationTitle: 'Terrace (synthetic)',
+      quotationRevision: 2,
+      key: 'q2',
+      description: 'Clear the site',
+      quantityThousandths: 1000,
+      unit: 'lump-sum',
+      unitPriceCents: 50_000,
+      taxCodeId: 't1',
+      billedThousandths: 1000,
+      billedInOtherUnit: true,
+    },
+  ],
   progressClaimedCents: 3_600_000,
 };
 
@@ -163,6 +194,92 @@ describe('invoice page', () => {
     request.flush({ line: {}, invoice: {}, replayed: false });
     await settle(fixture);
     await answer(detail({ version: 3 }));
+  });
+
+  it('bills an accepted quotation line and advises, without refusing, above the quote', async () => {
+    const quotedLine = {
+      ...detail().lines[0],
+      id: 'l2',
+      position: 2,
+      kind: 'fixed',
+      description: 'Lay slabs',
+      sourceKind: 'quotation-line',
+      sourceKey: 'q0',
+    } as InvoiceDetail['lines'][number];
+    const withLine = (version: number): InvoiceDetail => ({
+      ...detail({ version }),
+      lines: [...detail().lines, quotedLine],
+    });
+    const { fixture, http, answer, element } = await render(withLine(2));
+    expect(element.querySelector('[data-quoted]')?.textContent).toContain(
+      'billed 25 m² of 40 m² quoted',
+    );
+    const choose = async (selector: string, value: string) => {
+      const select = element.querySelector<HTMLSelectElement>(selector);
+      if (select === null) throw new Error(`${selector} missing`);
+      select.value = value;
+      select.dispatchEvent(new Event('change'));
+      await settle(fixture);
+    };
+    const type = async (value: string) => {
+      const input = element.querySelector<HTMLInputElement>('#line-quoted-quantity');
+      if (input === null) throw new Error('quantity missing');
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+      await settle(fixture);
+    };
+    const submit = async () => {
+      element.querySelector<HTMLFormElement>('#invoice-add-heading ~ form')?.requestSubmit();
+      await settle(fixture);
+    };
+    await choose('#line-kind', 'quotation');
+    // The line's own tax code is chosen, and its price is not the office's to type.
+    expect(element.querySelector<HTMLSelectElement>('#line-tax')?.value).toBe('t2');
+    expect(element.querySelector('#line-price')).toBeNull();
+    expect(element.querySelector('[data-quoted-status]')?.textContent).toContain('left 15 m²');
+
+    // Empty bills what is left.
+    await submit();
+    const rest = http.expectOne(`/api/v1/invoices/${ID}/lines`);
+    expect(rest.request.body).toMatchObject({
+      version: 2,
+      kind: 'fixed',
+      quotationLineId: 'q1',
+      quotationRevision: 2,
+      quantityThousandths: 15_000,
+      taxCodeId: 't2',
+    });
+    expect(rest.request.body).not.toHaveProperty('unitPriceCents');
+    rest.flush({ line: {}, invoice: {}, replayed: false });
+    await settle(fixture);
+    await answer(withLine(3));
+
+    // More than quoted: advice, and the line is still sent.
+    await type('20');
+    expect(element.querySelector('[data-over-quoted]')?.textContent).toContain(
+      '5 m² more than was quoted',
+    );
+    await submit();
+    const over = http.expectOne(`/api/v1/invoices/${ID}/lines`);
+    expect(over.request.body).toMatchObject({ version: 3, quantityThousandths: 20_000 });
+    over.flush(
+      { type: 'about:blank', status: 409, reason: 'stale-quotation' },
+      { status: 409, statusText: 'Conflict' },
+    );
+    await settle(fixture);
+    await answer(withLine(3));
+    expect(element.querySelector('[role="alert"]')?.textContent).toContain(
+      'A newer version of this quotation was accepted',
+    );
+
+    // A line that is fully billed asks for a quantity; its other unit is said.
+    await choose('#line-quoted', 'q2');
+    expect(element.querySelector<HTMLSelectElement>('#line-tax')?.value).toBe('t1');
+    expect(element.textContent).toContain('billed in another unit');
+    await type('');
+    await submit();
+    http.expectNone(`/api/v1/invoices/${ID}/lines`);
+    expect(element.querySelector('[role="alert"]')?.textContent).toContain('Type a quantity');
   });
 
   it('issues after confirming and offers a credit note once issued', async () => {
@@ -233,7 +350,7 @@ describe('invoice page', () => {
 });
 
 describe('invoices page', () => {
-  it('lists invoices and refuses a rate it cannot read', async () => {
+  it('lists invoices beside the shared tax codes', async () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
@@ -256,15 +373,7 @@ describe('invoices page', () => {
     const element = fixture.nativeElement as HTMLElement;
     expect(element.textContent).toContain('Invoice 2026-0001');
     expect(element.textContent).toContain('43,560.00');
-    const label = element.querySelector<HTMLInputElement>('#tax-label');
-    const rate = element.querySelector<HTMLInputElement>('#tax-rate');
-    if (label === null || rate === null) throw new Error('form missing');
-    label.value = '6%';
-    rate.value = 'six';
-    element.querySelector<HTMLFormElement>('#invoices-tax-heading ~ form')?.requestSubmit();
-    await settle(fixture);
-    http.expectNone('/api/v1/invoice-tax-codes');
-    expect(element.querySelector('[role="alert"]')?.textContent).toContain('from 0 to 100');
+    expect(element.querySelector('flie-tax-codes')?.textContent).toContain('21%');
     http.verify();
   });
 });

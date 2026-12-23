@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { D1InvoiceStore } from '../../src/worker/adapters/d1-invoice-store';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 // B3, ADR 0068: invoices and credit notes to customers, for administrators only. Each approved
@@ -36,6 +37,8 @@ interface Line {
   unitPriceCents: number;
   netCents: number;
   sourceKind: string | null;
+  sourceId: string | null;
+  sourceKey: string | null;
   sourceQuantity: number | null;
   sourceRevision: number | null;
   releasedByLineId: string | null;
@@ -111,7 +114,7 @@ beforeEach(async () => {
   ]);
   expect(
     (
-      await call('/api/v1/invoice-tax-codes', {
+      await call('/api/v1/tax-codes', {
         method: 'POST',
         cookie: admin,
         body: { id: tax21, label: '21% (demo)', rateBasisPoints: 2100 },
@@ -473,12 +476,6 @@ describe('invoices', () => {
         [`/api/v1/invoices/${invoice.id}/issue`, 'POST', { version: 1 }],
         [`/api/v1/invoices/${invoice.id}/discard`, 'POST', { version: 1 }],
         [`/api/v1/projects/${HARBOUR_PROJECT}/billable`, 'GET', undefined],
-        [
-          '/api/v1/invoice-tax-codes',
-          'POST',
-          { id: crypto.randomUUID(), label: 'x', rateBasisPoints: 0 },
-        ],
-        [`/api/v1/invoice-tax-codes/${tax21}`, 'PATCH', { version: 1, active: false }],
         ['/api/v1/invoice-settings', 'PUT', { version: 1, sellerName: 'x' }],
       ] as const) {
         const response = await call(path, {
@@ -658,7 +655,7 @@ describe('invoices', () => {
       await reason(await add(depot.id, { kind: 'progress', basisPoints: 1000, description: 'x' })),
     ).toBe('no-contract-value');
     // A switched-off tax code is not offered for new lines.
-    await call(`/api/v1/invoice-tax-codes/${tax21}`, {
+    await call(`/api/v1/tax-codes/${tax21}`, {
       method: 'PATCH',
       cookie: admin,
       body: { version: 1, active: false },
@@ -704,5 +701,326 @@ describe('invoices', () => {
       weeks: { billedMinutes: number }[];
     }>(await call(`/api/v1/projects/${HARBOUR_PROJECT}/billable`, { cookie: admin }));
     expect(after.weeks[0]?.billedMinutes).toBe(60);
+  });
+});
+
+/** An accepted quotation at a project with the given lines; returns its ids. */
+async function quoted(
+  lines: Record<string, unknown>[],
+  projectId = HARBOUR_PROJECT,
+  upTo: 'draft' | 'in-review' | 'accepted' | 'rejected' = 'accepted',
+): Promise<{ id: string; revisionId: string }> {
+  const id = crypto.randomUUID();
+  const revisionId = crypto.randomUUID();
+  const made = await call('/api/v1/quotations', {
+    method: 'POST',
+    cookie: admin,
+    body: { id, revisionId, projectId, title: 'Kitchen (synthetic)' },
+  });
+  expect(made.status, await made.clone().text()).toBe(201);
+  await decide(revisionId, lines, upTo);
+  return { id, revisionId };
+}
+
+/** Saves a first-version draft's lines and moves it on. */
+async function decide(
+  revisionId: string,
+  lines: Record<string, unknown>[],
+  upTo: 'draft' | 'in-review' | 'accepted' | 'rejected',
+): Promise<void> {
+  const put = async (path: string, body: unknown): Promise<void> => {
+    const response = await call(`/api/v1/quotation-revisions/${revisionId}${path}`, {
+      method: 'PUT',
+      cookie: admin,
+      body,
+    });
+    expect(response.status, await response.clone().text()).toBe(200);
+  };
+  await put('', { version: 1, lines });
+  if (upTo === 'draft') return;
+  await put('/state', { version: 2, state: 'in-review' });
+  if (upTo === 'in-review') return;
+  await put('/state', { version: 3, state: upTo });
+}
+
+const quoteLine = (
+  body: Record<string, unknown> = {},
+): Record<string, unknown> & { id: string } => ({
+  id: crypto.randomUUID(),
+  kind: 'labour',
+  description: 'Tiler, per hour',
+  quantityThousandths: 40_000,
+  unit: 'hour',
+  unitPriceCents: 4500,
+  unitCostCents: 3210,
+  taxCodeId: tax21,
+  ...body,
+});
+
+/** A draft amendment of an accepted version, with the lines it copied. */
+async function amend(
+  quotationId: string,
+  basedOnId: string,
+): Promise<{ id: string; lines: (Record<string, unknown> & { id: string })[] }> {
+  const response = await call(`/api/v1/quotations/${quotationId}/revisions`, {
+    method: 'POST',
+    cookie: admin,
+    body: { id: crypto.randomUUID(), basedOnId },
+  });
+  expect(response.status, await response.clone().text()).toBe(201);
+  return (
+    await json<{ revision: { id: string; lines: (Record<string, unknown> & { id: string })[] } }>(
+      response,
+    )
+  ).revision;
+}
+
+interface Offered {
+  id: string;
+  quotationRevision: number;
+  key: string;
+  quantityThousandths: number;
+  billedThousandths: number;
+  billedInOtherUnit: boolean;
+}
+const offered = async (projectId = HARBOUR_PROJECT): Promise<Offered[]> =>
+  (
+    await json<{ quotationLines: Offered[] }>(
+      await call(`/api/v1/projects/${projectId}/billable`, { cookie: admin }),
+    )
+  ).quotationLines;
+
+const bill = (
+  quotationLineId: string,
+  quantityThousandths: number,
+  quotationRevision = 1,
+): Record<string, unknown> => ({
+  kind: 'fixed',
+  quotationLineId,
+  quotationRevision,
+  quantityThousandths,
+});
+
+describe('invoice lines for accepted quotation lines', () => {
+  it('takes unit, price and text from the accepted line and names it as the source', async () => {
+    const quote = quoteLine();
+    await quoted([quote]);
+    const invoice = await draft();
+    const line = await added(
+      // The browser's price and unit are ignored: the accepted ones count.
+      await add(invoice.id, { ...bill(quote.id, 12_500), unitPriceCents: 1, unit: 'piece' }),
+    );
+    expect(line).toMatchObject({
+      kind: 'fixed',
+      description: 'Tiler, per hour',
+      quantityThousandths: 12_500,
+      unit: 'hour',
+      unitPriceCents: 4500,
+      netCents: 56_250,
+      sourceKind: 'quotation-line',
+      sourceId: quote.id,
+      sourceKey: quote.id,
+      sourceQuantity: 12_500,
+      sourceRevision: 1,
+    });
+    // What it offers names quoted and billed quantities, drafts included, and no cost.
+    const text = await (
+      await call(`/api/v1/projects/${HARBOUR_PROJECT}/billable`, { cookie: admin })
+    ).text();
+    expect(text).not.toContain('3210');
+    expect(await offered()).toEqual([
+      expect.objectContaining({
+        id: quote.id,
+        quantityThousandths: 40_000,
+        billedThousandths: 12_500,
+        billedInOtherUnit: false,
+      }),
+    ]);
+    expect(await offered(DEPOT_PROJECT)).toEqual([]);
+  });
+
+  it('records more than was quoted without refusing it, and a credit note frees it', async () => {
+    const quote = quoteLine();
+    await quoted([quote]);
+    const first = await draft();
+    const line = await added(await add(first.id, bill(quote.id, 30_000)));
+    const second = await draft();
+    await added(await add(second.id, bill(quote.id, 25_000)));
+    expect((await offered())[0]?.billedThousandths).toBe(55_000);
+    await issued(await issue(first.id));
+
+    const credit = await draft({
+      kind: 'credit-note',
+      creditsInvoiceId: first.id,
+      projectId: undefined,
+    });
+    await added(await add(credit.id, { kind: 'credit', creditsLineId: line.id }));
+    expect((await offered())[0]?.billedThousandths).toBe(55_000);
+    await issued(await issue(credit.id));
+    expect((await offered())[0]?.billedThousandths).toBe(25_000);
+  });
+
+  it('refuses a version that is not accepted, another project and unknown lines', async () => {
+    const invoice = await draft();
+    for (const state of ['draft', 'in-review', 'rejected'] as const) {
+      const quote = quoteLine();
+      await quoted([quote], HARBOUR_PROJECT, state);
+      const refused = await add(invoice.id, bill(quote.id, 1000));
+      expect(refused.status, state).toBe(409);
+      expect(await reason(refused), state).toBe('quotation-not-accepted');
+    }
+    expect(await offered()).toEqual([]);
+
+    // The depot project is archived, so its quotation is moved there.
+    const elsewhere = quoteLine();
+    const { id } = await quoted([elsewhere]);
+    await env.DB.prepare('UPDATE quotations SET project_id = ? WHERE id = ?')
+      .bind(DEPOT_PROJECT, id)
+      .run();
+    expect((await add(invoice.id, bill(elsewhere.id, 1000))).status).toBe(404);
+    expect((await add(invoice.id, bill(UNKNOWN, 1000))).status).toBe(404);
+
+    const quote = quoteLine();
+    await quoted([quote]);
+    for (const body of [
+      { ...bill(quote.id, 1000), quotationRevision: undefined },
+      { ...bill(quote.id, 1000), quotationLineId: 'nope' },
+      { ...bill(quote.id, 1000), workOrderId: order },
+      { ...bill(quote.id, 1000), kind: 'other' },
+      bill(quote.id, 0),
+      bill(quote.id, -1000),
+    ])
+      expect((await add(invoice.id, body)).status, JSON.stringify(body)).toBe(422);
+    const after = await json<Detail>(
+      await call(`/api/v1/invoices/${invoice.id}`, { cookie: admin }),
+    );
+    expect(after.lines).toEqual([]);
+    expect(after.invoice.version).toBe(1);
+  });
+
+  it('refuses a stale version and follows a line into the next accepted one', async () => {
+    const quote = quoteLine();
+    const gone = quoteLine({ description: 'Skip', unit: 'lump-sum', quantityThousandths: 1000 });
+    const { id, revisionId } = await quoted([quote, gone]);
+    const invoice = await draft();
+    await added(await add(invoice.id, bill(quote.id, 10_000)));
+    expect(await reason(await add(invoice.id, bill(quote.id, 1000, 2)))).toBe('stale-quotation');
+
+    // While the amendment is a draft, version 1 is still the accepted one.
+    const second = await amend(id, revisionId);
+    await added(await add(invoice.id, bill(quote.id, 2_000)));
+    const copy = second.lines.find((line) => line['sourceLineId'] === quote.id);
+    if (copy === undefined) throw new Error('no copied line');
+    await decide(second.id, [{ ...copy, quantityThousandths: 50_000 }], 'accepted');
+    expect(await reason(await add(invoice.id, bill(quote.id, 1000)))).toBe('stale-quotation');
+
+    // Version 2's line counts what version 1's line billed; the dropped line is not offered.
+    expect(await offered()).toEqual([
+      expect.objectContaining({
+        id: copy.id,
+        key: quote.id,
+        quotationRevision: 2,
+        quantityThousandths: 50_000,
+        billedThousandths: 12_000,
+      }),
+    ]);
+    const line = await added(await add(invoice.id, bill(copy.id, 5_000, 2)));
+    expect(line).toMatchObject({ sourceRevision: 2, sourceKey: quote.id });
+    expect((await offered())[0]?.billedThousandths).toBe(17_000);
+
+    // A third version in another unit: hours are not added to days, and the page is told.
+    const third = await amend(id, second.id);
+    const inDays = third.lines[0];
+    if (inDays === undefined) throw new Error('no line');
+    await decide(third.id, [{ ...inDays, unit: 'day', quantityThousandths: 6000 }], 'accepted');
+    expect(await offered()).toEqual([
+      expect.objectContaining({ key: quote.id, billedThousandths: 0, billedInOtherUnit: true }),
+    ]);
+  });
+
+  it('answers a replay, also after a newer version, and refuses a reused id', async () => {
+    const quote = quoteLine();
+    const other = quoteLine({ description: 'Tiles' });
+    const { id, revisionId } = await quoted([quote, other]);
+    const invoice = await draft();
+    const lineId = crypto.randomUUID();
+    await added(await add(invoice.id, bill(quote.id, 10_000), lineId));
+    const again = await add(invoice.id, bill(quote.id, 10_000), lineId);
+    expect(again.status).toBe(200);
+    expect(await json<{ replayed: boolean }>(again)).toMatchObject({ replayed: true });
+    expect(await reason(await add(invoice.id, bill(quote.id, 11_000), lineId))).toBe(
+      'mutation-reused',
+    );
+    expect(
+      await reason(
+        await add(
+          invoice.id,
+          { ...bill(other.id, 10_000), description: 'Tiler, per hour' },
+          lineId,
+        ),
+      ),
+    ).toBe('mutation-reused');
+    const second = await amend(id, revisionId);
+    await decide(second.id, second.lines, 'accepted');
+    expect((await add(invoice.id, bill(quote.id, 10_000), lineId)).status).toBe(200);
+    expect((await offered())[0]?.billedThousandths).toBe(10_000);
+  });
+
+  it('is for administrators only', async () => {
+    const quote = quoteLine();
+    await quoted([quote]);
+    const invoice = await draft();
+    const body = {
+      id: crypto.randomUUID(),
+      version: 1,
+      taxCodeId: tax21,
+      ...bill(quote.id, 1000),
+    };
+    const path = `/api/v1/invoices/${invoice.id}/lines`;
+    for (const cookie of [worker, supervisor])
+      expect((await call(path, { method: 'POST', cookie, body })).status).toBe(404);
+    expect((await call(path, { method: 'POST', body })).status).toBe(401);
+    expect((await offered())[0]?.billedThousandths).toBe(0);
+  });
+});
+
+describe('billing a quotation line in the store', () => {
+  it('checks the accepted version again in the statement that writes the line', async () => {
+    const quote = quoteLine();
+    const { id, revisionId } = await quoted([quote]);
+    const invoice = await draft();
+    const second = await amend(id, revisionId);
+    await decide(second.id, second.lines, 'accepted');
+    // As when version 2 is accepted between the check and the write.
+    const outcome = await new D1InvoiceStore(env.DB).addLine(
+      DEMO.admin,
+      {
+        id: crypto.randomUUID(),
+        invoiceId: invoice.id,
+        position: 1,
+        kind: 'fixed',
+        description: 'Tiler',
+        quantityThousandths: 1000,
+        unit: 'hour',
+        unitPriceCents: 4500,
+        netCents: 4500,
+        taxCodeId: tax21,
+        taxLabel: '21% (demo)',
+        taxRateBasisPoints: 2100,
+        taxNote: null,
+        sourceKind: 'quotation-line',
+        sourceId: quote.id,
+        sourceKey: quote.id,
+        sourceQuantity: 1000,
+        sourceRevision: 1,
+        creditsLineId: null,
+        releasedByLineId: null,
+        createdAt: `${WEEK}T09:00:00.000Z`,
+      },
+      1,
+      null,
+      `${WEEK}T09:00:00.000Z`,
+    );
+    expect(outcome).toBe('stale-quotation');
   });
 });

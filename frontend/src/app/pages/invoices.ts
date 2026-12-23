@@ -8,13 +8,14 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type { InvoiceOverview, InvoiceSummary, InvoiceTaxCode, Project } from '../api/models';
+import type { InvoiceOverview, InvoiceSummary, Project } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
-import { formatMoney, formatRate, parseDecimal } from './invoice-rules';
+import { formatMoney } from './invoice-rules';
+import { TaxCodes } from './tax-codes';
 
 /** Refusals the page explains in its own words; anything else gets the general message. */
-const REFUSALS = ['stale-version', 'no-change', 'mutation-reused'] as const;
+const REFUSALS = ['stale-version', 'mutation-reused'] as const;
 
 const text = (form: FormData, name: string): string => {
   const value = form.get(name);
@@ -28,7 +29,7 @@ const text = (form: FormData, name: string): string => {
  */
 @Component({
   selector: 'flie-invoices',
-  imports: [RouterLink],
+  imports: [RouterLink, TaxCodes],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .invoice-row {
@@ -183,56 +184,7 @@ const text = (form: FormData, name: string): string => {
         </form>
       </section>
 
-      <section class="card" aria-labelledby="invoices-tax-heading">
-        <h2 id="invoices-tax-heading">{{ i18n.t('invoices.taxCodes') }}</h2>
-        <p class="small muted">{{ i18n.t('invoices.taxHint') }}</p>
-        <ul class="rows">
-          @for (code of taxCodes(); track code.id) {
-            <li class="row invoice-row" [class.row-inactive]="!code.active">
-              <span>
-                {{ code.label }} · {{ rate(code.rateBasisPoints) }}
-                @if (code.invoiceNote; as note) {
-                  <span class="small muted"> · {{ note }}</span>
-                }
-              </span>
-              <button
-                type="button"
-                class="btn btn-secondary"
-                [disabled]="busy()"
-                [attr.aria-label]="
-                  i18n.t(code.active ? 'invoices.taxOffFor' : 'invoices.taxOnFor', {
-                    label: code.label,
-                  })
-                "
-                (click)="toggle(code)"
-              >
-                {{ i18n.t(code.active ? 'invoices.taxOff' : 'invoices.taxOn') }}
-              </button>
-            </li>
-          } @empty {
-            <li class="row muted">{{ i18n.t('invoices.noTaxCodes') }}</li>
-          }
-        </ul>
-        <form class="form" (submit)="addTax($event)">
-          <div class="field">
-            <label class="field-label" for="tax-label">{{ i18n.t('invoices.taxLabel') }}</label>
-            <input id="tax-label" name="label" maxlength="40" required autocomplete="off" />
-          </div>
-          <div class="field">
-            <label class="field-label" for="tax-rate">{{ i18n.t('invoices.taxRate') }}</label>
-            <input id="tax-rate" name="rate" inputmode="decimal" required autocomplete="off" />
-          </div>
-          <div class="field">
-            <label class="field-label" for="tax-note">{{ i18n.t('invoices.taxNote') }}</label>
-            <input id="tax-note" name="invoiceNote" maxlength="300" autocomplete="off" />
-          </div>
-          <p>
-            <button type="submit" class="btn btn-secondary" [disabled]="busy()">
-              {{ i18n.t('invoices.addTax') }}
-            </button>
-          </p>
-        </form>
-      </section>
+      <flie-tax-codes [codes]="taxCodes()" (changed)="load()" />
 
       <p class="small muted">{{ i18n.t('invoices.notSent') }}</p>
     </div>
@@ -258,7 +210,7 @@ export class Invoices implements OnInit {
     void this.load();
   }
 
-  private async load(): Promise<void> {
+  protected async load(): Promise<void> {
     try {
       const [overview, projects] = await Promise.all([
         this.api.get<InvoiceOverview>('/invoices'),
@@ -282,10 +234,6 @@ export class Invoices implements OnInit {
 
   protected money(cents: number): string {
     return formatMoney(cents, this.i18n.locale());
-  }
-
-  protected rate(basisPoints: number): string {
-    return formatRate(basisPoints, this.i18n.locale());
   }
 
   protected async create(event: Event): Promise<void> {
@@ -318,42 +266,6 @@ export class Invoices implements OnInit {
           sellerAddress: text(form, 'sellerAddress'),
           sellerVatNumber: text(form, 'sellerVatNumber') || null,
           sellerBankAccount: text(form, 'sellerBankAccount') || null,
-        }),
-      )
-    )
-      await this.load();
-  }
-
-  protected async addTax(event: Event): Promise<void> {
-    event.preventDefault();
-    const element = event.target as HTMLFormElement;
-    const form = new FormData(element);
-    const rate = parseDecimal(text(form, 'rate').replace(/%$/, ''), 2);
-    if (rate === null || rate > 10_000) {
-      this.error.set(this.i18n.t('invoices.rateWrong'));
-      return;
-    }
-    if (
-      await this.run(() =>
-        this.api.send('POST', '/invoice-tax-codes', {
-          id: crypto.randomUUID(),
-          label: text(form, 'label'),
-          rateBasisPoints: rate,
-          invoiceNote: text(form, 'invoiceNote') || null,
-        }),
-      )
-    ) {
-      element.reset();
-      await this.load();
-    }
-  }
-
-  protected async toggle(code: InvoiceTaxCode): Promise<void> {
-    if (
-      await this.run(() =>
-        this.api.send('PATCH', `/invoice-tax-codes/${code.id}`, {
-          version: code.version,
-          active: !code.active,
         }),
       )
     )
