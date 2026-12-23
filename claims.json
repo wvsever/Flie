@@ -121983,6 +121983,56 @@
    "session": "opus-20261223-rc279c",
    "state": "COMPLETE",
    "ttl": 14400
+  },
+  {
+   "attempt": 1,
+   "baseCommit": "331afddc76900a1e271b8c3893cb1b28d443cc11",
+   "claimedAt": "2026-12-23T23:56:46Z",
+   "completion": null,
+   "expiresAt": "2026-12-24T03:56:46Z",
+   "fence": 1175,
+   "heartbeatAt": "2026-12-23T23:56:46Z",
+   "history": [
+    {
+     "actor": "opus-rc279-20261223-a",
+     "at": "2026-12-23T23:56:46Z",
+     "baseCommit": "331afddc76900a1e271b8c3893cb1b28d443cc11",
+     "from": "QUEUED",
+     "reason": "claimed as REVIEWER",
+     "requestDigest": "63122639975c2becb657302feaa10b89bb777bd459c69494e176fdd53c044c7d",
+     "requestId": "fr-6bdc9d02-7ab8-4dea-9d29-4afce8fe2167",
+     "to": "CLAIMED"
+    }
+   ],
+   "members": [
+    {
+     "digest": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+     "id": "lk-808a60a3-1118-45db-b903-5757fb793623"
+    },
+    {
+     "digest": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+     "id": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83"
+    },
+    {
+     "digest": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+     "id": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97"
+    },
+    {
+     "digest": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+     "id": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db"
+    }
+   ],
+   "packageId": "lp-b3f0b84889b489df11380e2b",
+   "reconciliationTargetDigests": {
+    "lk-808a60a3-1118-45db-b903-5757fb793623": "2ad57e44d79f082328c041c67b0968edfbc3d4b6e897215e32243b1fd0bf29ed",
+    "lk-b62565af-c28c-4a48-b851-2e046f0a3d83": "79ad3d77425a5a521904652b0a9629a46712ca273417309cf3ff181d20cd71f0",
+    "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97": "7f6990f69e0424e576cb63b0c487ad94e1ec5578d52178409d0f4c8ac1fb8269",
+    "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db": "e553d4439268bb216f3ea58e7e92dfa2a94878a2d476c551cf3d36f74eb11985"
+   },
+   "role": "REVIEWER",
+   "session": "opus-rc279-20261223-a",
+   "state": "CLAIMED",
+   "ttl": 14400
   }
  ],
  "expireReceipts": {
@@ -121992,7 +122042,7 @@
    "revision": 441
   }
  },
- "fence": 1174,
+ "fence": 1175,
  "ledgerVersion": "1.0.0",
- "revision": 2006
+ "revision": 2007
 }
