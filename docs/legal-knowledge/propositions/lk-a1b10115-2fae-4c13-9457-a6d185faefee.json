@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-a1b10115-2fae-4c13-9457-a6d185faefee",
   "kind": "deadline",
-  "title": "Intermunicipal heritage policy reporting",
+  "title": "Recognised intermunicipal heritage service: report on the heritage policy plan by 30 April of the second and fifth year of the local policy cycle",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-7fa5f48d-be81-400a-8c53-247abdcbb326"],
   "evidence": [
@@ -25,6 +25,26 @@
       "versionStart": "2026-01-01",
       "versionEnd": "",
       "quote": "Als de erkende intergemeentelijke onroerenderfgoeddienst een samenwerkingsovereenkomst als vermeld in artikel 10.1.1 heeft afgesloten, rapporteert de erkende intergemeentelijke onroerenderfgoeddienst, in afwijking van het eerste lid, conform de termijnen bepaald in die samenwerkingsovereenkomst."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629",
+      "passageId": "p-3cf81165dfd58070517cc72a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tot 1 januari 2027 zijn op erkende intergemeentelijke onroerenderfgoeddiensten die zijn erkend vóór 1 januari 2026 of een lopende samenwerkingsovereenkomst hebben afgesloten vóór 1 januari 2026, de bepalingen met betrekking tot de erkenning en subsidiëring van intergemeentelijke onroerenderfgoeddiensten van toepassing zoals die golden op het moment van de erkenning of het afsluiten van de samenwerkingsovereenkomst."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-e0e66d658ac1d467a329734f",
+      "versionId": "1497978",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "13° lokale beleidscyclus: de beleidscyclus van zes jaar die gekoppeld is aan de lokale bestuursperiode en die begint in het tweede jaar dat volgt op de lokale verkiezingen en eindigt op het einde van het jaar na de daaropvolgende verkiezingen;"
     }
   ],
   "actor": {
@@ -32,16 +52,42 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Report by 30 April of years two and five of the local policy cycle, except if recognition applied for the preceding year; cooperation agreement reporting deadlines supersede this.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Reports on the implementation of its heritage policy plan.",
+    "evidenceIds": ["e1"]
   },
   "conditions": [],
-  "exceptions": [],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "No report is due under this rule if the application for recognition was filed in the previous year.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "A service that concluded a cooperation agreement under Article 10.1.1 reports according to the terms in that agreement instead.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Transitional rule (Article 92 of the Flemish Government decree of 2 September 2022): until 1 January 2027, a recognised intermunicipal heritage service that was recognised before 1 January 2026, or that concluded a still running cooperation agreement before 1 January 2026, stays under the recognition and subsidy provisions that applied when it was recognised or when the agreement was concluded. This record does not state those earlier provisions.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "By 30 April at the latest of the second and the fifth year of the local policy cycle.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The local policy cycle lasts six years. It is tied to the local term of office, starts in the second year after the local elections and ends at the end of the year after the next elections.",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Draft reading of archived Article 3.3.9. (Codex version 1455940; publisher start 2026-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
-    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required."
+    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+    "The earlier version of the recognition and subsidy provisions is not archived here, so its content is UNKNOWN. Article 92 does not say which moment counts for a service recognised before 2026 that concluded a new agreement in 2026; this is unresolved.",
+    "Article 3.3.9 stands in the section on the recognition of intermunicipal heritage services (Chapter 3, Section 3). It is therefore read as one of the recognition provisions that Article 92 keeps in their earlier version; Article 92 does not name it.",
+    "Negative scenario: if a service applied for recognition in 2026 and 2027 is the second year of the cycle, it has no report due under the first paragraph by 30 April 2027.",
+    "LR5 improvement 2026-12-23: transitional rule of Article 92 and the definition of the local policy cycle added, and the recognition exception reworded (review claude-20261223-rv2a, package lp-2d95b02d727979f345a396ac)."
   ],
   "review": null
 }
