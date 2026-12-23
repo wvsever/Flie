@@ -1,0 +1,618 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d85915f1d03953e2e9375b71",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+  "startedAt": "2026-12-23T11:52:52Z",
+  "completedAt": "2026-12-23T11:59:32Z",
+  "assigned": [
+    "lk-35c4413d-847c-464d-8778-ab117cc303c7",
+    "lk-38c37932-d611-4c88-b6bf-24869964fa10",
+    "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+    "lk-5af706ec-9856-4523-a1bf-4cf1ef270479",
+    "lk-633ae558-f6a1-421a-8aae-fd88e967efba",
+    "lk-6645c996-0e5a-4644-8094-ac2d6e36945d",
+    "lk-78d679ee-5d26-4dcc-a22a-b043401cb703",
+    "lk-8dbbfd3e-71cb-4330-a390-60f34ddc052d",
+    "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-35c4413d-847c-464d-8778-ab117cc303c7",
+      "inputSha256": "1f7416c3b5ae3aae477a585a9e389525a3374c2f3bb6172da324f5e2be0fc173",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a06df09c68ae91f97841662a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c1210063c930ca66967d19e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0f7bcd28a9e9c7482b62694",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No official consolidation later than the archived Codex Vlaanderen copies (Omgevingsvergunningsbesluit SHA-256 e59bf004…, Environmental Permit Decree 2014) was consulted; amendments after those copies are unverified.",
+        "Architect Act of 20 February 1939 art. 4 and the Flemish architect-exemption decree of 23 May 2003 (when an architect is mandatory) were not re-read; the record does not decide that question."
+      ],
+      "attestation": {
+        "propositionSha256": "1f7416c3b5ae3aae477a585a9e389525a3374c2f3bb6172da324f5e2be0fc173",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region (BE-VLG) environmental permit procedure under the Omgevingsvergunningsbesluit, which governs permit applications, notifications and decisions for construction projects in Flanders where a construction company may act as applicant, notifier, operator or contractor on site.",
+        "blind": false
+      },
+      "notes": "Art. 155 (single version 1283771 from 23 February 2017) read in full in the archived JSON with arts. 151, 154 and 157; title, actor, conditions and both exemptions (visa for applications and notifications; applicant co-signature only for an application) match the text. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-38c37932-d611-4c88-b6bf-24869964fa10",
+      "inputSha256": "0915d6acc98aa4fe1dd04b2742003d9ef8fdc12fa923127eae80769147ddca6e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e2", "e5", "e7", "e10", "e11"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "explanation": "The record joins rules with distinct actors, triggers and independently amendable consequences: art. 56 (publication channels of a decision, carried out by the municipality, the competent authority or for mobile projects the competent authority's website, with its own derogation in the second paragraph), art. 59 (the applicant's poster duty, its timing, placement, declaration to the municipality and the § 3 derogation where the municipal or provincial administration posts) and art. 58 (municipality or applicant provides declarations or evidence to the competent authority on request in a dispute). The actor field itself names several actors, and the limitation records that the record was not split without giving a reason for keeping them together. The public-inquiry counterpart is already split (art. 16 in lk-6645c996, the applicant's art. 20 poster in lk-094b16cf).",
+          "proposedCorrection": "Split into successors: (1) arts. 55-56: how a decision (express or tacit) is published, including the second-paragraph derogation for projects consisting exclusively of mobile or movable installations or activities; (2) art. 59: the applicant's poster duty when a permit is granted or refused after the ordinary procedure (format, ten-day and thirty-day periods, placement, declaration to the municipality, entry in the omgevingsloket) with the § 3 derogation and the art. 56, second paragraph, town-hall/provincial-house posting; (3) art. 58: provision of declarations or evidence on request in a dispute about the publication. Keep this record as history with SPLIT successor edges."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49140de76a0eb576114d7cfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1456ab2f9d0acc6f1f116d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34daacbefac5f66ac4e0bfd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-695c7afd66b9b0dd91580af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48584a7e0ef0212b76b23898",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-146cd93670e5c1a5c4daf5fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b64babaffd37c626a46f80d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9425d1098d7867277dd750f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54739770439e37284b25866f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e252d849a63cdda8b62a281",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ee4640136bf77d0fc0b5724",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No official consolidation later than the archived Codex Vlaanderen copies (Omgevingsvergunningsbesluit SHA-256 e59bf004…, Environmental Permit Decree 2014) was consulted; amendments after those copies are unverified.",
+        "Art. 54 of the decree of 25 April 2014 and the appeal-period consequences of late or defective posting were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "0915d6acc98aa4fe1dd04b2742003d9ef8fdc12fa923127eae80769147ddca6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region (BE-VLG) environmental permit procedure under the Omgevingsvergunningsbesluit, which governs permit applications, notifications and decisions for construction projects in Flanders where a construction company may act as applicant, notifier, operator or contractor on site.",
+        "blind": false
+      },
+      "notes": "Text of arts. 55, 56, 57, 58, 59 (version 1406287), 60 and 63 read in the archived JSON; quotations and the mobile/movable derogation are accurate. Only the compound structure blocks."
+    },
+    {
+      "propositionId": "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+      "inputSha256": "8b465086d90d9b1521d2acbeafbca528c5cda23d852bd4c313d378d09b6233ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e3"],
+          "resolution": "OPEN",
+          "explanation": "The title's height parenthetical names erecting buildings above 20 m and raising those above 20 m by more than 5 m but omits art. 13, 1°, b), 1) ii), converting lower buildings so that they exceed 20 m; e3 and the quantities state it correctly.",
+          "proposedCorrection": "Add 'or converting lower ones so that they exceed 20 m' to the title's height parenthetical; the record could also note that art. 14 (version 1336762 from 1 August 2018) is archived and refers mixed projects back to art. 13 for the urban-planning part."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69895b3f44ba44374f4103b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c4c9293170448c0da47777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64ee1fc6d2c7fc15b63a0f65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b447d78815d982366734fd74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a39630564231c3c48a68b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce3621ff4b2c0a36eec7c686",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d404a2c2e05d2279ac855364",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c38e20ce50ebd8c9651c9ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No official consolidation later than the archived Codex Vlaanderen copies (Omgevingsvergunningsbesluit SHA-256 e59bf004…, Environmental Permit Decree 2014) was consulted; amendments after those copies are unverified.",
+        "VCRO articles 4.4.1 to 4.4.26 named in art. 13, 1°, b), 9) were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "8b465086d90d9b1521d2acbeafbca528c5cda23d852bd4c313d378d09b6233ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region (BE-VLG) environmental permit procedure under the Omgevingsvergunningsbesluit, which governs permit applications, notifications and decisions for construction projects in Flanders where a construction company may act as applicant, notifier, operator or contractor on site.",
+        "blind": false
+      },
+      "notes": "Arts. 11 (version 1406270), 13 (version 1406271) and 14 of the Omgevingsvergunningsbesluit and art. 17 §§ 1-4 of the decree of 25 April 2014 (version 1382418) read in full; alternative conditions a)/b), the industrial-area limitation of points 3)-5), the definition and the art. 17 §§ 3-4 exclusions are correct.",
+      "dependencyDigests": {
+        "lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4": "053d6a7539136851901eeb7dd61c7a1d4d20f5d31a99cdb612654aff12109331",
+        "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6": "7cb5a9976b5ea76405f127c48737f9fcc21e808accda6bae05753c9291bba51f"
+      }
+    },
+    {
+      "propositionId": "lk-5af706ec-9856-4523-a1bf-4cf1ef270479",
+      "inputSha256": "24801f72f4aed03e47a25886c22d51e9af5bc3b081d79caa7c07bf869cbf46ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ea88ce358a89afbddf8f88a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e66cd6e0167741ef6015116b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319ec940cf677ae41494fea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a23442e2d54ae00cf79261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e1a160f714581b77db80b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-229b4b0566810472f3d7fdc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d69ec717258dcd9637287594",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825fd0b2601c75e4fd8f2f5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6677041dea1428e79672609",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc6660a88973b1c7f5d8e525",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6a36b30db567d42a2e1770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2931f830d6ad47f466890cc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-210790d469a8215ad33e1a72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No official consolidation later than the archived Codex Vlaanderen copies (Omgevingsvergunningsbesluit SHA-256 e59bf004…, Environmental Permit Decree 2014) was consulted; amendments after those copies are unverified.",
+        "The language legislation determining when a dossier may be filed in French (facility municipalities) was not read."
+      ],
+      "attestation": {
+        "propositionSha256": "24801f72f4aed03e47a25886c22d51e9af5bc3b081d79caa7c07bf869cbf46ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region (BE-VLG) environmental permit procedure under the Omgevingsvergunningsbesluit, which governs permit applications, notifications and decisions for construction projects in Flanders where a construction company may act as applicant, notifier, operator or contractor on site.",
+        "blind": false
+      },
+      "notes": "Art. 153/1 (version 1406315), arts. 147, 152, 154 and the decree art. 14/1 (version 1479317) read; the French-language derogation is correctly bounded as the form OV-07 reading, and form text is labelled as form text. lk-c4bc925b overlaps only in cross-reference (its main rule is the art. 14/1 list); not a duplicate.",
+      "dependencyDigests": {
+        "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e": "7ac71cc125bd883dc731433568bd6366912dd29c6f3f2ce41278f37ce2893132"
+      }
+    },
+    {
+      "propositionId": "lk-633ae558-f6a1-421a-8aae-fd88e967efba",
+      "inputSha256": "fd401a991b876835451070eeefb86a2fb6f1b0ad44748adc46c84e380420bc84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-64ee1fc6d2c7fc15b63a0f65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b447d78815d982366734fd74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f131e4fc86b254a6fdbb8b5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15669fa538a338555791d202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3969f3eee05d7e7949b87027",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c51c4419d192d22f7de07ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52fbbefb001f5f7a602c288b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No official consolidation later than the archived Codex Vlaanderen copies (Omgevingsvergunningsbesluit SHA-256 e59bf004…, Environmental Permit Decree 2014) was consulted; amendments after those copies are unverified."
+      ],
+      "attestation": {
+        "propositionSha256": "fd401a991b876835451070eeefb86a2fb6f1b0ad44748adc46c84e380420bc84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region (BE-VLG) environmental permit procedure under the Omgevingsvergunningsbesluit, which governs permit applications, notifications and decisions for construction projects in Flanders where a construction company may act as applicant, notifier, operator or contractor on site.",
+        "blind": false
+      },
+      "notes": "Art. 23 (version 1406272) read in full with arts. 16, 18 and 25; class 1 radius, class 2 and third-paragraph adjacent-owner notices, exclusions, delivery modes, definition and widest-notice rule match the text; § 2 is disclosed as not covered."
+    },
+    {
+      "propositionId": "lk-6645c996-0e5a-4644-8094-ac2d6e36945d",
+      "inputSha256": "49d11f938c55a82d1497ff07797a9b6306c86de0f2e039aa5aa3bd77ca2097d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "explanation": "The parenthetical '(the ordinary procedure)' is not in art. 16; when a public inquiry must be held follows from the decree of 25 April 2014 (art. 23 in the ordinary procedure, version ending 31 May 2029 in the archive) and was not quoted.",
+          "proposedCorrection": "Either cite the decree of 25 April 2014 provision requiring the public inquiry or mark the parenthetical as an unquoted reading."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15669fa538a338555791d202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3969f3eee05d7e7949b87027",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No official consolidation later than the archived Codex Vlaanderen copies (Omgevingsvergunningsbesluit SHA-256 e59bf004…, Environmental Permit Decree 2014) was consulted; amendments after those copies are unverified.",
+        "Arts. 21, 22 and 24 of the Omgevingsvergunningsbesluit were not re-read."
+      ],
+      "attestation": {
+        "propositionSha256": "49d11f938c55a82d1497ff07797a9b6306c86de0f2e039aa5aa3bd77ca2097d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region (BE-VLG) environmental permit procedure under the Omgevingsvergunningsbesluit, which governs permit applications, notifications and decisions for construction projects in Flanders where a construction company may act as applicant, notifier, operator or contractor on site.",
+        "blind": false
+      },
+      "notes": "Art. 16 (version 1283631) read in full with arts. 18, 20, 23 and 25; durations, ten-day start, fortieth-day fallback tied to 1°, announcement means and the mobile/movable derogation are correct."
+    },
+    {
+      "propositionId": "lk-78d679ee-5d26-4dcc-a22a-b043401cb703",
+      "inputSha256": "da6a0e8bff37e0183d98123852d0a27d21b2695ed07e3a8dcfbb0c78881e7877",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e8"],
+          "resolution": "OPEN",
+          "explanation": "The limitation leaves open how art. 97, § 1 (secure delivery) combines with digital filing, but art. 152 of the same decree (version 1313489 from 1 April 2017) deems electronic data exchange via the omgevingsloket or the exchange platform a secure delivery within art. 2, first paragraph, 2°, c), of the decree of 25 April 2014 when it follows that title.",
+          "proposedCorrection": "Cite art. 152 in the limitation: a transfer notification made through the omgevingsloket counts as a secure delivery if the exchange follows the title of the decree that contains art. 152."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e66cd6e0167741ef6015116b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e39d50677352962150c226ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8349a9db556a545c61a388ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5701eba84a2f7c2c8cbd1188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-432c1e8ea46fc1ea03c6928a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-210d1e485da16de9934cc604",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e3c6766e6d8eddb339fbed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aaaf6ce63de61d159d3d2665",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2f9df86f592152890c7f7ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd9b40a36d01bb02e624818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3f44cc1262a6736cc25673b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc73f0c32978fcf91bbbb400",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825fd0b2601c75e4fd8f2f5d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 152, read for finding f1"
+        }
+      ],
+      "unreadSources": [
+        "No official consolidation later than the archived Codex Vlaanderen copies (Omgevingsvergunningsbesluit SHA-256 e59bf004…, Environmental Permit Decree 2014) was consulted; amendments after those copies are unverified."
+      ],
+      "attestation": {
+        "propositionSha256": "da6a0e8bff37e0183d98123852d0a27d21b2695ed07e3a8dcfbb0c78881e7877",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region (BE-VLG) environmental permit procedure under the Omgevingsvergunningsbesluit, which governs permit applications, notifications and decisions for construction projects in Flanders where a construction company may act as applicant, notifier, operator or contractor on site.",
+        "blind": false
+      },
+      "notes": "Art. 97 (version 1406298), art. 98, annex 4 form OV-04-191001 (version 1433962, read in full), art. 140, 147, 152, 153/1 and the decree art. 79 (version 1548807 from 20 August 2026) read; the transferee-operator actor, prior timing and authority match art. 97, § 1 and art. 79; form statements are labelled as form text.",
+      "dependencyDigests": {
+        "lk-16f9c461-c017-4f9c-95de-f48eee389a6e": "f04d858a8e4912d59e72ec51ef3722363d945b3dc4978674f29d7ab2b582ca78"
+      }
+    },
+    {
+      "propositionId": "lk-8dbbfd3e-71cb-4330-a390-60f34ddc052d",
+      "inputSha256": "018abe480233539cbee6340ee27e88d06d381eb5012704fd80b2984b55c3d631",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e5"],
+          "resolution": "OPEN",
+          "explanation": "The condition lists the special environmental conditions 'that apply or are imposed' without the § 2, 3° exclusion of conditions that no longer have effect because of their temporary character, a changed operation or a legal or regulatory provision; the title states the exclusion.",
+          "proposedCorrection": "Add the § 2, 3° exclusion to the condition text."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05ade4ed7b0d7b82fbaef4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4438a8473343096bd3cbd7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a11852eb9cc7740cdedcb95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5895503adb930932c41a466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ae9971ef48fb225f0c9888",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No official consolidation later than the archived Codex Vlaanderen copies (Omgevingsvergunningsbesluit SHA-256 e59bf004…, Environmental Permit Decree 2014) was consulted; amendments after those copies are unverified.",
+        "Arts. 99 to 103 of the decree of 25 April 2014 were not read; the record states no lapse period."
+      ],
+      "attestation": {
+        "propositionSha256": "018abe480233539cbee6340ee27e88d06d381eb5012704fd80b2984b55c3d631",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region (BE-VLG) environmental permit procedure under the Omgevingsvergunningsbesluit, which governs permit applications, notifications and decisions for construction projects in Flanders where a construction company may act as applicant, notifier, operator or contractor on site.",
+        "blind": false
+      },
+      "notes": "Art. 48 §§ 1-3 (version 1533856 from 1 December 2025) read in full; every listed item and the reference rule of 10° match the text."
+    },
+    {
+      "propositionId": "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321",
+      "inputSha256": "3d71f030d9a0323881bcc4191e5f257ae6a33713d77525cd0043953c9fcc325e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c6f958634064c866f7ee5033",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18764b6c74793145d89df5de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c67ca6956ccf0d47ef6f4fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56635c8b4898ed410d004b82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No official consolidation later than the archived Codex Vlaanderen copies (Omgevingsvergunningsbesluit SHA-256 e59bf004…, Environmental Permit Decree 2014) was consulted; amendments after those copies are unverified.",
+        "VLAREM I annex 1 (classification list, rubrics 3.8, 53 and 55) was not read; the record correctly does not decide classification."
+      ],
+      "attestation": {
+        "propositionSha256": "3d71f030d9a0323881bcc4191e5f257ae6a33713d77525cd0043953c9fcc325e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region (BE-VLG) environmental permit procedure under the Omgevingsvergunningsbesluit, which governs permit applications, notifications and decisions for construction projects in Flanders where a construction company may act as applicant, notifier, operator or contractor on site.",
+        "blind": false
+      },
+      "notes": "Form OV-07 (annex version 1534556 from 1 December 2025, point 3.5 table and introduction) and addendum R53B in annex 2 version 1552759 (from 3 November 2026, the only archived version containing R53B) read; routing table, question lists per rubric, the marked-3 rule and the 53.11 flow sentence match; form text is labelled as form text. Related R53B records (lk-3459d0d1, lk-7acab53e and others) cover other questions, not this routing rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 32.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.7
+    }
+  ],
+  "notes": "Blind false on every item: eight members are listed in knownReviewExposure, and the digest-bearing limitations of all nine records (including lk-9a75d1f6) summarise earlier INITIAL_REVIEW findings, which this session read. The law was verified independently against the archived Codex Vlaanderen JSON sources at latest main (sources unchanged since the base commit; member and dependency digests recomputed and equal)."
+}
