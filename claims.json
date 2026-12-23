@@ -69233,8 +69233,15 @@
    "attempt": 1,
    "baseCommit": "0fe81de033cae4fab7fdeaca4080ea97050c04c3",
    "claimedAt": "2026-12-23T11:15:38Z",
-   "completion": null,
-   "expiresAt": "2026-12-23T13:15:38Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-0f2bcb88-7abd-432d-ab3d-4d6fd41c9609",
+     "lk-c17e11fe-48b9-4d5b-b170-4d412109012e",
+     "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d"
+    ]
+   },
+   "expiresAt": null,
    "fence": 798,
    "heartbeatAt": "2026-12-23T11:15:38Z",
    "history": [
@@ -69247,6 +69254,36 @@
      "requestDigest": "6b97931dff047378017b264868394de081531a0b70e6cbb18dd0f041cc4cc13e",
      "requestId": "fr-23742633-7d64-4ed5-95d7-da42fc9d98e0",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "claude-20261223-r217b",
+     "at": "2026-12-23T11:21:56Z",
+     "baseCommit": "0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "812bac1d968b5acd117ebd71e634edace5657f6f20d9c816a40888a8c55c38f5",
+     "requestId": "fr-edd0295f-5b3b-4152-ae1a-11d2eab3efe0",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "claude-20261223-r217b",
+     "at": "2026-12-23T11:21:56Z",
+     "baseCommit": "0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "812bac1d968b5acd117ebd71e634edace5657f6f20d9c816a40888a8c55c38f5",
+     "requestId": "fr-edd0295f-5b3b-4152-ae1a-11d2eab3efe0",
+     "to": "READY"
+    },
+    {
+     "actor": "claude-20261223-r217b",
+     "at": "2026-12-23T11:21:56Z",
+     "baseCommit": "0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "812bac1d968b5acd117ebd71e634edace5657f6f20d9c816a40888a8c55c38f5",
+     "requestId": "fr-edd0295f-5b3b-4152-ae1a-11d2eab3efe0",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -69266,7 +69303,7 @@
    "packageId": "lp-fca143f01a4e9904c9b7a705",
    "role": "REVIEWER",
    "session": "claude-20261223-r217b",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 7200
   },
   {
@@ -69948,5 +69985,5 @@
  },
  "fence": 807,
  "ledgerVersion": "1.0.0",
- "revision": 1260
+ "revision": 1261
 }
