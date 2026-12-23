@@ -20,8 +20,23 @@ export const WORKER_KINDS: readonly DossierKind[] = [
 export const EMPLOYER_KINDS: readonly DossierKind[] = [
   'liability-insurance',
   'accident-insurance',
+  'ten-year-insurance',
+  'recognition',
   'other',
 ];
+/**
+ * The company documents with their own words for the name and the reference, and a line on when
+ * they matter (BC36): the insurer and policy of a ten-year insurance (Act of 31 May 2017, art.
+ * 12), and the category, class and register number of a recognition (royal decree of 14 January
+ * 2013, art. 78/1). Their name is optional.
+ */
+export const OWN_WORDS = ['ten-year-insurance', 'recognition'] as const;
+export type OwnWordsKind = (typeof OWN_WORDS)[number];
+
+export function ownWords(kind: DossierKind): OwnWordsKind | null {
+  return OWN_WORDS.find((known) => known === kind) ?? null;
+}
+
 export const POSTING_STATUSES: readonly PostingStatus[] = [
   'unknown',
   'domestic',

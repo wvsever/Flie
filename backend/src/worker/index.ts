@@ -133,6 +133,11 @@ import {
   updateDocument,
   type DossierDeps,
 } from '../application/dossier';
+import * as agents from '../application/agents';
+import * as proposals from '../application/agent-proposals';
+import type { AgentActor } from '../application/agent-ports';
+import { D1AgentProposalStore } from './adapters/d1-agent-proposal-store';
+import { agentDeps, resolveAgent } from './agent-auth';
 import { D1DossierStore } from './adapters/d1-dossier-store';
 import * as safety from '../application/safety';
 import { D1SafetyStore } from './adapters/d1-safety-store';
@@ -149,7 +154,9 @@ import { D1InvoiceStore } from './adapters/d1-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
+import { REMINDERS_PER_NIGHT } from '../application/reminder-mail';
 import { sendPermitReminders } from '../application/site-permit-reminders';
+import { sendVehiclePaperReminders } from '../application/vehicle-paper-reminders';
 import * as lendingNotes from '../application/lending-notes';
 import * as welcome from '../application/welcome';
 import { D1WelcomeStore } from './adapters/d1-welcome-store';
@@ -159,11 +166,16 @@ import * as taxCodes from '../application/tax-codes';
 import { D1TaxCodeStore } from './adapters/d1-tax-code-store';
 import { D1LendingNoteStore } from './adapters/d1-lending-note-store';
 import * as vehiclePapers from '../application/vehicle-papers';
-import { D1VehiclePaperStore } from './adapters/d1-vehicle-paper-store';
+import {
+  D1VehiclePaperReminderStore,
+  D1VehiclePaperStore,
+} from './adapters/d1-vehicle-paper-store';
 import * as siteCoordination from '../application/site-coordination';
 import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
+import * as counterpartyPayments from '../application/counterparty-payments';
+import { D1CounterpartyPaymentStore } from './adapters/d1-counterparty-payment-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
 import * as workRulesHours from '../application/work-rules-hours';
@@ -240,7 +252,7 @@ import {
 } from './cookies';
 import type { Env } from './env';
 import { jsonResponse, problemResponse, readJson, type ProblemDetails } from './http';
-import { API_VERSION, classifyRoute, isCustomerRoute, type RouteId } from './routes';
+import { API_VERSION, classifyRoute, isAgentRoute, isCustomerRoute, type RouteId } from './routes';
 import * as customers from '../application/customers';
 import type { CustomerDeps } from '../application/customers';
 import type {
@@ -288,6 +300,9 @@ interface Context {
   /** The customer behind a request to a customer route (BC18); always null on staff routes. */
   readonly customer: CustomerActor | null;
   readonly customers: CustomerDeps;
+  /** The agent behind a request to an agent route (ADR 0071); always null elsewhere. */
+  readonly agent: AgentActor | null;
+  readonly agents: agents.AgentDeps;
 }
 
 type Handler = (context: Context) => Promise<Response>;
@@ -610,6 +625,10 @@ function callbackUrl(context: Context): string {
 }
 
 const id = (context: Context): string => context.params['id'] ?? '';
+const proposalDeps = (context: Context): proposals.ProposalDeps => ({
+  ...context.sites,
+  proposals: new D1AgentProposalStore(context.env.DB),
+});
 
 /** Body-taking site handlers: parse JSON, run the use case, map the result. */
 function siteMutation<T>(
@@ -900,6 +919,10 @@ const SITE_HANDLERS = {
         result.ok && result.value.replayed ? 200 : 201,
       );
     }),
+  'worksite.crewMessages.crew': siteRead(
+    (c) => crewMessages.readCrewEmployers(c.sites, c.actor, id(c), c.url.searchParams.get('date')),
+    (value) => value,
+  ),
   'me.crewMessages': siteRead(
     (c) => crewMessages.myMessages(c.sites, c.actor),
     (messages) => ({ messages }),
@@ -1514,6 +1537,7 @@ const SITE_PERMIT_HANDLERS = {
           ...c.sites,
           permits: new D1SitePermitStore(c.env.DB),
           welcome: new D1WelcomeStore(c.env.DB),
+          coordination: new D1SiteCoordinationStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -1620,6 +1644,7 @@ function vehiclePaperDeps(c: Context): vehiclePapers.VehiclePaperDeps {
   const permits = new D1SitePermitStore(c.env.DB);
   return {
     papers: new D1VehiclePaperStore(c.env.DB),
+    reminders: new D1VehiclePaperReminderStore(c.env.DB),
     vehicles: new D1VehicleStore(c.env.DB),
     reminderDays: async () => (await permits.settings())?.reminderDays ?? null,
     clock: c.sites.clock,
@@ -1641,6 +1666,10 @@ const VEHICLE_PAPER_HANDLERS = {
   ),
   'vehiclePaper.remove': siteMutation((c, b) =>
     vehiclePapers.removeVehiclePaper(vehiclePaperDeps(c), c.actor, id(c), b),
+  ),
+  'vehiclePaperReminders.list': siteRead(
+    (c) => vehiclePapers.listVehiclePaperReminders(vehiclePaperDeps(c), c.actor),
+    (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -1699,6 +1728,44 @@ const WITHHOLDING_CHECK_HANDLERS = {
   ),
   'withholdingCheckSettings.update': siteMutation((c, b) =>
     withholdingChecks.updateWithholdingCheckSettings(withholdingCheckDeps(c), c.actor, b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Payments to counterparties recorded by hand (BC3, ADR 0053 amendment). */
+function counterpartyPaymentDeps(c: Context): counterpartyPayments.CounterpartyPaymentDeps {
+  return {
+    payments: new D1CounterpartyPaymentStore(c.env.DB),
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+    years: new D1RetentionStore(c.env.DB),
+  };
+}
+
+const COUNTERPARTY_PAYMENT_HANDLERS = {
+  'counterpartyPayments.list': siteRead(
+    (c) =>
+      counterpartyPayments.listCounterpartyPayments(
+        counterpartyPaymentDeps(c),
+        c.actor,
+        c.url.searchParams.get('companyNumber'),
+      ),
+    (value) => value,
+  ),
+  'counterpartyPayments.record': (c) =>
+    withJson(c, async (body) => {
+      const result = await counterpartyPayments.recordCounterpartyPayment(
+        counterpartyPaymentDeps(c),
+        c.actor,
+        body,
+      );
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'counterpartyPayments.deleteCompany': siteMutation((c, b) =>
+    counterpartyPayments.deleteCompanyPayments(counterpartyPaymentDeps(c), c.actor, b),
+  ),
+  'counterpartyPaymentRetention.preview': siteRead(
+    (c) => counterpartyPayments.previewPaymentRetention(counterpartyPaymentDeps(c), c.actor),
+    (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -2412,6 +2479,86 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       ),
     ),
 
+  // ---- The company's agents (ADR 0071): administrators manage, an agent reads and proposes ----
+  'agents.list': async (c) =>
+    respond(c, await agents.listAgents(c.agents, c.actor), (list) => ({ agents: list })),
+  'agents.create': (c) =>
+    demoRestricted(c.demo)
+      ? Promise.resolve(demoDisabled(c))
+      : withJson(c, async (body) => {
+          const result = await agents.createAgent(c.agents, c.actor, body);
+          const replayed = result.ok && result.value.key === null;
+          return respond(c, result, (created) => created, replayed ? 200 : 201);
+        }),
+  'agents.key.replace': (c) =>
+    demoRestricted(c.demo)
+      ? Promise.resolve(demoDisabled(c))
+      : withJson(c, async (body) =>
+          respond(
+            c,
+            await agents.replaceAgentKey(c.agents, c.actor, id(c), body),
+            (replaced) => replaced,
+          ),
+        ),
+  'agents.revoke': async (c) =>
+    respond(c, await agents.revokeAgent(c.agents, c.actor, id(c)), (agent) => agent),
+  'agent.self': (c) =>
+    Promise.resolve(
+      c.agent === null
+        ? failureResponse({ kind: 'unauthenticated' }, c.requestId)
+        : jsonResponse(
+            {
+              displayName: c.agent.displayName,
+              companyPapers: c.agent.companyPapers,
+              workerPapers: c.agent.workerPapers,
+              keyExpiresAt: c.agent.keyExpiresAt,
+            },
+            200,
+            c.requestId,
+          ),
+    ),
+  'agent.papers': async (c) =>
+    respond(c, await agents.readAgentPapers(c.sites, c.agent), (papers) => papers),
+  'agent.proposals.list': async (c) =>
+    respond(c, await proposals.listOwnProposals(proposalDeps(c), c.agent), (list) => ({
+      proposals: list,
+    })),
+  'agent.proposals.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await proposals.proposePaper(proposalDeps(c), c.agent, body);
+      return respond(
+        c,
+        result,
+        ({ proposal }) => proposal,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'agent.proposal.withdraw': async (c) =>
+    respond(
+      c,
+      await proposals.withdrawProposal(proposalDeps(c), c.agent, id(c)),
+      (proposal) => proposal,
+    ),
+  'agentProposals.list': async (c) =>
+    respond(c, await proposals.listProposals(proposalDeps(c), c.actor), (value) => value),
+  'agentProposals.count': async (c) =>
+    respond(c, await proposals.countProposals(proposalDeps(c), c.actor), (waiting) => ({
+      waiting,
+    })),
+  'agentProposal.record': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await proposals.recordProposal(proposalDeps(c), c.actor, id(c), body),
+        (document) => ({ document }),
+        201,
+      ),
+    ),
+  'agentProposal.reject': async (c) =>
+    respond(c, await proposals.rejectProposal(proposalDeps(c), c.actor, id(c)), () => ({
+      state: 'rejected',
+    })),
+
   // ---- Read-only project links (BC18 slice 2): administrators share, anyone with one reads ----
   'project.links.list': async (c) =>
     respond(
@@ -2760,6 +2907,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...QUOTATION_HANDLERS,
   ...SITE_COORDINATION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
+  ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
   ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
@@ -2929,7 +3077,7 @@ export default {
           // (BC18, ADR 0029): each kind of session is anonymous on the other's routes.
           const customerRoute = isCustomerRoute(match.route);
           const actor =
-            customerRoute || demo === 'misconfigured'
+            customerRoute || isAgentRoute(match.route) || demo === 'misconfigured'
               ? null
               : demo === 'authenticated'
                 ? (reviewer?.persona ?? null)
@@ -2940,6 +3088,10 @@ export default {
             demo === 'none' || demo === 'public'
               ? await resolveCustomerActor(match.route, request, customersDeps)
               : null;
+          // Agents exist only on a company's own installation, never on a demo.
+          const agentsDeps = agentDeps(env.DB, deps);
+          const agent =
+            demo === 'none' ? await resolveAgent(match.route, request, agentsDeps) : null;
           const limit = limitFor(
             match.route,
             request.method,
@@ -2947,17 +3099,19 @@ export default {
             request.headers.get('cf-connecting-ip'),
             reviewer?.reviewerId ?? null,
             customer?.customerId ?? null,
+            agent?.agentId ?? null,
           );
           // Counted before the handler runs, so a refused request changes nothing.
           if (limit !== null && !(await rateLimiter(env).allow(limit.kind, limit.key))) {
-            if (customer !== null)
-              // Logged only: the administrator's alert lists members' limits, not customers'.
+            if (customer !== null || limit.kind === 'agent')
+              // Logged only: the administrator's alert lists members' limits, not customers' or
+              // agents'.
               console.warn(
                 JSON.stringify({
                   level: 'warn',
                   requestId,
                   message: 'rate limit hit',
-                  kind: 'customer',
+                  kind: customer !== null ? 'customer' : 'agent',
                 }),
               );
             else await noteRefusal(env, requestId, limit.kind, actor?.userId ?? null);
@@ -2989,6 +3143,8 @@ export default {
             reviewerDeps,
             customer,
             customers: customersDeps,
+            agent,
+            agents: agentsDeps,
           };
           return await HANDLERS[match.route](context);
         }
@@ -3063,6 +3219,24 @@ export default {
       company: () => deps.store.getCompany(),
     });
     console.log(JSON.stringify({ level: 'info', message: 'permit reminders', ...permitReminders }));
+    // Vehicle paper reminders by e-mail (BC45, ADR 0049 amendment of 7 December 2026), through
+    // the same mailer, with what the permits left of the nightly number. Counts only.
+    const permitMails =
+      permitReminders.run === 'done' ? permitReminders.sent + permitReminders.failed : 0;
+    const paperReminders = await sendVehiclePaperReminders({
+      papers: new D1VehiclePaperStore(env.DB),
+      reminders: new D1VehiclePaperReminderStore(env.DB),
+      vehicles: new D1VehicleStore(env.DB),
+      settings: () => new D1SitePermitStore(env.DB).settings(),
+      clock: deps.clock,
+      random: webRandom,
+      mail: nightlySites.mail,
+      company: () => deps.store.getCompany(),
+      limit: Math.max(0, REMINDERS_PER_NIGHT - permitMails),
+    });
+    console.log(
+      JSON.stringify({ level: 'info', message: 'vehicle paper reminders', ...paperReminders }),
+    );
     const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
     console.log(
       JSON.stringify({
@@ -3075,6 +3249,7 @@ export default {
         projectLinks: kept.projectLinks,
         snagLinks: kept.snagLinks,
         coordinatorLinks: kept.coordinatorLinks,
+        agentProposals: kept.agentProposals,
         timeEvents: kept.time?.events ?? null,
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,

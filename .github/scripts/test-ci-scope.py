@@ -34,6 +34,7 @@ class ScopeTests(unittest.TestCase):
         for path in (
             "docs/legal-knowledge/review/results/lp-example-IMPROVEMENT-run-example.json",
             "docs/legal-knowledge/review/runs/lr5-2026-12-10.jsonl",
+            "docs/legal-knowledge/review/history-reconciliations/hr-0000000000000000000000000000000000000000000000000000000000000000.json",
             "docs/legal-knowledge/review/policy/review-policy-2.1.0.json",
             "docs/legal-knowledge/review/trials/2026-12-11/results/result.json",
             "docs/legal-knowledge/review/trials/2026-12-11/runs.jsonl",
@@ -43,6 +44,10 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(scope.classify([
             "docs/legal-knowledge/review/review-result.schema.json"
         ]), "full")
+        # Only content-addressed reconciliation records qualify, not other files in that directory.
+        for path in ("docs/legal-knowledge/review/history-reconciliations/hr-abc.json",
+                     "docs/legal-knowledge/review/history-reconciliations/index.json"):
+            self.assertEqual(scope.classify([path]), "full")
 
     def test_lr7_acceptance_report_and_changed_manifest(self):
         report = "docs/legal-knowledge/review/lr7-c-acceptance-2026-12-16.json"
@@ -128,6 +133,28 @@ class ScopeTests(unittest.TestCase):
         for invalid in ("ta-bad.json", "ta-" + "a" * 63 + ".json", "attestation.schema.json"):
             self.assertEqual(scope.classify_ci(["docs/legal-knowledge/review/temporal-attestations/" + invalid]),
                              "full")
+
+    def test_history_reconciliation_content_routes_legal_only(self):
+        # PR 1239 added only these records and ran the full application suite.
+        directory = "docs/legal-knowledge/review/history-reconciliations/"
+        path = directory + "hr-" + "a" * 64 + ".json"
+        self.assertEqual(scope.classify([path]), "legal")
+        self.assertEqual(scope.classify_ci([path]), "legal")
+        self.assertEqual(scope.classify_ci([path, "frontend/src/app/app.ts"]), "full")
+        self.assertEqual(scope.classify_ci([path, "scripts/legalfactory/history_reconciliation.py"]), "legal-tooling")
+        for invalid in ("hr-bad.json", "hr-" + "a" * 63 + ".json", "hr-" + "A" * 64 + ".json",
+                        "history-reconciliation.schema.json", "nested/hr-" + "a" * 64 + ".json"):
+            self.assertEqual(scope.classify_ci([directory + invalid]), "full", invalid)
+
+    def test_evidence_repair_content_routes_legal_only(self):
+        # PR 1256 added one such record and ran the full application suite.
+        directory = "docs/legal-knowledge/review/evidence-repairs/"
+        path = directory + "er-" + "a" * 64 + ".json"
+        self.assertEqual(scope.classify([path]), "legal")
+        self.assertEqual(scope.classify_ci([path, "backend/src/index.ts"]), "full")
+        self.assertEqual(scope.classify_ci([path, "scripts/legalfactory/repair_publication.py"]), "legal-tooling")
+        for invalid in ("er-bad.json", "er-" + "a" * 63 + ".json", "repair.schema.json", "nested/er-" + "a" * 64 + ".json"):
+            self.assertEqual(scope.classify_ci([directory + invalid]), "full", invalid)
 
     def test_lr7_assessment_records(self):
         # PR 374 ran all six browser shards for digest-bound assessment data.
@@ -261,8 +288,9 @@ class ScopeTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[1] / "workflows/ci.yml").read_text()
         block = workflow.split("- name: Require every selected job to succeed", 1)[1]
         script = "\n".join(line[10:] for line in block.split("        run: |\n", 1)[1].splitlines())
-        env = dict(os.environ, SCOPE_RESULT="success", MODE="queue-tooling", BROWSER_REQUIRED="false",
-                   REDUCED_LEGAL_RESULT="success", **{k + "_RESULT": "skipped" for k in
+        env = dict(os.environ, SCOPE_RESULT="success", POLICY_RESULT="success", MODE="queue-tooling", BROWSER_REQUIRED="false",
+                   REDUCED_LEGAL_RESULT="success", ADOPTED="", ADOPTED_RESULT="skipped",
+                   **{k + "_RESULT": "skipped" for k in
                        ("STATIC", "BACKEND", "FRONTEND", "OPERATIONS", "BROWSER", "DEMO", "LEGAL_INDEX")})
         def run(**changes):
             return subprocess.run(["bash", "-c", script], env=dict(env, **changes),
@@ -270,15 +298,39 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(run(), 0)
         self.assertNotEqual(run(REDUCED_LEGAL_RESULT="skipped"), 0)
         self.assertNotEqual(run(SCOPE_RESULT="failure"), 0)
+        # The history guard and policy tests are required in every scope, reduced ones included.
+        for mode in ({}, {"MODE": "markdown", "REDUCED_LEGAL_RESULT": "skipped"}):
+            self.assertEqual(run(**mode), 0)
+            for result in ("failure", "cancelled", "skipped", ""):
+                self.assertNotEqual(run(**mode, POLICY_RESULT=result), 0)
         self.assertNotEqual(run(BROWSER_RESULT="failure"), 0)
         self.assertNotEqual(run(MODE="unknown"), 0)
         full = {k + "_RESULT": "success" for k in
                 ("STATIC", "BACKEND", "FRONTEND", "OPERATIONS", "DEMO", "LEGAL_INDEX")}
         full.update(MODE="full", REDUCED_LEGAL_RESULT="skipped")
         self.assertEqual(run(**full), 0)
+        self.assertNotEqual(run(**full, POLICY_RESULT="failure"), 0)
         self.assertNotEqual(run(**full, BROWSER_REQUIRED="true"), 0)
         self.assertEqual(run(**full, BROWSER_REQUIRED="true", BROWSER_RESULT="success"), 0)
         self.assertNotEqual(run(**full, BROWSER_REQUIRED=""), 0)
+        # A main push reusing the merge queue's verdict (ci-adopt.py) skips the reusable jobs, never
+        # Angular unit tests or the legal index, and needs its marker job.
+        adopted = dict(full, ADOPTED="true", ADOPTED_RESULT="success",
+                       **{k + "_RESULT": "skipped" for k in ("STATIC", "BACKEND", "OPERATIONS", "DEMO")})
+        self.assertEqual(run(**adopted), 0)
+        self.assertEqual(run(**dict(adopted, BROWSER_REQUIRED="true")), 0)
+        self.assertNotEqual(run(**dict(adopted, ADOPTED_RESULT="skipped")), 0)
+        self.assertNotEqual(run(**dict(adopted, ADOPTED_RESULT="failure")), 0)
+        self.assertNotEqual(run(**dict(adopted, FRONTEND_RESULT="skipped")), 0)
+        self.assertNotEqual(run(**dict(adopted, LEGAL_INDEX_RESULT="skipped")), 0)
+        self.assertNotEqual(run(**dict(adopted, STATIC_RESULT="success")), 0)
+        self.assertNotEqual(run(**dict(full, ADOPTED_RESULT="success")), 0)
+        self.assertNotEqual(run(**dict(adopted, MODE="legal")), 0)
+        self.assertNotEqual(run(**dict(adopted, ADOPTED="yes")), 0)
+        self.assertNotEqual(run(**dict(adopted, POLICY_RESULT="skipped")), 0)
+        tooling = dict(full, MODE="legal-tooling", ADOPTED="true", ADOPTED_RESULT="success",
+                       **{k + "_RESULT": "skipped" for k in ("STATIC", "BACKEND", "FRONTEND", "OPERATIONS", "DEMO")})
+        self.assertEqual(run(**tooling), 0)
 
     def test_lr7_contract_routing_is_not_application_or_content_only(self):
         # Actual full-CI fallback on PR #536; #535 changed the temporal contract.
@@ -591,6 +643,38 @@ class FormatterTests(unittest.TestCase):
             return subprocess.CompletedProcess(args, 0)
         with self.assertRaises(subprocess.CalledProcessError):
             formatter.run(self.root, json.dumps([self.path]), self.head, command)
+
+    def test_format_failure_prints_the_correction_and_still_fails(self):
+        original = (self.root / self.path).read_text(encoding="utf-8")
+        def command(args, **kwargs):
+            if args[0] == "git":
+                return subprocess.CompletedProcess(args, 0, stdout=self.head + "\n")
+            if "--check" in args:
+                raise subprocess.CalledProcessError(1, args)
+            if "--list-different" in args:
+                return subprocess.CompletedProcess(args, 1, stdout=self.path + "\n")
+            if args[0] == "node":
+                return subprocess.CompletedProcess(args, 0, stdout="corrected\n")
+            return subprocess.CompletedProcess(args, 0)
+        with patch("builtins.print") as printed, self.assertRaises(subprocess.CalledProcessError):
+            formatter.run(self.root, json.dumps([self.path]), self.head, command)
+        output = "\n".join(str(call.args[0]) for call in printed.call_args_list)
+        self.assertIn(f"+++ b/{self.path}", output)
+        self.assertIn("+corrected", output)
+        self.assertEqual((self.root / self.path).read_text(encoding="utf-8"), original)
+
+    def test_full_check_keeps_its_exit_code_and_explains_only_reported_files(self):
+        def command(args, **kwargs):
+            if args[0] == "npm":
+                return subprocess.CompletedProcess(args, code, stdout=(
+                    f"\x1b[33m[warn]\x1b[39m {self.path}\n[warn] Code style issues found in the above file.\n"))
+            return subprocess.CompletedProcess(args, 0, stdout="corrected\n")
+        for code in (0, 1, 2):
+            with patch("builtins.print") as printed:
+                self.assertEqual(formatter.diff.check(["npm"], ["node"], self.root, command), code)
+            output = "\n".join(str(call.args[0]) for call in printed.call_args_list)
+            self.assertEqual("+corrected" in output, code != 0)
+        self.assertEqual(formatter.diff.failing_paths("[warn] Code style issues found.", self.root), [])
 
 
 if __name__ == "__main__":

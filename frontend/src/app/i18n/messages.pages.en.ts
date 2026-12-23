@@ -710,6 +710,8 @@ export const pagesEn = {
   'compliance.noProject': 'Sites without a project',
   'compliance.counts': '{required} required, {unknown} not decided yet',
   'compliance.noSites': 'No active sites to check.',
+  'compliance.abroad':
+    'Outside Belgium: {names}. Flie’s obligations are written for sites in Belgium, so Belgian rules are not evaluated for these sites, and Flie checks no rule of the country where the work is done.',
   'compliance.next': 'Next:',
   'compliance.toDecide': 'To decide:',
   'compliance.installation': 'For the whole installation',
@@ -1036,6 +1038,17 @@ export const pagesEn = {
   'chain.note': 'Why not required (optional)',
   'chain.save': 'Save',
   'chain.cancel': 'Cancel',
+  'chain.clause':
+    'This written contract lists the instructions one company may give the other’s workers',
+  'chain.clauseOn': 'Contract signed on (optional)',
+  'chain.clauseReference': 'Contract reference (optional)',
+  'chain.clauseNone': 'Instructions clause: not recorded.',
+  'chain.clauseRecorded': 'Instructions clause: recorded.',
+  'chain.clauseRecordedWith': 'Instructions clause: recorded ({details}).',
+  'chain.recordClause': 'Record the instructions clause',
+  'chain.recordClauseFor': 'Record the instructions clause for {name}',
+  'chain.clauseHint':
+    'Giving another employer’s workers instructions is allowed only where a written contract between the two companies lists them expressly and in detail; the duties of well-being at work, such as safety instructions, are excepted (Act of 24 July 1987, art. 31). Tick the clause on a contract your company is party to, and a crew message to that company’s workers no longer shows the note. Flie reads no contract and decides nothing; this has not been checked by a specialist.',
   'chain.recordDeclaration': 'Record the declaration',
   'chain.add': 'Add a company',
   'chain.role': 'Role',
@@ -1310,6 +1323,10 @@ export const pagesEn = {
   'settings.recordYears': 'Keep time records for',
   'settings.recordNotSet': 'Not set: keep everything',
   'settings.receiptYears': 'Keep decided expense receipts for',
+  'settings.coordinatorLinkDays':
+    'Unlink a site’s coordinator from a person in Flie, days after the site is archived',
+  'settings.coordinatorLinkHint':
+    'From 1 to 365 days; 365 until you change it. A longer period is not offered. The coordinator’s company and the dates stay with the site. Erasing the person clears the link at once.',
   'settings.receiptHint':
     'Counted from the year it was decided, to 31 December: with seven years, a receipt decided in 2026 is kept until 31 December 2033. Receipts waiting for a decision are never deleted. Photos have their own period under Photo storage.',
   'settings.retentionLaw':
@@ -1318,7 +1335,7 @@ export const pagesEn = {
     'Flie keeps a working copy of a receipt. It is not your invoice archive: keep the paper or the original with your accounts as before. If your financial year is not the calendar year, set eight years. Receipts for such a building may need fifteen or twenty-five years; give those to your accountant before Flie deletes them.',
   'settings.recordYearsOption': '{years} year(s)',
   'settings.recordUnsetHint':
-    'Apart from expense receipts, nothing is deleted until you choose a period. Choose each from your legal duties and your own needs; records are deleted each night once their whole period has passed.',
+    'Apart from expense receipts and a site coordinator’s link to a person, nothing is deleted until you choose a period. Choose each from your legal duties and your own needs; records are deleted each night once their whole period has passed.',
   'settings.recordHint':
     'Approved weeks that ended more than this long ago are deleted with their corrections and approvals. A week that is not approved is never deleted. Choose this from your legal duty to keep working-time records.',
   'settings.planYears': 'Keep past plans for',
@@ -1994,6 +2011,69 @@ export const pagesEn = {
   'customerInvite.expires': 'This invitation can be used once, until {date}.',
   'customerInvite.invalid':
     'This invitation link is not valid, has expired or was already used. Ask {company} for a new one.',
+  'review.title': 'To review',
+  'review.intro':
+    'Papers your company’s agent found. Nothing is in the dossier until you record it. Open the paper itself where your company keeps it and compare before you decide.',
+  'review.none': 'Nothing to review. What an agent proposes appears here.',
+  'review.waiting': 'Papers from your agent to review: {count}',
+  'review.open': 'Review them',
+  'review.gone': 'This was already decided or withdrawn. The list was read again.',
+  'review.paperOf': '{paper} of {name}',
+  'review.worksFor': 'works for {name}',
+  'review.by': 'proposed by {name} on {date}',
+  'review.source': 'Where the agent says it found this:',
+  'review.current': 'In the dossier now, same kind:',
+  'review.currentNone': 'Nothing of this kind.',
+  'review.same': 'Looks the same',
+  'review.check': 'Correct what is wrong, then record it.',
+  'review.unread': 'The agent could not read this date.',
+  'review.record': 'Record in the dossier',
+  'review.reject': 'Reject',
+  'review.confirmReject': 'Reject {paper}? What the agent proposed is deleted.',
+  'review.recorded': 'Recorded: {paper}.',
+  'review.rejected': 'Rejected: {paper}.',
+  'agents.title': 'Agents',
+  'agents.linkHint': 'a key for your company’s own AI assistant',
+  'agents.back': 'Settings',
+  'agents.intro':
+    'Give your company’s own AI assistant its own key instead of a colleague’s sign-in. An agent reads only the fields listed below and proposes papers for the dossier. Nothing it proposes counts until you record it under To review.',
+  'agents.active': 'Active',
+  'agents.expired': 'Key ended',
+  'agents.revoked': 'Revoked',
+  'agents.none': 'No agents yet.',
+  'agents.list': 'Your agents',
+  'agents.until': 'key works until {date}',
+  'agents.lastUsed': 'last used on {date}',
+  'agents.neverUsed': 'not used yet',
+  'agents.madeBy': 'made by {name}',
+  'agents.company': 'Company papers',
+  'agents.worker': 'Worker papers',
+  'agents.companyShares':
+    'Shares the names of your subcontractors and, for their insurance and other papers, the kind, name, reference and dates.',
+  'agents.workerShares':
+    'Shares the names of workers engaged now or starting within 30 days, their employer and, for their Limosa, A1, work permit and qualifications, the reference, dates and an A1’s country.',
+  'agents.new': 'New agent',
+  'agents.name': 'Name',
+  'agents.nameHint': 'For example the assistant’s name. It appears in the audit trail.',
+  'agents.may': 'What it may read and propose',
+  'agents.days': 'Key works for',
+  'agents.daysOption': '{days} days',
+  'agents.confirm':
+    'I understand that what the agent reads goes to the AI provider our company chose, and that our company decides whether that is allowed.',
+  'agents.create': 'Make agent',
+  'agents.key': 'Key of {name}',
+  'agents.keyReady':
+    'Copy this key now and store it where your agent reads its secrets. Flie shows it only this once. How to connect your agent is in docs/agent-connector.md, in Flie’s repository.',
+  'agents.copy': 'Copy key',
+  'agents.keyLost': 'The agent exists, but its key can no longer be shown. Give it a new key.',
+  'agents.replace': 'New key',
+  'agents.replaceFor': 'New key for {name}',
+  'agents.confirmReplace': 'Give {name} a new key? The old key stops at once.',
+  'agents.revoke': 'Revoke',
+  'agents.revokeFor': 'Revoke {name}',
+  'agents.confirmRevoke':
+    'Revoke {name}? Its key stops at once and the agent cannot be used again. What it proposed and still waits is deleted.',
+  'agents.tooMany': 'At most five agents. Revoke one you no longer use.',
   'links.title': 'Share a read-only link',
   'links.intro':
     'For a small job, send the customer a link instead of an invitation. It shows the confirmed visits, what to prepare and the photos you chose for the customer, nothing else, and allows no changes.',
@@ -2220,6 +2300,8 @@ export const pagesEn = {
   'crewMessages.removeTranslation': 'Remove',
   'crewMessages.removeTranslationFor': 'Remove the version in {language}',
   'crewMessages.addTranslation': 'Add a version in another language',
+  'crewMessages.instructionsNote':
+    'Recipients who work for another company that day: {count} ({employers}). No contract your company is party to in this site’s project chain records that it lists the instructions you may give them. Instructions to another employer’s workers are allowed only where a written contract between the two companies lists them expressly and in detail; the duties of well-being at work, such as safety instructions, are excepted (Act of 24 July 1987, art. 31). An administrator can record the clause on the project’s chain under Sites. You can still send the message; Flie decides nothing, and this has not been checked by a specialist.',
   'crewMessages.translateHint':
     'Type or paste each version yourself, or have someone who speaks the language check it. Where this browser has a built-in translator, it can suggest a version on this device; read and correct it before sending. A message cannot be changed once sent.',
   'crewMessages.duplicateLanguage': 'Each language can have one version only.',
@@ -2423,6 +2505,16 @@ export const pagesEn = {
   'dossier.kind.qualification': 'Qualification',
   'dossier.kind.liability-insurance': 'Liability insurance',
   'dossier.kind.accident-insurance': 'Workplace accident insurance',
+  'dossier.kind.ten-year-insurance': 'Ten-year liability insurance',
+  'dossier.kind.recognition': 'Contractor recognition',
+  'dossier.label.ten-year-insurance': 'Insurer and its company number (optional)',
+  'dossier.label.recognition': 'Category and class (optional)',
+  'dossier.reference.ten-year-insurance': 'Policy number (optional)',
+  'dossier.reference.recognition': 'Register number (optional)',
+  'dossier.hint.ten-year-insurance':
+    'For works on a dwelling that need an architect, the contractor gives the client and the architect the certificate before starting (Act of 31 May 2017, art. 12).',
+  'dossier.hint.recognition':
+    'On works for a public authority, each subcontractor must meet the recognition rules for its share (royal decree of 14 January 2013, art. 78/1).',
   'dossier.kind.other': 'Other',
   'dossier.label': 'Name',
   'dossier.country': 'Issued by (optional)',
@@ -2634,6 +2726,16 @@ export const pagesEn = {
   'coordination.risk.overpressure': 'Work under overpressure',
   'coordination.risk.explosives': 'Use of explosives',
   'coordination.risk.heavy-prefabricated': 'Assembling or dismantling heavy prefabricated elements',
+  'coordination.count.button': 'Count from the plan and the chain',
+  'coordination.count.plan':
+    'Planned here from {from} to {to}: {days} working days, at most {peak} people at the same time, {manDays} man-days.',
+  'coordination.count.noPlan': 'Nothing is planned here in the 36 weeks from {date}.',
+  'coordination.count.chain': 'Contractors in the project’s chain: {count}.',
+  'coordination.count.noChain': 'No contractors are recorded in the project’s chain.',
+  'coordination.count.hint':
+    'This counts only what is in Flie so far. Raise the figures for work and crews not planned yet.',
+  'coordination.count.take': 'Fill in these figures',
+  'coordination.count.taken': 'Filled in below. Correct them and save.',
   'coordination.save': 'Save',
   'coordination.saved': 'Saved.',
   'coordination.person': 'Coordinator in Flie (optional)',
@@ -2846,6 +2948,9 @@ export const pagesEn = {
   'vehiclePapers.categoryOption': 'Category {category}',
   'vehiclePapers.categoryHint':
     'As the authorisation states it. Flie works out no validity from the category: type the end date printed on the authorisation.',
+  // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
+  'vehiclePapers.onBoardHint':
+    'In Wallonia the authorisation and any annexes must be on board the exceptional vehicle, or in the traffic coordinator’s escort vehicle when there is one (Walloon decree of 4 April 2019, art. 8, § 2). Flie does not check this. Not checked by a specialist.',
   'vehiclePapers.item': '{name}, until {date}',
   'vehiclePapers.itemRef': '{name} {reference}, until {date}',
   'vehiclePapers.state.valid': 'Valid',
@@ -2875,27 +2980,34 @@ export const pagesEn = {
   'sitePermits.reminderDays': 'Days before the last day',
   'sitePermits.settingsSaved': 'Reminder saved.',
   // Permit reminders by e-mail (BC16, ADR 0052).
-  'permitReminders.title': 'Permit reminders by e-mail',
-  'permitReminders.linkHint': 'an e-mail to the office before a site permit ends',
+  'permitReminders.title': 'Reminders by e-mail',
+  'permitReminders.linkHint':
+    'an e-mail to the office before a site permit or a vehicle paper ends',
   'permitReminders.back': 'Settings',
   'permitReminders.intro':
-    'Each night Flie can e-mail the company’s own mailbox, the address your installation sends e-mail from, once for each site permit whose last day comes within the reminder period with no later permit of the same kind recorded. Advice only: it repeats what the office recorded.',
+    'Each night Flie can e-mail the company’s own mailbox, the address your installation sends e-mail from, once for each site permit or vehicle paper whose last day comes within the reminder period with no later one of the same kind recorded. Advice only: it repeats what the office recorded.',
   'permitReminders.settingTitle': 'E-mail the office',
   'permitReminders.enable': 'E-mail the office before a permit ends',
   'permitReminders.enableHint':
     'Sent once per permit and last day, at most {days} days ahead, as set under Settings. Extending a permit gives one new reminder.',
+  'permitReminders.enablePapers': 'E-mail the office before a vehicle paper ends',
+  'permitReminders.enablePapersHint':
+    'An inspection certificate or exceptional-transport authorisation of an active vehicle, once per paper and last day, at most {days} days ahead. The e-mail names the vehicle, the paper and its last day; never the plate or who drives it.',
+  'permitReminders.papersLogTitle': 'Vehicle paper reminders sent',
+  'permitReminders.papersAdvice':
+    'Flie repeats the date typed from the paper: it works out no inspection interval or validity, and blocks no trip.',
   'permitReminders.mail.configured':
     'A mail provider is set up: reminders go to the address your installation sends from.',
   'permitReminders.mail.notConfigured':
     'No mail provider is set up for this installation, so nothing is sent. The Overview still lists permits ending soon. Whoever runs the installation can set one up (deployment guide, mail provider).',
   'permitReminders.mail.demo': 'This is a demo: it never sends e-mail. The list below is invented.',
   'permitReminders.saved': 'E-mail reminders saved.',
-  'permitReminders.logTitle': 'Reminders sent',
+  'permitReminders.logTitle': 'Permit reminders sent',
   'permitReminders.none': 'No reminder has been e-mailed.',
   'permitReminders.sent': 'E-mailed on {when}.',
   'permitReminders.pending': 'Being sent.',
   'permitReminders.failed':
-    'Not sent on {when}: {reason} Flie tries again the next night while the permit has not ended.',
+    'Not sent on {when}: {reason} Flie tries again the next night until the last day has passed.',
   'permitReminders.failure.unauthorized': 'the mail provider refused the key.',
   'permitReminders.failure.rejected': 'the mail provider refused the message.',
   'permitReminders.failure.rate-limited': 'the mail provider’s limit was reached.',
@@ -2996,8 +3108,20 @@ export const pagesEn = {
   'welcome.erased': 'This worker’s data was erased.',
   'welcome.stale': 'Someone changed this meanwhile. Open the check again and try once more.',
   'welcome.notAgency': 'This engagement is not with a temporary work agency.',
+  'ready.code.prior-notice-missing':
+    'the facts recorded for this site make a prior notice to the labour inspection appear to be needed (royal decree of 25 January 2001, art. 45), and none is recorded. Check the facts on the site page, send the notice if it applies and record its day. Where 15 days were not possible, art. 47 asks for a communication with the same data at the latest on the first day.',
+  'ready.code.coordinator-missing':
+    'two or more contractors are recorded for this site, so an execution safety coordinator appears to be needed before works start (arts. 4undecies and 16), and no appointment is recorded. Record the appointment on the site page.',
   'ready.abroad':
     'Outside Belgium: {names}. Flie’s obligations are written for sites in Belgium, so none are shown for these sites, and Flie checks no rule of the country where the work is done.',
+  'ready.months.title': 'Months on sites abroad',
+  'ready.months.line':
+    '{name} in {country}: months with a day planned or worked there since {from}: {count} (still ahead: {ahead}).',
+  'ready.months.limit':
+    'Regulation (EC) No 883/2004, art. 12, keeps a posted worker under the sending country’s social security if the foreseen duration of the work is no more than {months} months, and not when sent to replace another posted person.',
+  'ready.months.unknown': 'The limit for a posting is unknown here: its text is not saved in Flie.',
+  'ready.months.how':
+    'Flie counts calendar months with a planned day, or a day worked in an approved week, on a site in that country. The 24 months are the foreseen duration of one posting, not a running total, so this count is only a guide. It does not know where one posting starts or ends and decides nothing: ask your social secretariat or adviser. This is not the 24 months of a Limosa declaration, which is for work done in Belgium.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Expense receipts to review',
   'expenseReceipts.cardTitle': 'Expenses',
@@ -3334,7 +3458,7 @@ export const pagesEn = {
   'paymentAdvice.hint':
     'Choose the company you are about to pay, or paid, and the day of the payment. Flie shows what your recorded withholding checks say about that day. Nothing is saved here.',
   'paymentAdvice.never':
-    'Advice only. Flie does not block or make a payment, never says a payment is cleared and computes no amount to withhold.',
+    'Advice only. Flie does not block or make a payment and never says a payment is cleared. An amount to withhold is a proposal you confirm.',
   'paymentAdvice.paymentTitle': 'The payment',
   'paymentAdvice.company': 'Company you pay',
   'paymentAdvice.chooseCompany': 'Choose a company',
@@ -3349,7 +3473,7 @@ export const pagesEn = {
   'paymentAdvice.line.other-day':
     'The latest check is from an earlier day. The law looks at the company’s debts on the day of each payment, so a check on the day you pay is the careful choice.',
   'paymentAdvice.line.obligation':
-    'The latest check reported an obligation to withhold. Flie computes no amount: agree the withholding with your accountant.',
+    'The latest check reported an obligation to withhold. After a fresh check, Flie proposes the amounts below.',
   'paymentAdvice.line.unavailable':
     'At the latest check the service gave no answer. That is not “no obligation”: check again.',
   'paymentAdvice.line.same-day':
@@ -3363,6 +3487,185 @@ export const pagesEn = {
   'paymentAdvice.staleSetting':
     'Your company treats a check as stale after {days} days. Change it on Withholding checks; it is your choice, not a legal period.',
   'paymentAdvice.back': 'Back to withholding checks',
+  // A proposed withholding on a payment (BC34, ADR 0073).
+  'withholdingProposal.title': 'Proposed withholding',
+  'withholdingProposal.hint':
+    'Fill in the payment and what the official service shows on the day you pay. Flie proposes the amounts; you confirm or change them. Agree them with your accountant. Nothing is saved, sent or paid.',
+  'withholdingProposal.kind': 'What you pay',
+  'withholdingProposal.kind.invoice': 'An invoice, or part of one',
+  'withholdingProposal.kind.advance': 'An advance without an invoice',
+  'withholdingProposal.kind.credit-note': 'An invoice with a credit note',
+  'withholdingProposal.reference': 'Invoice number (optional)',
+  'withholdingProposal.invoice': 'Whole invoice, without VAT (€)',
+  'withholdingProposal.payment': 'This payment, without VAT (€)',
+  'withholdingProposal.vat': 'VAT you pay with it (€)',
+  'withholdingProposal.shown': 'The service shows an obligation for',
+  'withholdingProposal.regime.rsz': 'Social debts (RSZ)',
+  'withholdingProposal.regime.tax': 'Tax debts (FOD Financiën)',
+  'withholdingProposal.regime.rsvz': 'Self-employed contributions (RSVZ)',
+  'withholdingProposal.certificateDebt': 'Debt on the certificate (€, optional): {name}',
+  'withholdingProposal.certificateDay': 'Certificate issued on: {name}',
+  'withholdingProposal.confirm': 'Withhold (€): {name}',
+  'withholdingProposal.why': 'Proposed: {amount}, {percent}% without VAT. {source}.',
+  'withholdingProposal.note.limited-by-certificate': 'Limited to the debt on the certificate.',
+  'withholdingProposal.note.certificate-not-valid':
+    'The certificate is not used: it is valid for 20 days after it was issued.',
+  'withholdingProposal.note.invoice-below-certificate':
+    'The certificate is not used: it counts from an invoice of €7,143.',
+  'withholdingProposal.note.dropped-both-debts':
+    'Nothing for RSVZ while social and tax debts are both shown.',
+  'withholdingProposal.note.before-start':
+    'This withholding had not started on the day of payment.',
+  'withholdingProposal.refusal.advance':
+    'No amount proposed: the texts the project has read say nothing about advances. Ask your accountant.',
+  'withholdingProposal.refusal.credit-note':
+    'No amount proposed: the texts the project has read say nothing about credit notes. Ask your accountant.',
+  'withholdingProposal.refusal.bad-amount': 'Fill in the invoice and the payment, such as 1250.50.',
+  'withholdingProposal.refusal.part-exceeds-invoice':
+    'The payment is more than the whole invoice. Check both amounts.',
+  'withholdingProposal.refusal.none-shown': 'Tick what the service shows.',
+  'withholdingProposal.badConfirmed':
+    'Fill in each amount to withhold; together they can’t be more than the payment without VAT.',
+  'withholdingProposal.rest': 'Withheld: {withheld}. Left for the company: {rest}, VAT included.',
+  'withholdingProposal.download': 'Download the list for your bank or accountant',
+  'withholdingProposal.rates':
+    'Rates version {version}, from texts read up to {day}. No specialist has validated them.',
+  'inventory.link': 'All obligations and what Flie covers',
+  'agreements.title': 'Collective agreements',
+  'agreements.linkHint': 'the agreements behind Flie’s figures and dates, and from when they bind',
+  'agreements.back': 'Settings',
+  'agreements.intro':
+    'The construction agreements (joint committee 124) behind the figures and dates Flie suggests, and from when each one binds.',
+  'agreements.never':
+    'This list is not complete and no specialist has checked it. Your social secretariat knows which agreements apply to your company.',
+  'agreements.used': 'Used by Flie',
+  'agreements.unused': 'Listed, not used by Flie yet',
+  'agreements.number': 'No. {number}/CO/124 of {date}',
+  'agreements.changes': 'Changes no. {number}/CO/124.',
+  'agreements.state.not-yet': 'Not in force yet',
+  'agreements.state.in-force': 'In force',
+  'agreements.state.ending': 'Ends soon',
+  'agreements.state.ended': 'Ended',
+  'agreements.runs': 'Runs from {from} to {until}.',
+  'agreements.runsOpen': 'Runs from {from}, without an end date.',
+  'agreements.followed': 'Followed by no. {number}/CO/124.',
+  'agreements.successorUnknown':
+    'Successor not known: check the date with your social secretariat.',
+  'agreements.binds.decree':
+    'Binds every PC 124 employer from {from}: royal decree of {signed}, Belgian Gazette of {published}.',
+  'agreements.binds.noDecree': 'Royal decree making it binding on everyone: not known.',
+  'agreements.binds.notice':
+    'Without that decree it binds employers outside the signing organisations from {from}, unless a written individual contract says otherwise: notice in the Belgian Gazette of {published}.',
+  'agreements.binds.noNotice': 'Notice date in the Belgian Gazette: not known.',
+  'agreements.usedIn': 'Used in',
+  'agreements.law':
+    'How the dates are worked out: Act of 5 December 1968, arts. 25, 26, 31 and 32. A royal decree works back to the start of the agreement, at most one year before its publication. A notice counts from fifteen days after it.',
+  'agreements.version': 'List version {number} of {date}.',
+  'inventory.title': 'Obligations and what Flie covers',
+  'inventory.hint':
+    'The obligations a Belgian construction company can meet, with what Flie does about each. What is not covered stays your own job.',
+  'inventory.never':
+    'This is not a statement of compliance and not legal advice. The list is not complete, no specialist has validated it, and it does not say which obligations apply to your company. “Unknown” means the project has not recorded it, not that there is no rule.',
+  'inventory.version': 'Version {number}, {date}',
+  'inventory.filter': 'Filter the list',
+  'inventory.search': 'Search',
+  'inventory.coverage': 'What Flie does',
+  'inventory.region': 'Where it applies',
+  'inventory.all': 'All',
+  'inventory.allRegions': 'Everywhere',
+  'inventory.count': '{count} of {total} obligations',
+  'inventory.none': 'No obligation matches these filters.',
+  'inventory.unknown': 'Unknown',
+  'inventory.coverage.not-covered': 'Not covered',
+  'inventory.coverage.by-hand': 'Recorded by hand',
+  'inventory.coverage.advice': 'Advice',
+  'inventory.coverage.simulation': 'Connection in simulation',
+  'inventory.coverage.qualified': 'Qualified connection',
+  'inventory.region.federal': 'All of Belgium',
+  'inventory.region.flanders': 'Flanders',
+  'inventory.region.brussels': 'Brussels',
+  'inventory.region.wallonia': 'Wallonia',
+  'inventory.region.municipal': 'Per municipality',
+  'inventory.actor.principal': 'Principal',
+  'inventory.actor.contractor': 'Contractor',
+  'inventory.actor.subcontractor': 'Subcontractor',
+  'inventory.actor.employer': 'Employer',
+  'inventory.actor.worker': 'Worker',
+  'inventory.instrument': 'Law and article',
+  'inventory.from': 'In force from',
+  'inventory.until': 'Until',
+  'inventory.noEnd': 'No end recorded',
+  'inventory.actors': 'Who must act',
+  'inventory.trigger': 'When it applies',
+  'inventory.deadline': 'Deadline',
+  'inventory.evidence': 'What shows it was done',
+  'inventory.service': 'Official service or information',
+  'inventory.note': 'Note',
+  'inventory.owner': 'Project ticket and decision',
+  'inventory.back': 'Back to Obligations',
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
+  'withholding.payments': 'Payments you recorded, with the check behind each',
+  'payments.title': 'Payments to companies',
+  'payments.hint':
+    'Record what your company paid a company, by hand. Each payment keeps the withholding check that counted on that day: the latest one made on or before it.',
+  'payments.never':
+    'Flie makes and blocks no payment and never says one is cleared. This page computes no amount to withhold. A payment to a self-employed person is personal data: record only what your company needs.',
+  'payments.record': 'Record a payment',
+  'payments.recordFor': 'Payments to {name}',
+  'payments.correctTitle': 'Correct a payment',
+  'payments.company': 'Company you paid',
+  'payments.amount': 'Amount paid (€)',
+  'payments.amountHint':
+    'What this company received, without any amount you withheld. For example 1250.50.',
+  'payments.zeroHint': 'Enter 0 if this payment was not made.',
+  'payments.invoice': 'Invoice reference (optional)',
+  'payments.save': 'Save the payment',
+  'payments.cancel': 'Cancel the correction',
+  'payments.saved': 'Payment saved.',
+  'payments.badAmount': 'Enter an amount above 0.',
+  'payments.future': 'A payment day cannot be in the future.',
+  'payments.changed': 'This payment was changed meanwhile. The list shows what is stored now.',
+  'payments.listTitle': 'Payments to {name}',
+  'payments.none': 'No payments recorded for this company.',
+  'payments.notMade': 'Not made (corrected)',
+  'payments.invoiceShown': 'Invoice: {reference}',
+  'payments.attention': 'Check this',
+  'payments.check.none': 'No withholding check was recorded on or before this day.',
+  'payments.check.stale':
+    'The latest check was older than your company’s stale period on this day.',
+  'payments.check.other-day': 'The latest check was from an earlier day.',
+  'payments.check.obligation': 'The latest check reported an obligation to withhold.',
+  'payments.check.unavailable': 'At the latest check the service gave no answer.',
+  'payments.check.same-day':
+    'A check on this day reported no obligation to withhold. This is what was recorded, not a clearance.',
+  'payments.recordedBy': 'Recorded by {name}, {when}.',
+  'payments.keptUntil': 'Kept until {day}.',
+  'payments.earlier': 'Earlier entry: {day}, {amount}, invoice {reference}, by {name}.',
+  'payments.correct': 'Correct',
+  'payments.correctNamed': 'Correct the payment of {day}, {amount}',
+  'payments.truncated':
+    'Only the 2,000 latest entries are shown, and the download holds only those.',
+  'payments.download': 'Download these payments (CSV)',
+  'payments.deleteTitle': 'Delete these payments early',
+  'payments.deleteHint':
+    'Flie deletes payments by itself after {years} years. If a self-employed person asks for erasure, you can delete all their payments now. First check with your accountant or adviser whether your company must keep them: Flie does not know. Withholding checks and files already downloaded stay.',
+  'payments.delete': 'Delete all payments to this company',
+  'payments.confirmDelete':
+    'Delete all {count} payments to {name}? This cannot be undone, and the link between each payment and its check is lost.',
+  'payments.deleted': '{count} payments deleted.',
+  'choices.payments.title': 'Payments to companies: how long they are kept',
+  'choices.payments.question':
+    'How many years does your company keep the payments it records by hand under Withholding checks?',
+  'choices.payments.law':
+    'Flie has not established a legal period for this record. Bookkeeping documents are kept 7 years, but a payment recorded here does not replace them. A payment to a self-employed person is personal data: keep it no longer than your company needs.',
+  'choices.payments.years': 'Keep each payment (years)',
+  'choices.payments.rule':
+    'Each payment is kept until 31 December, {years} years after the year it was made, and deleted by the nightly cleanup after that. The withholding check behind a payment is kept at least as long.',
+  'choices.payments.deletesNone':
+    'With {years} years, the next nightly cleanup deletes no payments.',
+  'choices.payments.deletes':
+    'With {years} years, the nightly cleanup deletes payments made before 1 January {year}: {count} now, at most 50 a night. Saving deletes nothing by itself.',
+  'choices.payments.link': 'Open the payments',
   'signIn.microsoftHint':
     "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email.",
   'invoiceExport.title': 'Invoices for a period',
@@ -3487,13 +3790,37 @@ export const pagesEn = {
   'invoices.correct': 'Correct with a credit note',
   'invoices.print': 'Print',
   'invoices.csv': 'Download CSV for accounting',
-  'invoices.adviceTitle': 'Check with your accountant',
-  'invoices.advice.seller-vat-number': 'Your VAT number is not filled in.',
-  'invoices.advice.seller-address': 'Your address is not filled in.',
-  'invoices.advice.customer-address': 'The customer’s address is empty.',
+  'invoices.particulars.title': 'What the invoice must state',
+  'invoices.particulars.summary': 'Missing: {missing}. To check yourself: {check}.',
+  'invoices.particulars.rest': 'Show the rest of the list',
+  'invoices.particulars.missing': 'Missing',
+  'invoices.particulars.check': 'Check',
+  'invoices.particulars.present': 'Filled in',
+  'invoices.particulars.article': 'art. 5, § 1, {number}',
+  'invoices.particulars.hint':
+    'From royal decree no. 1 on VAT, art. 5, as read by Flie and not checked by a specialist. The list leaves out special cases, such as a seller or customer outside Belgium. You can always issue the invoice, and a complete list does not mean that it is valid. Ask your accountant.',
+  'invoices.particular.number-and-date': 'Number and date of issue',
+  'invoices.particular.number-on-issue': 'Number and date: Flie fills these in when you issue it',
+  'invoices.particular.seller': 'Your name and address',
+  'invoices.particular.seller-vat-number': 'Your VAT number',
+  'invoices.particular.customer': 'The customer’s name and address',
+  'invoices.particular.customer-vat-number': 'The customer’s VAT number, if the customer has one',
+  'invoices.particular.other-date':
+    'The day of the work or of an advance payment, if it is known and differs from the invoice date: put it in the note',
+  'invoices.particular.description': 'What was supplied and how much',
+  'invoices.particular.amounts':
+    'Unit prices, the amount per VAT rate, the rates and the total VAT',
+  'invoices.particular.zero-rate':
+    'A line at 0% has no statement that says why no VAT is charged. Add it to the tax code',
+  'invoices.particular.zero-rate-wording':
+    'The words for the 0% lines: “Btw verlegd” when the customer owes the VAT, “Bijzondere vrijstellingsregeling van belasting” for the small-business scheme, or the ground of the exemption',
+  'invoices.particular.earlier-documents':
+    'The number of the earlier invoice or invoices for the same work',
+  'invoices.particular.earlier-documents-unknown':
+    'Earlier invoices for the same work, if there are any: Flie finds only earlier progress claims',
+  'invoices.particular.other-statements':
+    'Statements that other VAT rules ask for, such as for the reduced rate for renovation',
   'invoices.advice.no-due-date': 'There is no payment term, so no due date is printed.',
-  'invoices.advice.zero-rate-without-statement':
-    'A line has a 0% tax code without a statement to print, such as the reason no tax is charged.',
   'invoices.creditNotes': 'Credit notes for this invoice:',
   'invoices.lines': 'Lines',
   'invoices.noLines': 'No lines yet.',

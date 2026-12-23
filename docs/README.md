@@ -18,7 +18,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Belgian contract sources (BE1 manifest) | [docs/belgium-sources.md](belgium-sources.md) |
 | Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
 | Legal knowledge navigation by source, topic, article and paragraph | [docs/legal-knowledge/README.md](legal-knowledge/README.md) |
-| Belgian legal knowledge scope, quality dimensions and rejection remediation (LR7-A/B validated; LR7-E retrieval implemented; further phases planned) | [ADR 0061](adr/0061-belgian-legal-knowledge-quality.md) · [LR7 implementation contract](legal-knowledge/review/quality-dimensions.md) · [Assessment tooling and execution](legal-knowledge/review/lr7-b-quality-assessments.md) · [Retrieval modes](legal-knowledge/review/lr7-e-retrieval.md) |
+| Belgian legal knowledge scope, quality dimensions and rejection remediation (LR7-A/B validated; LR7-E retrieval implemented; first LR7-G audit run; further phases open) | [ADR 0061](adr/0061-belgian-legal-knowledge-quality.md) · [LR7 implementation contract](legal-knowledge/review/quality-dimensions.md) · [Assessment tooling and execution](legal-knowledge/review/lr7-b-quality-assessments.md) · [Retrieval modes](legal-knowledge/review/lr7-e-retrieval.md) · [Scenario audit](legal-knowledge/review/lr7-g-scenario-audit.md) |
 | Custom merge queue (personal GitHub account) | [Merge queue](merge-queue.md) |
 | CI routing of dispatched runs and recovery from infrastructure failures | [ADR 0062](adr/0062-ci-routing-and-infrastructure-recovery.md) · [CI/CD](deployment.md#cicd) · [Merge queue](merge-queue.md#ci-failures-and-recovery) |
 | Running the legal review factory through GitHub Actions (for sessions with only GitHub access) | [docs/legal-knowledge/review/remote-execution.md](legal-knowledge/review/remote-execution.md) |
@@ -69,6 +69,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Several sign-in providers decision | [docs/adr/0014-several-sign-in-providers.md](adr/0014-several-sign-in-providers.md) |
 | Public demo mode decision | [docs/adr/0016-public-demo-mode.md](adr/0016-public-demo-mode.md) |
 | Official attendance ports decision | [docs/adr/0017-official-attendance-ports.md](adr/0017-official-attendance-ports.md) |
+| Qualify the CIaO connection in simulation (runbook) | [docs/ciao-qualification.md](ciao-qualification.md) |
 | CIaO adapter decision | [docs/adr/0018-ciao-adapter.md](adr/0018-ciao-adapter.md) |
 | Restricted official identifiers decision | [docs/adr/0019-official-identifiers.md](adr/0019-official-identifiers.md) |
 | CIAW signing decision | [docs/adr/0020-ciaw-signing.md](adr/0020-ciaw-signing.md) |
@@ -94,10 +95,14 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Economic unemployment in PC 124 decision (proposed) | [docs/adr/0064-economic-unemployment-pc124.md](adr/0064-economic-unemployment-pc124.md) |
 | Ground works and utility plans decision | [docs/adr/0066-ground-works-and-utility-plans.md](adr/0066-ground-works-and-utility-plans.md) |
 | Ground works plans note and Walloon notice decision (accepted, built) | [docs/adr/0069-ground-works-gap-and-walloon-notice.md](adr/0069-ground-works-gap-and-walloon-notice.md) |
+| Company agents decision (accepted, first two steps built) | [docs/adr/0071-company-agents.md](adr/0071-company-agents.md) |
 | Site diary decision | [docs/adr/0051-site-diary.md](adr/0051-site-diary.md) |
 | Permit reminders by e-mail decision | [docs/adr/0052-permit-reminders-by-email.md](adr/0052-permit-reminders-by-email.md) |
 | Another company's crew decision | [docs/adr/0047-another-companys-crew.md](adr/0047-another-companys-crew.md) |
 | Crews abroad decision | [docs/adr/0048-crews-abroad.md](adr/0048-crews-abroad.md) |
+| Obligation inventory and coverage matrix decision | [docs/adr/0072-obligation-inventory.md](adr/0072-obligation-inventory.md) |
+| Proposed withholding on a payment decision | [docs/adr/0073-proposed-withholding.md](adr/0073-proposed-withholding.md) |
+| Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |
 | Welcome record and workstation sheet decision | [docs/adr/0065-welcome-record.md](adr/0065-welcome-record.md) |
 | Prior notice and safety coordination decision | [docs/adr/0046-site-coordination.md](adr/0046-site-coordination.md) |
@@ -105,6 +110,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |
 | Try Flie with the demo company, by role (for evaluators) | [docs/demo-guide.md](demo-guide.md) |
+| Connecting a company's own AI agent, with invented test papers | [docs/agent-connector.md](agent-connector.md) |
 | Company deployment with an AI agent | [docs/company-deployment.md](company-deployment.md) |
 | Local development and deployment engineering | [docs/deployment.md](deployment.md) |
 | Node.js host with SQLite and S3-compatible storage (experimental) | [docs/node-host.md](node-host.md) |

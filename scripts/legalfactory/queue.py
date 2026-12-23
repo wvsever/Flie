@@ -151,7 +151,7 @@ def validate_evidence(root, raw, sources, digest_fn, validator=None, cache_path=
         inputs = review.ArchiveValidationInputs(root, archive.registry, indexed, current_topics)
         def fresh(proposition, report_exists):
             return review.validate(proposition, archive.registry, indexed, current_topics,
-                                   archive.text, report_exists, archive.dates)
+                                   archive.quotable, report_exists, archive.dates)
     for pid in sorted(raw):
         p = raw[pid]
         hashes = sorted({(e["sourceId"], e["sourceSha256"]) for e in p.get("evidence", [])})
