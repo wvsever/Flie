@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn } from '../../src/domain/dates';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
@@ -97,7 +98,10 @@ describe('proposing', () => {
   it('waits apart from the dossier, and a repeated request is recorded once', async () => {
     const { id: agentId, key } = await agent();
     const before = await (await get('/dossier')).text();
-    const readyBefore = await get('/ready-check?date=2026-12-23');
+    // The check answers for today and tomorrow only.
+    const today = localDateIn(new Date(), 'Europe/Brussels');
+    const readyBefore = await get(`/ready-check?date=${today}`);
+    expect(readyBefore.status).toBe(200);
     const body = paper();
     expect((await as(key, '/proposals', body)).status).toBe(201);
     const again = await as(key, '/proposals', body);
@@ -109,7 +113,7 @@ describe('proposing', () => {
 
     expect(await count()).toBe(1);
     expect(await (await get('/dossier')).text()).toBe(before);
-    const readyAfter = await get('/ready-check?date=2026-12-23');
+    const readyAfter = await get(`/ready-check?date=${today}`);
     expect(await readyAfter.text()).toBe(await readyBefore.text());
     expect(
       (await json<{ papers: unknown[] }>(await as(key, '/papers'))).papers,
