@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-109ab7f2-a8d1-42b7-9c3e-ace8f13b0004",
   "kind": "obligation",
-  "title": "CRA substantial modification by another person",
+  "title": "CRA: another person who substantially modifies a product with digital elements and makes it available on the market is considered a manufacturer",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-08eb28ef-900f-4ffa-bde0-51784be06bad"],
   "evidence": [
@@ -25,37 +25,97 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De in lid 1 van dit artikel bedoelde persoon moet aan de in de artikelen 13 en 14, vermelde verplichtingen voldoen voor het deel van het product met digitale elementen waarop de ingrijpende wijziging betrekking heeft of, indien de ingrijpende wijziging gevolgen heeft voor de cyberbeveiliging van het product met digitale elementen als geheel, voor het gehele product."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-d5b0479adce21af9418bb085",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "“ingrijpende wijziging”: een wijziging van het product met digitale elementen nadat het in de handel is gebracht, die gevolgen heeft voor de conformiteit van het product met digitale elementen met de essentiële cyberbeveiligingsvereisten van deel I van bijlage I of leidt tot een wijziging van het beoogde doel waarvoor het product met digitale elementen is beoordeeld;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-5c2c7843493d81204bde08b6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "“op de markt aanbieden”: het in het kader van een handelsactiviteit, al dan niet tegen betaling, verstrekken van een product met digitale elementen met het oog op distributie of gebruik op de markt van de Unie;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening is van toepassing met ingang van 11 december 2027."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 14 is evenwel van toepassing met ingang van 11 september 2026, en hoofdstuk IV (de artikelen 35 tot en met 51) is van toepassing met ingang van 11 juni 2026."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor producten met digitale elementen die vóór 11 december 2027 in de handel zijn gebracht, gelden de vereisten van deze verordening alleen indien die producten vanaf die datum ingrijpend worden gewijzigd."
     }
   ],
   "actor": {
-    "text": "Natural or legal person other than manufacturer, importer or distributor",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Natural or legal person other than the manufacturer, importer or distributor.",
+    "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Comply with Articles 13 and 14 for substantially modified part, or entire product if cybersecurity of whole product is affected.",
+    "text": "Is considered a manufacturer and must meet the obligations of Articles 13 and 14 for the part of the product affected by the substantial modification or, if the modification affects the cybersecurity of the product as a whole, for the entire product.",
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
     {
-      "text": "Substantially modifies and makes product available on market.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "The person carries out a substantial modification and makes the product available on the market; both are required.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Substantial modification: a change after the product was placed on the market that affects its compliance with the essential cybersecurity requirements of Annex I, Part I, or changes the intended purpose for which it was assessed.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Making available on the market: supply for distribution or use on the Union market in the course of a commercial activity, for payment or free of charge. A change made only for own use, without such supply, does not meet this condition.",
+      "evidenceIds": ["e4"]
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Article 22 applies from 11 December 2027. It is not one of the provisions that apply earlier; the earlier date of Article 14 (11 September 2026) does not by itself bring this status forward.",
+      "evidenceIds": ["e5", "e6"]
+    },
+    {
+      "text": "Products placed on the market before 11 December 2027 are covered only if they are substantially modified from that date.",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Verify scope, commercial activity, role, Article 71 application dates and transitional provisions.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Read in the archived Dutch consolidated text dated 20 November 2024, which is for information only and lists two corrigenda (OJ L 90555, 2.7.2025; OJ L 90828, 17.10.2025). The authentic Official Journal text, delegated and implementing acts and any later amendment are not in the archive, so the dates are those of the archived text.",
+    "The exclusions and limits of Article 2(2) to (8) are not modelled here. Whether Flie is a covered product, or who would be its manufacturer, is not decided.",
+    "Importers and distributors who modify a product fall under Article 21, a separate rule. Whether a given change is substantial must be assessed on the facts.",
+    "Research proposition, not validated and not an executable rule. Empty claim lists do not establish that no other condition or exception exists."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-08eb28ef-900f-4ffa-bde0-51784be06bad",
-    "propositionSha256": "a513c73af815123d31c68933cdea700b83499531bb6ba84b55e0287bb75df125",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 22 of the Cyber Resilience Act was read in full with art. 71 and is quoted correctly. It matters to a company that substantially modifies Flie and makes it available on the market, which the register's assessment must address."
-  }
+  "review": null
 }

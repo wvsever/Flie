@@ -225,6 +225,11 @@ def build(queue, output, batch_size=10, index=None, check=False, order_path=None
             or len(candidates) != coverage["candidateCount"] or counts != coverage["packagesByPriority"]):
         raise ValueError("incomplete review queue")
     require_current_order(grouped, order, drift_report)
+    # A new copy of a damaged page repeats law that is already assigned under the old copy.
+    recopies = {sid for sid, s in sources.items() if s.get("recopyOf")} if indexed is not None else set()
+    held = [p["packageId"] for tier in grouped for p in grouped[tier] if p["sourceId"] in recopies]
+    grouped = collections.defaultdict(list, {tier: [p for p in ps if p["sourceId"] not in recopies]
+                                             for tier, ps in grouped.items()})
     arranged = {tier: arrange(tier, grouped[tier], order, batch_size) for tier in TIERS.values()}
     if freeze_order:
         if order is None or check:
@@ -284,7 +289,8 @@ def build(queue, output, batch_size=10, index=None, check=False, order_path=None
              f"- Distinct passages: {len(passages)}",
              f"- Candidate signals: {len(candidates)}",
              f"- Assignment Markdown files: {len(summary)}",
-             f"- Maximum packages per assignment: {batch_size}", "",
+             f"- Maximum packages per assignment: {batch_size}",
+             *([f"- Packages not assigned because their source is a new copy of a damaged page: {len(held)}"] if held else []), "",
              "Process P1 first, then P2 and P3. Priorities are research signals, not legal severity. "
              "An assignment is not proof of applicability. Package IDs bind the archived passage versions. "
              "A published batch keeps its number: new packages go into new batches after the last one. "
