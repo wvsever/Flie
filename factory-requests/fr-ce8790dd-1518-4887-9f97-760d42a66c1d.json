@@ -1,0 +1,904 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ce8790dd-1518-4887-9f97-760d42a66c1d",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 774,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a76c14ffca7f02398f6751be",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+      "startedAt": "2026-12-23T11:02:18Z",
+      "completedAt": "2026-12-23T11:07:14Z",
+      "assigned": [
+        "lk-3743e9a6-f647-4ec1-a247-d8727da5766f",
+        "lk-3856ef2e-f0c2-4ceb-b10f-0e85766febc1",
+        "lk-39c01d4b-dfba-4d1e-847c-c46f046b7f10",
+        "lk-3fb1fca0-c83b-4973-b17f-a0b3e3e941bf",
+        "lk-413fa5a9-1c88-419b-98a7-c18a45d41197",
+        "lk-4183d9ab-3497-4013-acc8-fed04e61e406",
+        "lk-435c7d3f-5587-4f5d-be7b-d54bcd6076ae",
+        "lk-450cce78-8881-4f92-bc84-d692d004390f",
+        "lk-45e3b5d9-db66-4fba-8950-92ca394f8299",
+        "lk-4685d3e2-6614-409c-b846-b42079a864c8"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-3743e9a6-f647-4ec1-a247-d8727da5766f",
+          "inputSha256": "84e953f6dd6e670f148fcf7840afd8104d00f6c069436d73bb6479487fb41e7d",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins four independently amendable articles with distinct consequences: the definition of 'existing storage' (art. 3.2.3.1), the survival of stricter running conditions (art. 3.2.3.2), the phased application of the CLP-adapted rules from 1 June 2016 or 1 June 2018 (art. 3.2.3.3, a substantive compliance deadline for existing stores) and the survival of pre-1 June 2015 derogations until the end of the permit term together with the operator's duty to keep the derogation decisions available to the supervisor (art. 3.2.3.4). Kind 'definition' does not fit the deadline and obligation content.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "proposedCorrection": "Keep this record as the art. 3.2.3.1 definition (e1-e4) and create successors for art. 3.2.3.2 (e5), art. 3.2.3.3 (e8-e10, listing the full 1 June 2018 article list rather than a selection) and art. 3.2.3.4 (e6-e7); link the successors and lk-4183d9ab to the definition with DEPENDS_ON.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/timing/1/text",
+              "explanation": "The glosses 'bund construction' and 'bund capacity' for arts. 5.6.1.3.6 \u00a7\u00a7 3-6 and 5.6.1.3.7 are not in the quoted text; the list in art. 3.2.3.3 also names arts. 4.1.7.1, 4.1.7.2, 5.5.1.6, 5.6.1.1.4, 5.7.1.3, 5.7.1.4 and several 5.17 articles.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e9"
+              ],
+              "proposedCorrection": "Drop the unquoted glosses or support them with the cited articles' text; state the full list in the art. 3.2.3.3 successor.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-508ee31959387dcf8bf1b521",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "neighbouring art. 2.14.3.3, unrelated"
+            },
+            {
+              "passageId": "p-9c53f5c95fcfaf584dbafa82",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f306875d92221782b826f12f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-161658459248d49218d28d1e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-16812f29051c0beab89aacdb",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "neighbouring art. 4.1.9.2.7 heading, unrelated"
+            },
+            {
+              "passageId": "p-f687385a66d5083f9ebc7eec",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "neighbouring art. 2.8.2.2 (BAT studies), unrelated"
+            },
+            {
+              "passageId": "p-893ab63fd4143c759914c6dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "neighbouring art. 4.2.8.2.2, unrelated"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette text of the Flemish government decree adapting VLAREM II to the CLP Regulation (source of arts. 3.2.3.1-3.2.3.4): not archived; wording rests on the Codex consolidation."
+          ],
+          "attestation": {
+            "propositionSha256": "84e953f6dd6e670f148fcf7840afd8104d00f6c069436d73bb6479487fb41e7d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Flemish Region; applies to a construction company only as operator of a classified store of dangerous products or flammable liquids (rubric 6.4 or 17) that existed around 1 June 2015."
+          },
+          "notes": "Quotes e1-e10 match arts. 3.2.3.1, 3.2.3.2, 3.2.3.3 and 3.2.3.4 word for word; all four versions are current in the Codex consolidation of 13 December 2026 with no future version. Content is correct; the record must be split."
+        },
+        {
+          "propositionId": "lk-3856ef2e-f0c2-4ceb-b10f-0e85766febc1",
+          "inputSha256": "c08cd1d0005666a8b157e17812ad46447b5e8136685ee2b8fe77e6a75ff3f5d7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "The rubric 30.1 note (inert road or demolition waste goes to waste rubric 2.2.2; limited soil sorting to rubrics 60, 61 or 63) is a classification-list provision, not an exception to art. 5.30.0.1 \u00a7 2; it is useful context but sits awkwardly in the exceptions field and title.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3"
+              ],
+              "proposedCorrection": "Move the rubric 30.1 note to limitations or a classification record (for example a GRAPH link to the rubric 2.2.2 record lk-03573a75) and keep the title on art. 5.30.0.1 \u00a7 2.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-50ff4804ab6b4750bdcecfb1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8dc654b5a70d1805a3779db4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ffc6fab444f0ddab28846390",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9242c87a8c046d2b1ec924e",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "art. 5.30.2.6 (Trinidad asphalt), not claimed"
+            },
+            {
+              "passageId": "p-7e1ca4313060913858131773",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7fee16b7c346aa40fb9700a1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-02f5f820a381c674a945dcb5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "c08cd1d0005666a8b157e17812ad46447b5e8136685ee2b8fe77e6a75ff3f5d7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Flemish Region; the exclusion expressly concerns mechanical treatment and stone working tied to actual construction, demolition or road works and concrete and mortar mixers, i.e. construction contractors."
+          },
+          "notes": "Art. 5.30.0.1 \u00a7\u00a7 1-2 (version from 23 February 2017, current in the Codex consolidation of 13 December 2026, no future version) and the rubric 30.1 note (annex 1 version from 3 November 2026) match the quotes. This is the atomic record for the chapter 5.30 exclusion; lk-3fb1fca0 repeats it."
+        },
+        {
+          "propositionId": "lk-39c01d4b-dfba-4d1e-847c-c46f046b7f10",
+          "inputSha256": "8160c188696bebd6d05690c0728ebfeac8b23cd25e691921a45a3154b79a2774",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Paragraph 2 (re-use of a professionally repaired tank only after a successful tightness test and an expert certificate) and paragraph 3 (empty, clean and remove or fill a permanently decommissioned tank within 36 months, with a decommissioning certificate from 1 June 2015) have different triggers (repair versus permanent decommissioning), different consequences and different certificates. The kind 'deadline' only fits paragraph 3.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e4",
+                "e8",
+                "e9"
+              ],
+              "proposedCorrection": "Split into (a) re-use after repair, arts. 5.6.1.2.13 \u00a7 2 and 5.17.4.2.13 \u00a7 2 (e1-e3, e7, e8), and (b) permanent decommissioning within 36 months with the certificate, \u00a7\u00a7 3 (e4-e6, e9-e11). The parallel chapter 5.6 and section 5.17.4 provisions may stay together within each successor because their wording is identical apart from the groundwater/soil phrase and the heating-liquid group.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The last sentence of both \u00a7\u00a7 3 (the Flemish minister may set further minimum content and form of the certificate) is mentioned only in limitations and is not quoted.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Quote the ministerial-power sentence in the decommissioning successor and keep the unread ministerial decree as UNKNOWN.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4104a89df2d3248d5a143b8f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-841cbaf349996066f6f0d3a1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d6ab3ac438921bd6c2a9942f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e945e4d3081aa222e4ec1c06",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d65297ed886fe814c21c2b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1e7231f6be7d459387cb735e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-90ed657e14799e3bee4d4026",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b44353b65dbb1b6a364c55e3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66a7852019cb9842bb5a814a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dd4d491f365dbc468e47c5f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-31b3bc72f222f22882ba606f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f8d0bf10539dc2ec82eda533",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Ministerial decree setting the minimum content and form of the decommissioning certificate (arts. 5.6.1.2.13 \u00a7 3 and 5.17.4.2.13 \u00a7 3, last sentence): not archived."
+          ],
+          "attestation": {
+            "propositionSha256": "8160c188696bebd6d05690c0728ebfeac8b23cd25e691921a45a3154b79a2774",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Flemish Region; applies to a construction company as operator of a classified underground tank (rubric 6.4 or 17), and is relevant to tank removal on demolition and renovation jobs."
+          },
+          "notes": "Arts. 5.6.1.2.13 and 5.17.4.2.13 (versions from 1 January 2025, current in the Codex consolidation of 13 December 2026, no future version) were read in full; every quote matches. Substance is correct; the record joins two distinct rules."
+        },
+        {
+          "propositionId": "lk-3fb1fca0-c83b-4973-b17f-a0b3e3e941bf",
+          "inputSha256": "0718af6b4b8813bf775b915081290d0b6edfaf3f1aa887e6b37f74c920cfe2d5",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins three distinct rules: the cement-silo equipment duty (art. 5.30.0.4 \u00a7 5), the chapter 5.30 scope exclusion (art. 5.30.0.1 \u00a7 2) and classification thresholds of rubrics 30.1, 30.3 and 30.10 (annex 1). The exclusion is already the subject of lk-3856ef2e-f0c2-4ceb-b10f-0e85766febc1, so this record also overlaps an active record for that part; the rubric thresholds are a classification rule with no link to cement silos.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e3",
+                "e4",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ],
+              "proposedCorrection": "Keep this record for the cement-silo duty of art. 5.30.0.4 \u00a7 5 with the chapter 5.30 scope condition (e1, e2, e5); drop the exclusion claims (e3, e4) and link lk-3856ef2e as its EXCEPTION_TO target; move the rubric 30 thresholds (e6-e9) to a classification-list record or limitations.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9458720d0cad6ab57a354a06",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e0c265e7a6e6d00055b3dd8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1926c7e0198216170ba35b08",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "neighbouring art. 2.5.1.1 heading, unrelated"
+            },
+            {
+              "passageId": "p-50ff4804ab6b4750bdcecfb1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8dc654b5a70d1805a3779db4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ffc6fab444f0ddab28846390",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9242c87a8c046d2b1ec924e",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "art. 5.30.2.6 (Trinidad asphalt), not claimed"
+            },
+            {
+              "passageId": "p-4db4b968761c3ecc9a2c7450",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "elided art. 5.20.3.10, unrelated"
+            },
+            {
+              "passageId": "p-22c71710b1590a91edb1af78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f778aea22d1344ca81badd64",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd06f9bf5107679ef9915583",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a50a5af3cf235ae95b9a869f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ebce4aa5304a1412d91801fa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-64f65492eda843ba1e93ba7c",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "rubric 32 rows, unrelated"
+            }
+          ],
+          "unreadSources": [
+            "Official Gazette originals of the decrees that wrote art. 5.30.0.4 \u00a7\u00a7 1-3, which the Codex consolidation itself elides: not archived."
+          ],
+          "attestation": {
+            "propositionSha256": "0718af6b4b8813bf775b915081290d0b6edfaf3f1aa887e6b37f74c920cfe2d5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Flemish Region; the silo rule applies only to an operator of a rubric 30 installation; on-site concrete and mortar mixers and works-linked crushing are outside chapter 5.30."
+          },
+          "notes": "Art. 5.30.0.4 \u00a7 5 (version from 2 October 2014) and art. 5.30.0.1 (version from 23 February 2017) are current in the Codex consolidation of 13 December 2026 with no future version; quotes e1-e9 match the source and the annex 1 rubric 30 copy of 3 November 2026."
+        },
+        {
+          "propositionId": "lk-413fa5a9-1c88-419b-98a7-c18a45d41197",
+          "inputSha256": "29e2977f318b01e23a1cb30554fe76c5239e13136bd0220770c713e2146f66d9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "MINOR",
+              "path": "/quantities/0/text",
+              "explanation": "The trigger is installations that discharge a 'maximum hoeveelheid' of more than 2 m3 a day, 50 m3 a month or 500 m3 a year, i.e. the maximum discharge quantity (normally the permitted maximum), not necessarily the volume actually discharged.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Say 'installations whose maximum quantity of discharged industrial wastewater exceeds ...'.",
+              "rootCause": "TRANSLATION"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "\u00a7 3 (the permit may forbid discharging domestic wastewater, cooling water or rainwater through the control device, p-ecd21f57e0dd3937a4ce88d3) is not mentioned.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention \u00a7 3 in limitations.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-35bf070b6c2e1ac38e76325c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-654eebffec521060ae1db62e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8337f0e2d46dbcbea100eb05",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ecd21f57e0dd3937a4ce88d3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "29e2977f318b01e23a1cb30554fe76c5239e13136bd0220770c713e2146f66d9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Flemish Region; applies to a construction company only as operator of a classified installation discharging industrial wastewater above the thresholds (for example a yard wash area), as the record bounds it."
+          },
+          "notes": "Art. 4.2.5.1.1 \u00a7\u00a7 1-2 (version from 23 February 2017, current in the Codex consolidation of 13 December 2026, no future version) read in full; thresholds, units, the 'unless the permit says otherwise' qualifier and the 24-hour flow-proportional sample match. One graded control-device obligation for one actor and trigger: atomic."
+        },
+        {
+          "propositionId": "lk-4183d9ab-3497-4013-acc8-fed04e61e406",
+          "inputSha256": "df513bb93ca2ebb8e363c7a05e876e47cf8eb8ef58ca3a4ad7a09131f9717162",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Art. 3.1.1 \u00a7 5 holds three exemptions from siting rules with different triggers and different amendment histories: protection of an operating right obtained from a permit or notification (first paragraph), changes of a new installation up to 100% after a change of the classification list or land-use plans (second paragraph), and CLP-related siting rules not applying to existing storage under art. 3.2.3.1 and at its permit renewal (third paragraph, added by a different decree). They share only the consequence 'siting rules do not apply'.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "proposedCorrection": "Split into one record per paragraph; the third-paragraph record should DEPENDS_ON the art. 3.2.3.1 definition (now in lk-3743e9a6, to be kept as the definition record after its split) and bind its digest.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/1/text",
+              "explanation": "The second paragraph applies to 'elke nieuwe verandering van de vergunde of gemelde nieuwe inrichting', i.e. changes of a new (permitted or notified) installation; the condition text drops 'new installation'.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "State that the 100% rule covers further changes of a permitted or notified new installation.",
+              "rootCause": "OVERGENERALISED"
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The dependency on the 'existing storage' definition is named only in limitations; no DEPENDS_ON relationship binds it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a DEPENDS_ON relationship to the art. 3.2.3.1 definition record.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b2c6c787eed1d70c7bacdfda",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78a75d56aafbb7ca60a2131d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-88ce722e096d2f1c8205818f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-daba1ad11a1c421daa62aa5a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f5d820cbdf247c4823fea65f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Decree that added the third paragraph of art. 3.1.1 \u00a7 5 (CLP adaptation): not archived; that paragraph rests on the Codex consolidation."
+          ],
+          "attestation": {
+            "propositionSha256": "df513bb93ca2ebb8e363c7a05e876e47cf8eb8ef58ca3a4ad7a09131f9717162",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Flemish Region; concerns an operator of a classified installation, including a construction company's permitted depot store, where siting rules would otherwise apply."
+          },
+          "notes": "Art. 3.1.1 (version from 23 February 2017, current in the Codex consolidation of 13 December 2026, no future version) read in full; quotes e1-e5 match."
+        },
+        {
+          "propositionId": "lk-435c7d3f-5587-4f5d-be7b-d54bcd6076ae",
+          "inputSha256": "866e0c376af19d001029893aa32fb4f873087795b9cf52367d89654a29eb73ee",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Part A, 2\u00b0 (the operator places and maintains the whole installation so that inspection staff can always operate it safely) and the open-discharge facilities within 5 m of the flume and in the measuring room (running water, three earthed 220 V/15 A sockets, lighting of at least 200 lux; lockable room) are not stated, though the title announces the general requirements and the measuring flume.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add A 2\u00b0 and the flume and measuring-room facilities, or narrow the title to the requirements actually claimed.",
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The first condition restates the art. 4.2.5.1.1 flow thresholds that lk-413fa5a9 already carries; this is overlapping context, not a duplicate rule.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "proposedCorrection": "Replace the restated thresholds by a DEPENDS_ON link to lk-413fa5a9.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8956fdedcd0ea3201b87faf1",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "amendment note to annex 4.1.12, unrelated"
+            },
+            {
+              "passageId": "p-b01703d4ebd0ddb668b0d53e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-05b7d89811a3d764e95024c0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3e2fb30f90c3006e2632bb96",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-35bf070b6c2e1ac38e76325c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-654eebffec521060ae1db62e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8337f0e2d46dbcbea100eb05",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "866e0c376af19d001029893aa32fb4f873087795b9cf52367d89654a29eb73ee",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Flemish Region; applies only where art. 4.2.5.1.1 requires a control installation for a classified installation's discharge, as the record states."
+          },
+          "notes": "Annex 4.2.5.1 (version from 1 October 2019, current in the Codex consolidation of 13 December 2026, no future version) parts A and B read in full; quotes e1-e5 match; e6-e8 match art. 4.2.5.1.1 \u00a7 1. The record covers one technical specification for one actor; the closed-discharge part is in lk-52a2bd62."
+        },
+        {
+          "propositionId": "lk-450cce78-8881-4f92-bc84-d692d004390f",
+          "inputSha256": "07f4ec39746bbb0833e1ac897ddfee3ca66138b150198f2358e2d04c7a5dcb9e",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins at least five independently amendable requirements from two chapters: pipe material, hose pressure rating and replacement period with the expert-approved alternatives (\u00a7 1, 3\u00b0), the post-assembly pressure test and the annual retest of liquid-phase draw-off hoses (\u00a7 1, 4\u00b0), the 20% overpressure safeguard (\u00a7 1, 5\u00b0), the 1 January 2009 scope rule (\u00a7 4) and the CE-marking presumption of art. 5.17.3.1.3. The CE presumption is limited to 'deze afdeling' (section 5.17.3); by joining it with art. 5.16.1.6 the title suggests it also covers chapter 5.16, which was not shown.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e6",
+                "e10",
+                "e11",
+                "e12",
+                "e13",
+                "e16"
+              ],
+              "proposedCorrection": "Split at least into (a) hose rating and replacement with alternatives, (b) pressure test after assembly and annual draw-off hose retest, and (c) the art. 5.17.3.1.3 CE presumption limited to section 5.17.3; the pipe-material and overpressure rules may join (a) or form their own records; keep the \u00a7 4 scope condition in each successor.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/0/text",
+              "explanation": "'ten minste vijf jaar na indienstneming vervangen' literally sets a minimum, and reading it as a five-year maximum is an inference; the record discloses this, but the title states the inferred reading.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e6",
+                "e17"
+              ],
+              "proposedCorrection": "In the hose successor, keep the literal wording in the title and mark the five-year maximum reading as an interpretation with UNKNOWN legal certainty.",
+              "rootCause": "TRANSLATION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-099eb7ec7d377d3a1f246522",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-243232e6ddf8b41cee082a2c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-73bf616f1d909c1f1b2e9231",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e445e7821cb9408b55597320",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7c85f0e9aabdb92f84780e21",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-14c9c3d4410aef86bcd512f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72266b342b6e3c5927225b00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f93e72319af4fe25d235fa4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7ab08eeb4a18321553821fce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da13fe2138ddc642a311ed9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-97bec8d205a23630325cd0a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b8685eeb55de17fb2d2ed40d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a732b6a0e8dee6ec7d6c2189",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8a9c05863872fd03c8cd9894",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d3888da469f4e3be5b7c1329",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-33d30e0258ba99e1d11f7d37",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Standard NBN D 51-006, which \u00a7 3 of both articles substitutes for the expanded-gas side of fixed unrefrigerated propane and butane stores: not archived."
+          ],
+          "attestation": {
+            "propositionSha256": "07f4ec39746bbb0833e1ac897ddfee3ca66138b150198f2358e2d04c7a5dcb9e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Flemish Region; applies to a construction company only as operator of a classified gas store (section 5.17.3) or gas installation (chapter 5.16) placed after 1 January 2009."
+          },
+          "notes": "Arts. 5.17.3.1.3 and 5.17.3.1.6 (versions from 1 June 2015) and 5.16.1.6 (version from 4 October 2014), current in the Codex consolidation of 13 December 2026 with no future version, were read in full; quotes match."
+        },
+        {
+          "propositionId": "lk-45e3b5d9-db66-4fba-8950-92ca394f8299",
+          "inputSha256": "1ed36e79484132fb2e9075cf979993498a12831cb2f84e9f7c9d2a5281eeab86",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins a definition (which tanks are existing tanks, \u00a7\u00a7 1 and 2), an exemption (distance, prohibition, construction and installation rules do not apply, \u00a7 2/\u00a7 3) and an inspection duty with dated deadlines (first general inspection and then periodic inspections, \u00a7 3/\u00a7 4). These have distinct consequences and the inspection duty is an obligation, not an exception. The replacement rule (\u00a7 6/\u00a7 7: a replacement tank meets all rules except separation distances), which limits the exemption, is only in limitations.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4",
+                "e7",
+                "e9",
+                "e10",
+                "e12"
+              ],
+              "proposedCorrection": "Split into (a) the definition of existing underground tanks (e2, e7, e8, e12), (b) the exemption with the replacement-tank limit quoted as its exception, and (c) the first general inspection deadlines and transition to periodic inspections (e4, e5, e10, e11); link (b) and (c) to (a) with DEPENDS_ON.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/timing/0/text",
+              "explanation": "The same paragraphs require a corrosivity investigation by the same dates for buried metal tanks (single-walled, or double-walled in water-catchment or protection zones I-II or near stray currents; from 10,000 l for flammable liquids, from 5,000 l, or 10,000 l for group 2, for dangerous liquids); the record does not mention it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Include the corrosivity investigation in the inspection successor.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-dd548b7f4e9e67fabc22086b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2caa81e28b60f75ad2e528ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-27cbe38b26c94a6b48b436d4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e58056b7286e2a3a785795fe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-38d0ed5c817b306df9cbf997",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c7e271f764e626da1757b8b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c4f21627c46eacc47da6b28",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c168efe819523938ba2b3a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8de4c898266316b00a8a4a4b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-477abe92d5c5e8c01d510586",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3db6330df5d8a3ab65656449",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f49ea190a66ab053235f03ab",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "1ed36e79484132fb2e9075cf979993498a12831cb2f84e9f7c9d2a5281eeab86",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Flemish Region; applies to a construction company as operator of an old classified underground tank (rubric 6.4 or 17) and matters for tank replacement work."
+          },
+          "notes": "Arts. 5.6.1.2.11 and 5.17.4.2.11 (versions from 1 January 2025, current in the Codex consolidation of 13 December 2026, no future version) were read in full; quotes e1-e12 match."
+        },
+        {
+          "propositionId": "lk-4685d3e2-6614-409c-b846-b42079a864c8",
+          "inputSha256": "141a19f3c154d619c5faf4b1e24acbdd99120a1f1639f36db520640e46028d67",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "\u00a7 1 also lists 3\u00b0 other inert waste meeting the \u00a7 4 criteria, is 'without prejudice to art. 5.2.4.1.2 \u00a7 1' and refers to category 3 landfills of subrubric 2.3.6 a); none of these is stated, though the 'including' wording keeps the claim correct.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention 3\u00b0, the art. 5.2.4.1.2 \u00a7 1 reservation and subrubric 2.3.6 a).",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3f691722ff6d3e4d0f7793f9",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "neighbouring storage paragraph, unrelated"
+            },
+            {
+              "passageId": "p-7fddc94ac28e98cde4e68c4b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f19c3bab77373071b816d016",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78df56ae8cbab3ad7810676c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "141a19f3c154d619c5faf4b1e24acbdd99120a1f1639f36db520640e46028d67",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Flemish Region; binds the category 3 landfill operator and is indirectly relevant to construction companies delivering construction, demolition or excavation waste, as the record states."
+          },
+          "notes": "Art. 5.2.4.1.7 \u00a7\u00a7 1-3 (version from 8 April 2024, current in the Codex consolidation of 13 December 2026, no future version) read; quotes e1-e4 match, including the exclusions of asbestos-containing waste, asphalt, wood and plastics."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 10.0
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.3
+        }
+      ],
+      "notes": "Articles verified against the archived VLAREM II Codex consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13, whose table of contents lists every cited article version as current with no end date or future version) and the annex 1 rubrics 30-36 copy of 3 November 2026. Members in knownReviewExposure are attested blind false; their law was still verified independently."
+    }
+  },
+  "baseCommit": "4fc102f3a62d925f399624b6fa1d2f41724c9afe",
+  "createdAt": "2026-12-23T11:07:40Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
