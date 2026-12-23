@@ -24,7 +24,11 @@ interface Dossier {
     documents: { kind: string; reference: string }[];
     declarations: { reference: string }[];
   } | null;
-  wellBeing: { toolboxTalks: { subject: string }[]; noticeReference: string | null } | null;
+  wellBeing: {
+    toolboxTalks: { subject: string }[];
+    noticeReference: string | null;
+    prevention: Record<string, string | null>[];
+  } | null;
 }
 
 let admin = '';
@@ -103,7 +107,40 @@ async function records(): Promise<void> {
     ).toBe(201);
 }
 
+/** The office's prevention plans: the period's, an ended one and one that starts later. */
+async function preventionPlans(): Promise<void> {
+  for (const [kind, reference, startsOn, endsOn] of [
+    ['global-plan', 'SYNTH-GPP', '2025-01-01', addDays(day, 400)],
+    ['action-plan', 'SYNTH-ENDED', '2020-01-01', '2020-12-31'],
+    ['action-plan', 'SYNTH-LATER', addDays(day, 1), addDays(day, 300)],
+  ])
+    expect(
+      (
+        await call('/api/v1/prevention-documents', {
+          method: 'POST',
+          cookie: admin,
+          body: { id: crypto.randomUUID(), kind, reference, startsOn, endsOn },
+        })
+      ).status,
+    ).toBe(201);
+}
+
 describe('inspection dossiers', () => {
+  it('lists the prevention plans of the period for the well-being inspection only', async () => {
+    await preventionPlans();
+    const { wellBeing } = await ask('well-being');
+    expect(wellBeing?.prevention).toEqual([
+      {
+        kind: 'global-plan',
+        reference: 'SYNTH-GPP',
+        organisation: null,
+        startsOn: '2025-01-01',
+        endsOn: addDays(day, 400),
+      },
+    ]);
+    expect(JSON.stringify(await ask('social'))).not.toContain('SYNTH-GPP');
+  });
+
   it('gives the social inspection hours and papers, and no other safety facts', async () => {
     await records();
     const dossier = await ask('social');

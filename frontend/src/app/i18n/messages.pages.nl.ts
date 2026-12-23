@@ -5433,7 +5433,7 @@ export const pagesNl: PageMessages = {
   'inspection.scope.social':
     'Bevat personen, werkgevers, uren, detacheringsdocumenten, verzekeringen, basisveiligheidsopleiding en risicoanalyses. Laat de voorafgaande kennisgeving, de coördinator, toolboxmeetings en andere kwalificaties weg.',
   'inspection.scope.well-being':
-    'Bevat personen, werkgevers, veiligheidskwalificaties, risicoanalyses, toolboxmeetings, de voorafgaande kennisgeving en het bedrijf van de coördinator. Laat uren, detacheringsdocumenten en verzekeringen weg.',
+    'Bevat personen, werkgevers, veiligheidskwalificaties, risicoanalyses, toolboxmeetings, de voorafgaande kennisgeving, het bedrijf van de coördinator, en de preventieplannen en externe preventiedienst van het bedrijf. Laat uren, detacheringsdocumenten en verzekeringen weg.',
   'inspection.from': 'Eerste dag',
   'inspection.to': 'Laatste dag',
   'inspection.make': 'Dossier opmaken',
@@ -5490,8 +5490,6 @@ export const pagesNl: PageMessages = {
   'inspection.outside.health': 'Formulieren voor de gezondheidsbeoordeling, die niet in Flie horen',
   'inspection.outside.plan':
     'Veiligheids- en gezondheidsplan, coördinatiedagboek en postinterventiedossier',
-  'inspection.outside.prevention':
-    'Globaal preventieplan, jaarlijks actieplan en externe preventiedienst',
   'inspection.outside.accidents': 'Arbeidsongevallensteekkaarten en het EHBO-register',
   'inspection.error.order': 'De laatste dag kan niet voor de eerste dag liggen.',
   'inspection.error.tooLong': 'Kies hoogstens 31 dagen.',

@@ -5482,7 +5482,7 @@ export const pagesFr: PageMessages = {
   'inspection.scope.social':
     'Contient les personnes, les employeurs, les heures, les documents de détachement, les assurances, la formation de base à la sécurité et les analyses des risques. Laisse de côté l’avis préalable, le coordinateur, les réunions toolbox et les autres qualifications.',
   'inspection.scope.well-being':
-    'Contient les personnes, les employeurs, les qualifications de sécurité, les analyses des risques, les réunions toolbox, l’avis préalable et l’entreprise du coordinateur. Laisse de côté les heures, les documents de détachement et les assurances.',
+    'Contient les personnes, les employeurs, les qualifications de sécurité, les analyses des risques, les réunions toolbox, l’avis préalable, l’entreprise du coordinateur, ainsi que les plans et le service externe de prévention de l’entreprise. Laisse de côté les heures, les documents de détachement et les assurances.',
   'inspection.from': 'Premier jour',
   'inspection.to': 'Dernier jour',
   'inspection.make': 'Établir le dossier',
@@ -5542,8 +5542,6 @@ export const pagesFr: PageMessages = {
     'Formulaires d’évaluation de santé, qui n’ont pas leur place dans Flie',
   'inspection.outside.plan':
     'Plan de sécurité et de santé, journal de coordination et dossier d’intervention ultérieure',
-  'inspection.outside.prevention':
-    'Plan global de prévention, plan annuel d’action et service externe de prévention',
   'inspection.outside.accidents': 'Fiches d’accident du travail et registre des premiers secours',
   'inspection.error.order': 'Le dernier jour ne peut pas précéder le premier.',
   'inspection.error.tooLong': 'Choisissez 31 jours au maximum.',
