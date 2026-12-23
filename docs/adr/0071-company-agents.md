@@ -80,7 +80,7 @@ Each permission is given separately; none is on by default.
 
 - **The API contract** in `contracts/openapi.yaml` describes the agent routes.
 - **A small MCP program** in this repository offers the same operations as tools: list subjects, list papers, propose, list my proposals, withdraw. It runs beside the company's agent over standard input and output, takes the key from its environment and holds no rules of its own. This follows the MCP specification of 28 July 2026, which asks such programs to take credentials from the environment instead of using its OAuth flow ([authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)).
-- **A limit of this first step:** an assistant that can only connect to a web address cannot use it. That needs option C: the same specification defines OAuth for HTTP. If companies ask for it, a later ADR compares audited libraries, among them Cloudflare's MIT-licensed [workers-oauth-provider](https://github.com/cloudflare/workers-oauth-provider). Flie writes no OAuth server of its own.
+- **A limit of this first step:** an assistant that can only connect to a web address cannot use it. That needs option C: the same specification defines OAuth for HTTP. If companies ask for it, a later ADR compares audited libraries, among them Cloudflare's MIT-licensed [workers-oauth-provider](https://github.com/cloudflare/workers-oauth-provider). Flie writes no OAuth server of its own. *Update, 23 December 2026:* several assistants also accept a fixed key at a web address, so OAuth is not needed for all of them; [ADR 0075](0075-remote-agent-connection.md) proposes that route.
 
 ### Personal data
 
