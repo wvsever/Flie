@@ -1,0 +1,746 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-864d9ad4-9eb9-4738-8ffd-cdcc16ecae05",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 744,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-40180132b56ee1c52429717b",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "b40ed1645ffffe8c8c3891666b1b59d0bce761c5",
+      "startedAt": "2026-12-23T11:02:23Z",
+      "completedAt": "2026-12-23T11:07:21Z",
+      "assigned": [
+        "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+        "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+        "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+        "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+        "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+        "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+        "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+        "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+        "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+          "inputSha256": "5cecc7569718867233d2062ba749fea808079a9bd542f6df075160f1c2cd4d98",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66cf8286c6f6643e76f6267d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e3a53afd7249bb400305329b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREBO and the decree of 21 September 2018: not archived; later amendments not in the Codex archive unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "5cecc7569718867233d2062ba749fea808079a9bd542f6df075160f1c2cd4d98",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Excavation works by construction companies in Flanders produce excavated soil whose mixing art. 160 VLAREBO prohibits for the stated purpose.",
+            "blind": true
+          },
+          "notes": "Verified art. 160 (version 1356531) and art. 159 scope (1356530) in the archived Codex JSON; no future versions of arts. 159-160 in ToekomstigeArtikelVersies; art. 161 use conditions read as context. No other active record states art. 160 (VLAREM II art. 5.61.4 and Brudalex records are other instruments)."
+        },
+        {
+          "propositionId": "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+          "inputSha256": "2950535eefa6afd48e8e629dd0d4a5959ec521fc1541467e3bde40c4b867b606",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The actor is given as the works contractor for both \u00a7 1 routes, but for the \u00a7 1, first paragraph route art. 173/1 and art. 190, \u00a7 2, first paragraph are passive ('wordt ... gemeld') and name no notifier; only art. 200 names the works contractor. The target record lk-8a600daa states the notifier as not named, so the two records differ.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e4"
+              ],
+              "proposedCorrection": "State that art. 200 names the works contractor for the \u00a7 1, second paragraph route and that for the art. 190, \u00a7 2 route the person bound to notify is not named by the text.",
+              "rootCause": "OVERGENERALISED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8aa9def2dcd80669b66cd5f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-295fd8943f03fcd11670796f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-48c01337e07fd6fc22e13b6d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-25f01f101b82cc522e5f68f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-063c3a200428a00c97dc32d5",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-b7b5d8f93331c28ffc46611f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f6596f4517a004d3865321",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bf45410f94ed1d44358ad3be",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-706711d3-e828-4e53-9730-a88642876483": "faadd40d3606390895a5b8486f92368a07bbb505475f0a8a69e38734502a0499",
+            "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d": "3d35efa3772ae134a27736399c18fa041a451a16c013ab83dda470e8948610b6"
+          },
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREBO: not archived; later amendments not in the Codex archive unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "2950535eefa6afd48e8e629dd0d4a5959ec521fc1541467e3bde40c4b867b606",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction works contractors transporting excavated soil in Flanders fall under the art. 173/1 transport-notification regime and its vehicle-mass derogation.",
+            "blind": true
+          },
+          "notes": "Verified art. 173/1 \u00a7\u00a7 1-3 (1356545), art. 174/1 (1356547), art. 190 \u00a7 2 (1356563) and art. 200 (1520657, from 23 January 2025) in the archived Codex JSON; no future versions. Derogation, threshold and delimitation are correct; EXCEPTION_TO targets read at their current digests."
+        },
+        {
+          "propositionId": "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+          "inputSha256": "c6a106ce1521264ba8658c36711af59ff228cfcfd605c31f6ae2212190a5b585",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-148573fc74f6737e62e4608b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-eb099de30b055b5ccf975f9e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-390bfea214050a4fa659cf79",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6975987d39b50a9d12797e28",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d7c1328bc6c06cbbe632c931",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4ca3b8d70386e4cece29d0cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7cd27c8d5630b49354d15a64",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e": "e71bd125620d1d698b92b794fee12e8033b430fdfa0d737043051a0753aeccda"
+          },
+          "unreadSources": [
+            "Authentic Official Journal text of Regulation (EU) 2024/573 and any amendments or corrigenda after the archived EUR-Lex consolidation 000.006 (C1-C3): not archived, unknown.",
+            "Commission implementing acts under Article 5(8) and Article 10 certification acts: not archived, unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "c6a106ce1521264ba8658c36711af59ff228cfcfd605c31f6ae2212190a5b585",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies operating stationary air conditioning, heat pumps or Article 5(3)(c) non-road construction machinery above the Article 5(1) thresholds are operators bound by Article 4(5).",
+            "blind": true
+          },
+          "notes": "Verified Article 4(5) second subparagraph, Article 5(1)-(7) including the 5(5) transition to 12 March 2027 and 5(4) attestation rule, Article 4(7) and Article 3 definitions in the archived consolidated text. Timing, trigger and open qualification question stated correctly; DEPENDS_ON target read at its current digest."
+        },
+        {
+          "propositionId": "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+          "inputSha256": "6c26059180c656f85cce299957d2a1a4dd52d0bf9e815e1944fc35918ec7c9fc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-56118404186f6e72f43aa26b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa659c85502089811022d3b2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0544b893f398c4d415cb59fa",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text of Regulation (EU) 2024/573 and any amendments or corrigenda after the archived EUR-Lex consolidation 000.006 (C1-C3): not archived, unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "6c26059180c656f85cce299957d2a1a4dd52d0bf9e815e1944fc35918ec7c9fc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction or installation companies servicing SF6 electrical switchgear would be users bound by Article 13(7) from 2035.",
+            "blind": true
+          },
+          "notes": "Verified Article 13(7) in full (date, reclaimed/recycled test, two exceptions, on-request evidence duty, military exclusion) and Article 13(6) scope (paragraphs 4 and 5 only), with Article 3(12)-(13) definitions. No other active record states Article 13(7)."
+        },
+        {
+          "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+          "inputSha256": "6ea57ac5f068256e19f0d4b9289a0ffddbe5979b02a2b9ab61320e4de5fc51fc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/exceptions/4/text",
+              "explanation": "The exception text relies on 'a GPT-6.2 review' as the report that Implementing Regulation (EU) 2026/2486 touches point 9(b). A review is not a legal source, and the acquisition list (docs/texts-to-download.md) describes the act only as an indoor-installed monoblock heat-pump derogation without naming point 9(b). The text correctly keeps the act unknown, so this does not block.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e8"
+              ],
+              "proposedCorrection": "Drop the reference to a review and say only that the project acquisition list names Implementing Regulation (EU) 2026/2486 (indoor-installed monoblock heat pumps) as possibly relevant; its Annex IV point, scope and period stay unknown until archived.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-010a59e2abf22e1aefe376c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-751c2ba6c5c0a785af812f11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-140fd374db944886d9764c84",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-914440b6dda2ae9adfd58536",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-72af2cdf20072e9576b288ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e7c29188ad0368c69169cf2c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f7515f155a04f1275352373",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ac496983029ac0ca5674d0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c435cb474bc7423307c85687",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0fca0f4b54f5ff5442746b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56118404186f6e72f43aa26b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4950824e32a38882a68b9c0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-746bc4119f4312cbc71dfbb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b417e7a7994f83a2f9fc73a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94a5840cd3e622a298e83846",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-148573fc74f6737e62e4608b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8c5f27562e6df05f06534a0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a78c1685ac2239c6e6427d12",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e518f234a01eae22fa00e0f9",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text of Regulation (EU) 2024/573 and any amendments or corrigenda after the archived EUR-Lex consolidation 000.006 (C1-C3): not archived, unknown.",
+            "Commission Implementing Regulation (EU) 2026/2486 (listed in docs/texts-to-download.md): not archived; its Annex IV point, scope and period are unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "6ea57ac5f068256e19f0d4b9289a0ffddbe5979b02a2b9ab61320e4de5fc51fc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction and HVAC installers that import or first supply air-to-water split heat pumps place them on the market; installers buying Union-market stock are affected through Article 11(1) third subparagraph and Article 13(19).",
+            "blind": true
+          },
+          "notes": "Verified Annex IV point 9(b), heading and footnote (1), Article 11(1), (2), (5), Article 12(2), (15), Article 13(19)-(20) and Article 3(6), (39), (42) in the archived consolidated text. No other active record states point 9(b)."
+        },
+        {
+          "propositionId": "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+          "inputSha256": "9dc1be44397493fbd50111ebdcbc29682dfab55bd3759c5bf162571cf930dfe3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-010a59e2abf22e1aefe376c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-751c2ba6c5c0a785af812f11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-140fd374db944886d9764c84",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-914440b6dda2ae9adfd58536",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-72af2cdf20072e9576b288ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e7c29188ad0368c69169cf2c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f7515f155a04f1275352373",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ac496983029ac0ca5674d0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c435cb474bc7423307c85687",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0fca0f4b54f5ff5442746b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56118404186f6e72f43aa26b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4950824e32a38882a68b9c0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-746bc4119f4312cbc71dfbb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b417e7a7994f83a2f9fc73a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94a5840cd3e622a298e83846",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-148573fc74f6737e62e4608b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8c5f27562e6df05f06534a0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a78c1685ac2239c6e6427d12",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e518f234a01eae22fa00e0f9",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text of Regulation (EU) 2024/573 and any amendments or corrigenda after the archived EUR-Lex consolidation 000.006 (C1-C3): not archived, unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "9dc1be44397493fbd50111ebdcbc29682dfab55bd3759c5bf162571cf930dfe3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction and HVAC installers that import or first supply split systems up to 12 kW place them on the market; others are affected through Article 11(1) third subparagraph and Article 13(19).",
+            "blind": true
+          },
+          "notes": "Verified Annex IV point 9(d) (1 January 2035, no GWP threshold), 9(b) and 9(c) dates, footnote (1), Article 11(1), (2), (5), Article 12(2), (15), Article 13(19)-(20), Article 3(6), (39), (42). No other active record states point 9(d)."
+        },
+        {
+          "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+          "inputSha256": "fb318b7d1aca83cdd3276ece800fa268491619322a60a0807cfed0375c618373",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e8c5f27562e6df05f06534a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-010a59e2abf22e1aefe376c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-751c2ba6c5c0a785af812f11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-914440b6dda2ae9adfd58536",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-72af2cdf20072e9576b288ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e7c29188ad0368c69169cf2c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f7515f155a04f1275352373",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ac496983029ac0ca5674d0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c435cb474bc7423307c85687",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0fca0f4b54f5ff5442746b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56118404186f6e72f43aa26b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4950824e32a38882a68b9c0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-746bc4119f4312cbc71dfbb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b417e7a7994f83a2f9fc73a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94a5840cd3e622a298e83846",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-148573fc74f6737e62e4608b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c80839fd87006e9be3cee09",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text of Regulation (EU) 2024/573 and any amendments or corrigenda after the archived EUR-Lex consolidation 000.006 (C1-C3): not archived, unknown.",
+            "Commission Implementing Regulation (EU) 2026/286 (semiconductor chillers, points 7(b) and 7(d) per docs/texts-to-download.md): not archived, unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "fb318b7d1aca83cdd3276ece800fa268491619322a60a0807cfed0375c618373",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction and HVAC installers that import or first supply small chillers place them on the market; others are affected through Article 11(1) third subparagraph and Article 13(19).",
+            "blind": true
+          },
+          "notes": "Verified Annex IV point 7 heading and 7(b), 7(c) (1 January 2032, any F-gas, at most 12 kW), Article 3(44) chiller definition, Article 11, Article 12(2), (15), Article 13(19)-(20). No other active record states point 7(c)."
+        },
+        {
+          "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+          "inputSha256": "a31147968ddf9c5d811f4bacd240c3d5ff432122637129dbd7170639f4af3b81",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "Unlike the sibling Annex IV records, this record omits the Article 3(6) meaning of placing on the market, the Article 11(1) third-subparagraph rule on unlawfully placed equipment and the one-year proof rule, and the Article 12(15) label for equipment placed on the market under the safety derogation (point 8(e) is listed in Article 12(15)). The prohibition itself is stated correctly.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e4"
+              ],
+              "proposedCorrection": "Add the Article 3(6) definition to the actor, and add the Article 11(1) unlawful-placing and one-year proof rules and the Article 12(15) safety-label duty as conditions, as in lk-ad71b2e3.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e8c5f27562e6df05f06534a0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-010a59e2abf22e1aefe376c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-751c2ba6c5c0a785af812f11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-914440b6dda2ae9adfd58536",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-72af2cdf20072e9576b288ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-140fd374db944886d9764c84",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-a78c1685ac2239c6e6427d12",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e518f234a01eae22fa00e0f9",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-e7c29188ad0368c69169cf2c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f7515f155a04f1275352373",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ac496983029ac0ca5674d0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c435cb474bc7423307c85687",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text of Regulation (EU) 2024/573 and any amendments or corrigenda after the archived EUR-Lex consolidation 000.006 (C1-C3): not archived, unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "a31147968ddf9c5d811f4bacd240c3d5ff432122637129dbd7170639f4af3b81",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction and HVAC installers that import or first supply large self-contained air conditioning and heat pumps place them on the market under Article 11(1) and Annex IV point 8(e).",
+            "blind": true
+          },
+          "notes": "Verified Annex IV point 8 heading and 8(a)-(e) (8(e) from 1 January 2030, GWP 150 or more, safety cap 750), footnote (1), Article 11(1), (2), (5), Article 12(2). Residual reading of 8(e) is sound. No other active record states point 8(e) (8(b), 8(c), 8(d) are separate records)."
+        },
+        {
+          "propositionId": "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005",
+          "inputSha256": "fda0c1e2594bb671ea60c94820de4d1762884fccd0736268dc564d19ef220a68",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2071a4eeb35607c0ab541495",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-d69e94f822684243af53b00b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0296d85f93483ea16f598fb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b60938ae851225d69f19cce3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-379dcb4c6dcc4cfd904b424d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d683eef18976729a43ce29ed",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-b108ad28af82be5833c0044f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47831c3dfbd6377bff4ab8d6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-497598a68edaaeee9122ed45",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004": "cd40f8921abb5072f9adc0d5477407df4c77a9778b92f034bb2d5a7689a986db"
+          },
+          "unreadSources": [
+            "Authentic Official Journal text of Regulation (EU) 2024/573 and any amendments or corrigenda after the archived EUR-Lex consolidation 000.006 (C1-C3): not archived, unknown.",
+            "Regulation (EU) No 952/2013 Article 5(17) (temporary storage definition), Implementing Regulation (EU) 2024/2473 and the amending act under procedure 2025/0130(COD): not archived, unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "fda0c1e2594bb671ea60c94820de4d1762884fccd0736268dc564d19ef220a68",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that imports or exports F-gases or equipment containing them is bound by Article 22(1) unless the personal-belongings or temporary-storage exclusion applies.",
+            "blind": true
+          },
+          "notes": "Verified Article 22(1) (C2), Article 20(4)(a), (4) last subparagraph and (5), and Article 23(2), (3), (10) in the archived consolidated text. Licence, exclusions and actor correctly stated; DEPENDS_ON target read at its current digest."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 10.8,
+          "detail": "run by the remote factory executor at b40ed1645ffffe8c8c3891666b1b59d0bce761c5"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 4.2,
+          "detail": "run by the remote factory executor at b40ed1645ffffe8c8c3891666b1b59d0bce761c5"
+        }
+      ],
+      "notes": "Blind final review from the prepared bundle fr-45587f59-fd4a-4c0d-8676-6d2d265e8d4e; each record verified against the archived binding texts in legal-sources/ (Codex VLAREBO JSON, EUR-Lex consolidated Regulation 2024/573 HTML). knownReviewExposure was empty."
+    }
+  },
+  "baseCommit": "4fc102f3a62d925f399624b6fa1d2f41724c9afe",
+  "createdAt": "2026-12-23T11:07:21Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
