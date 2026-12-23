@@ -124,3 +124,4 @@
 | [D-169a0cc3-e22b-4705-98c8-3a985cc4172e](decisions-details.md#d-169a0cc3-e22b-4705-98c8-3a985cc4172e) | The company's own AI agent gets its own key and only proposes; a person records each item, starting with subcontractor papers |
 | [D-b4fd9533-628f-4c26-9410-2bdeb2d332c3](decisions-details.md#d-b4fd9533-628f-4c26-9410-2bdeb2d332c3) | BC34, first slice: a proposed withholding on a payment, worked out in the browser, confirmed by the office and not stored |
 | [D-0cf2a34e-8154-45de-aa4c-571959003a1e](decisions-details.md#d-0cf2a34e-8154-45de-aa4c-571959003a1e) | BC30, first slice: a shipped list of the PC 124 collective agreements behind Flie's figures, checked against the saved texts |
+| [D-142e73de-2eef-47f0-aae7-ef2f5a078a4a](decisions-details.md#d-142e73de-2eef-47f0-aae7-ef2f5a078a4a) | BC24: contract checks for a private customer, recorded per quotation, advice only, with the insurance mention and the Dutch model withdrawal text on the customer copy |

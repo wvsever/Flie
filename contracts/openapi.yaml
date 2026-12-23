@@ -7410,6 +7410,95 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /quotations/{id}/contract-checks:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getContractChecks
+      summary: What the office recorded about the contract with a private customer (BC24, ADR 0087; administrators).
+      description: >-
+        Version 0 with every field null when nothing was saved. Also the company's ten-year liability insurance and the
+        seller's name and address from the invoice settings, for the texts to print. The browser works out the advice;
+        no rule on the server reads these facts.
+      responses:
+        '200':
+          description: The record, the insurance and the seller.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [checks, insurance, seller]
+                properties:
+                  checks: { $ref: '#/components/schemas/ContractChecks' }
+                  insurance:
+                    oneOf:
+                      - $ref: '#/components/schemas/LiabilityInsurance'
+                      - type: 'null'
+                  seller:
+                    type: [object, 'null']
+                    required: [name, address]
+                    properties:
+                      name: { type: string }
+                      address: { type: string }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveContractChecks
+      summary: Save the whole record against its version, 0 the first time (administrators).
+      description: >-
+        A field left out is stored as not recorded. A stale version is 409 stale-version; the same request again
+        answers 200. Nothing here stops a quotation from being sent, accepted or invoiced.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContractChecks' }
+      responses:
+        '200':
+          description: The record as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContractChecks' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /liability-insurance:
+    get:
+      operationId: getLiabilityInsurance
+      summary: The company's ten-year liability insurance, or null (BC24, ADR 0087; administrators).
+      responses:
+        '200':
+          description: The insurance.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [insurance]
+                properties:
+                  insurance:
+                    oneOf:
+                      - $ref: '#/components/schemas/LiabilityInsurance'
+                      - type: 'null'
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveLiabilityInsurance
+      summary: Record the insurance against its version, 0 the first time (administrators).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LiabilityInsurance' }
+      responses:
+        '200':
+          description: The insurance as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LiabilityInsurance' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /quotation-revisions/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -11824,6 +11913,53 @@ components:
       properties:
         taxCode: { $ref: '#/components/schemas/TaxCode' }
         replayed: { type: boolean }
+    LiabilityInsurance:
+      type: object
+      required: [insurerName, insurerNumber, policyNumber, version]
+      properties:
+        insurerName: { type: string, minLength: 1, maxLength: 120 }
+        insurerNumber: { type: string, minLength: 1, maxLength: 30 }
+        policyNumber: { type: string, minLength: 1, maxLength: 60 }
+        version: { type: integer, minimum: 0 }
+    ContractChecks:
+      type: object
+      description: Facts typed by the office. Null is not recorded. Amounts are euro cents, tax included.
+      required: [version]
+      properties:
+        breyne: { type: [string, 'null'], enum: ['yes', 'no', adviser, null] }
+        architectRequired: { type: [string, 'null'], enum: ['yes', 'no', adviser, null] }
+        offPremises: { type: [string, 'null'], enum: ['yes', 'no', adviser, null] }
+        newOrConverted: { type: [string, 'null'], enum: ['yes', 'no', adviser, null] }
+        breyneItems:
+          type: object
+          description: The items of Breyne Act art. 7; one left out is not recorded.
+          propertyNames:
+            enum:
+              - owner
+              - permit
+              - financing
+              - description
+              - plans
+              - price
+              - subsidies
+              - term
+              - acceptance
+              - fifteen-days
+              - nullity
+          additionalProperties: { type: string, enum: [present, missing] }
+        depositCents: { type: [integer, 'null'], minimum: 0, maximum: 10000000000 }
+        worksDoneCents: { type: [integer, 'null'], minimum: 0, maximum: 10000000000 }
+        askedCents: { type: [integer, 'null'], minimum: 0, maximum: 10000000000 }
+        guarantee: { type: [string, 'null'], enum: [deposit, completion, null] }
+        certificateGivenOn: { type: [string, 'null'], format: date }
+        signedOn: { type: [string, 'null'], format: date }
+        conditionMetOn: { type: [string, 'null'], format: date }
+        guaranteeProofOn: { type: [string, 'null'], format: date }
+        provisionalOn: { type: [string, 'null'], format: date }
+        firstReleaseOn: { type: [string, 'null'], format: date }
+        finalOn: { type: [string, 'null'], format: date }
+        secondReleaseOn: { type: [string, 'null'], format: date }
+        version: { type: integer, minimum: 0 }
     Quotation:
       type: object
       required: [id, projectId, createdAt]

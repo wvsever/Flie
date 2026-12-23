@@ -30,6 +30,9 @@ import {
   type RevisionView,
   type TotalsLine,
 } from '../shared/quotations';
+import type { ContractRecord } from './contract-check-rules';
+import { ContractChecksCard } from './contract-checks';
+import { ContractCopy } from './contract-copy';
 import { parseQuantity } from './materials';
 
 /** A line as typed: text fields stay text until saved. */
@@ -60,7 +63,7 @@ type Parsed = TotalsLine & {
  */
 @Component({
   selector: 'flie-quotation',
-  imports: [RouterLink],
+  imports: [RouterLink, ContractChecksCard, ContractCopy],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .quote-line {
@@ -430,6 +433,11 @@ type Parsed = TotalsLine & {
           <p class="muted small">{{ i18n.t('quotes.roundingRule') }}</p>
           <p class="muted small">{{ i18n.t('quotes.costsPrivate') }}</p>
         </section>
+        <flie-contract-checks
+          [quotationId]="id()"
+          [priceCents]="totals().grossCents"
+          (recorded)="contract.set($event)"
+        />
         @if (shown.state !== 'draft') {
           <article class="card quote-copy" [attr.aria-label]="i18n.t('quotes.copyTitle')">
             <h2>{{ company.name() }} · {{ i18n.t('quotes.copyTitle') }}</h2>
@@ -469,6 +477,9 @@ type Parsed = TotalsLine & {
               {{ i18n.t('quotes.taxTotal') }}: {{ euro(totals().taxCents) }} ·
               <strong>{{ i18n.t('quotes.gross') }}: {{ euro(totals().grossCents) }}</strong>
             </p>
+            @if (contract(); as contract) {
+              <flie-contract-copy [record]="contract" />
+            }
             <button type="button" class="btn btn-secondary no-print" (click)="print()">
               {{ i18n.t('quotes.print') }}
             </button>
@@ -488,6 +499,8 @@ export class QuotationPage implements OnInit {
   protected readonly detail = signal<QuotationDetail | null>(null);
   protected readonly project = signal<Project | null>(null);
   protected readonly taxCodes = signal<TaxCode[]>([]);
+  /** The stored contract checks, for the texts the customer copy adds (BC24, ADR 0087). */
+  protected readonly contract = signal<ContractRecord | null>(null);
   protected readonly shownId = signal<string | null>(null);
   protected readonly title = signal('');
   protected readonly lines = signal<EditLine[]>([]);
