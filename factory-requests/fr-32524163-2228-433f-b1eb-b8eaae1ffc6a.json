@@ -1,0 +1,426 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-32524163-2228-433f-b1eb-b8eaae1ffc6a",
+  "sessionId": "opus-20261223-rv279b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1143,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b5bb1e67811360da32434e2b",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "opus-20261223-rv279b"
+      },
+      "baseCommit": "2f684b24de0951046b3a2df305a735d1e9e28ff9",
+      "startedAt": "2026-12-23T20:30:00Z",
+      "completedAt": "2026-12-23T20:37:17Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "limosa-royal-decree-2007-03-20",
+          "sourceSha256": "583ce7a2125a0384511ed572bd613f0f961b693b842edb75f3df394b619c9caa"
+        },
+        {
+          "sourceId": "limosa-trainees-act-2013-11-11",
+          "sourceSha256": "e86babb7a22e2430b5ab3124ff0acbcab70667c1572fb610369fc99547966807"
+        },
+        {
+          "sourceId": "programme-act-2006-12-27",
+          "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+        },
+        {
+          "sourceId": "programme-act-2006-12-27-gazette",
+          "sourceSha256": "b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2"
+        },
+        {
+          "sourceId": "programme-act-2006-limosa",
+          "sourceSha256": "d5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378"
+        }
+      ],
+      "assigned": [
+        "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+          "inputSha256": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/evidence",
+              "explanation": "The operative text (e1 to e5) is quoted from programme-act-2006-limosa, a PDF extract with status SUPERSEDED in which the Dutch and French columns are merged line by line. The sentence had to be cut into five fragments over two passages, and the Factory reports all five as PASSAGE_UNVERIFIED. The official Gazette text is archived and verified (programme-act-2006-12-27-gazette, passage p-eb69082d36445aea0e4ce2b4) and holds the whole second paragraph of art. 139 in one sentence. The Dutch wording is the same, so the claim stands, but the quoted source is no longer the right one.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "proposedCorrection": "Replace e1 to e5 by one quotation of the full second paragraph from p-eb69082d36445aea0e4ce2b4, and correct the limitation that describes the source.",
+              "rootCause": "EXTRACTION"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "The record gives an end date but no start date for a historical duty. Art. 167 puts the chapter into force on 1 April 2007. Art. 165 gives six months from that date for activities under arts. 139 and 153 that had already begun. Without the start, the title \"until 30 June 2013\" suggests a duty from the 2006 Act onwards.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e6"
+              ],
+              "proposedCorrection": "Add the period 1 April 2007 to 30 June 2013 and the transitional rule, with quotations from arts. 165 and 167 of the Gazette text.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Art. 138 (2006 text) lets the King exclude categories of posted trainees and their institutions. The report to the King of the royal decree of 20 March 2007 describes an art. 3 that excluded trainees doing a compulsory traineeship or vocational training in Belgium as part of their studies. The archived decree has a later art. 3 on another subject, so the original wording and its period cannot be confirmed. The record presents the duty as applying to every posted trainee.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ],
+              "missingSource": "Royal decree of 20 March 2007, art. 3, original Gazette text and its amendments up to 30 June 2013",
+              "proposedCorrection": "Add the power to exclude and the reported exclusion. Keep its wording and period UNKNOWN until the original art. 3 is archived.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f4",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Art. 139, third paragraph allowed the trainee or institution to send the declaration by fax or letter when electronic filing was impossible. The record states only the electronic route.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4"
+              ],
+              "proposedCorrection": "Add the fallback with a quotation.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f5",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/timing/1",
+              "explanation": "The repeal is confirmed directly. Art. 4, 1\u00b0 of the Act of 11 November 2013 repeals the second paragraph of art. 139 and art. 13 gives the Act effect from 1 July 2013. The Act was published on 27 November 2013, so the repeal was retroactive. The archived Act (limosa-trainees-act-2013-11-11) is stronger evidence than the footnote in e6.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e6"
+              ],
+              "proposedCorrection": "Cite arts. 4 and 13 of the Act."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cc5b7f2bbc1587a0ff64fce2",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Merged Dutch and French columns"
+            },
+            {
+              "passageId": "p-156fcbfeca561e666804f27b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Merged Dutch and French columns"
+            },
+            {
+              "passageId": "p-13348c4dcb72b2d88eddd8dc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-695ddfc6d721a155eae0ea4c",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "End of the sixth paragraph"
+            },
+            {
+              "passageId": "p-aeeef0ced697c0a0d1007aa8",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Consolidated art. 139"
+            },
+            {
+              "passageId": "p-fbb20b225562a202705bfb59",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Consolidated art. 138"
+            },
+            {
+              "passageId": "p-551e07b5f5dfff13ca796013",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 140"
+            },
+            {
+              "passageId": "p-eb69082d36445aea0e4ce2b4",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Gazette art. 139: full second paragraph"
+            },
+            {
+              "passageId": "p-b2a0d728185997bdc4c7849b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Gazette art. 137: definitions"
+            },
+            {
+              "passageId": "p-f22e114e9d0406cf288d5889",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Gazette art. 138: scope and exclusions"
+            },
+            {
+              "passageId": "p-077993a5c057b8f6ea7d10a9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Gazette art. 165: transition"
+            },
+            {
+              "passageId": "p-e4ead5edf3c99c17471ce635",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Gazette art. 167: 1 April 2007"
+            },
+            {
+              "passageId": "p-d5daa6f2190e0069043f05e0",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Act of 11 November 2013, art. 4"
+            },
+            {
+              "passageId": "p-bbd8cffdf2a533225d752d53",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Act of 11 November 2013, art. 13"
+            },
+            {
+              "passageId": "p-92e2747bcaa214842902fd28",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Royal decree of 20 March 2007, current art. 3"
+            },
+            {
+              "passageId": "p-e8d59d5776f7ae5a0ed74da0",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Royal decree of 20 March 2007, report to the King"
+            }
+          ],
+          "unreadSources": [
+            "Royal decree of 20 March 2007, art. 3, original Gazette text and its amendments up to 30 June 2013"
+          ],
+          "notes": "No earlier review was read. The request for this review pointed to the Gazette passage p-eb69082d36445aea0e4ce2b4 and asked whether the quoted source is still the right one; the answer was reached from the archived texts."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 2f684b24de0951046b3a2df305a735d1e9e28ff9",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.3
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 2f684b24de0951046b3a2df305a735d1e9e28ff9",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.8
+        }
+      ],
+      "notes": "Additional independent initial review for issue #279. Research review only, not legal advice."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+        "propositionDigest": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "limosa-royal-decree-2007-03-20": "583ce7a2125a0384511ed572bd613f0f961b693b842edb75f3df394b619c9caa",
+          "limosa-trainees-act-2013-11-11": "e86babb7a22e2430b5ab3124ff0acbcab70667c1572fb610369fc99547966807",
+          "programme-act-2006-12-27": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+          "programme-act-2006-12-27-gazette": "b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2",
+          "programme-act-2006-limosa": "d5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-23",
+        "reviewerSession": "opus-20261223-rv279b",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b5bb1e67811360da32434e2b-INITIAL_REVIEW-opus-20261223-rv279b.json",
+        "resultSha256": "9c644319a5cfc96734aa76c314020d5884b1b376a35ac6c4416db0241a3b4efa",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The duty and its repeal are correct; the start date and the possible exclusions are missing.",
+            "reviewedScope": "Assigned articles, definitions, neighbouring provisions and implementing texts listed in the linked review",
+            "evidenceRefs": [
+              "p-cc5b7f2bbc1587a0ff64fce2",
+              "p-156fcbfeca561e666804f27b",
+              "p-aeeef0ced697c0a0d1007aa8",
+              "p-eb69082d36445aea0e4ce2b4",
+              "p-077993a5c057b8f6ea7d10a9",
+              "p-e4ead5edf3c99c17471ce635",
+              "p-d5daa6f2190e0069043f05e0",
+              "p-bbd8cffdf2a533225d752d53"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The original art. 3 of the royal decree of 20 March 2007 is not archived.",
+            "reviewedScope": "Assigned articles, definitions, neighbouring provisions and implementing texts listed in the linked review",
+            "evidenceRefs": [
+              "p-cc5b7f2bbc1587a0ff64fce2",
+              "p-156fcbfeca561e666804f27b",
+              "p-aeeef0ced697c0a0d1007aa8",
+              "p-eb69082d36445aea0e4ce2b4",
+              "p-077993a5c057b8f6ea7d10a9",
+              "p-e4ead5edf3c99c17471ce635",
+              "p-d5daa6f2190e0069043f05e0",
+              "p-bbd8cffdf2a533225d752d53"
+            ],
+            "missingSources": [
+              "Royal decree of 20 March 2007, art. 3, original Gazette text and its amendments up to 30 June 2013"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The operative text is quoted from an unverified, superseded extract although the verified Gazette text is archived.",
+            "reviewedScope": "Assigned articles, definitions, neighbouring provisions and implementing texts listed in the linked review",
+            "evidenceRefs": [
+              "p-cc5b7f2bbc1587a0ff64fce2",
+              "p-156fcbfeca561e666804f27b",
+              "p-aeeef0ced697c0a0d1007aa8",
+              "p-eb69082d36445aea0e4ce2b4",
+              "p-077993a5c057b8f6ea7d10a9",
+              "p-e4ead5edf3c99c17471ce635",
+              "p-d5daa6f2190e0069043f05e0",
+              "p-bbd8cffdf2a533225d752d53"
+            ],
+            "missingSources": []
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One declaration duty with its repeal.",
+            "reviewedScope": "Assigned articles, definitions, neighbouring provisions and implementing texts listed in the linked review",
+            "evidenceRefs": [
+              "p-cc5b7f2bbc1587a0ff64fce2",
+              "p-156fcbfeca561e666804f27b",
+              "p-aeeef0ced697c0a0d1007aa8",
+              "p-eb69082d36445aea0e4ce2b4",
+              "p-077993a5c057b8f6ea7d10a9",
+              "p-e4ead5edf3c99c17471ce635",
+              "p-d5daa6f2190e0069043f05e0",
+              "p-bbd8cffdf2a533225d752d53"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The start date, exclusions and fallback are missing.",
+            "reviewedScope": "Assigned articles, definitions, neighbouring provisions and implementing texts listed in the linked review",
+            "evidenceRefs": [
+              "p-cc5b7f2bbc1587a0ff64fce2",
+              "p-156fcbfeca561e666804f27b",
+              "p-aeeef0ced697c0a0d1007aa8",
+              "p-eb69082d36445aea0e4ce2b4",
+              "p-077993a5c057b8f6ea7d10a9",
+              "p-e4ead5edf3c99c17471ce635",
+              "p-d5daa6f2190e0069043f05e0",
+              "p-bbd8cffdf2a533225d752d53"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "REPEALED",
+            "rationale": "Repealed by art. 4, 1\u00b0 of the Act of 11 November 2013 with effect from 1 July 2013.",
+            "reviewedScope": "Assigned articles, definitions, neighbouring provisions and implementing texts listed in the linked review",
+            "evidenceRefs": [
+              "p-d5daa6f2190e0069043f05e0",
+              "p-bbd8cffdf2a533225d752d53"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "NOT_APPLICABLE",
+            "rationale": "The duty no longer applies to any traineeship on the assessment date.",
+            "reviewedScope": "Assigned articles, definitions, neighbouring provisions and implementing texts listed in the linked review",
+            "evidenceRefs": [
+              "p-d5daa6f2190e0069043f05e0",
+              "p-bbd8cffdf2a533225d752d53"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Posted trainee or the trainee's institution",
+              "jurisdiction": "BE",
+              "facts": [
+                "The traineeship starts after 30 June 2013"
+              ]
+            }
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Records on the same passages were seen in the context list, but the corpus was not searched for duplicates.",
+            "reviewedScope": "Assigned articles, definitions, neighbouring provisions and implementing texts listed in the linked review",
+            "evidenceRefs": [
+              "p-cc5b7f2bbc1587a0ff64fce2",
+              "p-156fcbfeca561e666804f27b",
+              "p-aeeef0ced697c0a0d1007aa8",
+              "p-eb69082d36445aea0e4ce2b4",
+              "p-077993a5c057b8f6ea7d10a9",
+              "p-e4ead5edf3c99c17471ce635",
+              "p-d5daa6f2190e0069043f05e0",
+              "p-bbd8cffdf2a533225d752d53"
+            ],
+            "missingSources": [
+              "Corpus-wide duplicate check"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Repealed duty of posted trainees and their institutions; history only.",
+            "reviewedScope": "Assigned articles, definitions, neighbouring provisions and implementing texts listed in the linked review",
+            "evidenceRefs": [
+              "p-cc5b7f2bbc1587a0ff64fce2",
+              "p-156fcbfeca561e666804f27b",
+              "p-aeeef0ced697c0a0d1007aa8",
+              "p-eb69082d36445aea0e4ce2b4",
+              "p-077993a5c057b8f6ea7d10a9",
+              "p-e4ead5edf3c99c17471ce635",
+              "p-d5daa6f2190e0069043f05e0",
+              "p-bbd8cffdf2a533225d752d53"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "EXTRACTION_ERROR"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INCORRECT_TIMING"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f4",
+            "subcode": "MISSING_EXCEPTION"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "2f684b24de0951046b3a2df305a735d1e9e28ff9",
+  "createdAt": "2026-12-23T20:37:25Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-6"
+  }
+}
