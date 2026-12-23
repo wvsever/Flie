@@ -1,0 +1,43 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T08:24:01Z",
+  "executorCommit": "64b0aec77e537b4d1c921ad66206a0025fe27adc",
+  "requestCommit": "01f4d979112034449248298b97acaab034c37e32",
+  "resourceUsage": {
+   "processCpuNanoseconds": 33638403,
+   "processPeakRssBytes": 49045504,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 33638093,
+   "waitedChildCpuNanoseconds": 597963000,
+   "waitedChildPeakRssBytes": 49045504
+  },
+  "runAttempt": "1",
+  "runId": "51285721068",
+  "startedAt": "2026-12-23T08:24:00Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.nextPrepared",
+ "requestId": "fr-be8ea4a0-c628-421d-8799-4571d66a61fd",
+ "requestSha256": "11a4fda2de9b47aaa8d18cef42bd96a5b0846bab7f69a4862da2385100f75a56",
+ "result": {
+  "claim": null,
+  "fallback": {
+   "operation": "queue.build",
+   "parameters": {
+    "includeRejected": true,
+    "maxSize": 10,
+    "prepareFirst": true,
+    "scope": "all",
+    "size": 10
+   }
+  },
+  "leaseUsable": false,
+  "poolRefillSuggested": true,
+  "poolStatus": "POOL_EMPTY"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-rev-a",
+ "status": "OK"
+}
