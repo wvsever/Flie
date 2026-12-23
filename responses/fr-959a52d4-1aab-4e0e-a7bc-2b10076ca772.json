@@ -1,0 +1,52 @@
+{
+ "errors": [
+  {
+   "code": "RESULT_EVIDENCE_BINDING_INVALID",
+   "message": "asserted result bindings are not current"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-23T09:06:22Z",
+  "executorCommit": "034064f1983847db7ece09c2888ff615f4d4fe6f",
+  "requestCommit": "92ca214e10444bc53f809f419eaa3827fb65483c",
+  "resourceUsage": {
+   "processCpuNanoseconds": 724543809,
+   "processPeakRssBytes": 449179648,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 724544068,
+   "waitedChildCpuNanoseconds": 53623000,
+   "waitedChildPeakRssBytes": 449179648
+  },
+  "runAttempt": "1",
+  "runId": "51293415550",
+  "startedAt": "2026-12-23T09:06:21Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "submit.result",
+ "requestId": "fr-959a52d4-1aab-4e0e-a7bc-2b10076ca772",
+ "requestSha256": "3b54f1fafa98f111af1f6d6eca08a306b377d80e92f24ca1310860266aa12bd7",
+ "result": {
+  "blockers": [
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "passageId": "p-883643dd6a8a7fb2e7bd4929",
+    "propositionId": "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+    "sourceId": "flemish-energy-decree-2009"
+   },
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "passageId": "p-937640800d04b535c6073c73",
+    "propositionId": "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+    "sourceId": "flemish-energy-decree-2009"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-rev-b",
+ "status": "STALE"
+}
