@@ -1,0 +1,1227 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-5deeb4a7-43fc-4b8b-b8cf-e30246ddb8dc",
+  "sessionId": "claude-20261223-b39-im3",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1008,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-8d99d9d234fbc3a43ac05c69",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b39-im3"
+      },
+      "baseCommit": "7cac414a7964fe771090e44916011dde576410bb",
+      "startedAt": "2026-12-23T17:04:30Z",
+      "completedAt": "2026-12-23T17:14:06Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-construction-products-regulation-2024-3110",
+          "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+        },
+        {
+          "sourceId": "eu-machinery-directive-2006-42",
+          "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+        },
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        {
+          "sourceId": "eu-regulation-2017-1151",
+          "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        }
+      ],
+      "assigned": [
+        "lk-17bd01f4-20bc-4d93-b1f4-82cfb2bb1f67",
+        "lk-727c97a5-36e0-40e1-921a-10185950f5ec",
+        "lk-8e5c4d2a-b671-4af0-9c12-134aa490e101",
+        "lk-9db02e7c-0c9d-4ad2-91b5-ade8b4e1000f",
+        "lk-f8e23c19-a6c2-48f1-9bd3-d1e7a3b20009"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-17bd01f4-20bc-4d93-b1f4-82cfb2bb1f67",
+          "inputSha256": "b9af0d217b556414e66f14ae3be968d0ce0acb2e6b4c3bd9aec64785de091cab",
+          "outputSha256": "1fe721b095c37af3ba85d359e09f9922527c913e6dc7279590ab7bf6812fcc29",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The record treats 9 January 2036 as an issue date: only products based on ETAs issued after that date would be barred. The Dutch word order allows that reading, but it leaves the sentence almost without effect, because the underlying EADs are valid only until 9 January 2031. Recital (109) says the rule must clarify how long products placed on the market on the basis of such ETAs may be made available, which points to 2036 as the end date for placing products on the market on legacy ETAs. The record presents one reading, with no warning, on a date that decides whether a product may be sold.",
+              "proposedCorrection": "State both readings, cite recital (109), mark the point unresolved until other language versions of Article 95(4) are checked, and do not derive a rule from the issue-date reading.",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Confirmed: the archived Dutch text allows the issue-date reading, and recital (109) points to an end date. Both readings are stated, the point is marked UNRESOLVED and the record derives no rule from either. Other language versions are not archived.",
+              "resolutionEvidence": [
+                "e1",
+                "e5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The second sentence binds whoever places the product on the market, which includes an importer; a technical assessment body does not place products on the market.",
+              "proposedCorrection": "Name the person placing the product on the market (manufacturer or importer).",
+              "rootCause": "OTHER",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed: the bar concerns placing on the market, which a technical assessment body does not do. The actor is now the manufacturer or importer, with the definition of placing on the market and Article 24(1) for importers.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The reference to replacement under Article 95(5) is correct but Article 95(5) is not quoted.",
+              "proposedCorrection": "Add a quote from Article 95(5).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Article 95(5) is quoted in full and stated as an exception that ends the use of the EAD earlier.",
+              "resolutionEvidence": [
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d280928a2a8c580ab0ff56da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fc15bd1e9519519555fa95ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-debbcf01fb15645f3f0a356c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cce3db6dd149c3db220fa211",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Other official language versions of Article 95(4) of Regulation (EU) 2024/3110: not archived; the position of the date 9 January 2036 was read in Dutch only.",
+            "Published lists of European assessment document references under Regulation (EU) No 305/2011: not read."
+          ]
+        },
+        {
+          "propositionId": "lk-727c97a5-36e0-40e1-921a-10185950f5ec",
+          "inputSha256": "bdc7b043e5d005dce8a527f25ecf933b12e89c13da92e5feac9e89f87d0a98e3",
+          "outputSha256": "1b9044815e42ae6a13e7bf0a9c8512e59204f91bf392fc01b50410ce0f2abf6e",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The quotation is exact, but the provision it refers to no longer exists in the archived version (consolidation of 13 August 2026). Annex XI is marked as text of amendment M5, Regulation (EU) 2023/443; its point 2 is a single paragraph without subpoints, so there is no point 2.3.3. Annex XI now applies point 6.8 of UN Regulation No 154, and its point 3.2 places the OBD limit values in table 4A of point 6.8.2 of that Regulation. The record sends the user to Annex XI point 2.3.3 for the definitive limits without saying that this reference finds nothing in the current text.",
+              "proposedCorrection": "Keep the quotation. State that the explanatory note still names Annex XI point 2.3.3, that this point is absent from Annex XI as amended by Regulation (EU) 2023/443, and that current Annex XI points to UN Regulation No 154 (point 6.8; table 4A of point 6.8.2). Quote p-6192dfe80d87899647d750d8 and p-acc1197a59fabf9ac5d9600a. Leave open which limits apply to approvals granted under the earlier Annex XI until that version is read.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed: in the archived consolidation Annex XI is M5 text (Regulation (EU) 2023/443) and its point 2 has no subpoints. The quotation is kept, the record says that the reference finds nothing in the current text, and it states what Annex XI now applies. Table 4A is stated only for the deficiency provisions, because point 3.2 is limited to them. The limits for approvals under the earlier Annex XI stay UNKNOWN as a limitation.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-996a23a89e00c37f411096f2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6192dfe80d87899647d750d8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4d016f486689a8bbd6c8f7e8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-acc1197a59fabf9ac5d9600a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd691e957b30648241956734",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9d81a102e5e0534b926929ea",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex XI to Regulation (EU) 2017/1151 as it stood before Regulation (EU) 2023/443 (old point 2.3.3): not archived.",
+            "UN Regulation No 154, point 6.8.2, table 4A: not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-8e5c4d2a-b671-4af0-9c12-134aa490e101",
+          "inputSha256": "23ff74a9d9d172f95b2fbf3a6c68d0c4b9633f0c914a8d97139f5f907bfa03ef",
+          "outputSha256": "c8ac4bf5dc1f5f3e4c56b2f617295c71e0488c4625617f84de4342a4c2bcb163",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "Point 11 has two elements: two separate fuel storage systems, and a design that runs primarily on only one fuel at a time. The action keeps only the first. That matters because point 10 of the same article treats a gas vehicle with a petrol tank of at most 15 litres, for emergencies or starting only, as a monofuel gas vehicle. Following the action, a user could class that vehicle as bifuel because it has two storage systems.",
+              "proposedCorrection": "Add \"designed to run primarily on only one fuel at a time\" to the bifuel part, and name the point 10 monofuel gas vehicle (petrol tank of at most 15 litres for emergencies or starting only) as not bifuel, with a quotation of point 10.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed. The action now has both elements of point 11, and an exception and a quantity give the monofuel gas vehicle of point 10 with its limit of 15 litres.",
+              "resolutionEvidence": [
+                "e1",
+                "e3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "Both quotations leave out the defined terms \"bifuelvoertuig\" and \"flexfuelvoertuig\", which stand directly before them in the same passage.",
+              "proposedCorrection": "Start the quotations at the defined terms.",
+              "rootCause": "EXTRACTION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Both quotations now start at the defined term.",
+              "resolutionEvidence": [
+                "e1",
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-32f1957a2b8bb5fb1b66459d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d3fd9f2432dbfcab35bf7eaf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f8d61ee6c98e226edc5dbc1d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": []
+        },
+        {
+          "propositionId": "lk-9db02e7c-0c9d-4ad2-91b5-ade8b4e1000f",
+          "inputSha256": "23c00b8e8fe9430198cd32fe7a89e8913ba1f26154ac1af8f0668a9aedac6a1e",
+          "outputSha256": "7110d9271048fbba3d9b2ada7c25004ab5dbb97365dfd7665540d088f6300437",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "The sentence straight after the quoted one adds a stricter case: where an operator can reach the danger zone before the risk from the hazardous functions has ceased, the guard must also have a locking device that keeps it closed and locked until that risk has ceased. The record presents interlocking with a stop command as sufficient, which is wrong for machines with run-down time.",
+              "proposedCorrection": "Add the guard-locking rule with evidence from p-05c46cf3ffe33895b5a4a6fe and p-ade0229d07a57ae0aa090f7e, or add a condition that limits this record to cases where the danger zone cannot be reached before the risk has ceased and link a separate record.",
+              "rootCause": "EXTRACTION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed in the sentence that follows the original quotation. The guard locking rule is in the action, with its trigger as a condition and the exact text of both passages. It is kept in this record because it adds to the interlocking duty for the same guard and actor in the same point.",
+              "resolutionEvidence": [
+                "e5",
+                "e6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The quotations name no responsible party. Article 5(1) places the duty on the manufacturer or its authorised representative. A designer who is not the manufacturer within Article 2(i) has no duty of its own.",
+              "proposedCorrection": "Actor: \"Manufacturer or authorised representative\", with Article 5(1)(a) as evidence.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed. The actor is now the manufacturer or authorised representative of Article 5(1), with Article 5(1)(a) quoted.",
+              "resolutionEvidence": [
+                "e4"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+              "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed in general principles 2 and 3 of Annex I. Principle 2 is now a condition and principle 3 an exception, each with the exact text.",
+              "resolutionEvidence": [
+                "e7",
+                "e8"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The archived Regulation (EU) 2023/1230 repeals Directive 2006/42/EC from 20 January 2027 (Article 51(2)) and applies from that date (Article 54). The record only says that the transition must be verified, so the known end date is missing.",
+              "proposedCorrection": "Add timing: \"Directive 2006/42/EC is repealed from 20 January 2027; see Regulation (EU) 2023/1230, Articles 51, 52 and 54\", with that evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed. The repeal and general application date of 20 January 2027 and the transition rule of Article 52(1) are now timing entries with the exact text. The Belgian transposition stays a stated limitation.",
+              "resolutionEvidence": [
+                "e9",
+                "e10",
+                "e11"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-05c46cf3ffe33895b5a4a6fe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ade0229d07a57ae0aa090f7e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ac57ddd7dffb7bcd0f7ed3c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+          ]
+        },
+        {
+          "propositionId": "lk-f8e23c19-a6c2-48f1-9bd3-d1e7a3b20009",
+          "inputSha256": "5204da57290de499ae9551beb20afbf72ed55afe18ec290ba0cced4c7d2df29f",
+          "outputSha256": "c31604e99ab2b224cd5c6fa51a61a786781edd5c3e3e54ab06d6bb5a51b3a8d0",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "Point 1.2.1 has four cumulative requirements. The fourth, that reasonably foreseeable human error during operation must not lead to hazardous situations, stands at the start of the next passage (p-9b34c4e51d6670b2128d3835) and is missing. The record reads as a full list of the fault cases.",
+              "proposedCorrection": "Add the fourth requirement with evidence from p-9b34c4e51d6670b2128d3835.",
+              "rootCause": "EXTRACTION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed at the start of the next passage. The action now lists all four cumulative requirements, including foreseeable human error during operation.",
+              "resolutionEvidence": [
+                "e6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e2"
+              ],
+              "explanation": "The text says \"normale bedrijfsbelasting\" (normal operating load). The record says \"foreseeable operating loads\"; \"foreseeable\" belongs to the omitted human error requirement.",
+              "proposedCorrection": "Write \"withstand normal operating loads and external influences\".",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed: the text says \"normale bedrijfsbelasting\". The action now says normal operating loads.",
+              "resolutionEvidence": [
+                "e2"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EVIDENCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The actor is correct under Article 5(1), but the quotations do not name it.",
+              "proposedCorrection": "Add Article 5(1)(a) as evidence for the actor.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Article 5(1)(a) is quoted as evidence for the actor.",
+              "resolutionEvidence": [
+                "e5"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+              "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed in general principles 2 and 3 of Annex I. Principle 2 is now a condition and principle 3 an exception, each with the exact text.",
+              "resolutionEvidence": [
+                "e7",
+                "e8"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The archived Regulation (EU) 2023/1230 repeals Directive 2006/42/EC from 20 January 2027 (Article 51(2)) and applies from that date (Article 54). The record only says that the transition must be verified, so the known end date is missing.",
+              "proposedCorrection": "Add timing: \"Directive 2006/42/EC is repealed from 20 January 2027; see Regulation (EU) 2023/1230, Articles 51, 52 and 54\", with that evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed. The repeal and general application date of 20 January 2027 and the transition rule of Article 52(1) are now timing entries with the exact text. The Belgian transposition stays a stated limitation.",
+              "resolutionEvidence": [
+                "e9",
+                "e10",
+                "e11"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5da66a28f104979cea5df6aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b34c4e51d6670b2128d3835",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aaf5961641093c7dc6fe1966",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-f7c25b26-e943-447f-a939-9bcd77c648fa",
+          "result": "PASS",
+          "kind": "EVIDENCE"
+        },
+        {
+          "command": "validate.proposition fr-f7c25b26-e943-447f-a939-9bcd77c648fa",
+          "result": "PASS",
+          "kind": "GRAPH"
+        },
+        {
+          "command": "validate.history fr-93627414-3412-4089-9d25-4c167c6ab5e5",
+          "result": "PASS",
+          "kind": "OTHER"
+        }
+      ]
+    },
+    "propositions": {
+      "lk-17bd01f4-20bc-4d93-b1f4-82cfb2bb1f67": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-17bd01f4-20bc-4d93-b1f4-82cfb2bb1f67",
+        "kind": "deadline",
+        "title": "CPR Article 95(4): European assessment documents listed under Regulation (EU) No 305/2011 by 8 January 2026 remain valid until 9 January 2031 unless they lapse earlier; the effect of the date 9 January 2036 for products based on their European technical assessments is unresolved",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4. Europese beoordelingsdocumenten waarvan de referentienummers uiterlijk op 8 januari 2026 in de overeenkomstig artikel 22 van Verordening (EU) nr. 305/2011 bekendgemaakte lijst zijn opgenomen, blijven geldig tot 9 januari 2031, tenzij ze om andere redenen zijn vervallen. Producten worden niet in de handel gebracht op basis van Europese technische beoordelingen die na 9 januari 2036 overeenkomstig die Europese beoordelingsdocumenten zijn afgegeven."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-d280928a2a8c580ab0ff56da",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "“in de handel brengen”: het voor het eerst in de Unie op de markt aanbieden van een product of het voor het eerst op de Uniemarkt aanbieden van een gebruikt product na de de-installatie ervan;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-fc15bd1e9519519555fa95ef",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Importeurs mogen alleen producten in de handel brengen die aan de voorschriften van deze verordening voldoen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5. Wanneer een overeenkomstig artikel 5, lid 8, of artikel 6, lid 1, van deze verordening vastgestelde geharmoniseerde technische specificatie betrekking heeft op hetzelfde product en hetzelfde beoogde gebruik als een Europees beoordelingsdocument waarvan het referentienummer is opgenomen in de overeenkomstig artikel 22 van Verordening (EU) nr. 305/2011 bekendgemaakte lijst, wordt het Europees beoordelingsdocument niet langer gebruikt voor de toepassing van deze verordening en worden producten niet in de handel gebracht op basis van Europese technische beoordelingen die overeenkomstig dat Europees beoordelingsdocument zijn afgegeven."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-debbcf01fb15645f3f0a356c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Omwille van de rechtszekerheid moet worden verduidelijkt hoelang producten die in de handel zijn gebracht op basis van Europese technische beoordelingen die zijn verstrekt overeenkomstig Europese beoordelingsdocumenten uit hoofde van Verordening (EU) nr. 305/2011, op de markt mogen worden aangeboden."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer or importer that places the product on the market (makes it available in the Union for the first time)",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "A European assessment document (EAD) whose reference was in the list published under Article 22 of Regulation (EU) No 305/2011 by 8 January 2026 remains valid until 9 January 2031, unless it has lapsed for other reasons. The second sentence of Article 95(4) also bars placing products on the market on the basis of European technical assessments (ETAs) issued in accordance with those EADs, by reference to the date 9 January 2036. What that date limits is UNRESOLVED (see timing).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The reference number of the EAD was included, by 8 January 2026 at the latest, in the list published in accordance with Article 22 of Regulation (EU) No 305/2011.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Earlier end under Article 95(5): once a harmonised technical specification adopted under Article 5(8) or Article 6(1) covers the same product and the same intended use as a listed EAD, that EAD is no longer used for the Regulation, and products are not placed on the market on the basis of ETAs issued in accordance with it.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The EAD does not remain valid until 9 January 2031 if it has lapsed for other reasons.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "EAD validity: until 9 January 2031, unless it has lapsed for other reasons.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "9 January 2036, reading A (issue date): the bar covers only products based on ETAs issued after 9 January 2036. The Dutch word order allows this reading. It leaves the sentence almost without effect, because the EADs concerned are valid only until 9 January 2031.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "9 January 2036, reading B (end date): after 9 January 2036 no product may be placed on the market on the basis of an ETA issued in accordance with those EADs, whenever the ETA was issued. Recital (109) points this way: it says that it must be made clear how long products placed on the market on the basis of such ETAs may be made available. The recital names no date and is not itself a rule.",
+            "evidenceIds": [
+              "e1",
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "UNRESOLVED: the choice between reading A and reading B of the second sentence of Article 95(4). Only the Dutch text is archived; the other official language versions were not read. Until they are checked, derive no rule from either reading, and in particular do not treat an ETA as usable after 9 January 2036 because it was issued before that date.",
+          "The lists of references published under Regulation (EU) No 305/2011 were not read; whether a given EAD was listed by 8 January 2026 is unverified.",
+          "Draft reading of archived CPR Dutch text as published; package rq-db3a4a62ac3baba2696fa378f5967364. Verify authentic publication, amendments, referenced annexes and role-specific applicability.",
+          "Article 20 scope, Article 95 product-family transition and implementing acts, and Article 96 dates require separate verification. No verified product-specific effective period or executable rule. Empty arrays do not establish absence of conditions or exceptions.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im3): the two readings of the 2036 date, recital (109), Article 95(5) and the person placing the product on the market were added. Not yet independently reviewed."
+        ],
+        "review": null
+      },
+      "lk-727c97a5-36e0-40e1-921a-10185950f5ec": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-727c97a5-36e0-40e1-921a-10185950f5ec",
+        "kind": "definition",
+        "title": "Regulation (EU) 2017/1151, Annex I, explanatory note: OBD standard \"Euro 6-2\" means all Euro 6 OBD requirements with the definitive OBD limit values; the Annex XI point it cites for those values is absent from the current text",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-regulation-2017-1151",
+            "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+            "passageId": "p-996a23a89e00c37f411096f2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "OBD-norm „Euro 6-2” = alle OBD-voorschriften van Euro 6 maar met definitieve OBD-grenswaarden zoals bepaald in punt 2.3.3 van bijlage XI;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-regulation-2017-1151",
+            "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+            "passageId": "p-6192dfe80d87899647d750d8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "▼M5\nBIJLAGE XI\nBoorddiagnosesystemen (obd-systemen) voor motorvoertuigen"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-regulation-2017-1151",
+            "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+            "passageId": "p-4d016f486689a8bbd6c8f7e8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "►M5\nVERORDENING (EU) 2023/443 VAN DE COMMISSIE van 8 februari 2023"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-regulation-2017-1151",
+            "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+            "passageId": "p-6192dfe80d87899647d750d8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2. ALGEMENE EISEN\nVoor deze bijlage gelden de voorschriften voor OBD-systemen in punt 6.8 van VN-Reglement nr. 154.\n3. ADMINISTRATIEVE BEPALINGEN BETREFFENDE GEBREKEN VAN OBD-SYSTEMEN"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-regulation-2017-1151",
+            "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+            "passageId": "p-acc1197a59fabf9ac5d9600a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3.2. De verwijzing naar de „OBD-grenswaarden” in punt 4.2.2 van bijlage C5 bij VN-Reglement nr. 154 wordt gelezen als een verwijzing naar de OBD-grenswaarden in tabel 4A van punt 6.8.2 van VN-Reglement nr. 154."
+          }
+        ],
+        "actor": {
+          "text": "Type-approval classification users.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "OBD standard \"Euro 6-2\" means all Euro 6 OBD requirements with the definitive OBD limit values. The note says that these values are laid down in point 2.3.3 of Annex XI. In the archived consolidation of 13 August 2026 that reference finds nothing: Annex XI, in the text of Regulation (EU) 2023/443, has a point 2 without subpoints, which applies the OBD requirements of point 6.8 of UN Regulation No 154.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "For the provisions on deficiencies of OBD systems, point 3.2 of the current Annex XI reads the \"OBD limit values\" as those in table 4A of point 6.8.2 of UN Regulation No 154.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "UNKNOWN: which numerical limit values apply to a vehicle designated \"Euro 6-2\", in particular one approved under the earlier Annex XI. Missing sources: Annex XI as it stood before Regulation (EU) 2023/443 (old point 2.3.3), and UN Regulation No 154 (point 6.8.2, table 4A). The archived text does not say that table 4A replaces the old point 2.3.3 for this note.",
+          "The OBD norm is not the same as the vehicle emission classification, registration status or regional low-emission-zone eligibility.",
+          "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im3): the outdated reference to Annex XI point 2.3.3 and the current content of Annex XI were added. Not yet independently reviewed."
+        ],
+        "review": null
+      },
+      "lk-8e5c4d2a-b671-4af0-9c12-134aa490e101": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-8e5c4d2a-b671-4af0-9c12-134aa490e101",
+        "kind": "reference",
+        "title": "Regulation (EU) 2017/1151, Article 2(10), (11) and (13): a bifuel vehicle has two separate fuel storage systems and is designed to run primarily on one fuel at a time; a flexfuel vehicle has one storage system and can run on fuel mixtures",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-regulation-2017-1151",
+            "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+            "passageId": "p-32f1957a2b8bb5fb1b66459d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„bifuelvoertuig” : voertuig met twee afzonderlijke brandstofopslagsystemen dat volgens het ontwerp meestal in de eerste plaats op slechts één brandstof tegelijkertijd rijdt;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-regulation-2017-1151",
+            "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+            "passageId": "p-32f1957a2b8bb5fb1b66459d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„flexfuelvoertuig” : voertuig met één brandstofopslagsysteem dat op verschillende mengsels van twee of meer brandstoffen kan rijden;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-regulation-2017-1151",
+            "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+            "passageId": "p-32f1957a2b8bb5fb1b66459d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„monofuelvoertuig op gas” : monofuelvoertuig dat in de eerste plaats op lpg, aardgas/biomethaan of waterstof rijdt, maar dat ook een benzinetank mag hebben voor noodgevallen of alleen voor het starten van de motor, op voorwaarde dat de inhoud van deze tank niet meer dan 15 l bedraagt;"
+          }
+        ],
+        "actor": {
+          "text": "Actor identifying vehicle fuel configuration.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "A bifuel vehicle has two separate fuel storage systems and is designed to run primarily on only one fuel at a time (point 11). A flexfuel vehicle has one fuel storage system and can run on different mixtures of two or more fuels (point 13).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "A monofuel gas vehicle is not a bifuel vehicle merely because it also has a petrol tank. It is a monofuel vehicle that runs primarily on LPG, natural gas/biomethane or hydrogen; it may have a petrol tank for emergencies or for starting only, provided that the tank holds no more than 15 litres (point 10).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Petrol tank of a monofuel gas vehicle: at most 15 litres (15 litres included).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Article 2 points 10, 11 and 13. Definitions for type-approval analysis, not a basis for inferring taxation or Belgian LEZ eligibility.",
+          "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im3): the design element of point 11, the monofuel gas vehicle of point 10 and the defined terms in the quotations were added. Not yet independently reviewed."
+        ],
+        "review": null
+      },
+      "lk-9db02e7c-0c9d-4ad2-91b5-ade8b4e1000f": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-9db02e7c-0c9d-4ad2-91b5-ade8b4e1000f",
+        "kind": "obligation",
+        "title": "Machinery Directive 2006/42 Annex I point 1.4.2.2: interlocking movable guards must block hazardous machine functions until closed and command a stop when opened, and must also lock where the danger zone can be reached before the risk has ceased",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-05c46cf3ffe33895b5a4a6fe",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Beweegbare afschermingen met blokkeervoorziening moeten gecombineerd zijn met een vergrendelinrichting die:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-05c46cf3ffe33895b5a4a6fe",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "voorkomt dat gevaarlijke machinefuncties in werking treden totdat de afscherming gesloten is, en"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-05c46cf3ffe33895b5a4a6fe",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een opdracht tot stopzetting geeft wanneer de afscherming niet meer gesloten is."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een machine in de handel te brengen en/of in bedrijf te stellen:\na)\nzich ervan vergewissen dat deze machine in overeenstemming is met de toepasselijke, in bijlage I vermelde essentiële gezondheids- en veiligheidseisen;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-05c46cf3ffe33895b5a4a6fe",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer het mogelijk is dat een bediener de gevarenzone bereikt voordat het risico dat voortvloeit uit de gevaarlijke machinefuncties is geweken, moeten de beweegbare afschermingen met blokkeervoorziening niet alleen met een vergrendelinrichting, maar ook met een voorziening voor het vergrendelen van de afscherming worden gecombineerd die:\n—\nvoorkomt dat gevaarlijke machinefuncties in werking treden voordat de afscherming gesloten en vergrendeld is, en"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-ade0229d07a57ae0aa090f7e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de afscherming gesloten en vergrendeld houdt totdat het risico van verwonding door de gevaarlijke machinefuncties is geweken."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-b8f648b0edf8a653a62b4d25",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De verplichtingen die zijn vervat in de essentiële veiligheids- en gezondheidseisen zijn alleen van toepassing indien het gevaar in kwestie bij de betrokken machine aanwezig is wanneer deze op de door de fabrikant of diens gemachtigde bedoelde wijze, dan wel in voorzienbare abnormale omstandigheden wordt gebruikt."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-b8f648b0edf8a653a62b4d25",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Gezien de stand van de techniek is het evenwel mogelijk dat de daarin gestelde doelen niet kunnen worden bereikt. In dat geval moeten die doelstellingen bij het ontwerp en de bouw van de machine zoveel mogelijk worden nagestreefd."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer or authorised representative of the machinery",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Must combine interlocking movable guards with an interlocking device that prevents hazardous machine functions from starting until the guard is closed and gives a stop command whenever the guard is no longer closed. Where an operator can reach the danger zone before the risk from the hazardous machine functions has ceased, the interlocking device alone is not enough: the guard must also be combined with a guard locking device that prevents hazardous machine functions from starting until the guard is closed and locked, and keeps the guard closed and locked until the risk of injury from those functions has ceased.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e6"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The hazard concerned exists for the machinery when it is used as intended by the manufacturer or authorised representative, or in foreseeable abnormal situations (Annex I, general principle 2).",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "The guard locking device is required, in addition to the interlocking device, where an operator can reach the danger zone before the risk from the hazardous machine functions has ceased.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "If the state of the art does not allow the objective to be reached, the machinery must be designed and built to approach it as far as possible (Annex I, general principle 3).",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (Art. 51(2)) and applies in general from that date; some of its articles apply on other dates (Art. 54).",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in conformity with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Art. 52(1)).",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read in the archived Dutch consolidations of Directive 2006/42/EC and Regulation (EU) 2023/1230. Missing source: the Belgian transposition of the Directive is not archived and was not read, so the Belgian rule itself is UNKNOWN. The Directive is addressed to the Member States (Art. 29).",
+          "The archive labels Annex I passages \"Art. 29\" by inheritance; the actual place is Annex I.",
+          "A product-design duty; it is not by itself an employer inspection duty. Research proposition, not validated; empty arrays do not establish absence of other conditions or exceptions. The corresponding requirement of Regulation (EU) 2023/1230 was not compared.",
+          "Other requirements of point 1.4.2.2 are not part of this record: the guard must as far as possible stay attached to the machinery when open and be adjustable only by an intentional action. The requirement on a missing or faulty component is recorded in lk-b9e016c3-a8d1-42b7-9c3e-ace8f13b0009.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im3): the guard locking rule, the addressee under Art. 5(1), the general principles of Annex I and the repeal and transition dates were added. Not yet independently reviewed."
+        ],
+        "review": null
+      },
+      "lk-f8e23c19-a6c2-48f1-9bd3-d1e7a3b20009": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-f8e23c19-a6c2-48f1-9bd3-d1e7a3b20009",
+        "kind": "obligation",
+        "title": "Machinery Directive 2006/42 Annex I point 1.2.1: control systems must be designed and built so that loads, external influences, hardware, software or logic faults and foreseeable human error do not lead to hazardous situations",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-5da66a28f104979cea5df6aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De besturingssystemen moeten zodanig ontworpen en gebouwd zijn dat er geen gevaarlijke situaties ontstaan."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-5da66a28f104979cea5df6aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zij bestand zijn tegen de normale bedrijfsbelasting en tegen invloeden van buitenaf,"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-5da66a28f104979cea5df6aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een storing in de apparatuur of de programmatuur van het besturingssysteem niet tot een gevaarlijke situatie leidt,"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-5da66a28f104979cea5df6aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "fouten in de besturingslogica niet tot een gevaarlijke situatie leiden,"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een machine in de handel te brengen en/of in bedrijf te stellen:\na)\nzich ervan vergewissen dat deze machine in overeenstemming is met de toepasselijke, in bijlage I vermelde essentiële gezondheids- en veiligheidseisen;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-9b34c4e51d6670b2128d3835",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "redelijkerwijs voorzienbare menselijke fouten gedurende de werking niet tot een gevaarlijke situatie leiden."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-b8f648b0edf8a653a62b4d25",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De verplichtingen die zijn vervat in de essentiële veiligheids- en gezondheidseisen zijn alleen van toepassing indien het gevaar in kwestie bij de betrokken machine aanwezig is wanneer deze op de door de fabrikant of diens gemachtigde bedoelde wijze, dan wel in voorzienbare abnormale omstandigheden wordt gebruikt."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-b8f648b0edf8a653a62b4d25",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Gezien de stand van de techniek is het evenwel mogelijk dat de daarin gestelde doelen niet kunnen worden bereikt. In dat geval moeten die doelstellingen bij het ontwerp en de bouw van de machine zoveel mogelijk worden nagestreefd."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer or authorised representative of the machinery",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Must design and build control systems so that no hazardous situations arise. In particular, they must be designed and built so that all four of the following are met: (a) they withstand normal operating loads and external influences; (b) a fault in the hardware or software of the control system does not lead to a hazardous situation; (c) errors in the control system logic do not lead to hazardous situations; (d) reasonably foreseeable human error during operation does not lead to a hazardous situation.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e6"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The hazard concerned exists for the machinery when it is used as intended by the manufacturer or authorised representative, or in foreseeable abnormal situations (Annex I, general principle 2).",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "If the state of the art does not allow the objective to be reached, the machinery must be designed and built to approach it as far as possible (Annex I, general principle 3).",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (Art. 51(2)) and applies in general from that date; some of its articles apply on other dates (Art. 54).",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in conformity with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Art. 52(1)).",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read in the archived Dutch consolidations of Directive 2006/42/EC and Regulation (EU) 2023/1230. Missing source: the Belgian transposition of the Directive is not archived and was not read, so the Belgian rule itself is UNKNOWN. The Directive is addressed to the Member States (Art. 29).",
+          "The archive labels Annex I passages \"Art. 29\" by inheritance; the actual place is Annex I.",
+          "A product-design duty; it is not by itself an employer inspection duty. Research proposition, not validated; empty arrays do not establish absence of other conditions or exceptions. The corresponding requirement of Regulation (EU) 2023/1230 was not compared.",
+          "Point 1.2.1 continues with points that need particular attention (such as unexpected start-up and stopping that must not be prevented); they are not part of this record. The rule for wireless control is recorded in lk-527d8a1b-a39d-4c72-9b56-8e21d4f9a017.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im3): the human error requirement, the addressee under Art. 5(1), the general principles of Annex I and the repeal and transition dates were added, and \"normal operating loads\" was corrected. Not yet independently reviewed."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "7cac414a7964fe771090e44916011dde576410bb",
+  "createdAt": "2026-12-23T17:14:08Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
