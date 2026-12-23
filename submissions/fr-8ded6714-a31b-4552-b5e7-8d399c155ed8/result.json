@@ -1,0 +1,660 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-960f979d14a2ac3be5fd1cff",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-rv1"
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "startedAt": "2026-12-23T11:00:16Z",
+  "completedAt": "2026-12-23T11:06:24Z",
+  "assigned": [
+    "lk-a81f3b7c-c7b1-48d3-9a2e-b7c1d9a30002",
+    "lk-b39d6ac1-c48a-49e1-8d72-b7c1a6e20000",
+    "lk-b648dc52-a39d-4c72-9b56-8e21d4f9a006",
+    "lk-b813ec4a-0c9d-4ad2-91b5-ade8b4e10005",
+    "lk-be40d1f6-a72c-4bd9-8e61-dc39a7b20001",
+    "lk-c1a8e7d2-a72c-4bd9-8e61-dc39a7b20002",
+    "lk-c48b09ae-e25a-4b13-8c40-8df9b31c0003",
+    "lk-e24a71c8-c48a-49e1-8d72-b7c1a6e20001",
+    "lk-e4b7a9d1-e8d2-4c71-9a3b-f1e7a9c20004",
+    "lk-e6a71d02-e25a-4b13-8c40-8df9b31c0006"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a81f3b7c-c7b1-48d3-9a2e-b7c1d9a30002",
+      "inputSha256": "5ee8b1ca41021ac9499cdd2fec8f144f57f26fa178bf39d8472484f381f211e5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Article 11 names no actor. It makes listed chapters of Regulation (EU) 2023/988 applicable to products. 'Operator of product with digital elements' is not a CRA term (the CRA defines 'marktdeelnemer', Article 3(12)) and reads as the person using the product, for example a construction company running a connected device, who then appears to carry the duty.",
+          "proposedCorrection": "Use the products as the subject ('Products with digital elements, for aspects and risks not covered by the CRA'), and leave the duty holders to Regulation (EU) 2023/988.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "'The specified provisions' are not specified. The quotation lists Chapter III (its part 1), Chapters V and VII, and Chapters IX, X and XI.",
+          "proposedCorrection": "Name the chapters in the action.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: this provision applies from 11 December 2027 (Article 71(2)), not yet on 23 December 2026.",
+          "proposedCorrection": "State the application date and the relevant Article 69 transition with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3127a5830a523b22f2b56ef4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8c6a2a7b7f4ca0d2a5813e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established.",
+        "Regulation (EU) 2023/988 (general product safety): not found in legal-sources by file name and not read; the content of the listed chapters and the Article 3(27) definition are unknown here."
+      ]
+    },
+    {
+      "propositionId": "lk-b39d6ac1-c48a-49e1-8d72-b7c1a6e20000",
+      "inputSha256": "4c6345fe7b6a2788e2a1853f24bee33de40abc65c07c2c62e72b28d73efc362e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The quoted Annex I text speaks of the products, not of an actor. The manufacturer follows from Article 13(1), which is neither quoted nor cited.",
+          "proposedCorrection": "Add Article 13(1) as evidence for the manufacturer.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: this provision applies from 11 December 2027 (Article 71(2)), not yet on 23 December 2026.",
+          "proposedCorrection": "State the application date and the relevant Article 69 transition with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "'Exploitable vulnerability' is defined in Article 3(41) (effectively usable by an adversary under practical operational conditions). Quoting it would prevent a reading that covers every known vulnerability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+      ],
+      "notes": "Negative scenario: a known weakness that cannot be used under practical operational conditions is not an exploitable vulnerability under Article 3(41).",
+      "attestation": {
+        "propositionSha256": "4c6345fe7b6a2788e2a1853f24bee33de40abc65c07c2c62e72b28d73efc362e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b648dc52-a39d-4c72-9b56-8e21d4f9a006",
+      "inputSha256": "a86ac44cf739d40ef746259e16404086ada93a7ab3dc47f55ae62115a3a31892",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The actor field names the products, although the action is a duty to design, develop and produce. Article 13(1) puts that duty on the manufacturer when placing the product on the market.",
+          "proposedCorrection": "Name the manufacturer and cite Article 13(1).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: this provision applies from 11 December 2027 (Article 71(2)), not yet on 23 December 2026.",
+          "proposedCorrection": "State the application date and the relevant Article 69 transition with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+      ],
+      "notes": "Negative scenario: identical spare parts under Article 2(6) fall outside the Regulation and so outside this requirement.",
+      "attestation": {
+        "propositionSha256": "a86ac44cf739d40ef746259e16404086ada93a7ab3dc47f55ae62115a3a31892",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b813ec4a-0c9d-4ad2-91b5-ade8b4e10005",
+      "inputSha256": "00bbe1af0d52f103a62012a39a078abb75866a21589518ac952c33e7a7a4de1a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "In Annex I, Part II, point 8, the words 'tenzij anders overeengekomen ... op maat' stand between 'onverwijld en' and 'kosteloos'. They qualify only 'free of charge'. The record presents a 'different arrangement' as an exception to the whole duty, so an agreement would also seem able to set aside distribution without delay and the user advice. The quotations are cut around the clause, which hides its position.",
+          "proposedCorrection": "Quote the point as one continuous passage and write: 'Free of charge, unless a manufacturer and a business user agree otherwise for a bespoke product; the duties to distribute without delay and to add advice are not affected.'",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: this provision applies from 11 December 2027 (Article 71(2)), not yet on 23 December 2026.",
+          "proposedCorrection": "State the application date and the relevant Article 69 transition with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932661a36c657c87d0cd444c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53a46caedf7d5db92c1c4d9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+      ]
+    },
+    {
+      "propositionId": "lk-be40d1f6-a72c-4bd9-8e61-dc39a7b20001",
+      "inputSha256": "22386b182a3bf0d8c591c2074002cdd37685514cafceeed3f997bd3445745115",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Article 64(10)(b) excludes administrative fines for infringements by open-source software stewards. The limitation mentions 'Article 64 exceptions' without naming this one, although it applies to this ceiling.",
+          "proposedCorrection": "Add Article 64(10)(b) as an exception.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The ceiling concerns the person who supplies the information. The quotation does not name an enforcement authority; Article 64(8) also allows national courts to impose the fines.",
+          "proposedCorrection": "Name the supplier of the information as the person liable to the fine.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: this provision applies from 11 December 2027 (Article 71(2)), not yet on 23 December 2026.",
+          "proposedCorrection": "State the application date and the relevant Article 69 transition with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18ce444508f3fcf450a9c098",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2ca313764f4aa2fcbf35864",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25173600543e4876112cfcfc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established.",
+        "Belgian rules on CRA penalties under Article 64(1): not examined."
+      ],
+      "notes": "The amounts, the 1 % rate, the turnover basis and the higher-of rule match Article 64(4). Negative scenario: information volunteered without a request is not covered by paragraph 4.",
+      "attestation": {
+        "propositionSha256": "22386b182a3bf0d8c591c2074002cdd37685514cafceeed3f997bd3445745115",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c1a8e7d2-a72c-4bd9-8e61-dc39a7b20002",
+      "inputSha256": "50962a3c617575c67f549b8adc811db4cdb3a955079e138aaa62642734f9ba15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The quotation contains only point (a). The operative words, that by way of derogation from paragraphs 2 to 9 the administrative fines do not apply (opening words of Article 64(10), as corrected by C1), are not quoted. They stand in the archived text and support the claim.",
+          "proposedCorrection": "Quote the opening words of Article 64(10).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Two dates matter and neither is stated: the Article 14 deadlines apply from 11 September 2026, while Article 64 falls under the general date of 11 December 2027 (Article 71(2)).",
+          "proposedCorrection": "State both dates with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2ca313764f4aa2fcbf35864",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25173600543e4876112cfcfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f6b8f2c9684b025505a16cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established.",
+        "Recommendation 2003/361/EC (micro and small enterprise thresholds, Article 3(19)): not read."
+      ],
+      "notes": "Negative scenario: a small manufacturer that misses the 72-hour notification in Article 14(2)(b) or 14(4)(b) is not covered; the exception concerns only the early-warning deadline.",
+      "attestation": {
+        "propositionSha256": "50962a3c617575c67f549b8adc811db4cdb3a955079e138aaa62642734f9ba15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c48b09ae-e25a-4b13-8c40-8df9b31c0003",
+      "inputSha256": "2299b7dfdfb3f66d18a354e75b10a1dcdc96f2cfdd805666c9ab6418f5b85dd1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "The record gives the internal deadlines but not that they already apply. Article 14 applies from 11 September 2026 (Article 71(2), second subparagraph), earlier than the general date of 11 December 2027, and Article 69(3) extends it to in-scope products placed on the market before 11 December 2027. The generic limitation ('Verify ... Article 71 application dates') does not reveal this.",
+          "proposedCorrection": "Add the 11 September 2026 date and the Article 69(3) extension with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The early warning and the notification are due 'zonder onnodige vertraging en in elk geval binnen' 24 and 72 hours. The timing states only the outer limits.",
+          "proposedCorrection": "Write 'without undue delay and in any event within 24 / 72 hours'.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The recipients and channel are missing: the coordinating CSIRT and ENISA at the same time, through the central reporting platform (Article 14(3) and (7)).",
+          "proposedCorrection": "Add recipients and channel with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-033a198a79f41609190697cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b399a48edea1fba954bcc93e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a2c1519d91f97512bc7eb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+      ]
+    },
+    {
+      "propositionId": "lk-e24a71c8-c48a-49e1-8d72-b7c1a6e20001",
+      "inputSha256": "f4df0ef76f57aa37637b57d4d6d09c4f11383dadff55b03dafdef5136fd1eb19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The quoted Annex I text speaks of the products, not of an actor. The manufacturer follows from Article 13(1), which is neither quoted nor cited.",
+          "proposedCorrection": "Add Article 13(1) as evidence for the manufacturer.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: this provision applies from 11 December 2027 (Article 71(2)), not yet on 23 December 2026.",
+          "proposedCorrection": "State the application date and the relevant Article 69 transition with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+      ],
+      "notes": "Negative scenario: for a bespoke product, the manufacturer and the business user may agree on another configuration; a consumer product has no such exception.",
+      "attestation": {
+        "propositionSha256": "f4df0ef76f57aa37637b57d4d6d09c4f11383dadff55b03dafdef5136fd1eb19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e4b7a9d1-e8d2-4c71-9a3b-f1e7a9c20004",
+      "inputSha256": "845497cb9594ce4a61477a436da58afda4d4c9a927c06f641c3e618606dfd9e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "Annex VIII, Part I, point 5 lets an authorised representative fulfil the point 4 obligations on the manufacturer's behalf and responsibility if the mandate specifies them. Article 18(2) excludes some manufacturer duties from any mandate. The record is silent on this.",
+          "proposedCorrection": "Add the point 5 option with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: this provision applies from 11 December 2027 (Article 71(2)), not yet on 23 December 2026.",
+          "proposedCorrection": "State the application date and the relevant Article 69 transition with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b98b2fe1aac4d0455735ac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbf20159e838ab35446832bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2a26d7fb35160f0708091d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+      ],
+      "notes": "Negative scenario: a manufacturer using module B with C, or module H, does not act under this point of module A; the general retention duty in Article 13(13) is separate.",
+      "attestation": {
+        "propositionSha256": "845497cb9594ce4a61477a436da58afda4d4c9a927c06f641c3e618606dfd9e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e6a71d02-e25a-4b13-8c40-8df9b31c0006",
+      "inputSha256": "c84a8b12146436f7bbd2bf512ef3d6f657d0cdaa9ac4bc4175239d662f16cb0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "No date is stated. Article 17 is not in the list of provisions that apply early (Article 71(2) names only Article 14 and Chapter IV), so on the text it applies from 11 December 2027, while mandatory notifications already apply from 11 September 2026. That gap deserves a mention.",
+          "proposedCorrection": "State the application date of Article 17(4) and the earlier date of Article 14.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7cfc5ec1218f93911d33a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd7c1674053b5e699c389d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-163ade5495d7e55935bb6611",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+      ],
+      "notes": "Negative scenario: liability for the vulnerability or incident itself is not removed; only the mere act of notifying adds none.",
+      "attestation": {
+        "propositionSha256": "c84a8b12146436f7bbd2bf512ef3d6f657d0cdaa9ac4bc4175239d662f16cb0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.6
+    }
+  ],
+  "notes": "Blind initial review: no earlier review, finding or result for these ten records was opened."
+}
