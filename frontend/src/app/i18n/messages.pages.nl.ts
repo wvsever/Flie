@@ -2074,7 +2074,7 @@ export const pagesNl: PageMessages = {
   'agents.create': 'Agent maken',
   'agents.key': 'Sleutel van {name}',
   'agents.keyReady':
-    'Kopieer deze sleutel nu en bewaar hem waar je agent zijn geheimen leest. Flie toont hem alleen deze keer.',
+    'Kopieer deze sleutel nu en bewaar hem waar je agent zijn geheimen leest. Flie toont hem alleen deze keer. Hoe je je agent verbindt, staat in docs/agent-connector.md in de repository van Flie (in het Engels).',
   'agents.copy': 'Sleutel kopiëren',
   'agents.keyLost':
     'De agent bestaat, maar zijn sleutel kan niet meer getoond worden. Geef hem een nieuwe sleutel.',

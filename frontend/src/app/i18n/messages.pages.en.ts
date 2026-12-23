@@ -2046,7 +2046,7 @@ export const pagesEn = {
   'agents.create': 'Make agent',
   'agents.key': 'Key of {name}',
   'agents.keyReady':
-    'Copy this key now and store it where your agent reads its secrets. Flie shows it only this once.',
+    'Copy this key now and store it where your agent reads its secrets. Flie shows it only this once. How to connect your agent is in docs/agent-connector.md, in Flie’s repository.',
   'agents.copy': 'Copy key',
   'agents.keyLost': 'The agent exists, but its key can no longer be shown. Give it a new key.',
   'agents.replace': 'New key',
