@@ -1,0 +1,697 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-209c899219fc96b02a949969",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+  "startedAt": "2026-12-23T19:56:27Z",
+  "completedAt": "2026-12-23T20:02:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-amendment-decree-2026-02-06",
+      "sourceSha256": "86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-architect-amendment-decree-2026-07-10",
+      "sourceSha256": "e72f2002172483d6d7ac46c8543ae968b8ce7519dfde9c8768e2da16189bdcb7"
+    },
+    {
+      "sourceId": "flemish-gipod-decree-2014",
+      "sourceSha256": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf"
+    },
+    {
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "sourceSha256": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49"
+    },
+    {
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "sourceSha256": "3277cd857cf944da50042933e6560092c134ce75cfb3f766858ee81d1edfdc92"
+    },
+    {
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    }
+  ],
+  "assigned": [
+    "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+    "lk-0bff45f5-37b0-44f5-9420-81454ef21e62",
+    "lk-157f3d82-019d-4e3e-af49-f944c8683f3c",
+    "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+    "lk-7c49be52-b2ac-41c1-a4ea-802e398bcdc5",
+    "lk-82141ab7-c789-40fe-95bd-a9bcd96db281",
+    "lk-8a055ea1-2ee8-48ae-8c96-f060c69b3ba8",
+    "lk-b953ad9e-298a-4af9-aa90-5ae2df761bb6",
+    "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+    "lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2",
+    "lk-db736c56-3905-4760-ae71-413eda225edd",
+    "lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+      "inputSha256": "a5ced5982d7efca3047de2395c6688315796105b067f36d32d906ccf5c07ef0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-efc534bfca2b33939fbe954b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0887e8391b47c67ebce7d3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b71a12493a95ced571d2f1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a5ced5982d7efca3047de2395c6688315796105b067f36d32d906ccf5c07ef0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns demolition, road works, GIPOD-registered works or site dewatering that a Belgian construction company carries out in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Verified against art. 13.2, first paragraph, in the archived Justel text (header: updates to 26 November 2026) and the Codex Vlaanderen article version 1512654 (from 24 August 2024, no end date); the 2026 amending decrees of 6 February and 10 July 2026 do not touch chapter 13 or art. 1.6. Four requirements, volume thresholds, single-family reading and art. 1.6, second paragraph, derogation are correct. One rule; no other active record states it (predecessor lk-7c49be52 is SPLIT).",
+      "unreadSources": [
+        "flemish-heritage-decree-2013 art. 4.1.1 (archived; cross-reference only, not read)"
+      ]
+    },
+    {
+      "propositionId": "lk-0bff45f5-37b0-44f5-9420-81454ef21e62",
+      "inputSha256": "7aad7e2ed49bccd520ce0dccf46946a29a8a30fba2a4d902a713e5eea0a360e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-efc534bfca2b33939fbe954b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0887e8391b47c67ebce7d3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b71a12493a95ced571d2f1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7aad7e2ed49bccd520ce0dccf46946a29a8a30fba2a4d902a713e5eea0a360e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns demolition, road works, GIPOD-registered works or site dewatering that a Belgian construction company carries out in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Verified against art. 13.2, second paragraph (inserted by BVR 2022-11-25/07, in force 1 January 2023) in Justel and Codex version 1512654; its only condition is the heritage-inventory condition. Art. 1.6 derogation correct. One rule; no active duplicate.",
+      "unreadSources": [
+        "flemish-heritage-decree-2013 art. 4.1.1 (archived; cross-reference only, not read)"
+      ]
+    },
+    {
+      "propositionId": "lk-157f3d82-019d-4e3e-af49-f944c8683f3c",
+      "inputSha256": "17506fb51f835884050e677d7d4586b30508379ec244e3dfbde111aa893fa25d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a3775510372d460760d7d5e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efc534bfca2b33939fbe954b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0887e8391b47c67ebce7d3c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "17506fb51f835884050e677d7d4586b30508379ec244e3dfbde111aa893fa25d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns demolition, road works, GIPOD-registered works or site dewatering that a Belgian construction company carries out in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Verified against art. 13.1 (Codex version 1285501 from 23 February 2017; Justel footnote BVR 2015-11-27/29) and art. 1.6, second paragraph. Correctly leaves open which installations 'fall under the provisions of this decree'. One rule; no active duplicate."
+    },
+    {
+      "propositionId": "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+      "inputSha256": "6e8541b4f2cd78068e2b3a4f37635acf962f9075de01ea32a953d405c981df77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa0ae0fafc468d2499bd6c48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06f83c8ee913496b1538646d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2b0b16fbbbc1179e8356b10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29a04919abea69b89f1778e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce8f9b9236a6225b330dcae6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7ea911ef6c876803c389bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ba41ae5ca58bcb867915458",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-220effd103562ed007ae41cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ecd975e8673189c934d48e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d887c9cd3ff24e849571945",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffbc8ce116323716dfd7c969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9124e3d03ffe1aaa5b927841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f45ac8d16b95d36e5603d47f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-911b23bc18cecff24535c2fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb7df2ba234f5c50c9c3969c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7508b6b71c7fb2c750d6f1c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b319cc7cf0416d53eb20f55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4485e513dc3cafe28391e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45121a5109f35855d9d13502",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6e8541b4f2cd78068e2b3a4f37635acf962f9075de01ea32a953d405c981df77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns demolition, road works, GIPOD-registered works or site dewatering that a Belgian construction company carries out in the Flemish Region.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT record (successors listed in lifecycle). Text checked against GIPOD decree art. 16 (Codex version 1423526 from 10 May 2021, latest) and implementing decree arts. 5 and 9 (version 1305666); quotations accurate. Not blind: the record's own lifecycle reason and limitations report prior review conclusions on it. Retained as history per protocol; no blocking finding."
+    },
+    {
+      "propositionId": "lk-7c49be52-b2ac-41c1-a4ea-802e398bcdc5",
+      "inputSha256": "cf9982d8ba1b6397712f2d87ba6f20f04ddb7a854ca137abf8747deea3152c4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a3775510372d460760d7d5e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efc534bfca2b33939fbe954b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0887e8391b47c67ebce7d3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b71a12493a95ced571d2f1a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "cf9982d8ba1b6397712f2d87ba6f20f04ddb7a854ca137abf8747deea3152c4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns demolition, road works, GIPOD-registered works or site dewatering that a Belgian construction company carries out in the Flemish Region.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT record with successors lk-157f3d82, lk-074fa834 and lk-0bff45f5; quotations of arts. 13.1 and 13.2 accurate. Listed in knownReviewExposure; attested non-blind. Retained as history per protocol."
+    },
+    {
+      "propositionId": "lk-82141ab7-c789-40fe-95bd-a9bcd96db281",
+      "inputSha256": "bf2bd8a0daa1c530c19a81519d8a7739f69b190e198e25575e7a317c8f1ffa34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4b5c293552bad510c250e43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdcc323c1d8e63d83885564",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-028d9b04174da38322faa5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9fd63c04d80dd7c2e7af45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6ec4fb0300b26c5ccc4b00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-012c9649bf4573273f082f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5566286e9ed06aec86bcb6e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e457991cce9dea11f8d2e0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "bf2bd8a0daa1c530c19a81519d8a7739f69b190e198e25575e7a317c8f1ffa34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns demolition, road works, GIPOD-registered works or site dewatering that a Belgian construction company carries out in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Verified against art. 8, third sentence, of the decree of 16 May 2008 (Codex version 1108482 from 5 April 2009, no end date; document note: in force 5 April 2009). No repeal or later version archived; the Flemish traffic regulation (BVR 19 July 2024, start 1 June 2027) does not repeal it. One rule; no active duplicate (predecessor lk-141dd9e1 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-8a055ea1-2ee8-48ae-8c96-f060c69b3ba8",
+      "inputSha256": "437b73b12ae86c731b076bb2766dd94afb6e0392ed37fc6081e86dccbfa28713",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2049b53d8cd3f5477dfc1d31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05e9afb5583136f27dcc912b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-550ecbbf195299025ac43477",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "437b73b12ae86c731b076bb2766dd94afb6e0392ed37fc6081e86dccbfa28713",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns demolition, road works, GIPOD-registered works or site dewatering that a Belgian construction company carries out in the Flemish Region.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT record (successors lk-df114c37, lk-e267535d). Quotations match annex 2 version 1534814 (from 1 December 2025); a later annex 2 version 1552757 from 3 November 2026 exists, which the successors address. Not blind: lifecycle reason and limitations report prior review conclusions."
+    },
+    {
+      "propositionId": "lk-b953ad9e-298a-4af9-aa90-5ae2df761bb6",
+      "inputSha256": "5306320969d499a35300391dbf8a9f76d9a54ef509f116a67442e220b036e19c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4b5c293552bad510c250e43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdcc323c1d8e63d83885564",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-028d9b04174da38322faa5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44f7e9e233a6a0c33e63aefc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c3ae8d803aed96d20c5818e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9fd63c04d80dd7c2e7af45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6ec4fb0300b26c5ccc4b00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-012c9649bf4573273f082f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5566286e9ed06aec86bcb6e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e457991cce9dea11f8d2e0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5306320969d499a35300391dbf8a9f76d9a54ef509f116a67442e220b036e19c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns demolition, road works, GIPOD-registered works or site dewatering that a Belgian construction company carries out in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Verified against art. 8, first two sentences, and art. 10, second sentence (Codex versions from 5 April 2009, no end date). Road-authority fallback and cost recovery belong to the same duty and are correctly kept together; art. 7 and art. 10, first sentence, correctly excluded. 'Verkeersbelemmering' is undefined in art. 2, as the record says. One rule; no active duplicate."
+    },
+    {
+      "propositionId": "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+      "inputSha256": "a3609888aa8f569520360e96200c0fd9876b5fcf8634a36f8891dd1b7147eef5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The only condition describes the dewatering path (art. 23, second paragraph), while art. 25, first paragraph, equally applies to contract proposals communicated under art. 24, second and fourth paragraphs (permanent, temporary and emergency discharges after VMM advice or a ministerial decision). The title is general, so this does not misstate the rule, but the condition reads as if only dewatering proposals were covered.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ],
+          "proposedCorrection": "Add that the 28-day period also runs from receipt of a proposal communicated under art. 24, second or fourth paragraph, or label the existing condition as the dewatering case only.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ee8901224f57ad2248b262d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2329699ea5fd59e361793797",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c46348ad5024d74adaee818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-130c1b5231a777af126f42c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57e3f04b3bff6cb137fe0dcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a07380db50180000467241",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be97cacc692c948a4775e23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf86df9e30137c79dad65803",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a3609888aa8f569520360e96200c0fd9876b5fcf8634a36f8891dd1b7147eef5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns demolition, road works, GIPOD-registered works or site dewatering that a Belgian construction company carries out in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Verified against arts. 1 (2° calendar day, 3° notification), 23, 24, 25 and 29 of the decree of 21 February 2014 (Codex versions, no end date). The 28-day signature on pain of nullity and the appeal derogation are accurately stated. One rule; no active duplicate."
+    },
+    {
+      "propositionId": "lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2",
+      "inputSha256": "00b276fc521a7ea13d3a06e8e09b18383a2c64ecc9183e7cf15b7b433836899d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f00e2a788c2e6ac134a12140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ec7e2272857d66f9ddc5c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54638ea71939790ebb0e894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1ceaf5104b91dd7644a623a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71edb344e542537ab763445b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2dda6a8509d14dfed9e7f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f15c4b9fc86725c1d9fe40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241d78e420519f38a6642a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c31a0b43a5a54e9b870430c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "00b276fc521a7ea13d3a06e8e09b18383a2c64ecc9183e7cf15b7b433836899d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns demolition, road works, GIPOD-registered works or site dewatering that a Belgian construction company carries out in the Flemish Region.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT record (five successors listed). Quotations of art. 2.1, 1° to 4°, art. 2.2 and the amending decrees of 6 February 2026 (art. 2, in force 1 March 2026) and 10 July 2026 (art. 14; art. 19 gives retroactive effect only to arts. 1, 11, 12, 13 and 16, 2°) are accurate. Listed in knownReviewExposure; attested non-blind."
+    },
+    {
+      "propositionId": "lk-db736c56-3905-4760-ae71-413eda225edd",
+      "inputSha256": "157d4c91ff6bb01e309e2a1b4a4aefb00e4beb5ae2da3b7c0854012387fde908",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-53f2b9264b03920873ed8ea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eafafcd57f1d64287f5463ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6e5be734238273df198db7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "157d4c91ff6bb01e309e2a1b4a4aefb00e4beb5ae2da3b7c0854012387fde908",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns demolition, road works, GIPOD-registered works or site dewatering that a Belgian construction company carries out in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Verified against art. 10, third paragraph (Codex version 1237948 from 19 April 2014, no end date): nullity by law without a valid timetable; termination fee remains due. One rule; no active duplicate."
+    },
+    {
+      "propositionId": "lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c",
+      "inputSha256": "32d4260b47546f4712d77adebe7bbc233bde1db0e0f8d5a8b76bc6c0fb49fd26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-53f2b9264b03920873ed8ea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eafafcd57f1d64287f5463ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6e5be734238273df198db7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "32d4260b47546f4712d77adebe7bbc233bde1db0e0f8d5a8b76bc6c0fb49fd26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns demolition, road works, GIPOD-registered works or site dewatering that a Belgian construction company carries out in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Verified against art. 10, first and second paragraphs, and art. 1, 18° (bronbemaling) of the decree of 21 February 2014. The timetable-before-discharge rule and the 48-hour report for dewatering are accurate; the record correctly does not claim art. 10's validity-period and renewal clauses as duties. One rule; no active duplicate (lk-24398a0f states the decree-level contract content, not this rule)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "notes": "Blind for the eight successor records; non-blind for the four historical SPLIT records (two listed in knownReviewExposure; two whose own text reports earlier review conclusions). Archived full texts read locally at the base commit; no Factory retrieval was needed."
+}
