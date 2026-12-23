@@ -183,7 +183,10 @@ const SITE_REFERENCED = `(
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
-    WHERE r.number >= (SELECT max(number) - 1 FROM schedule_revisions) AND instr(r.shifts, s.id) > 0))`;
+    WHERE r.number >= (SELECT max(number) - 1 FROM schedule_revisions) AND instr(r.shifts, s.id) > 0)
+  OR EXISTS (SELECT 1 FROM schedule_revision_parts p
+    WHERE p.revision_number >= (SELECT max(number) - 1 FROM schedule_revisions)
+      AND instr(p.shifts, s.id) > 0))`;
 /*
  * Customers (BC18, ADR 0029 amendment): deactivated before the cutoff instant. The same ordered
  * query picks them in every statement of the batch, so their rows go first and the customer last.
@@ -920,7 +923,13 @@ export class D1RetentionStore implements RetentionStore {
       `SELECT number FROM schedule_revisions
        WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
        ORDER BY number LIMIT ${max}`;
-    const results = await this.db.batch([
+    // First and not counted: the further parts of large plans, before the revisions they belong to.
+    const [, ...results] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM schedule_revision_parts WHERE revision_number IN (${revisions('?1', '?2', '?3')})`,
+        )
+        .bind(beforeIso, limit, keptRevisions),
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE
