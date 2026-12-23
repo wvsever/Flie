@@ -42,6 +42,11 @@ jobs:
       format_head: ${{ steps.scope.outputs.format_head }}
       tested_head: ${{ steps.scope.outputs.tested_head }}
       browser_required: ${{ steps.scope.outputs.browser_required }}
+      adopted: ${{ steps.adopt.outputs.adopted }}
+      adopted_run: ${{ steps.adopt.outputs.adopted_run }}
+    permissions:
+      contents: read
+      actions: read # find the merge queue's passing CI run for the merged PR head (ci-adopt.py)
     steps:
       # Rapid editing of an unready same-repository PR should be superseded before expensive jobs start.
       # Ready PRs, forks, main and merge groups have no added delay. Cancellation still invalidates the run.
@@ -64,6 +69,16 @@ jobs:
         env:
           CI_FULL: ${{ inputs.full }}
         run: python3 .github/scripts/ci-scope.py
+      - name: Reuse the merge queue's CI verdict for an identical merged tree
+        # Main pushes only. The merged tree must equal a PR head whose CI already passed every job skipped here;
+        # anything unverifiable runs the jobs as before (ci-adopt.py). Commits and trees suffice.
+        id: adopt
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_MODE: ${{ steps.scope.outputs.mode }}
+          BROWSER_REQUIRED: ${{ steps.scope.outputs.browser_required }}
+        run: python3 .github/scripts/ci-adopt.py decide
 
   policy:
     # Runs beside the selected jobs, so its full checkout (about 40 s) does not delay them. The aggregate check
@@ -96,6 +111,8 @@ jobs:
         run: python3 .github/scripts/test-recover-publication-prs.py
       - name: Test validation receipt trust and invalidation
         run: python3 .github/scripts/test-ci-validation-reuse.py
+      - name: Test reuse of the merge queue's CI verdict on main
+        run: python3 .github/scripts/test-ci-adopt.py
       - name: Test merge queue policy
         run: |
           python3 .github/scripts/test-merge-queue.py
@@ -167,7 +184,7 @@ jobs:
 
   static:
     needs: scope
-    if: needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal-tooling'
+    if: (needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal-tooling') && needs.scope.outputs.adopted != 'true'
     name: Static and repository checks
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -237,7 +254,7 @@ jobs:
 
   backend:
     needs: scope
-    if: needs.scope.outputs.mode == 'full'
+    if: needs.scope.outputs.mode == 'full' && needs.scope.outputs.adopted != 'true'
     name: Backend tests and cost workload
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -375,7 +392,7 @@ jobs:
 
   operations:
     needs: scope
-    if: needs.scope.outputs.mode == 'full'
+    if: needs.scope.outputs.mode == 'full' && needs.scope.outputs.adopted != 'true'
     name: Build, smoke and operational rehearsals
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -439,7 +456,7 @@ jobs:
 
   browser:
     needs: scope
-    if: needs.scope.outputs.browser_required == 'true'
+    if: needs.scope.outputs.browser_required == 'true' && needs.scope.outputs.adopted != 'true'
     name: Browser tests (${{ matrix.project }}, shard ${{ matrix.shard }}/3)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -585,7 +602,7 @@ jobs:
 
   demo-guide:
     needs: scope
-    if: needs.scope.outputs.mode == 'full'
+    if: needs.scope.outputs.mode == 'full' && needs.scope.outputs.adopted != 'true'
     # Separate runners isolate the browser servers from the export's default D1/R2 state.
     # Both matrix children must succeed; the existing aggregate still requires demo-guide.
     name: Demo rehearsal (${{ matrix.suite }})
@@ -801,6 +818,10 @@ jobs:
 
       - name: Test LR7 retrieval modes and read-only quality operations
         run: python3 scripts/test-legal-retrieval.py
+
+      - name: Test LR7 scenario audit
+        run: python3 scripts/test-legal-scenario-audit.py
+
       - name: Test legal intelligence acceptance and public admission
         run: |
           python3 scripts/test-legal-acceptance-diagnostics.py
@@ -933,6 +954,24 @@ jobs:
           path: .cache/legal-index
           key: ${{ steps.extraction-cache.outputs.cache-primary-key }}
 
+  adopted:
+    # A visible marker for consumers such as demo-refresh.yml: these main-push results are the source run's.
+    needs: scope
+    if: needs.scope.outputs.adopted == 'true'
+    name: Reuse merge-queue CI result
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Name the reused run
+        env:
+          SOURCE_RUN: ${{ needs.scope.outputs.adopted_run }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          echo "Static, backend, operations, demo and browser verdicts reused from run $SOURCE_RUN on the identical tree."
+          echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" >> "$GITHUB_STEP_SUMMARY"
+
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
     name: Lint, test, build, smoke and browser tests
@@ -948,6 +987,7 @@ jobs:
         browser,
         demo-guide,
         legal_index,
+        adopted,
       ]
     if: always()
     runs-on: ubuntu-24.04
@@ -968,6 +1008,8 @@ jobs:
           BROWSER_REQUIRED: ${{ needs.scope.outputs.browser_required }}
           DEMO_RESULT: ${{ needs.demo-guide.result }}
           LEGAL_INDEX_RESULT: ${{ needs.legal_index.result }}
+          ADOPTED: ${{ needs.scope.outputs.adopted }}
+          ADOPTED_RESULT: ${{ needs.adopted.result }}
         run: |
           set -euo pipefail
           [[ "$SCOPE_RESULT" == success ]] || exit 1
@@ -978,6 +1020,13 @@ jobs:
           esac
           case "$BROWSER_REQUIRED" in true|false) ;; *) echo "Invalid browser selection"; exit 1 ;; esac
           if [[ "$MODE" != full && "$BROWSER_REQUIRED" == true ]]; then exit 1; fi
+          # A main push may reuse the merge queue's verdict for these jobs (ci-adopt.py); the marker job must pass.
+          case "$ADOPTED" in true|false|'') ;; *) echo "Invalid adoption"; exit 1 ;; esac
+          if [[ "$ADOPTED" == true && ( "$MODE" != full && "$MODE" != legal-tooling ) ]]; then exit 1; fi
+          expected_adopted=skipped
+          if [[ "$ADOPTED" == true ]]; then expected_adopted=success; fi
+          printf 'ADOPTED: %s (expected %s)\n' "$ADOPTED_RESULT" "$expected_adopted"
+          if [[ "$ADOPTED_RESULT" != "$expected_adopted" ]]; then exit 1; fi
           failed=0
           expected_reduced=skipped
           if [[ "$MODE" == legal || "$MODE" == queue-tooling ]]; then expected_reduced=success; fi
@@ -993,6 +1042,9 @@ jobs:
             if [[ "$job" == BROWSER ]]; then
               expected=skipped
               if [[ "$BROWSER_REQUIRED" == true ]]; then expected=success; fi
+            fi
+            if [[ "$ADOPTED" == true && "$job" != FRONTEND && "$job" != LEGAL_INDEX ]]; then
+              expected=skipped
             fi
             printf '%s: %s (expected %s)\n' "$job" "$result" "$expected"
             if [[ "$result" != "$expected" ]]; then
