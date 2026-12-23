@@ -77892,8 +77892,13 @@
    "attempt": 1,
    "baseCommit": "0c385240d0860677452142c6d49ab28f79ae718f",
    "claimedAt": "2026-12-23T13:08:58Z",
-   "completion": null,
-   "expiresAt": "2026-12-23T17:08:58Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-00da8b81-5828-41d2-98c8-86870c5d83a1"
+    ]
+   },
+   "expiresAt": null,
    "fence": 876,
    "heartbeatAt": "2026-12-23T13:08:58Z",
    "history": [
@@ -77906,6 +77911,36 @@
      "requestDigest": "4a83be64d627b47b9cb3ebfa27c847f76ca5affc7278de56cc0c1bacc379746c",
      "requestId": "fr-6213a13f-6832-4685-a75b-29a12d6be9d6",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "claude-w25-rev-a",
+     "at": "2026-12-23T13:21:35Z",
+     "baseCommit": "0c385240d0860677452142c6d49ab28f79ae718f",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "acc22501eb7faff9dd9c5f05556028cbd94f88242ceb9ed49bf13af55a4d6fb5",
+     "requestId": "fr-e8560c6d-8964-47ed-871a-2f0e7d52c552",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "claude-w25-rev-a",
+     "at": "2026-12-23T13:21:35Z",
+     "baseCommit": "0c385240d0860677452142c6d49ab28f79ae718f",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "acc22501eb7faff9dd9c5f05556028cbd94f88242ceb9ed49bf13af55a4d6fb5",
+     "requestId": "fr-e8560c6d-8964-47ed-871a-2f0e7d52c552",
+     "to": "READY"
+    },
+    {
+     "actor": "claude-w25-rev-a",
+     "at": "2026-12-23T13:21:35Z",
+     "baseCommit": "0c385240d0860677452142c6d49ab28f79ae718f",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "acc22501eb7faff9dd9c5f05556028cbd94f88242ceb9ed49bf13af55a4d6fb5",
+     "requestId": "fr-e8560c6d-8964-47ed-871a-2f0e7d52c552",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -77917,7 +77952,7 @@
    "packageId": "lp-3955280f19dc52a41ea6d681",
    "role": "REVIEWER",
    "session": "claude-w25-rev-a",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -79352,5 +79387,5 @@
  },
  "fence": 898,
  "ledgerVersion": "1.0.0",
- "revision": 1429
+ "revision": 1430
 }
