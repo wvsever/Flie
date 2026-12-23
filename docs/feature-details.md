@@ -961,3 +961,15 @@ On a day marked cold or hot, the site page lists the measures the Code of well-b
 **Delivery tickets** [BC37](belgian-construction-plan.md#ticket-bc37) (folded in from [BC47](belgian-construction-plan.md#ticket-bc47)).
 
 **Acceptance scenario** — With the checklist switched on, a synthetic foreman marks a January day as cold: the site page lists the measures with their articles and the ticked items appear in that day's diary entry. With it off nothing appears, and a worker's Today is unchanged.
+
+## FEAT-e69fc96f-3361-4321-a980-338b9eec8ac7
+
+**Obligation inventory and coverage matrix**
+
+**Status** — Partly implemented: version 1 built locally on 23 December 2026 ([ADR 0072](adr/0072-obligation-inventory.md), accepted by the agent; no migration; evidence [EV-eb51871d-53ad-4836-9237-c3f576ec5c75](test-and-release-evidence-details.md#ev-eb51871d-53ad-4836-9237-c3f576ec5c75)). The list is not complete and nothing is validated by a specialist.
+
+Administrators open, from **Obligations**, a list of the obligations a Belgian construction company can meet: the law and article, dates, region, who must act, when, the deadline, the evidence and the official service, each *unknown* where the project has recorded nothing, and whether Flie does nothing, records facts by hand or gives advice. The page is no statement of compliance.
+
+**Delivery tickets** [BC32](belgian-construction-plan.md#ticket-bc32).
+
+**Acceptance scenario** — An administrator searches for safety data sheets: the row reads *Not covered*, with the law unknown. The declaration of works reads *Advice* with its law, amounts and deadline. A supervisor and a worker cannot open the page. Removing a rule's row, or naming a ticket that does not exist, fails `npm run check:repo`.

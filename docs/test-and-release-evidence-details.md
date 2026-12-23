@@ -2419,3 +2419,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `CHECK_JOBS=1 CHECK_PORT_OFFSET=7 npm run check` passed every step in one run (778 s), with BC29's item 178 included: backend 549 unit, 1004 in workerd and 21 on Node.js; Angular 955 tests in 137 files; demo walk 27; browser tests 320; first download 299.29 kB of 300 kB (80.89 kB Brotli), unchanged; the new page is a lazy chunk of about 25 kB. A first build added 0.34 kB to the first download, because two template expressions pulled extra Angular instructions into the shared runtime; they moved into the component and the size returned to 299.29 kB.
 - **Not covered:** a social secretariat's confirmation of the counts; the RVA application's own fields (unknown); planning a crew or a site in one action; Fable's review of the wording; physical phones.
 
+## EV-eb51871d-53ad-4836-9237-c3f576ec5c75
+
+**Obligation inventory and coverage matrix (BC32)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Linux container, Node 22. Hosted CI for the pull request is the authoritative result.
+
+- **Check:** `npm run check:obligations` passed: 67 obligations, 4 engine rules, 39 register entries. `scripts/check-obligations.spec.ts`, 7 tests: a missing or doubled row for a rule; a rule, register entry, ticket or ADR that does not exist; coverage without a ticket; a register entry without a row; malformed IDs, days and texts; sources in which nothing is found.
+- **Rules and screen:** `frontend/src/app/pages/obligation-inventory.spec.ts`: filters, unknown facts, *not covered* without a ticket, the version, Dutch texts. `npm run test:frontend`: 139 files, 970 tests passed.
+- **Browser:** `tests/e2e/obligation-inventory.spec.ts` and `tests/e2e/accessibility.spec.ts`, 30 tests on mobile and desktop Chromium passed: the page is found from **Obligations**, passes Axe in three languages, fits 320 CSS pixels, and sends supervisors and workers away.
+- **Size:** first download 299.29 kB of 300 kB, unchanged; the page is a lazy chunk of 85 kB, 24 kB compressed.
+- **Not covered:** a specialist's or a native speaker's review of the rows; physical phones.

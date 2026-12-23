@@ -168,6 +168,7 @@ The first-download check (`npm run check:bundle`, also part of `npm run check`) 
 The repository checks (`npm run check:repo`) are:
 
 - `check:docs`: relative links and anchors resolve; every register row has a unique `PREFIX-<uuid v4>` ID with exactly one matching heading on its details page, and no heading lacks a row.
+- `check:obligations`: compliance rules, register and obligation inventory agree ([ADR 0072](adr/0072-obligation-inventory.md)).
 - `check:secrets`: no private keys, common token formats, credentials in URLs, hard-coded secret assignments or forbidden file types (`.env`, `.dev.vars`, certificates, databases, filled-in Wrangler configs). Enable GitHub secret scanning and push protection as well; this check does not replace them.
 - `check:licenses`: runtime dependencies use permissive licences. Development tools may use only the reviewed exceptions in [ADR 0003](adr/0003-scaffold-toolchain.md).
 - `check:release-notes`: every feature in the [release notes](release-notes.md) has the status its **Status** line gives, every done or partly done feature is listed, every Status line starts with Implemented, Partly, Planned or Declined, and every `npm run` command in the operator pages exists in `package.json`.
