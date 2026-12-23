@@ -80,3 +80,7 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 - **Taken over by a person.** **Fill in these figures** puts them in the form, keeping a first day already typed. Nothing is saved, and the advice does not change, until the administrator saves.
 
 Not built here: each risk activity's own planned days, annex II's items, and other companies' crews in the counts. The gap in the ready-to-start check came with the [amendment of 7 December 2026](#amendment-figures-from-the-plan-and-the-chain-and-gaps-in-the-ready-to-start-check-7-december-2026), merged later the same day.
+
+## Correction: reading a long plan (23 December 2026)
+
+`GET /plan` returns at most 2,000 shifts and does not say when it leaves some out, so with about 45 people planned every working day the count from the plan could work from part of the plan. The browser now reads an answer that long again in halves until each part fits, and shows an error when a single day holds too many (`frontend/src/app/shared/plan-reads.ts`). The limit on the server is unchanged.

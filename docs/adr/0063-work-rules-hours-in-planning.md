@@ -83,3 +83,7 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 - **What.** The form gets **Days with other hours**: a start and an end per ticked day, for a shorter Friday for example. An empty time takes the general one. Migration `0114_work_rules_day_windows.sql` adds `day_windows` to the dated value; the API nests it as `hours.dayWindows` and an absent one means that every day has the same hours.
 - **The plan's notes** use the day's own hours. The daily minimum is never read as more than those hours allow, so a full short Friday gets no note. The daily maximum is unchanged.
 - **More than one window a day is left out.** The plan holds one start and end per shift and no breaks. Two windows could mean a morning and an afternoon with a break, or an early and a late shift, and a shift from 07:00 to 16:00 would be inside one reading and outside the other. It needs a company that uses it before it is built.
+
+## Correction: reading a long plan (23 December 2026)
+
+`GET /plan` returns at most 2,000 shifts and does not say when it leaves some out, so with about 45 people planned every working day the BC41 suggestion could work from part of the plan. The browser now reads an answer that long again in halves until each part fits, and shows an error when a single day holds too many (`frontend/src/app/shared/plan-reads.ts`). The limit on the server is unchanged.
