@@ -1,0 +1,1445 @@
+# Blind review bundle
+
+Other reviewers' conclusions (`review`, `secondOpinions`) are removed. Do not open `docs/legal-knowledge/review/results/` or `docs/legal-knowledge/research-results/` for these IDs before your own assessment is written. Digest-bearing claims and limitations remain intact and may contain prior reviewer commentary; never attest blindness after seeing such conclusions.
+
+## Checks run by the orchestrator
+
+The orchestrator ran these corpus checks at the base commit. Copy the entries unchanged into the result's `checks` array and do not run the two checks yourself.
+
+```json
+[
+ {
+  "command": "python3 scripts/legal-review.py check --blind",
+  "result": "PASS",
+  "kind": "EVIDENCE",
+  "seconds": 9.2,
+  "detail": "run by the remote factory executor at c8a4dbe24243c57f88d3f2b50833c9ec59601d70"
+ },
+ {
+  "command": "python3 scripts/legal-factory.py graph",
+  "result": "PASS",
+  "kind": "GRAPH",
+  "seconds": 3.9,
+  "detail": "run by the remote factory executor at c8a4dbe24243c57f88d3f2b50833c9ec59601d70"
+ }
+]
+```
+
+## lk-148a1311-5c8a-4a7a-8354-1384b5675788
+
+- inputSha256: `5fa6e9f39f82bfccc73744dee6b35d9de670b8abf71c9d0bd5299101eb24b72a`
+- dependencyDigests: `{}`
+- passages: gazette-2025-04-29-codt-r-iv-1-1/p-d20cb55f6942716c07fc29e0 (context), gazette-2025-04-29-codt-r-iv-1-1/p-f96512b5e0e375bbdfa7fc53 (cited), gazette-2025-04-29-codt-r-iv-1-1/p-bb75009463a6ed7e01954542 (context), gazette-2025-04-29-codt-r-iv-1-1/p-db7958dccc94889f3bb6142e (context), gazette-2025-04-29-codt-r-iv-1-1/p-10683a9cccc0438d9f27f8ff (cited), gazette-2025-04-29-codt-r-iv-1-1/p-6f266f555cdf152b9d260ab3 (context), gazette-2025-04-29-codt-r-iv-1-1/p-7941befad215c45d62493969 (context), gazette-2025-04-29-codt-r-iv-1-1/p-ed16b4f394ed0b58a38753cd (cited), gazette-2025-04-29-codt-r-iv-1-1/p-98ea961f61093908f58bda7f (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-148a1311-5c8a-4a7a-8354-1384b5675788","kind":"reference","title":"Walloon CoDT art. R.IV.1-1 (as replaced by the decree of 10 April 2025, in force 1 May 2025): acts and works exempt from a planning permit remain subject to the Walloon energy performance of buildings (PEB) decree of 28 November 2013 and its implementing decrees, as that decree provides","jurisdiction":"BE-WAL","regulatoryIds":["REG-4819b631-7f3c-4896-8dbc-69b6f477665c","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-f96512b5e0e375bbdfa7fc53","quote":"Les actes et travaux dispensés de permis ne préjudicient pas à l’application du décret du 28 novembre 2013 relatif"},{"id":"e2","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-f96512b5e0e375bbdfa7fc53","quote":"à la performance énergétique des bâtiments et de ses arrêtés d’exécution conformément aux dispositions de ce décret ;"},{"id":"e3","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-10683a9cccc0438d9f27f8ff","quote":"De handelingen en werken die zijn vrijgesteld van vergunningen doen geen afbreuk aan de toepassing van het"},{"id":"e4","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-10683a9cccc0438d9f27f8ff","quote":"decreet van 28 november 2013 betreffende de energieprestatie van gebouwen en zijn uitvoeringsbesluiten overeen-"},{"id":"e5","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-ed16b4f394ed0b58a38753cd","quote":"Art. 7. Le présent arrêté entre en vigueur le 1er mai 2025."}],"actor":{"text":"Whoever carries out acts and works exempt from a planning permit under the nomenclature of art. R.IV.1-1.","evidenceIds":["e1","e3"]},"action":{"text":"The permit exemption does not set aside the PEB decree of 28 November 2013 and its implementing decrees, which apply in accordance with their own provisions.","evidenceIds":["e1","e2","e3","e4"]},"timing":[{"text":"The decree entered into force on 1 May 2025 (art. 7).","evidenceIds":["e5"]}],"limitations":["Source: Official Gazette of 29 April 2025 (whole issue, archived PDF), Walloon government decree of 10 April 2025 replacing art. R.IV.1-1 of the CoDT regulatory part (French text from p. 45480, Dutch translation from p. 45520). The French nomenclature table does not extract as text from this Gazette copy; since the follow-up of 10 December 2026 its rows are read from the Wallex consolidation `walloon-codt-r-iv-1-1-nomenclature-wallex-2025` (table v.41.2, 'version applicable à partir du 1er mai 2025', to which Wallex's consolidation in force from 1 October 2026 links), not from the authentic Gazette table, which was not compared row by row. Later amendments of art. R.IV.1-1 and force on 9 December 2026 were not verified; the German-speaking Community has its own text, not covered.","Which PEB duties apply to a permit-exempt work (for example a renovation without permit) depends on the PEB decree itself, which is not read here; see the regulatory register entry for energy performance.","The same Gazette issue carries unrelated notices (fisheries, Lotto rules, nuclear control, personnel, Constitutional Court, company meetings and justice-of-the-peace protection orders with personal data); nothing from them is quoted here.","For Flie: a permit-exempt Walloon job is not automatically free of PEB paperwork; any PEB checklist per site stays company-entered information, without a rule built on this proposition.","Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."]}
+```
+
+## lk-94099822-b5fb-4d1f-b7ff-c38e33ac50ca
+
+- inputSha256: `b020e174f42b3a2152ed35d15588ddf41ecc42e4fa2be17e4944ca24e0caf2a5`
+- dependencyDigests: `{}`
+- passages: gazette-1999-05-21-works-signalling-annexes/p-2d82e6bc6c0281869adb73c7 (context), gazette-1999-05-21-works-signalling-annexes/p-6ae3b66b74e5c5141ee5f802 (cited), gazette-1999-05-21-works-signalling-annexes/p-358d5d5aeee477c8ed7d255b (cited), gazette-1999-05-21-works-signalling-annexes/p-3c2e457e9d1161d6c5ca4977 (cited), gazette-1999-05-21-works-signalling-annexes/p-33665e62bddd6c5a99a1280e (cited), gazette-1999-05-21-works-signalling-annexes/p-b5181ad4f03523b5b29a6329 (cited), gazette-1999-05-21-works-signalling-annexes/p-abafdf72cefc4c0239451b28 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-94099822-b5fb-4d1f-b7ff-c38e33ac50ca","kind":"obligation","title":"Ministerial decree of 7 May 1999 on signalling works, art. 5 (category 4: works off the carriageway that endanger pedestrians, cyclists and moped riders; Gazette 21 May 1999): A31 with additional panel 50 m before the works, an annex 4 barrier with at least one amber flashing light, a corridor of 1.50 m or 2 m (exceptionally 1 m), a solid device or protective net where the level difference exceeds 0.20 m, otherwise cones at most 5 m apart and at least 0.40 m high; works shorter than about 20 m fenced over their whole length; a 1.00 m corridor on verges used by pedestrians","jurisdiction":"BE","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-6ae3b66b74e5c5141ee5f802","quote":"5.1. L’emplacement du chantier oblige les piétons, les conducteurs de"},{"id":"e2","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-6ae3b66b74e5c5141ee5f802","quote":"l’annexe 1 au présent arrêté, est placé à 50 m du début du chantier."},{"id":"e3","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-6ae3b66b74e5c5141ee5f802","quote":"du chantier. Au moins un feu jaune-orange clignotant doit être placé sur"},{"id":"e4","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-6ae3b66b74e5c5141ee5f802","quote":"- d’au moins 1,50 m lorsqu’une seule de ces catégories d’usagers doit"},{"id":"e5","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-6ae3b66b74e5c5141ee5f802","quote":"possible, la largeur du couloir peut être réduite à 1 m."},{"id":"e6","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-358d5d5aeee477c8ed7d255b","quote":"c) Lorsque la différence de niveau entre le chantier et l’endroit où les"},{"id":"e7","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-358d5d5aeee477c8ed7d255b","quote":"trouvent, est de plus de 0,20 m, soit un dispositif suffisamment solide,"},{"id":"e8","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-358d5d5aeee477c8ed7d255b","quote":"Ils sont espacés au maximum de 5 m."},{"id":"e9","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-358d5d5aeee477c8ed7d255b","quote":"Ils ont une hauteur minimale de 0,40 m."},{"id":"e10","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-3c2e457e9d1161d6c5ca4977","quote":"5.2. L’emplacement du chantier n’oblige pas les piétons, les cyclistes"},{"id":"e11","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-3c2e457e9d1161d6c5ca4977","quote":"roues disposent d’un couloir d’au moins 1,00 m."},{"id":"e12","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-b5181ad4f03523b5b29a6329","quote":"5.2.2. Chantiers qui sont établis sur une distance de moins de 20 m"},{"id":"e13","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-b5181ad4f03523b5b29a6329","quote":"environ : tout le chantier est balisé soit par un dispositif suffisamment"},{"id":"e14","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-b5181ad4f03523b5b29a6329","quote":"5.3.2° Un couloir d’au moins 1,00 m de largeur doit rester disponible"},{"id":"e15","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-6ae3b66b74e5c5141ee5f802","quote":"Art. 5. Chantiers de 4ème catégorie."},{"id":"e16","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-33665e62bddd6c5a99a1280e","quote":"largeur du chantier. Au moins un feu jaune-orange clignotant est placé"},{"id":"e17","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-358d5d5aeee477c8ed7d255b","quote":"d) La signalisation latérale est éclairée de manière adéquate au moyen"},{"id":"e18","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-6ae3b66b74e5c5141ee5f802","quote":"- d’au moins 2 m lorsque tant les piétons que les cyclistes et les"}],"actor":{"text":"Whoever signals category 4 works (outside the carriageway but dangerous for pedestrians, cyclists and moped riders).","evidenceIds":["e15"]},"action":{"text":"Place the advance sign, the start barrier, the corridor and the lateral protection art. 5 prescribes, and light the lateral signalling adequately with white or yellowish lamps.","evidenceIds":["e2","e3","e17"]},"conditions":[{"text":"Art. 5.1 applies where the works force pedestrians, cyclists and moped riders to leave the pavement or cycle path without using the carriageway.","evidenceIds":["e1"]},{"text":"Art. 5.2 applies where they need not leave it; its lighter signalling may be used only if they keep a corridor of at least 1.00 m, otherwise art. 5.1 applies. Works longer than about 20 m then carry an annex 4 device across the width with at least one amber flashing light.","evidenceIds":["e10","e11","e16"]},{"text":"Works shorter than about 20 m are fenced over their whole length by a sufficiently rigid device or a protective net and adequately lit.","evidenceIds":["e12","e13"]},{"text":"Works on verges that pedestrians must use for lack of a pavement keep a corridor of at least 1.00 m for pedestrians.","evidenceIds":["e14"]}],"exceptions":[{"text":"In exceptional circumstances of the place the art. 5.1 corridor may be reduced to 1 m.","evidenceIds":["e5"]}],"quantities":[{"text":"A31 with additional panel 50 m before the works; at least one amber flashing light on the start barrier; corridor at least 1.50 m (one category of users) or 2 m (shared).","evidenceIds":["e2","e3","e4","e18"]},{"text":"Level difference above 0.20 m: a sufficiently solid device or protective net over the whole length; below 0.20 m: type II cones at most 5 m apart and at least 0.40 m high.","evidenceIds":["e6","e7","e8","e9"]}],"limitations":["Source: Official Gazette of 21 May 1999 (gazette-1999-05-21-works-signalling-annexes, archived PDF of the whole issue). The Poppler layout extraction prints the French and Dutch columns side by side on one line, so each quotation is a fragment of one column; both language versions are authentic. This is the wording as first published, not a consolidated text.","The Justel consolidation of the ministerial decree of 7 May 1999 (road-works-signalling-ministerial-decree-1999, text updated to 11 February 2021) shows the same wording with no later amendment, entry into force on 1 July 1999 and a repeal for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72). Per the regulatory register, art. 55 of the Flemish traffic regulation of 19 July 2024 takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and whether this ministerial decree survives in Flanders is unknown; no Brussels replacement is saved. Force in each region on 9 December 2026 was not verified.","Annexes 1 to 4 (additional panels, beacons, signalling devices and the barrier) are drawings that the text extraction does not capture; the types they define (for example type I or II of annex 2) must be read in the original images.","The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.","For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.","Research proposition reviewed by Opus against the saved texts, not validated; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."]}
+```
+
+## lk-9479acc3-a5b9-4e11-b73b-dd654ad03018
+
+- inputSha256: `31d37af201fcee3b8e7992c7bbab3d0566833c9759384c96d9d2b4c39cc8c3e8`
+- dependencyDigests: `{}`
+- passages: gazette-1999-05-21-works-signalling-annexes/p-21b74f3016156e42ccc442db (cited), gazette-1999-05-21-works-signalling-annexes/p-e439fe66e9b0c0a79eeda02c (cited), gazette-1999-05-21-works-signalling-annexes/p-c9a0b0afb2cccae62f3dca47 (context), gazette-1999-05-21-works-signalling-annexes/p-2e0535d7bea36be3f5554f05 (context), road-code-1975/p-b3f415516615927788474732 (context), road-code-1975/p-2b1dedac0bcd49515cca219d (cited), road-code-1975/p-51edaa91f897d024451bb8b5 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-9479acc3-a5b9-4e11-b73b-dd654ad03018","kind":"obligation","title":"Ministerial decree of 7 May 1999 on signalling works, art. 10 (obstacles; Gazette 21 May 1999): without prejudice to arts. 51 and 78.2 of the Road Code, the most appropriate measures are taken to ensure traffic safety, and between dusk and dawn or when visibility is below about 200 m obstacles are signalled by lights of sufficient intensity","jurisdiction":"BE","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-e439fe66e9b0c0a79eeda02c","quote":"Art. 10. Sans préjudice des dispositions des articles 51 et 78.2. du"},{"id":"e2","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-e439fe66e9b0c0a79eeda02c","quote":"règlement général sur la police de la circulation routière, les mesures les"},{"id":"e3","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-e439fe66e9b0c0a79eeda02c","quote":"plus appropriées doivent être prises pour garantir la sécurité de la"},{"id":"e4","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-e439fe66e9b0c0a79eeda02c","quote":"distance d’environ 200 m, les obstacles sont signalés par des feux"},{"id":"e5","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-e439fe66e9b0c0a79eeda02c","quote":"d’intensité lumineuse suffisante."},{"id":"e6","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-21b74f3016156e42ccc442db","quote":"CHAPITRE II. — Obstacles HOOFDSTUK II. — Verkeersbelemmeringen"},{"id":"e7","sourceId":"road-code-1975","passageId":"p-2b1dedac0bcd49515cca219d","quote":"78.2. De verkeersbelemmeringen moeten worden gesignaleerd :"},{"id":"e8","sourceId":"road-code-1975","passageId":"p-2b1dedac0bcd49515cca219d","quote":"- hetzij door de overheid die het beheer van de openbare weg heeft, wanneer het een belemmering betreft die niet te wijten is aan de daad van een derde;"},{"id":"e9","sourceId":"road-code-1975","passageId":"p-2b1dedac0bcd49515cca219d","quote":"- hetzij door hem die de belemmering in het leven geroepen heeft."}],"actor":{"text":"Whoever must signal an obstacle on the public road (chapter II, obstacles): under art. 78.2 of the Road Code the authority managing the road where the obstacle is not a third party's doing, otherwise the person who created the obstacle.","evidenceIds":["e6","e7","e8","e9"]},"action":{"text":"Take the most appropriate measures to ensure traffic safety.","evidenceIds":["e1","e2","e3"]},"timing":[{"text":"Between nightfall and daybreak, and whenever one can no longer see clearly up to about 200 m, obstacles are also signalled by lights of sufficient intensity.","evidenceIds":["e4","e5"]}],"quantities":[{"text":"Visibility threshold of about 200 m.","evidenceIds":["e4"]}],"limitations":["Source: Official Gazette of 21 May 1999 (gazette-1999-05-21-works-signalling-annexes, archived PDF of the whole issue). The Poppler layout extraction prints the French and Dutch columns side by side on one line, so each quotation is a fragment of one column; both language versions are authentic. This is the wording as first published, not a consolidated text.","The Justel consolidation of the ministerial decree of 7 May 1999 (road-works-signalling-ministerial-decree-1999, text updated to 11 February 2021) shows the same wording with no later amendment, entry into force on 1 July 1999 and a repeal for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72). Per the regulatory register, art. 55 of the Flemish traffic regulation of 19 July 2024 takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and whether this ministerial decree survives in Flanders is unknown; no Brussels replacement is saved. Force in each region on 9 December 2026 was not verified.","Annexes 1 to 4 (additional panels, beacons, signalling devices and the barrier) are drawings that the text extraction does not capture; the types they define (for example type I or II of annex 2) must be read in the original images.","The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.","Art. 10 itself does not say who is responsible; the actor comes from art. 78.2 of the Road Code, read in the saved consolidation (road-code-1975, text updated to 16 October 2026), which adds that the road authority acts and may recover its costs where the person who created the obstacle fails to. Art. 51 of the Road Code concerns broken-down vehicles and fallen loads. That copy marks art. 78 repealed for the Walloon Region from 1 January 2019, and the Road Code is repealed from 1 June 2027; the Flemish traffic regulation, art. 56, restates art. 78.2 from that day.","For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.","Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."]}
+```
+
+## lk-a4a83b26-b1ae-4b8c-88b6-179ee01ee835
+
+- inputSha256: `96cebf3bb93f93058a4306283d7b33cd8c7d6344b77f557b51690694986f1293`
+- dependencyDigests: `{}`
+- passages: gazette-1999-05-21-works-signalling-annexes/p-95eacb4181f3c5b0b762b9b6 (context), gazette-1999-05-21-works-signalling-annexes/p-1ce1bf5a282d87e020e7b698 (cited), gazette-1999-05-21-works-signalling-annexes/p-c7e38de9a5f7d8b912cd683c (cited), gazette-1999-05-21-works-signalling-annexes/p-6e9d560e1337896a45a04f42 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-a4a83b26-b1ae-4b8c-88b6-179ee01ee835","kind":"obligation","title":"Ministerial decree of 7 May 1999 on signalling works, annexes 2 and 3 (text parts only; Gazette 21 May 1999): beacons placed left and right of the driver for the same works are of the same type; the annex 3 signalling devices have red-white frames, their top edge about 4.70 m above the ground for category 1 works and 3.50 to 4.0 m for other works, amber frame lights flashing alternately and white arrow lights","jurisdiction":"BE","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-1ce1bf5a282d87e020e7b698","quote":"Pour la signalisation d’un même chantier, le balisage qui est placé à"},{"id":"e2","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-1ce1bf5a282d87e020e7b698","quote":"droite ou à gauche du conducteur, doit être du même type."},{"id":"e3","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c7e38de9a5f7d8b912cd683c","quote":"Les bandes du cadre du dispositif sont alternativement rouges et"},{"id":"e4","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c7e38de9a5f7d8b912cd683c","quote":"- 4,70 m du sol pour les chantiers de 1ère catégorie;"},{"id":"e5","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c7e38de9a5f7d8b912cd683c","quote":"- entre 3,50 m et 4,0 m du sol pour les autres chantiers;"},{"id":"e6","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c7e38de9a5f7d8b912cd683c","quote":"Les feux placés sur le cadre sont de couleur jaune-orange et"},{"id":"e7","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c7e38de9a5f7d8b912cd683c","quote":"Les feux qui forment la flèche dans le dispositif sont de couleur"},{"id":"e8","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-1ce1bf5a282d87e020e7b698","quote":"ANNEXE 2 BIJLAGE 2"}],"actor":{"text":"Whoever signals works with the beacons of annex 2 and the signalling devices of annex 3.","evidenceIds":["e8"]},"action":{"text":"Use beacons of the same type on both sides of the driver for the same works, and set the annex 3 devices at the prescribed height with the prescribed lights.","evidenceIds":["e1","e2","e3","e4","e5"]},"quantities":[{"text":"Top edge of the annex 3 devices about 4.70 m above the ground for category 1 works, and between 3.50 m and 4.0 m for other works.","evidenceIds":["e4","e5"]},{"text":"Frame lights amber, flashing alternately; arrow lights white, switching on and off at short intervals.","evidenceIds":["e6","e7"]}],"limitations":["Source: Official Gazette of 21 May 1999 (gazette-1999-05-21-works-signalling-annexes, archived PDF of the whole issue). The Poppler layout extraction prints the French and Dutch columns side by side on one line, so each quotation is a fragment of one column; both language versions are authentic. This is the wording as first published, not a consolidated text.","The Justel consolidation of the ministerial decree of 7 May 1999 (road-works-signalling-ministerial-decree-1999, text updated to 11 February 2021) shows the same wording with no later amendment, entry into force on 1 July 1999 and a repeal for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72). Per the regulatory register, art. 55 of the Flemish traffic regulation of 19 July 2024 takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and whether this ministerial decree survives in Flanders is unknown; no Brussels replacement is saved. Force in each region on 9 December 2026 was not verified.","Annexes 1 to 4 (additional panels, beacons, signalling devices and the barrier) are drawings that the text extraction does not capture; the types they define (for example type I or II of annex 2) must be read in the original images.","The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.","Only the few text lines around the annex drawings are extracted; dimensions, shapes and the device types themselves are in the images (annexes 1 and 2 are images only, as the owner-decisions list records).","For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.","Research proposition reviewed by Opus against the saved texts, not validated; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."]}
+```
+
+## lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891
+
+- inputSha256: `8200eb09f442cd3f57e3323563bdd3b5c489473e6a0092ac78d8400d05af90d3`
+- dependencyDigests: `{}`
+- passages: gazette-1999-05-21-works-signalling-annexes/p-70e757faf10642c9b880ccfb (context), gazette-1999-05-21-works-signalling-annexes/p-74e9eca71d87a283a22c3ade (cited), gazette-1999-05-21-works-signalling-annexes/p-a5af106413a10011a784f2ca (cited), gazette-1999-05-21-works-signalling-annexes/p-2370dc931f62dac1d304ba39 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891","kind":"obligation","title":"Ministerial decree of 7 May 1999 on signalling works, art. 1.5 (Gazette 21 May 1999): road signs, signalling material and the yellow-on-black panels with the name and telephone number of the person responsible for the signalling are removed as soon as the works end; outside working hours (evenings, weekends, interruptions) signs no longer needed are effectively covered or removed","jurisdiction":"BE","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-74e9eca71d87a283a22c3ade","quote":"1.5.1. La signalisation routière est, conformément aux dispositions de"},{"id":"e2","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-74e9eca71d87a283a22c3ade","quote":"routière, enlevée dès que les travaux sont terminés. Il en est de même"},{"id":"e3","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-74e9eca71d87a283a22c3ade","quote":"du matériel de signalisation et des panneaux indiquant en jaune sur"},{"id":"e4","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-74e9eca71d87a283a22c3ade","quote":"fond noir, le nom du responsable de la signalisation et son numéro de"},{"id":"e5","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-a5af106413a10011a784f2ca","quote":"1.5.2. En dehors des heures de travail, notamment le soir ainsi que"},{"id":"e6","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-a5af106413a10011a784f2ca","quote":"pendant les week-ends et chaque fois que les travaux sont interrompus"},{"id":"e7","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-a5af106413a10011a784f2ca","quote":"sont masqués efficacement ou enlevés."}],"actor":{"text":"Whoever signals works on the public road under the decree.","evidenceIds":["e1"]},"action":{"text":"Remove the road signs, the signalling material and the panels showing the responsible person's name and telephone number as soon as the works are finished, in line with art. 78.1.2 of the Road Code.","evidenceIds":["e1","e2","e3","e4"]},"conditions":[{"text":"Outside working hours, in particular in the evening, at weekends and whenever the works are interrupted for a period, signs that are no longer needed are effectively covered or removed.","evidenceIds":["e5","e6","e7"]}],"timing":[{"text":"Removal is due as soon as the works are finished.","evidenceIds":["e2"]}],"limitations":["Source: Official Gazette of 21 May 1999 (gazette-1999-05-21-works-signalling-annexes, archived PDF of the whole issue). The Poppler layout extraction prints the French and Dutch columns side by side on one line, so each quotation is a fragment of one column; both language versions are authentic. This is the wording as first published, not a consolidated text.","The Justel consolidation of the ministerial decree of 7 May 1999 (road-works-signalling-ministerial-decree-1999, text updated to 11 February 2021) shows the same wording with no later amendment, entry into force on 1 July 1999 and a repeal for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72). Per the regulatory register, art. 55 of the Flemish traffic regulation of 19 July 2024 takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and whether this ministerial decree survives in Flanders is unknown; no Brussels replacement is saved. Force in each region on 9 December 2026 was not verified.","Annexes 1 to 4 (additional panels, beacons, signalling devices and the barrier) are drawings that the text extraction does not capture; the types they define (for example type I or II of annex 2) must be read in the original images.","The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.","For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.","Research proposition reviewed by Opus against the saved texts, not validated; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."]}
+```
+
+## lk-cb40d343-1559-4359-9d51-a88bb8cf3523
+
+- inputSha256: `c5d30b8c9c946ea1e0318e8a34d4c926ef0a2afc68c3483dccf38269af7fda72`
+- dependencyDigests: `{}`
+- passages: gazette-1999-05-21-works-signalling-annexes/p-fe92a0dae3019b6b5e8f0765 (context), gazette-1999-05-21-works-signalling-annexes/p-c545f8a5c2e7f2eaa0c373cb (cited), gazette-1999-05-21-works-signalling-annexes/p-c81efdf71928faffcbc33b91 (cited), gazette-1999-05-21-works-signalling-annexes/p-be33f0ce8664a4fe4ceca007 (cited), gazette-1999-05-21-works-signalling-annexes/p-2b5d804f324a3533c929530e (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-cb40d343-1559-4359-9d51-a88bb8cf3523","kind":"obligation","title":"Ministerial decree of 7 May 1999 on signalling works, art. 7 (category 6: mobile works; Gazette 21 May 1999): the works vehicle carries front and rear red-white stripes at least 0.10 m wide at about 45° (or a panel at least 0.50 m high), at least two amber flashing lights and an A31 sign of at least 0.70 m; above 50 km/h a D1 (and F21) sign; above 90 km/h a type II annex 3 device and a warning vehicle about 500 m ahead; a vehicle that cannot carry the equipment is escorted by a safety vehicle","jurisdiction":"BE","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c545f8a5c2e7f2eaa0c373cb","quote":"7.1. Chantiers réalisés totalement ou en partie sur la chaussée et/ou"},{"id":"e2","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c545f8a5c2e7f2eaa0c373cb","quote":"sur la piste cyclable et à moins de 0,50 m du bord de celle-ci."},{"id":"e3","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c545f8a5c2e7f2eaa0c373cb","quote":"arrière, pourvu de bandes alternées de couleur rouge et blanche de"},{"id":"e4","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c545f8a5c2e7f2eaa0c373cb","quote":"0,10 m de largeur au minimum et inclinées d’environ 45° par rapport à"},{"id":"e5","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c545f8a5c2e7f2eaa0c373cb","quote":"moins 1,00 m2 divisée en bandes ou si la hauteur de ces bandes est"},{"id":"e6","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c545f8a5c2e7f2eaa0c373cb","quote":"- d’au moins deux feux jaune-orange clignotants, placés au-dessus du"},{"id":"e7","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c81efdf71928faffcbc33b91","quote":"- d’un signal A31 dirigé vers le trafic concerné; le côté de ce signal ne"},{"id":"e8","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c81efdf71928faffcbc33b91","quote":"peut être inférieur à 0,70 m et son bord inférieur, dans la mesure du"},{"id":"e9","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c81efdf71928faffcbc33b91","quote":"7.1.2° De plus, si la vitesse maximale autorisée est supérieure à"},{"id":"e10","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c81efdf71928faffcbc33b91","quote":"7.1.3° Si la vitesse maximale autorisée est supérieure à 90 km à"},{"id":"e11","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c81efdf71928faffcbc33b91","quote":"Ce véhicule est annoncé à environ 500 m par un véhicule de"},{"id":"e12","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-be33f0ce8664a4fe4ceca007","quote":"7.2. Le véhicule qui est utilisé pour des chantiers en dehors de la"},{"id":"e13","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-be33f0ce8664a4fe4ceca007","quote":"7.3. S’il n’est pas possible de munir le véhicule utilisé sur le chantier"},{"id":"e14","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-be33f0ce8664a4fe4ceca007","quote":"de l’équipement prévu ci-dessus, il est accompagné d’un véhicule de"},{"id":"e15","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c545f8a5c2e7f2eaa0c373cb","quote":"Art. 7. Chantiers de 6ème catégorie."},{"id":"e16","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c545f8a5c2e7f2eaa0c373cb","quote":"inférieure à 0,50 m, un panneau d’au moins 0,50 m de hauteur et d’une"},{"id":"e17","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-be33f0ce8664a4fe4ceca007","quote":"7.4. Les véhicules utilisés pour la viabilité hivernale des routes sont"}],"actor":{"text":"Whoever carries out category 6 (mobile) works with a works vehicle.","evidenceIds":["e15"]},"action":{"text":"Equip the works vehicle with the stripes, flashing lights and signs art. 7 prescribes for the road's speed.","evidenceIds":["e3","e6","e7"]},"conditions":[{"text":"Art. 7.1 covers works wholly or partly on the carriageway or cycle path, or less than 0.50 m from its edge; a vehicle used for works at least 0.50 m from the edge is equipped as in art. 7.1.1.","evidenceIds":["e1","e2","e12"]},{"text":"Roads above 50 km/h and up to 90 km/h: a D1 sign showing the mandatory direction is added (and an F21 sign where traffic may pass on both sides).","evidenceIds":["e9"]},{"text":"Roads above 90 km/h: the vehicle carries the type II device of annex 3 and is announced about 500 m ahead by a warning vehicle carrying the type I device with A31.","evidenceIds":["e10","e11"]},{"text":"Winter maintenance vehicles carry at least two amber flashing lights on top (art. 7.4).","evidenceIds":["e17"]}],"exceptions":[{"text":"If the works vehicle cannot carry the prescribed equipment, it is accompanied by a safety vehicle that does.","evidenceIds":["e13","e14"]}],"quantities":[{"text":"Front and rear red-white stripes at least 0.10 m wide at about 45°; where the vehicle offers less than 1.00 m² of stripes or stripes less than 0.50 m high, a striped panel at least 0.50 m high and about the vehicle's width.","evidenceIds":["e3","e4","e5","e16"]},{"text":"At least two amber flashing lights on top; A31 side at least 0.70 m, lower edge where possible at least 1.50 m above ground.","evidenceIds":["e6","e7","e8"]}],"limitations":["Source: Official Gazette of 21 May 1999 (gazette-1999-05-21-works-signalling-annexes, archived PDF of the whole issue). The Poppler layout extraction prints the French and Dutch columns side by side on one line, so each quotation is a fragment of one column; both language versions are authentic. This is the wording as first published, not a consolidated text.","The Justel consolidation of the ministerial decree of 7 May 1999 (road-works-signalling-ministerial-decree-1999, text updated to 11 February 2021) shows the same wording with no later amendment, entry into force on 1 July 1999 and a repeal for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72). Per the regulatory register, art. 55 of the Flemish traffic regulation of 19 July 2024 takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and whether this ministerial decree survives in Flanders is unknown; no Brussels replacement is saved. Force in each region on 9 December 2026 was not verified.","Annexes 1 to 4 (additional panels, beacons, signalling devices and the barrier) are drawings that the text extraction does not capture; the types they define (for example type I or II of annex 2) must be read in the original images.","The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.","For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.","Research proposition reviewed by Opus against the saved texts, not validated; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."]}
+```
+
+## lk-ed05f988-6610-4600-a177-0b3589728e80
+
+- inputSha256: `46618d71c2ad9f3ab792630d85fbf8fe93ef56cf4f9ccb5edd28aedfed1fc3a2`
+- dependencyDigests: `{}`
+- passages: gazette-1999-05-21-works-signalling-annexes/p-be33f0ce8664a4fe4ceca007 (context), gazette-1999-05-21-works-signalling-annexes/p-2b5d804f324a3533c929530e (cited), gazette-1999-05-21-works-signalling-annexes/p-2e0535d7bea36be3f5554f05 (cited), gazette-1999-05-21-works-signalling-annexes/p-21b74f3016156e42ccc442db (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-ed05f988-6610-4600-a177-0b3589728e80","kind":"obligation","title":"Ministerial decree of 7 May 1999 on signalling works, art. 8 (Gazette 21 May 1999): a container placed on the public road carries front and rear red-white stripes at least 0.10 m wide (or a striped panel at least 0.50 m high), a D1 sign of at least 0.70 m with an amber flashing light on the side where traffic may pass, is placed so traffic passes on one side only, and carries the name and telephone number of the person responsible for the signalling; the stripes, the D1 sign and the placing rule (arts. 8.1 to 8.3) do not apply on car parks away from the carriageway or where the container hinders no one","jurisdiction":"BE","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2b5d804f324a3533c929530e","quote":"8.1. Les conteneurs placés sur la voie publique doivent être pourvus"},{"id":"e2","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2b5d804f324a3533c929530e","quote":"sur les parties avant et arrière de bandes alternées de couleur rouge et"},{"id":"e3","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2b5d804f324a3533c929530e","quote":"blanche de 0,10 m de largeur au minimum et inclinées d’environ 45° par"},{"id":"e4","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2b5d804f324a3533c929530e","quote":"Si le conteneur n’offre pas une surface d’au moins 1,00 m2 divisée en"},{"id":"e5","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2b5d804f324a3533c929530e","quote":"8.2. Un signal D1 d’un diamètre minimal de 0,70 m, dont la flèche est"},{"id":"e6","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2b5d804f324a3533c929530e","quote":"Un feu jaune-orange clignotant est placé au-dessus du signal D1."},{"id":"e7","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2b5d804f324a3533c929530e","quote":"8.3. Le conteneur est disposé de manière à n’autoriser la circulation"},{"id":"e8","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2e0535d7bea36be3f5554f05","quote":"8.5. Une inscription ou un panneau indiquant en jaune sur fond noir"},{"id":"e9","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2e0535d7bea36be3f5554f05","quote":"8.6. Les dispositions des articles 8.1. à 8.3. ne sont pas applicables aux"},{"id":"e10","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2e0535d7bea36be3f5554f05","quote":"conteneurs placés sur des aires de stationnement qui ne sont pas situées"},{"id":"e11","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2b5d804f324a3533c929530e","quote":"vement égale à celle du conteneur, revêtu des mêmes bandes alternées,"},{"id":"e12","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2b5d804f324a3533c929530e","quote":"8.4. L’article 4.2., 3°, b), est applicable lorsque le conteneur oblige les"}],"actor":{"text":"Whoever places a container (skip) on the public road.","evidenceIds":["e1"]},"action":{"text":"Mark the container with red-white stripes front and rear, place a D1 sign with an amber flashing light on the side where traffic is allowed, place it so that traffic can pass on one side only, and show the yellow-on-black name and telephone number of the person responsible for the signalling on a side wall.","evidenceIds":["e1","e2","e5","e6","e7","e8"]},"conditions":[{"text":"Where the container forces pedestrians, cyclists and moped riders onto the carriageway, the corridor rule of art. 4.2.3 b) applies.","evidenceIds":["e12"]}],"exceptions":[{"text":"Arts. 8.1 to 8.3 do not apply to containers on parking areas not along the carriageway, or on places where they hinder neither drivers nor pedestrians.","evidenceIds":["e9","e10"]}],"quantities":[{"text":"Stripes at least 0.10 m wide at about 45°; where less than 1.00 m² can be striped or the stripes are under 0.50 m high, a striped panel at least 0.50 m high and about the container's width is fixed to it.","evidenceIds":["e3","e4","e11"]},{"text":"D1 sign of at least 0.70 m diameter, arrow pointing down at about 45°.","evidenceIds":["e5"]}],"limitations":["Source: Official Gazette of 21 May 1999 (gazette-1999-05-21-works-signalling-annexes, archived PDF of the whole issue). The Poppler layout extraction prints the French and Dutch columns side by side on one line, so each quotation is a fragment of one column; both language versions are authentic. This is the wording as first published, not a consolidated text.","The Justel consolidation of the ministerial decree of 7 May 1999 (road-works-signalling-ministerial-decree-1999, text updated to 11 February 2021) shows the same wording with no later amendment, entry into force on 1 July 1999 and a repeal for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72). Per the regulatory register, art. 55 of the Flemish traffic regulation of 19 July 2024 takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and whether this ministerial decree survives in Flanders is unknown; no Brussels replacement is saved. Force in each region on 9 December 2026 was not verified.","Annexes 1 to 4 (additional panels, beacons, signalling devices and the barrier) are drawings that the text extraction does not capture; the types they define (for example type I or II of annex 2) must be read in the original images.","The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.","Passage p-2e0535d7bea36be3f5554f05 (arts. 8.4-8.6) lies outside the assigned packages and is cited as context. Whether placing a container on the public road also needs a municipal permit for occupying the road is a municipal or regional matter not covered by this decree.","For Flie: a job record could note that a container stands on the public road and who is named on it, as the company's own entry.","Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."]}
+```
+
+## lk-f2c2d730-422b-4198-b29c-6b09e32a826c
+
+- inputSha256: `87a538b6509c539cb21bd58f7a7955fea1658d3636f242f9a05ec01a10f46549`
+- dependencyDigests: `{}`
+- passages: gazette-1999-05-21-works-signalling-annexes/p-a5af106413a10011a784f2ca (context), gazette-1999-05-21-works-signalling-annexes/p-2370dc931f62dac1d304ba39 (cited), gazette-1999-05-21-works-signalling-annexes/p-110b1d121225e73ac5693b8f (cited), gazette-1999-05-21-works-signalling-annexes/p-1890f7854f91c6503fef282d (cited), gazette-1999-05-21-works-signalling-annexes/p-de5c16a312d907ecb21857f5 (context), gazette-1999-05-21-works-signalling-annexes/p-287071603d125224bb44fc8b (context), gazette-1999-05-21-works-signalling-annexes/p-25112819795af3ee67e15fb5 (cited), gazette-1999-05-21-works-signalling-annexes/p-fee49b85d050e6f92a2c3c96 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-f2c2d730-422b-4198-b29c-6b09e32a826c","kind":"definition","title":"Ministerial decree of 7 May 1999 on signalling works, arts. 1.11, 2.1 and 2.2 (Gazette 21 May 1999): works are classed in six categories by the highest authorised speed (1: motorways and roads above 90 km/h; 2: above 50 up to 90 km/h; 3: 50 km/h or less; 4: off the carriageway but dangerous to pedestrians, cyclists and moped riders; 5: works in daylight with visibility of about 200 m; 6: mobile works), and within a category as strongly hindering (at least one lane or a lane's width taken) or hardly hindering","jurisdiction":"BE","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2370dc931f62dac1d304ba39","quote":"1.11. Lorsque, sur une voie publique, différentes limitations de vitesse"},{"id":"e2","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2370dc931f62dac1d304ba39","quote":"sont instaurées, la vitesse maximale autorisée la plus élevée est prise en"},{"id":"e3","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2370dc931f62dac1d304ba39","quote":"Les chantiers sont classés en six catégories"},{"id":"e4","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2370dc931f62dac1d304ba39","quote":"- tot de 1e categorie, de werken ingeplant op autosnelwegen en op"},{"id":"e5","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2370dc931f62dac1d304ba39","quote":"la vitesse maximale autorisée est supérieure à 50 km/h, et inférieure ou"},{"id":"e6","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2370dc931f62dac1d304ba39","quote":"la vitesse maximale autorisée est inférieure ou égale à 50 km/h;"},{"id":"e7","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2370dc931f62dac1d304ba39","quote":"- à la 4ème catégorie, les chantiers établis en dehors de la chaussée,"},{"id":"e8","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2370dc931f62dac1d304ba39","quote":"- à la 5ème catégorie, les chantiers exécutés entre le lever et la tombée"},{"id":"e9","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-110b1d121225e73ac5693b8f","quote":"- à la 6ème catégorie, les chantiers mobiles qui gênent momentané-"},{"id":"e10","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-1890f7854f91c6503fef282d","quote":"2.1. Chantiers gênant fortement la circulation."},{"id":"e11","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-1890f7854f91c6503fef282d","quote":"telle qu’au moins une bande, ou la largeur d’une bande de circulation"},{"id":"e12","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-25112819795af3ee67e15fb5","quote":"2.2. Chantiers gênant peu la circulation."},{"id":"e13","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-25112819795af3ee67e15fb5","quote":"sont établis en dehors de la chaussée mais qui influencent la circulation"},{"id":"e14","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-2370dc931f62dac1d304ba39","quote":"openbare wegen waar de maximum toegelaten snelheid hoger is dan"}],"actor":{"text":"Whoever signals works on the public road, who must determine the category that sets the required signalling.","evidenceIds":["e1","e3"]},"action":{"text":"Class the works in one of six categories, taking the highest authorised speed where a road carries several speed limits.","evidenceIds":["e1","e2","e3"]},"conditions":[{"text":"Category 1: works on motorways and on public roads where the maximum authorised speed is above 90 km/h.","evidenceIds":["e4","e14"]},{"text":"Category 2: above 50 km/h and at most 90 km/h; category 3: at most 50 km/h.","evidenceIds":["e5","e6"]},{"text":"Category 4: works outside the carriageway that are a danger for pedestrians, cyclists and riders of two-wheeled mopeds.","evidenceIds":["e7"]},{"text":"Category 5: works carried out between sunrise and nightfall when one can see clearly up to about 200 m; category 6: mobile works that hinder traffic briefly by their low speed or frequent stops.","evidenceIds":["e8","e9"]},{"text":"Strongly hindering works take, at any point, at least one traffic lane or the width of one lane from traffic on the carriageway; hardly hindering works take less, or stand outside the carriageway but influence its traffic.","evidenceIds":["e10","e11","e12","e13"]}],"quantities":[{"text":"Speed bands: above 90 km/h; above 50 up to 90 km/h; 50 km/h or less; visibility of about 200 m for category 5.","evidenceIds":["e4","e5","e6","e8","e14"]}],"limitations":["Source: Official Gazette of 21 May 1999 (gazette-1999-05-21-works-signalling-annexes, archived PDF of the whole issue). The Poppler layout extraction prints the French and Dutch columns side by side on one line, so each quotation is a fragment of one column; both language versions are authentic. This is the wording as first published, not a consolidated text.","The Justel consolidation of the ministerial decree of 7 May 1999 (road-works-signalling-ministerial-decree-1999, text updated to 11 February 2021) shows the same wording with no later amendment, entry into force on 1 July 1999 and a repeal for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72). Per the regulatory register, art. 55 of the Flemish traffic regulation of 19 July 2024 takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and whether this ministerial decree survives in Flanders is unknown; no Brussels replacement is saved. Force in each region on 9 December 2026 was not verified.","Annexes 1 to 4 (additional panels, beacons, signalling devices and the barrier) are drawings that the text extraction does not capture; the types they define (for example type I or II of annex 2) must be read in the original images.","The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.","Passages p-2370dc931f62dac1d304ba39 and p-110b1d121225e73ac5693b8f (art. 1.11) lie outside the assigned packages and are cited as context; the strongly/hardly hindering split is quoted for category 1 and repeated in the same words for categories 2 and 3.","For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.","Research proposition reviewed by Opus against the saved texts, not validated; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."]}
+```
+
+## lk-f684bb25-24b0-442d-81e4-9f1528aacaf9
+
+- inputSha256: `e48c63f393d2ac002c44daf03d588f1e5994278beed807e3a1b490e0f69d93ae`
+- dependencyDigests: `{}`
+- passages: gazette-1999-05-21-works-signalling-annexes/p-e439fe66e9b0c0a79eeda02c (context), gazette-1999-05-21-works-signalling-annexes/p-c9a0b0afb2cccae62f3dca47 (cited), gazette-1999-05-21-works-signalling-annexes/p-8f01a8b093aaf17488b7d8b8 (cited), gazette-1999-05-21-works-signalling-annexes/p-95eacb4181f3c5b0b762b9b6 (cited), gazette-1999-05-21-works-signalling-annexes/p-1ce1bf5a282d87e020e7b698 (context), road-works-signalling-ministerial-decree-1999/p-014272819fa285710ce01f69 (context), road-works-signalling-ministerial-decree-1999/p-63e386793d173c824a48ba9a (cited), road-works-signalling-ministerial-decree-1999/p-892c0176aadac9ec6fd7e0b9 (context), gazette-1999-05-21-works-signalling-annexes/p-34ea0f2769bf9db3863bb059 (context), gazette-1999-05-21-works-signalling-annexes/p-54296e676f09d4a8ced7b778 (cited), gazette-1999-05-21-works-signalling-annexes/p-0641c17db5982d14f57acc9b (context), walloon-worksite-signalling-decree-2020/p-2b557b142f8cfaa1ada797d5 (context), walloon-worksite-signalling-decree-2020/p-f70259084ced33af36e87607 (cited), walloon-worksite-signalling-decree-2020/p-70e9d5bce4b787b270be14a3 (cited), walloon-worksite-signalling-decree-2020/p-dd0a394e64a459594b089656 (context), flemish-traffic-regulation-government-decree-2024-07-19/p-50ca62741d7cd66cc20924e6 (context), flemish-traffic-regulation-government-decree-2024-07-19/p-b5f39022c3539bebdd0f242a (cited), flemish-traffic-regulation-government-decree-2024-07-19/p-da66ec27b48244ef0bde6917 (cited), flemish-traffic-regulation-government-decree-2024-07-19/p-5266f9d7f33372debb099edc (context), brussels-public-road-code-2024/p-e2dc7a2077e5e43de5862971 (context), brussels-public-road-code-2024/p-f368821688ec54215b77d170 (cited), brussels-public-road-code-2024/p-c6188d3a919beb78120e861f (cited), brussels-public-road-code-2024/p-7f28c5d71766005926f25b9c (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-f684bb25-24b0-442d-81e4-9f1528aacaf9","kind":"amendment","title":"Ministerial decree of 7 May 1999 on signalling works, arts. 11-13 (Gazette 21 May 1999): repeals the ministerial decree of 25 March 1977; signalling under authorisations issued before its entry into force may follow the 1977 decree except for category 1 works; it enters into force on the first day of the second month after publication, and arts. 3 to 7 on the first day of the fifth month","jurisdiction":"BE","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-c9a0b0afb2cccae62f3dca47","quote":"Art. 11. L’arrêté ministériel du 25 mars 1977 relatif à la signalisation"},{"id":"e2","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-8f01a8b093aaf17488b7d8b8","quote":"Art. 12. S’agissant des autorisations délivrées conformément à l’arti-"},{"id":"e3","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-8f01a8b093aaf17488b7d8b8","quote":"du présent arrêté, la signalisation des chantiers à l’exception des"},{"id":"e4","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-8f01a8b093aaf17488b7d8b8","quote":"chantiers de 1ère catégorie, peut être placée comme prévu dans l’arrêté"},{"id":"e5","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-95eacb4181f3c5b0b762b9b6","quote":"Art. 13. Le présent arrêté entre en vigueur le premier jour du"},{"id":"e6","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-95eacb4181f3c5b0b762b9b6","quote":"deuxième mois qui suit sa publication au Moniteur belge, à l’exception"},{"id":"e7","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-95eacb4181f3c5b0b762b9b6","quote":"des articles 3 à 7 compris, qui entrent en vigueur le premier jour du"},{"id":"e8","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-95eacb4181f3c5b0b762b9b6","quote":"cinquième mois qui suit sa publication au Moniteur belge."},{"id":"e9","sourceId":"road-works-signalling-ministerial-decree-1999","passageId":"p-63e386793d173c824a48ba9a","quote":"Inwerkingtreding : 1 juli 1999"},{"id":"e10","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-54296e676f09d4a8ced7b778","quote":"Le Ministre de l’Intérieur et le Secrétaire d’Etat à la Sécurité,"},{"id":"e11","sourceId":"walloon-worksite-signalling-decree-2020","passageId":"p-f70259084ced33af36e87607","quote":"Het ministerieel besluit van 7 mei 1999 betreffende het signaleren van werken en verkeersbelemmeringen op de openbare weg wordt opgeheven."},{"id":"e12","sourceId":"walloon-worksite-signalling-decree-2020","passageId":"p-70e9d5bce4b787b270be14a3","quote":"Art. 73. Dit besluit treedt in werking op 1 maart 2021."},{"id":"e13","sourceId":"flemish-traffic-regulation-government-decree-2024-07-19","passageId":"p-b5f39022c3539bebdd0f242a","quote":"Art. 61. Het koninklijk besluit van 1 december 1975 houdende algemeen reglement op de politie van het wegverkeer en van het gebruik van de openbare weg wordt opgeheven."},{"id":"e14","sourceId":"flemish-traffic-regulation-government-decree-2024-07-19","passageId":"p-da66ec27b48244ef0bde6917","quote":"Dit besluit treedt in werking op [1 1 juni 2027]1."},{"id":"e15","sourceId":"brussels-public-road-code-2024","passageId":"p-f368821688ec54215b77d170","quote":"Art. 25. Het koninklijk besluit van 1 december 1975 houdende algemeen reglement op de politie van het wegverkeer en het gebruik van de openbare weg, wordt opgeheven."},{"id":"e16","sourceId":"brussels-public-road-code-2024","passageId":"p-c6188d3a919beb78120e861f","quote":"Dit besluit treedt in werking op [1 1 juni 2027]1"}],"actor":{"text":"The Minister of the Interior and the Secretary of State for Security, as authors of the decree.","evidenceIds":["e1","e10"]},"action":{"text":"Repeal the ministerial decree of 25 March 1977 on signalling works and obstacles on the public road and set a transitional rule and the entry into force.","evidenceIds":["e1","e2"]},"conditions":[{"text":"For authorisations under art. 78.1.1 of the Road Code issued before the entry into force, the signalling of works other than category 1 may be placed as under the 1977 decree.","evidenceIds":["e2","e3","e4"]}],"timing":[{"text":"Entry into force on the first day of the second month after publication in the Gazette, except arts. 3 to 7 (categories 2 to 6), on the first day of the fifth month after publication.","evidenceIds":["e5","e6","e7","e8"]},{"text":"With publication on 21 May 1999, Justel records the entry into force as 1 July 1999; by the same count arts. 3 to 7 would start on 1 October 1999, a date the copies do not state.","evidenceIds":["e9"]},{"text":"Repeal for the Walloon Region: art. 72 of the Walloon government decree of 16 December 2020 repeals the decree and art. 73 puts that decree into force on 1 March 2021.","evidenceIds":["e11","e12"]},{"text":"The Flemish traffic regulation (art. 61, in force on 1 June 2027 under art. 62) and the Brussels code of the public road (art. 25, in force on 1 June 2027 under art. 26) repeal the royal decree of 1 December 1975; neither article names the ministerial decree of 7 May 1999.","evidenceIds":["e13","e14","e15","e16"]}],"limitations":["Source: Official Gazette of 21 May 1999 (gazette-1999-05-21-works-signalling-annexes, archived PDF of the whole issue). The Poppler layout extraction prints the French and Dutch columns side by side on one line, so each quotation is a fragment of one column; both language versions are authentic. This is the wording as first published, not a consolidated text.","The Justel consolidation of the ministerial decree of 7 May 1999 (road-works-signalling-ministerial-decree-1999, text updated to 11 February 2021) shows the same wording with no later amendment, entry into force on 1 July 1999 and a repeal for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72). Per the regulatory register, art. 55 of the Flemish traffic regulation of 19 July 2024 takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and whether this ministerial decree survives in Flanders is unknown; no Brussels replacement is saved. Force in each region on 9 December 2026 was not verified.","Second reading, 10 December 2026, against the saved texts: the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020, arts. 72 and 73) repeals this decree for the Walloon Region from 1 March 2021. The Flemish traffic regulation of 19 July 2024 (arts. 61 and 62) and the Brussels decree of 29 August 2024 on the Brussels code of the public road (arts. 25 and 26) repeal only the royal decree of 1 December 1975, from 1 June 2027, and do not name this decree; the saved Road Code (road-code-1975) still holds art. 78 for Flanders and Brussels. No saved text repeals this decree for Flanders or Brussels, but the Justel copy stops at 11 February 2021, so a later repeal cannot be excluded from the saved texts, and what becomes of the decree on 1 June 2027 is not stated in them.","Annexes 1 to 4 (additional panels, beacons, signalling devices and the barrier) are drawings that the text extraction does not capture; the types they define (for example type I or II of annex 2) must be read in the original images.","The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.","Passage p-c9a0b0afb2cccae62f3dca47 (art. 11) lies outside the assigned packages and is cited as context. The transitional rule concerns authorisations issued before mid-1999 and has no practical effect today; recorded as history.","Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."]}
+```
+
+## lk-ff0353e4-f795-433e-9056-a28b80085b23
+
+- inputSha256: `e88ad1012e88770fe313ac53e82ec0d16fca6591b2a13aafb32ec8e5b563adea`
+- dependencyDigests: `{}`
+- passages: gazette-1999-05-21-works-signalling-annexes/p-5fb78e4aabd41adbba7c7986 (context), gazette-1999-05-21-works-signalling-annexes/p-e7c965988ff729d493b9bad5 (cited), gazette-1999-05-21-works-signalling-annexes/p-29eacceba3dda7c1ce469a24 (cited), gazette-1999-05-21-works-signalling-annexes/p-23aa6f252b711503fac6d435 (cited), gazette-1999-05-21-works-signalling-annexes/p-5e3eb4f14cb9ba3f295718ef (cited), gazette-1999-05-21-works-signalling-annexes/p-1a298527228db7e6bd4c7a08 (cited), gazette-1999-05-21-works-signalling-annexes/p-26b5d3a4b167b4d65171631b (cited), gazette-1999-05-21-works-signalling-annexes/p-f3114b3d29009e609fb30c25 (cited), gazette-1999-05-21-works-signalling-annexes/p-2d82e6bc6c0281869adb73c7 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-ff0353e4-f795-433e-9056-a28b80085b23","kind":"obligation","title":"Ministerial decree of 7 May 1999 on signalling works, art. 4 (category 3: roads of 50 km/h or less; Gazette 21 May 1999): A31 about 150 m before the works, an optional 30 km/h C43 where the layout requires it, an annex 4 barrier with a D1 sign with its lower edge at least 1.50 m above the ground and at least three amber flashing lights, cones at least 0.40 m high, lateral beacons at most 30 m apart, F47 at most 25 m beyond the end, and a pedestrian and cyclist corridor of 1.50 m or 2 m, exceptionally 1 m","jurisdiction":"BE","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-e7c965988ff729d493b9bad5","quote":"a) Le signal A31 est placé à environ 150 m du dispositif placé à"},{"id":"e2","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-5e3eb4f14cb9ba3f295718ef","quote":"c) Si la disposition des lieux l’exige, un signal C43 limitant la vitesse"},{"id":"e3","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-5e3eb4f14cb9ba3f295718ef","quote":"à 30 km/h peut être placé."},{"id":"e4","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-29eacceba3dda7c1ce469a24","quote":"a) Un dispositif de l’annexe 4 au présent arrêté est placé au début du"},{"id":"e5","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-29eacceba3dda7c1ce469a24","quote":"sont fixés à une distance maximale d’un mètre l’un de l’autre. Le"},{"id":"e6","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-26b5d3a4b167b4d65171631b","quote":"S’il est fait usage de cônes de trafic, ils ont une hauteur minimale de"},{"id":"e7","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-23aa6f252b711503fac6d435","quote":"a) Le signal F47 et les signaux de fin d’interdiction sont placés à 25 m"},{"id":"e8","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-23aa6f252b711503fac6d435","quote":"au maximum au-delà de la fin du chantier, ou après le dernier dispositif"},{"id":"e9","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-1a298527228db7e6bd4c7a08","quote":"b) Si l’emplacement du chantier oblige les piétons et les conducteurs"},{"id":"e10","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-1a298527228db7e6bd4c7a08","quote":"- d’au moins 1,50 m lorsqu’une seule de ces catégories d’usagers doit"},{"id":"e11","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-f3114b3d29009e609fb30c25","quote":"- d’au moins 2 m lorsque tant les piétons que les cyclistes et les"},{"id":"e12","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-f3114b3d29009e609fb30c25","quote":"possible, la largeur du couloir peut être réduite à 1 m."},{"id":"e13","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-1a298527228db7e6bd4c7a08","quote":"Ces dispositifs de balisage sont espacés au maximum de 30 m; ils"},{"id":"e14","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-e7c965988ff729d493b9bad5","quote":"Art. 4. Chantiers de 3ème catégorie."},{"id":"e15","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-26b5d3a4b167b4d65171631b","quote":"d) Si l’emplacement du chantier est tel que la circulation est interdite"},{"id":"e16","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-29eacceba3dda7c1ce469a24","quote":"nombre de feux ne peut être inférieur à trois."},{"id":"e17","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-f3114b3d29009e609fb30c25","quote":"soit par un dispositif suffisamment rigide, aangebracht over de volledige lengte, hetzij door een voldoende stevige"},{"id":"e18","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-29eacceba3dda7c1ce469a24","quote":"Un signal D1 dont la flèche est inclinée à environ 45° vers le sol est"},{"id":"e19","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-29eacceba3dda7c1ce469a24","quote":"au-dessus de la barrière; son bord inférieur se trouve au moins"},{"id":"e20","sourceId":"gazette-1999-05-21-works-signalling-annexes","passageId":"p-29eacceba3dda7c1ce469a24","quote":"1,50 m du sol."}],"actor":{"text":"Whoever signals category 3 works (roads with a maximum speed of 50 km/h or less).","evidenceIds":["e14"]},"action":{"text":"Place the advance, start, lateral and end signalling art. 4 prescribes.","evidenceIds":["e1","e4","e7"]},"conditions":[{"text":"A 30 km/h C43 sign may be placed where the layout of the place requires it.","evidenceIds":["e2","e3"]},{"text":"Where traffic is forbidden in both directions, each end barrier carries a C3 sign, possibly with \"except local traffic\".","evidenceIds":["e15"]},{"text":"Hardly hindering works (art. 4.2.3° b): where pedestrians, cyclists and moped riders must leave the pavement or cycle path for the carriageway, a corridor is laid out along the works, separated from the works by a sufficiently rigid device or a protective net.","evidenceIds":["e9","e10","e11","e17"]}],"exceptions":[{"text":"In exceptional circumstances of the place the corridor may be reduced to 1 m.","evidenceIds":["e12"]}],"quantities":[{"text":"A31 about 150 m before the device at the start of the works.","evidenceIds":["e1"]},{"text":"Start barrier with a D1 sign whose lower edge is at least 1.50 m above the ground and at least three amber flashing lights at most 1 m apart; traffic cones at least 0.40 m high; lateral beacons at most 30 m apart; F47 and end-of-prohibition signs at most 25 m beyond the end.","evidenceIds":["e5","e6","e7","e8","e13","e16","e18","e19","e20"]},{"text":"Corridor at least 1.50 m for one category of users, at least 2 m where pedestrians, cyclists and moped riders share it.","evidenceIds":["e10","e11"]}],"limitations":["Source: Official Gazette of 21 May 1999 (gazette-1999-05-21-works-signalling-annexes, archived PDF of the whole issue). The Poppler layout extraction prints the French and Dutch columns side by side on one line, so each quotation is a fragment of one column; both language versions are authentic. This is the wording as first published, not a consolidated text.","The Justel consolidation of the ministerial decree of 7 May 1999 (road-works-signalling-ministerial-decree-1999, text updated to 11 February 2021) shows the same wording with no later amendment, entry into force on 1 July 1999 and a repeal for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72). Per the regulatory register, art. 55 of the Flemish traffic regulation of 19 July 2024 takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and whether this ministerial decree survives in Flanders is unknown; no Brussels replacement is saved. Force in each region on 9 December 2026 was not verified.","Annexes 1 to 4 (additional panels, beacons, signalling devices and the barrier) are drawings that the text extraction does not capture; the types they define (for example type I or II of annex 2) must be read in the original images.","The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.","Passage p-e7c965988ff729d493b9bad5 (start of art. 4) lies outside the assigned packages and is cited as context. Category 3 covers most urban street works of small contractors; the panel rule of this category is in the separate panel proposition of this batch.","For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.","Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."]}
+```
+
+## Passages
+
+Each passage once. Evidence source hashes and empty fields are left out of the records above; `legal-review.py check` verifies the hashes.
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-d20cb55f6942716c07fc29e0 (context by lk-148a1311-5c8a-4a7a-8354-1384b5675788)
+
+```text
+Article 1er. L’article R.IV.1-1 du Code du Développement territorial - Partie règlementaire, modifié en dernier lieu
+par l’arrêté du Gouvernement wallon du 25 avril 2024, est remplacé par ce qui suit :
+« Art. R.IV.1-1. Actes, travaux et installations exonérés du permis d’urbanisme, d’impact limité ou qui ne requièrent
+pas le concours obligatoire d’un architecte.
+La nomenclature qui suit détermine les actes, travaux et installations qui :
+1° sont exonérés du permis d’urbanisme ;
+2° sont d’impact limité au sens des articles D.IV.16 et D.IV.48 ;
+3° ne requièrent pas l’intervention obligatoire d’un architecte.
+Ne sont pas exonérés du permis d’urbanisme les actes et travaux qui visent la :
+1° modification de l’enveloppe d’un bâtiment, d’une construction ou d’une installation, son agrandissement, sa
+destruction ou sa démolition ainsi que la construction ou la reconstruction d’une véranda ou d’un volume annexe et
+qui se situent dans une zone de protection au sens de l’article D.3, 45°, du Code wallon du Patrimoine ;
+2° modification de l’enveloppe d’un bâtiment, d’une construction ou d’une installation, son agrandissement, sa
+destruction ou sa démolition ainsi que la construction ou la reconstruction d’une véranda ou d’un volume annexe d’un
+bien repris pastillé à l’inventaire régional du patrimoine ;
+3° modification, la destruction, la démolition ou le déplacement d’un bien immobilier qui relève du petit
+patrimoine populaire et qui bénéficie ou qui a bénéficié de l’intervention financière de la Région.
+Conformément à la partie décrétale du Code, les actes et travaux d’impact limité ne préjudicient pas :
+1° de l’avis préalable conforme du fonctionnaire délégué visé à l’article D.IV.17 ;
+2° de l’avis préalable obligatoire du fonctionnaire délégué visé
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-f96512b5e0e375bbdfa7fc53 (cited by lk-148a1311-5c8a-4a7a-8354-1384b5675788)
+
+```text
+a) à l’article D.IV.16, alinéa 1er, 2°, si la demande implique un écart ;
+b) à l’article D.IV.16, alinéa 1er, 3° si la demande implique un ou plusieurs écarts par rapport à la carte d’affectation
+des sols ou au guide régional d’urbanisme ;
+MONITEUR BELGE — 29.04.2025 — BELGISCH STAATSBLAD 45481
+3° de l’avis préalable facultatif du fonctionnaire délégué s’il est sollicité par le collège communal.
+Les actes et travaux dispensés de permis ne préjudicient pas à l’application du décret du 28 novembre 2013 relatif
+à la performance énergétique des bâtiments et de ses arrêtés d’exécution conformément aux dispositions de ce décret ;
+Au sens de la présente nomenclature, on entend par :
+1° armoire technique : l’armoire installée à proximité d’une antenne de télécommunication ou d’un site d’antennes
+et à l’intérieur de laquelle sont placés des éléments techniques nécessaires au bon fonctionnement d’une antenne ou
+d’un site d’antennes de télécommunications tels que la distribution électrique, les batteries de secours, les éléments de
+transmission et les systèmes de refroidissement, y compris son support ; les armoires pour le transport, la distribution
+et les raccordements privés d’électricité et de gaz, à l’intérieur desquelles sont placés les éléments techniques
+nécessaires au bon fonctionnement de ces installations tels que des armoires de détente ou de raccordement en gaz, des
+armoires de raccordement ou de sectionnement basse et moyenne tension en électricité, des armoires de
+télécommunication, des bornes de rechargement en électricité et en gaz ;
+2° emprise au sol : la surface qui correspond à la projection verticale au sol, calculée à partir de l’extérieur des murs,
+de l’installation ou de la construction, exception faite des saillies traditionnelles ou des éléments architecturaux tels des
+oriels, des balcons en porte-à-faux non couverts, des débordements de toiture ;
+3° enveloppe : l’ensemble des parois du volume protégé qui est constitué de tous les espaces d’un bâtiment qui est
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-bb75009463a6ed7e01954542 (context by lk-148a1311-5c8a-4a7a-8354-1384b5675788)
+
+```text
+protégé, du point de vue thermique, de l’environnement extérieur (air ou eau), du sol et de tous les espaces adjacents ;
+4° espace de cours et jardins : l’espace au sol à vocation d’agrément lié à une habitation situé soit à l’arrière, soit
+à l’avant, soit sur le côté de celle-ci et constitué : a) soit, d’une cour qui est l’espace pourvu d’un revêtement en dur ou
+en matériau discontinu ; b) soit, d’un jardin qui est l’espace végétalisé ; c) soit, d’une combinaison de ces deux éléments ;
+5° installation technique visée au point Y: les équipements techniques installés sur un site à proximité des antennes
+de télécommunications ou d’installations de télédistribution, de fibre optique, de transport et de distribution
+d’électricité et de gaz et qui sont nécessaires au bon fonctionnement et à la sécurité du site, tels que les câbles fixés au
+sol, les chemins de câbles couvrant les câbles fixés au sol, les caillebotis, les boîtiers de modules radio distants, les
+concentrateurs, l’éclairage, les rambardes de sécurité amovibles, les systèmes de protection anti-foudre, les dalles de
+stabilisation de mâts, transformateurs de mesure, de protections électriques et de point neutre, les batteries, les groupes
+électrogènes, les murs anti-bruits autour des transformateurs, les encuvements, citernes et cuves enterrées, l’égouttage
+interne ;
+6° pergola : la petite structure de jardin faite de poutres en forme de toiture soutenue par des colonnes, qui sert de
+support à des plantes grimpantes ;
+7° propriété : un ensemble immobilier homogène en droit et en fait ;
+8° ruche : une structure abritant une colonie d’abeilles ;
+9° rucher : un bâtiment construit pour abriter des ruches ;
+10° site technique déjà aménagé : les terrains sur lesquels se situent des installations pour la production, le
+transport et la distribution d’eau potable, d’électricité ou de gaz naturel ou pour l’épuration des eaux ;
+11° unité fonctionnelle : un ensemble d’éléments qui sont situés à proximité l’un de l’autre et qui, pris séparément
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-db7958dccc94889f3bb6142e (context by lk-148a1311-5c8a-4a7a-8354-1384b5675788)
+
+```text
+Artikel 1. Artikel R.IV.1-1 van het Waalse Wetboek van Ruimtelijke Ontwikkeling - Reglementair Deel, laatstelijk
+gewijzigd bij het besluit van de Waalse Regering van 25 april 2024, wordt vervangen door wat volgt:
+″Art. R.IV.1-1. Handelingen, werken en installaties vrijgesteld van de stedenbouwkundige vergunning, met een
+beperkte impact of die de verplichte medewerking van een architect niet vereisen.
+Volgende nomenclatuur bepaalt de handelingen, werken en installaties die:
+1° vrijgesteld worden van een stedenbouwkundige vergunning;
+2° een beperkte impact hebben in de zin van de artikelen D.IV.16 en D.IV.48;
+3° niet de verplichte tussenkomst van een architect vereisen.
+Van een stedenbouwkundige vergunning worden niet vrijgesteld, de handelingen en werken die betrekking
+hebben op:
+1° de wijziging van de bouwschil van een gebouw, van een bouwwerk of van een installatie, de uitbreiding,
+vernietiging of sloop ervan en de bouw of herbouw van een veranda of van een bijgebouw en die zich bevinden in een
+beschermingszone in de zin van artikel D.3, 45°, van het Waalse Ergoedwetboek;
+MONITEUR BELGE — 29.04.2025 — BELGISCH STAATSBLAD 45521
+2° de wijziging van de bouwschil van een gebouw, van een bouwwerk of een van installatie, de uitbreiding,
+vernietiging of sloop ervan en de bouw of herbouw van een veranda of van een bijgebouw van een goed opgenomen
+met stippen in de gewestelijke inventaris van het erfgoed;
+3° de wijziging, de vernietiging, de sloop of de verplaatsing van een onroerend goed dat tot het klein
+volkspatrimonium behoort en dat in aanmerking komt of is gekomen voor de financiële tegemoetkoming van het
+Gewest.″;
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-10683a9cccc0438d9f27f8ff (cited by lk-148a1311-5c8a-4a7a-8354-1384b5675788)
+
+```text
+Overeenkomstig het decreetgevend deel van het Wetboek doen de handelingen en werken met een beperkte
+impact geen afbreuk aan:
+1° het voorafgaand eensluidend advies van de gemachtigd ambtenaar bedoeld in artikel D.IV.17 ;
+2° het voorafgaand eensluidend advies van de gemachtigd ambtenaar bedoeld
+a) in artikel D.IV.16, eerste lid, 2°, indien de aanvraag een afwijking inhoudt;
+b) in artikel D.IV.16, eerste de lid, 3°, wanneer de aanvraag één of meerdere afwijkingen inhoudt ten opzichte van
+de bodembestemmingskaart of de gewestelijke handleiding voor stedenbouw″;
+3° het facultatief voorafgaand advies van de gedelegeerde ambtenaar indien het gemeentecollege hierom vraagt.
+De handelingen en werken die zijn vrijgesteld van vergunningen doen geen afbreuk aan de toepassing van het
+decreet van 28 november 2013 betreffende de energieprestatie van gebouwen en zijn uitvoeringsbesluiten overeen-
+komstig de bepalingen van dit decreet;
+In de zin van deze nomenclatuur wordt verstaan onder :
+1° technische kast : kast, geplaatst in de nabijheid van een telecommunicatieantenne of een locatie voor
+telecommunicatieantennes en waarin de nodige technische elementen geplaatst zijn voor de goede werking van een
+telecommunicatieantenne of een locatie voor telecommunicatieantennes, zoals elektriciteitsdistributie, noodbatterijen,
+transmissie-elementen en koelsystemen, met inbegrip van het steunelement; kasten voor het transport, de distributie
+en de particuliere aansluiting van elektriciteit en gas, waarin de technische elementen zijn ondergebracht die nodig zijn
+voor de goede werking van deze installaties, zoals gasverbindingskasten, laag- en middenspanningskasten voor het
+aansluiten of afsluiten van elektriciteit, telecommunicatiekasten, laad- en losstations voor elektriciteit en gas;
+2° grondinneming : het oppervlak dat overeenkomt met de verticale projectie op de grond, berekend van de
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-6f266f555cdf152b9d260ab3 (context by lk-148a1311-5c8a-4a7a-8354-1384b5675788)
+
+```text
+buitenkant van de muren, installatie of constructie, met uitzondering van het traditionele uitspringend deel of de
+architectonische elementen zoals erkers, onbedekte overhangende balkons en dakoverstekken;
+3° bouwschil : geheel van muren van het beschermde volume, gevormd door alle ruimten van een gebouw dat
+thermisch beschermd wordt van de buitenomgeving (lucht of water), van de bodem en alle omgevende ruimtes;″
+4° binnenplaats en tuin: de bij een woning behorende grondoppervlakte voor belevingsdoeleinden, gelegen hetzij
+aan de achterzijde, hetzij aan de voorzijde of aan de zijkant van de woning en bestaande uit: a) een binnenplaats, zijnde
+de ruimte voorzien van een verhard oppervlak of discontinu materiaal; b) een tuin, zijnde de begroeide ruimte; c) een
+combinatie van deze twee elementen;
+5° technische installatie bedoeld in punt Y : de technische uitrustingen, geplaatst in de nabijheid van de
+telecommunicatieantennes of kabeltelevisie-, glasvezel-, elektriciteits- en gastransmissie- en -distributie-installaties en
+die nodig zijn voor de goede werking en de veiligheid van de locatie, zoals aan de grond vastgemaakte kabels, de
+kabelgoten die bovenop aan de grond vastgemaakte kabels gevestigd zijn, de roostervloerplaten, de behuizing voor
+radiomodules op afstand, de verlichting, de verwijderbare veiligheidshandleiders, de bliksemafleidsystemen of de
+stabilisatieplaten voor masten, meet-, elektrische beveiligings- en nulpunttransformatoren, batterijen, generatoren,
+geluidsschermen rond transformatoren, ondergrondse kuipen, tanks en vaten, interne drainage;
+6° pergola: de kleine tuinstructuur bestaande uit dakvormige balken, ondersteund door kolommen, die
+klimplanten ondersteunen;
+7° eigendom: een in feite en in rechte homogeen onroerend geheel;
+8° bijenkorf: structuur waarin een bijenvolk ondergebracht is ;
+9° bijenkast: een gebouw, opgetrokken om bijenkorven in onder te brengen ;
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-7941befad215c45d62493969 (context by lk-148a1311-5c8a-4a7a-8354-1384b5675788)
+
+```text
+Art. 6. A l’article 152 du même arrêté du 25 avril 2024, tel que modifié par l’arrêté du Gouvernement wallon du
+23 juillet 2024, les modifications suivantes sont apportées :
+1° à l’alinéa 2, les mots « 43, 1° à 26°, a), 45, 2° « sont abrogés ;
+2° à l’alinéa 2, la phrase « Le dernier alinéa de l’article 43 insérant une rubrique « Z/1 « , « Commerces « entre en
+vigueur le 1er août 2024 » est abrogée.
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-ed16b4f394ed0b58a38753cd (cited by lk-148a1311-5c8a-4a7a-8354-1384b5675788)
+
+```text
+Art. 7. Le présent arrêté entre en vigueur le 1er mai 2025.
+Par dérogation à l’alinéa 1er, les rubriques U1, V1 et V2 reprises à l’article 1er entre en vigueur le 1er juillet 2025.
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-98ea961f61093908f58bda7f (context by lk-148a1311-5c8a-4a7a-8354-1384b5675788)
+
+```text
+Art. 8. Le Ministre qui a l’aménagement du territoire dans ses attributions est chargé de l’exécution du présent
+arrêté.
+Namur, le 10 avril 2025.
+Pour le Gouvernement :
+Le Ministre-Président et Ministre du Budget, des Finances, de la Recherche et du Bien-être animal,
+A. DOLIMONT
+Le Ministre du Territoire, des Infrastructures, de la Mobilité et des Pouvoirs locaux,
+F. DESQUESNES
+VERTALING
+WAALSE OVERHEIDSDIENST
+[C − 2025/003388]
+10 APRIL 2025. — Besluit van de Waalse Regering ter vervanging van artikel R.IV.1-1 van hetWaalse Wetboek
+van Ruimtelijke Ontwikkeling - Reglementair deel
+De Waalse Regering,
+Gelet op het Wetboek van Ruimtelijke Ontwikkeling, artikel D.IV.1, laatst gewijzigd bij het decreet van
+13 december 2023;
+Gelet op het Waalse Wetboek van Ruimtelijke Ontwikkeling (Reglementair deel);
+Gelet op het rapport van 20 september 2024, opgemaakt overeenkomstig artikel 3, 2°, van het decreet van
+11 april 2014 houdende uitvoering van de resoluties van de Vrouwenconferentie van de Verenigde Naties die
+in september 1995 in Peking heeft plaatsgehad en tot integratie van de genderdimensie in het geheel van de
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-2d82e6bc6c0281869adb73c7 (context by lk-94099822-b5fb-4d1f-b7ff-c38e33ac50ca, lk-ff0353e4-f795-433e-9056-a28b80085b23)
+
+```text
+responsable de la signalisation et son numéro de téléphone. de verantwoordelijke voor de signalisatie en diens telefoonnummer.
+La hauteur des lettres et des chiffres apposés sur ce panneau est d’au De letters en cijfers op dit bord hebben een hoogte van ten minste
+moins 0,06 m. 0,06 m.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-6ae3b66b74e5c5141ee5f802 (cited by lk-94099822-b5fb-4d1f-b7ff-c38e33ac50ca)
+
+```text
+Art. 5. Chantiers de 4ème catégorie. Art. 5. Werken van 4e categorie.
+5.1. L’emplacement du chantier oblige les piétons, les conducteurs de 5.1. De ligging van het werk noodzaakt de voetgangers, de fietsers en
+bicyclettes et de cyclomoteurs à deux roues de quitter le trottoir ou la de bestuurders van tweewielige bromfietsen om het trottoir of fietspad
+piste cyclable, sans emprunter la chaussée. te verlaten, zonder op de rijbaan te komen.
+5.1.1° signalisation à distance : 5.1.1° signalisatie op afstand :
+un signal A31 complété par un panneau additionnel du type I de een verkeersbord A31 aangevuld met een onderbord van type I van
+l’annexe 1 au présent arrêté, est placé à 50 m du début du chantier. bijlage 1 bij dit besluit, wordt geplaatst op 50 m vóór het begin van het
+werk.
+5.1.2° signalisation sur place, au début du chantier : 5.1.2° signalisatie ter plaatse aan het begin van het werk :
+un dispositif de l’annexe 4 au présent arrêté doit être placé au début een inrichting van bijlage 4 bij dit besluit moet aan het begin van het
+du chantier. Au moins un feu jaune-orange clignotant doit être placé sur werk geplaatst worden. Er moet ten minste één oranjegeel knipperlicht
+le dispositif. op de inrichting geplaatst worden.
+5.1.3° signalisation latérale : 5.1.3° zijdelingse signalisatie :
+a) Le long du chantier, un couloir est aménagé : a) Langsheen het werk wordt een gang aangebracht van :
+- d’au moins 1,50 m lorsqu’une seule de ces catégories d’usagers doit - ten minste 1,50 m wanneer slechts één van de categorieën van
+l’emprunter; weggebruikers er moet gebruik van maken;
+- d’au moins 2 m lorsque tant les piétons que les cyclistes et les - ten minste 2 m wanneer zowel voetgangers, fietsers als bestuurders
+conducteurs de cyclomoteurs à deux roues doivent l’emprunter. van tweewielige bromfietsen er samen moeten gebruik van maken.
+Lorsque dans des circonstances exceptionnelles des lieux, cela n’est pas Wanneer in uitzonderlijke omstandigheden de plaatsgesteldheid dit
+possible, la largeur du couloir peut être réduite à 1 m. niet toelaat, mag de breedte van de gang teruggebracht worden tot 1 m.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-358d5d5aeee477c8ed7d255b (cited by lk-94099822-b5fb-4d1f-b7ff-c38e33ac50ca)
+
+```text
+b) Le balisage latéral qui sépare la circulation des piétons, des b) De zijdelingse afbakening die het verkeer van de voetgangers, de
+cyclistes et des conducteurs de cyclomoteurs à deux roues de celle des fietsers en de bestuurders van tweewielige bromfietsen van dat van de
+autres usagers, est réalisé par un des dispositifs du type II de l’annexe 2 andere weggebruikers scheidt, wordt aangebracht door een van de
+au présent arrêté et éclairé de manière adéquate. middelen van type II van bijlage 2 bij dit besluit en op gepaste manier
+verlicht.
+S’il est fait usage de cônes de trafic, ils ont une hauteur minimale de Wanneer verkeerskegels worden gebruikt, hebben zij een minimale
+0,40 m. hoogte van 0,40 m.
+c) Lorsque la différence de niveau entre le chantier et l’endroit où les c) Wanneer het niveauverschil tussen het werk en de plaats waar de
+piétons, les cyclistes et les conducteurs de cyclomoteurs à deux roues se voetgangers, de fietsers en de bestuurders van tweewielige bromfietsen
+trouvent, est de plus de 0,20 m, soit un dispositif suffisamment solide, zich bevinden meer dan 0,20 m bedraagt, wordt over de volledige
+soit un filet de protection est placé sur toute la longueur. lengte hetzij een voldoende stevige inrichting, hetzij een beschermnet
+aangebracht.
+Si cette différence de niveau est inférieure à 0,20 m, il est fait usage Indien dit niveauverschil minder dan 0,20 m bedraagt, worden de
+de cônes de trafic du type II de l’annexe 2 au présent arrêté. verkeerskegels van type II van bijlage 2 bij dit besluit gebruikt.
+Ils sont espacés au maximum de 5 m. Zij worden ten hoogste op 5 m van elkaar geplaatst.
+Ils ont une hauteur minimale de 0,40 m. Zij hebben een minimale hoogte van 0,40 m.
+d) La signalisation latérale est éclairée de manière adéquate au moyen d) De zijdelingse signalisatie wordt op gepaste manier verlicht met
+de lampes de couleur blanche ou jaunâtre. witte of gele lampen.
+5.1.4° Signalisation de fin de chantier : 5.1.4° Signalisatie van het einde van het werk :
+a) Le signal F47 est placé à 25 m environ au-delà de la fin du chantier a) Het verkeersbord F47 wordt geplaatst op ongeveer 25 m voorbij
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-3c2e457e9d1161d6c5ca4977 (cited by lk-94099822-b5fb-4d1f-b7ff-c38e33ac50ca)
+
+```text
+ou après le dernier dispositif de balisage. het einde van het werk of voorbij het laatste afbakeningsmiddel.
+b) L’entrepreneur place à 30 m environ au-delà de la fin du chantier, b) Ongeveer 30 m voorbij het werk plaatst de aannemer een bord
+un panneau indiquant en jaune sur fond noir le nom du responsable de waarop in het geel, op een zwarte achtergrond, de naam staat van de
+la signalisation et son numéro de téléphone. verantwoordelijke voor de signalisatie en diens telefoonnummer.
+La hauteur des lettres et des chiffres apposés sur ce panneau est d’au De letters en cijfers op dit bord hebben een hoogte van ten minste
+moins 0,06 m. 0,06 m.
+MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD 17819
+5.2. L’emplacement du chantier n’oblige pas les piétons, les cyclistes 5.2. De ligging van het werk noodzaakt de voetgangers, de fietsers en
+et les conducteurs de cyclomoteurs à deux roues de quitter le trottoir ou de bestuurders van tweewielige bromfietsen niet om het trottoir of het
+la piste cyclable : fietspad te verlaten :
+La signalisation mentionnée ci-après ne peut être placée pour autant De hierna vermelde signalisatie mag slechts geplaatst worden
+que les piétons, les cyclistes et les conducteurs de cyclomoteurs à deux voorzover de voetgangers, de fietsers en de bestuurders van tweewie-
+roues disposent d’un couloir d’au moins 1,00 m. lige bromfietsen over een gang beschikken van ten minste 1,00 m breed.
+Si ce n’est pas le cas, le chantier est signalé conformément à Is dit niet het geval, dan wordt het werk gesignaleerd overeenkom-
+l’article 5.1. du présent arrêté. stig artikel 5.1. van dit besluit.
+5.2.1. Chantiers qui sont établis sur une distance de plus de 20 m 5.2.1. Werken die ingeplant zijn over een afstand van meer dan
+environ. ongeveer 20 m.
+5.2.1.1° signalisation à distance : 5.2.1.1° signalisatie op afstand :
+le signal A31, complété par un panneau additionnel du type I de het verkeersbord A31 aangevuld met een onderbord van type I van
+l’annexe 1 au présent arrêté, est placé à environ 50 m. bijlage 1 bij dit besluit, wordt geplaatst op ongeveer 50 m.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-33665e62bddd6c5a99a1280e (cited by lk-94099822-b5fb-4d1f-b7ff-c38e33ac50ca)
+
+```text
+5.2.1.2° signalisation sur place au début du chantier : 5.2.1.2° signalisatie ter plaatse aan het begin van het werk :
+un dispositif de l’annexe 4 au présent arrêté est placé sur toute la een inrichting van bijlage 4 bij dit besluit wordt geplaatst over gans
+largeur du chantier. Au moins un feu jaune-orange clignotant est placé de breedte van het werk. Er wordt minstens één oranjegeel knipperlicht
+sur le dispositif. op de inrichting geplaatst.
+5.2.1.3° signalisation latérale : 5.2.1.3° zijdelingse signalisatie :
+a) Lorsque la différence de niveau entre le chantier et l’endroit où les a) Wanneer het niveauverschil tussen het werk en de plaats waar de
+piétons, les cyclistes et les conducteurs de cyclomoteurs à deux roues se voetgangers, de fietsers, en de bestuurders van tweewielige bromfiet-
+trouvent, est de plus de 0,20 m, soit un dispositif suffisamment solide, sen zich bevinden meer dan 0,20 m bedraagt, wordt over de volledige
+soit un filet de protection est placé sur toute la longueur. lengte hetzij een voldoende stevige inrichting, hetzij een beschermnet
+aangebracht.
+Si cette différence de niveau est inférieure à 0,20 m, il est fait usage Indien dit niveauverschil minder dan 0,20 m bedraagt, worden de
+de cônes de trafic du type II de l’annexe 2 au présent arrêté. verkeerskegels van type II van bijlage 2 bij dit besluit gebruikt.
+Ils sont espacés au maximum de 5 m. Zij worden ten hoogste op 5 m van elkaar geplaatst.
+Ils ont une hauteur minimale de 0,40 m. Zij hebben een minimale hoogte van 0,40 m.
+b) La signalisation latérale est éclairée de manière adéquate au moyen b) De zijdelingse signalisatie wordt op gepaste manier verlicht met
+de lampes de couleur blanche ou jaunâtre. witte of geelachtige lampen.
+c) Le signal F47 est placé à 25 m environ au-delà de la fin du chantier c) Het verkeersbord F47 wordt geplaatst op ongeveer 25 m voorbij
+ou après le dernier dispositif de balisage. het einde van het werk of voorbij het laatste afbakeningsmiddel.
+L’entrepreneur place à 30 m environ au-delà de la fin du chantier, un Ongeveer 30 m voorbij het werk plaatst de aannemer een bord
+panneau indiquant en jaune sur fond noir le nom du responsable de la waarop in het geel, op een zwarte achtergrond, de naam staat van de
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-b5181ad4f03523b5b29a6329 (cited by lk-94099822-b5fb-4d1f-b7ff-c38e33ac50ca)
+
+```text
+signalisation et son numéro de téléphone. verantwoordelijke voor de signalisatie en diens telefoonnummer.
+La hauteur des lettres et des chiffres apposés sur ce panneau est d’au De letters en cijfers op dit bord hebben een hoogte van ten minste
+moins 0,06 m. 0,06 m.
+5.2.2. Chantiers qui sont établis sur une distance de moins de 20 m 5.2.2. Werken die ingeplant zijn over een afstand van minder dan
+environ : tout le chantier est balisé soit par un dispositif suffisamment ongeveer 20 m : het volledige werk wordt afgebakend hetzij door een
+rigide, soit par un filet de protection, et éclairé de manière adéquate au voldoende stevige inrichting, hetzij door een beschermnet, en op
+moyen de lampes de couleur blanche ou jaunâtre. gepaste manier verlicht met witte of geelachtige lampen.
+5.3. Chantiers établis sur les accotements sur lesquels les piétons 5.3. Werken die uitgevoerd worden op de bermen die de voetgangers
+doivent circuler à défaut de trottoirs. moeten volgen tengevolge van het ontbreken van trottoirs.
+5.3.1° Le chantier est délimité soit par un dispositif de l’annexe 4 au 5.3.1° Het werk wordt afgebakend hetzij met een inrichting van
+présent arrêté, soit par un des dispositifs du type II de l’annexe 2 au bijlage 4 bij dit besluit, hetzij met een van de middelen van type II van
+présent arrêté, soit par un filet de protection. bijlage 2 bij dit besluit, hetzij met een beschermnet.
+Le chantier est éclairé de manière adéquate au moyen de lampes de Het werk wordt op gepaste manier verlicht met witte of geelachtige
+couleur blanche ou jaunâtre. lampen.
+5.3.2° Un couloir d’au moins 1,00 m de largeur doit rester disponible 5.3.2° Er moet een gang van ten minste 1,00 m breed beschikbaar
+pour les piétons. blijven voor de voetgangers.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-abafdf72cefc4c0239451b28 (context by lk-94099822-b5fb-4d1f-b7ff-c38e33ac50ca)
+
+```text
+Art. 6. Chantiers de 5ème catégorie. Art. 6. Werken van 5e categorie.
+6.1. Sur les autoroutes et sur les autres voies publiques où la vitesse 6.1. Op de autosnelwegen en op andere openbare wegen waar de
+maximale autorisée est supérieure à 90 km/h. maximum toegelaten snelheid hoger is dan 90 km/h.
+6.1.1. Chantiers gênant fortement la circulation. 6.1.1. Werken die het verkeer sterk hinderen.
+La signalisation prévue aux articles 2.1.1. et 2.1.2. du présent arrêté De signalisatie voorzien in de artikelen 2.1.1. en 2.1.2. van dit besluit
+est applicable. zijn van toepassing.
+Toutefois : Evenwel :
+1° pour la signalisation à distance : 1° voor de signalisatie op afstand :
+- le guidage est réalisé par un des dispositifs du type II de l’annexe 2 - wordt de geleiding aangebracht door een van de middelen van type
+au présent arrêté. Ils sont placés à une distance maximale de 10 m. Les II van bijlage 2 bij dit besluit. Zij worden op ten hoogste 10 m van elkaar
+signaux D1 et un éclairage ne sont pas nécessaires. geplaatst. De verkeersborden D1 en een verlichting zijn niet noodza-
+kelijk.
+- sur les autoroutes, les signaux du modèle F79 à F85 sont placés à - worden op de autosnelwegen de verkeersborden van het model F79
+1.500 m et répétés à 750 m. Ces signaux peuvent être incorporés dans le tot F85 geplaatst op 1.500 m en herhaald op 750 m. Deze borden mogen
+dispositif du type I de l’annexe 3 au présent arrêté. Ils ne doivent pas opgenomen worden in de inrichting van type I van bijlage 3 tot dit
+être répétés à gauche de la chaussée. besluit. Zij moeten niet herhaald worden aan de linkerkant van de
+rijbaan.
+- sur les autoroutes, le signal C43 qui limite la vitesse à 70 km/h est - wordt op de autosnelwegen het verkeersbord C43 dat de snelheid
+placé à 250 m. Il ne doit pas être répété. beperkt tot 70 km/h geplaatst op 250 m. Het moet niet herhaald
+worden.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-21b74f3016156e42ccc442db (cited by lk-9479acc3-a5b9-4e11-b73b-dd654ad03018, lk-ed05f988-6610-4600-a177-0b3589728e80)
+
+```text
+Art. 9. Dispositions particulières. Art. 9. Bijzondere bepalingen.
+9.1. Nonobstant les dispositions de l’article 2.1.1.1° f), les signaux 9.1. Onverminderd de bepalingen van artikel 2.1.1.1° f), mogen de
+peuvent être répétés à gauche. verkeersborden links herhaald worden.
+9.2. Sur les chantiers de grande étendue, le panneau indiquant en 9.2. Op de werken met een grote uitgestrektheid mag het bord
+jaune sur fond noir le nom du responsable de la signalisation et son waarop in het geel, op een zwarte achtergrond, de naam staat van de
+numéro de téléphone peut être répété le long du chantier même. verantwoordelijke voor de signalisatie en diens telefoonnummer,
+langsheen het werk herhaald worden.
+CHAPITRE II. — Obstacles HOOFDSTUK II. — Verkeersbelemmeringen
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-e439fe66e9b0c0a79eeda02c (cited by lk-9479acc3-a5b9-4e11-b73b-dd654ad03018, lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 10. Sans préjudice des dispositions des articles 51 et 78.2. du Art. 10. Onverminderd de bepalingen van de artikelen 51 en 78.2
+règlement général sur la police de la circulation routière, les mesures les van het algemeen reglement op de politie van het wegverkeer, moeten
+plus appropriées doivent être prises pour garantir la sécurité de la ter verzekering van de verkeersveiligheid de best geschikte maatrege-
+circulation. len genomen worden.
+De plus, entre la tombée et le lever du jour ainsi qu’en toute Tussen het vallen van de avond en het aanbreken van de dag en in
+circonstance où il n’est plus possible de voir distinctement jusqu’à une alle omstandigheden wanneer het niet meer mogelijk is duidelijk te
+distance d’environ 200 m, les obstacles sont signalés par des feux zien tot op een afstand van ongeveer 200 m, worden de verkeersbe-
+d’intensité lumineuse suffisante. lemmeringen bovendien gesignaleerd door lichten met een voldoende
+lichtsterkte.
+CHAPITRE III. — Disposition finale HOOFDSTUK III. — Slotbepaling
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-c9a0b0afb2cccae62f3dca47 (cited by lk-9479acc3-a5b9-4e11-b73b-dd654ad03018, lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 11. L’arrêté ministériel du 25 mars 1977 relatif à la signalisation Art. 11. Het ministerieel besluit van 25 maart 1977 betreffende het
+des chantiers et des obstacles sur la voie publique est abrogé. signaleren van werken en verkeersbelemmeringen op de openbare weg
+wordt opgeheven.
+CHAPITRE IV. — Disposition transitoire HOOFDSTUK IV. — Overgangsbepaling
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-2e0535d7bea36be3f5554f05 (cited by lk-9479acc3-a5b9-4e11-b73b-dd654ad03018, lk-ed05f988-6610-4600-a177-0b3589728e80)
+
+```text
+piétons et les conducteurs de bicyclettes et de cyclomoteurs à deux geplaatst is dat de voetgangers, de fietsers en de bestuurders van
+roues à circuler sur la chaussée. tweewielige bromfietsen genoodzaakt zijn de rijbaan te volgen.
+8.5. Une inscription ou un panneau indiquant en jaune sur fond noir 8.5. Een opschrift of een bord waarop in het geel, op een zwarte
+le nom du responsable de la signalisation et son numéro de téléphone achtergrond, de naam staat van de verantwoordelijke voor de signali-
+est apposé sur une des parois latérales du conteneur. satie en diens telefoonnummer, wordt aangebracht op één van de
+zijkanten van de container.
+8.6. Les dispositions des articles 8.1. à 8.3. ne sont pas applicables aux 8.6. De bepalingen van de artikelen 8.1. tot 8.3. zijn niet van
+conteneurs placés sur des aires de stationnement qui ne sont pas situées toepassing op de containers die op een parking geplaatst zijn die niet
+le long de la chaussée et sur des emplacements lorsqu’ils ne gênent pas aan de rijbaan grenst en op de plaatsen waar ze het verkeer noch van
+la circulation des conducteurs ni des piétons. de bestuurders noch van de voetgangers hinderen.
+```
+
+### road-code-1975 p-b3f415516615927788474732 (context by lk-9479acc3-a5b9-4e11-b73b-dd654ad03018)
+
+```text
+77.8. <Ingevoegd bij KB 1997-07-16/32, art. 14, 2�; Inwerkingtreding : 01-10-1997> Een dambordmarkering die bestaat uit witte vierkanten, mag op de grond worden aangebracht.
+[3 Zij bakent af:
+- de bijzonder overrijdbare bedding voorbehouden aan voertuigen van geregelde diensten voor gemeenschappelijk vervoer,
+- de plaats die deze beddingen met elkaar verbindt of het begin of einde aankondigt van die bedding,
+- een overweg.]3
+Stilstaan en parkeren op deze markering is verboden.
+----------
+(1)<W 2022-05-15/07, art. 12, 099; Inwerkingtreding : 01-07-2022>
+(2)<KB 2022-07-30/21, art. 26, 100; Inwerkingtreding : 01-10-2022>
+(3)<KB 2022-07-30/21, art. 27, 100; Inwerkingtreding : 01-10-2022>
+HOOFDSTUK IV. - ALLERHANDE BEPALINGEN.
+```
+
+### road-code-1975 p-2b1dedac0bcd49515cca219d (cited by lk-9479acc3-a5b9-4e11-b73b-dd654ad03018)
+
+```text
+Art. 78. SIGNALEREN VAN WERKEN EN VERKEERSBELEMMERINGEN.
+78.1.1. Het signaleren van de op de openbare weg aangebrachte werken valt ten laste van diegene die de werken uitvoert.
+Wanneer verkeersborden betreffende de voorrang, verbodsborden, gebodsborden, verkeersborden betreffende het stilstaan en parkeren of voorlopige markeringen die de rijstroken aanduiden moeten worden aangewend, mag deze signalisatie slechts worden aangebracht op voorwaarde dat daartoe toelating is gegeven :
+- door de Minister tot wiens bevoegdheid het beheer van de autosnelwegen behoort of door zijn gemachtigde, zo het een autosnelweg betreft;
+- door de burgemeester of zijn gemachtigde zo het een andere openbare weg betreft.
+De toelating bepaalt in elk geval de verkeerstekens die zullen gebruikt worden.
+78.1.2. De verkeerstekens moeten weggenomen worden door diegene die de werken uitvoert zodra deze be�indigd zijn.
+78.2. De verkeersbelemmeringen moeten worden gesignaleerd :
+- hetzij door de overheid die het beheer van de openbare weg heeft, wanneer het een belemmering betreft die niet te wijten is aan de daad van een derde;
+- hetzij door hem die de belemmering in het leven geroepen heeft.
+Ingeval deze laatste in gebreke blijft, neemt de overheid die het beheer van de openbare weg heeft, deze verplichting op zich; de kosten die hieruit voortvloeien kunnen door die overheid teruggevorderd worden van de in gebreke gebleven persoon.
+Art. 78_WAALS_GEWEST.
+<Opgeheven bij DWG 2018-07-17/04, art. 89, 079; Inwerkingtreding : 01-01-2019>
+```
+
+### road-code-1975 p-51edaa91f897d024451bb8b5 (context by lk-9479acc3-a5b9-4e11-b73b-dd654ad03018)
+
+```text
+Art. 79. AFBAKENING VAN DE OPENBARE WEG.
+De randen van de openbare weg of van de rijbaan mogen gesignaleerd worden door reflectoren.
+Deze reflectoren moeten zodanig aangebracht zijn dat de weggebruikers aan hun rechterzijde slechts de rode of oranje en aan hun linkerzijde slechts de witte reflectoren zien.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-95eacb4181f3c5b0b762b9b6 (cited by lk-a4a83b26-b1ae-4b8c-88b6-179ee01ee835, lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 13. Le présent arrêté entre en vigueur le premier jour du Art. 13. Dit besluit treedt in werking de eerste dag van de tweede
+deuxième mois qui suit sa publication au Moniteur belge, à l’exception maand na die waarin het is bekendgemaakt in het Belgisch Staatsblad,
+des articles 3 à 7 compris, qui entrent en vigueur le premier jour du met uitzondering van de artikelen 3 tot en met 7, die in werking treden
+cinquième mois qui suit sa publication au Moniteur belge. de eerste dag van de vijfde maand na die waarin zij zijn bekendge-
+maakt in het Belgisch Staatsblad.
+Bruxelles, le 7 mai 1999. Brussel, 7 mei 1999.
+Le Ministre de l’Intérieur, De Minister van Binnenlandse Zaken,
+L. VAN DEN BOSSCHE L. VAN DEN BOSSCHE
+Le Secrétaire d’Etat à la Sécurité, De Staatssecretaris voor Veiligheid,
+J. PEETERS J. PEETERS
+MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD 17823
+ANNEXE 1 BIJLAGE 1
+à l’arrêté ministériel relatif à la signalisation des chantiers et des bij het ministerieel besluit betreffende het signaleren van werken en
+obstacles sur la voie publique. verkeersbelemmeringen op de openbare weg.
+Vu pour être annexé à l’arrêté ministériel du 7 mai 1999 relatif à la Gezien om te worden gevoegd bij het ministerieel besluit van
+signalisation des chantiers et des obstacles sur la voie publique. 7 mei 1999 betreffende het signaleren van werken en verkeersbelem-
+meringen op de openbare weg.
+Le Ministre de l’Intérieur, De Minister van Binnenlandse Zaken,
+L. VAN DEN BOSSCHE L. VAN DEN BOSSCHE
+Le Secrétaire d’Etat à la Sécurité, De Staatssecretaris voor Veiligheid,
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-1ce1bf5a282d87e020e7b698 (cited by lk-a4a83b26-b1ae-4b8c-88b6-179ee01ee835, lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+J. PEETERS J. PEETERS
+17824 MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD
+ANNEXE 2 BIJLAGE 2
+à l’arrêté ministériel relatif à la signalisation des chantiers et des bij het ministerieel besluit betreffende het signaleren van werken en
+obstacles sur la voie publique. verkeersbelemmeringen op de openbare weg.
+MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD 17825
+Pour la signalisation d’un même chantier, le balisage qui est placé à Voor de signalisatie van eenzelfde werk moeten de bakens die rechts
+droite ou à gauche du conducteur, doit être du même type. of links van de bestuurder worden geplaatst van hetzelfde type zijn.
+17826 MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD
+MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD 17827
+Vu pour être annexé à l’arrêté ministériel du 7 mai 1999 relatif à la Gezien om te worden gevoegd bij het ministerieel besluit van
+signalisation des chantiers et des obstacles sur la voie publique. 7 mei 1999 betreffende het signaleren van werken en verkeersbelem-
+meringen op de openbare weg.
+Le Ministre de l’Intérieur, De Minister van Binnenlandse Zaken,
+L. VAN DEN BOSSCHE L. VAN DEN BOSSCHE
+Le Secrétaire d’Etat à la Sécurité, De Staatssecretaris voor Veiligheid,
+J. PEETERS J. PEETERS
+17828 MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD
+ANNEXE 3 BIJLAGE 3
+à l’arrêté ministériel relatif à la signalisation des chantiers et des bij het ministerieel besluit betreffende het signaleren van werken en
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-c7e38de9a5f7d8b912cd683c (cited by lk-a4a83b26-b1ae-4b8c-88b6-179ee01ee835)
+
+```text
+obstacles sur la voie publique. verkeersbelemmeringen op de openbare weg.
+MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD 17829
+Les dimensions sont en millimètres. De afmetingen zijn in millimeter.
+Les bandes du cadre du dispositif sont alternativement rouges et De strepen op het kader van de inrichting zijn afwisselend rood en
+blanches. wit.
+Le bord supérieur des dispositifs de la présente annexe doit se De bovenste rand van de inrichtingen van deze bijlage moet zich
+trouver à environ : ongeveer bevinden :
+- 4,70 m du sol pour les chantiers de 1ère catégorie; - op 4,70 m boven de grond voor de werken van de 1e categorie;
+- entre 3,50 m et 4,0 m du sol pour les autres chantiers; - tussen 3,50 m en 4,0 m boven de grond voor de andere werken;
+Les feux placés sur le cadre sont de couleur jaune-orange et De lichten op het kader van de inrichting zijn oranjegeel en
+clignotant alternativement. knipperen beurtelings.
+Les feux qui forment la flèche dans le dispositif sont de couleur De lichten die de pijl vormen in de inrichting zijn wit en gaan aan en
+blanche et s’allument et s’éteignent à courts intervalles. uit met korte intervallen.
+Vu pour être annexé à l’arrêté ministériel du 7 mai 1999 relatif à la Gezien om te worden gevoegd bij het ministerieel besluit van
+signalisation des chantiers et des obstacles sur la voie publique. 7 mei 1999 betreffende het signaleren van werken en verkeersbelem-
+meringen op de openbare weg.
+Le Ministre de l’Intérieur, De Minister van Binnenlandse Zaken,
+L. VAN DEN BOSSCHE L. VAN DEN BOSSCHE
+Le Secrétaire d’Etat à la Sécurité, De Staatssecretaris voor Veiligheid,
+J. PEETERS J. PEETERS
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-6e9d560e1337896a45a04f42 (context by lk-a4a83b26-b1ae-4b8c-88b6-179ee01ee835)
+
+```text
+17830 MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD
+ANNEXE 4 BIJLAGE 4
+à l’arrêté ministériel relatif à la signalisation des chantiers et des bij het ministerieel besluit betreffende het signaleren van werken en
+obstacles sur la voie publique. verkeersbelemmeringen op de openbare weg.
+Barrière avec lisse transversale. Hek met dwarsregel.
+Bandes alternées rouges et blanches (Dimensions en millimètres). Afwisselend rode en witte strepen (Afmetingen in millimeter).
+Vu pour être annexé à l’arrêté ministériel du 7 mai 1999 relatif à la Gezien om te worden gevoegd bij het ministerieel besluit van
+signalisation des chantiers et des obstacles sur la voie publique. 7 mei 1999 betreffende het signaleren van werken en verkeersbelem-
+meringen op de openbare weg.
+Le Ministre de l’Intérieur, De Minister van Binnenlandse Zaken,
+L. VAN DEN BOSSCHE L. VAN DEN BOSSCHE
+Le Secrétaire d’Etat à la Sécurité, De Staatssecretaris voor Veiligheid,
+J. PEETERS J. PEETERS
+MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD 17831
+F. 99 — 1431 [C − 99/00374] N. 99 — 1431 [C − 99/00374]
+7 MAI 1999. — Arrêté ministériel modifiant l’arrêté ministériel du 7 MEI 1999. — Ministerieel besluit tot wijziging van het ministerieel
+7 février 1977 fixant le nombre, le lieu d’établissement, la besluit van 7 februari 1977 houdende bepaling van het aantal, de
+compétence territoriale et les règles relatives à l’organisation plaats van vestiging, de territoriale bevoegdheid en de regelen
+des centres d’examen betreffende de organisatie van de examencentra
+Le Ministre de l’Intérieur et le Secrétaire d’Etat à la Sécurité, De Minister van Binnenlandse Zaken en de Staatssecretaris
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-70e757faf10642c9b880ccfb (context by lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891)
+
+```text
+Article 1er. Dispositions générales. Artikel 1. Algemene bepalingen.
+1.1. La signalisation des chantiers doit être assurée avec le plus grand 1.1. De signalisatie van de werken moet aangebracht worden met de
+soin et maintenue, pendant toute la durée des travaux dans un état de meeste zorg en moet tijdens de volledige duur van de werken zuiver en
+propreté tel qu’elle reste identifiable par les usagers. instandgehouden worden zodanig dat zij voor de weggebruikers
+identificeerbaar blijft.
+1.2.1. En vue de garantir la sécurité de la circulation, l’autorisation 1.2.1. Ter verzekering van de veiligheid van het verkeer mag de
+prévue à l’article 78.1.1. du règlement général sur la police de la toelating, voorzien in artikel 78.1.1. van het algemeen reglement op de
+circulation routière peut, outre les mesures imposées par le présent politie van het wegverkeer, naast de door dit besluit opgelegde
+arrêté, prévoir une signalisation routière complémentaire. maatregelen, aanvullende verkeerstekens voorzien.
+L’autorisation doit se trouver sur le chantier, et doit être présentée à De toelating moet zich op het werk bevinden en vertoond worden op
+toute réquisition de l’autorité compétente. elk verzoek van de bevoegde overheid.
+1.2.2. Les travaux ne peuvent commencer que si la signalisation a été 1.2.2. Het werk mag slechts beginnen wanneer de signalisatie
+placée. aangebracht is.
+MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD 17809
+1.3.1. Tous les signaux routiers doivent être soit du type rétro- 1.3.1. Al de verkeersborden moeten van het retroflecterend type of
+réfléchissant soit du type à éclairage propre. van het type met eigen verlichting zijn.
+Les bandes alternées de couleur rouge et blanche, prévues aux De afwisselende witte en rode strepen bedoeld in de artikelen 7.1.1°
+articles 7.1.1° et 8.1. et aux annexes au présent arrêté, sont munies de en 8.1. en in de bijlagen bij dit besluit, moeten retroflecterend zijn.
+produits rétro-réfléchissants.
+1.3.2. Les dispositions relatives aux dimensions et au placement des 1.3.2. De bepalingen betreffende de afmetingen en de plaatsing van
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-74e9eca71d87a283a22c3ade (cited by lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891)
+
+```text
+signaux routiers et des panneaux additionnels, prévues par l’arrêté de verkeerstekens en van de onderborden, voorzien in het ministerieel
+ministériel du 11 octobre 1976 fixant les dimensions minimales et les besluit van 11 oktober 1976, waarbij de minimumafmetingen en de
+conditions particulières de placement de la signalisation routière, sont bijzondere plaatsingsvoorwaarden van de verkeerstekens worden
+applicables. bepaald, zijn van toepassing.
+1.4. Lorsqu’un dispositif d’éclairage est prévu, il fonctionne entre la 1.4. Wanneer een verlichtingstoestel voorzien is, werkt het tussen het
+tombée et le lever du jour ainsi qu’en toute circonstance où il n’est plus vallen van de avond en het aanbreken van de dag en in alle
+possible de voir distinctement jusqu’à une distance d’environ 200 m. omstandigheden wanneer het niet meer mogelijk is duidelijk te zien tot
+op een afstand van ongeveer 200 m.
+Par atmosphère limpide, l’éclairage doit rendre la signalisation Bij helder weer moet de verlichting de signalisatie zichtbaar maken
+visible à 150 m au moins. op ten minste 150 m.
+Lorsqu’un éclairage est prévu pour signaler le chantier ou délimiter Wanneer een verlichting is voorzien om het werk of om een hindernis
+un obstacle, les lampes de couleur blanche ou jaunâtre peuvent être te signaleren of af te bakenen, mogen de witte of geelachtige lampen
+remplacées par des feux jaune-orange clignotants. Les feux peuvent vervangen worden door oranjegele knipperlichten. De lichten mogen
+clignoter indépendamment, simultanément ou en cadence. onafhankelijk, gelijktijdig of opeenvolgend knipperen.
+1.5.1. La signalisation routière est, conformément aux dispositions de 1.5.1. De verkeerstekens worden overeenkomstig de bepalingen van
+l’article 78.1.2. du règlement général sur la police de la circulation artikel 78.1.2. van het algemeen reglement op de politie van het
+routière, enlevée dès que les travaux sont terminés. Il en est de même wegverkeer, weggenomen zodra het werk beëindigd is. Dit geldt
+du matériel de signalisation et des panneaux indiquant en jaune sur eveneens voor het signalisatiemateriaal en voor de borden waarop in
+fond noir, le nom du responsable de la signalisation et son numéro de het geel, op een zwarte achtergrond, de naam staat van de verantwoor-
+téléphone. delijke voor de signalisatie en diens telefoonnummer.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-a5af106413a10011a784f2ca (cited by lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891, lk-f2c2d730-422b-4198-b29c-6b09e32a826c)
+
+```text
+1.5.2. En dehors des heures de travail, notamment le soir ainsi que 1.5.2. Buiten de werkuren, ondermeer ’s avonds evenals gedurende
+pendant les week-ends et chaque fois que les travaux sont interrompus de weekends en telkens als het werk voor een bepaalde tijd onderbro-
+pour une période déterminée, les signaux qui ne sont plus nécessaires ken wordt, worden de verkeersborden die er alsdan niet meer nodig
+sont masqués efficacement ou enlevés. zijn, afdoende bedekt of weggenomen.
+1.6. Si une barrière est placée au début du chantier, elle occupe une 1.6. Indien aan het begin van het werk een hek geplaatst wordt,
+largeur au moins égale à celle qui est nécessaire pour exécuter les beslaat het een breedte die minstens gelijk is aan deze welke nodig is
+travaux en toute sécurité. om het werk in alle veiligheid te kunnen uitvoeren.
+1.7. Si l’emplacement du chantier entraı̂ne une déviation de la 1.7. Wanneer de inplanting van een werk een omlegging van het
+circulation, un itinéraire complet de cette déviation est signalé. verkeer meebrengt, wordt een volledige reisweg van deze omlegging
+gesignaleerd.
+Si le début de la déviation ne coı̈ncide pas avec celui du chantier, la Indien het begin van de omlegging niet samenvalt met dat van het
+signalisation doit être placée à l’endroit où cette déviation débute. werk, moet de signalisatie geplaatst worden op de plaats waar deze
+omlegging aanvangt.
+1.8. Sauf dans des cas exceptionnels, les signaux C43 ne peuvent 1.8. Behoudens in uitzonderlijke gevallen mogen de verkeersborden
+indiquer des limitations de vitesse autres que celles prévues par le C43 geen andere snelheidsbeperkingen aanduiden dan die welke door
+présent arrêté. dit besluit voorzien zijn.
+1.9. En principe, la signalisation à distance n’est placée que sur la voie 1.9. In beginsel wordt de signalisatie op afstand slechts aangebracht
+publique où les travaux sont effectués. op de openbare weg waar het werk uitgevoerd wordt.
+Elle peut également être placée sur d’autres voies publiques quand la Wanneer de plaatsgesteldheid het rechtvaardigt, mag zij eveneens op
+disposition des lieux le justifie. andere openbare wegen aangebracht worden.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-2370dc931f62dac1d304ba39 (cited by lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891, lk-f2c2d730-422b-4198-b29c-6b09e32a826c)
+
+```text
+1.10. Il peut être fait usage de dispositifs montés ou non sur véhicules 1.10. Inrichtingen bestemd om botsingen te absorberen, al dan niet op
+et destinés à absorber les chocs. een voertuig bevestigd, mogen gebruikt worden.
+1.11. Lorsque, sur une voie publique, différentes limitations de vitesse 1.11. Wanneer op een openbare weg verschillende snelheidsbeperkin-
+sont instaurées, la vitesse maximale autorisée la plus élevée est prise en gen opgelegd zijn, wordt met de maximum hoogste toegelaten snelheid
+compte pour fixer la catégorie du chantier. rekening gehouden om de categorie van het werk vast te stellen.
+Les chantiers sont classés en six catégories De werken worden in zes categorieën gerangschikt.
+Appartiennent : Behoren :
+- à la 1ère catégorie, les chantiers établis sur autoroutes et sur les - tot de 1e categorie, de werken ingeplant op autosnelwegen en op
+voies publiques où la vitesse maximale autorisée est supérieure à openbare wegen waar de maximum toegelaten snelheid hoger is dan
+90 km/h; 90 km/h;
+- à la 2ème catégorie, les chantiers établis sur les voies publiques où - tot de 2e categorie, de werken ingeplant op openbare wegen waar
+la vitesse maximale autorisée est supérieure à 50 km/h, et inférieure ou de maximum toegelaten snelheid hoger is dan 50 km/h en lager dan of
+égale à 90 km/h; gelijk aan 90 km/h;
+- à la 3ème catégorie, les chantiers établis sur les voies publiques où - tot de 3e categorie, de werken ingeplant op openbare wegen waar
+la vitesse maximale autorisée est inférieure ou égale à 50 km/h; de maximum toegelaten snelheid lager is dan of gelijk aan 50 km/h;
+- à la 4ème catégorie, les chantiers établis en dehors de la chaussée, - tot de 4e categorie, de werken die ingeplant zijn buiten de rijbaan
+mais qui représentent un danger pour les piétons, les cyclistes et les maar die een gevaar betekenen voor de voetgangers, de fietsers en de
+conducteurs de cyclomoteurs à deux roues; bestuurders van tweewielige bromfietsen;
+- à la 5ème catégorie, les chantiers exécutés entre le lever et la tombée - tot de 5e categorie, de werken die uitgevoerd worden tussen het
+du jour et lorsqu’il est possible de voir distinctement jusqu’à une aanbreken van de dag en het vallen van de avond en wanneer het
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-fe92a0dae3019b6b5e8f0765 (context by lk-cb40d343-1559-4359-9d51-a88bb8cf3523)
+
+```text
+ment jusqu’à une distance d’environ 200 m les travaux sont arrêtés et la tot op een afstand van ongeveer 200 m wordt het werk gestaakt en het
+circulation normale est rétablie. normale verkeer hersteld.
+Si, pour des raisons fortuites, la circulation normale ne peut pas être Indien om een of andere reden het normaal verkeer niet kan worden
+rétablie, la signalisation du chantier est maintenue et complétée, hersteld, blijft de signalisatie van het werk staan en worden de
+s’agissant de la signalisation de guidage et latérale, par des feux signalisatie van de geleiding en de zijdelingse signalisatie aangevuld
+jaune-orange clignotants. met oranjegele knipperlichten.
+Le signal F47 et le panneau indiquant en jaune sur fond noir le nom Het verkeersbord F47 en het bord waarop in het geel, op een zwarte
+du responsable de la signalisation et son numéro de téléphone, sont achtergrond, de naam staat van de verantwoordelijke voor de signali-
+placés conformément aux dispositions qui sont applicables pour satie en diens telefoonnummer, worden geplaatst overeenkomstig de
+chaque catégorie de chantier. voorschriften voor elke categorie van werken.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-c545f8a5c2e7f2eaa0c373cb (cited by lk-cb40d343-1559-4359-9d51-a88bb8cf3523)
+
+```text
+Art. 7. Chantiers de 6ème catégorie. Art. 7. Werken van 6e categorie.
+7.1. Chantiers réalisés totalement ou en partie sur la chaussée et/ou 7.1. Werken uitgevoerd geheel of gedeeltelijk op de rijbaan en/of op
+sur la piste cyclable et à moins de 0,50 m du bord de celle-ci. het fietspad en op minder dan 0,50 m van de rand ervan.
+7.1.1° sur les voies publiques où la vitesse maximale autorisée est 7.1.1° op openbare wegen waarop de maximum toegelaten snelheid
+inférieure ou égale à 50 km à l’heure : lager is dan of gelijk aan 50 km per uur :
+Le véhicule utilisé pour les chantiers est, sur les parties avant et Het voertuig gebruikt bij de werken is op de voor- en achterkant
+arrière, pourvu de bandes alternées de couleur rouge et blanche de voorzien van afwisselend rode en witte strepen van ten minste 0,10 m
+0,10 m de largeur au minimum et inclinées d’environ 45° par rapport à breed, die met de verticale as van het voertuig een hoek van ongeveer
+la verticale du véhicule. 45° vormen.
+Si la structure de ce véhicule ne permet pas d’avoir une surface d’au Indien de structuur van dit voertuig niet toelaat een oppervlakte van
+moins 1,00 m2 divisée en bandes ou si la hauteur de ces bandes est ten minste 1,00 m2 van strepen te voorzien, of indien deze strepen
+inférieure à 0,50 m, un panneau d’au moins 0,50 m de hauteur et d’une minder dan 0,50 m hoog zijn, wordt een bord voorzien van dezelfde
+largeur approximativement égale à celle du véhicule, revêtu des mêmes afwisselende strepen, met een hoogte van ten minste 0,50 m en een
+bandes alternées, est fixé au véhicule. breedte die ongeveer gelijk is aan die van het voertuig, aan dat voertuig
+vastgemaakt.
+MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD 17821
+Ce véhicule est également équipé : Dit voertuig is eveneens uitgerust met :
+- d’au moins deux feux jaune-orange clignotants, placés au-dessus du - ten minste twee oranjegele knipperlichten bovenop het voertuig
+véhicule. aangebracht.
+Ces feux peuvent clignoter indépendamment, simultanément ou en Deze lichten mogen onafhankelijk, gelijktijdig of opeenvolgend
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-c81efdf71928faffcbc33b91 (cited by lk-cb40d343-1559-4359-9d51-a88bb8cf3523)
+
+```text
+cadence; knipperen;
+- d’un signal A31 dirigé vers le trafic concerné; le côté de ce signal ne - een verkeersbord A31 gericht naar het betrokken verkeer; de zijde
+peut être inférieur à 0,70 m et son bord inférieur, dans la mesure du van dit verkeersbord mag niet minder zijn dan 0,70 m en zijn
+possible, ne peut se trouver à moins de 1,50 m du sol. onderrand mag zich, in de mate van het mogelijke, niet op minder dan
+1,50 m boven de grond bevinden.
+7.1.2° De plus, si la vitesse maximale autorisée est supérieure à 7.1.2° Indien de maximum toegelaten snelheid hoger is dan 50 km/h
+50 km/h et inférieure ou égale à 90 km/h, un signal D1, dont la flèche en lager dan of gelijk aan 90 km/h, wordt bovendien een verkeersbord
+est inclinée à environ 45° vers le sol indiquant la direction obligatoire D1 waarvan de pijl onder een hoek van ongeveer 45° naar beneden
+est placé. Si la circulation est admise de part et d’autre du véhicule, un gericht is, die de verplichte rijrichting aangeeft, aangebracht. Indien het
+signal F21 est placé au milieu du véhicule. Ces signaux sont dirigés vers verkeer aan de ene en de andere kant van het voertuig toegelaten is,
+le trafic concerné et placés, dans la mesure du possible, à une hauteur wordt een verkeersbord F21 aangebracht op het midden van het
+minimale de 1,50 m. Le signal D1 a un diamètre minimal de 0,70 m. Le voertuig. Deze verkeersborden worden gericht naar het betrokken
+signal F21 a une dimension minimale de 0,60 m x 0,40 m. verkeer en in de mate van het mogelijke aangebracht op een hoogte van
+ten minste 1,50 m. Het verkeersbord D1 heeft een diameter van ten
+minste 0,70 m. Het verkeersbord F21 meet ten minste 0,60 m x 0,40 m.
+7.1.3° Si la vitesse maximale autorisée est supérieure à 90 km à 7.1.3° Indien de maximum toegelaten snelheid hoger is dan 90 km
+l’heure, le véhicule doit être équipé du dispositif du type II de per uur wordt het voertuig uitgerust met de inrichting van type II van
+l’annexe 3 au présent arrêté. bijlage 3 bij dit besluit.
+Ce véhicule est annoncé à environ 500 m par un véhicule de Dit voertuig wordt op ongeveer 500 m aangekondigd door een
+présignalisation, sur lequel le dispositif du type I de l’annexe 3 au voorsignalisatievoertuig waarop de inrichting van type I van bijlage 3
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-be33f0ce8664a4fe4ceca007 (cited by lk-cb40d343-1559-4359-9d51-a88bb8cf3523, lk-ed05f988-6610-4600-a177-0b3589728e80)
+
+```text
+présent arrêté est placé et sur lequel le signal A31 et éventuellement le bij dit besluit is aangebracht en waarop het verkeersbord A31 en
+signal F79 sont apposés. eventueel het verkeersbord F79 zijn aangebracht.
+7.2. Le véhicule qui est utilisé pour des chantiers en dehors de la 7.2. Het voertuig dat gebruikt wordt voor werken uitgevoerd buiten
+chaussée et/ou de la piste cyclable et à au moins 0,50 m du bord de de rijbaan en/of het fietspad op ten minste 0,50 m van de rand ervan,
+celle-ci, est équipé comme prévu à l’article 7.1.1° is uitgerust zoals voorzien in artikel 7.1.1°.
+7.3. S’il n’est pas possible de munir le véhicule utilisé sur le chantier 7.3. Indien het bij de werken gebruikte voertuig niet kan voorzien
+de l’équipement prévu ci-dessus, il est accompagné d’un véhicule de worden van de hierboven voorziene uitrusting, wordt het vergezeld
+sécurité pourvu de cet équipement. door een veiligheidsvoertuig dat deze uitrusting voert.
+7.4. Les véhicules utilisés pour la viabilité hivernale des routes sont 7.4. De voertuigen die gebruikt worden voor het berijdbaar houden
+équipés d’au moins deux feux jaune-orange clignotants placés au-dessus van de wegen in de winter worden minstens uitgerust met twee
+du véhicule. oranjegele knipperlichten bovenop het voertuig.
+7.5. Les véhicules d’entretien de la voirie dont le gabarit et la 7.5. De voertuigen voor het onderhoud van de wegen, wanneer de
+structure ne permettent pas de placer la signalisation requise dans le afmetingen en de structuur ervan het onmogelijk maken om de
+présent article, sont équipés d’au moins deux feux jaune-orange signalisatie vereist bij dit artikel aan te brengen, worden minstens
+clignotants placés au-dessus du véhicule et du signal A31. uitgerust met twee oranjegele knipperlichten bovenop het voertuig en
+het verkeersbord A31.
+Dans ce cas, le signal A31 a un côté d’au moins 0,40 m. Het verkeersbord A31 heeft in dit geval een zijde van ten minste
+0,40 m.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-2b5d804f324a3533c929530e (cited by lk-cb40d343-1559-4359-9d51-a88bb8cf3523, lk-ed05f988-6610-4600-a177-0b3589728e80)
+
+```text
+Art. 8. Signalisation des conteneurs. Art. 8. Signalisatie van containers.
+8.1. Les conteneurs placés sur la voie publique doivent être pourvus 8.1. De containers die worden geplaatst op de openbare weg moeten
+sur les parties avant et arrière de bandes alternées de couleur rouge et op de voor- en achterkanten voorzien zijn van afwisselende rode en
+blanche de 0,10 m de largeur au minimum et inclinées d’environ 45° par witte strepen van ten minste 0,10 m breed die met de verticale as van de
+rapport à la verticale du véhicule. container een hoek van ongeveer 45° vormen.
+Si le conteneur n’offre pas une surface d’au moins 1,00 m2 divisée en Indien de container niet over een oppervlakte beschikt van ten
+bandes ou si la hauteur de ces bandes est inférieure à 0,50 m, un minste 1,00 m2 waarop zulke strepen kunnen worden aangebracht of
+panneau d’au moins 0,50 m de hauteur et d’une largeur approximati- indien die strepen minder dan 0,50 m hoog zijn, wordt een bord
+vement égale à celle du conteneur, revêtu des mêmes bandes alternées, voorzien van dezelfde strepen, met een hoogte van ten minste 0,50 m en
+est fixé audit conteneur. een breedte die ongeveer gelijk is aan die van de container, aan deze
+container vastgemaakt.
+17822 MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD
+8.2. Un signal D1 d’un diamètre minimal de 0,70 m, dont la flèche est 8.2. Een verkeersbord D1 met een diameter van ten minste 0,70 m,
+inclinée à environ 45° vers le sol, est placé du côté où la circulation est waarvan de pijl onder een hoek van ongeveer 45° naar beneden gericht
+autorisée. is, wordt aangebracht aan de kant waar het verkeer toegelaten is.
+Un feu jaune-orange clignotant est placé au-dessus du signal D1. Een oranjegeel knipperlicht wordt boven het verkeersbord D1
+aangebracht.
+8.3. Le conteneur est disposé de manière à n’autoriser la circulation 8.3. De container wordt zodanig geplaatst dat het verkeer slechts aan
+que d’un côté. één zijde mogelijk is.
+8.4. L’article 4.2., 3°, b), est applicable lorsque le conteneur oblige les 8.4. Artikel 4.2., 3°, b), is van toepassing wanneer de container zo
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-110b1d121225e73ac5693b8f (cited by lk-f2c2d730-422b-4198-b29c-6b09e32a826c)
+
+```text
+distance d’environ 200 m; mogelijk is duidelijk te zien tot op een afstand van ongeveer 200 m;
+- à la 6ème catégorie, les chantiers mobiles qui gênent momentané- - tot de 6e categorie, de mobiele werken die vanwege hun relatief lage
+ment la circulation à cause de leur vitesse de déplacement faible ou verplaatsingssnelheid of vanwege hun veelvuldig stilstaan voor het
+d’arrêts fréquents, dus à l’exécution de travaux. uitvoeren van werken slechts kortstondig het verkeer hinderen.
+17810 MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-1890f7854f91c6503fef282d (cited by lk-f2c2d730-422b-4198-b29c-6b09e32a826c)
+
+```text
+Art. 2. Chantiers de 1ère catégorie. Art. 2. Werken van 1e categorie.
+2.1. Chantiers gênant fortement la circulation. 2.1. Werken die het verkeer sterk hinderen.
+Il s’agit de chantiers, qui à un endroit quelconque, ont une largeur Het betreft werken die op welke plaats ook, zo breed zijn dat ten
+telle qu’au moins une bande, ou la largeur d’une bande de circulation minste één rijstrook of de breedte van één rijstrook onttrokken wordt
+est soustraite au trafic sur la chaussée. aan het verkeer op de rijbaan.
+2.1.1. Sur les autoroutes. 2.1.1. Op de autosnelwegen.
+2.1.1.1° Signalisation à distance : 2.1.1.1° Signalisatie op afstand :
+a) Les distances mentionnées ci-après sont approximatives et mesu- a) De hierna vermelde afstanden zijn benaderend en worden gemeten
+rées à partir du signal A31; elles peuvent être adaptées à la disposition vanaf het verkeersbord A31; zij mogen aangepast worden aan de
+des lieux. plaatsgesteldheid.
+b) Le signal A31 est placé à 150 m au moins du chantier. Si la b) Het verkeersbord A31 wordt geplaatst op ten minste 150 m van het
+disposition des lieux le permet, un guidage est aménagé à partir de ce werk. Indien de plaatsgesteldheid het toelaat, wordt een geleiding
+signal. vanaf dit verkeersbord uitgezet.
+Si le signal A31 est placé à un endroit plus éloigné, la distance Indien het verkeersbord A31 geplaatst wordt op een plaats die verder
+approximative à laquelle le chantier est établi, doit être mentionnée sur af ligt, moet de afstand waarop het werk opgesteld is, bij benadering
+un panneau additionnel du type I de l’annexe 1 au présent arrêté. vermeld worden op een onderbord van het type I van bijlage 1 bij dit
+besluit.
+Dans ce cas, le guidage commence également à cet endroit. In dit geval begint de geleiding eveneens op deze plaats.
+Le guidage est réalisé par les dispositifs du type I de l’annexe 2 au De geleiding wordt aangebracht door de middelen van type I van
+présent arrêté. bijlage 2 bij dit besluit.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-de5c16a312d907ecb21857f5 (context by lk-f2c2d730-422b-4198-b29c-6b09e32a826c)
+
+```text
+Ces balises sont distantes entre elles de 5 m au maximum. Deze bakens zijn ten hoogste 5 m van elkaar verwijderd.
+Deux signaux D1 au moins, espacés d’environ 50 m et dont la flèche Er worden ten minste twee verkeersborden D1, waarvan de pijl
+est inclinée vers le sol sous un angle d’environ 45°, sont placés onder een hoek van ongeveer 45° naar beneden gericht is, geplaatst
+au-dessus des balises. boven de bakens, op ongeveer 50 m van elkaar.
+Alternativement au moins une balise sur deux est pourvue d’un Afwisselend wordt minstens één baken op twee voorzien van een
+éclairage réalisé au moyen de lampes de couleur blanche ou jaunâtre. verlichting met witte of geelachtige lampen.
+Le dispositif du type I de l’annexe 3 au présent arrêté peut être placé. De inrichting van type I van bijlage 3 bij dit besluit mag worden
+Dans ce cas, les signaux A31 et D1 sont incorporés dans ce dispositif. geplaatst. In dit geval, worden de verkeersborden A31 en D1 opgeno-
+men in de inrichting.
+c) Les signaux du modèle F79 à F85 sont placés à 1.500 m et répétés c) De verkeersborden van het model F79 tot F85 worden geplaatst op
+à 1.000 m et 250 m. 1.500 m en herhaald op 1.000 m en op 250 m.
+Sur le premier signal, un feu jaune-orange clignotant est installé. Op het eerste verkeersbord wordt een oranjegeel knipperlicht
+aangebracht.
+d) Un signal C43 limitant la vitesse à 90 km/h est placé à 1.100 m; il d) Een verkeersbord C43 dat de snelheid beperkt tot 90 km/h wordt
+est annoncé à 300 m par un signal identique complété par un panneau geplaatst op 1.100 m; het wordt op 300 m aangekondigd door een
+additionnel du type I de l’annexe 1 au présent arrêté. identiek verkeersbord, aangevuld met een onderbord van het type I
+van bijlage 1 bij dit besluit.
+Un signal C43 limitant la vitesse à 70 km/h est placé à 500 m, et Een verkeersbord C43 dat de snelheid beperkt tot 70 km/h wordt
+répété à 150 m. geplaatst op 500 m en herhaald op 150 m.
+Toutefois, si la disposition des lieux l’exige, un signal C43 limitant la Indien de plaatsgesteldheid het vereist, wordt op 150 m evenwel een
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-287071603d125224bb44fc8b (context by lk-f2c2d730-422b-4198-b29c-6b09e32a826c)
+
+```text
+a) Lorsque sur les bandes de circulation ou la partie de la chaussée a) Indien op de rijstroken of het gedeelte van de rijbaan alle verkeer
+toute circulation est interdite, le dispositif du type II de l’annexe 3 au verboden is, wordt de inrichting van type II van bijlage 3 bij dit besluit
+présent arrêté est placé. geplaatst.
+Le signal routier A31 n’est pas apposé sur le dispositif. Het verkeersbord A31 wordt niet op de inrichting aangebracht.
+Le dispositif est placé sur chaque bande de circulation qui est fermée Deze inrichting wordt geplaatst op elke rijstrook die voor het verkeer
+à la circulation. wordt afgesloten.
+b) Lorsque sur la partie de la chaussée qui est fermée à la circulation, b) Indien op het gedeelte van de rijbaan dat voor het verkeer gesloten
+la circulation locale est autorisée, un dispositif de l’annexe 4 au présent wordt het plaatselijk verkeer wordt toegelaten, wordt een inrichting
+arrêté est placé. van bijlage 4 bij dit besluit geplaatst.
+Au-dessus de la barrière, en son milieu, un signal C3 est apposé, Boven het hek wordt in het midden een verkeersbord C3 aange-
+complété par un panneau additionnel « EXCEPTE CIRCULATION bracht, aangevuld met een onderbord « UITGEZONDERD PLAATSE-
+LOCALE » du type II de l’annexe 1 au présent arrêté; le bord inférieur LIJK VERKEER » van het type II van bijlage 1 bij dit besluit; de
+de ce signal se trouve au moins à 1,50 m du sol. onderrand van dit verkeersbord bevindt zich op ten minste 1,50 m
+boven de grond.
+Un feu jaune-orange clignotant est placé au-dessus de ce signal. Een oranjegeel knipperlicht wordt boven dit verkeersbord geplaatst.
+2.1.2.3° Signalisation latérale : 2.1.2.3° Zijdelingse signalisatie :
+La signalisation prévue à l’article 2.1.1. 3° pour les autoroutes est De signalisatie voorzien voor de autosnelwegen bij artikel 2.1.1. 3° is
+applicable. van toepassing.
+2.1.2.4° Signalisation de fin de chantier : 2.1.2.4° Signalisatie van het einde van het werk :
+La signalisation prévue à l’article 2.1.1. 4° pour les autoroutes est De signalisatie voorzien voor de autosnelwegen bij artikel 2.1.1. 4° is
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-25112819795af3ee67e15fb5 (cited by lk-f2c2d730-422b-4198-b29c-6b09e32a826c)
+
+```text
+applicable. van toepassing.
+2.2. Chantiers gênant peu la circulation. 2.2. Werken die het verkeer weinig hinderen.
+Il s’agit de chantiers qui à un endroit quelconque ont une largeur telle Het betreft de werken die op welke plaats ook, zo breed zijn dat
+que moins d’une bande ou moins de la largeur d’une bande de minder dan een rijstrook of minder dan de breedte van een rijstrook
+circulation est soustraite au trafic sur la chaussée, ainsi que ceux qui onttrokken wordt aan het verkeer op de rijbaan, alsook deze die
+sont établis en dehors de la chaussée mais qui influencent la circulation ingeplant zijn buiten de rijbaan maar die het verkeer op die rijbaan
+sur celle-ci. beı̈nvloeden.
+2.2.1. Sur les autoroutes. 2.2.1. Op de autosnelwegen.
+2.2.1.1° Signalisation à distance : 2.2.1.1° Signalisatie op afstand :
+A. L’aménagement du chantier entraı̂ne un rétrécissement de la A. De inrichting van het werk brengt een rijbaanversmalling mee.
+chaussée.
+a) Les distances mentionnées ci-après sont approximatives et a) De hierna vermelde afstanden zijn benaderend en worden gemeten
+mesurées à partir du signal A31; elles peuvent être adaptées à la vanaf het verkeersbord A31; zij mogen aangepast worden aan de
+disposition des lieux. plaatsgesteldheid.
+b) Le signal A31 est placé à 150 m au moins du chantier. Si la b) Het verkeersbord A31 wordt geplaatst op ten minste 150 m van het
+disposition des lieux le permet, un guidage est aménagé à partir de ce werk. Indien de plaatsgesteldheid het toelaat, wordt te beginnen vanaf
+signal. dit verkeersbord, een geleiding uitgezet.
+17812 MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD
+Si le signal A31 est placé à un endroit plus éloigné, la distance Indien het verkeersbord A31 geplaatst wordt op een plaats die verder
+approximative à laquelle le chantier est établi est mentionnée sur un af ligt, wordt de afstand waarop het werk ingeplant is, bij benadering
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-fee49b85d050e6f92a2c3c96 (context by lk-f2c2d730-422b-4198-b29c-6b09e32a826c)
+
+```text
+panneau additionnel du type I de l’annexe 1 au présent arrêté. Dans ce vermeld op een onderbord van het type I van bijlage 1 bij dit besluit. In
+cas, le guidage commence également à cet endroit. dit geval begint de geleiding eveneens op deze plaats.
+Le guidage est réalisé au moyen des dispositifs du type I de De geleiding wordt aangebracht door de middelen van type I van
+l’annexe 2 au présent arrêté. bijlage 2 bij dit besluit.
+Ces balises sont espacées de 5 m au maximum. Alternativement, au Deze bakens zijn ten hoogste 5 m van elkaar verwijderd. Afwisselend
+moins une balise sur deux est pourvue d’un éclairage réalisé au moyen wordt minstens één baken op twee voorzien van een verlichting met
+de lampes de couleur blanche ou jaunâtre. witte of geelachtige lampen.
+c) Un signal C43 limitant la vitesse à 90 km/h est placé à 400 m; il est c) Een verkeersbord C43 dat de snelheid beperkt tot 90 km/h wordt
+annoncé à 300 m par un signal identique complété par un panneau geplaatst op 400 m; het wordt op 300 m aangekondigd door een
+additionnel du type I de l’annexe 1 au présent arrêté. identiek verkeersbord, aangevuld met een onderbord van het type I
+van bijlage 1 bij dit besluit.
+Le signal limitant la vitesse à 90 km/h est répété à 150 m. Toutefois, Het verkeersbord dat de snelheid tot 90 km/h beperkt, wordt
+si la disposition des lieux l’exige, un signal C43 limitant la vitesse à herhaald op 150 m. Indien de plaatsgesteldheid het vereist, wordt op
+70 km/h sera placé à 150 m. 150 m evenwel een verkeersbord C43 geplaatst dat de snelheid beperkt
+tot 70 km/h.
+d) Un signal A7 est placé à 150 m, au même endroit que le signal C43 d) Een verkeersbord A7 wordt geplaatst op 150 m, op dezelfde plaats
+précité. als voormeld verkeersbord C43.
+Le signal A7 est annoncé à 1.000 m par un signal identique complété Het verkeersbord A7 wordt op 1.000 m aangekondigd door een
+par un panneau additionnel du type I de l’annexe 1 au présent arrêté. identiek verkeersbord, aangevuld met een onderbord van het type I
+van bijlage 1 bij dit besluit.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-8f01a8b093aaf17488b7d8b8 (cited by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 12. S’agissant des autorisations délivrées conformément à l’arti- Art. 12. Voor de toelatingen, overeenkomstig artikel 78.1.1. van het
+cle 78.1.1. de l’arrêté royal du 1er décembre 1975 portant règlement koninklijk besluit van 1 december 1975 houdende algemeen reglement
+général sur la police de la circulation routière, avant la mise en vigueur op de politie van het wegverkeer, afgegeven v——r de datum van de
+du présent arrêté, la signalisation des chantiers à l’exception des inwerkingtreding van dit besluit, mag de signalisatie voor de werken
+chantiers de 1ère catégorie, peut être placée comme prévu dans l’arrêté geplaatst worden zoals bepaald in het ministerieel besluit van 25 maart
+ministériel du 25 mars 1977 relatif à la signalisation des chantiers et des 1977 betreffende het signaleren van werken en verkeersbelemmeringen
+obstacles sur la voie publique. op de openbare weg, met uitzondering voor de werken van de 1ste
+categorie.
+CHAPITRE V. — Mise en vigueur HOOFDSTUK V. — Inwerkingtreding
+```
+
+### road-works-signalling-ministerial-decree-1999 p-014272819fa285710ce01f69 (context by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+NL
+FR
+DE
+Andere informatie en diensten van de overheid: www.belgium.be
+Menu
+Belgisch Staatsblad
+Bijlage van de
+Rechtspersonen
+Justel
+databank
+FAQ
+Home
+Justel databank
+Dossiernummer : 1999050748
+Naar boven
+Naar boven
+```
+
+### road-works-signalling-ministerial-decree-1999 p-63e386793d173c824a48ba9a (cited by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Titel
+1999014134
+7 MEI 1999. - Ministerieel besluit betreffende het signaleren van werken en verkeersbelemmeringen op de openbare weg (NOTA : opgeheven voor het Waalse Gewest bij BWG 2020-12-16/26, art. 72, 002; Inwerkingtreding : 01-03-2021) (NOTA : Raadpleging van vroegere versies vanaf 21-05-1999 en tekstbijwerking tot 11-02-2021)
+Bron: Verkeerswezen
+Publicatie: 21 mei 1999
+Nummer: 1999014134
+bladzijde: 17808
+Dossiernummer: 1999-05-07/48
+Inwerkingtreding : 1 juli 1999
+Deze tekst wijzigt de volgende tekst:
+1977032512
+1 gearchiveerde versie
+1 uitvoeringbesluit
+```
+
+### road-works-signalling-ministerial-decree-1999 p-892c0176aadac9ec6fd7e0b9 (context by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Inhoudstafel
+HOOFDSTUK I. - Signaleren van werken.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-34ea0f2769bf9db3863bb059 (context by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Article 1 . Dans l’intitulé de l’article 2 de l’arrêté ministériel du Artikel 1. In het opschrift van artikel 2 van het ministerieel besluit
+1er décembre 1975 déterminant les caractéristiques de certains disques, van 1 december 1975 tot vaststelling van de kenmerken van bepaalde
+signalisations et plaques, prescrits par le règlement général sur la police schijven, bebakeningen en platen die voorgeschreven zijn door het
+de la circulation routière modifié par les arrêtés ministériels des algemeen reglement op de politie van het wegverkeer, gewijzigd bij de
+15 avril 1980, 25 mars 1987, 26 novembre 1997 et 9 octobre 1998, les mots ministeriële besluiten van 15 april 1980, 25 maart 1987, 26 novem-
+« et les chefs de groupes » sont remplacés par les mots « , les chefs de ber 1997 en 9 oktober 1998, worden de woorden « en de groepsleiders »
+groupes et les surveillants de chantiers ». vervangen door de woorden « , de groepsleiders en de werfopzich-
+ters ».
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-54296e676f09d4a8ced7b778 (cited by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 2. Le présent arrêté entre en vigueur le jour de sa publication au Art. 2. Dit besluit treedt in werking de dag waarop het in het
+Moniteur belge. Belgisch Staatsblad wordt bekendgemaakt.
+Donné à Bruxelles, le 7 mai 1999. Gegeven te Brussel, 7 mei 1999.
+ALBERT ALBERT
+Par le Roi : Van Koningswege :
+Le Ministre de l’Intérieur, De Minister van Binnenlandse Zaken,
+L. VAN DEN BOSSCHE L. VAN DEN BOSSCHE
+Le Secrétaire d’Etat à la Sécurité, De Staatssecretaris voor Veiligheid,
+J. PEETERS J. PEETERS
+c
+F. 99 — 1430 [C − 99/14134] N. 99 — 1430 [C − 99/14134]
+7 MAI 1999. — Arrêté ministériel relatif à la signalisation 7 MEI 1999. — Ministerieel besluit betreffende het signaleren
+des chantiers et des obstacles sur la voie publique van werken en verkeersbelemmeringen op de openbare weg
+Le Ministre de l’Intérieur et le Secrétaire d’Etat à la Sécurité, De Minister van Binnenlandse Zaken en de Staatssecretaris
+voor Veiligheid,
+Vu la loi relative à la police de la circulation routière, coordonnée le Gelet op de wet betreffende de politie over het wegverkeer,
+16 mars 1968, notamment l’article 1er, modifié par les lois des gecoördineerd op 16 maart 1968, inzonderheid op artikel 1, gewijzigd
+21 juin 1985 et 20 juillet 1991; bij de wetten van 21 juni 1985 en 20 juli 1991;
+Vu l’arrêté royal du 1er décembre 1975 portant règlement général sur Gelet op het koninklijk besluit van 1 december 1975 houdende
+la police de la circulation routière, notamment l’article 60.2.; algemeen reglement op de politie van het wegverkeer, inzonderheid op
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-0641c17db5982d14f57acc9b (context by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+artikel 60.2.;
+Vu l’association des gouvernements de région à l’élaboration du Gelet op de omstandigheid dat de gewestregeringen bij het ontwer-
+présent arrêté; pen van dit besluit betrokken zijn;
+Vu les lois sur le Conseil d’Etat, coordonnées le 12 janvier 1973, Gelet op de wetten op de Raad van State, gecoördineerd op
+notamment l’article 3, § 1er, remplacé par la loi du 4 juillet 1989 et 12 januari 1973, inzonderheid op artikel 3, §1, vervangen bij de wet van
+modifié par la loi du 4 août 1996; 4 juli 1989 en gewijzigd bij de wet van 4 augustus 1996;
+Vu l’urgence; Gelet op de dringende noodzakelijkheid;
+Considérant que le présent arrêté est une des mesures essentielles Overwegende dat dit besluit één van de essentiële maatregelen is
+arrêtées par le Ministre des Transports et le Secrétaire d’Etat à la waartoe de Minister van Vervoer en de Staatssecretaris voor Veiligheid
+Sécurité dans le cadre du programme d’urgence visant à accroı̂tre la hebben besloten in het kader van het urgentieprogramma om de
+sécurité du transport par route; que de nombreux accidents, dont veiligheid van het wegvervoer te verhogen; dat heel wat ongevallen,
+certains graves et mortels, sont survenus à hauteur de chantiers sur la waarvan sommige ernstig en met dodelijke afloop, gebeurd zijn ter
+voie publique et qu’il convient de renforcer la signalisation minimale hoogte van werken op de openbare weg en dat het bijgevolg
+desdits chantiers; qu’il convient en outre de mieux prendre en compte noodzakelijk is de minimale signalisatie van deze werken te verbeteren;
+la sécurité des usagers faibles; que ces mesures doivent être prises sans dat bovendien beter rekening moet gehouden worden met de veilig-
+délai, heid van de zwakke weggebruikers; dat deze maatregelen zonder
+verwijl moeten uitgevaardigd worden,
+Arrêtent : Besluiten :
+CHAPITRE Ier. — Signalisation des chantiers HOOFDSTUK I. — Signaleren van werken
+```
+
+### walloon-worksite-signalling-decree-2020 p-2b557b142f8cfaa1ada797d5 (context by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Artikel 45 is van toepassing wanneer de container zo geplaatst is dat de voetgangers, de fietsers en de bestuurders van tweewielige bromfietsen genoodzaakt zijn de rijbaan te volgen.
+Een opschrift of een bord waarop in het geel, op een zwarte achtergrond, de naam staat van de verantwoordelijke voor de signalisatie en diens telefoonnummer, wordt aangebracht op ��n van de zijkanten van de container.
+De bepalingen van de leden 1 tot 3 zijn niet van toepassing op de containers die op een parking geplaatst zijn die niet aan de rijbaan grenst en op de plaatsen waar ze het verkeer noch van de bestuurders noch van de voetgangers hinderen.
+Als het niet meer mogelijk is om tot een afstand van ca. 200 m duidelijk te zien, worden containers en verkeersbelemmeringen met lampen aangegeven.
+----------
+(1)<BWG 2024-06-06/35, art. 31, 002; Inwerkingtreding : 28-11-2024>
+HOOFDSTUK XX. - Slotbepalingen
+```
+
+### walloon-worksite-signalling-decree-2020 p-f70259084ced33af36e87607 (cited by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 72. Het ministerieel besluit van 7 mei 1999 betreffende het signaleren van werken en verkeersbelemmeringen op de openbare weg wordt opgeheven.
+```
+
+### walloon-worksite-signalling-decree-2020 p-70e9d5bce4b787b270be14a3 (cited by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 73. Dit besluit treedt in werking op 1 maart 2021.
+Bij wijze van overgangsmaatregel kunnen voor de toelatingen die overeenkomstig artikel 78.1.1. van de Wegcode of artikel 10, � 2, van het decreet van 19 december 2007 zijn afgeleverd v��r de inwerkingtreding van dit besluit, de signalisatie van werken, met uitzondering van werken van 1e categorie, worden geplaatst overeenkomstig het ministerieel besluit van 7 mei 1999 betreffende het signaleren van werken en verkeersbelemmeringen op de openbare weg.
+```
+
+### walloon-worksite-signalling-decree-2020 p-dd0a394e64a459594b089656 (context by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 74. De Minister bevoegd voor Verkeersveiligheid is belast met de uitvoering van dit besluit.
+BIJLAGEN.
+Art. N1. Bijlage 1. De verkeersborden
+(Beeld niet opgenomen om technische redenen, zie B.St. van 11-02-2021, p. 13101)
+IL. Vermelding van de lengte van de werken
+(Beeld niet opgenomen om technische redenen, zie B.St. van 11-02-2021, p. 13102)
+IS. Aanduiding uitrit
+(Beeld niet opgenomen om technische redenen, zie B.St. van 11-02-2021, p. 13102)
+F79c et F79d : korte invoeging
+Art. N2. Bijlage 2. De bakens en kegels
+Bij de types Ia.2, Ib.2 en IIc (bakens) voldoet de retroreflectie van de afwisselend rode en witte strepen aan klasse RA2 van de norm NBN EN 12899-1 of gelijkwaardig.
+Voor type IId (kegels) voldoet de retroreflectie van de afwisselend rode en witte strepen aan de klasse R2A van de norm NBN EN 13422 of gelijkwaardig.
+Afmetingen zijn in millimeters.
+TYPE I. Bakens voor de signalisatie v��r het werk
+Type Ia.2. Rechts van de bestuurder Type Ib.2. Links van de bestuurder
+(Beeld niet opgenomen om technische redenen, zie B.St. van 11-02-2021, p. 13102)
+TYPE II. Bakens voor zijdelingse signalisatie
+Type IIc Type IId. Kegels
+(Beeld niet opgenomen om technische redenen, zie B.St. van 11-02-2021, p. 13103)
+TYPE III. Bakens of vasthoudinrichting voor fysieke afscheiding.
+```
+
+### flemish-traffic-regulation-government-decree-2024-07-19 p-50ca62741d7cd66cc20924e6 (context by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 60. Het is verboden:
+1� de grenswaarden voor het geluidsniveau te overschrijden die zijn vastgesteld in het koninklijk besluit van 15 maart 1968 of het koninklijk besluit van 10 oktober 1974;
+2� luchtbezoedelende gassen te verspreiden die de grenswaarden overschrijden die vastgesteld zijn door het koninklijk besluit van 15 maart 1968.
+HOOFDSTUK 9. - Slotbepalingen
+```
+
+### flemish-traffic-regulation-government-decree-2024-07-19 p-b5f39022c3539bebdd0f242a (cited by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 61. Het koninklijk besluit van 1 december 1975 houdende algemeen reglement op de politie van het wegverkeer en van het gebruik van de openbare weg wordt opgeheven.
+```
+
+### flemish-traffic-regulation-government-decree-2024-07-19 p-da66ec27b48244ef0bde6917 (cited by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 62.Dit besluit treedt in werking op [1 1 juni 2027]1.
+----------
+(1)<BVR 2026-06-26/11, art. 1, 002; Inwerkingtreding : 20-07-2026>
+```
+
+### flemish-traffic-regulation-government-decree-2024-07-19 p-5266f9d7f33372debb099edc (context by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 63. De Vlaamse minister, bevoegd voor het gemeenschappelijk vervoer, de Vlaamse minister, bevoegd voor het algemeen mobiliteitsbeleid, en de Vlaamse minister bevoegd voor weggebonden mobiliteit en transport, zijn, ieder wat hem of haar betreft, belast met de uitvoering van dit besluit.
+```
+
+### brussels-public-road-code-2024 p-e2dc7a2077e5e43de5862971 (context by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 24. Artikel 3 van het koninklijk besluit van 1 december 1975 houdende algemeen reglement op de politie van het wegverkeer en van het gebruik van de openbare weg wordt aangevuld met een punt 15�, luidend als volgt :
+"de havenkapiteins en adjunct-havenkapiteins en de haveninspecteurs, als bedoeld in de wet van 5 mei 1936 tot vaststelling van het statuut der havenkapiteins, evenals de leidend ambtenaar, de adjunct-leidend ambtenaar of de ambtenaar van niveau A die daartoe is aangesteld door de raad van bestuur van de publiekrechtelijke Gewestelijke Vennootschap van de Haven van Brussel als bedoeld in de ordonnantie van de Brusselse Hoofdstedelijke Regering van 3 december 1992 betreffende de exploitatie en de ontwikkeling van het kanaal, de haven, de voorhaven, en de aanhorigheden ervan in het Brusselse Hoofdstedelijk Gewest, en dit in het exclusieve kader van de controles die worden verricht op de openbare weg van het havendomein, als afgebakend door de bijlagen 2 en 3 bedoeld in artikel 1, tweede lid, van het besluit van de Brusselse Hoofdstedelijke Executieve van 27 mei 1993 houdende bepaling van het bestek waaraan de Haven van Brussel is onderworpen."
+```
+
+### brussels-public-road-code-2024 p-f368821688ec54215b77d170 (cited by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 25. Het koninklijk besluit van 1 december 1975 houdende algemeen reglement op de politie van het wegverkeer en het gebruik van de openbare weg, wordt opgeheven.
+```
+
+### brussels-public-road-code-2024 p-c6188d3a919beb78120e861f (cited by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 26.Dit besluit treedt in werking op [1 1 juni 2027]1, met uitzondering van artikel 24, dat in werking treedt op de tiende dag na de bekendmaking van dit besluit in het Belgisch Staatsblad.
+----------
+(1)<BESL 2026-06-18/06, art. 11, 002; Inwerkingtreding : 09-07-2026>
+```
+
+### brussels-public-road-code-2024 p-7f28c5d71766005926f25b9c (context by lk-f684bb25-24b0-442d-81e4-9f1528aacaf9)
+
+```text
+Art. 27. De minister bevoegd voor Verkeersveiligheid en Vervoer over de Weg wordt belast met de uitvoering van dit besluit.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-5fb78e4aabd41adbba7c7986 (context by lk-ff0353e4-f795-433e-9056-a28b80085b23)
+
+```text
+Dans ce cas : In dit geval wordt :
+- le balisage qui sépare la circulation des piétons, des cyclistes et des - de afbakening die het verkeer van de voetgangers, de fietsers en de
+conducteurs de cyclomoteurs à deux roues de celle des autres usagers, bestuurders van tweewielige bromfietsen scheidt van dat van de andere
+est réalisé et éclairé conformément aux dispositions du a) ci-dessus; weggebruikers, aangebracht en verlicht overeenkomstig de bepalingen
+van a) hierboven;
+- le balisage qui sépare la circulation des piétons, des cyclistes et des - de afbakening die het verkeer van de voetgangers, de fietsers en de
+conducteurs de cyclomoteurs à deux roues du chantier lui-même est bestuurders van tweewielige bromfietsen scheidt van het werk zelf,
+réalisé, sur toute sa longueur, soit par un dispositif suffisamment rigide, aangebracht over de volledige lengte, hetzij door een voldoende stevige
+soit par un filet de protection, et éclairé de manière adéquate. inrichting, hetzij door een beschermnet, en op gepaste manier verlicht.
+3.2.4° Signalisation de fin de chantier : 3.2.4° Signalisatie van het einde van het werk :
+a) Le signal F47 et les signaux de fin d’interdiction sont placés à 25 m a) Het verkeersbord F47 en de verkeersborden die het einde van een
+environ au-delà de la fin du chantier, ou après le dernier dispositif de verbod aanduiden worden geplaatst op ongeveer 25 m voorbij het
+balisage. einde van het werk of voorbij het laatste afbakeningsmiddel.
+b) L’entrepreneur place entre 50 m et 100 m au-delà de la fin du b) Tussen 50 m en 100 m voorbij het werk plaatst de aannemer een
+chantier, un panneau indiquant en jaune sur fond noir le nom du bord waarop in het geel, op een zwarte achtergrond, de naam staat van
+responsable de la signalisation et son numéro de téléphone. de verantwoordelijke voor de signalisatie en diens telefoonnummer.
+La hauteur des lettres et des chiffres apposés sur ce panneau est d’au De letters en cijfers op dit bord hebben een hoogte van ten minste
+moins 0,12 m. 0,12 m.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-e7c965988ff729d493b9bad5 (cited by lk-ff0353e4-f795-433e-9056-a28b80085b23)
+
+```text
+Art. 4. Chantiers de 3ème catégorie. Art. 4. Werken van 3e categorie.
+4.1. Chantiers gênant fortement la circulation. 4.1. Werken die het verkeer sterk hinderen.
+Il s’agit de chantiers qui, à un endroit quelconque, ont une largeur Het betreft de werken die op welke plaats ook, zo breed zijn dat ten
+telle qu’au moins une bande ou la largeur d’une bande de circulation minste een rijstrook of de breedte van een rijstrook onttrokken wordt
+est soustraite au trafic sur la chaussée. aan het verkeer op de rijbaan.
+17816 MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD
+4.1.1° Signalisation à distance : 4.1.1° Signalisatie op afstand :
+a) Le signal A31 est placé à environ 150 m du dispositif placé à a) Het verkeersbord A31 wordt geplaatst op ongeveer 150 m van de
+l’endroit où commence le chantier. inrichting aangebracht op de plaats waar het werk begint.
+Cette distance peut être adaptée à la disposition des lieux; dans ce Deze afstand mag aangepast worden aan de plaatsgesteldheid; in dat
+cas, ce signal est complété par un panneau additionnel du type I de geval wordt dit verkeersbord aangevuld met een onderbord van het
+l’annexe 1 au présent arrêté. type I van bijlage 1 bij dit besluit.
+b) Il peut être fait usage des signaux du modèle F79 à F85. b) Verkeersborden van het model F79 tot F85 mogen gebruikt
+worden.
+c) Si la disposition des lieux l’exige, un signal C43 limitant la vitesse c) Indien de plaatsgesteldheid het vereist, mag een verkeersbord C43
+à 30 km/h peut être placé. dat de snelheid beperkt tot 30 km/h, geplaatst worden.
+d) Le dispositif du type I de l’annexe 3 au présent arrêté peut être d) De inrichting van type I van bijlage 3 bij dit besluit mag worden
+placé. Dans ce cas, les signaux A31 et C43 sont incorporés dans ce geplaatst. In dit geval worden de verkeersborden A31 en C43 opgeno-
+dispositif. men in de inrichting.
+4.1.2° Signalisation sur place au début du chantier. 4.1.2° Signalisatie ter plaatse aan het begin van het werk :
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-29eacceba3dda7c1ce469a24 (cited by lk-ff0353e4-f795-433e-9056-a28b80085b23)
+
+```text
+a) Un dispositif de l’annexe 4 au présent arrêté est placé au début du a) Een inrichting van bijlage 4 bij dit besluit wordt geplaatst aan het
+chantier. begin van het werk.
+Un signal D1 dont la flèche est inclinée à environ 45° vers le sol est Een verkeersbord D1 waarvan de pijl onder een hoek van onge-
+placé au-dessus de la barrière; son bord inférieur se trouve au moins à veer 45° naar beneden gericht is, wordt geplaatst boven het hek; de
+1,50 m du sol. Un feu jaune-orange clignotant est placé au-dessus de ce onderrand van het verkeersbord bevindt zich op ten minste 1,50 m
+signal. boven de grond. Een oranjegeel knipperlicht wordt boven dit verkeers-
+bord geplaatst.
+Sur toute la largeur de la barrière, des feux jaune-orange clignotants Over de ganse breedte van het hek worden oranjegele knipperlichten
+sont fixés à une distance maximale d’un mètre l’un de l’autre. Le vastgemaakt met een tussenafstand van ten hoogste 1 m. Het aantal
+nombre de feux ne peut être inférieur à trois. lichten mag niet kleiner zijn dan drie.
+b) Si pour une raison quelconque, la barrière n’empêche pas b) Indien om een of andere reden het hek niet helemaal de toegang
+entièrement d’avoir accès à la chaussée ou à la partie de la chaussée verhindert tot de rijbaan of tot het gedeelte van de rijbaan dat aan het
+soustraite à la circulation, des cônes de trafic sont placés pendant le jour verkeer onttrokken is, worden tijdens de dag verkeerskegels geplaatst
+dans le prolongement de la barrière afin d’indiquer efficacement toute in het verlengde van het hek, ten einde gans het gedeelte van de
+la partie de la voie publique rendue inaccessible aux usagers. openbare weg dat voor de weggebruikers ontoegankelijk gemaakt is,
+afdoende aan te duiden.
+c) Si la circulation n’est autorisée que dans un seul sens sur la partie c) Indien op het gedeelte van de rijbaan dat nog toegankelijk is voor
+de la chaussée encore accessible à la circulation, la barrière placée à het verkeer, dat verkeer slechts toegelaten wordt in één richting, wordt
+l’extrémité opposée du chantier et qui interdit la circulation sur cette boven het hek, geplaatst aan het tegenovergestelde uiteinde van het
+même partie de la chaussée, est surmontée en son milieu par un signal werk en dat het verkeer op dit gedeelte van de rijbaan verhindert, in het
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-23aa6f252b711503fac6d435 (cited by lk-ff0353e4-f795-433e-9056-a28b80085b23)
+
+```text
+sont pourvus d’un éclairage réalisé au moyen de lampes de couleur verwijderd; zij zijn voorzien van een verlichting met witte of geelach-
+blanche ou jaunâtre. tige lampen.
+MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD 17817
+4.1.4° Signalisation de fin de chantier : 4.1.4° Signalisatie van het einde van het werk :
+a) Le signal F47 et les signaux de fin d’interdiction sont placés à 25 m a) Het verkeersbord F47 en de verkeersborden die het einde van een
+au maximum au-delà de la fin du chantier, ou après le dernier dispositif verbod aanduiden, worden geplaatst op ten hoogste 25 m voorbij het
+de balisage. einde van het werk, of voorbij het laatste afbakeningsmiddel.
+b) L’entrepreneur place à 50 m au maximum au-delà de la fin du b) Op ten hoogste 50 m voorbij het werk plaatst de aannemer een
+chantier, un panneau indiquant en jaune sur fond noir le nom du bord waarop in het geel, op een zwarte achtergrond, de naam staat van
+responsable de la signalisation et son numéro de téléphone. de verantwoordelijke voor de signalisatie en diens telefoonnummer.
+La hauteur des lettres et des chiffres apposés sur ce panneau est d’au De letters en cijfers op dit bord hebben een hoogte van ten minste
+moins 0,06 m. 0,06 m.
+4.2. Chantiers gênant peu la circulation. 4.2. Werken die het verkeer weinig hinderen.
+Il s’agit de chantiers, qui à un endroit quelconque, ont une largeur Het betreft de werken die op welke plaats ook, zo breed zijn dat
+telle que moins d’une bande ou moins de la largeur d’une bande de minder dan een rijstrook of minder dan de breedte van een rijstrook
+circulation est soustraite au trafic sur la chaussée, ainsi que ceux qui onttrokken wordt aan het verkeer op de rijbaan, alsook deze die
+sont établis en dehors de la chaussée mais qui influencent la circulation ingeplant zijn buiten de rijbaan maar die het verkeer op die rijbaan
+sur celle-ci. beı̈nvloeden.
+4.2.1° Signalisation à distance : 4.2.1° Signalisatie op afstand :
+a) Le signal A31 est placé à environ 150 m du dispositif placé à a) Het verkeersbord A31 wordt geplaatst op ongeveer 150 m van de
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-5e3eb4f14cb9ba3f295718ef (cited by lk-ff0353e4-f795-433e-9056-a28b80085b23)
+
+```text
+l’endroit où commence le chantier. inrichting, aangebracht op de plaats waar het werk begint.
+Cette distance peut être adaptée à la disposition des lieux; dans ce Deze afstand mag aangepast worden aan de plaatsgesteldheid; in dit
+cas, ce signal est complété par un panneau additionnel du type I de geval wordt dit verkeersbord aangevuld met een onderbord van het
+l’annexe 1 au présent arrêté. type I van bijlage 1 bij dit besluit.
+b) Il peut être fait usage de signaux du modèle F79 à F85. b) Verkeersborden van het model F79 tot F85 mogen gebruikt
+worden.
+c) Si la disposition des lieux l’exige, un signal C43 limitant la vitesse c) Indien de plaatsgesteldheid het vereist, mag een verkeersbord C43
+à 30 km/h peut être placé. dat de snelheid beperkt tot 30 km/h geplaatst worden.
+d) Le dispositif du type I de l’annexe 3 au présent arrêté peut être d) De inrichting van type I van bijlage 3 bij dit besluit mag worden
+placé. Dans ce cas, les signaux A31 et C43 sont incorporés dans ce geplaatst. In dit geval, worden de verkeersborden A31 en C43
+dispositif. opgenomen in de inrichting.
+4.2.2° Signalisation sur place au début du chantier : 4.2.2° Signalisatie ter plaatse aan het begin van het werk :
+Un dispositif de l’annexe 4 au présent arrêté est placé au début du Een inrichting van bijlage 4 bij dit besluit wordt geplaatst aan het
+chantier. begin van het werk.
+Si une partie du chantier au moins est aménagée sur la chaussée, un Indien minstens een gedeelte van het werk op de rijbaan ligt, wordt
+signal D1 dont la flèche est inclinée à environ 45° vers le sol est placé een verkeersbord D1 waarvan de pijl onder een hoek van ongeveer 45°
+au-dessus du dispositif; son bord inférieur se trouve au moins à 1,50 m naar beneden gericht is, geplaatst boven de inrichting; de onderrand
+du sol. Un feu jaune-orange clignotant est placé au-dessus de ce signal. van het verkeersbord bevindt zich op ten minste 1,50 m boven de
+grond. Een oranjegeel knipperlicht wordt boven dit verkeersbord
+geplaatst.
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-1a298527228db7e6bd4c7a08 (cited by lk-ff0353e4-f795-433e-9056-a28b80085b23)
+
+```text
+Sur toute la largeur de la barrière, des feux jaune-orange clignotants Over de ganse breedte van het hek worden oranjegele knipperlichten
+sont fixés à une distance maximale de 1,00 m l’un de l’autre. Le nombre vastgemaakt met een tussenafstand van ten hoogste 1,00 m. Het aantal
+de feux ne peut être inférieur à trois. lichten mag niet kleiner zijn dan drie.
+Le dispositif peut être remplacé ou complété par un dispositif du Deze inrichting mag vervangen worden door of aangevuld met een
+type I de l’annexe 3 au présent arrêté sur lequel le signal D1 est apposé. inrichting van type I van bijlage 3 bij dit besluit waarop het
+verkeersbord D1 is aangebracht.
+4.2.3° Signalisation latérale : 4.2.3° Zijdelingse signalisatie :
+a) Le balisage latéral est réalisé par un des dispositifs du type II de a) De zijdelingse afbakening wordt aangebracht door een van de
+l’annexe 2 au présent arrêté. middelen van type II van bijlage 2 bij dit besluit.
+S’il est fait usage de cônes de trafic, ils ont une hauteur minimale de Wanneer verkeerskegels worden gebruikt, hebben zij een hoogte van
+0,40 m. ten minste 0,40 m.
+Ces dispositifs de balisage sont espacés au maximum de 30 m; ils Deze afbakeningsmiddelen zijn ten hoogste 30 m van elkaar
+sont pourvus d’un éclairage réalisé au moyen de lampes de couleur verwijderd; zij zijn voorzien van een verlichting met witte of geelach-
+blanche ou jaunâtre. tige lampen.
+b) Si l’emplacement du chantier oblige les piétons et les conducteurs b) Indien de inplanting van het werk de voetgangers, de fietsers en de
+de bicyclettes et de cyclomoteurs à deux roues de quitter le trottoir ou bestuurders van tweewielige bromfietsen noodzaakt om het trottoir of
+la piste cyclable et de circuler sur la chaussée, un couloir est aménagé het fietspad te verlaten en de rijbaan te volgen, wordt een gang
+le long du chantier : aangebracht langsheen het volledige werk van :
+- d’au moins 1,50 m lorsqu’une seule de ces catégories d’usagers doit - ten minste 1,50 m wanneer slechts één van de categorieën van
+l’emprunter; weggebruikers er moet gebruik van maken;
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-26b5d3a4b167b4d65171631b (cited by lk-ff0353e4-f795-433e-9056-a28b80085b23)
+
+```text
+C1 dont le bord inférieur se trouve au moins à 1,50 m du sol. Un feu midden een verkeersbord C1 aangebracht, waarvan de onderrand zich
+jaune-orange clignotant est placé au-dessus de ce signal. op ten minste 1,50 m boven de grond bevindt. Een oranjegeel
+knipperlicht wordt boven dit verkeersbord geplaatst.
+d) Si l’emplacement du chantier est tel que la circulation est interdite d) Indien de opstelling van het werk zo is dat het verkeer op de
+dans les deux sens sur la chaussée, la barrière placée à chacune des rijbaan in de twee richtingen verboden is, wordt boven het hek,
+extrémités du chantier sera surmonté en son milieu par un signal C3 geplaatst aan elk van de uiteinden van het werk, in het midden een
+complété, éventuellement, par le panneau additionnel ″EXCEPTE verkeersbord C3 aangebracht, eventueel aangevuld met een onderbord
+CIRCULATION LOCALE″ du type II de l’annexe 1 au présent arrêté; le ″UITGEZONDERD PLAATSELIJK VERKEER″ van het type II van
+bord inférieur de ce signal se trouve au moins à 1,50 m du sol. Un feu bijlage 1 bij dit besluit; de onderrand van dit verkeersbord bevindt zich
+jaune-orange clignotant est placé au-dessus du signal. op ten minste 1,50 m boven de grond. Een oranjegeel knipperlicht
+wordt boven het verkeersbord geplaatst.
+e) Le dispositif visé sous a) peut être remplacé ou complété par le e) De inrichting bedoeld onder a) mag vervangen worden door of
+dispositif du type I de l’annexe 3 au présent arrêté sur lequel le signal aangevuld met de inrichting van type I van bijlage 3 bij dit besluit
+D1 est apposé. waarop het verkeersbord D1 is aangebracht.
+4.1.3° Signalisation latérale : 4.1.3° Zijdelingse signalisatie :
+Le balisage latéral est réalisé par un des dispositifs du type II de De zijdelingse afbakening wordt aangebracht door een van de
+l’annexe 2 au présent arrêté. middelen van type II van bijlage 2 bij dit besluit.
+S’il est fait usage de cônes de trafic, ils ont une hauteur minimale de Wanneer verkeerskegels worden gebruikt, hebben zij een hoogte van
+0,40 m. ten minste 0,40 m.
+Ces dispositifs de balisage sont espacés au maximum de 30 m; ils Deze afbakeningsmiddelen zijn ten hoogste 30 m van elkaar
+```
+
+### gazette-1999-05-21-works-signalling-annexes p-f3114b3d29009e609fb30c25 (cited by lk-ff0353e4-f795-433e-9056-a28b80085b23)
+
+```text
+17818 MONITEUR BELGE — 21.05.1999 — BELGISCH STAATSBLAD
+- d’au moins 2 m lorsque tant les piétons que les cyclistes et les - ten minste 2 m wanneer zowel voetgangers, fietsers als bestuurders
+conducteurs de cyclomoteurs à deux roues doivent l’emprunter. van tweewielige bromfietsen er samen moeten gebruik van maken.
+Lorsque dans des circonstances exceptionnelles des lieux, cela n’est pas Wanneer in uitzonderlijke omstandigheden de plaatsgesteldheid dit
+possible, la largeur du couloir peut être réduite à 1 m. niet toelaat, mag de breedte van de gang teruggebracht worden tot 1 m.
+Dans ce cas : In dit geval wordt :
+- le balisage qui sépare la circulation des piétons, des cyclistes et des - de afbakening die het verkeer van de voetgangers, de fietsers en de
+conducteurs de cyclomoteurs à deux roues de celle des autres usagers, bestuurders van tweewielige bromfietsen scheidt van dat van de andere
+est réalisé et éclairé conformément aux dispositions du a) ci-dessus; weggebruikers, aangebracht en verlicht, overeenkomstig de bepalingen
+van a) hierboven;
+- le balisage qui sépare la circulation des piétons, des cyclistes et des - de afbakening die het verkeer van de voetgangers, de fietsers en de
+conducteurs de cyclomoteurs à deux roues du chantier lui-même, est bestuurders van tweewielige bromfietsen scheidt van het werk zelf,
+réalisé sur toute la longueur, soit par un dispositif suffisamment rigide, aangebracht over de volledige lengte, hetzij door een voldoende stevige
+soit par un filet de protection, et éclairé de manière adéquate. inrichting, hetzij door een beschermnet, en op gepaste manier verlicht.
+4.2.4° Signalisation de fin de chantier : 4.2.4° Signalisatie van het einde van het werk :
+a) Le signal F47 et les signaux de fin d’interdiction sont placés à 25 m a) Het verkeersbord F47 en de verkeersborden die het einde van een
+au maximum au-delà de la fin du chantier ou après le dernier dispositif verbod aanduiden, worden geplaatst op ten hoogste 25 m voorbij het
+de balisage. einde van het werk of voorbij het laatste afbakeningsmiddel.
+b) L’entrepreneur place à 30 m au maximum au-delà de la fin du b) Op ten hoogste 30 m voorbij het werk plaatst de aannemer een
+chantier, un panneau indiquant en jaune sur fond noir le nom du bord waarop in het geel, op een zwarte achtergrond, de naam staat van
+```
+
