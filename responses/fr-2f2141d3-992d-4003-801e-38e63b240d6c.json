@@ -1,0 +1,350 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T17:08:49Z",
+  "executorCommit": "a912bbdfaa9ebf3913dcfb859dd8cbf3eacfb193",
+  "requestCommit": "9547fc687e649b6e06e1a581fd065dab3e435d13",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1725024078,
+   "processPeakRssBytes": 733700096,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1725023848,
+   "waitedChildCpuNanoseconds": 1900202000,
+   "waitedChildPeakRssBytes": 733700096
+  },
+  "runAttempt": "1",
+  "runId": "51390099025",
+  "startedAt": "2026-12-23T17:08:45Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-2f2141d3-992d-4003-801e-38e63b240d6c",
+ "requestSha256": "c7e6505ba07fdde2c82aed4891824703227e25d9d3734fc81abe28c8d60f66fe",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "c3a175d4840fb02cee82d3e46d500308c6b53e31046139bc912d02bd945a6375",
+   "digestVersion": "2",
+   "executorCommit": "a912bbdfaa9ebf3913dcfb859dd8cbf3eacfb193",
+   "mainCommit": "a912bbdfaa9ebf3913dcfb859dd8cbf3eacfb193",
+   "propositionDigests": {
+    "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3": "e82abaf477a4b651ad80ea52b529c1469fba16d47c84b5af942f7a30d4d9e1d9"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "e565604616ead74786671d0ec4beb6b2d5a62494f46a2609a6fa690121f39d55",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b22a63836bd33521b904589efab3ad3b6c86ef4c892bb8b4b8b33841e1049013"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "baa35ab72d6f3ba5037d9540914097aa657267695746a8a8155fce1c03f0b837",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest baa35ab72d6f; this record has e82abaf477a4",
+      "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e82abaf477a4b651ad80ea52b529c1469fba16d47c84b5af942f7a30d4d9e1d9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-28c919c227d4b4a905e3c395",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-28c919c227d4b4a905e3c395",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-47597634d45b168bbc6e784a",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-adde38ff67dfbc2ddda3fed0",
+      "sourceId": "rsz-ciao-employer-page",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cc1ac5656cb7c8a297212a25",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-cc1ac5656cb7c8a297212a25",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-976cc57040869f2d6e6edf55",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-976cc57040869f2d6e6edf55",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-976cc57040869f2d6e6edf55",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e01b3160d1def5dbaedfc178",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-79e9124f888cb4daa6157adf",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-ee8fc2c1e72eb88af9e1a09f",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-ee04b3b8141936e8c30f75e0",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-4285dc389eb540e669b39235",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-0641e6d451465f0caf204963",
+      "sourceId": "rsz-ciao-employer-page",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-21f732a0a8e2cc773b8ef4da",
+      "sourceId": "liantis-checkinatwork-postponement-2026-09-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-976cc57040869f2d6e6edf55",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-8e9bd7ac6be1801242e271d9",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-b44acee27e44d941da2e6c1a",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-5a2801dc268be09cbf4422a3",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-5a2801dc268be09cbf4422a3",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-d8919dc1c0c81555db9cadb4",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-d8919dc1c0c81555db9cadb4",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-d8919dc1c0c81555db9cadb4",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-8e9bd7ac6be1801242e271d9",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-7fc486dba6e7deb19aa02d81",
+      "sourceId": "chamber-doc-56-1378-024-report-social-affairs-arts-116-129",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-7fc486dba6e7deb19aa02d81",
+      "sourceId": "chamber-doc-56-1378-024-report-social-affairs-arts-116-129",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-7fc486dba6e7deb19aa02d81",
+      "sourceId": "chamber-doc-56-1378-024-report-social-affairs-arts-116-129",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-7fc486dba6e7deb19aa02d81",
+      "sourceId": "chamber-doc-56-1378-024-report-social-affairs-arts-116-129",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-f4204a25ab33f47b40264dd8",
+      "sourceId": "rsz-ciao-who",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-4285dc389eb540e669b39235",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-4285dc389eb540e669b39235",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-621a99075fc591780ef6e9cc",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-b1d77c0e52bdc7abce03cc72",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-b1d77c0e52bdc7abce03cc72",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-b1d77c0e52bdc7abce03cc72",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-b1d77c0e52bdc7abce03cc72",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-b1d77c0e52bdc7abce03cc72",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-1c642a0746a68a49f06dbb14",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-d8fab7e6a3a2eb27b5c68cf8",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
