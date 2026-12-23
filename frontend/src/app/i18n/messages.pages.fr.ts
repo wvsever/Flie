@@ -4617,6 +4617,11 @@ export const pagesFr: PageMessages = {
     'Cette facture n’indique pas de numéro de TVA du client, donc Flie ne propose pas de fichier structuré. Le numéro de TVA d’un client professionnel s’ajoute aux données du client avant l’émission de la facture.',
   'eInvoice.intro':
     'Pour un client professionnel en Belgique, la règle par défaut est une facture structurée envoyée par le réseau Peppol. Flie crée le fichier et ne l’envoie pas : chargez-le chez votre propre fournisseur Peppol ou dans votre outil de facturation.',
+  'eInvoice.contract': 'Référence du marché public',
+  'eInvoice.contractHint':
+    'Reprise des données du marché du projet. Elle figure dans le fichier comme référence du marché ; laissez vide pour l’omettre. Vérifiez dans les documents du marché ce que l’autorité demande encore.',
+  'eInvoice.contractUnread':
+    'Flie n’a pas pu vérifier si ce projet est un marché public ; le fichier n’a donc pas de référence du marché. Rechargez la page pour réessayer.',
   'eInvoice.reference': 'Référence demandée par votre client',
   'eInvoice.referenceHint':
     'Le format en exige une, comme un numéro de commande ou le nom de la personne qui a commandé. Elle figure uniquement dans le fichier.',

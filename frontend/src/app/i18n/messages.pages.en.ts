@@ -4497,6 +4497,11 @@ export const pagesEn = {
     'This customer has no VAT number on the invoice, so Flie offers no structured file. A business customer’s VAT number goes in the customer’s details before you issue the invoice.',
   'eInvoice.intro':
     'For a business customer in Belgium, the default is a structured invoice sent over the Peppol network. Flie makes the file and does not send it: load it into your own Peppol provider or invoicing tool.',
+  'eInvoice.contract': 'Reference of the public contract',
+  'eInvoice.contractHint':
+    'Taken from the project’s contract terms. It goes into the file as the contract reference; empty leaves it out. Check the contract documents for what else the authority asks for.',
+  'eInvoice.contractUnread':
+    'Flie could not check whether this project is a public contract, so the file has no contract reference. Reload the page to try again.',
   'eInvoice.reference': 'Reference your customer asked for',
   'eInvoice.referenceHint':
     'The format needs one, such as an order number or the name of the person who ordered. It goes into the file only.',

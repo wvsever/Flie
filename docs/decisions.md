@@ -130,6 +130,7 @@
 | [D-6d79312d-1fae-4e12-889b-41d46bdd405a](decisions-details.md#d-6d79312d-1fae-4e12-889b-41d46bdd405a) | BC38: received invoices, read from their file in the browser and recorded once by their main facts (ADR 0080) |
 | [D-1a4c691f-d643-44a0-923e-12dcfaebefcb](decisions-details.md#d-1a4c691f-d643-44a0-923e-12dcfaebefcb) | BC34: an administrator asks RSZ's BillRetainment about one company and records the answer as a check; off by default (ADR 0081) |
 | [D-f50c52e5-77e5-4261-84ed-246620e9dab1](decisions-details.md#d-f50c52e5-77e5-4261-84ed-246620e9dab1) | BC25, first slice: public works contracts, their claims and the periods the browser works out (ADR 0082) |
+| [D-580fa086-7e79-4a8b-8605-c76217410ea0](decisions-details.md#d-580fa086-7e79-4a8b-8605-c76217410ea0) | BC25: the detailed statement behind a public claim, and the contract reference on the e-invoice (ADR 0094) |
 | [D-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1](decisions-details.md#d-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1) | BC31, first slice: the company's recognitions against the class a public contract needs, and its chain (ADR 0083) |
 | [D-faa90762-5e83-4ffb-aeb1-3179daf410d7](decisions-details.md#d-faa90762-5e83-4ffb-aeb1-3179daf410d7) | BC37: the company's prevention plans and external service as references with dates (ADR 0084) |
 | [D-82809b75-fcc1-4fc0-82e4-bd8472cd7e3b](decisions-details.md#d-82809b75-fcc1-4fc0-82e4-bd8472cd7e3b) | BC40: a handover dossier assembled on the device, compared with an earlier file (ADR 0085) |

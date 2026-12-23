@@ -4570,6 +4570,11 @@ export const pagesNl: PageMessages = {
     'Op deze factuur staat geen btw-nummer van de klant, dus biedt Flie geen gestructureerd bestand aan. Het btw-nummer van een zakelijke klant vul je in bij de klantgegevens voordat je de factuur uitreikt.',
   'eInvoice.intro':
     'Voor een zakelijke klant in België is een gestructureerde factuur via het Peppol-netwerk de standaard. Flie maakt het bestand en verstuurt het niet: laad het in bij je eigen Peppol-aanbieder of facturatieprogramma.',
+  'eInvoice.contract': 'Referentie van de overheidsopdracht',
+  'eInvoice.contractHint':
+    'Overgenomen uit de opdrachtgegevens van het project. Ze komt in het bestand als referentie van de opdracht; leeg laat ze weg. Kijk in de opdrachtdocumenten na wat de overheid nog vraagt.',
+  'eInvoice.contractUnread':
+    'Flie kon niet nagaan of dit project een overheidsopdracht is; het bestand heeft dus geen referentie van de opdracht. Herlaad de pagina om opnieuw te proberen.',
   'eInvoice.reference': 'Referentie die je klant vroeg',
   'eInvoice.referenceHint':
     'Het formaat vraagt er een, zoals een bestelnummer of de naam van wie bestelde. Ze komt alleen in het bestand.',

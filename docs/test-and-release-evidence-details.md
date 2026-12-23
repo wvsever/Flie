@@ -2861,3 +2861,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Choice, region and access:** `backend/test/worker/regional-rules-api.test.ts` and `company-choices-api.test.ts`: each rule on its own, no rule for another or unknown region or an archived site, another site and a worker refused.
 - **Screen:** `site-regional-rules.spec.ts` (the limits and classes, a rule switched off, no answer) and `company-choices.spec.ts`; `tests/e2e/site-dust.spec.ts` as the site's supervisor, on desktop and mobile with Axe, with the switched-on answer as a stub.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-b4d54f32-9104-4c63-807d-d9e6101b3d75
+
+**A public claim's detailed statement, and the contract reference on the e-invoice (BC25)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0129. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/public-contracts-api.test.ts`: the lines, the claim's amount and version, a repeated and a stale save, refused lines, supervisors refused, lines gone with their claim. `quotations-api.test.ts`: a version of 200 long lines in one request.
+- **Rules and screen:** `claim-statement-rules.spec.ts`, `claim-statement.spec.ts` and `e-invoice.spec.ts` (the reference in the file, on the card, and when it cannot be read).
+- **Browser:** `tests/e2e/public-contract.spec.ts` on desktop and mobile with Axe: an item typed by hand, 20 m above the list, the claim's new amount and the document.
+- **Not covered:** the printed page itself, the e-invoice file with a contract reference against OpenPeppol's validation rules, and a specialist's or a native speaker's review.

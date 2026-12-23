@@ -38,6 +38,8 @@ export const ZERO_REASONS: readonly ZeroReason[] = ['reverse-charge', 'exempt'];
 export interface EInvoiceChoices {
   /** Used only when the invoice holds no reference of the customer. */
   readonly buyerReference: string;
+  /** The public contract's reference (BT-12); empty leaves it out. */
+  readonly contractReference: string;
   /** Per unit typed by hand, one of `KNOWN_UNITS`. */
   readonly units: Readonly<Record<string, string>>;
   /** Per `zeroKey` of a 0% line. */
@@ -330,6 +332,9 @@ export function eInvoiceXml(detail: InvoiceDetail, choices: EInvoiceChoices): st
       filled(invoice.customerReference) ? invoice.customerReference : choices.buyerReference,
     ),
     ...references,
+    filled(choices.contractReference)
+      ? group('ContractDocumentReference', basic('ID', choices.contractReference.trim()))
+      : '',
     group(
       'AccountingSupplierParty',
       party(invoice.sellerName ?? '', invoice.sellerAddress ?? '', seller),

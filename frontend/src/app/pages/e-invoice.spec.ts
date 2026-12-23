@@ -1,6 +1,9 @@
 import { ApplicationRef } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import type { InvoiceDetail, InvoiceLine } from '../api/models';
+import { settle } from '../testing/settle';
 import { EInvoice } from './e-invoice';
 import {
   eInvoiceProblems,
@@ -60,7 +63,12 @@ const REVERSE = line({
   taxNote: 'Btw verlegd',
 });
 
-const NONE: EInvoiceChoices = { buyerReference: '', units: {}, zeroReasons: {} };
+const NONE: EInvoiceChoices = {
+  buyerReference: '',
+  contractReference: '',
+  units: {},
+  zeroReasons: {},
+};
 
 /** Synthetic company numbers that pass the check digits. */
 const SELLER_NUMBER = '0999999922';
@@ -192,6 +200,16 @@ describe('the structured invoice file', () => {
     expect(texts(xml, 'BillingReference')).toEqual(['2026-00002026-11-30']);
   });
 
+  it('carries a public contract’s reference after the earlier invoices, before the parties', () => {
+    const xml = eInvoiceXml(issued(), { ...NONE, contractReference: ' PUB & 1 ' }) ?? '';
+    expect(texts(xml, 'ContractDocumentReference')).toEqual(['PUB & 1']);
+    expect(xml.indexOf('BuyerReference')).toBeLessThan(xml.indexOf('ContractDocumentReference'));
+    expect(xml.indexOf('ContractDocumentReference')).toBeLessThan(
+      xml.indexOf('AccountingSupplierParty'),
+    );
+    expect(eInvoiceXml(issued(), NONE)).not.toContain('ContractDocumentReference');
+  });
+
   it('drops characters XML has no place for', () => {
     const xml = eInvoiceXml(issued([line({ description: 'A\u0000B\uffffC' })]), NONE) ?? '';
     expect(texts(xml, 'Item')[0]).toContain('ABC');
@@ -253,11 +271,30 @@ describe('the structured invoice file', () => {
 });
 
 describe('the e-invoice card', () => {
-  async function show(detail: InvoiceDetail): Promise<HTMLElement> {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+  });
+  afterEach(() => {
+    TestBed.inject(HttpTestingController).verify();
+  });
+
+  /** `contract` is the project's public contract, or 'fails' when it cannot be read. */
+  async function show(
+    detail: InvoiceDetail,
+    contract: { reference: string | null } | null | 'fails' = null,
+  ): Promise<HTMLElement> {
     const fixture = TestBed.createComponent(EInvoice);
     fixture.componentRef.setInput('detail', detail);
     fixture.componentRef.setInput('settings', detail.invoice);
     await fixture.whenStable();
+    const http = TestBed.inject(HttpTestingController);
+    for (const request of http.match('/api/v1/projects/p1/public-contract'))
+      if (contract === 'fails')
+        request.flush({}, { status: 500, statusText: 'Internal Server Error' });
+      else request.flush({ contract, claims: [] });
+    await settle(fixture);
     return fixture.nativeElement as HTMLElement;
   }
 
@@ -290,6 +327,18 @@ describe('the e-invoice card', () => {
     await TestBed.inject(ApplicationRef).whenStable();
     expect(page.querySelector('[data-e-invoice="needs"]')).toBeNull();
     expect(button?.disabled).toBe(false);
+  });
+
+  it('fills in the reference of the project’s public contract, and says when it is unknown', async () => {
+    const field = (page: HTMLElement): HTMLInputElement | null =>
+      page.querySelector<HTMLInputElement>('#e-invoice-contract');
+    expect(field(await show(issued(), { reference: 'SYNTH-PUB-1' }))?.value).toBe('SYNTH-PUB-1');
+    expect(field(await show(issued(), { reference: null }))?.value).toBe('');
+    expect(field(await show(issued()))).toBeNull();
+    const unread = await show(issued(), 'fails');
+    expect(field(unread)).toBeNull();
+    expect(unread.querySelector('[role="alert"]')?.textContent).toContain('could not check');
+    expect(unread.querySelector('button')?.disabled).toBe(false);
   });
 
   it('says on a draft that nothing is missing, without a download', async () => {

@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
+import { Api } from '../api/api';
 import type { InvoiceDetail } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
@@ -17,6 +26,7 @@ import {
   type ZeroReason,
 } from './e-invoice-rules';
 import { unitKey } from './invoice-rules';
+import type { PublicContract } from './public-contract-rules';
 
 /**
  * The structured invoice file for the company's own access point or invoicing tool (BC38,
@@ -51,6 +61,27 @@ import { unitKey } from './invoice-rules';
               {{ i18n.t('eInvoice.referenceHint') }}
             </p>
           </div>
+        }
+        @if (publicContract()) {
+          <div class="field">
+            <label class="field-label" for="e-invoice-contract">{{
+              i18n.t('eInvoice.contract')
+            }}</label>
+            <input
+              id="e-invoice-contract"
+              maxlength="80"
+              autocomplete="off"
+              aria-describedby="e-invoice-contract-hint"
+              [value]="contractReference()"
+              (input)="contractReference.set($any($event.target).value)"
+            />
+            <p class="small muted" id="e-invoice-contract-hint">
+              {{ i18n.t('eInvoice.contractHint') }}
+            </p>
+          </div>
+        }
+        @if (contractUnread()) {
+          <p class="small" role="alert">{{ i18n.t('eInvoice.contractUnread') }}</p>
         }
         @for (unit of ownUnits(); track unit) {
           <div class="field">
@@ -101,7 +132,7 @@ import { unitKey } from './invoice-rules';
             <button
               type="button"
               class="btn btn-secondary"
-              [disabled]="problems().length > 0"
+              [disabled]="checking() || problems().length > 0"
               (click)="download()"
             >
               {{ i18n.t('eInvoice.download') }}
@@ -118,6 +149,7 @@ import { unitKey } from './invoice-rules';
 })
 export class EInvoice {
   protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
   readonly detail = input.required<InvoiceDetail>();
   /** The seller details a draft will be issued with; an issued invoice has its own copy. */
   readonly settings = input<EInvoiceSeller | null>(null);
@@ -125,6 +157,12 @@ export class EInvoice {
   protected readonly knownUnits = KNOWN_UNITS;
   protected readonly zeroReasons = ZERO_REASONS;
   protected readonly reference = signal('');
+  /** Whether the project is a public works contract, whose reference goes along (BC25). */
+  protected readonly publicContract = signal(false);
+  protected readonly contractUnread = signal(false);
+  /** Until the project's contract is known, a file could miss its reference. */
+  protected readonly checking = signal(true);
+  protected readonly contractReference = signal('');
   private readonly units = signal<Readonly<Record<string, string>>>({});
   private readonly reasons = signal<Readonly<Record<string, ZeroReason>>>({});
 
@@ -145,6 +183,7 @@ export class EInvoice {
   });
   private readonly choices = computed<EInvoiceChoices>(() => ({
     buyerReference: this.reference(),
+    contractReference: this.contractReference(),
     units: this.units(),
     zeroReasons: this.reasons(),
   }));
@@ -156,6 +195,34 @@ export class EInvoice {
       this.detail().invoice.kind === 'invoice' &&
       readIban(sellerOf(this.detail(), this.settings())?.sellerBankAccount ?? null) === null,
   );
+
+  /** The project to look up; a computed value, so a reload of the invoice does not ask again. */
+  private readonly projectId = computed(() =>
+    this.business() ? this.detail().invoice.projectId : null,
+  );
+
+  constructor() {
+    effect(() => {
+      const projectId = this.projectId();
+      if (projectId !== null) void this.readContract(projectId);
+    });
+  }
+
+  private async readContract(projectId: string): Promise<void> {
+    try {
+      const { contract } = await this.api.get<{ contract: PublicContract | null }>(
+        `/projects/${projectId}/public-contract`,
+      );
+      if (this.projectId() !== projectId) return;
+      this.publicContract.set(contract !== null);
+      this.contractReference.set(contract?.reference ?? '');
+      this.contractUnread.set(false);
+    } catch {
+      if (this.projectId() === projectId) this.contractUnread.set(true);
+    } finally {
+      if (this.projectId() === projectId) this.checking.set(false);
+    }
+  }
 
   protected unitText(unit: string): string {
     const key = unitKey(unit);
