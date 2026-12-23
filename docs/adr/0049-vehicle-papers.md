@@ -65,3 +65,15 @@ Status: accepted by the agent on 7 December 2026 under [D-5976a360-08f0-45f3-8a7
 Migration `0108_vehicle_paper_email_reminders.sql`; `GET`/`PUT /site-permit-settings` gain `vehiclePaperEmailReminders`; `GET /vehicle-paper-reminders` is new, in `contracts/openapi.yaml`. The page stays a lazily loaded administrator route, so the first download does not grow. Cost stays within free tiers: no new cron, one read of papers and vehicles a night when switched on, and the shared limit of 20 e-mails.
 
 Still not built: the driver's note on the worker's screen, links to regional pages, e-mail to named members, any computed interval or validity, the Walloon driving bans (art. 35) and the Flemish exceptional-transport decree, which is not saved.
+
+## Amendment, 23 December 2026: the driver's note
+
+Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), within the ticket the owner accepted, which names this note and its choice. It adds no data about a person, changes no sign-in, session or security rule, turns no rule into a block, spends nothing and calls no service. Built locally with synthetic data. Not validated by a specialist.
+
+- **What the driver reads.** One line on the mileage card per vehicle they hold today: "inspection certificate valid until …", or once that day has passed "ended on …. Ask the office." It is the last day of the latest inspection certificate the office typed. A vehicle without one shows nothing, since Flie does not know its interval.
+- **Off by default.** A seventh choice on the card **What a worker's phone shows** under **Settings → Company choices** ([ADR 0045](0045-company-choices.md)), `workerVehiclePapers`, migration `0126_worker_vehicle_papers.sql`, versioned and audited with that card. The mileage card has its own choice; with that one off, a worker sees neither.
+- **What leaves the server.** `GET /me/vehicles` gains `inspectionValidUntil`, only while the choice is on and only for a vehicle the member holds today. Never a reference, an authorisation, another vehicle or an earlier certificate. This opens one date to the holder of the vehicle; `/vehicle-papers` stays administrators only.
+- **Not an authorisation's day.** Exceptional-transport authorisations are left out: Flie does not know which trip is an exceptional transport, and the Flemish and Brussels readings are not reviewed.
+- **Advice only.** A trip is recorded whatever the note says.
+
+Still not built: links to regional pages, any computed interval, and the driving bans.

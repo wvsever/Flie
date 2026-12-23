@@ -89,6 +89,8 @@ Accepted by the project owner on 6 December 2026 from a review of the worker's s
 5. **Workers book material on work orders.** Off: no material booking on the worker's work orders.
 6. **Customer signs on the worker's phone.** Off: no customer-signature step on the worker's work orders. Photos and Start and Mark complete stay.
 
+(A seventh choice, the driver's note on the mileage card, was added on 23 December 2026: [ADR 0049 amendment](0049-vehicle-papers.md#amendment-23-december-2026-the-drivers-note).)
+
 Supervisors and administrators keep every card on their own Today. Migration 0074 adds `worker_expense_receipts`, `worker_time_off`, `worker_snags`, `worker_trips`, `worker_materials` and `worker_signature` (0 or 1, default 0) to `company_choices`, with one change stamp for the card (`worker_screens_changed_at`, `_by`). `GET` and `PUT /company-choices` carry the six values (`workerExpenseReceipts` to `workerSignature`) and the card `workerScreens` in `changes`; a save is versioned and audited with the six values, and a `PUT` without them, from an older page, keeps the stored values.
 
 **How the phone learns them.** Workers are refused the company choices, so `GET /me/day`, which the phone already keeps for offline use, carries `workerScreens` (the six values), `receiptsToFollow` (the reader's own receipts waiting for a decision or rejected) and `openSnags` (open snags per today's site, only while the snags choice is on). A copy cached before these fields existed reads as all off.

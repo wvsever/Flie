@@ -2379,13 +2379,15 @@ async function companyChoices(): Promise<{
     workerInvoiceFields: false,
     // The demo company lets its workers do everything the demo guide walks through on the
     // phone: receipts, time off, snags, trips, material and the customer's signature. A new
-    // installation has all six off (decision of 6 December 2026).
+    // installation has them all off (decision of 6 December 2026).
     workerExpenseReceipts: true,
     workerTimeOff: true,
     workerSnags: true,
     workerTrips: true,
     workerMaterials: true,
     workerSignature: true,
+    // And drivers read their vehicle's inspection certificate's last day (BC45).
+    workerVehiclePapers: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     version: 0,

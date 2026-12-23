@@ -1702,6 +1702,9 @@ export const pagesNl: PageMessages = {
   'trips.date': 'Datum',
   'trips.purpose': 'Doel',
   'trips.site': 'Werf',
+  'trips.inspectionUntil': '{vehicle}: keuringsbewijs geldig tot {date}.',
+  'trips.inspectionEnded':
+    '{vehicle}: keuringsbewijs geëindigd op {date}. Vraag het aan het kantoor.',
   'trips.open': 'Rit invoeren',
   'trips.record': 'Rit registreren',
   'trips.myTrips': 'Mijn ritten',
@@ -3598,6 +3601,8 @@ export const pagesNl: PageMessages = {
   'choices.workerScreens.trips': 'Bestuurders noteren ritten op de telefoon',
   'choices.workerScreens.materials': 'Werknemers boeken materiaal op werkbonnen',
   'choices.workerScreens.signature': 'De klant tekent op de telefoon van de werknemer',
+  'choices.workerScreens.vehiclePapers':
+    'Bestuurders zien tot wanneer het keuringsbewijs van hun voertuig geldig is (op de rittenkaart)',
   'choices.workerScreens.note':
     'Elke keuze staat standaard uit. Uitzetten verbergt ze op de telefoon en weigert niets: een bonnetje, rit, aanvraag of opleverpunt dat al op een telefoon staat, wordt nog aanvaard, en de bonnetjes van een werknemer die op een beslissing wachten of geweigerd zijn en zijn recente verlofaanvragen blijven zichtbaar. Ploegbazen en beheerders houden alle kaarten.',
   'crewPermits.until': 'tot {date}',

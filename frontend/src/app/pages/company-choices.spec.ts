@@ -18,6 +18,7 @@ const DEFAULTS: CompanyChoices = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  workerVehiclePapers: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   changes: {
@@ -126,6 +127,7 @@ describe('CompanyChoicesPage', () => {
       'workerTrips',
       'workerMaterials',
       'workerSignature',
+      'workerVehiclePapers',
     ]);
     expect(boxes.every((box) => !box.checked)).toBe(true);
     expect(boxes.map((box) => box.closest('label')?.textContent.trim())).toEqual([
@@ -135,6 +137,7 @@ describe('CompanyChoicesPage', () => {
       'Drivers record trips on the phone',
       'Workers book material on work orders',
       'Customer signs on the worker’s phone',
+      'Drivers see until when their vehicle’s inspection certificate is valid (on the mileage card)',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
@@ -173,6 +176,7 @@ describe('CompanyChoicesPage', () => {
       workerTrips: false,
       workerMaterials: false,
       workerSignature: true,
+      workerVehiclePapers: false,
       economicNoticeCount: null,
       economicNoticeAdvice: null,
       version: 0,

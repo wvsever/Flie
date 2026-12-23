@@ -1729,6 +1729,9 @@ export const pagesFr: PageMessages = {
   'trips.date': 'Date',
   'trips.purpose': 'Motif du trajet',
   'trips.site': 'Chantier',
+  'trips.inspectionUntil': '{vehicle} : certificat de contrôle valable jusqu’au {date}.',
+  'trips.inspectionEnded':
+    '{vehicle} : certificat de contrôle expiré le {date}. Demandez au bureau.',
   'trips.open': 'Saisir un trajet',
   'trips.record': 'Enregistrer le trajet',
   'trips.myTrips': 'Mes trajets',
@@ -3637,6 +3640,8 @@ export const pagesFr: PageMessages = {
   'choices.workerScreens.trips': 'Les conducteurs notent leurs trajets sur le téléphone',
   'choices.workerScreens.materials': 'Les travailleurs notent le matériel sur les bons de travail',
   'choices.workerScreens.signature': 'Le client signe sur le téléphone du travailleur',
+  'choices.workerScreens.vehiclePapers':
+    'Les conducteurs voient jusqu’à quand le certificat de contrôle de leur véhicule est valable (sur la carte des trajets)',
   'choices.workerScreens.note':
     'Chaque choix est désactivé par défaut. Le désactiver le masque sur le téléphone et ne refuse rien : un ticket, trajet, demande ou réserve déjà sur un téléphone est toujours accepté, et les tickets d’un travailleur en attente de décision ou refusés ainsi que ses demandes de congé récentes restent visibles. Les superviseurs et administrateurs gardent toutes les cartes.',
   'crewPermits.until': 'jusqu’au {date}',

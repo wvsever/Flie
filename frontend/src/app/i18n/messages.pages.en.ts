@@ -1676,6 +1676,8 @@ export const pagesEn = {
   'trips.date': 'Date',
   'trips.purpose': 'Purpose',
   'trips.site': 'Site',
+  'trips.inspectionUntil': '{vehicle}: inspection certificate valid until {date}.',
+  'trips.inspectionEnded': '{vehicle}: inspection certificate ended on {date}. Ask the office.',
   'trips.open': 'Enter a trip',
   'trips.record': 'Record trip',
   'trips.myTrips': 'My trips',
@@ -3538,6 +3540,8 @@ export const pagesEn = {
   'choices.workerScreens.trips': 'Drivers record trips on the phone',
   'choices.workerScreens.materials': 'Workers book material on work orders',
   'choices.workerScreens.signature': 'Customer signs on the worker’s phone',
+  'choices.workerScreens.vehiclePapers':
+    'Drivers see until when their vehicle’s inspection certificate is valid (on the mileage card)',
   'choices.workerScreens.note':
     'Each is off by default. Switching one off hides it on the phone and refuses nothing: a receipt, trip, request or snag a phone already holds is still accepted, and a worker’s receipts waiting for a decision or rejected and their recent time-off requests stay visible. Supervisors and administrators keep every card.',
   'crewPermits.until': 'until {date}',

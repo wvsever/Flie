@@ -1393,7 +1393,17 @@ const SITE_HANDLERS = {
     vehicles.endVehicleAssignment(vehicleDeps(c), c.actor, id(c), b),
   ),
   'me.vehicles': siteRead(
-    (c) => vehicles.myVehicles(vehicleDeps(c), c.actor),
+    (c) =>
+      vehicles.myVehicles(
+        {
+          ...vehicleDeps(c),
+          driverNote: {
+            choices: new D1CompanyChoicesStore(c.env.DB),
+            papers: new D1VehiclePaperStore(c.env.DB),
+          },
+        },
+        c.actor,
+      ),
     (value) => value,
   ),
   'me.trips.create': (c) =>

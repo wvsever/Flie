@@ -4,7 +4,7 @@ import { localDateIn } from '../../src/domain/dates';
 import { addDays } from '../../src/domain/timesheets';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
-// ADR 0045 amendment of 6 December 2026: which extra cards a worker's phone shows. Six company
+// ADR 0045 amendment of 6 December 2026: which extra cards a worker's phone shows. The company
 // choices, off by default, changed by an administrator only, versioned and audited. The phone
 // learns them from GET /me/day. A choice is UI only: work a phone queued while it was on is
 // accepted when it arrives with the choice off, and a resend stays a replay.
@@ -27,6 +27,7 @@ const ALL_OFF = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  workerVehiclePapers: false,
 };
 const ALL_ON = Object.fromEntries(Object.keys(ALL_OFF).map((key) => [key, true]));
 

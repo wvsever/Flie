@@ -65,6 +65,8 @@ export interface CompanyChoiceValues {
   readonly workerTrips: boolean;
   readonly workerMaterials: boolean;
   readonly workerSignature: boolean;
+  /** Drivers read until when their vehicle's inspection certificate is valid (ADR 0049). */
+  readonly workerVehiclePapers: boolean;
   /**
    * The company's own count for the economic-unemployment notice, or null (unknown, the default).
    * Shown as the company's unvalidated value; it changes the page's advice only.
@@ -74,7 +76,7 @@ export interface CompanyChoiceValues {
   readonly economicNoticeAdvice: ChoiceAdvice | null;
 }
 
-/** The six worker-screen choices, in page order; one card on the page holds them. */
+/** The worker-screen choices, in page order; one card on the page holds them. */
 export const WORKER_SCREEN_FIELDS = [
   'workerExpenseReceipts',
   'workerTimeOff',
@@ -82,10 +84,14 @@ export const WORKER_SCREEN_FIELDS = [
   'workerTrips',
   'workerMaterials',
   'workerSignature',
+  'workerVehiclePapers',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 
-/** What a worker's phone shows, as the phone learns it from GET /me/day. */
+/**
+ * What a worker's phone shows, as the phone learns it from GET /me/day. The driver's note is not
+ * here: GET /me/vehicles carries the date itself while its choice is on.
+ */
 export interface WorkerScreens {
   readonly expenseReceipts: boolean;
   readonly timeOff: boolean;
@@ -154,6 +160,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  workerVehiclePapers: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
 };

@@ -959,6 +959,13 @@ On the branch before the merge, `npm run check` passed with exit 0 in 5 minutes 
 - **First download:** 299.07 of 300.00 kB uncompressed and 80.83 kB with Brotli; the sections load with the Vehicles, Today and Plan pages.
 - **Full check:** `CHECK_PORT_OFFSET=400 npm run check` passed every step in 1,134 s with 4 jobs: format, lint, type checks, repository checks, backend 442 unit tests, 864 in workerd and 21 on Node.js, the workload, backup rehearsal (18/18), bootstrap (10/10), Node.js host (15/15), smoke (14/14), the demo walk (25), 772 Angular tests, the bundle and 260 browser tests. The first run failed on one lint rule in the new browser test and on the feature's status wording for the release notes; both were fixed.
 
+**Results: the driver's note (BC45, third slice), 23 December 2026** — [ADR 0049 amendment](adr/0049-vehicle-papers.md#amendment-23-december-2026-the-drivers-note), accepted by the agent; migration 0126. Local only, synthetic data. Linux container, Node 22.
+
+- **API:** `vehicle-papers-api.test.ts`, 1 new test (off, the answer carries no date; on, the latest inspection day of the held vehicle only, without the reference, an authorisation or another vehicle; a worker can neither switch it nor read the papers); the company-choice tests carry the seventh value.
+- **Screen:** `trip-card.spec.ts`, 1 new test (valid until, ended, none recorded, choice off; a trip can be entered either way); `company-choices.spec.ts` extended.
+- **Browser:** one new demo test (Dries reads his van's line); a worker's Today with the defaults is unchanged (`worker-today.spec.ts`, `worker-today-bare.spec.ts`).
+- **Not proven:** that the typed date matches the paper; a specialist's reading; a deployed installation.
+
 **Results: vehicle paper reminders by e-mail and the Walloon on-board line (BC45, second slice), 7 December 2026** — [ADR 0049 amendment](adr/0049-vehicle-papers.md#amendment-7-december-2026-reminders-by-e-mail-and-the-walloon-on-board-line), accepted by the agent, migration `0108` (`0092` before the merge of 23 December 2026). Local only, synthetic vehicles, the `mock` mail provider; nothing was sent to Resend or any real address. Not validated by a specialist.
 
 - **Shared mailer:** the permit reminders' loop moved into `backend/src/application/reminder-mail.ts`; the existing `site-permit-reminders.test.ts` (4 tests) and `site-permit-reminders-api.test.ts` pass unchanged apart from the new settings field.
