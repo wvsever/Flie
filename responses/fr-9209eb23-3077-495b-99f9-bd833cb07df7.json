@@ -1,0 +1,234 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T12:34:48Z",
+  "executorCommit": "139066c3ebfbeb4de67296d5b8b9b3cf631b372f",
+  "requestCommit": "446a6055f5aa7ad8596e87e3033eca427fab8038",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1474702345,
+   "processPeakRssBytes": 678432768,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1474701704,
+   "waitedChildCpuNanoseconds": 1848673000,
+   "waitedChildPeakRssBytes": 678432768
+  },
+  "runAttempt": "1",
+  "runId": "51333232442",
+  "startedAt": "2026-12-23T12:34:45Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-9209eb23-3077-495b-99f9-bd833cb07df7",
+ "requestSha256": "59f7ad3a3d5581361711ee882fe0ecfdc136383b7ec0300a26ec84dc9a71d639",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "9478e8e76865655efcd451ab15917d7f859be21f75e213b4e2e31fd313027c12",
+   "digestVersion": "2",
+   "executorCommit": "139066c3ebfbeb4de67296d5b8b9b3cf631b372f",
+   "mainCommit": "139066c3ebfbeb4de67296d5b8b9b3cf631b372f",
+   "propositionDigests": {
+    "lk-0e0dd44d-9a86-4044-8ddf-b057b54de8ff": "c3f12feb44fdb19b69b2775c4df4f11dafdd182159acb392908968aa00b25012",
+    "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9": "7d3131486ea0dba7c85ee0c6985622028239ca454ae965139e313d60fddf2597",
+    "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7": "8b8ec71b9cc306d1b83027661b4fb02dab52caf179ce61ee6a5062fd1714e876"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "30e3725d3ffeeb5e5d9791821b40e8f9d8bda8e658601fc4ca6e1359970b708a",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "41032b32016a4c6307b3f4ede2a364a0c1db811e54b0a255bfbe659dab3fd184",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 41032b32016a; this record has 7d3131486ea0",
+      "propositionId": "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7d3131486ea0dba7c85ee0c6985622028239ca454ae965139e313d60fddf2597",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9406d15d23043023038ec0c3",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9bd8e2752f934a4d4d173f0c",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3728ec2b5358a99326993861",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8eb81eccb9cea10ef83fe3c7",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+    "valid": true
+   },
+   {
+    "currentDigest": "acfd5cbfcd6af2d2390b109db3a52a3ee32cc6cc70ebdebc22f63ec5f5340a67",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest acfd5cbfcd6a; this record has 8b8ec71b9cc3",
+      "propositionId": "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8b8ec71b9cc306d1b83027661b4fb02dab52caf179ce61ee6a5062fd1714e876",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b81bd6728fdef4afde4ea0b3",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-74b40278815c609a3ff994c2",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9bd8e2752f934a4d4d173f0c",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3728ec2b5358a99326993861",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b81bd6728fdef4afde4ea0b3",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-74b40278815c609a3ff994c2",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-75afc7f5ea0733a8392447ae",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7",
+    "valid": true
+   },
+   {
+    "currentDigest": "159102352ae9f9aec57ad66e9eb897ac92ea44fe0db72c0178958ad4edc20576",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 159102352ae9; this record has c3f12feb44fd",
+      "propositionId": "lk-0e0dd44d-9a86-4044-8ddf-b057b54de8ff",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c3f12feb44fdb19b69b2775c4df4f11dafdd182159acb392908968aa00b25012",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2e55146f8688f0cda92cdeec",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2e55146f8688f0cda92cdeec",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2e55146f8688f0cda92cdeec",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9bd8e2752f934a4d4d173f0c",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3728ec2b5358a99326993861",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0e0dd44d-9a86-4044-8ddf-b057b54de8ff",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-imp217",
+ "status": "OK"
+}
