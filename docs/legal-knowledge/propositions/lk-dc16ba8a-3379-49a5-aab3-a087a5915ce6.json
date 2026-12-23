@@ -15,6 +15,66 @@
       "versionStart": "2023-01-01",
       "versionEnd": "",
       "quote": "De premie voor archeologisch onderzoek van menselijke inhumatieresten kan aangevraagd worden vanaf de indiening van het eindverslag tot 120 dagen erna."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629",
+      "passageId": "p-60af0d4f696b2d05997e535a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Archeologisch onderzoek van menselijke inhumatieresten komt alleen in aanmerking voor de premie vermeld in artikel 11.11.1 van het Onroerenderfgoedbesluit van 16 mei 2014 als het veldwerk van dat onderzoek aanvangt na 1 januari 2023."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+      "passageId": "p-c5c0161bffb97475ff4daa88",
+      "versionId": "1349484",
+      "versionStart": "2019-04-01",
+      "versionEnd": "",
+      "quote": "De erkende archeoloog bezorgt binnen twee jaar na het beëindigen van de archeologische opgraving via het digitale platform dat het agentschap daarvoor beschikbaar stelt, een eindverslag aan het agentschap"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-d9a2cba640566331b10c008a",
+      "versionId": "1456026",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "Voor archeologische opgravingen bij projecten die vallen onder het toepassingsgebied van artikel 5.4.1 van het Onroerenderfgoeddecreet kan een premie voor archeologisch onderzoek van menselijke inhumatieresten worden toegekend als aan al de volgende voorwaarden is voldaan:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-d9a2cba640566331b10c008a",
+      "versionId": "1456026",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "de archeologische opgraving moet uitgevoerd zijn overeenkomstig het Onroerenderfgoeddecreet van 12 juli 2013, dit besluit, de code van goede praktijk en de omschrijving in de archeologienota of nota waarvan akte genomen is;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-d9a2cba640566331b10c008a",
+      "versionId": "1456026",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "de premienemer mag de laatste tien jaar bij definitieve gerechtelijke of bestuurlijke beslissing niet schuldig bevonden zijn aan deelname aan een inbreuk of een misdrijf"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-d9a2cba640566331b10c008a",
+      "versionId": "1456026",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "bedraagt minstens 25.000 euro."
     }
   ],
   "actor": {
@@ -22,16 +82,40 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Apply from submission of the final report until 120 days thereafter.",
-    "evidenceIds": ["e1"]
+    "text": "Apply for the premium from the submission of the final report by the recognised archaeologist to the agency until 120 days thereafter.",
+    "evidenceIds": ["e1", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The fieldwork of the research into the human inhumation remains starts after 1 January 2023 (Article 88 of the Flemish Government decree of 2 September 2022).",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The eligibility conditions of Article 11.11.2 are met: an archaeological excavation for a project within the scope of Article 5.4.1 of the Heritage Decree, carried out in accordance with the Heritage Decree, the Government decree, the code of good practice and the archaeology note or note of which record was taken; no final finding in the last ten years that the applicant took part in a listed heritage infringement or offence; and a calculated premium of at least EUR 25,000.",
+      "evidenceIds": ["e4", "e5", "e6", "e7"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
-  "quantities": [],
+  "timing": [
+    {
+      "text": "Opens when the final report is submitted and closes 120 days after that. The report itself is due within two years after the end of the excavation.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Application window: 120 days. Minimum calculated premium: EUR 25,000.",
+      "evidenceIds": ["e1", "e7"]
+    }
+  ],
   "limitations": [
     "Draft reading of archived Article 11.11.7. (Codex version 1456031; publisher start 2023-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
-    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required."
+    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+    "The text of Article 88 says \"after 1 January 2023\"; fieldwork that started on 1 January 2023 itself is not covered by its wording. Article 11.11.7 does not say whether the day of submission counts as the first of the 120 days, and states no consequence for a late application.",
+    "Article 11.11.2, point 3, refers to Article 11.11.4 for the calculation, but in the archived text the calculation is in Article 11.11.3 and Article 11.11.4 deals with other public contributions; the reference is noted as it stands. The full list of heritage legislation in point 2 is not repeated here.",
+    "Ministerial rules on the application file (Article 11.11.6) are not archived, so further file requirements are UNKNOWN.",
+    "Negative scenario: for an excavation whose fieldwork started in December 2022, a final report submitted later does not open an application window for this premium.",
+    "LR5 improvement 2026-12-23: fieldwork condition of Article 88, eligibility conditions of Article 11.11.2 and the recognised archaeologist as the one who submits the final report added (review claude-20261223-rv2b, package lp-3def5074889707b34fdc1415)."
   ],
   "review": null
 }

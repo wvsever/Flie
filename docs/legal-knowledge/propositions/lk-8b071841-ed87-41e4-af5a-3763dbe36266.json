@@ -195,6 +195,46 @@
       "versionStart": "2025-01-01",
       "versionEnd": "",
       "quote": "22° premienemer: elkeen die opdrachtgever is van de werken of diensten, voorafgaande onderzoeken of de opmaak van het beheersplan en die de kosten ervan draagt;"
+    },
+    {
+      "id": "e20",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-467b84663d4bffd011691638",
+      "versionId": "1542463",
+      "versionStart": "2026-04-15",
+      "versionEnd": "",
+      "quote": "Als andere overheidsbijdragen aangevraagd worden, voegt de premienemer bij het verzoek tot uitbetaling van het saldo van de erfgoedpremie of onderzoekspremie een volledig overzicht van die andere overheidsbijdragen. Als blijkt dat de gezamenlijke overheidsbijdragen 100% overschrijden, wordt de premie verminderd tot de gezamenlijke overheidsbijdrage gelijk is aan 100% van de totale en aangetoonde kostprijs."
+    },
+    {
+      "id": "e21",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629",
+      "passageId": "p-83379f8e934044aa1641b1f5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Afdeling 3. Wijzigingen van het besluit van de Vlaamse Regering van 2 juli 2021 over de oproepen in 2021 voor een erfgoedpremie in het kader van relance"
+    },
+    {
+      "id": "e22",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629",
+      "passageId": "p-0d5919a7ad1286f7ec273ece",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° de zinsnede \"11.2.30 en 11.2.31\" wordt vervangen door de zinsnede \"11.2.30, 11.2.31 en 11.2.41, eerste lid, 2° \";"
+    },
+    {
+      "id": "e23",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629",
+      "passageId": "p-0d5919a7ad1286f7ec273ece",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "\"7° de premienemer verzoekt op straffe van verval van de premie uiterlijk op 1 maart 2026 om de uitbetaling van het saldo van de erfgoedpremie.\"."
     }
   ],
   "actor": {
@@ -219,6 +259,10 @@
       "evidenceIds": ["e14"]
     },
     {
+      "text": "If other public contributions are applied for, the beneficiary adds a full overview of them to the request for the balance. If all public contributions together exceed 100% of the total proven cost, the premium is reduced until they equal that cost (art. 11.1.2, second paragraph, version from 15 April 2026; the rule is recorded in lk-21d73a6b-c8be-4e5c-98bb-bf85807a78fe).",
+      "evidenceIds": ["e20"]
+    },
+    {
       "text": "The minister may lay down further rules on the content of the documents in the call.",
       "evidenceIds": ["e15"]
     },
@@ -232,6 +276,10 @@
     {
       "text": "The request for the balance is made within one year from the day after the last day of the maximum execution term stated in the call; otherwise the beneficiary is deemed to waive the premium (art. 11.2.41, first paragraph, 2°).",
       "evidenceIds": ["e17", "e18"]
+    },
+    {
+      "text": "2021 recovery calls (Flemish Government decree of 2 July 2021, art. 1, as amended by art. 84 of the decree of 2 September 2022): the beneficiary had to request payment of the balance at the latest on 1 March 2026, on pain of forfeiture of the premium. That date has passed.",
+      "evidenceIds": ["e21", "e22", "e23"]
     }
   ],
   "quantities": [],
@@ -243,8 +291,18 @@
     "The one-year limit can be extended once in exceptional circumstances on a reasoned request (art. 11.2.41, second paragraph); that rule and the maximum execution term are not recorded here. Individual calls were not read and may add requirements.",
     "For multi-year premium agreements art. 11.4.14 refers to arts. 11.2.37 to 11.2.39 for fixing the final contribution, while art. 11.4.13 has its own list for the final dossier; how the two lists combine was not determined.",
     "The standard procedure has its own, shorter list (art. 11.2.23; lk-c55228af-8353-42b3-85a0-8de8bf50d620). The advance is held in lk-807c8edb-c78c-4986-8277-95ddc27f9184 and the rule on incomplete requests in lk-bff94924-80ef-4605-b22d-4fc78d0d3c84.",
+    "The decree of 2 July 2021 on the 2021 recovery calls is not archived; that its art. 1 derogates from art. 11.2.41, first paragraph, 2° for those calls is read from the amending art. 84 only. Which version of art. 11.1.2 applies to premiums granted before 15 April 2026 was not determined.",
+    "LR5 improvement 2026-12-23: added the overview of other public contributions and the possible reduction (art. 11.1.2, second paragraph) and the separate final date for premiums under the 2021 recovery calls.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice, no executable rule, eligibility determination or government submission."
   ],
   "authorityType": "LEGISLATION",
-  "review": null
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-21d73a6b-c8be-4e5c-98bb-bf85807a78fe",
+      "evidenceIds": ["e20"],
+      "note": "Art. 11.1.2, second paragraph, stated in the target, adds a document to the request for the balance and can reduce the amount paid."
+    }
+  ]
 }

@@ -195,6 +195,36 @@
       "versionStart": "2026-04-01",
       "versionEnd": "",
       "quote": "Met behoud van de toepassing van artikel 48, §3, van het Kaderdecreet Vlaamse Handhaving van 14 juli 2023, zijn de forfaits, vermeld in de eerste paragraaf, in de volgende gevallen niet van toepassing:"
+    },
+    {
+      "id": "e20",
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9",
+      "passageId": "p-3b5f1c28ee6c54ada61db43e",
+      "versionId": "1483337",
+      "versionStart": "2023-09-08",
+      "versionEnd": "",
+      "quote": "De overtreder kan niet worden verplicht tot feitelijk herstel in de mate waarin:\n1° het niet realiseerbaar is;\n2° het kennelijk onevenredig is met de in concreto vastgestelde publieke verliezen;\n3° het kennelijk onevenredige schade toebrengt aan de belangen van de overtreder of derden."
+    },
+    {
+      "id": "e21",
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9",
+      "passageId": "p-7476566b494b75eea4d0a9f3",
+      "versionId": "1483337",
+      "versionStart": "2023-09-08",
+      "versionEnd": "",
+      "quote": "§3. Herstel bij financieel equivalent als vermeld in paragraaf 1, gebeurt door een bedrag te betalen dat gelijk is aan de monetaire waardering van de publieke schade die feitelijk onhersteld zal blijven."
+    },
+    {
+      "id": "e22",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+      "passageId": "p-beae06e0b2c8840d32a6603b",
+      "versionId": "",
+      "versionStart": "2026-04-01",
+      "versionEnd": "",
+      "quote": "In een zone met een bestemming van een andere aard dan de bestemming, vermeld in het derde en vierde lid, zijn de reguliere forfaits van de kolom met het opschrift \"andere\" in de tabel van toepassing."
     }
   ],
   "actor": {
@@ -207,12 +237,16 @@
   },
   "conditions": [
     {
-      "text": "Restoration by financial equivalent applies only in so far as factual restoration is not possible (art. 48 § 1 Kaderdecreet).",
-      "evidenceIds": ["e14"]
+      "text": "Restoration by financial equivalent applies only in so far as factual restoration is not possible (art. 48 § 1 Kaderdecreet). The offender cannot be obliged to restore in fact to the extent that this (1°) is not feasible, (2°) is manifestly disproportionate to the public losses established in the case, or (3°) causes manifestly disproportionate harm to the interests of the offender or third parties (art. 48 § 2, second paragraph).",
+      "evidenceIds": ["e14", "e20"]
     },
     {
-      "text": "The column depends on the zone: spatially vulnerable area (RKG), agricultural area or landscape-valuable agricultural area ('agrarisch'), or other; floor area is gross, measured outside, across all storeys.",
-      "evidenceIds": ["e5", "e16", "e6"]
+      "text": "The amount to be paid equals the monetary valuation of the public damage that will remain unrepaired in fact (art. 48 § 3 Kaderdecreet).",
+      "evidenceIds": ["e21"]
+    },
+    {
+      "text": "The column depends on the zone: spatially vulnerable area (RKG), agricultural area or landscape-valuable agricultural area ('agrarisch'), or a zone with another use ('andere'); floor area is gross, measured outside, across all storeys.",
+      "evidenceIds": ["e5", "e16", "e22", "e6"]
     }
   ],
   "exceptions": [
@@ -243,6 +277,8 @@
     "Source: Flemish Government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Belgian Official Gazette 28 July 2025, numac 2025005435) as archived from Codex Vlaanderen open data, consolidated plain text without version IDs (SHA-256 243711fd…78a87b). The archived text holds several versions of the annexes side by side (unheaded, '(vanaf )', '(vanaf 2026-04-01)', '(vanaf 2026-07-23)', '(vanaf 2026-11-03)', '(vanaf 2026-12-11)'); this proposition cites annex 4 in the version headed '(vanaf 2026-04-01)'. The authentic Gazette text, corrections and amendments after the archive date were not verified.",
     "Kaderdecreet art. 48 read in the archived Codex consolidation (flemish-enforcement-framework-decree-2023-codex, version 1483337 from 8 September 2023, the only archived version).",
     "LR5 improvement 2026-12-23: added the art. 48 § 3 Kaderdecreet condition for deviating from the flat amounts and the art. 48 § 1 priority of factual restoration, the exclusion of the part actually restored by works (annex 4, art. 1 § 2, second paragraph), the 'met behoud van' art. 48 § 3 wording of the three exclusions, the landscape-valuable agricultural area, the comparison rule for unlisted works and upward rounding; the environmental-damage limitation is bounded to the archive. The table amounts remain unknown.",
+    "That the 'not possible' of art. 48 § 1 is filled in by the three grounds of § 2, second paragraph is a reading of the article as a whole; § 1 does not refer to them expressly.",
+    "LR5 improvement 2026-12-23 (second): following an Opus initial review (claude-20261223-rv17a), added the three grounds of art. 48 § 2, second paragraph Kaderdecreet, the unrepaired damage as the object of the valuation (§ 3) and the quotation for the column for other zones.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [

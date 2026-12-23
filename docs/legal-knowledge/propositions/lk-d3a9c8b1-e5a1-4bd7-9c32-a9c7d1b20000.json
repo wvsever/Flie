@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000",
   "kind": "definition",
-  "title": "Machinery directive product categories",
+  "title": "Directive 2006/42/EC applies to machinery and six other product categories (Article 1(1))",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
   "evidence": [
@@ -85,37 +85,94 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "niet voltooide machines."
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-3a09de13039dee41d7ffe552",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze richtlijn is niet van toepassing op:"
+    },
+    {
+      "id": "e10",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-bcaa06f19095a013db244e84",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In deze richtlijn worden onder „machines” verstaan, de producten bedoeld in artikel 1, lid 1, punten a) tot en met f)."
+    },
+    {
+      "id": "e11",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+    },
+    {
+      "id": "e12",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+    },
+    {
+      "id": "e13",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
     }
   ],
   "actor": {
-    "text": "Manufacturer or supplier evaluating scope",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+    "text": "No addressee: Article 1(1) defines which products are covered.",
+    "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Determine whether the product is machinery, interchangeable equipment, safety component, lifting accessory, chain/rope/webbing, removable mechanical transmission device, or partly completed machinery.",
+    "text": "Directive 2006/42/EC applies to: (a) machinery; (b) interchangeable equipment; (c) safety components; (d) lifting accessories; (e) chains, ropes and webbing; (f) removable mechanical transmission devices; (g) partly completed machinery.",
     "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
   },
   "conditions": [
     {
-      "text": "Check Article 1(2) exclusions and other scope provisions.",
-      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+      "text": "In the Directive the word 'machinery' (machines) means the products in points (a) to (f); partly completed machinery (point (g)) is not included in that word (Article 2).",
+      "evidenceIds": ["e10"]
     }
   ],
-  "exceptions": [],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "The Directive does not apply to the products listed in Article 1(2)(a) to (l). Only point (a), identical replacement safety components supplied by the original manufacturer, is stated in a separate record (lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001); the others must be read in the text.",
+      "evidenceIds": ["e9"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
+      "evidenceIds": ["e11", "e13"]
+    },
+    {
+      "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+      "evidenceIds": ["e12"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Verify Belgian implementation and transition to Regulation 2023/1230. Product-design duties are not automatically employer inspection duties.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
+    "The definitions of the seven categories (Article 2) and the content of exclusions (b) to (l) are not stated here.",
+    "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
+    "LR5 improvement 2026-12-23: restated as a scope rule without an addressee, the operative words of Article 1(2), the Article 2 meaning of machinery and the repeal date added. Review reset because the digest changed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "cada66f1d2248f5c5ea0e827852b92023111c7ae9c0191ae1db651bc360a8e36",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Directive art. 1(1) and (2) and art. 2 read; the seven product categories are quoted and the exclusions are kept as a condition. It applies because it tells a company whether equipment it buys or builds falls under the directive for machinery placed on the market under the directive, which Regulation (EU) 2023/1230 replaces from 20 January 2027."
-  }
+  "review": null
 }
