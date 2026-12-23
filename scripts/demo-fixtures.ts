@@ -352,6 +352,12 @@ export interface DemoText {
   };
   /** The execution coordinator's company at a site with a recorded appointment (BC23, ADR 0046). */
   readonly coordinatorCompany: string;
+  /** Risk assessments and toolbox talks at Bruges and Mechelen (BC37, ADR 0089). */
+  readonly safetyRecords: {
+    readonly roof: string;
+    readonly stairs: string;
+    readonly ladders: string;
+  };
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
   /**
@@ -569,6 +575,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       signallingConditions: 'Borden C3 en F45 aan beide kanten van de werf (demo).',
     },
     coordinatorCompany: 'Veiligheidscoördinatie Voorbeeld (demo)',
+    safetyRecords: {
+      roof: 'Werken op het hellende dak (demo)',
+      stairs: 'Tilwerk in het trappenhuis (demo)',
+      ladders: 'Ladders veilig opstellen (demo)',
+    },
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     quotation: {
       title: 'Badkamer en keuken vernieuwen (demo)',
@@ -773,6 +784,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       signallingConditions: 'Panneaux C3 et F45 des deux côtés du chantier (démo).',
     },
     coordinatorCompany: 'Coordination Sécurité Exemple (démo)',
+    safetyRecords: {
+      roof: 'Travaux sur le toit en pente (démo)',
+      stairs: 'Levage dans la cage d’escalier (démo)',
+      ladders: 'Installer une échelle en sécurité (démo)',
+    },
     withholdingFacades: 'Façades Exemple (démo)',
     quotation: {
       title: 'Rénovation salle de bains et cuisine (démo)',

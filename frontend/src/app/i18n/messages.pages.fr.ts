@@ -2960,6 +2960,47 @@ export const pagesFr: PageMessages = {
     'Indiquez s’il s’agit d’un chantier temporaire ou mobile, pour savoir si l’arrêté royal demande la formation de base en sécurité.',
   'siteSafety.due': 'À suivre',
   // Avis préalable et coordination de sécurité par chantier (BC23, ADR 0046).
+  // Risk assessments and toolbox talks per site (BC37, ADR 0089).
+  'safetyRecords.title': 'Analyses des risques et réunions toolbox',
+  'safetyRecords.hint':
+    'Ce qui a été analysé ou discuté sur ce chantier, et où vous le conservez. Flie ne garde ni copie ni liste de présence. Le code du bien-être au travail demande une analyse des risques pour l’organisation, par groupe de postes de travail et par personne (art. I.2-6) ; Flie ne dit pas si ce chantier a besoin de sa propre analyse.',
+  'safetyRecords.none': 'Rien n’est renseigné pour ce chantier.',
+  'safetyRecords.group.risk-assessment': 'Analyses des risques',
+  'safetyRecords.group.toolbox-talk': 'Réunions toolbox',
+  'safetyRecords.kind': 'Type',
+  'safetyRecords.kind.risk-assessment': 'Analyse des risques',
+  'safetyRecords.kind.toolbox-talk': 'Réunion toolbox',
+  'safetyRecords.add': 'Renseigner une analyse des risques ou une réunion toolbox',
+  'safetyRecords.addTalk': 'Renseigner une réunion toolbox',
+  'safetyRecords.subject': 'Sujet',
+  'safetyRecords.subjectHint':
+    'Le travail ou le risque, par exemple le travail sur le toit plat. Aucun nom et rien sur la santé de quelqu’un.',
+  'safetyRecords.heldOn': 'Tenue le',
+  'safetyRecords.madeOn': 'Établie le',
+  'safetyRecords.reviewOn': 'À revoir le (facultatif)',
+  'safetyRecords.reference': 'Référence, où vous la conservez (facultatif)',
+  'safetyRecords.save': 'Renseigner',
+  'safetyRecords.saved': 'Renseigné.',
+  'safetyRecords.heldShown': 'tenue le {date}',
+  'safetyRecords.madeShown': 'établie le {date}',
+  'safetyRecords.reviewShown': 'à revoir le {date}',
+  'safetyRecords.referenceShown': 'référence {reference}',
+  'safetyRecords.recordedShown': 'renseigné le {date}',
+  'safetyRecords.reviewDue': 'À revoir',
+  'safetyRecords.remove': 'Supprimer',
+  'safetyRecords.removeOne': 'Supprimer « {subject} »',
+  'safetyRecords.confirmRemove':
+    'Supprimer « {subject} » ? Ne supprimez qu’une ligne renseignée par erreur.',
+  'safetyRecords.removed': 'Supprimé.',
+  'safetyRecords.siteArchived': 'Ce chantier est archivé ; plus rien ne peut y être renseigné.',
+  'safetyRecords.tooMany': '300 lignes sont déjà renseignées pour ce chantier.',
+  'safetyRecords.future': 'Le jour ne peut pas être après aujourd’hui.',
+  'safetyRecords.window':
+    'Vous pouvez renseigner une réunion d’aujourd’hui ou des six jours précédents. Demandez au bureau de renseigner une réunion plus ancienne.',
+  'safetyRecords.notSupervised':
+    'Vous n’étiez pas responsable de ce chantier ce jour-là. Demandez au bureau de la renseigner.',
+  'safetyRecords.reviewOrder':
+    'Le jour où la revoir ne peut pas précéder le jour où elle a été établie.',
   'coordination.title': 'Avis préalable et coordination de sécurité',
   'coordination.hint':
     'Conseil tiré de l’arrêté royal du 25 janvier 2001 concernant les chantiers temporaires ou mobiles, calculé à partir des faits enregistrés ici. Les jours sont des jours calendrier. Flie ne dépose rien, ne décide rien et ne bloque rien, et aucun spécialiste n’a vérifié cette lecture.',

@@ -79,6 +79,10 @@ export type RouteId =
   // Prior notice and safety coordination facts per site (BC23, ADR 0046).
   | 'worksite.coordination.get'
   | 'worksite.coordination.set'
+  // Risk assessments and toolbox talks per site (BC37, ADR 0089).
+  | 'worksite.safetyRecords.list'
+  | 'worksite.safetyRecords.add'
+  | 'siteSafetyRecord.remove'
   | 'worker.safetyProfile.set'
   | 'me.safety'
   | 'project.update'
@@ -503,6 +507,11 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/worksites/:id/coordination',
     methods: { GET: 'worksite.coordination.get', PUT: 'worksite.coordination.set' },
   },
+  {
+    path: '/worksites/:id/safety-records',
+    methods: { GET: 'worksite.safetyRecords.list', POST: 'worksite.safetyRecords.add' },
+  },
+  { path: '/site-safety-records/:id', methods: { DELETE: 'siteSafetyRecord.remove' } },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },
   { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },

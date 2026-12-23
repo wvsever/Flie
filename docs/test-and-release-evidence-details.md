@@ -2725,3 +2725,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules and screen:** `frontend/src/app/pages/contract-check-rules.spec.ts` (the ticket's examples, the 5% limit to the cent, the 30, 15 and 14 days and the year), `contract-checks.spec.ts` and `quotation.spec.ts` (what the customer copy prints).
 - **Browser:** `tests/e2e/contract-checks.spec.ts`: from the insurance to a sent quotation, on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review; printing on paper.
+
+## EV-fdd208b5-8185-4f21-9e03-93a62917a0ed
+
+**Risk assessments and toolbox talks per site (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0123. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/site-safety-records-api.test.ts`: roles, another and an unknown site, bounds, the supervisor's days, a replay, a reused id, an archived site, removal and the audit; `retention-ended-api.test.ts`: the lines go with their site.
+- **Screen:** `frontend/src/app/pages/site-safety-records.spec.ts`: what an administrator and a supervisor see and send, the review day and a line added later.
+- **Browser:** `tests/e2e/site-safety-records.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.

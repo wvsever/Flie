@@ -75,6 +75,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   snag: 'SELECT 1 FROM snags r WHERE r.id = a.resource_id',
   'snag-link': 'SELECT 1 FROM snag_links r WHERE r.id = a.resource_id',
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
+  'site-safety-record': 'SELECT 1 FROM site_safety_records r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
   'counterparty-payment': 'SELECT 1 FROM counterparty_payments r WHERE r.id = a.resource_id',
@@ -387,6 +388,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
      LIMIT ?3)`,
   },
+  // So do the references to its risk assessments and toolbox talks (BC37, ADR 0089).
+  {
+    sql: `DELETE FROM site_safety_records WHERE worksite_id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
+  },
   {
     count: 'worksites',
     sql: `DELETE FROM worksites WHERE id IN (
@@ -399,6 +407,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM worksite_temporary_mobile t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_permits t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_coordination t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM site_safety_records t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
   },
   // A customer deactivated before the cutoff goes with everything held about them: their

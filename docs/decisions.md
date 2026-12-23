@@ -127,3 +127,4 @@
 | [D-0cf2a34e-8154-45de-aa4c-571959003a1e](decisions-details.md#d-0cf2a34e-8154-45de-aa4c-571959003a1e) | BC30, first slice: a shipped list of the PC 124 collective agreements behind Flie's figures, checked against the saved texts |
 | [D-4a08e122-f78b-4614-8c07-c063a3cdf607](decisions-details.md#d-4a08e122-f78b-4614-8c07-c063a3cdf607) | The owner accepts the Flemish dust rules (VLAREM II, chapter 6.12) on Flemish sites, for the office and supervisors, as advice only |
 | [D-142e73de-2eef-47f0-aae7-ef2f5a078a4a](decisions-details.md#d-142e73de-2eef-47f0-aae7-ef2f5a078a4a) | BC24: contract checks for a private customer, recorded per quotation, advice only, with the insurance mention and the Dutch model withdrawal text on the customer copy |
+| [D-8817b23b-4165-44f6-8c65-20a18984d850](decisions-details.md#d-8817b23b-4165-44f6-8c65-20a18984d850) | BC37: a site's risk assessments and toolbox talks as references, without attendance or names (ADR 0089) |

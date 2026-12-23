@@ -6621,6 +6621,58 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/safety-records:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSiteSafetyRecords
+      summary: References to a site's risk assessments and toolbox talks (BC37, ADR 0089).
+      description: >-
+        Administrators, or a supervisor of the site today; another site answers 404 and a worker 403.
+      responses:
+        '200':
+          description: Latest day first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [records]
+                properties:
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/SiteSafetyRecord' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addSiteSafetyRecord
+      summary: Record a risk assessment or a toolbox talk by reference (BC37, ADR 0089).
+      description: >-
+        Administrators record both. A supervisor records a toolbox-talk only (403 otherwise), on a day they
+        supervised the site, today or up to six days back (422 not-supervised or diary-window). The browser chooses
+        the id; the same id and fields replay with 200, and an id reused for other content is 409 mutation-reused.
+        An archived site is 409 site-archived.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SiteSafetyRecord' }
+      responses:
+        '200': { description: A replay of the same line. }
+        '201': { description: Added. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /site-safety-records/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeSiteSafetyRecord
+      summary: Remove a risk assessment or toolbox talk recorded by mistake (administrators, BC37).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /workers/{id}/safety-profile:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -9899,6 +9951,20 @@ components:
           explosives,
           heavy-prefabricated,
         ]
+    SiteSafetyRecord:
+      type: object
+      required: [id, kind, subject, doneOn]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [risk-assessment, toolbox-talk] }
+        subject: { type: string, minLength: 1, maxLength: 120 }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        doneOn: { type: string, format: date, description: Not after today. }
+        reviewOn:
+          type: [string, 'null']
+          format: date
+          description: The company's own day to look at a risk assessment again; refused for a talk.
+        recordedAt: { type: string, format: date-time, readOnly: true }
     SiteCoordination:
       description: >-
         A site's prior notice and safety coordination facts as recorded (BC23, ADR 0046). Null means not recorded;

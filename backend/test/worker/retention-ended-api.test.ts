@@ -166,6 +166,10 @@ describe('retention of ended and archived records', () => {
       env.DB.prepare(
         "INSERT INTO site_coordination (worksite_id, surface, contractors, updated_at) VALUES (?, 'under-500', 2, ?)",
       ).bind(old.site, at),
+      // So do its risk assessments and toolbox talks (BC37, ADR 0089).
+      env.DB.prepare(
+        "INSERT INTO site_safety_records (id, worksite_id, kind, subject, done_on, created_at) VALUES (?, ?, 'toolbox-talk', 'Synthetic talk', '2025-01-06', ?)",
+      ).bind(crypto.randomUUID(), old.site, at),
       env.DB.prepare(
         'INSERT INTO worker_safety_profiles (worker_id, pc124_blue_collar, sector_entry_on, updated_at) VALUES (?, 1, NULL, ?)',
       ).bind(old.worker, at),
@@ -173,6 +177,11 @@ describe('retention of ended and archived records', () => {
     await runMaintenance();
     expect(
       await env.DB.prepare('SELECT count(*) AS n FROM site_coordination WHERE worksite_id = ?')
+        .bind(old.site)
+        .first('n'),
+    ).toBe(0);
+    expect(
+      await env.DB.prepare('SELECT count(*) AS n FROM site_safety_records WHERE worksite_id = ?')
         .bind(old.site)
         .first('n'),
     ).toBe(0);

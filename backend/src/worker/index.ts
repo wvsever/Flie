@@ -192,6 +192,8 @@ import {
 } from './adapters/d1-vehicle-paper-store';
 import * as siteCoordination from '../application/site-coordination';
 import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
+import * as siteSafetyRecords from '../application/site-safety-records';
+import { D1SiteSafetyRecordStore } from './adapters/d1-site-safety-record-store';
 import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as counterpartyPayments from '../application/counterparty-payments';
@@ -1826,6 +1828,33 @@ const SITE_COORDINATION_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Risk assessments and toolbox talks per site, as references (BC37, ADR 0089). */
+function siteSafetyRecordDeps(c: Context): siteSafetyRecords.SiteSafetyRecordDeps {
+  return { ...c.sites, safetyRecords: new D1SiteSafetyRecordStore(c.env.DB) };
+}
+
+const SITE_SAFETY_RECORD_HANDLERS = {
+  'worksite.safetyRecords.list': siteRead(
+    (c) => siteSafetyRecords.listSiteSafetyRecords(siteSafetyRecordDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.safetyRecords.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteSafetyRecords.addSiteSafetyRecord(
+        siteSafetyRecordDeps(c),
+        c.actor,
+        id(c),
+        body,
+      );
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'siteSafetyRecord.remove': siteRead(
+    (c) => siteSafetyRecords.removeSiteSafetyRecord(siteSafetyRecordDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Counterparty withholding checks (BC3, ADR 0041). */
 function withholdingCheckDeps(c: Context): withholdingChecks.WithholdingCheckDeps {
   return {
@@ -3139,6 +3168,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...WELCOME_HANDLERS,
   ...QUOTATION_HANDLERS,
   ...SITE_COORDINATION_HANDLERS,
+  ...SITE_SAFETY_RECORD_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,

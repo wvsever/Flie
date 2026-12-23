@@ -2924,6 +2924,48 @@ export const pagesNl: PageMessages = {
     'Vul in of dit een tijdelijke of mobiele bouwplaats is, om te zien of het koninklijk besluit de basisveiligheidsopleiding vraagt.',
   'siteSafety.due': 'Te volgen',
   // Voorafgaande kennisgeving en veiligheidscoördinatie per werf (BC23, ADR 0046).
+  // Risk assessments and toolbox talks per site (BC37, ADR 0089).
+  'safetyRecords.title': 'Risicoanalyses en toolboxmeetings',
+  'safetyRecords.hint':
+    'Wat op deze werf geanalyseerd of besproken werd, en waar je het bewaart. Flie houdt geen kopie en geen aanwezigheidslijst bij. De codex over het welzijn op het werk vraagt een risicoanalyse voor de organisatie, per groep van werkposten en per persoon (art. I.2-6); Flie zegt niet of deze werf een eigen analyse nodig heeft.',
+  'safetyRecords.none': 'Niets ingevuld voor deze werf.',
+  'safetyRecords.group.risk-assessment': 'Risicoanalyses',
+  'safetyRecords.group.toolbox-talk': 'Toolboxmeetings',
+  'safetyRecords.kind': 'Soort',
+  'safetyRecords.kind.risk-assessment': 'Risicoanalyse',
+  'safetyRecords.kind.toolbox-talk': 'Toolboxmeeting',
+  'safetyRecords.add': 'Risicoanalyse of toolboxmeeting invullen',
+  'safetyRecords.addTalk': 'Toolboxmeeting invullen',
+  'safetyRecords.subject': 'Onderwerp',
+  'safetyRecords.subjectHint':
+    'Het werk of het risico, zoals werken op het platte dak. Geen namen en niets over iemands gezondheid.',
+  'safetyRecords.heldOn': 'Gehouden op',
+  'safetyRecords.madeOn': 'Opgemaakt op',
+  'safetyRecords.reviewOn': 'Opnieuw bekijken op (optioneel)',
+  'safetyRecords.reference': 'Referentie, waar je het bewaart (optioneel)',
+  'safetyRecords.save': 'Invullen',
+  'safetyRecords.saved': 'Ingevuld.',
+  'safetyRecords.heldShown': 'gehouden op {date}',
+  'safetyRecords.madeShown': 'opgemaakt op {date}',
+  'safetyRecords.reviewShown': 'opnieuw bekijken op {date}',
+  'safetyRecords.referenceShown': 'referentie {reference}',
+  'safetyRecords.recordedShown': 'ingevuld op {date}',
+  'safetyRecords.reviewDue': 'Opnieuw te bekijken',
+  'safetyRecords.remove': 'Verwijderen',
+  'safetyRecords.removeOne': '“{subject}” verwijderen',
+  'safetyRecords.confirmRemove':
+    '“{subject}” verwijderen? Verwijder alleen een lijn die per vergissing werd ingevuld.',
+  'safetyRecords.removed': 'Verwijderd.',
+  'safetyRecords.siteArchived':
+    'Deze werf is gearchiveerd, dus er kan niets meer voor ingevuld worden.',
+  'safetyRecords.tooMany': 'Voor deze werf zijn al 300 lijnen ingevuld.',
+  'safetyRecords.future': 'De dag kan niet na vandaag liggen.',
+  'safetyRecords.window':
+    'Je kunt een toolboxmeeting van vandaag of de zes dagen ervoor invullen. Vraag het kantoor om een vroegere in te vullen.',
+  'safetyRecords.notSupervised':
+    'Je was die dag geen werfleider van deze werf. Vraag het kantoor om ze in te vullen.',
+  'safetyRecords.reviewOrder':
+    'De dag om ze opnieuw te bekijken kan niet voor de dag van opmaak liggen.',
   'coordination.title': 'Voorafgaande kennisgeving en veiligheidscoördinatie',
   'coordination.hint':
     'Advies uit het koninklijk besluit van 25 januari 2001 betreffende de tijdelijke of mobiele bouwplaatsen, berekend uit de feiten die hier zijn ingevuld. Dagen zijn kalenderdagen. Flie dient niets in, beslist niets en blokkeert niets, en geen specialist heeft deze lezing nagekeken.',
