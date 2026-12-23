@@ -1,0 +1,1106 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-418c6a373663939cef8d90a4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "c6dbf556dbe6004841e78ce18de9cceb26b8389f",
+  "startedAt": "2026-12-23T10:13:35Z",
+  "completedAt": "2026-12-23T10:27:44Z",
+  "assigned": [
+    "lk-38c37932-d611-4c88-b6bf-24869964fa10",
+    "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+    "lk-5af706ec-9856-4523-a1bf-4cf1ef270479",
+    "lk-633ae558-f6a1-421a-8aae-fd88e967efba",
+    "lk-6645c996-0e5a-4644-8094-ac2d6e36945d",
+    "lk-78d679ee-5d26-4dcc-a22a-b043401cb703",
+    "lk-865e9157-4875-415e-835c-46423b671297",
+    "lk-8a055ea1-2ee8-48ae-8c96-f060c69b3ba8",
+    "lk-8dbbfd3e-71cb-4330-a390-60f34ddc052d",
+    "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-38c37932-d611-4c88-b6bf-24869964fa10",
+      "inputSha256": "3e8e29cfbd7eae6ef6af0ba3f40c97a8f76dbcdba1874edb4fc15014236e2ed2",
+      "outputSha256": "0915d6acc98aa4fe1dd04b2742003d9ef8fdc12fa923127eae80769147ddca6e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] Any grant requires posting, whereas ordinary-procedure refusal requires posting; distinguish the two. Art. 56(2) substitutes town hall for projects exclusively mobile within one municipality and provincial house for supra-municipal projects, with the competent authority website and alternate inspection location. The record's exception covers only supra-municipal projects. Minimum A2; thirty-day period starts next day; applicant notifies municipality on posting start date. Not the public inquiry poster or permission to start works.",
+          "missingSource": "Current Arts. 55–63 and enabling decree Arts. 35, 49, 54; appeal and permit-use consequences of defective posting",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ],
+          "proposedCorrection": "Correct the identified scope, condition or missing-context defect and verify the specified current sources before promotion.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 56, second paragraph (passage p-34daacbe…, quoted as e11) is added as an exception: for projects consisting exclusively of mobile or movable installations or activities the poster, where applicable, goes up at the town hall (one municipality) or provincial house (supra-municipal), the competent authority's website publication counts as posting and inspection is at that town hall or provincial house; art. 59, § 3 is kept as the supra-municipal case. Individual notice is marked 'where applicable' and the format 'at least A2'. The grant/ordinary-refusal distinction, the thirty days from the next day and the start-date notice were already stated (e3, e5).",
+          "resolutionEvidence": [
+            "e11",
+            "e9",
+            "e3",
+            "e5",
+            "p-34daacbefac5f66ac4e0bfd0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2",
+            "e9"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-a f1] Art. 56, second paragraph (in the cited passage p-34daacbe, version 1283672 from 23 February 2017, still current in the archive) derogates from the first paragraph for decisions on projects consisting exclusively of mobile or movable installations or activities: the poster, where applicable, is put up at the town hall (one municipality) or the provincial house (supra-municipal), and publication on the competent authority's website counts as the posting for arts. 35, 49 and 54, 3°, of the decree of 25 April 2014. The record presents on-site posting by the applicant as the general rule and lists only the art. 59, § 3 exception for supra-municipal mobile projects, so it is wrong for single-municipality mobile or movable projects (for example mobile crushing installations).",
+          "proposedCorrection": "Add an exception citing art. 56, second paragraph: for projects consisting exclusively of mobile or movable installations or activities, the decision poster (where applicable) is put up at the town hall or provincial house rather than on site, and the competent authority's website publication counts as the posting; keep the art. 59, § 3 rule as the supra-municipal case.",
+          "resolutionNote": "Exception added quoting art. 56, second paragraph, as proposed; art. 59, § 3 kept as the supra-municipal case, with a note that the texts read do not say who puts up the town-hall poster for a one-municipality project.",
+          "resolutionEvidence": [
+            "e11",
+            "e9",
+            "p-34daacbefac5f66ac4e0bfd0"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2",
+            "e5",
+            "e10"
+          ],
+          "rootCause": "COMPOUND",
+          "explanation": "[claude-w25-rev-a f2] The record combines the art. 56 list of publication modes (mostly municipal duties), the applicant's art. 59 posting duty and the art. 58 evidence duty, with a mixed actor.",
+          "proposedCorrection": "Optionally keep this record on the applicant's art. 59 posting duty and move the art. 56 publication list and art. 58 to separate records."
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "[claude-w25-rev-b f1] Art. 56, second paragraph (same version from 23 February 2017, passage p-34daacbe...), derogates from the first paragraph for projects or changes consisting exclusively of mobile or movable installations or activities: the decision is posted at the town hall (one municipality) or the provincial house (supra-municipal), published on the website of the competent authority (which counts as posting for arts. 35, 49 and 54 of the decree of 25 April 2014), and inspected at the town hall or provincial house. The record gives only the art. 59, § 3 supra-municipal case and states on-site posting at the road boundary by the applicant as the general rule, which is wrong for mobile-only projects in a single municipality (for example mobile crushing installations used on construction sites).",
+          "proposedCorrection": "Add an exception quoting art. 56, second paragraph: for projects or changes consisting exclusively of mobile or movable installations or activities, the poster goes on the town hall (one municipality) or provincial house (supra-municipal), the website publication is that of the competent authority and counts as posting, and inspection is at the town hall or provincial house; restrict the on-site placement rules to other projects.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception added quoting art. 56, second paragraph (poster at town hall or provincial house, website of the competent authority counting as posting, inspection at town hall or provincial house); the placement condition now refers to the poster on site.",
+          "resolutionEvidence": [
+            "e11",
+            "p-34daacbefac5f66ac4e0bfd0"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": [
+            "e2",
+            "e5",
+            "e10"
+          ],
+          "explanation": "[claude-w25-rev-b f2] The record combines the list of publication channels of art. 56 (municipal and authority duties), the applicant's poster duty of art. 59 and the art. 58 evidence duty in a dispute, with two actors. The core rule is the applicant's poster duty; the municipal channels and art. 58 are independently amendable.",
+          "proposedCorrection": "Keep the applicant's poster duty (arts. 55, 56, 1°, and 59) as the rule and move the municipal publication channels and art. 58 to context or separate records.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34daacbefac5f66ac4e0bfd0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 56, second paragraph"
+        },
+        {
+          "passageId": "p-d9425d1098d7867277dd750f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 59, § 3"
+        },
+        {
+          "passageId": "p-3b64babaffd37c626a46f80d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 59, § 2"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+      "inputSha256": "2a20291399f086779d5437f244cb3ab9630dd35ed008b678af8d6acfe5f7c65d",
+      "outputSha256": "8b465086d90d9b1521d2acbeafbca528c5cda23d852bd4c313d378d09b6233ca",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] Art. 13(1)(1)(b)(3) specifies gross ground area (bruto grondoppervlakte), not gross floor area as stated in the title. Distinguish erection, conversion reaching threshold and extension exceeding threshold; preserve strict comparisons and points 3–5 industrial-area exception. Art. 11(2) concerns projects exclusively planning/parcelling; combined permits require Art. 14; Art. 17 §§3–4 still apply. Plan compliance is an alternative limb.",
+          "missingSource": "Current Arts. 11–14, 2014 decree Art. 17 §§3–4, VCRO derogations and parcel plan status",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ],
+          "proposedCorrection": "Correct the identified scope, condition or missing-context defect and verify the specified current sources before promotion.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "'bruto grondoppervlakte' is now rendered as gross ground area with the Dutch term in the title and quantities; erection, conversion and extension limbs of points 3) and 4) are stated separately; the art. 11, 2° scope (exclusively urban-planning works or parcelling; mixed projects under art. 11, 5°, and art. 14) and the art. 17, §§ 3-4 exclusions of the decree of 25 April 2014 are quoted (e13-e17). The industrial-area exception and the plan-compliance limb were already stated. The VCRO derogations and parcel plan status stay unchecked (limitation).",
+          "resolutionEvidence": [
+            "e4",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-69895b3f44ba44374f4103b1",
+            "p-20818f5d529b7a4d6e4fe6bc",
+            "p-d404a2c2e05d2279ac855364"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e11",
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-permit-decree-2014 art. 17, §§ 3-4 (version 1382418 from 1 September 2019), read locally",
+          "explanation": "[claude-w25-rev-a f1] Art. 13 applies only through art. 11, 2° (context passage p-69895b3f), which applies the simplified procedure 'met behoud van de toepassing van artikel 17, § 3 en § 4' of the decree of 25 April 2014 and only to projects that exclusively concern urban-planning works, parcelling or parcelling adjustments (mixed projects fall under art. 11, 5° and art. 14). Decree art. 17, § 3 excludes the simplified procedure where the application must include an environmental impact report, a safety report or an appropriate assessment, and § 4 where a municipal-council decision on a municipal road is required. The record states that the simplified procedure applies whenever condition a) or b) is met, omitting these overriding exclusions.",
+          "proposedCorrection": "Add as conditions/exceptions: the art. 13 cases apply only to projects exclusively concerning urban-planning works or parcelling (art. 11, 2°), and never where a project-MER, safety report or appropriate assessment must be attached or a municipal-road decision under decree art. 31 is required (decree art. 17, §§ 3-4); link the art. 17 record lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4 and the art. 11 record lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6.",
+          "resolutionNote": "Added the art. 11, 2° scope as a condition and the art. 17, §§ 3 and 4 exclusions as an exception, quoting the archived version of 1 September 2019, with DEPENDS_ON edges to lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4 (art. 17) and lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6 (art. 11).",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-69895b3f44ba44374f4103b1",
+            "p-20818f5d529b7a4d6e4fe6bc",
+            "p-d404a2c2e05d2279ac855364"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e11",
+            "e1"
+          ],
+          "missingSource": "decree of 25 April 2014 (flemish-permit-decree-2014), art. 17, §§ 3-4 (archived, read)",
+          "explanation": "[claude-w25-rev-b f1] Art. 11 of the same decree, which makes art. 13 operative, applies the simplified procedure 'conform artikel 17, § 2' and 'met behoud van de toepassing van artikel 17, § 3 en § 4' of the decree of 25 April 2014, and only to projects that exclusively concern permit-requiring urban-planning works, parcelling or adjustment of parcelling permits (art. 11, 2°); mixed projects follow art. 11, 5°, and art. 14. Art. 17, § 3, of the 2014 decree (version from 1 September 2019) excludes the simplified procedure whenever the application must include an environmental impact report, a safety report or an appropriate assessment, and § 4 excludes it where a municipal council decision on a municipal road is needed under art. 31. The record states that the simplified procedure applies to urban-planning works meeting a) or b) without these overriding exclusions or the 'exclusively' scope, so a project meeting a) or b) that needs a project-MER or a road decision would wrongly be presented as simplified.",
+          "proposedCorrection": "State in the title, conditions and exceptions that art. 13, 1°, applies via art. 11, 2°, only to projects exclusively concerning permit-requiring urban-planning works (mixed projects: art. 11, 5°, and art. 14), and add the exclusions of art. 17, §§ 3 and 4, of the decree of 25 April 2014 (project-MER, safety report, appropriate assessment, municipal road decision under art. 31), quoting the archived text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, action, conditions and exceptions now state that art. 13, 1° applies via art. 11, 2° only to projects exclusively concerning urban-planning works, parcelling or parcelling adjustments (mixed: art. 11, 5°, and art. 14) and never where art. 17, § 3 or § 4 of the decree of 25 April 2014 excludes the simplified procedure; quoted from the archive.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-69895b3f44ba44374f4103b1",
+            "p-20818f5d529b7a4d6e4fe6bc",
+            "p-d404a2c2e05d2279ac855364"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69895b3f44ba44374f4103b1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 11"
+        },
+        {
+          "passageId": "p-f3c4c9293170448c0da47777",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13"
+        },
+        {
+          "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "decree 2014 art. 17, § 3"
+        },
+        {
+          "passageId": "p-d404a2c2e05d2279ac855364",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "decree 2014 art. 17, § 4"
+        }
+      ],
+      "unreadSources": [
+        "Art. 14 of the Flemish Government decree of 27 November 2015 (mixed projects) and the VCRO articles of point 9): not read in this improvement."
+      ]
+    },
+    {
+      "propositionId": "lk-5af706ec-9856-4523-a1bf-4cf1ef270479",
+      "inputSha256": "5e95b96b380ca45cb236c9d10e0b084022f38238770ee64ef841b28b7bc31ffa",
+      "outputSha256": "24801f72f4aed03e47a25886c22d51e9af5bc3b081d79caa7c07bf869cbf46ca",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] Article 153/1 sets digital default, but OV-07 dated 1 December 2025 expressly permits analogue or digital filing when French filing is lawful under language legislation in facility municipalities. Bound the action as default rather than absolute paper prohibition; the underlying legal interaction needs Art. 14/1 and language legislation.",
+          "missingSource": "Current Art. 14/1 of 2014 decree, Arts. 147, 153/1, 154 and statutory language exception",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Correct the identified scope, condition or missing-context defect and verify the specified current sources before promotion.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception now quotes art. 14/1, third paragraph, of the decree of 25 April 2014 (paper or digital filing for dossiers that may be filed in French) with the form OV-07 sentence as form text, and the limitation says that its application to the notifications art. 153/1 adds is the form's reading, not stated in art. 153/1. Arts. 147 and 154 are quoted.",
+          "resolutionEvidence": [
+            "e3",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "p-0ac10a81ee6d0f7df915f403",
+            "p-229b4b0566810472f3d7fdc1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-permit-decree-2014 art. 14/1 (version 1479317 from 18 August 2023), read locally",
+          "explanation": "[claude-w25-rev-a f1] Art. 153/1 operates 'met toepassing van artikel 14/1, vijfde lid' (the Government's power to change the list in the second paragraph) and extends that list to all notifications. Decree art. 14/1, third paragraph, provides that, by way of derogation from the second paragraph, dossiers that may be filed in French under the language legislation may be filed on paper or digitally, and the fourth paragraph lets the authority ask for digitally drafted pieces of a paper filing. The record states digital filing without that derogation, which the annexed notification form OV-07 also repeats for notifications in facility municipalities.",
+          "proposedCorrection": "Add the exception from decree art. 14/1, third paragraph (French-language dossiers in facility municipalities may be filed on paper or digitally), quoting the decree, and state that art. 153/1 extends the art. 14/1, second-paragraph list to all notifications.",
+          "resolutionNote": "Exception added quoting art. 14/1, third paragraph; a condition states that art. 153/1 uses the fifth-paragraph power to extend the second-paragraph list to all notifications (e2, e4).",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "p-0ac10a81ee6d0f7df915f403"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "OTHER",
+          "explanation": "[claude-w25-rev-a f2] lk-865e9157-4875-415e-835c-46423b671297 restates the same digital-notification rule from form OV-07 text and should be merged into this record (see that item). Arts. 147 and 154 (exchange platform and omgevingsloket) are archived in the same consolidation and can be read instead of being listed as unread.",
+          "proposedCorrection": "Keep this record as the surviving record of the merge and take over the French-language exception; replace the limitation on arts. 147 and 154 with what they say.",
+          "resolutionNote": "This record is the survivor of the merge of lk-865e9157-4875-415e-835c-46423b671297 (MERGED_FROM edge) and holds the French-language exception; arts. 147 and 154 are now quoted instead of listed as unread.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "p-b6677041dea1428e79672609",
+            "p-2931f830d6ad47f466890cc0"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "decree of 25 April 2014 (flemish-permit-decree-2014), art. 14/1, third paragraph (archived, read)",
+          "explanation": "[claude-w25-rev-b f1] Art. 153/1 extends digital filing to notifications by applying art. 14/1, fifth paragraph (the Government may change the list of the second paragraph) and derogating from its second paragraph; it does not derogate from the third paragraph of art. 14/1 (version from 18 August 2023), which allows files that may be submitted in French under the language legislation to be submitted on paper or digitally. The form OV-07 in the same decree repeats that exception for notifications (facility municipalities). The record states unconditionally that notifications are filed digitally and has no exception.",
+          "proposedCorrection": "Add an exception quoting art. 14/1, third paragraph, of the decree of 25 April 2014: notifications that may be submitted in French under the applicable language legislation may be submitted on paper or digitally; replace the limitation that art. 14/1 was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception added quoting art. 14/1, third paragraph, of the decree of 25 April 2014; the limitation that art. 14/1 was not read is replaced.",
+          "resolutionEvidence": [
+            "e3",
+            "p-0ac10a81ee6d0f7df915f403"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[claude-w25-rev-b f2] Codex lists a future version of art. 14/1 of the decree of 25 April 2014 (start date not yet fixed, shown as 3000-01-01) under which all applications and notifications are filed digitally, without the French-language exception. It is not in force but should be named so the exception is not treated as permanent.",
+          "proposedCorrection": "Add a limitation that a future, not yet dated version of art. 14/1 would require all applications and notifications digitally; its commencement is unknown.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limitation added: the archive lists a future version of art. 14/1 without a fixed start date (3000-01-01) under which all applications and notifications are filed digitally and the French-language derogation does not appear; its commencement is unknown.",
+          "resolutionEvidence": [
+            "e3",
+            "p-0ac10a81ee6d0f7df915f403"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 153/1"
+        },
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "decree 2014 art. 14/1"
+        },
+        {
+          "passageId": "p-229b4b0566810472f3d7fdc1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "form OV-07, carried over from the merged record"
+        },
+        {
+          "passageId": "p-b6677041dea1428e79672609",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 154"
+        },
+        {
+          "passageId": "p-2931f830d6ad47f466890cc0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 147"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-633ae558-f6a1-421a-8aae-fd88e967efba",
+      "inputSha256": "04b9247b7b4a67d5da3d0532ab8bab072fb383a8805940345f73bb011d84b615",
+      "outputSha256": "fd401a991b876835451070eeefb86a2fb6f1b0ad44748adc46c84e380420bc84",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] Cadastral-number wording attaches to planning works on parcels and parcelling of land; retail is separately listed. Record wording appears to impose cadastral-number condition on retail and class 2 installations. Class 2 adjacent-owner notice is a distinct paragraph. Adjacent parcels include land touching applicant-owned parcels bordering the project. Class 1 radius measured from parcel boundary or installation outer limits. Secure dispatch for adjacent owners; ordinary or secure for others. Preserve exceptions and widest-notice combination. Municipality is actor.",
+          "missingSource": "Current Arts. 18 and 23; 2014 decree Arts. 85–86 and special notification regimes",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "proposedCorrection": "Correct the identified scope, condition or missing-context defect and verify the specified current sources before promotion.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Class 2 and the third-paragraph cases are now separate conditions; the title and condition attach 'met een kadastraal nummer' only to the works and the parcelling, with retail activities listed separately. Added art. 16, fourth paragraph (no individual notice for exclusively mobile or movable projects) and art. 23, § 3. The adjacent-parcel definition including applicant-owned bordering parcels, the class 1 radius from parcel boundary or outer limits, the dispatch modes, exceptions, widest-notice rule and municipal actor were already stated (e1, e4-e7).",
+          "resolutionEvidence": [
+            "e3",
+            "e2",
+            "e8",
+            "e9",
+            "p-b447d78815d982366734fd74",
+            "p-5d6a793a0a30eb1b8fd9f09b",
+            "p-c51c4419d192d22f7de07ed5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-a f1] Art. 16, fourth paragraph, lists no individual notice for applications concerning exclusively mobile or movable installations or activities, so art. 23 notices are not among the announcement modes for those projects; art. 23, § 3 (the municipality looks up owners' names and addresses) is not mentioned.",
+          "proposedCorrection": "Optionally note that the art. 16 derogation for exclusively mobile or movable projects does not provide for individual notice.",
+          "resolutionNote": "Exception added for art. 16, fourth paragraph, and a condition for art. 23, § 3.",
+          "resolutionEvidence": [
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b447d78815d982366734fd74",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 23, § 1"
+        },
+        {
+          "passageId": "p-f131e4fc86b254a6fdbb8b5b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 23, § 2"
+        },
+        {
+          "passageId": "p-c51c4419d192d22f7de07ed5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 23, § 3"
+        },
+        {
+          "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 16, fourth paragraph"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6645c996-0e5a-4644-8094-ac2d6e36945d",
+      "inputSha256": "56818efe70a85c0cc2115dc289bacae99a333420504bc7a6cc8ee71347a5052d",
+      "outputSha256": "49d11f938c55a82d1497ff07797a9b6306c86de0f2e039aa5aa3bd77ca2097d6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] Archived text supports thirty days and ten-day starting windows; fortieth-day fallback only for absence of first-instance admissibility/completeness declaration. Alternative trigger is authority decision after administrative loop or changed application. Mobile-only procedure omits site poster and individual notice from enumerated channels and changes website/inspection location. Art. 16 itself does not assign applicant poster duty; separate Art. 20 needs checking. Distinguish inquiry from decision publication.",
+          "missingSource": "Current Arts. 16–25, enabling 2014 decree, inquiry triggers and time-calculation provisions",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Retain restricted retrieval and verify the specified current sources before promotion.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The mobile-only exception now says that neither a poster on site nor individual notice is listed and names the provincial house; the fortieth-day rule is tied to the first paragraph, 1°. The actor already says art. 16 names no actor and points to art. 20 (lk-094b16cf-3765-4d54-9197-718ba89652df).",
+          "resolutionEvidence": [
+            "e2",
+            "e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 16"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-78d679ee-5d26-4dcc-a22a-b043401cb703",
+      "inputSha256": "85286e8ca8565695cfcd56a5c38d7041eb30ce29cff779753254159f8d01bdb7",
+      "outputSha256": "da6a0e8bff37e0183d98123852d0a27d21b2695ed07e3a8dcfbb0c78881e7877",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] Annex covers environmental licence or operating permit transfer, excludes mere name change, requires structured fields when only interface option, both operators' signatures and fee attachment if due. Form establishes documentation requirements, not independently statutory deadline, effect or whether particular corporate transaction qualifies. Distinguish transfer from new operational notification.",
+          "missingSource": "Current statutory transfer provisions of 2014 decree and implementing decree, annex 4, applicable fees and corporate transfer rules",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "proposedCorrection": "Retain restricted retrieval and verify the specified current sources before promotion.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 97, § 1 is now quoted (e8): it sets who notifies and when; the form's name-change statement and structured-fields instruction are labelled as form text; whether a particular corporate transaction qualifies stays unexamined (limitation).",
+          "resolutionEvidence": [
+            "e8",
+            "p-b3f44cc1262a6736cc25673b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e6",
+            "e7"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-a f1] Art. 97, § 1 of the same decree (version from 23 October 2020, archived in the same consolidation) states the binding rule the form serves: the operator to whom the permit is transferred notifies the transfer, before the transfer, to the authority competent for the project before the transfer (decree art. 15), using the annex 4 form and the addenda it designates, with the data the form marks as mandatory. The record names both the previous and the new operator as the notifying actor (inferred from the form's signature parts) and gives no timing, while its limitation says the decree's transfer articles were not read although they are archived.",
+          "proposedCorrection": "Cite art. 97, § 1: the transferee operator notifies before the transfer to the authority competent before the transfer, using form OV-04 (annex 4) and the designated addenda; the previous operator co-signs the form. Link the decree art. 79 record lk-16f9c461-c017-4f9c-95de-f48eee389a6e (DEPENDS_ON) and note that art. 153/1 requires notifications to be filed digitally (art. 97 still says secure delivery).",
+          "resolutionNote": "Actor, action and timing now follow art. 97, § 1 (transferee operator, before the transfer, to the authority competent before it, with the annex 4 form and designated addenda); DEPENDS_ON lk-16f9c461-c017-4f9c-95de-f48eee389a6e (art. 79) added; a limitation records that art. 97 says secure delivery while art. 153/1 requires digital filing of notifications, without settling how they combine.",
+          "resolutionEvidence": [
+            "e8",
+            "p-b3f44cc1262a6736cc25673b"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "rootCause": "COMPOUND",
+          "explanation": "[claude-w25-rev-a f2] Form use, the name-change statement, the generic structured-fields instruction and the dossier-fee annex are bundled; the structured-fields sentence is generic text repeated in every form.",
+          "proposedCorrection": "Optionally drop the generic structured-fields sentence or keep it in one cross-form record."
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "evidenceIds": [
+            "e1",
+            "e6",
+            "e7"
+          ],
+          "missingSource": "flemish-permit-government-decree-2015 art. 97, § 1 (archived, read)",
+          "explanation": "[claude-w25-rev-b f1] Art. 97, § 1, of the same decree (version from 23 October 2020) puts the notification on the operator to whom the permit is transferred, before the transfer, by secure delivery to the authority competent for the project before the transfer, using the annex 4 form. The record names both the previous and the new operator as actors on the strength of the two signature blocks, gives no timing, and says the decree's transfer articles were not read although they are in the archived instrument. A user would not learn who files and that it must be done beforehand.",
+          "proposedCorrection": "Cite art. 97, § 1: the transferee operator notifies the transfer before it takes place, by secure delivery, to the authority competent before the transfer, with the annex 4 form and the addenda it designates; keep the two signature blocks as form content; mention art. 79 of the decree of 25 April 2014 as the statutory basis.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 97, § 1 cited and quoted as proposed; the two signature parts are kept as form content; art. 79 is linked by DEPENDS_ON.",
+          "resolutionEvidence": [
+            "e8",
+            "p-b3f44cc1262a6736cc25673b"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "explanation": "[claude-w25-rev-b f2] The name-change statement and the structured-fields instruction are explanatory text of the form; the structured-fields sentence is generic form text repeated in other forms (also lk-865e9157). They are stated as rules without flagging their character.",
+          "proposedCorrection": "Label both as form instructions and consider dropping the generic structured-fields sentence.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception and a limitation now label the name-change statement and the structured-fields instruction as the form's explanatory text.",
+          "resolutionEvidence": [
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3f44cc1262a6736cc25673b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 97, § 1"
+        },
+        {
+          "passageId": "p-e66cd6e0167741ef6015116b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "form OV-04"
+        },
+        {
+          "passageId": "p-2931f830d6ad47f466890cc0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 147, 7°"
+        },
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 153/1"
+        }
+      ],
+      "unreadSources": [
+        "Effect of the transfer notification and dossier-fee rules: not read."
+      ]
+    },
+    {
+      "propositionId": "lk-865e9157-4875-415e-835c-46423b671297",
+      "inputSha256": "8d6698c8ade58f712c5f69f2132a4bbd67ab5ff4d5256cfaf40f4f63f8bd814e",
+      "outputSha256": "309aa9ea233958a28c5b069e40ec72c97c336dda796b7edcd164c40af6262e4c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] Form covers planning works, new class 3 operations, modifications remaining class 3, newly notifiable activities after classification-list change and combinations. French-language exception expressly permits paper or digital; digital filing does not require analogue form; structured fields required where exclusively offered. Art. 153/1 corroborates default, not full statutory exception or classification. Distinguish filing from acknowledgement.",
+          "missingSource": "Current statutory language exception, 2014 decree Art. 14/1, Arts. 153/1 and 154, classification and notification/exemption rules, current form",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Retain restricted retrieval and verify the specified current sources before promotion.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Record merged into lk-5af706ec-9856-4523-a1bf-4cf1ef270479, which quotes art. 153/1 and art. 14/1 (including the French-language exception) and carries over this record's form quotations; the form's other content is not a separate rule.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "p-229b4b0566810472f3d7fdc1",
+            "p-0ac10a81ee6d0f7df915f403"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "rootCause": "OTHER",
+          "explanation": "[claude-w25-rev-a f1] Duplicate: the record states the same rule as active record lk-5af706ec-9856-4523-a1bf-4cf1ef270479 (art. 153/1: notifications are filed digitally), but takes it from the form's summary sentence 'De regelgeving bepaalt dat alle meldingen digitaal moeten worden ingediend' instead of the binding article; its paper-filing exception is decree art. 14/1, third paragraph (also stated in lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e).",
+          "proposedCorrection": "Merge into lk-5af706ec-9856-4523-a1bf-4cf1ef270479 (keep that record), moving the French-language exception there with a quote from decree art. 14/1, third paragraph; keep this record only as history.",
+          "resolutionNote": "Marked MERGED with successor lk-5af706ec-9856-4523-a1bf-4cf1ef270479, which carries the French-language exception with a quotation of art. 14/1, third paragraph, and a MERGED_FROM edge back to this record.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "p-0ac10a81ee6d0f7df915f403"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "rootCause": "GUIDANCE_AS_LAW",
+          "explanation": "[claude-w25-rev-a f2] The form's explanatory text summarises other rules; the binding sources are art. 153/1 of the decree and decree art. 14/1. The structured-fields instruction is generic form text.",
+          "proposedCorrection": "Cite the binding articles rather than the form summary when merging.",
+          "resolutionNote": "The survivor cites art. 153/1 and art. 14/1 as the binding sources and keeps the form sentences only as form text.",
+          "resolutionEvidence": [
+            "p-b033d1d21b53676655cc739a",
+            "p-0ac10a81ee6d0f7df915f403"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "explanation": "[claude-w25-rev-b f1] Duplicate of ACTIVE record lk-5af706ec-9856-4523-a1bf-4cf1ef270479 (art. 153/1: notifications are filed digitally). This record states the same rule from the form OV-07 introduction, which itself only says 'De regelgeving bepaalt dat alle meldingen digitaal moeten worden ingediend'; the binding sources are art. 153/1 of the decree and art. 14/1 of the decree of 25 April 2014, whose third paragraph is the French-language exception repeated by the form.",
+          "proposedCorrection": "Merge into lk-5af706ec-9856-4523-a1bf-4cf1ef270479 (keep that record), carrying over the French-language exception with art. 14/1, third paragraph, of the decree of 25 April 2014 as binding evidence; retire this record.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Merged into lk-5af706ec-9856-4523-a1bf-4cf1ef270479 as proposed; this record is retired as history.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "p-0ac10a81ee6d0f7df915f403"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "evidenceIds": [
+            "e5"
+          ],
+          "explanation": "[claude-w25-rev-b f2] The structured-fields instruction is a separate, generic form instruction bundled with the digital-filing rule.",
+          "proposedCorrection": "Drop it or keep it as form context in the kept record.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The structured-fields instruction was not carried over to the survivor; it is a general form instruction.",
+          "resolutionEvidence": [
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-229b4b0566810472f3d7fdc1",
+          "outcome": "DUPLICATE",
+          "note": "same rule as lk-5af706ec-9856-4523-a1bf-4cf1ef270479"
+        },
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 153/1"
+        },
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "CONTEXT_ONLY",
+          "note": "decree 2014 art. 14/1"
+        }
+      ],
+      "successorIds": [
+        "lk-5af706ec-9856-4523-a1bf-4cf1ef270479"
+      ]
+    },
+    {
+      "propositionId": "lk-8a055ea1-2ee8-48ae-8c96-f060c69b3ba8",
+      "inputSha256": "d9b7d96e7025134736ec8b6e80a48bb878727ca2316f327cfadaebf3207a151c",
+      "outputSha256": "8734073521e3af2c4ba9b95f01eac4a7c15eea470277bbe770aae648136c0c8c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] Questions 1–2 document flood risk and measures if affirmative; watercourse question is disjunctive: bed works without existing authorisation OR works inside five-metre easement of unnavigable watercourse. Detailed plans for required authorisation or advice; under notification procedure separate request remains necessary. Form is not blanket prohibition or proof of approval. Other questions separately screen stormwater regulation.",
+          "missingSource": "Current watercourse legislation and Water Code establishing easement and authorization/advice trigger; current B25 and notification procedure",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Retain restricted retrieval and verify the specified current sources before promotion.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The record already states both questions, the disjunctive watercourse trigger and the plans requirement as form text; the notification-procedure statement is now a condition (separate request), and the limitation now says what arts. 12 and 17 of the 1967 Act provide and that the form is no proof of an authorisation.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3"
+          ],
+          "rootCause": "OTHER",
+          "explanation": "[claude-w25-rev-a f1] The statement that no watercourse authorisation can be obtained through the notification procedure is a consequence that adds a separate request, not an exception to the duty; the record also bundles two independent form questions (flood-prone area and watercourse works).",
+          "proposedCorrection": "Optionally move the notification-procedure statement to conditions and keep the two questions as separate claims.",
+          "resolutionNote": "The notification-procedure statement moved from exceptions to conditions. The two questions remain joined (see the open ATOMICITY finding).",
+          "resolutionEvidence": [
+            "e3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "[claude-w25-rev-b f1] The record joins two independent requirements of addendum B25 with different triggers and consequences: question 1 (every project: state whether it lies in a flood-prone area and how that is taken into account) and question 2 (works in a watercourse bed or within the five-metre easement zone: attach detailed plans; under the notification route a separate authorisation request to the watercourse manager is needed). They are independently amendable and would be retrieved for different site facts.",
+          "proposedCorrection": "Split into (a) the flood-prone-area statement (question 1) and (b) the watercourse-works plans and separate authorisation request (question 2), each with its own actor, trigger and limitations.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[claude-w25-rev-b f2] The five-metre zone and authorisation rest on the Act of 28 December 1967 on unnavigable watercourses, which is archived (flemish-unnavigable-watercourses-act-1967-12-28; art. 17 sets a five-metre strip); the limitation calls it not read. The form text is not the source of the zone.",
+          "proposedCorrection": "Cite the 1967 Act provisions for the easement strip and authorisation (arts. 12, 14 and 17) or keep the form wording expressly as form information.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation now states, without quoting, what arts. 12, § 1 and 17 of the archived Act of 28 December 1967 provide, and keeps the form wording as form information; whether the five-metre zone rests on art. 17 is left open.",
+          "resolutionEvidence": [
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05e9afb5583136f27dcc912b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "addendum B25 questions 1 and 2"
+        }
+      ],
+      "unreadSources": [
+        "Water Code (decree on integrated water policy) provisions on the easement zone: not identified or read; Act of 28 December 1967 arts. 12 and 17 read but not quoted."
+      ]
+    },
+    {
+      "propositionId": "lk-8dbbfd3e-71cb-4330-a390-60f34ddc052d",
+      "inputSha256": "7d6a653fa15e1c8ad5a3d730a75dbb06b8d4f52426ca6887701a3e3d2ed3120f",
+      "outputSha256": "018abe480233539cbee6340ee27e88d06d381eb5012704fd80b2984b55c3d631",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] Not complete as a minimum-content checklist: §1(1) includes appeal filing date when applicable; §1(3) name and address; points 5 and 5/1 OVR and project-MER details where relevant. Point 10 permits references to general/sectoral conditions or authorised deviations; §2(3) excludes special conditions no longer effective. Some omissions disclosed, but title describes minimum list; restrict to selected fields or add conditional requirements. Reference to lapse periods is not the period itself.",
+          "missingSource": "Current Art. 48, 2014 decree Arts. 99–103, Art. 5.4.8 DABM and MER/OVR rules",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ],
+          "proposedCorrection": "Correct the identified scope, condition or missing-context defect and verify the specified current sources before promotion.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added 5° (OVR) and 5°/1 (project-MER) with quotations, the 10° reference rule for general and sectoral conditions and authorised derogations, and in the title the appeal filing date, the name and address and the § 2, 3° exclusion of special conditions without effect; the limitation keeps that the lapse periods themselves are not stated.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e10",
+            "e11",
+            "e12",
+            "p-e4438a8473343096bd3cbd7d",
+            "p-d5895503adb930932c41a466"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "rootCause": "OTHER",
+          "explanation": "[claude-w25-rev-a f1] The minimum-content list leaves out 5° (OVR) and 5°/1 (project-MER conclusion, mitigation and monitoring) and the 10° rule that a reference to general and sectoral conditions suffices; the limitations disclose part of this.",
+          "proposedCorrection": "Optionally list 5° and 5°/1 briefly so the 'at least' list is complete.",
+          "resolutionNote": "5°, 5°/1 and the 10° reference rule are now listed.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e4438a8473343096bd3cbd7d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 48, § 1"
+        },
+        {
+          "passageId": "p-d5895503adb930932c41a466",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 48, § 2"
+        },
+        {
+          "passageId": "p-4a11852eb9cc7740cdedcb95",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 48, § 1, 13°"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 25 April 2014 arts. 99 to 103 (lapse periods): not read."
+      ]
+    },
+    {
+      "propositionId": "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321",
+      "inputSha256": "d7ff0f1b5d00f48814fc1da64007181c689c5603f094db263d8b2dff8b632573",
+      "outputSha256": "3d71f030d9a0323881bcc4191e5f257ae6a33713d77525cd0043953c9fcc325e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "[chatgpt-lr7c-20261220-1725-e7b3 f1] Original form maps 3.8,53.1.1°,53.2,53.5 to R53B and 55 to R55. Addendum lists questions for the four situations. It also mentions 53.11.1° and 53.11.2° when explaining net/gross flows. These are form instructions, not proof of substantive classification or a permit duty. The record's limited scope is accurate as far as the inspected form, not a complete routing rule.",
+          "proposedCorrection": "Keep a versioned form-reference rule distinct from classification and permit determination; verify 53.11 and applicable question branches.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added a limitation that this is a form-routing rule that does not establish classification, class or a permit or notification duty, and the R53B reference to rubrics 53.11.1° and 53.11.2° (e6) whose routing was not verified; the OV-07 mapping and the R53B question list were already quoted (e1-e4).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e6",
+            "p-18764b6c74793145d89df5de",
+            "p-ad48a4af4c997e9ac0b3dca8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-w25-rev-a f1] The OV-07 table (point 3.5) is in the class 3 notification form, which says a notifier answers only the addendum questions marked '3'; in R53B some questions (for example 18) are not so marked. 'Answers the questions listed for the rubric' therefore slightly overstates what a notifier must answer, and the permit-application form table (annex 20 lists the same addenda) is not cited for 'applicant'.",
+          "proposedCorrection": "Add that in a notification only the addendum questions marked '3' must be answered, and cite the application-form table if the record keeps 'applicant'.",
+          "resolutionNote": "Added OV-07 point 3.5 (only questions marked with a 3 are answered in a notification) and restricted the actor to the notifier; the application form was not read.",
+          "resolutionEvidence": [
+            "e5",
+            "p-c6f958634064c866f7ee5033"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "explanation": "[claude-w25-rev-b f1] The OV-07 table belongs to the notification form, whose point 3.5 adds that only the questions marked '3' (OS3) need to be answered; the record's action omits that limit for notifications.",
+          "proposedCorrection": "Add that in a notification only the addendum questions marked 3 are answered.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action now limits the answers to the questions marked with a 3 (OV-07 point 3.5).",
+          "resolutionEvidence": [
+            "e5",
+            "p-c6f958634064c866f7ee5033"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "[claude-w25-rev-b f2] The rubric-to-addendum table quoted (e1-e3) is from the notification form OV-07; annex 1 (permit application form) is archived only as a link, so the record's 'applicant' is supported only by the R53B question list (e4).",
+          "proposedCorrection": "Say that e1-e3 come from the notification form and that the permit application form text was not archived.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor states that the quoted table is that of the notification form and that the permit-application form was not read.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6f958634064c866f7ee5033",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "OV-07 point 3.5"
+        },
+        {
+          "passageId": "p-18764b6c74793145d89df5de",
+          "outcome": "CONTEXT_ONLY",
+          "note": "OV-07 table"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "addendum R53B"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 in a worktree of c6dbf556dbe6; 8580 propositions; also Factory validate.proposition fr-162cfced-fdde-4ea3-9ae1-f9479ae87af1 (schema, evidence, graph): 10 of 10 valid, 0 errors, 0 warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 8580 records, 2520 edges, 0 errors, 0 dependency cycles"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-c2639657-c508-4fcb-a789-d0d244b9e151: allValid true; IMPROVEMENT_CHAIN_REQUIRED warnings name the input and output digests used in the items"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-418c6a373663939cef8d90a4, fence 743 (scope improvement:lp-0348909956a52e1dae891ac5). Findings handled: the published results of chatgpt-20261220-1724-lr7c-f93b and chatgpt-lr7c-20261220-1725-e7b3 and the unpublished blind INITIAL_REVIEW results of claude-w25-rev-a and claude-w25-rev-b. lk-865e9157-4875-415e-835c-46423b671297 is merged into the assigned survivor lk-5af706ec-9856-4523-a1bf-4cf1ef270479. The ATOMICITY split of lk-8a055ea1-2ee8-48ae-8c96-f060c69b3ba8 proposed by claude-w25-rev-b stays OPEN: submit.result accepts only records whose items are assigned, so new successor records cannot be delivered here."
+}
