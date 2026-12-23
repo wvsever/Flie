@@ -1,0 +1,800 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-5a2644fb-1a3a-4245-8cdd-e97ca2f155f8",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 725,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-ca91c0268c28903f02d8033c",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+      "startedAt": "2026-12-23T09:00:07Z",
+      "completedAt": "2026-12-23T09:05:30Z",
+      "assigned": [
+        "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+        "lk-35b1e930-5f1d-48d5-9bd7-472391689055",
+        "lk-37918b28-150f-45ba-89e1-b637527bc4bf",
+        "lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3",
+        "lk-9a679cc0-65bd-4581-98f5-96e2351f7695",
+        "lk-b6ffdd19-469d-4501-bd5e-ad3b4c505c15",
+        "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+        "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e",
+        "lk-d00297ce-8b00-49bd-b636-0989a40a2161",
+        "lk-f25f2a8b-9b57-4754-989c-35c95b09a9ad"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+          "inputSha256": "2f63b2599ad270d3497edc523af7bdb47af24271afb5b83870e8629c462a2be4",
+          "digestVersion": "2",
+          "disposition": "MERGE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "True duplicate: the three exemptions combined here (art. 4.1 constructions, art. 4.2 pavements, art. 4.3 buildings, each with art. 4.4) are already stated by the active atomic records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), which cover the same Justel text, add the delimited seaport-area values and the arts. 1.2 to 1.6 exclusions. The rules stated here match the archived arts. 4.1 to 4.4 (verified: 30 m radius, 10 m height, 200 m2 per project zone, 30/5 m and 10/3 m distances, 100 % caps, 100 m2 and one storey for buildings, 350 MJ/m2, art. 4.4 1 to 6), so the content is correct but redundant.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e5",
+                "e8",
+                "e12"
+              ],
+              "proposedCorrection": "Merge into the existing atomic records and keep lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb; retire this composite with successor edges to them.",
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Three independently amendable exemptions with different objects (constructions, pavements, buildings) and different conditions (plan requirement only for 4.2 and 4.3; emergency access not for 4.2; fire load only for 4.3) are compounded in one record; arts. 4.2 4 and 4.3 5 were each separately replaced on 1 March 2026.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e5",
+                "e8"
+              ],
+              "proposedCorrection": "Do not keep a composite; rely on the three atomic records named in f1.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title gives the pavement distance as '10 m from residential areas' only, while art. 4.2 5 a) also requires 10 m from spatially vulnerable areas other than park areas (the condition text states it correctly).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e7"
+              ],
+              "proposedCorrection": "If kept, add 'and spatially vulnerable areas other than park areas' to the pavement distance in the title."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c05ab76186f3e24bedc530ce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-236bb62c07b42eac8ea5d508",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8d9f5c361efa5e4b5b131b6d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9d51ed3810aca06b209473a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e586142a503bf3c9bab36661",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-999d1597d3f5001aec0d828a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8480e827bb4a07e1d8e9a372",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ea61b9b53b4a54371e22903",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Rainwater regulation and natural-conservation management plans referred to in art. 4.4 3 and 6 were not read; Justel archived versions before 26 November 2026 were not compared"
+          ],
+          "attestation": {
+            "propositionSha256": "2f63b2599ad270d3497edc523af7bdb47af24271afb5b83870e8629c462a2be4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors' own yards and workshops in industrial zones in Flanders; the exemption is construction work subject to permit law.",
+            "blind": true
+          },
+          "notes": "Verified against the archived Justel consolidation (text updated to 26 November 2026; arts. 4.1 to 4.4 with amendment footnotes up to BVR 2026-02-06, in force 1 March 2026; no later change to chapter 4). Negative scenario: a contractor's yard building outside a BPA/RUP area, or within 30 m of a residential zone, is not exempt under art. 4.3. Blindness: the record's own limitations contain the authoring note 'Research proposition reviewed by Fable against the saved texts, not validated' (flagged by the Factory as knownReviewExposure); it states no verdict, and no review, second opinion or result file on this digest was read."
+        },
+        {
+          "propositionId": "lk-35b1e930-5f1d-48d5-9bd7-472391689055",
+          "inputSha256": "7e8dc3d0c841267e3b9ae2e6b2954701fa844c8681f13d80ccad0b60f1813a6f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "Three items of art. 2.1 (8\u00b0/1, 14\u00b0, 15\u00b0) are grouped; they share the dwelling scope and art. 2.2 conditions, so the grouping is tolerable, but 15\u00b0 (charging points) is outside the 30 m radius of art. 2.2 1\u00b0 while the others are inside, which the record handles only in a condition.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3",
+                "e5"
+              ],
+              "proposedCorrection": "Optionally split charging points (15\u00b0) into its own record."
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "Art. 2.2 5\u00b0 (no exemption in spatially vulnerable areas other than park areas) names 8\u00b0 but not 8\u00b0/1; the record does not say whether that bar reaches heat-pump parts. This is an open numbering question like the 30 m radius reading already flagged.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation that whether art. 2.2 5\u00b0 (bar in spatially vulnerable areas for item 8\u00b0) covers item 8\u00b0/1 is not settled by the text."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-413f6dff82de3eb96e2d2524",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db62df27f549c3d1595f9a97",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-198352833445d4dccfdc8429",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c42d51a7592efffe0efb834",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-38265b790236627d547b1344",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Noise (VLAREM) and F-gas rules for heat pumps not read; earlier archived Justel versions not compared"
+          ],
+          "attestation": {
+            "propositionSha256": "7e8dc3d0c841267e3b9ae2e6b2954701fa844c8681f13d80ccad0b60f1813a6f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "HVAC and electrical installers working at dwellings in Flanders carry out these acts.",
+            "blind": true
+          },
+          "notes": "Verified against archived Justel text: art. 2.1 8\u00b0 last sentence, 8\u00b0/1 (garden, fa\u00e7ade or flat roof, up to 2 m from the boundary or against an existing party wall), 14\u00b0 (3 m above ridge, excluding solar equipment, heat pumps and air conditioners), 15\u00b0, art. 2.2 1\u00b0 to 3\u00b0; amendment footnotes 6 (24 August 2024) and 7 (1 March 2026); the 10 July 2026 decree changed only 2\u00b0 and 4\u00b0. No active duplicate found (lk-44311a43 covers 5\u00b0 to 11\u00b0 without 8\u00b0/1; lk-fb7f3634 covers non-dwellings). Negative scenario: an outdoor unit 1 m from the boundary not against a party wall is not exempt. Blindness: the record's own limitations contain the authoring note 'Research proposition reviewed by Fable against the saved texts, not validated' (flagged by the Factory as knownReviewExposure); it states no verdict, and no review, second opinion or result file on this digest was read."
+        },
+        {
+          "propositionId": "lk-37918b28-150f-45ba-89e1-b637527bc4bf",
+          "inputSha256": "d82707338f7d9f9890c27b3a43477605e0ad7fdab62f7473b0d5c9d907cbaff0",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "In art. 11.1, second subparagraph, the sentence 'De vrijstelling geldt niet in gebieden ... werelderfgoed ... en wanneer de constructie zich op minder dan 30 meter bevindt ...' stands inside point 2\u00b0 a) (private domain) but speaks of 'the exemption' generally; the record presents the restriction as applying only to the 30 m3 private-domain case without flagging that the wider reading (whole exemption) is textually possible.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ],
+              "proposedCorrection": "Add a limitation that the placement in point a) supports the private-domain reading but the text says 'de vrijstelling' and could be read as covering the whole second-subparagraph exemption."
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The two subparagraphs of art. 11.1 are distinct exemptions (government-placed data infrastructure without limits; technical constructions of general interest with size limits, inserted 1 March 2026); grouping them is tolerable as one article but they are independently amendable.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Optionally split the second subparagraph into its own record."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d8980cd901f08830c10c119d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5b36c2d9b6f1ccd35642071a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-455822b4f5ba35909e6d3c0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832f8972fd17603d4384827f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b3a030b9950e11441a623c65",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-605c949c5f9e5c928b77d09d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex 1 of the Flemish Government EIA decree of 24 October 2025 not archived/read; no definition of 'technische constructies van algemeen belang' found in the decree"
+          ],
+          "attestation": {
+            "propositionSha256": "d82707338f7d9f9890c27b3a43477605e0ad7fdab62f7473b0d5c9d907cbaff0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Utility and civil contractors place such technical constructions in Flanders.",
+            "blind": true
+          },
+          "notes": "Verified against archived Justel text of arts. 11.1 (second subparagraph inserted by BVR 2026-02-06 art. 21, in force 1 March 2026) and 11.9 (as amended by BVR 2025-10-24, in force 1 December 2025). Negative scenario: a 40 m3 cabinet on private land, or one 6 m high, is not exempt. Blindness: the record's own limitations contain the authoring note 'Research proposition reviewed by Fable against the saved texts, not validated' (flagged by the Factory as knownReviewExposure); it states no verdict, and no review, second opinion or result file on this digest was read."
+        },
+        {
+          "propositionId": "lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3",
+          "inputSha256": "6b2050ae602f2bf9f6ffd1069f333a367d60177a07025cf2cff8c9fa48f3d9da",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title states as fact that annulment actions against arts. 14 and 15 are pending; this comes from the Codex Vlaanderen publisher commentary (Document.Commentaar), not from a legal text. The limitation says so, but the title does not.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Say in the title 'according to the Codex Vlaanderen note, actions for annulment ... are pending'."
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The decree of 10 July 2026 has no own entry-into-force rule for arts. 14 and 15; 5 September 2026 is consistent with the default tenth day after publication in the Belgian Official Gazette of 26 August 2026, which could be named as the basis instead of only the publisher dates.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally note that 5 September 2026 equals the tenth day after the 26 August 2026 publication (default entry into force), without stating it as verified law unless the governing provision is archived."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c3f15c4b9fc86725c1d9fe40",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-241d78e420519f38a6642a94",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c31a0b43a5a54e9b870430c0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5bdd3ceba6c2aa7471c5fa5c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-96fa612104af220317177dd4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f00e2a788c2e6ac134a12140",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6ec7e2272857d66f9ddc5c96",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d54638ea71939790ebb0e894",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f1ceaf5104b91dd7644a623a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-71edb344e542537ab763445b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-da2dda6a8509d14dfed9e7f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9385cba007452095d9522776",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0642fcdaf89b6abda839df3c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e07906a3f54ffa68effa23da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fdaea196e15016d3124e004a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9577bc8fee6fbbd1487ca55a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a0260a992b8ec440126864a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2cace99cd11983f6afba920a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4855c3f73881fb555dd4389d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e692e8f95ca8cde8928c88f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7dc524ad72e237ef25b30b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be6b9043b17948e01a76cc64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-87223fdbb060612463d5769a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8ad178910dd10b6d4d08324b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bdb6328e58f4f655ae2c666b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e5b9988c96211d03e3368f6b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Council of State advice 79.481/1 and any report to the government on the decree of 10 July 2026 not archived; outcome of the Council of State annulment cases unknown"
+          ],
+          "attestation": {
+            "propositionSha256": "6b2050ae602f2bf9f6ffd1069f333a367d60177a07025cf2cff8c9fa48f3d9da",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Renovation contractors in Flanders performing fa\u00e7ade, roof or interior works with stability works.",
+            "blind": true
+          },
+          "notes": "Verified against the archived Codex JSON of the decree of 10 July 2026 (arts. 14, 15 and 19: retroactive effect only for arts. 1, 11, 12, 13 and 16, 2\u00b0), the amending decree of 6 February 2026 (arts. 2, 4 and entry into force 1 March 2026, no transitional rule found) and the Justel consolidation footnote 8 (BVR 2026-07-10/20, in force 5 September 2026). Explanatory reports are correctly labelled as explanation. Negative scenario: interior renovation with stability works started 10 September 2026 without an architect does not fall under the exemption. Blindness: the record's own limitations contain the authoring note 'Research proposition reviewed by Fable against the saved texts, not validated' (flagged by the Factory as knownReviewExposure); it states no verdict, and no review, second opinion or result file on this digest was read."
+        },
+        {
+          "propositionId": "lk-9a679cc0-65bd-4581-98f5-96e2351f7695",
+          "inputSha256": "d96e0cf7bb14eba1a6d63c99972ef2bef82468d4dced1a544bfd0282d3034c1c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Arts. 32 5, 46 3 and 66 5 address the competent authority and use the passive 'is bezorgd'; they do not say who delivers the acknowledged archaeology note. Framing the applicant as the actor who 'delivers' the note is an inference (the title correctly frames the authority).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State that the text does not name who delivers the note; the applicant's interest in it being delivered is the practical consequence."
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The archive holds future versions of arts. 46 (1513488) and 66 (1513499) with the publisher placeholder start 3000-01-01 whose text reads only '...'; the record does not mention them. The current versions remain the ones in force until a commencement is set.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation naming the future placeholder versions of arts. 46 and 66 (commencement unknown, not covered)."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9856e452169670efc4733eea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72c994614513dcb9b281b3f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-76e4c6d4c5ae51654ebc23b9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8c9c0d4eed013ddfb5ec081b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a77a479231826045aa2c6cc5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a3e48f4ba13b6778a0ebb9ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6c370962acb60aab9b1f43be",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5fa12f6fa730a830228e15f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9d6194507b1bd2ca50552488",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Immovable Heritage Decree arts. 5.4.1 and 5.4.2 (scope of applications needing an archaeology note) not read for this item"
+          ],
+          "attestation": {
+            "propositionSha256": "d96e0cf7bb14eba1a6d63c99972ef2bef82468d4dced1a544bfd0282d3034c1c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Building contractors and clients applying for permits for larger projects in Flanders face the archaeology-note rule.",
+            "blind": true
+          },
+          "notes": "Verified against archived Codex versions 1495836 (art. 32 5), 1495837 (art. 46 3) and 1495840 (art. 66 5), each from 23 February 2024 with open end; the refusal consequence and its reference to the periods of 1 to 3 (art. 32, 66) and 1 (art. 46) match. Negative scenario: an application without a notified archaeology note added is outside this rule. Blindness: the record's own limitations contain the authoring note 'Research proposition reviewed by Fable against the saved texts, not validated' (flagged by the Factory as knownReviewExposure); it states no verdict, and no review, second opinion or result file on this digest was read."
+        },
+        {
+          "propositionId": "lk-b6ffdd19-469d-4501-bd5e-ad3b4c505c15",
+          "inputSha256": "a8c877f210c87c692eab5cce40e75930a244a1ae5c38275d74e508008ab9f29f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The record compares the 2017 amending text with VCRO art. 4.2.2 as consolidated from 1 March 2026 but does not name the amending act behind the 2026 version (the 6 February 2026 decrees refer to art. 72 of the decree of 17 May 2024 entering into force on 1 March 2026).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name the amending provision of the 1 March 2026 version if it is archived, or say it was not identified."
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action",
+              "explanation": "The record joins the Government's delegated power and its limits (1) with the legal effects of a notification (2), which have different actors; acceptable for an amendment record of one replacing article, but the current effect rule would be clearer in its own VCRO-based record.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally split the 2 effect (meldingsakte as permit for other policy fields and for Architect Act art. 4) into a current-law record."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-978da8333f818b219fc75942",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-43343d23affdb9b797fbb430",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-466b5661d4f240a22e99577d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4e624530517ca42e65285ee2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c803303b139b81db17c3a525",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-746cd607c17cbc81827eb641",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-11d49a63d4fdb15149236381",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60d43bc6973bd5f55f1a3a30",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Intermediate VCRO art. 4.2.2 versions between 2017 and 2026 not archived/compared"
+          ],
+          "attestation": {
+            "propositionSha256": "a8c877f210c87c692eab5cce40e75930a244a1ae5c38275d74e508008ab9f29f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Determines when contractors' notified works trigger the architect duty and other-policy permit effects in Flanders.",
+            "blind": true
+          },
+          "notes": "Verified against archived art. 297 (Codex 1254837, from 23 February 2017) and the VCRO Codex art. 4.2.2 version 1510517 from 1 March 2026 (temporary-character limit, park-area exception, meldingsakte in 2, new 3). Negative scenario: a notification concerning only non-built acts is not equated with a building authorisation for the architect duty. Blindness: the record's own limitations contain the authoring note 'Research proposition reviewed by Fable against the saved texts, not validated' (flagged by the Factory as knownReviewExposure); it states no verdict, and no review, second opinion or result file on this digest was read."
+        },
+        {
+          "propositionId": "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+          "inputSha256": "03317430dd28b905301fb0ae95c591bc2dc703eeddc299655f932cccf3831ac8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "The per-phase counting rule (fifth subparagraph) is not a condition of the extension but a separate rule on all lapse periods; it is listed as a condition.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e5"
+              ],
+              "proposedCorrection": "Move the per-phase counting rule to its own record or to the companion art. 99 1 first-subparagraph record, or mark it as a separate rule."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68dc43fc54eb7879ec94127b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6f46bbba925346795895dd90",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2cf5ce0b2338df0fb7bf02f0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Transitional rules of the act that produced the 20 August 2026 version not read"
+          ],
+          "attestation": {
+            "propositionSha256": "03317430dd28b905301fb0ae95c591bc2dc703eeddc299655f932cccf3831ac8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors and clients need to track the start deadline of permits for building works.",
+            "blind": true
+          },
+          "notes": "Verified against archived Codex version 1548810 of art. 99 (from 20 August 2026, open end): extension on request for external cause, secured mail at least three months before the original two-year period, refusal grounds, decision by the end of that period, deemed approval, two-year extension of 3 to 6 periods, per-phase counting. No active duplicate (lk-90cdd325 covers the first subparagraph and 3). Negative scenario: a request filed two months before the two-year period ends is out of time (on pain of lapse). Blindness: the record's own limitations contain the authoring note 'Research proposition reviewed by Fable against the saved texts, not validated' (flagged by the Factory as knownReviewExposure); it states no verdict, and no review, second opinion or result file on this digest was read."
+        },
+        {
+          "propositionId": "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e",
+          "inputSha256": "77268faab9614964cf601af93316769ab8f5ddd064ce1c0b552af65d9b4db5d0",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The archive holds a future version of art. 14/1 (Codex 1513320, placeholder start 3000-01-01) under which all applications and notifications regulated by the decree are filed digitally; the record does not mention it. The current version stays in force until a commencement is set.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation naming the future placeholder version of art. 14/1 (all filings digital, commencement unknown)."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-319ec940cf677ae41494fea4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ac10a81ee6d0f7df915f403",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-75a23442e2d54ae00cf79261",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "77268faab9614964cf601af93316769ab8f5ddd064ce1c0b552af65d9b4db5d0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Permit applications for construction projects requiring an architect must be filed digitally.",
+            "blind": true
+          },
+          "notes": "Verified against archived Codex version 1479317 of art. 14/1 (from 18 August 2023, open end): list 1\u00b0 to 6\u00b0, French-language derogation, prompt digital delivery on request, Government power to change the list. Negative scenario: a notification for a project exempt from architect cooperation, not listed in 1\u00b0 to 6\u00b0, may still be filed on paper under the current text. Blindness: the record's own limitations contain the authoring note 'Research proposition reviewed by Fable against the saved texts, not validated' (flagged by the Factory as knownReviewExposure); it states no verdict, and no review, second opinion or result file on this digest was read."
+        },
+        {
+          "propositionId": "lk-d00297ce-8b00-49bd-b636-0989a40a2161",
+          "inputSha256": "57f508f8ff598c99064108ef4c46ccbaf8d95ed6f28ffbc8935f59d95a22f53b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The future placeholder version of art. 111 (Codex 1513574, start 3000-01-01) was read: it sets a single thirty-day period and drops the twenty-day period for third-class operations; the future version of art. 110 lets operation continue until the notification is acknowledged instead of an unqualified derogation. The record says the future text was not compared; it could state this difference.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State that the future placeholder versions (commencement unknown) of arts. 110 and 111 would remove the twenty-day period and change the art. 110 derogation."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-91bef2037fdc781c4c7f8a9b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aaf7a43a8c67347255d1795a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6013a581d810fb30d3308212",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-46771a9dc3f2b05ce4723aa3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-486431e605800772d58b67e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-61b929ef99b3b85b3066adb3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2fee2248ac7d0e19526ef05a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish notification-acts decree (which acts are notifiable) not reviewed for this item"
+          ],
+          "attestation": {
+            "propositionSha256": "57f508f8ff598c99064108ef4c46ccbaf8d95ed6f28ffbc8935f59d95a22f53b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors performing notifiable urban-development acts in Flanders need the start date.",
+            "blind": true
+          },
+          "notes": "Verified against archived Codex versions 1376588 (art. 111), 1376589 (art. 112) and 1254650 (art. 110). Combining the decision period with the start-of-works rule is one procedural sequence. Negative scenario: works may not start on the day of notification; earliest the day after service of the acknowledgement or after the period lapses. Blindness: the record's own limitations contain the authoring note 'Research proposition reviewed by Fable against the saved texts, not validated' (flagged by the Factory as knownReviewExposure); it states no verdict, and no review, second opinion or result file on this digest was read."
+        },
+        {
+          "propositionId": "lk-f25f2a8b-9b57-4754-989c-35c95b09a9ad",
+          "inputSha256": "1a94265880c5aab353bdfb5df4bc17eb9de9926493aacc41e74d792d3c4a32e9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The future placeholder version of art. 55 (Codex 1513497, start 3000-01-01) was read: it keeps only the suspension sentence ('Het administratieve beroep schorst ...') and no longer lists the three non-suspensive cases. The record says it was not compared; it could state this.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State that the future placeholder version (commencement unknown) of art. 55 omits the three derogations."
+            },
+            {
+              "id": "f2",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Art. 55 states a suspensive effect of the appeal; recasting it as a prohibition addressed to the permit holder is a reasonable inference but not the text's own wording.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Phrase the action as 'the contested decision cannot be executed while suspended' and keep the holder framing as inference."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-988dc4c72408495f3856d134",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e94f33cee78e11eff55837ee",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-09737c60d8985ff9d9cdce5a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "1a94265880c5aab353bdfb5df4bc17eb9de9926493aacc41e74d792d3c4a32e9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors must not start works under a permit suspended by an administrative appeal.",
+            "blind": true
+          },
+          "notes": "Verified against archived Codex version 1254580 of art. 55 (from 23 February 2017, open end). Negative scenario: an appeal against a permit for continued operation applied for 14 months before expiry does not suspend it. Blindness: the record's own limitations contain the authoring note 'Research proposition reviewed by Fable against the saved texts, not validated' (flagged by the Factory as knownReviewExposure); it states no verdict, and no review, second opinion or result file on this digest was read."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 36.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.3
+        }
+      ],
+      "effort": {
+        "toolCalls": 50
+      },
+      "notes": "Blind INITIAL_REVIEW by claude-w25-rev-a (Opus) from prepared bundle fr-6ff0dd77-149c-43d7-86e0-438375d717e9; original archived Justel and Codex texts read locally including future placeholder versions."
+    }
+  },
+  "baseCommit": "034064f1983847db7ece09c2888ff615f4d4fe6f",
+  "createdAt": "2026-12-23T09:05:46Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
