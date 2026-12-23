@@ -1,0 +1,471 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ebce2ffa-58ce-4c45-8d3b-7d1201594050",
+  "sessionId": "claude-20261223-rv947",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 747,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-fe8dcecbb578ece016bc44da",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-rv947"
+      },
+      "baseCommit": "b40ed1645ffffe8c8c3891666b1b59d0bce761c5",
+      "startedAt": "2026-12-23T10:49:00Z",
+      "completedAt": "2026-12-23T10:54:01Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarel-2010",
+          "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+          "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+        }
+      ],
+      "assigned": [
+        "lk-bf4834ea-d6cb-43e1-8a66-6d5e78e386db",
+        "lk-dc34dd42-4d3f-4b91-b47b-e68423449d53",
+        "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666",
+        "lk-94773bfd-06e6-45ec-9a88-d008cbffba75",
+        "lk-329ab7d4-00d2-4e42-ab5d-eb91b83ec40c",
+        "lk-54de26cc-088c-43b7-b6b8-b680987aed2c",
+        "lk-4842f531-8386-4146-a8c2-76902ec7fce5"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-bf4834ea-d6cb-43e1-8a66-6d5e78e386db",
+          "inputSha256": "9fcada004d149f596f562004c67529f05564006e3ef513b683b5b9aeaeed58f3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The qualifier 'non-reusable' comes from the opening words of art. 5.2.2.5bis.1 (e2). Art. 5.2.2.5bis.2 does not repeat it. Art. 5.2.2.5bis.3 (p-1c8b3578ede7a198e7bdfb3b) mentions both articles together as selective treatment, but does not carry the qualifier over. Using it as a condition here is an inference that could narrow the duty.",
+              "proposedCorrection": "Remove the qualifier from the condition, or mark it as an inference from art. 5.2.2.5bis.1.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f42711f05f4679c5faac87a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc02c977cf5ad294cfc2ca20",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-16c9e0023593f4500d38f76d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c8b3578ede7a198e7bdfb3b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.2.2.5bis.3: links the two articles"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "9fcada004d149f596f562004c67529f05564006e3ef513b683b5b9aeaeed58f3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "In force on 13 December 2026 according to the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13, where every quoted passage has the same wording; later amendments and the Belgian Official Gazette were not checked, and applicability to a particular installation or company was not assessed."
+          },
+          "notes": "The two sentences of the first paragraph are correctly stated."
+        },
+        {
+          "propositionId": "lk-dc34dd42-4d3f-4b91-b47b-e68423449d53",
+          "inputSha256": "dcd252361d0c338a2679c8cbe6bd601422de10ce91b5d8d1f1d4a3f95a69eaed",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The qualifier 'non-reusable' comes from the opening words of art. 5.2.2.5bis.1 (e2). Art. 5.2.2.5bis.2 does not repeat it. Art. 5.2.2.5bis.3 (p-1c8b3578ede7a198e7bdfb3b) mentions both articles together as selective treatment, but does not carry the qualifier over. Using it as a condition here is an inference that could narrow the duty.",
+              "proposedCorrection": "Remove the qualifier from the condition, or mark it as an inference from art. 5.2.2.5bis.1.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f42711f05f4679c5faac87a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc02c977cf5ad294cfc2ca20",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-16c9e0023593f4500d38f76d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c8b3578ede7a198e7bdfb3b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.2.2.5bis.3: links the two articles"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "dcd252361d0c338a2679c8cbe6bd601422de10ce91b5d8d1f1d4a3f95a69eaed",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "In force on 13 December 2026 according to the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13, where every quoted passage has the same wording; later amendments and the Belgian Official Gazette were not checked, and applicability to a particular installation or company was not assessed."
+          },
+          "notes": "The second paragraph is correctly stated, including the closed system and the permitted installation."
+        },
+        {
+          "propositionId": "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666",
+          "inputSha256": "5e8d9a1629f5dec033d354247f4090244a9bbbbafec16ddc00af2a5847b1553d",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "VLAREL art. 57, § 1 (version from 3 May 2013, archived in flemish-vlarel-2010, p-bdb3167304c98d66eb7e1e69), exempts from prior recognition a service provider established in another EEA state or in another Belgian region who has a demonstrable professional qualification giving access there to the profession of technician of VLAREL art. 6, 2°, for the temporary and incidental exercise of that profession. Art. 57, § 2 (p-80e28e756395ad9c5ef71178) requires a prior written declaration with insurance data and the listed documents. Refrigeration technicians are listed in art. 6, 2°, e). The record says that only a recognised technician may do the work and does not mention this exemption, so a company from Brussels, Wallonia or another EEA state would read an absolute recognition duty that the regulation does not impose. Art. 57 names only the technician professions of art. 6, 2°, not the company recognition of art. 6, 7°.",
+              "proposedCorrection": "Add the art. 57 exemption with its conditions (establishment, demonstrable qualification, temporary and incidental exercise, prior written declaration) as an exception with exact quotations, limited to the technician recognition, or link a separate record that states it. Keep unknown whether a given provider's activity is temporary and incidental.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f42711f05f4679c5faac87a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc02c977cf5ad294cfc2ca20",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-16c9e0023593f4500d38f76d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bdb3167304c98d66eb7e1e69",
+              "outcome": "CONTEXT_ONLY",
+              "note": "VLAREL art. 57, § 1: temporary and incidental service providers"
+            },
+            {
+              "passageId": "p-80e28e756395ad9c5ef71178",
+              "outcome": "CONTEXT_ONLY",
+              "note": "VLAREL art. 57, § 2: prior written declaration"
+            },
+            {
+              "passageId": "p-1c8b3578ede7a198e7bdfb3b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.2.2.5bis.3: links the two articles"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "5e8d9a1629f5dec033d354247f4090244a9bbbbafec16ddc00af2a5847b1553d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "In force on 13 December 2026 according to the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13, where every quoted passage has the same wording; later amendments and the Belgian Official Gazette were not checked, and applicability to a particular installation or company was not assessed."
+          },
+          "notes": "Apart from the finding, the reservation and its four exemptions match the third to seventh paragraphs."
+        },
+        {
+          "propositionId": "lk-94773bfd-06e6-45ec-9a88-d008cbffba75",
+          "inputSha256": "f97218b6196fb3abd95a18037923e9f7b1a539a3c2a633acce3dcfe61684825d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The limitation leaves the calculation of the relative leak loss open. Art. 1.1.2 (version from 12 December 2026, p-4ca230b1b45025fe312cb2ee) defines it: L = (B/N) x 100 %, with B the sum of all refills in a calendar year and N the nominal charge in kg.",
+              "proposedCorrection": "Add the definition with its quotation, as in lk-4842f531-8386-4146-a8c2-76902ec7fce5.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The text here refers the reader to lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd for art. 6.8.1.2. That record is now SPLIT; its active successors are lk-ab06291e-62fb-4c21-a646-8309e070764b, lk-7f2f0cab-1e65-4283-b610-ae50d6195315 and lk-d21f2907-e579-4274-b4ee-6bf044251d45.",
+              "proposedCorrection": "Point the reference to the active successor that states the rule meant.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-407d00c046de4acd9048f66a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9d383e2397d2f6602ebad21a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b4a8094789e5e467549ffc86",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4ca230b1b45025fe312cb2ee",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 1.1.2 from 12 December 2026: competent technician, nominal charge, relative leak loss"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "f97218b6196fb3abd95a18037923e9f7b1a539a3c2a633acce3dcfe61684825d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "In force on 13 December 2026 according to the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13, where every quoted passage has the same wording; later amendments and the Belgian Official Gazette were not checked, and applicability to a particular installation or company was not assessed."
+          },
+          "notes": "Limit, scope thresholds, hermetic exclusion and logbook duty match §§ 5 and 6."
+        },
+        {
+          "propositionId": "lk-329ab7d4-00d2-4e42-ab5d-eb91b83ec40c",
+          "inputSha256": "0f91b8bf792ebfa0949992ec98b95782dde3b6a605bf18461032638bbdfbc92e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "§ 3, 2° (p-96c670cf8f08b43a3ea7fe58), which art. 6.8.1.2 also extends, separately requires the necessary repairs 'onmiddellijk' when a leak is found. Without a pointer the fourteen days can be read as a grace period.",
+              "proposedCorrection": "Refer to the parallel duty in lk-321b50e7-4590-42b1-a1cf-13bb53df0368.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The limitation says that the recognition rules determine who is a competent refrigeration technician. Art. 1.1.2 defines the term itself (p-4ca230b1b45025fe312cb2ee): a technician designated by the operator or the refrigeration company, who also needs recognition for work on installations with fluorinated greenhouse gases or ozone-depleting substances.",
+              "proposedCorrection": "Refer to the definition in art. 1.1.2.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The text here refers the reader to lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd for art. 6.8.1.2. That record is now SPLIT; its active successors are lk-ab06291e-62fb-4c21-a646-8309e070764b, lk-7f2f0cab-1e65-4283-b610-ae50d6195315 and lk-d21f2907-e579-4274-b4ee-6bf044251d45.",
+              "proposedCorrection": "Point the reference to the active successor that states the rule meant.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-407d00c046de4acd9048f66a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9d383e2397d2f6602ebad21a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b4a8094789e5e467549ffc86",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-96c670cf8f08b43a3ea7fe58",
+              "outcome": "CONTEXT_ONLY",
+              "note": "§ 3, 2°: immediate repair"
+            },
+            {
+              "passageId": "p-4ca230b1b45025fe312cb2ee",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 1.1.2 from 12 December 2026: competent technician, nominal charge, relative leak loss"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "0f91b8bf792ebfa0949992ec98b95782dde3b6a605bf18461032638bbdfbc92e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "In force on 13 December 2026 according to the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13, where every quoted passage has the same wording; later amendments and the Belgian Official Gazette were not checked, and applicability to a particular installation or company was not assessed."
+          },
+          "notes": "The outer limit of fourteen days, the refill condition and the follow-up check match § 6, second paragraph."
+        },
+        {
+          "propositionId": "lk-54de26cc-088c-43b7-b6b8-b680987aed2c",
+          "inputSha256": "323e063fffc7ffe126ce55d6f384947e0676c251876c905413505be30dd25e34",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The text here refers the reader to lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd for art. 6.8.1.2. That record is now SPLIT; its active successors are lk-ab06291e-62fb-4c21-a646-8309e070764b, lk-7f2f0cab-1e65-4283-b610-ae50d6195315 and lk-d21f2907-e579-4274-b4ee-6bf044251d45.",
+              "proposedCorrection": "Point the reference to the active successor that states the rule meant.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-407d00c046de4acd9048f66a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9d383e2397d2f6602ebad21a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b4a8094789e5e467549ffc86",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4ca230b1b45025fe312cb2ee",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 1.1.2 from 12 December 2026: competent technician, nominal charge, relative leak loss"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "323e063fffc7ffe126ce55d6f384947e0676c251876c905413505be30dd25e34",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "In force on 13 December 2026 according to the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13, where every quoted passage has the same wording; later amendments and the Belgian Official Gazette were not checked, and applicability to a particular installation or company was not assessed."
+          },
+          "notes": "Trigger, twelve-month and fourteen-day periods, derogation and extension match § 6, third paragraph."
+        },
+        {
+          "propositionId": "lk-4842f531-8386-4146-a8c2-76902ec7fce5",
+          "inputSha256": "3e4ae13cf98f66a305d0ff15f486fa5020e0fdf32d9a19fce549947f5613b8a9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The text here refers the reader to lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd for art. 6.8.1.2. That record is now SPLIT; its active successors are lk-ab06291e-62fb-4c21-a646-8309e070764b, lk-7f2f0cab-1e65-4283-b610-ae50d6195315 and lk-d21f2907-e579-4274-b4ee-6bf044251d45.",
+              "proposedCorrection": "Point the reference to the active successor that states the rule meant.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-407d00c046de4acd9048f66a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9d383e2397d2f6602ebad21a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b4a8094789e5e467549ffc86",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4ca230b1b45025fe312cb2ee",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "3e4ae13cf98f66a305d0ff15f486fa5020e0fdf32d9a19fce549947f5613b8a9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "In force on 13 December 2026 according to the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13, where every quoted passage has the same wording; later amendments and the Belgian Official Gazette were not checked, and applicability to a particular installation or company was not assessed."
+          },
+          "notes": "Threshold, trigger, period and the art. 1.1.2 definition match the text."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at b40ed1645ffffe8c8c3891666b1b59d0bce761c5",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 9.6
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at b40ed1645ffffe8c8c3891666b1b59d0bce761c5",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.8
+        }
+      ],
+      "notes": "Independent, non-blind replacement review for issue #947: the reviewer saw earlier dispositions, including those of the unpublished PR #916, before submitting. No evidence status was copied from those results; every passage listed here was read in this session."
+    }
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "createdAt": "2026-12-23T10:54:03Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
