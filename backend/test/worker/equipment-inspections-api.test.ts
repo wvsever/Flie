@@ -45,9 +45,7 @@ const reasonOf = async (response: Response): Promise<unknown[]> => {
   return [response.status, problem.field, problem.reason];
 };
 async function choose(equipmentRegister: boolean): Promise<void> {
-  const current = await json(
-    await call('/api/v1/company-choices', { cookie: admin }),
-  );
+  const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
   const saved = await call('/api/v1/company-choices', {
     method: 'PUT',
     cookie: admin,
