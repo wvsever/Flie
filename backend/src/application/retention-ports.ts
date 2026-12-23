@@ -110,6 +110,14 @@ export interface DeletedWithholdingChecks {
   readonly auditEvents: number;
 }
 
+/** Payments to counterparties past the company's own years (ADR 0053 amendment). */
+export interface DeletedCounterpartyPayments {
+  readonly payments: number;
+  /** Every revision of those payments. */
+  readonly entries: number;
+  readonly auditEvents: number;
+}
+
 /** Lending notes past their period (BC26, ADR 0012 amendment), with their audit events. */
 export interface DeletedLendingNotes {
   readonly notes: number;
@@ -128,9 +136,14 @@ export interface RecordsSweepRecord {
   readonly audit: AuditSweep | null;
   /** Withholding checks past the years chosen on Company choices (ADR 0045); always looked at. */
   readonly withholdingChecks: DeletedWithholdingChecks;
+  /** Payments past the years chosen on Company choices (ADR 0053 amendment); always looked at. */
+  readonly counterpartyPayments: DeletedCounterpartyPayments;
   /** Lending notes past the ended-record period, or five years without one; always looked at. */
   readonly lendingNotes: DeletedLendingNotes;
-  readonly years: RecordYears & { readonly withholdingCheckYears: number };
+  readonly years: RecordYears & {
+    readonly withholdingCheckYears: number;
+    readonly counterpartyPaymentYears: number;
+  };
 }
 
 /** One worker's oldest records before the first kept week, read together. */
@@ -262,9 +275,20 @@ export interface RetentionStore {
   withholdingCheckYears(): Promise<number>;
   /**
    * Deletes withholding checks consulted before `beforeIso`, oldest first, with their audit
-   * events; the latest check of a company that names a project still active is kept.
+   * events; the latest check of a company that names a project still active is kept, and so is a
+   * check a payment still names.
    */
   deleteOldWithholdingChecks(beforeIso: string, limit: number): Promise<DeletedWithholdingChecks>;
+  /** How many years the company keeps payments to counterparties (Company choices); 7 by default. */
+  counterpartyPaymentYears(): Promise<number>;
+  /**
+   * Deletes payments whose every revision was paid before `beforeDay`, oldest first, at most
+   * `limit` payments, with all their revisions and audit events (ADR 0053 amendment).
+   */
+  deleteOldCounterpartyPayments(
+    beforeDay: LocalDate,
+    limit: number,
+  ): Promise<DeletedCounterpartyPayments>;
   /**
    * Deletes lending notes whose last day is before `beforeDay`, oldest first, with their audit
    * events (BC26, ADR 0012 amendment of 6 December 2026).
