@@ -1,0 +1,679 @@
+{
+ "schemaVersion": "1.0.0",
+ "requestId": "fr-37a0bfcb-98a5-4532-b7c0-7ad91e2728d0",
+ "sessionId": "claude-20261223-fr1299a",
+ "operation": "submit.result",
+ "parameters": {
+  "fence": 1002,
+  "result": {
+   "schemaVersion": "1.1.0",
+   "protocolVersion": "1.1.0",
+   "policyVersion": "2.1.0",
+   "packageId": "lp-a9512ce96420d1bd1fe64f86",
+   "phase": "FINAL_REVIEW",
+   "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr1299a"
+   },
+   "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+   "startedAt": "2026-12-23T16:55:55Z",
+   "completedAt": "2026-12-23T16:59:08Z",
+   "sourceSnapshot": [
+    {
+     "sourceId": "limosa-royal-decree-2007-03-20",
+     "sourceSha256": "583ce7a2125a0384511ed572bd613f0f961b693b842edb75f3df394b619c9caa"
+    },
+    {
+     "sourceId": "pc124-agency-work-binding-2015-10-26",
+     "sourceSha256": "3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a"
+    },
+    {
+     "sourceId": "pc124-basic-safety-cao-binding-2023-02-17",
+     "sourceSha256": "564143a6d4b26700ee790a84c46ecd68de022f4a2af9d1d16cc88ec61c6ef2f8"
+    },
+    {
+     "sourceId": "pc124-basic-safety-cao-binding-2024-02-21",
+     "sourceSha256": "4b98f16bc9b29fff35f41aa9c0fddf462283aa3ddf965204153a8263130682b5"
+    },
+    {
+     "sourceId": "pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25",
+     "sourceSha256": "7dd3385bfaa0f2dbb763c94ee2411bbb6fd4252f5bf94580b5297084fd0cdc80"
+    },
+    {
+     "sourceId": "procurement-execution-rules-2013",
+     "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd"
+    },
+    {
+     "sourceId": "programme-act-2006-12-27",
+     "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+     "sourceId": "programme-act-2006-12-27-fr",
+     "sourceSha256": "4050e307e6ebfc96ad712caef5ef8ea208aec95a873ac4701c7b9310e06b1569"
+    },
+    {
+     "sourceId": "programme-act-2006-12-27-gazette",
+     "sourceSha256": "b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2"
+    },
+    {
+     "sourceId": "programme-act-2006-12-27-gazette-fr",
+     "sourceSha256": "ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb"
+    },
+    {
+     "sourceId": "programme-act-2023-12-22",
+     "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6"
+    },
+    {
+     "sourceId": "regulation-883-2004",
+     "sourceSha256": "3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb"
+    },
+    {
+     "sourceId": "regulation-883-2004-consolidated-2026-11-01",
+     "sourceSha256": "46382adbd8a6753199935856ceb2818d619881371591caf944c60da56d87b72f"
+    },
+    {
+     "sourceId": "royal-decree-38-1967",
+     "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    },
+    {
+     "sourceId": "unemployment-ministerial-decree-1991",
+     "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    }
+   ],
+   "assigned": [
+    "lk-2923c245-9283-416e-a1dc-8292bf0b2186",
+    "lk-32889860-54a3-4ce6-9144-7fe8bef704bc",
+    "lk-55b655d1-a9f9-4c56-9c17-617d93224ba7",
+    "lk-56295ff7-2ede-456e-8504-adf770c5602c",
+    "lk-6404a2e4-13fa-4376-a6f7-3fe3b407697f",
+    "lk-a670ca14-5318-49a0-8a91-bf5046f3ce73",
+    "lk-ae5d6ae9-43b0-4b4f-a21e-00f7bdd2a69a",
+    "lk-c2c33183-2a12-491e-8159-27e42899f26f",
+    "lk-f25a5845-cf0b-4211-8ad0-106ab19dd0dc",
+    "lk-fe69c734-cfe8-414c-8b1e-836d986c038c"
+   ],
+   "items": [
+    {
+     "propositionId": "lk-2923c245-9283-416e-a1dc-8292bf0b2186",
+     "inputSha256": "6f2bbc9aa26845a0bc1985cdfe3f7bfbb55f61b11acf5000be947ae5bc259c38",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/limitations/0",
+       "evidenceIds": [
+        "e1"
+       ],
+       "explanation": "The limitation says the 2026 agreement was not checked against this article. The text is archived, and lk-56295ff7-2ede-456e-8504-adf770c5602c already records that it only adds chapter IVbis.",
+       "proposedCorrection": "State the result of that check.",
+       "rootCause": "STALE_NOTE",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-42e6e062171a3b447879a82f",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-16f45454e1bbba0147a397d8",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-7ef5f5aecb9df77b3b37590c",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "6f2bbc9aa26845a0bc1985cdfe3f7bfbb55f61b11acf5000be947ae5bc259c38",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-32889860-54a3-4ce6-9144-7fe8bef704bc",
+     "inputSha256": "ac44e453fc77b0a05ecaac6fe53c08c43572aaa3153821f211963d245584ff32",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-9c7e2fe3480e3f5880bc0977",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-05ed469a1c177d64c9678e04",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b0609055748760742e101aa4",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "ac44e453fc77b0a05ecaac6fe53c08c43572aaa3153821f211963d245584ff32",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "CONFIRMED",
+      "blind": false,
+      "applicabilityBasis": "Art. 23bis/2 read as enacted and in the archived consolidation of royal decree no. 38 (in force 1 July 2024); national rule for self-employed persons performing art. 30bis works."
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-55b655d1-a9f9-4c56-9c17-617d93224ba7",
+     "inputSha256": "43f717319851fd5cd4f140bdd63f7503229b13f557e5d5afc49e2d96dd32ead0",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-8f6c836319f6e8f6c5f0ddba",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-79e03f34c9e05ef215393aee",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "43f717319851fd5cd4f140bdd63f7503229b13f557e5d5afc49e2d96dd32ead0",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "CONFIRMED",
+      "blind": false,
+      "applicabilityBasis": "Art. 23bis/1 read as enacted and in the archived consolidation of royal decree no. 38 (in force 1 July 2024); national rule for companies performing art. 30bis works."
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-56295ff7-2ede-456e-8504-adf770c5602c",
+     "inputSha256": "22df4fba5803eea252125dae16bd1be2dcb772ed514072a912d1697dfb214953",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-c97fa6069e0c752861bd8cb8",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-16f45454e1bbba0147a397d8",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-7ef5f5aecb9df77b3b37590c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-abb01d0f12b8298090ad777c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-be96b5989740ebfad73651cb",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "22df4fba5803eea252125dae16bd1be2dcb772ed514072a912d1697dfb214953",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-6404a2e4-13fa-4376-a6f7-3fe3b407697f",
+     "inputSha256": "7928c1a40a2426a2de200f762d660c4cff8d681b2467a9bc69ed9a9f173eca75",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-abe992c504468f975cc8d216",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-e93b822744bb31839a0ecbea",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-bc4991cfb8ef381c0eb2008e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-16f45454e1bbba0147a397d8",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-7ef5f5aecb9df77b3b37590c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-19d76d8d6c7e89ed79ec3554",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-be96b5989740ebfad73651cb",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "7928c1a40a2426a2de200f762d660c4cff8d681b2467a9bc69ed9a9f173eca75",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-a670ca14-5318-49a0-8a91-bf5046f3ce73",
+     "inputSha256": "1ad7fd24172e2f43b405523927ec2ee94d05cabf6261df7847176e08aaf37ba5",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/exceptions/0/text",
+       "evidenceIds": [
+        "e14"
+       ],
+       "explanation": "The agency-worker exception gives the 16-hour safety passport without the cases in which art. 3 does not require it: an apprenticeship certificate issued or recognised by navb-cnac Constructiv, at least 5 years in construction in the last 15 years, or proof of earlier construction safety training.",
+       "proposedCorrection": "Name these cases or link the record that holds them.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-c7980e7aac062f34d613907a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-6ee794f8fcc2a2ba34ab52df",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-bc4991cfb8ef381c0eb2008e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-16f45454e1bbba0147a397d8",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-19d76d8d6c7e89ed79ec3554",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9afaa515fc4c689bd0e3cc7a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-502fe3da9537254ce449a857",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-abb01d0f12b8298090ad777c",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "1ad7fd24172e2f43b405523927ec2ee94d05cabf6261df7847176e08aaf37ba5",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-ae5d6ae9-43b0-4b4f-a21e-00f7bdd2a69a",
+     "inputSha256": "c8173c85c766efadbaad435165884cb52f525e3801f856f5d90724757237ccd5",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/limitations/1",
+       "evidenceIds": [
+        "e1"
+       ],
+       "explanation": "The remark that some quotes were cut short because of wrongly decoded characters is out of date.",
+       "proposedCorrection": "Remove the remark.",
+       "rootCause": "STALE_NOTE",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-53eb6b234052217936e49e2a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-bf355b96ce2626d94c21c835",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-13520a31e0b7068cdf33235a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-f883e0991051e43ee029f500",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-35bfbb6cc2a21ad20599fa07",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-66e17f31946a1222499864b0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9cdc9dec807032cd80a633e6",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "c8173c85c766efadbaad435165884cb52f525e3801f856f5d90724757237ccd5",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-c2c33183-2a12-491e-8159-27e42899f26f",
+     "inputSha256": "8adface8f27d02124fd5af22c3735cdcee1925b45a8b00008bc8f63e904cded6",
+     "digestVersion": "2",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "CONDITIONS",
+       "severity": "MAJOR",
+       "path": "/conditions/0/text",
+       "evidenceIds": [
+        "e6",
+        "e7"
+       ],
+       "explanation": "The condition says that the contract documents may derogate only in duly justified cases where this is necessary, and with express justification. Art. 9, § 4, third paragraph switches off both paragraphs for contracts that cover the financing, the design and the execution of works; for those only the list at the start of the specifications is required. The record leaves this out, although the cited passage p-35bfbb6cc2a21ad20599fa07 states it.",
+       "proposedCorrection": "Add the third and fourth paragraphs with quotations, as in lk-ae5d6ae9-43b0-4b4f-a21e-00f7bdd2a69a.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolution": "OPEN"
+      },
+      {
+       "id": "f2",
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/limitations",
+       "evidenceIds": [
+        "e7"
+       ],
+       "explanation": "The first limitation cites the justification rule as the third and fourth paragraphs of art. 9, § 4; it is the second. The split note says the repeal of Civil Code articles on 1 September 2027 is recorded, but this record says nothing about it. The remark on cut quotes is out of date.",
+       "proposedCorrection": "Correct the paragraph numbers and remove the two remarks.",
+       "rootCause": "STALE_NOTE",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-53eb6b234052217936e49e2a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-13520a31e0b7068cdf33235a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-f883e0991051e43ee029f500",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-35bfbb6cc2a21ad20599fa07",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-f25a5845-cf0b-4211-8ad0-106ab19dd0dc",
+     "inputSha256": "56603aadee3dcd72980048750a0a4ae750e10dd45d00231cd196f5b45be1e06c",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "EVIDENCE",
+       "severity": "MINOR",
+       "path": "/evidence",
+       "evidenceIds": [
+        "e5",
+        "e14",
+        "e15",
+        "e16"
+       ],
+       "explanation": "e5 stops inside 'België' and e14 to e16 stop before a degree sign or article number, at the places where characters were lost. The cited passages support the claims.",
+       "proposedCorrection": "Extend the quotes from the undamaged royal decree; the Act's archived copy still holds lost characters.",
+       "rootCause": "EXTRACTION",
+       "resolution": "OPEN"
+      },
+      {
+       "id": "f2",
+       "code": "EXCEPTIONS",
+       "severity": "MINOR",
+       "path": "/exceptions",
+       "evidenceIds": [],
+       "explanation": "The conditions of the exemption are not complete. Art. 2, 1° also requires the installation to be an essential part of a supply contract and necessary to put the goods into service; 2° requires the undertaking supplied to be established in Belgium.",
+       "proposedCorrection": "Add both elements.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-2abb0c90b0716c1e7bff40cc",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-e2aa1f2b9222527f22a4189e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-32fb0c4d6e5f9900838228e4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2451785af2eaf4b45001c283",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1eba9e25b0d7492a5e48327f",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-def3153e633d38b2c8109f1b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-494875a935f9e4ee1752cd9a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-92e2747bcaa214842902fd28",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-023be845464bc5a72615278a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-7eba38c3e8d5524148ea23f7",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-fbb20b225562a202705bfb59",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b70c63f626fb5743a6c2a04e",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "56603aadee3dcd72980048750a0a4ae750e10dd45d00231cd196f5b45be1e06c",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-fe69c734-cfe8-414c-8b1e-836d986c038c",
+     "inputSha256": "f45f622526a1f1b45b63e28a11baacc008a24879a00652a359f1c1cf0ebd92e2",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ACTOR",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "evidenceIds": [],
+       "explanation": "The condition says 'by a Belgian employer'; art. 39, 3° speaks of temporary unemployment in Belgium.",
+       "proposedCorrection": "Follow the wording of art. 39, 3°.",
+       "rootCause": "TRANSLATION",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-dd5bfa3ae394f4a5c55fe2fc",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-ac15830d76dc2fd49eb069c9",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-cdea923da86d7c383b886656",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-982b17d48e7c0eaa396f3d53",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "f45f622526a1f1b45b63e28a11baacc008a24879a00652a359f1c1cf0ebd92e2",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    }
+   ],
+   "blocked": [],
+   "checks": [
+    {
+     "command": "python3 scripts/legal-review.py check --blind",
+     "result": "PASS",
+     "kind": "EVIDENCE",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2"
+    },
+    {
+     "command": "python3 scripts/legal-factory.py graph",
+     "result": "PASS",
+     "kind": "GRAPH",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2"
+    }
+   ],
+   "notes": "Independent final review after the quotation repair of PR #1299. This session wrote none of these records."
+  }
+ },
+ "baseCommit": "a912bbdfaa9ebf3913dcfb859dd8cbf3eacfb193",
+ "createdAt": "2026-12-23T16:59:31Z",
+ "actor": {
+  "family": "Opus"
+ }
+}

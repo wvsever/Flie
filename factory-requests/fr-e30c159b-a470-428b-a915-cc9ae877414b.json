@@ -1,0 +1,693 @@
+{
+ "schemaVersion": "1.0.0",
+ "requestId": "fr-e30c159b-a470-428b-a915-cc9ae877414b",
+ "sessionId": "claude-20261223-fr1299a",
+ "operation": "submit.result",
+ "parameters": {
+  "fence": 995,
+  "result": {
+   "schemaVersion": "1.1.0",
+   "protocolVersion": "1.1.0",
+   "policyVersion": "2.1.0",
+   "packageId": "lp-ccdbfe6631eb91202bbdf786",
+   "phase": "FINAL_REVIEW",
+   "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr1299a"
+   },
+   "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+   "startedAt": "2026-12-23T16:55:05Z",
+   "completedAt": "2026-12-23T16:59:08Z",
+   "sourceSnapshot": [
+    {
+     "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+     "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+     "sourceId": "flemish-energy-decree-2010",
+     "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+     "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+     "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b"
+    },
+    {
+     "sourceId": "flemish-notification-acts-amendment-decree-2026-02-06",
+     "sourceSha256": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985"
+    },
+    {
+     "sourceId": "flemish-notification-acts-decree-2010-07-16",
+     "sourceSha256": "4d3fe1ebea66823568c07efdf2d1af1fe3a1b996a360f6eecdd9b7e0527143b9"
+    },
+    {
+     "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+     "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+     "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+     "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    }
+   ],
+   "assigned": [
+    "lk-28fa8957-012d-4d6f-8e85-db22ca80d695",
+    "lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1",
+    "lk-2f992102-61ba-4266-8bfb-bc40efab7a5d",
+    "lk-4e91b1d8-0463-4c2a-93f9-fcd480021572",
+    "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+    "lk-6162f193-fbf0-4bc9-b007-c842efb47688",
+    "lk-64e1ed08-c35a-472c-8d89-ee43384e5269",
+    "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+    "lk-93afb03b-d702-4a86-925f-1ab497e9aa96",
+    "lk-bff6e9cc-5066-4ff8-b42b-7573220947cd",
+    "lk-c3ff1747-3904-4137-9f02-09acd500b88f",
+    "lk-d33d491d-5d84-4b7d-b8f6-a04470e36413",
+    "lk-ffd6353d-e799-4525-a826-e03746455450"
+   ],
+   "items": [
+    {
+     "propositionId": "lk-28fa8957-012d-4d6f-8e85-db22ca80d695",
+     "inputSha256": "7c6cee211bf7d46089cf68c3424e4ec8d5444312c55c2fa421db3e962998cb21",
+     "digestVersion": "2",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MAJOR",
+       "path": "/conditions/0",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+       ],
+       "explanation": "The 15-year age rule is stated for all energy premiums. Art. 23 (new art. 6.4.1/6, § 2) limits it to the premiums of arts. 6.4.1/1 and 6.4.1/5; the premiums of arts. 6.4.1/1/1, 6.4.1/1/2 and 6.4.1/5/1 have the other condition (grid connection before 2014 or a permit older than five years). The single-desk duty is likewise limited to arts. 6.4.1/1, 6.4.1/1/1, 6.4.1/5 and 6.4.1/5/1, and the rebuild exclusion to arts. 6.4.1/1, 6.4.1/1/4 and 6.4.1/5.",
+       "proposedCorrection": "Name the articles in the title, action and conditions, and extend the quotations to include them.",
+       "rootCause": "OVERGENERALISED",
+       "resolution": "OPEN"
+      },
+      {
+       "id": "f2",
+       "code": "CURRENCY",
+       "severity": "MINOR",
+       "path": "/timing",
+       "evidenceIds": [],
+       "explanation": "That this is the 2022 wording, with a changed age rule since, stands only in the limitations.",
+       "proposedCorrection": "State the version period in timing.",
+       "rootCause": "STALE_VERSION",
+       "resolution": "OPEN"
+      },
+      {
+       "id": "f3",
+       "code": "EVIDENCE",
+       "severity": "MINOR",
+       "path": "/evidence",
+       "evidenceIds": [
+        "e2"
+       ],
+       "explanation": "e2 stops inside 'Financiën'.",
+       "proposedCorrection": "Extend the quotation.",
+       "rootCause": "EXTRACTION",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-4acd3ff82dcc79a686f5f91f",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1",
+     "inputSha256": "e2b4df3748958e50b81ae66bb3a02bb1ca0d8a73af0c09e48cd937b9d8d1cb4d",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-8b96a4e8fc53106f21a3956f",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1ba85ef08a11d2f6708239f4",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "e2b4df3748958e50b81ae66bb3a02bb1ca0d8a73af0c09e48cd937b9d8d1cb4d",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-2f992102-61ba-4266-8bfb-bc40efab7a5d",
+     "inputSha256": "78ac16f87b1f94a6af15c67c207aa55b56faa84aea25da75851e6064d96935a5",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-48df904ca5306819c68352e9",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-faca9d0c88ea1099bd6b3730",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-4e2a308ddba84d3b1e4f77d3",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-afd5d0d1695cfe9152320d03",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c3d01c53412c531904c2cdf5",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "78ac16f87b1f94a6af15c67c207aa55b56faa84aea25da75851e6064d96935a5",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-4e91b1d8-0463-4c2a-93f9-fcd480021572",
+     "inputSha256": "bcc8006596232840a9381c276027a25da428e929afaca92be233ca2b9fbad765",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-395b9d2733d29577ca87dff3",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-f413d856f734ec9454a17a89",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "bcc8006596232840a9381c276027a25da428e929afaca92be233ca2b9fbad765",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+     "inputSha256": "973632056fb7172f2f094f535ab8ec7ccc0c5aee7f8584a49ff2d0e7d53abe5b",
+     "digestVersion": "2",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "TIME",
+       "severity": "MAJOR",
+       "path": "/timing",
+       "evidenceIds": [
+        "e10",
+        "e11"
+       ],
+       "explanation": "The record says that no rate is set under art. 6.4.1/1 for later applications, and its last limitation says that in the range only art. 6.4.1/1/1 and payment requests under art. 6.4.1/1/4 remain open. Art. 6.4.1/2, § 2 (p-2a6a4f4d9a382749bbaf7847, 1°) applies the premiums of art. 6.4.1/1, § 2 to applications filed from 1 March 2026 for the common parts of residential buildings, with no end date. The sister record lk-8048817a states this.",
+       "proposedCorrection": "Add this route with its quotation and correct the limitation that calls the range closed.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolution": "OPEN"
+      },
+      {
+       "id": "f2",
+       "code": "TIME",
+       "severity": "MINOR",
+       "path": "/timing",
+       "evidenceIds": [
+        "e17"
+       ],
+       "explanation": "For energy certificates of 2019 or 2020 the five-year period of art. 6.4.1/1/4 starts on 1 January 2021; this is not stated.",
+       "proposedCorrection": "Add it.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-340f1787b5a6bce02506ad24",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1ba85ef08a11d2f6708239f4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-cb907779d5159db7e3920032",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-7369de9097f82bead196f68d",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-893a202e173824c08b9cbd68",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2a6a4f4d9a382749bbaf7847",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-648b5d0470274538d4c83dad",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-813471889569088b03547deb",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-09cbbac20817ce33b3c1fb25",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2f36d55dfde4a6ae2872574a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-4392e24cce9dc9abb9732827",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-dd23119c211f2b63494b31fe",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c8c22825c5901228700013bb",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3519dac65fe6aacaac2e171b",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-6162f193-fbf0-4bc9-b007-c842efb47688",
+     "inputSha256": "30127770a835528151e09494cd483ef62ca51bb58586f73cd88e1c65930588c0",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ATOMICITY",
+       "severity": "MINOR",
+       "path": "/action",
+       "evidenceIds": [],
+       "explanation": "The application procedure (art. 3) and the validity periods (art. 5) stand in one record.",
+       "proposedCorrection": "Consider separate records.",
+       "rootCause": "COMPOUND",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-1594777903c8c2345d90a2aa",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-f413d856f734ec9454a17a89",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "30127770a835528151e09494cd483ef62ca51bb58586f73cd88e1c65930588c0",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-64e1ed08-c35a-472c-8d89-ee43384e5269",
+     "inputSha256": "34a3df622a2965237ec7e3e7fb19ed68442b50552d2a2f15c174278e44ee65c1",
+     "digestVersion": "2",
+     "disposition": "SPLIT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ATOMICITY",
+       "severity": "MAJOR",
+       "path": "/action",
+       "evidenceIds": [
+        "e1",
+        "e5",
+        "e6"
+       ],
+       "explanation": "Three separate entitlements are joined: insulation and glazing (art. 6.4.1/1), solar collectors and heat pumps (art. 6.4.1/1/1) and rooftop PV (art. 6.4.1/1/2). They have their own amounts and conditions and have since been amended separately, as the record's own last check shows, so one status cannot fit all three.",
+       "proposedCorrection": "Make one record per article.",
+       "rootCause": "COMPOUND",
+       "resolution": "OPEN"
+      },
+      {
+       "id": "f2",
+       "code": "CONDITIONS",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "evidenceIds": [
+        "e4",
+        "e6"
+       ],
+       "explanation": "For internal wall insulation, validation by a certificate holder is also possible. The PV building conditions (grid connection before 2014 or an older permit) are omitted.",
+       "proposedCorrection": "Add both.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-8737384beab149d8bd673e1c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-f2bc968ac6351988d572301e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-5aac8428acc08e5870de7092",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c0daac3fe1c0bba65b42e340",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-028db72101fd64b00df505dc",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+     "inputSha256": "9c4c008f6be21bf5f3ea9ec4c8220a5211bd9588cf9f7d9757a959656176aa31",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-ca73309b2420e30882c78401",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1ba85ef08a11d2f6708239f4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-893a202e173824c08b9cbd68",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2a6a4f4d9a382749bbaf7847",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "9c4c008f6be21bf5f3ea9ec4c8220a5211bd9588cf9f7d9757a959656176aa31",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-93afb03b-d702-4a86-925f-1ab497e9aa96",
+     "inputSha256": "85a0ebc6bcb0aed1bd581515a2f933ddb198c6ab640e11bc7b5ed17540b522f3",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-832f8972fd17603d4384827f",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b3a030b9950e11441a623c65",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "85a0ebc6bcb0aed1bd581515a2f933ddb198c6ab640e11bc7b5ed17540b522f3",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-bff6e9cc-5066-4ff8-b42b-7573220947cd",
+     "inputSha256": "1d53498b18b330df57a1e7411b847e6994e98c726ce77fbd43956d25ad36fcdd",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/action",
+       "evidenceIds": [],
+       "explanation": "The premiums are only called 'listed' or 'enumerated'; the articles are not named. The ten-year bar concerns arts. 6.4.1/1/1 and 6.4.1/5/1.",
+       "proposedCorrection": "Name the articles.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-ca73309b2420e30882c78401",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1ba85ef08a11d2f6708239f4",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "1d53498b18b330df57a1e7411b847e6994e98c726ce77fbd43956d25ad36fcdd",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-c3ff1747-3904-4137-9f02-09acd500b88f",
+     "inputSha256": "28324eb93f025a681bdcbaeef11bdd5d5253688397a574a1071db85cbae2858c",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/action",
+       "evidenceIds": [],
+       "explanation": "The premiums are only called 'listed' or 'enumerated'; the articles are not named. The rule concerns payment of the premiums of arts. 6.4.1/1, 6.4.1/1/1, 6.4.1/5 and 6.4.1/5/1.",
+       "proposedCorrection": "Name the articles.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-340f1787b5a6bce02506ad24",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1ba85ef08a11d2f6708239f4",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "28324eb93f025a681bdcbaeef11bdd5d5253688397a574a1071db85cbae2858c",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-d33d491d-5d84-4b7d-b8f6-a04470e36413",
+     "inputSha256": "2f9d571fac73d83de6c8ba47b48a3dfa72e4179a3b09bb09d794a8a112230071",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "TIME",
+       "severity": "MINOR",
+       "path": "/timing",
+       "evidenceIds": [],
+       "explanation": "The text says that no rate is set for later applications under art. 6.4.1/1; art. 6.4.1/2, § 2 applies art. 6.4.1/1, § 2 premiums to applications for common parts from 1 March 2026.",
+       "proposedCorrection": "Add this route.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-e750025e269678049f07e8e4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1ba85ef08a11d2f6708239f4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-648b5d0470274538d4c83dad",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-813471889569088b03547deb",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-4392e24cce9dc9abb9732827",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c8c22825c5901228700013bb",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-340f1787b5a6bce02506ad24",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "2f9d571fac73d83de6c8ba47b48a3dfa72e4179a3b09bb09d794a8a112230071",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+     "propositionId": "lk-ffd6353d-e799-4525-a826-e03746455450",
+     "inputSha256": "85beba2cebb37ae7fb289de671c5d0bb0bce309690082b20658b56274cc5f042",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-db54228601a030646c1d5822",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1ba85ef08a11d2f6708239f4",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [],
+     "attestation": {
+      "propositionSha256": "85beba2cebb37ae7fb289de671c5d0bb0bce309690082b20658b56274cc5f042",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    }
+   ],
+   "blocked": [],
+   "checks": [
+    {
+     "command": "python3 scripts/legal-review.py check --blind",
+     "result": "PASS",
+     "kind": "EVIDENCE",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2"
+    },
+    {
+     "command": "python3 scripts/legal-factory.py graph",
+     "result": "PASS",
+     "kind": "GRAPH",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2"
+    }
+   ],
+   "notes": "Independent final review after the quotation repair of PR #1299. This session wrote none of these records."
+  }
+ },
+ "baseCommit": "a912bbdfaa9ebf3913dcfb859dd8cbf3eacfb193",
+ "createdAt": "2026-12-23T16:59:31Z",
+ "actor": {
+  "family": "Opus"
+ }
+}
