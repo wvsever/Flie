@@ -1,0 +1,933 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-407f0e34-d8d6-45fb-9e70-71094ff2df3a",
+  "sessionId": "claude-20261223-lr7c-rec",
+  "operation": "submit.reconciliation",
+  "parameters": {
+    "packageId": "lp-8e970b306ebdc81802cc6025",
+    "fence": 1100,
+    "records": [
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-0d3a7fbd283e7167b2b4791141330e1cba9858071fbda5a5747784c39a61061b",
+              "assessmentSha256": "0d3a7fbd283e7167b2b4791141330e1cba9858071fbda5a5747784c39a61061b",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json"
+            },
+            {
+              "assessmentId": "qa-15b08d387daa7017d1b6aa87e612effe82ddc9857a0624b35d731ae4adbcc6c5",
+              "assessmentSha256": "15b08d387daa7017d1b6aa87e612effe82ddc9857a0624b35d731ae4adbcc6c5",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json"
+            },
+            {
+              "assessmentId": "qa-8666a43aea44ee81886088473ec541e3c4054e043f77bfd9cee89466d6c7d3b3",
+              "assessmentSha256": "8666a43aea44ee81886088473ec541e3c4054e043f77bfd9cee89466d6c7d3b3",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-8d217216d4cb2447c96da10a-INITIAL_REVIEW-chatgpt-20261220-1724-lr7c-8e26e.json"
+            },
+            {
+              "assessmentId": "qa-c32b185cbee96f2c8d94f4bfb2089f13c636d3ce589b68aa9dae135853e1a695",
+              "assessmentSha256": "c32b185cbee96f2c8d94f4bfb2089f13c636d3ce589b68aa9dae135853e1a695",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "ed8e25b885b9d2cbe118acbc5aba6a327399617fc25bab8c8872011d9998a746",
+          "propositionId": "lk-17915250-6cd2-41f4-b088-a46d43abdce1",
+          "results": [
+            {
+              "completedAt": "2026-12-17T15:45:00Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "78a615cfedd7d760b432b680dd2c148036cd8e1aca68746a9325a5b6e067e98b",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+              "resultSha256": "3284e84a1fdc7ac4f94805e8392db91fc738d5df1e169f605a2f4d0275f7c342",
+              "reviewerSession": "gpt62-20261217-vlarebo-a9"
+            },
+            {
+              "completedAt": "2026-12-20T20:33:09Z",
+              "disposition": "CORRECT",
+              "itemSha256": "77d0d5d46610dd13c83e23d39b32eec8a9a18b494c926e05a2de90e50b2b0b4a",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-8d217216d4cb2447c96da10a-INITIAL_REVIEW-chatgpt-20261220-1724-lr7c-8e26e.json",
+              "resultSha256": "416e0c544a58ffd8a91536bafa0d28053ee9bbd37bb87c7e07cf8c3285d4d234",
+              "reviewerSession": "chatgpt-20261220-1724-lr7c-8e26e"
+            },
+            {
+              "completedAt": "2026-12-21T07:58:47.604Z",
+              "disposition": "SPLIT",
+              "itemSha256": "76ca83e4fed7f960c12a291da3ff5e5ed1cb8a6d4db5d25f66e01a16acd1fbd9",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+              "resultSha256": "5c44e0fed104e137d08daa466b22ca11ac37bb2503fc04e81f0ce5d4a0830b7e",
+              "reviewerSession": "chatgpt-lr7c-bulk-20261220-1723"
+            },
+            {
+              "completedAt": "2026-12-15T09:42:13Z",
+              "disposition": "CORRECT",
+              "itemSha256": "a869642893e28643c14fae0e7ebada512483f24c3865767c04b6d276cfb8d3f5",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+              "resultSha256": "ad3f60ce603d0e0e4176354c0a67a09a1c62ffbceb17f5014ce87236d4a0852b",
+              "reviewerSession": "chatgpt-lr7c04-20261214"
+            }
+          ],
+          "sourceDigests": {
+            "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+          }
+        },
+        "packageId": "lp-8e970b306ebdc81802cc6025",
+        "fence": 1100,
+        "reviewerSession": "claude-20261223-lr7c-rec",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "ACTOR",
+          "SCOPE",
+          "MATERIALITY",
+          "REMEDIATION_STRATEGY"
+        ],
+        "scope": "VLAREBO, article 147: who may take over the duties before a transfer of risk land and who may provide the financial security in the accelerated procedure. Articles 102 to 115 of the Soil Decree, article 148 of VLAREBO and the amendment history are not assessed.",
+        "conclusion": "All four reviews accept the three routes in the record, and the text confirms them: the acquirer or a third party with a notice of mutual consent, or a person with a valid title who notifies OVAM and attaches a copy. The difference concerns the second paragraph. It lets the transferor or a third party provide the financial security of the accelerated procedure, and requires the acquirer together with that transferor or third party to notify their mutual consent. The record files this as an exception and does not name who must notify. The text shows a separate permission, not an exception. The two CORRECT results name the parties or separate the rule, SPLIT makes it a record of its own, and INCOMPLETE rates the gap as minor but leaves the underlying transfer duties open. The labels differ in remedy and weight, not in the reading of article 147. This explains the recorded disagreement only. All material findings, the REJECTED status and the retrieval restriction stay as they are; no finding is closed and nothing is approved, promoted or attested as to time.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json": "INCOMPLETE with a minor finding. It confirms the three routes and asks for the transfer duties and exemptions of the Soil Decree, which this article only refers to.",
+          "docs/legal-knowledge/review/results/lp-8d217216d4cb2447c96da10a-INITIAL_REVIEW-chatgpt-20261220-1724-lr7c-8e26e.json": "CORRECT for the missing parties to the notice on financial security. The last sentence of article 147 names the acquirer and the transferor or third party.",
+          "docs/legal-knowledge/review/results/lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json": "SPLIT because the financial security is an independent permission with other actors. The structure of the article supports that.",
+          "docs/legal-knowledge/review/results/lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json": "CORRECT for the generic consent wording and the mixing of the security rule with the three routes. Both are confirmed; its remarks on article 148 and on the Soil Decree were not tested here."
+        },
+        "evidence": [
+          {
+            "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+            "passageSha256": "abc74887534d5c5d1d81fa4bf1d02f4e15a7964f08cfbdb93e1804fd455769db",
+            "provision": "VLAREBO, article 147",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "versionId": "1356525"
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-103564212afa094152a3b347c7a5e3b4e6541220940a1d5857860c0d68c7b972",
+              "assessmentSha256": "103564212afa094152a3b347c7a5e3b4e6541220940a1d5857860c0d68c7b972",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json"
+            },
+            {
+              "assessmentId": "qa-bbf0a26fd70cf46e5e1c6f349cebf0e90958e19782672be23a9c3ecbabf27147",
+              "assessmentSha256": "bbf0a26fd70cf46e5e1c6f349cebf0e90958e19782672be23a9c3ecbabf27147",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json"
+            },
+            {
+              "assessmentId": "qa-d61df5af3283645986aced37910060c28b84fc2d7fc70931f9fbb0d8a7ca6f7f",
+              "assessmentSha256": "d61df5af3283645986aced37910060c28b84fc2d7fc70931f9fbb0d8a7ca6f7f",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "ca5766b3296e6fc440a1c430f8a8e396b3fe85db01b075b204d5b4a40c20396b",
+          "propositionId": "lk-2b49305b-14a3-4b88-ac5b-1e5522c30475",
+          "results": [
+            {
+              "completedAt": "2026-12-19T12:33:23Z",
+              "disposition": "REJECT",
+              "itemSha256": "e3118ccdfe9349ac4a6cea8903da2982764b43af77cf897cb237e3fd14f5ba59",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json",
+              "resultSha256": "349b6b3c738d4ea58961fb253d5fe8cd8b33dbd997a04044e2454e6c382952de",
+              "reviewerSession": "gpt62-20261218-lr7c-reach-sds"
+            },
+            {
+              "completedAt": "2026-12-16T06:55:31Z",
+              "disposition": "CORRECT",
+              "itemSha256": "f6476e583ef6d09e82b538ea131bea7adb65d67a0feb3d664e325bbfca4608a6",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json",
+              "resultSha256": "3154f4fa215974c52aec63f512d3aa8cd332e70d82506e6f5601bcb90a975238",
+              "reviewerSession": "chatgpt-lr7-p3-unknown-20261216-a"
+            },
+            {
+              "completedAt": "2026-12-17T16:43:31.390Z",
+              "disposition": "REJECT",
+              "itemSha256": "dbb80266b511e0b8867dd07e5ede0cd41866df6f5c67e0f3e050a1df55a1f96b",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json",
+              "resultSha256": "beb461771427687dde525567412461a6096341970e80ce534130212931ebc987",
+              "reviewerSession": "chatgpt-20261217-reach-a2"
+            }
+          ],
+          "sourceDigests": {
+            "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+          }
+        },
+        "packageId": "lp-8e970b306ebdc81802cc6025",
+        "fence": 1100,
+        "reviewerSession": "claude-20261223-lr7c-rec",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "TEMPORAL_APPLICABILITY",
+          "MATERIALITY",
+          "REMEDIATION_STRATEGY"
+        ],
+        "scope": "REACH Annex XVII, entry 70, in the consolidation of 22 June 2026: the derogation in point 6(a) for silicone-polymer residues in mixtures for adhesion, sealing, gluing and casting. The amending regulation and later changes are not assessed.",
+        "conclusion": "The reviews do not disagree on the limit of 1 per cent for each substance or on the listed uses, and the text confirms both. The CORRECT result finds that the record does not say what it derogates from. That is confirmed: point 1(c) bars placing mixtures on the market at 0.1 per cent or more of the respective substance after 6 June 2026, and point 6(a) lifts only that rule. One REJECT result says that the 1 per cent limit is missing from action and conditions; the record holds it in its quantities, so this is a point about where it is placed. The other REJECT result records no material finding and keeps the earlier rejection because the rule addresses whoever places the mixture on the market. The labels follow from how much weight each review gives to the missing main rule and to relevance. This explains the recorded disagreement only. All material findings, the REJECTED status and the retrieval restriction stay as they are; no finding is closed and nothing is approved, promoted or attested as to time.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json": "REJECT without a material finding. Its scope note, that applying a sealant is not the same as placing it on the market, fits the wording of point 6.",
+          "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json": "CORRECT for the missing main restriction and its date. Entry 70, point 1, confirms the date of 6 June 2026 and the limit per substance.",
+          "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json": "REJECT because the limit is not in the action or conditions. The limit is correct and stands in the quantities of the record, so the finding concerns its place."
+        },
+        "evidence": [
+          {
+            "passageId": "p-f27dd164c2fa87bfd0bcd634",
+            "passageSha256": "d545fe21fe0f637c36ea3c0343afde087c9dcf5e5ea60728d4039949541391ec",
+            "provision": "REACH Annex XVII, entry 70, points 1 to 4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "versionId": ""
+          },
+          {
+            "passageId": "p-b4224420f6ce9f66bd090de3",
+            "passageSha256": "4008a91ae79471193caa6ca27f690d778c0fbe79f30ccad79227db4773bd0968",
+            "provision": "REACH Annex XVII, entry 70, points 4 to 7",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "versionId": ""
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-3b5c0d792024223451c314fc223e3816df2f77a38b205b0d329cb3d490e89817",
+              "assessmentSha256": "3b5c0d792024223451c314fc223e3816df2f77a38b205b0d329cb3d490e89817",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json"
+            },
+            {
+              "assessmentId": "qa-57f9b0af5728d92ae4602393f9a605afc6118e9389aaa4237bdaa389952a0957",
+              "assessmentSha256": "57f9b0af5728d92ae4602393f9a605afc6118e9389aaa4237bdaa389952a0957",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json"
+            },
+            {
+              "assessmentId": "qa-6153d3e24ac075400c43eb25f01f1101111759da7a802107c2a1b055d4d224a3",
+              "assessmentSha256": "6153d3e24ac075400c43eb25f01f1101111759da7a802107c2a1b055d4d224a3",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "c6c4d7af7e82432b5dfcc96df585e8d51b437ea8cf9dc516fe77566bfcd1ab92",
+          "propositionId": "lk-5d35064e-2b47-4a05-acf5-fdb41a622858",
+          "results": [
+            {
+              "completedAt": "2026-12-19T12:33:23Z",
+              "disposition": "REJECT",
+              "itemSha256": "bbdd2b187142e556393f717e4d41cecebabb900c0b14325c9034ce8846015570",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json",
+              "resultSha256": "349b6b3c738d4ea58961fb253d5fe8cd8b33dbd997a04044e2454e6c382952de",
+              "reviewerSession": "gpt62-20261218-lr7c-reach-sds"
+            },
+            {
+              "completedAt": "2026-12-16T06:55:31Z",
+              "disposition": "CORRECT",
+              "itemSha256": "174e341216ec5d94d202f9c5586059657d6cdc14bc209a83a907eb4795443539",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json",
+              "resultSha256": "3154f4fa215974c52aec63f512d3aa8cd332e70d82506e6f5601bcb90a975238",
+              "reviewerSession": "chatgpt-lr7-p3-unknown-20261216-a"
+            },
+            {
+              "completedAt": "2026-12-17T16:43:31.390Z",
+              "disposition": "REJECT",
+              "itemSha256": "00254e3f01b4f5f0f5eaa8e84dbc080a2a1fcbfb03021cae386f7f6b1dfcf413",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json",
+              "resultSha256": "beb461771427687dde525567412461a6096341970e80ce534130212931ebc987",
+              "reviewerSession": "chatgpt-20261217-reach-a2"
+            }
+          ],
+          "sourceDigests": {
+            "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+          }
+        },
+        "packageId": "lp-8e970b306ebdc81802cc6025",
+        "fence": 1100,
+        "reviewerSession": "claude-20261223-lr7c-rec",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "UNRESOLVED",
+        "differenceDimensions": [
+          "EVIDENCE_AVAILABILITY",
+          "TEMPORAL_APPLICABILITY",
+          "REMEDIATION_STRATEGY"
+        ],
+        "scope": "REACH Annex XVII, entry 78, point 5(c), in the consolidation of 22 June 2026: synthetic polymer microparticles permanently incorporated in a solid matrix. Regulation (EU) 2026/1168 is not in the source archive and is not assessed.",
+        "conclusion": "The reviews agree that the record gives the archived wording of point 5(c) correctly, and the text confirms it. It also confirms that point 8 still requires suppliers of products under point 5 to give instructions for use and disposal from 17 October 2025. The difference rests on one source: the CORRECT result cites Regulation (EU) 2026/1168, which it says adds a minimum end use of one year from 22 June 2028, while the two REJECT results record no material finding and only say that later amendments were not verified. The archive does not hold that regulation, so the reported future change cannot be confirmed or excluded here and the difference stays unresolved. This explains the recorded disagreement only. All material findings, the REJECTED status and the retrieval restriction stay as they are; no finding is closed and nothing is approved, promoted or attested as to time.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json": "REJECT without a material finding. It notes that the intended end use and the permanent incorporation must be established, as point 5(c) requires.",
+          "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json": "CORRECT because a future version from 22 June 2028 is missing. The claim rests on a regulation outside the archive and was not verified here.",
+          "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json": "REJECT with only a minor currency finding. It confirms neither the wording of a later amendment nor its absence."
+        },
+        "evidence": [
+          {
+            "passageId": "p-123c1935d833eee4dae1289c",
+            "passageSha256": "2d31501981840ce3b7d170f03a8ed107b4935dbef4d425a6f68eae99fd129d38",
+            "provision": "REACH Annex XVII, entry 78, points 2 to 5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "versionId": ""
+          },
+          {
+            "passageId": "p-e33c728e8a70ef1a66119cc8",
+            "passageSha256": "d232efb4fa7646c0c8d81bac3a2d92831191122acaff9c14fe5b86973901fa2d",
+            "provision": "REACH Annex XVII, entry 78, points 5(c) to 10",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "versionId": ""
+          }
+        ],
+        "blockers": [
+          "Commission Regulation (EU) 2026/1168 is not in the source archive. It must be archived and read before the reported change of entry 78, point 5(c), from 22 June 2028 can be confirmed."
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-457a1f07ad3d74a58426490f062671ed0b5fd3bf98bd1ceb015501b1de950297",
+              "assessmentSha256": "457a1f07ad3d74a58426490f062671ed0b5fd3bf98bd1ceb015501b1de950297",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json"
+            },
+            {
+              "assessmentId": "qa-9ac20cff1fb7a9a5a4bddd2f2d6ef8fb29ab8cc54ac91c6b5a192c8496df998c",
+              "assessmentSha256": "9ac20cff1fb7a9a5a4bddd2f2d6ef8fb29ab8cc54ac91c6b5a192c8496df998c",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json"
+            },
+            {
+              "assessmentId": "qa-dfda6fc3833b395eeb990fcaba1c625887cb1d9ed5471bfa79c0a205880ccb3f",
+              "assessmentSha256": "dfda6fc3833b395eeb990fcaba1c625887cb1d9ed5471bfa79c0a205880ccb3f",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-c45e6a1295243086116e8d02-INITIAL_REVIEW-chatgpt-20261220-1731-8c4f.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "969f05ea1866decd9d80beb9dd651cabc6be08ce02173b4a5d802e9fb8dffe0d",
+          "propositionId": "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+          "results": [
+            {
+              "completedAt": "2026-12-21T08:02:48Z",
+              "disposition": "CORRECT",
+              "itemSha256": "c9f9253ea15f615d10d78cb4657300570e36bc901e091903b6ebee95b88de818",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json",
+              "resultSha256": "cc6335a089176ede46c1e93b7734b173076d1e3911fd6b91ae43b239e8818630",
+              "reviewerSession": "gpt62-lr7c-20261220-1723"
+            },
+            {
+              "completedAt": "2026-12-20T20:52:22Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "8f8413c7cbf5b33bf65d7de6b37ac925d3d87e8784cfa83d9d6fced6340b4d5d",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-c45e6a1295243086116e8d02-INITIAL_REVIEW-chatgpt-20261220-1731-8c4f.json",
+              "resultSha256": "2cd2ed675adc66a70f8adeaba822040e49029e4043916ce2a3693e8461909802",
+              "reviewerSession": "chatgpt-20261220-1731-8c4f"
+            },
+            {
+              "completedAt": "2026-12-17T16:33:25Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "775057177792c4c0c5dc62fa7091b4f8baea9341ba336e76eb32835c2c3ae5be",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json",
+              "resultSha256": "206935a97c6d3374a0dfdc534e30cf69d0d07bb10a7395e6506ecd0981214b4e",
+              "reviewerSession": "gpt-lr7-energy-13-20261217"
+            }
+          ],
+          "sourceDigests": {
+            "brussels-air-climate-energy-code-2013": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+          }
+        },
+        "packageId": "lp-8e970b306ebdc81802cc6025",
+        "fence": 1100,
+        "reviewerSession": "claude-20261223-lr7c-rec",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "SCOPE",
+          "EVIDENCE_AVAILABILITY",
+          "REMEDIATION_STRATEGY"
+        ],
+        "scope": "Brussels Air, Climate and Energy Code, article 2.5.7, in the archived consolidation: which enterprises must have an energy audit and which are exempt. Annex 2.3, the auditor rules, the French text and the Brussels transposition of the recast EU directive are not assessed.",
+        "conclusion": "All three reviews accept the thresholds and the four-year rhythm. The text confirms the omissions that the CORRECT result lists: a large enterprise is any entity with an economic activity in the sense of European law, whatever its legal form; the audit must be independent, cost-effective, by recognised auditors and meet the minimum criteria of annex 2.3; and the first exemption needs a system certified by an independent body under publicly available European or international standards that itself provides for such an audit. The two INCOMPLETE results start from the same exemption but give more weight to later changes that the archived consolidation cannot show. The labels therefore differ in whether the known omissions are repaired now or the record waits for the later rules. This explains the recorded disagreement only. All material findings, the REJECTED status and the retrieval restriction stay as they are; no finding is closed and nothing is approved, promoted or attested as to time.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json": "CORRECT with the fullest list: entity definition, audit quality, exemption and the 2018 amendment. The text and its amendment note, in force on 1 November 2018, confirm these.",
+          "docs/legal-knowledge/review/results/lp-c45e6a1295243086116e8d02-INITIAL_REVIEW-chatgpt-20261220-1731-8c4f.json": "INCOMPLETE for the full exemption criteria and the unverified present scope. Article 2.5.7, paragraph 2 confirms independent certification, public standards and an audit that meets annex 2.3.",
+          "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json": "INCOMPLETE because a consolidation updated to March 2025 does not prove the thresholds and exemptions that apply now. That limit is real; the later rules were not read here."
+        },
+        "evidence": [
+          {
+            "passageId": "p-18c42f0ca0528422d5005130",
+            "passageSha256": "e68f8c7eb2464d2295e3cb3738755b1f6bd237283020ed145914d015b5adf6f3",
+            "provision": "Brussels Air, Climate and Energy Code, article 2.5.7",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "versionId": ""
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-9c71a8687ea77a0f3c68a71952c09a64ef2fc675590fabdf5a8a4e2424bb89b6",
+              "assessmentSha256": "9c71a8687ea77a0f3c68a71952c09a64ef2fc675590fabdf5a8a4e2424bb89b6",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json"
+            },
+            {
+              "assessmentId": "qa-9f262b14b6b1b9a15d5cb2b5841592145ab9d972e52dd6ba63af808dc63c1641",
+              "assessmentSha256": "9f262b14b6b1b9a15d5cb2b5841592145ab9d972e52dd6ba63af808dc63c1641",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json"
+            },
+            {
+              "assessmentId": "qa-bbeb59910ba23e2830dff4fdcb24d4bf93508cff2776294288b4d16dd7753b81",
+              "assessmentSha256": "bbeb59910ba23e2830dff4fdcb24d4bf93508cff2776294288b4d16dd7753b81",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "737d08556f8222b968b9790c20665d54c57597d38c00cb50e6f921003aebf785",
+          "propositionId": "lk-aa7b0e32-5622-4c61-a901-a426bfdec103",
+          "results": [
+            {
+              "completedAt": "2026-12-19T12:33:23Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "e2baa3eda44c8f26c107d1f4e8834d1a972b8f49a87283a879f9847846abc997",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json",
+              "resultSha256": "349b6b3c738d4ea58961fb253d5fe8cd8b33dbd997a04044e2454e6c382952de",
+              "reviewerSession": "gpt62-20261218-lr7c-reach-sds"
+            },
+            {
+              "completedAt": "2026-12-16T06:55:31Z",
+              "disposition": "CORRECT",
+              "itemSha256": "6a150d597faac9ede6a362b5f8283fe6f1eb8d30a636af42d97c810ee73af1cc",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json",
+              "resultSha256": "3154f4fa215974c52aec63f512d3aa8cd332e70d82506e6f5601bcb90a975238",
+              "reviewerSession": "chatgpt-lr7-p3-unknown-20261216-a"
+            },
+            {
+              "completedAt": "2026-12-17T16:43:31.390Z",
+              "disposition": "REJECT",
+              "itemSha256": "a2312f65e16ed7cf403307666a99b64d8fb1c60eea7cae168c84d32211f5908f",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json",
+              "resultSha256": "beb461771427687dde525567412461a6096341970e80ce534130212931ebc987",
+              "reviewerSession": "chatgpt-20261217-reach-a2"
+            }
+          ],
+          "sourceDigests": {
+            "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+          }
+        },
+        "packageId": "lp-8e970b306ebdc81802cc6025",
+        "fence": 1100,
+        "reviewerSession": "claude-20261223-lr7c-rec",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "SCOPE",
+          "MATERIALITY",
+          "REMEDIATION_STRATEGY"
+        ],
+        "scope": "REACH Annex XVII, Appendix 7, points 3 and 4, in the consolidation of 22 June 2026: labelling of unpackaged articles that contain asbestos. Entry 6 on whether such articles may be supplied at all, and Belgian asbestos rules, are not assessed.",
+        "conclusion": "All three reviews find the same omission, and point 4 confirms it: where a label, a tag or direct printing cannot reasonably be used, for example because of small size, unsuitable nature or technical difficulty, a notice with the particulars of point 3.1 may be used instead. The record names this alternative only in its limitations. Point 3.3 has a separate rule for articles taken out of plastic packaging. CORRECT would add the alternative, INCOMPLETE keeps the record open for it, and REJECT keeps the earlier rejection for the same reason. All three also say that labelling does not make the supply of asbestos lawful, which matches the caution in the actor field. The labels differ in remedy only. This explains the recorded disagreement only. All material findings, the REJECTED status and the retrieval restriction stay as they are; no finding is closed and nothing is approved, promoted or attested as to time.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json": "INCOMPLETE because the alternatives leave out the notice and its content. Point 4 refers to the particulars of point 3.1.",
+          "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json": "CORRECT for the missing notice, with the rule for packaged units kept apart. Points 3.3 and 4 confirm this.",
+          "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json": "REJECT because only three marking routes are listed. Point 4 indeed gives the notice as a fourth, conditional route."
+        },
+        "evidence": [
+          {
+            "passageId": "p-6d2ed8c1b0b2e833933b0abf",
+            "passageSha256": "42788fbfe599dbdb893f4c27ad58dd356baf42a9d1fffde3c3bbd282074ca117",
+            "provision": "REACH Annex XVII, Appendix 7, points 3 to 5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "versionId": ""
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-644b5d4e6ca93c63bdafa4e7234233161b7d6bd8e6535bfefcd61c0ddb359780",
+              "assessmentSha256": "644b5d4e6ca93c63bdafa4e7234233161b7d6bd8e6535bfefcd61c0ddb359780",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-4f57acc22ff751f29e237bd8-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json"
+            },
+            {
+              "assessmentId": "qa-9eee261f241313f9baa7e86b9450da01942003744b9c1097b743b04f0c25d895",
+              "assessmentSha256": "9eee261f241313f9baa7e86b9450da01942003744b9c1097b743b04f0c25d895",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-c05989348044ea5c698264b5-INITIAL_REVIEW-chatgpt-20261221-lr7c-9f4d2a.json"
+            },
+            {
+              "assessmentId": "qa-d777875ac37104eb6ee40a076d9a564ab7a11977b9607d0af8db4a92e27949bc",
+              "assessmentSha256": "d777875ac37104eb6ee40a076d9a564ab7a11977b9607d0af8db4a92e27949bc",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-282ada90c6222a1a268e6c65-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad": "569ad8077fa3a6cd58ef37200620e67bf5bd4e71756c8b13f2953fe87ed1872c"
+          },
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "e4f987d30afaacd0db6545cb251ea6d16f08e9b67f0a9ece641a8dc143117412",
+          "propositionId": "lk-caf31c2d-6a7b-4016-8ec8-32297bebc4b7",
+          "results": [
+            {
+              "completedAt": "2026-12-19T12:27:06Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "785d24b244a37fc220751b6c7ab7c2b001a837da8704647c2edc12e1ebff7b13",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-282ada90c6222a1a268e6c65-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+              "resultSha256": "1fbba2cb4d46ed2b138ef6dd051c9c73c0c6cce30cb5759c420487671b11a36e",
+              "reviewerSession": "chatgpt-lr7c-environment-20261217-2319"
+            },
+            {
+              "completedAt": "2026-12-17T16:50:20Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "6f20cb1c944f33c16a65e1ea3d0f3f648b55a7e9dad98858fab8880949099f63",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-4f57acc22ff751f29e237bd8-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json",
+              "resultSha256": "a94c4d018ed724ffbdcfd6463432add97ef71ab5eaa4cef06d77f705f4dfe26e",
+              "reviewerSession": "chatgpt-lr7-vlarem-agent6-20261217"
+            },
+            {
+              "completedAt": "2026-12-21T17:00:00Z",
+              "disposition": "MERGE",
+              "itemSha256": "67c23b8eebf84e572c54ea8ab38d6bb9016d401a1221570c70310053c3faaa77",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-c05989348044ea5c698264b5-INITIAL_REVIEW-chatgpt-20261221-lr7c-9f4d2a.json",
+              "resultSha256": "8c34e2aac8cc533e9133b332aa0d350157b6b647595b65fa8cc964f2e6088995",
+              "reviewerSession": "chatgpt-20261221-lr7c-9f4d2a"
+            }
+          ],
+          "sourceDigests": {
+            "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+          }
+        },
+        "packageId": "lp-8e970b306ebdc81802cc6025",
+        "fence": 1100,
+        "reviewerSession": "claude-20261223-lr7c-rec",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "SCOPE",
+          "EVIDENCE_AVAILABILITY",
+          "REMEDIATION_STRATEGY"
+        ],
+        "scope": "VLAREM II, article 6.11.1, in the wording from 5 September 2016: the prohibition of open burning and its nine exceptions. The later amendment chain, waste legislation and the validity of the other record on this article are not assessed.",
+        "conclusion": "All three reviews accept the prohibition. The two INCOMPLETE results find the exceptions incomplete, and the text confirms it: management fires need written municipal consent, an approved plan or a permit; an outdoor heater may also burn solid fossil fuel; animal waste needs the written consent of the supervisor; items 8 and 9 exclude waste; and item 4 on plant health does not depend on removal being impossible. The MERGE result compares this record with lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad, which cites the same passage and holds more of the nine cases. Both observations are compatible: the record is incomplete, and another record states the same rule more fully. The labels differ in whether the gap is repaired here or by relying on the fuller record. The statement that no exception covers construction waste is a conclusion from the list and is not written in the article. This explains the recorded disagreement only. All material findings, the REJECTED status and the retrieval restriction stay as they are; no finding is closed and nothing is approved, promoted or attested as to time.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-282ada90c6222a1a268e6c65-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json": "INCOMPLETE with the most detailed list of missing conditions. Each of them appears in the article, and it is right that the remark on construction waste is an interpretation.",
+          "docs/legal-knowledge/review/results/lp-4f57acc22ff751f29e237bd8-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json": "INCOMPLETE for heater fuels, written consents and waste exclusions. Items 1 and 6 to 9 confirm these; its doubt about present legal force stays open.",
+          "docs/legal-knowledge/review/results/lp-c05989348044ea5c698264b5-INITIAL_REVIEW-chatgpt-20261221-lr7c-9f4d2a.json": "MERGE because the other record covers the same article more fully. It cites the same passage and quotes more of the exceptions; whether it is valid was not tested here."
+        },
+        "evidence": [
+          {
+            "passageId": "p-5c55f993247e4c3872de6dee",
+            "passageSha256": "b45ac47d7926bcb47959b46f82a904748b068292c669e70fc0b7dfdb1ce9ecae",
+            "provision": "VLAREM II, article 6.11.1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "versionId": ""
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-9583e3e76259a873d8c30d50f18e8c79332317c89fcd5c92e8a22c619987a07e",
+              "assessmentSha256": "9583e3e76259a873d8c30d50f18e8c79332317c89fcd5c92e8a22c619987a07e",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-c45e6a1295243086116e8d02-INITIAL_REVIEW-chatgpt-20261220-1731-8c4f.json"
+            },
+            {
+              "assessmentId": "qa-95fde5b61498502428ba19c02c6b6b59d64e06a26f3b9bdf15e524705323b050",
+              "assessmentSha256": "95fde5b61498502428ba19c02c6b6b59d64e06a26f3b9bdf15e524705323b050",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json"
+            },
+            {
+              "assessmentId": "qa-e8d8446dc2a4e7f0e00a02fc085bc57dd24717302024a64d074739eaa36ea9a8",
+              "assessmentSha256": "e8d8446dc2a4e7f0e00a02fc085bc57dd24717302024a64d074739eaa36ea9a8",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "1bef6519cfb29e3e8abd97ff1986efde1b1cee9bc90445897e36a6278ea34d59",
+          "propositionId": "lk-d5db7dd0-bca5-4dee-ba8f-707ea9123bae",
+          "results": [
+            {
+              "completedAt": "2026-12-21T08:02:48Z",
+              "disposition": "CORRECT",
+              "itemSha256": "4ae6159cb4ef79bd4acf3b8854a3014d407e2384355a0df42ac2ea543923a973",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json",
+              "resultSha256": "cc6335a089176ede46c1e93b7734b173076d1e3911fd6b91ae43b239e8818630",
+              "reviewerSession": "gpt62-lr7c-20261220-1723"
+            },
+            {
+              "completedAt": "2026-12-20T20:52:22Z",
+              "disposition": "CORRECT",
+              "itemSha256": "ad69a03494362fda62dae4913a643656dcce181206fee9195e5c7e050f9d6dd4",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-c45e6a1295243086116e8d02-INITIAL_REVIEW-chatgpt-20261220-1731-8c4f.json",
+              "resultSha256": "2cd2ed675adc66a70f8adeaba822040e49029e4043916ce2a3693e8461909802",
+              "reviewerSession": "chatgpt-20261220-1731-8c4f"
+            },
+            {
+              "completedAt": "2026-12-17T16:33:25Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "431e8571e85a29e78c3341d39a9ecfd37a36d0d0a3952119cfccf1bd13642bf3",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json",
+              "resultSha256": "206935a97c6d3374a0dfdc534e30cf69d0d07bb10a7395e6506ecd0981214b4e",
+              "reviewerSession": "gpt-lr7-energy-13-20261217"
+            }
+          ],
+          "sourceDigests": {
+            "brussels-air-climate-energy-code-2013": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+          }
+        },
+        "packageId": "lp-8e970b306ebdc81802cc6025",
+        "fence": 1100,
+        "reviewerSession": "claude-20261223-lr7c-rec",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "SCOPE",
+          "EVIDENCE_AVAILABILITY",
+          "REMEDIATION_STRATEGY"
+        ],
+        "scope": "Article 13ter of the Brussels ordinance of 5 June 1997 as inserted by the Air, Climate and Energy Code, read with articles 2.3.51, 2.3.52 and 2.3.55 of the Code. The consolidated ordinance, the French wording, article 7bis and the amounts and increases of the charge are not assessed.",
+        "conclusion": "All three reviews find the same material gap, and article 2.3.52 confirms it: the chapter covers new car parks and only those existing car parks that have at least three excess spaces, and it does not apply to spaces for housing, public parking, listed business and public-interest uses, taxis, hire with driver or car sharing. The record mentions these limits only in its limitations. The two CORRECT results would add them and separate renunciation, extension and charge. The INCOMPLETE result reports the same gap but waits for the consolidated ordinance and article 7bis. One review adds that the French wording of paragraph 3 may differ and another lists increases of the charge; neither point is needed to explain the labels, and both stay open. The reviews differ in remedy, not in their reading of the scope. This explains the recorded disagreement only. All material findings, the REJECTED status and the retrieval restriction stay as they are; no finding is closed and nothing is approved, promoted or attested as to time.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json": "CORRECT for the same scope, asking for separate rules on renunciation, new permit, derogation and charge. The text treats these in separate paragraphs and in article 2.3.55, and paragraph 3 indeed covers spaces granted earlier.",
+          "docs/legal-knowledge/review/results/lp-c45e6a1295243086116e8d02-INITIAL_REVIEW-chatgpt-20261220-1731-8c4f.json": "CORRECT for the same scope, with further findings on the amount of the charge and the French wording. The scope is confirmed; the other two were not tested here.",
+          "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json": "INCOMPLETE for the exclusions, the minimum of three excess spaces and the unread ordinance. Article 2.3.52 confirms the first two."
+        },
+        "evidence": [
+          {
+            "passageId": "p-9548939a016bd318fac66902",
+            "passageSha256": "b6c87bcc2660e003f8d9c557f2d7eb9eabac1b34cdeda3c6de9ee09ad185e6f6",
+            "provision": "Brussels Air, Climate and Energy Code, article 2.3.51",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "versionId": ""
+          },
+          {
+            "passageId": "p-9c63b938fd01460c91772054",
+            "passageSha256": "a4d3b742c1bb112c8be73c9f7e9c0f38ab2c2d8cf20ed1f7747e038bd4ce86a6",
+            "provision": "Brussels Air, Climate and Energy Code, article 2.3.52",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "versionId": ""
+          },
+          {
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "passageSha256": "247b1e1de7c8731a100ce683df97e53059f9253918f18415c136d6342ae5f31a",
+            "provision": "Ordinance of 5 June 1997, article 13ter, as inserted by the Code",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "versionId": ""
+          },
+          {
+            "passageId": "p-97c4c86e8bb8712b1f6f278e",
+            "passageSha256": "593aa765fe34cc616876697cd6df28673a627edb5be8c3270b231f91b644ffb1",
+            "provision": "Brussels Air, Climate and Energy Code, article 2.3.55",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "versionId": ""
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-1075ffbc45e10bbf44076be9167eac2022591d7c62ff35451b830994517fd67a",
+              "assessmentSha256": "1075ffbc45e10bbf44076be9167eac2022591d7c62ff35451b830994517fd67a",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-e69d6fd2961bd73e8e590096-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json"
+            },
+            {
+              "assessmentId": "qa-24a8db20d44833cf76e4b47ef33a22c63d861242d31d3f2222c38fa1f2a99d2c",
+              "assessmentSha256": "24a8db20d44833cf76e4b47ef33a22c63d861242d31d3f2222c38fa1f2a99d2c",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-45f604530d6a6c727ec84e00-INITIAL_REVIEW-gpt62-lr7c-20261220-1731-a7c9.json"
+            },
+            {
+              "assessmentId": "qa-b53ac1d06f9716fa562a268a57c0fb8c38015ee5e56202f4f186ccc2fee990c6",
+              "assessmentSha256": "b53ac1d06f9716fa562a268a57c0fb8c38015ee5e56202f4f186ccc2fee990c6",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-c531d49871093284f2746c3a-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json"
+            },
+            {
+              "assessmentId": "qa-be1ce8c432e542a76ae18c18f3c95374db2924296260bbf79d5e343485c16152",
+              "assessmentSha256": "be1ce8c432e542a76ae18c18f3c95374db2924296260bbf79d5e343485c16152",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-7df1bea16a9265483a62f835-INITIAL_REVIEW-chatgpt-lr7d-p23-20261216-0443.json"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6": "417b51fed1baf301a37c93912440f90e00452163e0ad8148f66e6351bbbcf763"
+          },
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "7c351dacf0f23506b11465de155a69a29425dbb29a2e74a44b74498cbf80b38a",
+          "propositionId": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+          "results": [
+            {
+              "completedAt": "2026-12-20T21:25:00Z",
+              "disposition": "CORRECT",
+              "itemSha256": "fd4cdb9af6c80092a46c3acef9d7f18892a3ddbd1d3cf0d10a0feb7027a21a55",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-45f604530d6a6c727ec84e00-INITIAL_REVIEW-gpt62-lr7c-20261220-1731-a7c9.json",
+              "resultSha256": "c09ef835fca69e33f206b93fc02d10799ec463e4ae1f29f24c4b570014aa200f",
+              "reviewerSession": "gpt62-lr7c-20261220-1731-a7c9"
+            },
+            {
+              "completedAt": "2026-12-16T06:30:13Z",
+              "disposition": "CORRECT",
+              "itemSha256": "4fef04470a401274c4e502f6fc1445fef5965be8deaa0d024a439f7cf477cf76",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-7df1bea16a9265483a62f835-INITIAL_REVIEW-chatgpt-lr7d-p23-20261216-0443.json",
+              "resultSha256": "ba368ebe7fdb5f696d1f718984acec5eaf26af233ffd95478610b7cabff4777e",
+              "reviewerSession": "chatgpt-lr7d-p23-20261216-0443"
+            },
+            {
+              "completedAt": "2026-12-21T09:04:12Z",
+              "disposition": "CORRECT",
+              "itemSha256": "e9822c0cc346cd6f400612e0619b431da7741563eccaf1f08a2e47fed5295493",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-c531d49871093284f2746c3a-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+              "resultSha256": "56a705da13904bfc9aa00e5a5e108f906e5ef5e979ec9033ba10556c5474873f",
+              "reviewerSession": "chatgpt-20261220-lr7c-8d29b4"
+            },
+            {
+              "completedAt": "2026-12-17T16:33:25Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "acc6ca0aa932293b00735b1bec786fe065cef2498704225d649ccfe3289e5ebc",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-e69d6fd2961bd73e8e590096-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json",
+              "resultSha256": "3079843400833438c88112593e0f28d4d974e813b1a23c43fcf54d07a383fc18",
+              "reviewerSession": "gpt-lr7-energy-13-20261217"
+            }
+          ],
+          "sourceDigests": {
+            "flemish-energy-decree-2010": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+          }
+        },
+        "packageId": "lp-8e970b306ebdc81802cc6025",
+        "fence": 1100,
+        "reviewerSession": "claude-20261223-lr7c-rec",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "SCOPE",
+          "EVIDENCE_AVAILABILITY",
+          "REMEDIATION_STRATEGY"
+        ],
+        "scope": "Flemish Energy Decision, article 9.2.10/2: display of the energy performance certificate in public buildings. The definition of a public building, the validity of certificates, the transitional article 12.3.23 and the amendment history are not assessed.",
+        "conclusion": "All four reviews find the same material omission, and the third paragraph confirms it: a user, owner or holder of a right in rem who already has a valid certificate from construction that covers the whole building or unit may use it instead of the certificate for non-residential buildings. The text also confirms that the second paragraph puts a separate duty on the owner, leaseholder or holder of a building right to give the user a copy. Three reviews choose CORRECT and would add the alternative. The INCOMPLETE result names the same alternative and keeps the record open because the definition of a public building and the validity rules were not read. The labels differ in remedy and in the sources consulted. This explains the recorded disagreement only. All material findings, the REJECTED status and the retrieval restriction stay as they are; no finding is closed and nothing is approved, promoted or attested as to time.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-45f604530d6a6c727ec84e00-INITIAL_REVIEW-gpt62-lr7c-20261220-1731-a7c9.json": "CORRECT for the same alternative. It also mentions a transitional rule in article 12.3.23, which was not tested here.",
+          "docs/legal-knowledge/review/results/lp-7df1bea16a9265483a62f835-INITIAL_REVIEW-chatgpt-lr7d-p23-20261216-0443.json": "CORRECT for the certificate from construction as an alternative and for the separate duty to supply a copy. Both are in the text.",
+          "docs/legal-knowledge/review/results/lp-c531d49871093284f2746c3a-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json": "CORRECT for the same alternative, with the copy duty kept apart from the user. Its second finding, that the amendment chain is unverified, stays open.",
+          "docs/legal-knowledge/review/results/lp-e69d6fd2961bd73e8e590096-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json": "INCOMPLETE for the same alternative, because it can change whether a user complies. It gives no different reading of the display duty."
+        },
+        "evidence": [
+          {
+            "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+            "passageSha256": "225b74a17f779ab0602d5b581b58ea53bdac8cca5ba6b9d16837928524f136c9",
+            "provision": "Flemish Energy Decision, article 9.2.10/2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "versionId": "1483140"
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-40c3a4cce339a0b15217d4a90a2bc3b605159da309d93be2876ae93aca6ccc6a",
+              "assessmentSha256": "40c3a4cce339a0b15217d4a90a2bc3b605159da309d93be2876ae93aca6ccc6a",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json"
+            },
+            {
+              "assessmentId": "qa-bb341614e5c99c522bc0a1dddb33a5f4b59e77eba2dea8ff66f74ae8bcdc699c",
+              "assessmentSha256": "bb341614e5c99c522bc0a1dddb33a5f4b59e77eba2dea8ff66f74ae8bcdc699c",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json"
+            },
+            {
+              "assessmentId": "qa-d8371fa42aa25da667ef690ffd4be1890a39d7968e20b068cbc708506fa8647d",
+              "assessmentSha256": "d8371fa42aa25da667ef690ffd4be1890a39d7968e20b068cbc708506fa8647d",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "b7c07069f34810dd94b82786dedd3aea7a966710e0214f6e7c4a3bfd0efe16b4",
+          "propositionId": "lk-edbc0e91-3f53-4d19-ad8a-40b65890a5d9",
+          "results": [
+            {
+              "completedAt": "2026-12-19T12:33:23Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "cde985ab95815def6b65f5a49235ac75580d0a806f4109ec4b0b005f93f59a13",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json",
+              "resultSha256": "349b6b3c738d4ea58961fb253d5fe8cd8b33dbd997a04044e2454e6c382952de",
+              "reviewerSession": "gpt62-20261218-lr7c-reach-sds"
+            },
+            {
+              "completedAt": "2026-12-16T06:55:31Z",
+              "disposition": "CORRECT",
+              "itemSha256": "13c4816bd8d302bed1f11a14c3fb0fedbf3a4f76e9ff947559d22991ade2b0b7",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json",
+              "resultSha256": "3154f4fa215974c52aec63f512d3aa8cd332e70d82506e6f5601bcb90a975238",
+              "reviewerSession": "chatgpt-lr7-p3-unknown-20261216-a"
+            },
+            {
+              "completedAt": "2026-12-17T16:43:31.390Z",
+              "disposition": "REJECT",
+              "itemSha256": "cc134aff4a942b4dddc0a6ea3f5271b5960bfaf4c415180cb5659ea63fe796c5",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json",
+              "resultSha256": "beb461771427687dde525567412461a6096341970e80ce534130212931ebc987",
+              "reviewerSession": "chatgpt-20261217-reach-a2"
+            }
+          ],
+          "sourceDigests": {
+            "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+          }
+        },
+        "packageId": "lp-8e970b306ebdc81802cc6025",
+        "fence": 1100,
+        "reviewerSession": "claude-20261223-lr7c-rec",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "SCOPE",
+          "MATERIALITY",
+          "REMEDIATION_STRATEGY"
+        ],
+        "scope": "REACH Annex XVII, entry 20, point 5, in the consolidation of 22 June 2026: dibutyltin compounds in mixtures and articles for the general public. The amending regulations and the scope of Regulation (EC) No 1935/2004 are not assessed.",
+        "conclusion": "All three reviews find that the record lacks an exception, and the text confirms it: point 5(d) takes materials and articles under Regulation (EC) No 1935/2004 out of points 5(a) and 5(b). The text also confirms that point 5(c) was a derogation until 1 January 2015, among others for sealants, coatings, soft PVC profiles and outdoor building products, and that the exception for articles already in use belongs to placing on the market in point 5(b). The threshold also applies to a part of the article, which the record leaves out. The REJECT result further says that threshold and date are missing; the record holds both in its quantities and timing, so that part concerns placement. CORRECT adds the exception, INCOMPLETE keeps the record open for it and REJECT keeps the earlier rejection. These are different remedies for one confirmed omission. This explains the recorded disagreement only. All material findings, the REJECTED status and the retrieval restriction stay as they are; no finding is closed and nothing is approved, promoted or attested as to time.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json": "INCOMPLETE for the same exclusion and for the part of an article as the basis of the calculation. Points 5(a) and 5(d) confirm both.",
+          "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json": "CORRECT for point 5(d), with the expired derogation and the marketing rule kept apart. The text supports each point.",
+          "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json": "REJECT for the missing food-contact exclusion, threshold and date. The exclusion is indeed missing; threshold and date are present in other fields of the record."
+        },
+        "evidence": [
+          {
+            "passageId": "p-62c9fc3cd4f824bc6a22ad43",
+            "passageSha256": "b9000edab5d39fd9e0cb99f2727c16c2aeb516b5ec055ef323c0831d863d2165",
+            "provision": "REACH Annex XVII, entry 20, points 4 to 6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "versionId": ""
+          }
+        ],
+        "blockers": []
+      }
+    ]
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "createdAt": "2026-12-23T19:34:39Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
