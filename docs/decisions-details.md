@@ -1798,3 +1798,19 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC32; every later ticket that changes what Flie covers updates its row.
 
 **Owning detail** — [ADR 0072](adr/0072-obligation-inventory.md).
+
+## D-169a0cc3-e22b-4705-98c8-3a985cc4172e
+
+**The company's own agent proposes, a person decides**
+
+**Status** — Accepted by the project owner on 23 December 2026 ("Accept ADR 0071"), item 193 of the [owner's checklist](owner-decisions.md), with all three recommendations.
+
+**Decision and reason** — Flie lowers the administrative burden of construction companies, and a company uses its own AI agent to fill it in. (a) An agent only proposes; an administrator records or rejects each item. (b) Worker papers (Limosa, A1) are in the first version as a separate permission, off by default. (c) A small local MCP program comes first; assistants that only connect to a web address wait for a later decision. The agent is not a member: it has its own expiring, revocable key and its own routes. Flie contains no AI model and calls none.
+
+**Alternatives considered** — A member's session for the agent, which gives it all of that person's rights and names the person in the audit trail; draft states on every record, where one forgotten check counts a draft as real; company papers only; OAuth with a remote MCP server from the start.
+
+**Conditions** — A pilot with a real company needs separate approval. Another kind of proposal needs an amendment to the ADR. No agent approves hours, signs, files, pays or marks a paper as seen.
+
+**Affected tickets** — BC4 (the dossier).
+
+**Owning detail** — [ADR 0071](adr/0071-company-agents.md).

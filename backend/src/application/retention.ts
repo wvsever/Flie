@@ -1,3 +1,4 @@
+import { PROPOSAL_DAYS } from '../domain/agent-proposals';
 import { localDateIn, startOfLocalDay } from '../domain/dates';
 import {
   COORDINATOR_LINK_DAYS,
@@ -412,6 +413,7 @@ export async function retentionMaintenance(
   projectLinks: number;
   snagLinks: number;
   coordinatorLinks: number;
+  agentProposals: number;
   time: SweepRecord | null;
   records: RecordsSweepRecord | null;
 }> {
@@ -429,6 +431,19 @@ export async function retentionMaintenance(
     now,
     500,
   );
+  // An agent's proposal nobody decided (ADR 0071) loses its contents after 30 days; the bare
+  // outcome of a decided one goes with the audit period.
+  const timeZone = await deps.companyTimeZone();
+  const auditCutoff = recordCutoffs(
+    localDateIn(new Date(now), timeZone),
+    await deps.retention.getPolicy(),
+  ).audit;
+  const agentProposals = await deps.retention.endAgentProposals(
+    new Date(Date.parse(now) - PROPOSAL_DAYS * 86_400_000).toISOString(),
+    auditCutoff === null ? null : startOfLocalDay(auditCutoff, timeZone),
+    now,
+    1000,
+  );
   const time = await sweepOldTime(deps, now);
   // A night that deleted time records has used most of its row budget; the other sweeps wait for
   // a night without, so one run never does both at full size. A worker blocked by an unapproved
@@ -440,6 +455,7 @@ export async function retentionMaintenance(
     projectLinks,
     snagLinks,
     coordinatorLinks,
+    agentProposals,
     time,
     records: timeDeleted ? null : await sweepOldRecords(deps, now),
   };

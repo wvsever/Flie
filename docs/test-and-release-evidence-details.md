@@ -2444,3 +2444,41 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Tests:** `backend/test/integrations/ciao-qualification.test.ts`, 10 tests passed: reading only by default; every operation once and only to the simulation address; an unknown arrival stops the run; a lost departure is found and not sent again; no token or test data; later remarks; a pack without person, company, declaration, id or token.
 - **Command:** `npm run qualify:ciao` without settings made no request and wrote a pack with 14 of 14 cases *not run*.
 - **Not run:** every case against RSZ's simulation, for lack of a registered company's access.
+
+## EV-a390a359-9d61-44df-b924-cc607b22c636
+
+**Company agents: identity, key and separate routes (ADR 0071, step 1)**
+
+**Gate** — [ADR 0071](adr/0071-company-agents.md), delivery step 1, accepted by the project owner on 23 December 2026.
+
+**Required evidence** — A missing, wrong, ended, revoked or replaced key gets 401; a key gives nothing on any staff or customer route and a session nothing on any agent route, over the whole route list; each permission shows only its listed fields; the limits hold.
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0102. Linux container, Node 22. Hosted CI has not run on this change.
+
+- **API:** `backend/test/worker/agents-api.test.ts`, 14 tests: the key is shown once and only its hash is stored, in no answer or audit event; administrators only; the refusals per field; five agents, also when six are asked for at once; a replaced, ended or revoked key refused on the next request; none made or honoured on a demo; over every route outside `/agent/`, a key gets the answer an anonymous request gets; every member session gets 401 on the agent routes; wrong, malformed and misplaced keys; 60 requests a minute per agent, also without the third binding; last use noted hourly; each permission shows only its fields, no note or *seen* mark, and only workers engaged now or starting within 30 days.
+- **Screen:** `frontend/src/app/pages/agents.spec.ts`, 3 tests: nothing ticked by default, the confirmation, the key shown once, a lost answer retried as the same request, replacing and revoking after a question.
+- **Browser:** `tests/e2e/agents.spec.ts` (an administrator makes an agent, its key reads papers and gets 401 on the dossier, then it is revoked; a supervisor finds no page) with `accessibility.spec.ts`, where the page is checked in three languages, and `shell.spec.ts`: 58 passed on mobile and desktop Chromium.
+- **Suites:** backend 553 unit, 1,019 in workerd and 21 on Node.js; Angular 958 in 138 files; type checks, lint and repository checks passed. Backup rehearsal 18/18 and Node.js host rehearsal 15/15 with the new table.
+- **First download:** 299.29 kB of 300 kB, unchanged; the page loads lazily.
+- **Not covered:** the other browser tests and the demo walk (left to hosted CI), a real AI agent, Cloudflare's own rate-limit binding, a native speaker's review of the Dutch and French texts, and a deployed installation.
+
+## EV-c7ce06f1-a245-4b79-86e2-675a239d392f
+
+**Company agents: proposals and their review (ADR 0071, step 2)**
+
+**Gate** — [ADR 0071](adr/0071-company-agents.md), delivery step 2.
+
+**Required evidence** — A waiting proposal changes nothing but its own count; a replay is recorded once; two administrators record once; other roles are refused; erasure, export and expiry; HTML in a source stays text; three languages and the accessibility gate.
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0103. Linux container, Node 22. Hosted CI has not run on this change.
+
+- **API:** `backend/test/worker/agent-proposals-api.test.ts`, 15 tests: the dossier, the ready-to-start check and the agent's own paper list are unchanged by a waiting proposal; a repeated request; 19 refused shapes, among them *seen* and invisible characters; only subjects the agent may read; 200 waiting, also when two arrive at once; an agent sees and withdraws only its own; three records and a rejection pressed together give one outcome and at most one document; corrections checked again; the audit names the agent, then the administrator, with changed field names and no values; administrators only; revoking, 30 days, the audit period, export and real erasure. `agents-api.test.ts` holds the list of agent routes.
+- **Screen:** `frontend/src/app/pages/to-review.spec.ts`, 6 tests: the source as text, nothing ticked, no *accept all*, corrections sent, focus after deciding, a refused field, a question before rejecting, a proposal decided meanwhile, and the Overview's line.
+- **Browser:** `tests/e2e/agent-proposals.spec.ts` with the agents, shell, dossier and accessibility suites, where the page is checked in three languages: 66 passed on mobile and desktop Chromium; `overview.spec.ts` 8 passed.
+- **Suites:** backend 553 unit, 1,034 in workerd and 21 on Node.js; Angular 964; type checks and lint passed. Backup rehearsal 18/18 and Node.js host rehearsal 15/15.
+- **First download:** 299.29 kB of 300 kB, unchanged.
+- **Not covered:** the accessibility gate scans the empty page in three languages and a filled page only in English; the other browser tests and the demo walk (left to hosted CI), a real AI agent, a native speaker's review of the Dutch and French texts, and a deployed installation.

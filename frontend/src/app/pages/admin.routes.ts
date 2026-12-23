@@ -12,6 +12,8 @@ export const ADMIN_ROUTES: Routes = [
   { path: 'workers', loadComponent: () => import('./workers').then((m) => m.Workers) },
   { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
+  // What the company's agents proposed (ADR 0071).
+  { path: 'to-review', loadComponent: () => import('./to-review').then((m) => m.ToReview) },
   // Counterparty withholding checks (BC3, ADR 0041), linked from the dossier.
   {
     path: 'withholding-checks',
@@ -64,6 +66,11 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'settings/permit-reminders',
     loadComponent: () => import('./permit-reminders').then((m) => m.PermitRemindersPage),
+  },
+  // The company's own agents and their keys (ADR 0071), linked from Settings.
+  {
+    path: 'settings/agents',
+    loadComponent: () => import('./agents').then((m) => m.Agents),
   },
   // The yearly counts of royal decree no. 213, art. 7 for construction (BC22, ADR 0044), linked
   // from Hours and from the working-time arrangements.

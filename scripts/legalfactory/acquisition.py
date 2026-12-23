@@ -6,7 +6,9 @@ transport, and only the independent reviewed importer can publish legal sources.
 """
 import hashlib
 import json
+import pathlib
 import re
+import subprocess
 import urllib.parse
 
 SOURCE_ID = re.compile(r"[a-z0-9-]{1,160}\Z")
@@ -21,6 +23,15 @@ MAX_TARGETS_PER_RUN = 20
 
 def encode(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
+
+
+def unchecked_out_manifests(root):
+    """Dated manifests of the checked-out commit that a sparse checkout left out.
+
+    Without them admission would call an approved source unapproved, or miss a second location."""
+    done = subprocess.run(["git", "ls-tree", "--name-only", "HEAD", "docs/"], cwd=root, capture_output=True, text=True)
+    names = [pathlib.PurePosixPath(line).name for line in done.stdout.splitlines()] if done.returncode == 0 else []
+    return [name for name in names if MANIFEST.fullmatch(name) and not (root / "docs" / name).is_file()]
 
 
 def approved_bindings(root):

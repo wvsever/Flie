@@ -3084,6 +3084,60 @@ class PendingLaneRoutingTest(Fixture):
         self.assertFalse(remote.lightweight_read_only(
             json.dumps({"operation": "executor.report", "padding": "x" * remote.MAX_REQUEST_BYTES}).encode()))
 
+    def test_source_acquire_runs_on_the_workflows_light_checkout_with_the_same_admission(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        workflow = (HERE.parent / ".github/workflows/legal-factory-requests.yml").read_text(encoding="utf-8")
+        light = next(line for line in workflow.splitlines()
+                     if "git sparse-checkout set" in line and "legal-knowledge/propositions" in line).split()[1:]
+        def row(ident, url):
+            return {"id": ident, "url": url, "mode": "fetch", "authority": "LEGISLATION"}
+        write_json(self.seed / "docs/legal-acquisition-2026-12-19.json",
+                   {"sources": [row("act-a", "https://example.invalid/a"), row("act-b", "https://example.invalid/b")]})
+        write_json(self.seed / "docs/legal-acquisition-retry-2026-12-20.json",
+                   {"sources": [row("act-b", "https://example.invalid/b-other")]})
+        (self.seed / "legal-sources").mkdir(exist_ok=True)
+        (self.seed / "legal-sources/heavy.txt").write_text("archive")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "manifests")
+        git(self.seed, "push", "origin", "main")
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        approved = self.request("source.acquire", {"sourceIds": ["act-a"]})
+        ambiguous = self.request("source.acquire", {"sourceIds": ["act-b"]})
+        for body in (approved, ambiguous):
+            write_json(self.seed / remote.REQUEST_DIR / (body["requestId"] + ".json"), body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "requests")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        full = remote.acquisition.approved_bindings(ex.root)
+        output = self.base / "acquire-route-output"
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(ex, "snapshot", side_effect=AssertionError("acquisition intent loaded corpus")), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(["pending", "--branch", branch, "--capabilities"]), 0)
+            fields = dict(line.split("=", 1) for line in output.read_text().splitlines())
+            self.assertEqual((fields["read_only"], fields["read_only_needs_evidence"]), ("2", "0"))
+            git(ex.root, *light)
+            self.assertFalse((ex.root / "legal-sources").exists())
+            self.assertEqual(remote.acquisition.approved_bindings(ex.root), full)
+            self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch,
+                                       "--commit", fields["request_commit"]]), 0)
+        accepted = json.loads(ex.store.read(remote.response_path(approved["requestId"])))
+        self.assertEqual((accepted["status"], accepted["result"]["state"]), ("OK", "QUEUED"), accepted["errors"])
+        stored = json.loads(ex.store.read(remote.acquisition.intent_path(approved["requestId"])))
+        self.assertEqual(stored["sourceBindings"], {"act-a": full["act-a"]})
+        refused = json.loads(ex.store.read(remote.response_path(ambiguous["requestId"])))
+        self.assertEqual(refused["errors"][0]["code"], "SOURCE_NOT_FETCH_APPROVED")
+        self.assertIsNone(ex.store.read(remote.acquisition.intent_path(ambiguous["requestId"])))
+        # A checkout without the manifests must not call an approved source unapproved.
+        git(ex.root, "sparse-checkout", "set", "scripts")
+        with self.assertRaises(remote.Refusal) as caught:
+            remote.op_source_acquire(ex, approved, approved["parameters"])
+        self.assertEqual(caught.exception.code, "ACQUISITION_MANIFESTS_NOT_CHECKED_OUT")
+
     def test_source_only_route_pins_tip_and_preserves_full_evidence_requirements(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
