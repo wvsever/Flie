@@ -1,0 +1,765 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-01de73f3-16b3-4316-ae9e-cbf6035bf0fd",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 731,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-3b2ee831042f107a263610ed",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+      "startedAt": "2026-12-23T08:59:35Z",
+      "completedAt": "2026-12-23T09:06:16Z",
+      "assigned": [
+        "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+        "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+        "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+        "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+        "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+        "lk-8cf2d647-9b84-4440-ae92-6f9cb5f57f86",
+        "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c",
+        "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+        "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+        "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+          "inputSha256": "bfecf1784db29eebeccf320813e940c67be8a8d76cb31a6468d41d0a7258f61d",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins independently amendable rules from two instruments with different actors and triggers: (a) GIPOD decree art. 16, \u00a7\u00a7 1-2: the agency may impose a EUR 100-10,000 fine on a person after five breaches of arts. 8-13, a written reminder, a sixth breach within one year of the first and a hearing, only within one year of the sixth breach, notified by registered letter or letter against receipt; (b) implementing decree art. 5, second and third paragraphs: on every established breach the designated staff send a registered notice of default with a compliance period, and the amount is set by hindrance, zone size and duration; (c) art. 5, fourth paragraph: the fined person pays within thirty days after the decision has become final. Trigger (each breach vs sixth breach vs final decision), actor (agency vs fined person) and instrument differ.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e9",
+                "e10",
+                "e11"
+              ],
+              "proposedCorrection": "Keep this record as the SPLIT composite and create atomic successors: (1) decree art. 16, \u00a7\u00a7 1-2 fine conditions, range, one-year limit and notification; (2) implementing decree art. 5, second and third paragraphs (notice of default per established breach; amount criteria), linked DEPENDS_ON (1); (3) implementing decree art. 5, fourth paragraph payment period (thirty days from posting of the registered letter or the letter against receipt when no appeal is lodged, or from receipt of a confirming appeal decision).",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The record has no exceptions. Implementing decree arts. 3/1, last paragraph (earthworks), 3/4, second paragraph (works) and 3/6, second paragraph (events) each provide that missing the GIPOD entry periods 'kan geen aanleiding geven tot een administratieve boete, vermeld in artikel 16, \u00a7 1, eerste lid' where the required permits allow an earlier start. The limitation mentions only art. 3/1, so the works and events carve-outs from the fine are missing and the record overstates fine exposure for late entries.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add an exception, with quotations from p-9124e3d03ffe1aaa5b927841 (art. 3/1), p-cb7df2ba234f5c50c9c3969c (art. 3/4) and p-f4485e513dc3cafe28391e6d (art. 3/6): a missed entry period for an earthwork, work or event cannot lead to the art. 16, \u00a7 1 fine where the required permits allow an earlier start.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "explanation": "'Payment within thirty days of the final decision' omits how art. 5 fixes the start: from the posting of the registered letter or the date of the letter against receipt when no appeal is lodged, and from receipt of the appeal decision when it is confirmed.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e7"
+              ],
+              "proposedCorrection": "State both start points of the thirty-day payment period from implementing decree art. 5, fourth paragraph."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fa0ae0fafc468d2499bd6c48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06f83c8ee913496b1538646d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a2b0b16fbbbc1179e8356b10",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-29a04919abea69b89f1778e9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce8f9b9236a6225b330dcae6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f7ea911ef6c876803c389bd2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5ba41ae5ca58bcb867915458",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-220effd103562ed007ae41cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ecd975e8673189c934d48e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7d887c9cd3ff24e849571945",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9124e3d03ffe1aaa5b927841",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 3/1 no-fine clause"
+            },
+            {
+              "passageId": "p-cb7df2ba234f5c50c9c3969c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 3/4 no-fine clause (works)"
+            },
+            {
+              "passageId": "p-f4485e513dc3cafe28391e6d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 3/6 no-fine clause (events)"
+            },
+            {
+              "passageId": "p-c4110a3878ad382d57dbd65b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "decree of 3 July 2026 art. 17 only inserts a heading before art. 16; art. 16 text unchanged"
+            },
+            {
+              "passageId": "p-03e012237f82195197df33f0",
+              "outcome": "CONTEXT_ONLY",
+              "note": "entry into force"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "bfecf1784db29eebeccf320813e940c67be8a8d76cb31a6468d41d0a7258f61d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company entering earthworks or works in GIPOD as initiator or designee is a natural or legal person bound by GIPOD decree arts. 8 to 13 and so within art. 16.",
+            "blind": true
+          },
+          "notes": "Amounts and conditions are correct against art. 16 version 1423526 (unchanged by the decree of 3 July 2026) and implementing art. 5 (in force 1 January 2017). This is a fixed-amount administrative fine, not a criminal fine, so no Criminal Code multiplier applies. No duplicate ACTIVE record found. Negative scenario: a sixth breach more than one year after the first does not allow the fine."
+        },
+        {
+          "propositionId": "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+          "inputSha256": "d26f4d64427dc82a0e3c61faa1f7c72cc703d8724faf934eba4079ec5ea24c48",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-ffbc8ce116323716dfd7c969",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9124e3d03ffe1aaa5b927841",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f45ac8d16b95d36e5603d47f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-637e88b80fe6509ef83608e6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a0088b205c73ffa4369029c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c07249f3d02846aeb6bb196c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-775847e36d4e8cef08f5f9f0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-53d6113cb56f9f3b074c4b48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-45121a5109f35855d9d13502",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 3/7 urgent earthworks, separate regime"
+            },
+            {
+              "passageId": "p-a869d3d9bcb1c19b212ea32f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "latest implementing-decree version (15 February 2026), art. 3/1 unchanged"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "d26f4d64427dc82a0e3c61faa1f7c72cc703d8724faf934eba4079ec5ea24c48",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company carrying out earthworks on the Flemish public road as initiator or the initiator's designee must observe these entry periods.",
+            "blind": true
+          },
+          "notes": "Categories, periods and the three qualifications match art. 3/1 version 1457852; category 1 thresholds match GIPOD decree art. 11, \u00a7 1 version from 23 July 2026; art. 8, \u00a7 2 still delegates the periods. Urgent earthworks (art. 3/7) and art. 3 exempt works are correctly outside. No duplicate found. Negative scenario: a 2 m\u00b2 trench is category 3, entry the working day before."
+        },
+        {
+          "propositionId": "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+          "inputSha256": "fd58922c87ee9566d29b95512391a8bcfbdf40a76c1ff203cc647b56e4c1e79e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-0d424b20f8ea420e5675c2cf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2a9564610d4a8904a9140f25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-39e4dd71f316a1404c0b9fe1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79e408298b51b6f511c1ecc7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d21383a276a182f1536792c4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-83dd6c56ad4adf702ec6bb70",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e98c04c1c63addbd576945fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-220effd103562ed007ae41cc",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 12 in force 1 June 2021"
+            },
+            {
+              "passageId": "p-9ecd975e8673189c934d48e0",
+              "outcome": "CONTEXT_ONLY",
+              "note": "implementing art. 4 in force 1 June 2021"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "fd58922c87ee9566d29b95512391a8bcfbdf40a76c1ff203cc647b56e4c1e79e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A contractor designated by the municipality enters the detour for its own site; otherwise the duty rests with the municipality, as the record states.",
+            "blind": true
+          },
+          "notes": "Matches GIPOD decree art. 12 (version 1440063, unchanged in 2026) and implementing art. 4 (version 1457860). The three-week period does not apply when the causing occupation is not known in time; the record states that correctly. No duplicate found."
+        },
+        {
+          "propositionId": "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+          "inputSha256": "35759300a8dec1c5f32da562f2b1ad2e6a79f3d7e1c94829029e9b45953a0950",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-76e0ae58501d3e2733aef2a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c8c431b2d38c28b946ed7bd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6121509de0c8de09fc835661",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b6a6fbde827c082f9551d25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e54a3660b3c021ee70e5cc25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c07249f3d02846aeb6bb196c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-775847e36d4e8cef08f5f9f0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-53d6113cb56f9f3b074c4b48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6887b81ba448c86c06c06cad",
+              "outcome": "CONTEXT_ONLY",
+              "note": "decree of 3 July 2026 art. 12 leaves art. 8, \u00a7 5 unchanged"
+            },
+            {
+              "passageId": "p-b7b932d6d670d54602ab429d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 3/3 minimum data"
+            },
+            {
+              "passageId": "p-7508b6b71c7fb2c750d6f1c8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 3/5 minimum data"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "35759300a8dec1c5f32da562f2b1ad2e6a79f3d7e1c94829029e9b45953a0950",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company carrying out earthworks or works on the Flemish public road as initiator or designee files signalisation permit applications this way.",
+            "blind": true
+          },
+          "notes": "Art. 8, \u00a7 5 and art. 9, \u00a7 3 (versions from 23 July 2026) state the same filing rule for earthworks and works; the municipal forwarding and automatic registration are the consequence of the chosen e-desk and are correctly limited to works; justified non-split. lk-e73145bd depends on this record; not a duplicate."
+        },
+        {
+          "propositionId": "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+          "inputSha256": "91c14db9b22615dc5e2c21bd263ff427c4f763502d5f5098bffa71191a81d6f1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-355488767dbf9b59078e6cfc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76e0ae58501d3e2733aef2a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c8c431b2d38c28b946ed7bd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f45ac8d16b95d36e5603d47f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 3/2 minimum data and two-working-day transfer"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "91c14db9b22615dc5e2c21bd263ff427c4f763502d5f5098bffa71191a81d6f1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company acting as initiator or designee of earthworks that need a road manager's permission or notification uses GIPOD for these filings.",
+            "blind": true
+          },
+          "notes": "Matches art. 8, \u00a7 4 (version 1546591). The municipality-information and road-manager-reply sentences describe the same single channel rule; justified non-split. The sector-regulation proviso applies to the whole decree. No duplicate found."
+        },
+        {
+          "propositionId": "lk-8cf2d647-9b84-4440-ae92-6f9cb5f57f86",
+          "inputSha256": "0f3b861fe2ae4322e607f0d0784602efc69f2afa5fa391a6aa930648b84db37a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "Art. 32 sits in Chapter 2, Section 2 (ordinary permit procedure in first administrative instance). The title does not say so; the simplified procedure has its own deemed refusal after sixty days in art. 46, \u00a7 2.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add 'ordinary procedure in first administrative instance' to the title and actor, and mention art. 46, \u00a7 2 as the separate simplified-procedure rule."
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The future versions 1513472 and 1513473 (start date to be set by the Flemish Government) replace the whole text of art. 32 with a rule on publishing EIA/safety-report decisions, and future art. 34 makes the authority refuse or grant within sixty days. The deemed-refusal rule therefore does not continue in art. 32 once that reform takes effect. The limitation says only that the text was not compared.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State that the not-yet-commenced reform replaces art. 32 without this deemed-refusal sentence, with its commencement unknown, and that the current rule applies until then."
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "explanation": "\u00a7\u00a7 2 and 3 are archived and short: the periods are extended once by sixty days by law in three listed cases (public inquiry under art. 30, administrative loop, municipal road), with notice before the normal end date, and they start the day after the admissible-and-complete declaration or, failing that, the thirtieth day after filing or receipt of missing documents. The limitation says they were not read.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3"
+              ],
+              "proposedCorrection": "Add the \u00a7 2 extension and \u00a7 3 start rule to timing, quoting p-0c200269f70319e1d1e85938 and p-d1588154ee4060d3068365af."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d1588154ee4060d3068365af",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9856e452169670efc4733eea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-72c994614513dcb9b281b3f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f0046b67956f7b92789e26e3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1dd1060a16d434ee26a4d8d2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0c200269f70319e1d1e85938",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8c9c0d4eed013ddfb5ec081b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 46, \u00a7 2 simplified procedure"
+            },
+            {
+              "passageId": "p-46ad7afc8ba459c739395596",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 34 current"
+            },
+            {
+              "passageId": "p-311fed2871f52784174f0792",
+              "outcome": "CONTEXT_ONLY",
+              "note": "future art. 34"
+            },
+            {
+              "passageId": "p-64e4e8dc98d02875a39ea2ec",
+              "outcome": "CONTEXT_ONLY",
+              "note": "future art. 32"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "0f3b861fe2ae4322e607f0d0784602efc69f2afa5fa391a6aa930648b84db37a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies applying for an environmental permit in Flanders under the ordinary procedure are applicants within art. 32.",
+            "blind": false
+          },
+          "notes": "Text and version 1495836 confirmed; not changed by the archived 2026 amending decrees (DABM amendment of 10 July 2026, industrial-emissions decree). Exposure listed by the Factory: blind attested false, although no other conclusion was read. No duplicate found."
+        },
+        {
+          "propositionId": "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c",
+          "inputSha256": "2103ee3b9ce5a926dd62bbf79762344793d536be5186e20b9081665844e8507e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The extension of the two-year start period (art. 99, \u00a7 1, second to fifth subparagraphs) and the suspension of the periods (art. 101) change when lapse occurs and are stated in lk-b9f100f9-527d-4020-9add-1587b770eb6b and lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7, but the record names them only as unnamed companion propositions with no relationship.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add relationships to lk-b9f100f9-527d-4020-9add-1587b770eb6b (extension) and lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7 (suspension), or name them in the limitation."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68dc43fc54eb7879ec94127b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6f46bbba925346795895dd90",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2cf5ce0b2338df0fb7bf02f0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b2c06420749bd1db6615ee92",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ee5bdd5c2b1652da4e1b9e70",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2b4c22afa9172f5baf77c1bc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d91ce628abcbcabaf9203a23",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6013a581d810fb30d3308212",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 112"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "2103ee3b9ce5a926dd62bbf79762344793d536be5186e20b9081665844e8507e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies holding, or building under, an environmental permit for urban-development acts are directly affected by these lapse periods.",
+            "blind": false
+          },
+          "notes": "All quoted grounds, \u00a7 3 first subparagraph and art. 393/1 match versions 1548810/1548812 (from 20 August 2026, no end date); no later amending text in the archive. Exposure listed by the Factory: blind attested false, although no other conclusion was read. No duplicate found; lk-b9f100f9 and lk-1540ffdd cover different subparagraphs."
+        },
+        {
+          "propositionId": "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+          "inputSha256": "f481eb27ac14af93eb00355a24693caa0a02541dfe99a8f52cd2719d296ffaa7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-508e044db9705bea92bc08aa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d579b744db4614b87bbfe93",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-45121a5109f35855d9d13502",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79e408298b51b6f511c1ecc7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d21383a276a182f1536792c4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "category 1 definition"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "f481eb27ac14af93eb00355a24693caa0a02541dfe99a8f52cd2719d296ffaa7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that is the initiator, or its designee, of a category 1 earthwork without common-trench works must file the project request.",
+            "blind": true
+          },
+          "notes": "Matches art. 11, \u00a7 4 version 1546594 (23 July 2026); implementing art. 3/8 still refers correctly to \u00a7 4, seventh subparagraph. Not a duplicate of lk-3717e51f/lk-a2fe1b38 (\u00a7 3) or lk-7a6c53e0/lk-f4329111 (art. 11/1 works)."
+        },
+        {
+          "propositionId": "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+          "inputSha256": "fec0646e656114c6fd73576ca07d1dd94305e504c00d5ce4cd2309339dcb7c4d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence/4/quote",
+              "explanation": "The e5 quotation of art. 3, 8\u00b0/3 stops before 'conform artikel 78.1.1 van het koninklijk besluit van 1 december 1975 ...' and the sentence that the signalisation permit may also show the site zone or event zone, so the definition is quoted incompletely.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e5"
+              ],
+              "proposedCorrection": "Quote art. 3, 8\u00b0/3 in full, including the reference to art. 78.1.1 of the royal decree of 1 December 1975 and its second sentence."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4ff74b44b45e4c0915ce7a94",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99f3481021252dffe47169d6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6db8908ee5b05f887ebb5b51",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c07249f3d02846aeb6bb196c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6887b81ba448c86c06c06cad",
+              "outcome": "CONTEXT_ONLY",
+              "note": "2026 amendments"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "fec0646e656114c6fd73576ca07d1dd94305e504c00d5ce4cd2309339dcb7c4d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies carrying out or commissioning occupations of the Flemish public road are initiators under these definitions.",
+            "blind": true
+          },
+          "notes": "Definitions checked against art. 3 version 1546589 (after the decree of 3 July 2026, art. 10, repealed several points). Grouping the GIPOD art. 3 definitions in one definition record is a justified non-split. No duplicate definition record found."
+        },
+        {
+          "propositionId": "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac",
+          "inputSha256": "dacd64abd2850d98d44508f579f993f1f14526556420e64f60bc0d483c51ebf4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "'Responsible natural or legal persons' does not say who is responsible. Under arts. 8 to 12 that is the initiator or its designee for earthworks, works and events, and the municipality or its designee for hindrance and detours. The title also omits the article and the three-working-day limit.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Title: 'GIPOD decree art. 13: changed GIPOD information is updated as soon as possible and at the latest within three working days of becoming aware'; name the responsible persons by reference to arts. 8 to 12."
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "Art. 13 version 1243460 (from 1 July 2016, the decree's entry into force under art. 17) is still the only version in the archived consolidation that includes the 23 July 2026 amendments; the limitation that the version date is unverified and the text is a draft can be updated.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Replace the draft limitation with the verified version and entry-into-force date; keep that 'working days' is not defined in the decree."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4f3c8da72c4bc8b20e8464df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f665f22f236c0893616f7b7c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-db8fec3208386eec5d2b4907",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03e012237f82195197df33f0",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 17 entry into force"
+            },
+            {
+              "passageId": "p-06f83c8ee913496b1538646d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 16 fine covers art. 13 breaches"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "dacd64abd2850d98d44508f579f993f1f14526556420e64f60bc0d483c51ebf4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that entered an earthwork or work in GIPOD as initiator or designee must update it after changes.",
+            "blind": true
+          },
+          "notes": "Rule is correct and current. No duplicate found."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 32.8
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.8
+        }
+      ],
+      "effort": {
+        "toolCalls": 62
+      },
+      "notes": "Blind for all members except lk-8cf2d647 and lk-90cdd325, which the prepared response lists under knownReviewExposure; those are attested blind false although no other conclusion was read. Sources read in full from the archive: GIPOD decree (Codex JSON, all article versions incl. 23 July 2026), GIPOD implementing decree 9 Dec 2016 (all versions to 15 Feb 2026), amending decree of 3 July 2026 (klip-gigabit-decree-2026), GIPOD/KLIP amending government decree of 30 Jan 2026, Environmental Permit Decree arts. 15, 32-34, 46, 99, 101, 112, 393/1 incl. future versions."
+    }
+  },
+  "baseCommit": "034064f1983847db7ece09c2888ff615f4d4fe6f",
+  "createdAt": "2026-12-23T09:06:16Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
