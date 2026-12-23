@@ -1,0 +1,1241 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a3653340a4cdb6e8ecf91cb3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+  "startedAt": "2026-12-23T13:17:56Z",
+  "completedAt": "2026-12-23T13:24:09Z",
+  "assigned": [
+    "lk-0280b608-381a-44f9-8263-d3f05e75555b",
+    "lk-0518e1b2-6775-45ab-9074-a2addf7558c1",
+    "lk-06c61f8c-a21d-47ff-922c-f404dfa3e397",
+    "lk-21aceebc-ee7c-41b2-8599-8c0e826dd155",
+    "lk-2722d583-d8ca-4468-9c17-9aa9d3998672",
+    "lk-30ed9f0d-f21f-4d99-915f-a0d02bc011d2",
+    "lk-63d9e99a-051e-4358-bd80-ab2328844794",
+    "lk-70462f28-ab91-41af-a1cb-c044a60bae0c",
+    "lk-a82fc5ad-6232-48b6-84ef-e27ee78b9392",
+    "lk-d182e25c-1905-47a2-a28b-f9b7dea72e5a",
+    "lk-e2622962-72e8-4da8-9921-2a4aee713a81",
+    "lk-e5c56a92-deac-4cd8-b105-3338049e8dd4",
+    "lk-f4973d45-4205-449f-89b7-24f68ba81717"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0280b608-381a-44f9-8263-d3f05e75555b",
+      "inputSha256": "8c537623a8a5a256a443924129a61d789e21161853ad4f66746d53e157fd269b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/2",
+          "explanation": "The tightening entry lists only the 2023 rule of art. 9.1.11, § 4 (15%/15%/30%). § 4, third paragraph also tightens the E-level of § 2/1 by 10% for new EPN units notified or applied for from 1 January 2017 when arts. 9.1.12/2 and 9.1.12/3 are not met; the public-organisation table is part of § 2/1, so files of 2017-2022 are affected. The sibling record lk-30ed9f0d states this rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e26"
+          ],
+          "proposedCorrection": "Add to /quantities/2: for files from 1 January 2017, 10% if the renewable-energy obligations of arts. 9.1.12/2 and 9.1.12/3 are not met (art. 9.1.11, § 4, third paragraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a28159d7f5ec9f353505bab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21aeef9c97b6f61d83299a37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f087d6bd40bd71aa217d0238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit of 19 November 2010 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used.",
+        "Annex VI (EPN calculation method) of the Energiebesluit: archived Codex item holds only a Gazette link and later amendment texts; method not read.",
+        "Energiebesluit art. 9.1.20, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 36 of the decree of 29 May 2026 only for later files): wording not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "8c537623a8a5a256a443924129a61d789e21161853ad4f66746d53e157fd269b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked art. 9.1.11 (version 1465049, from 6 Feb 2023) in the archived Codex JSON: the public-organisation table (6 functions x 4 dates) and the rounding sentence match the record; definitions 40/1 (EPN unit) and Energy Decree 1.1.3, 104°/1 verified; chapter exclusions arts. 9.1.20-9.1.22, 9.1.26-9.1.30 and the 29 May 2026 decree arts. 36, 37, 68 verified; no future Codex version of art. 9.1.11; future art. 1.1.1 version from 2027 does not change the definitions used.",
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba",
+        "lk-30ed9f0d-f21f-4d99-915f-a0d02bc011d2": "971805392c567738f5346e8ebe9a29963ece1072edb0b5d7e09675fc75af6b7f"
+      }
+    },
+    {
+      "propositionId": "lk-0518e1b2-6775-45ab-9074-a2addf7558c1",
+      "inputSha256": "6c82ca81cb68b730578a40ff199112d3e7f0a659b89ca0bc37776c1aa52c8466",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6dacdbcb13c083f40cd39c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22820a3f3b1e94d20399225b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974534895b6a2ab570e698d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83c75f079f03716c34475963",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit of 19 November 2010 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used.",
+        "Annex VI (EPN calculation method) of the Energiebesluit: archived Codex item holds only a Gazette link and later amendment texts; method not read.",
+        "Energiebesluit art. 9.1.20, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 36 of the decree of 29 May 2026 only for later files): wording not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "6c82ca81cb68b730578a40ff199112d3e7f0a659b89ca0bc37776c1aa52c8466",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked the 18-row table of art. 9.1.17, § 2/1, 1° (version 1545995) cell by cell, the weighting formula, the 10% tightening of § 5 (from 1 March 2017) and definitions 11°, 40/1°, 50°; decree of 29 May 2026 amends only § 6 of art. 9.1.17 (art. 35). No duplicate ACTIVE record found.",
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      }
+    },
+    {
+      "propositionId": "lk-06c61f8c-a21d-47ff-922c-f404dfa3e397",
+      "inputSha256": "27ff1d0945e24e882a358a6e83de388cfafa667dcdaa78d6ac3c93966136c9f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0014eddea167bfc41992b10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09aa98f04c9dd97d8aa7831d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72a1354add05092178bcec16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit of 19 November 2010 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used.",
+        "Annex V (EPW calculation method) of the Energiebesluit: archived Codex item holds only a Gazette link and later amendment texts; method not read.",
+        "Annex VI (EPN calculation method) of the Energiebesluit: archived Codex item holds only a Gazette link and later amendment texts; method not read.",
+        "Energiebesluit art. 9.1.20, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 36 of the decree of 29 May 2026 only for later files): wording not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "27ff1d0945e24e882a358a6e83de388cfafa667dcdaa78d6ac3c93966136c9f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked art. 9.1.12/4, third paragraph (version 1508359, from 5 July 2024): 130% minimum for files from 1 January 2025, on-site generators, water-based central heating; Annex V 10.6 / Annex VI 7.7 inserted by the BVR of 3 May 2024 as quoted. Art. 9.1.12/4 is not amended by the decree of 29 May 2026. Distinct from lk-492b7768 (first paragraph) and lk-796c6e3b (second paragraph).",
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      }
+    },
+    {
+      "propositionId": "lk-21aceebc-ee7c-41b2-8599-8c0e826dd155",
+      "inputSha256": "a53e82b323355328ab70c557d852a435c5c2df8a38397d5f57f925e9b92aafac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-089d7b1326d2ff40f020560e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b76fa99e78471b917dca2bc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548d7329321eae42005479e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit of 19 November 2010 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used.",
+        "Annex VI (EPN calculation method) of the Energiebesluit: archived Codex item holds only a Gazette link and later amendment texts; method not read.",
+        "Energiebesluit art. 9.1.20, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 36 of the decree of 29 May 2026 only for later files): wording not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "a53e82b323355328ab70c557d852a435c5c2df8a38397d5f57f925e9b92aafac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked art. 9.1.11, § 2 and § 4 (version 1465049): E100/E70/E60/E55, public-organisation offices E50 from 2016, 10% tightening from 2014 (2013 for public organisations), the § 3 cross-reference to paragraaf 1, and art. 9.1.9, §§ 1-2. Historical scope stated correctly.",
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      }
+    },
+    {
+      "propositionId": "lk-2722d583-d8ca-4468-9c17-9aa9d3998672",
+      "inputSha256": "37e41e7b02e9945ec3886cd6a826d541eba79b07e7e2fa8996b80aabfc0d53ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-35a41aeef010376e9193425a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9177b466a33dfa6340995d62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0428e1a663daad82eb7d1c1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit of 19 November 2010 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used.",
+        "Annex XIII (S-level calculation method) of the Energiebesluit: not archived, not read.",
+        "Energiebesluit art. 9.1.12/5, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 34 of the decree of 29 May 2026 only for later files): wording not archived, not read.",
+        "Energiebesluit art. 9.1.20, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 36 of the decree of 29 May 2026 only for later files): wording not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "37e41e7b02e9945ec3886cd6a826d541eba79b07e7e2fa8996b80aabfc0d53ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked art. 9.1.12/5 (version 1545994) and art. 34 and 68 of the decree of 29 May 2026: the archived text is the post-amendment text, the E25/E20 route was the third paragraph before the amendment and art. 34 does not change it; conditions of arts. 9.1.12/2 and 9.1.12/4, second paragraph verified. Unknown pre-2027 second paragraph is correctly bounded.",
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba",
+        "lk-63d9e99a-051e-4358-bd80-ab2328844794": "3fa15a037d40fddafd53cc4847dbfcc8df9d7656cd15bcad217502fadb05d64a",
+        "lk-796c6e3b-a826-48a0-b39c-d79d26eb6bb1": "a66ffc5b91d0c25465a7bc78f2437fe442f9fb6f63082b44e46e330c7ffe19df"
+      }
+    },
+    {
+      "propositionId": "lk-30ed9f0d-f21f-4d99-915f-a0d02bc011d2",
+      "inputSha256": "971805392c567738f5346e8ebe9a29963ece1072edb0b5d7e09675fc75af6b7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-089d7b1326d2ff40f020560e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a28159d7f5ec9f353505bab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548d7329321eae42005479e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73851119b8901827a81f2cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974534895b6a2ab570e698d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit of 19 November 2010 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used.",
+        "Annex VI (EPN calculation method) of the Energiebesluit: archived Codex item holds only a Gazette link and later amendment texts; method not read.",
+        "Energiebesluit art. 9.1.20, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 36 of the decree of 29 May 2026 only for later files): wording not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "971805392c567738f5346e8ebe9a29963ece1072edb0b5d7e09675fc75af6b7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked the 18-row table of art. 9.1.11, § 2/1, first paragraph cell by cell, the weighting formula, § 3/1, § 4, § 6 and art. 9.1.9, § 2, second paragraph. Public-organisation table is recorded separately in lk-0280b608 (EXCEPTION_TO).",
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      }
+    },
+    {
+      "propositionId": "lk-63d9e99a-051e-4358-bd80-ab2328844794",
+      "inputSha256": "3fa15a037d40fddafd53cc4847dbfcc8df9d7656cd15bcad217502fadb05d64a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-35a41aeef010376e9193425a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f087d6bd40bd71aa217d0238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9d81d8ca86855053b497fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a724682977772969e0e18a10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-443c01a9a868b576bb9e1ddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0428e1a663daad82eb7d1c1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit of 19 November 2010 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used.",
+        "Annex XIII (S-level calculation method) of the Energiebesluit: not archived, not read.",
+        "Energiebesluit art. 9.1.12/5, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 34 of the decree of 29 May 2026 only for later files): wording not archived, not read.",
+        "Energiebesluit art. 9.1.20, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 36 of the decree of 29 May 2026 only for later files): wording not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "3fa15a037d40fddafd53cc4847dbfcc8df9d7656cd15bcad217502fadb05d64a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked art. 9.1.12/5, first paragraph (S31 from 2018, S28 from 2022), arts. 9.1.23 and 9.1.24 last paragraphs (S-level exemptions) and arts. 34, 38, 39 and 68 of the decree of 29 May 2026 (heritage exemptions only for files from 1 January 2027). Definition 97°/1 S-level verified.",
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      }
+    },
+    {
+      "propositionId": "lk-70462f28-ab91-41af-a1cb-c044a60bae0c",
+      "inputSha256": "4ec09920edb56d786d4685d7e18916a92c4d3bec3130897535140e1a0ddf059c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-83c75f079f03716c34475963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38eca9b867f1017137a04d5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974534895b6a2ab570e698d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit of 19 November 2010 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used.",
+        "Annex V (EPW calculation method) of the Energiebesluit: archived Codex item holds only a Gazette link and later amendment texts; method not read.",
+        "Energiebesluit art. 9.1.20, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 36 of the decree of 29 May 2026 only for later files): wording not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "4ec09920edb56d786d4685d7e18916a92c4d3bec3130897535140e1a0ddf059c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked art. 9.1.17, § 5 (version 1545995): items 1°-3° with start dates, the second paragraph, the 30 kWh participant derogation and the 10% tightening of the E-level of §§ 1 and 2/1; system list of art. 9.1.12/2, first paragraph verified. Combining three dated tiers and the consequence in one record follows the article structure; acceptable.",
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      }
+    },
+    {
+      "propositionId": "lk-a82fc5ad-6232-48b6-84ef-e27ee78b9392",
+      "inputSha256": "5bba2df63a3ce8d5ce052a574eebf4c351c2a6587783afeba2cbe71496d6d411",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1c21b3189328d1713448b03a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f087d6bd40bd71aa217d0238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abd03b3218e2dcbcb5434438",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73851119b8901827a81f2cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit of 19 November 2010 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used.",
+        "Annex V (EPW calculation method) of the Energiebesluit: archived Codex item holds only a Gazette link and later amendment texts; method not read.",
+        "Energiebesluit art. 9.1.20, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 36 of the decree of 29 May 2026 only for later files): wording not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "5bba2df63a3ce8d5ce052a574eebf4c351c2a6587783afeba2cbe71496d6d411",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked art. 9.1.11, § 1 (E100 to E30 with dates), § 4 (10% from 2014 for residential buildings, from 2015 for EPW units; 15/15/30% from 2023), § 6, art. 9.1.8 and Energy Decree 1.1.3, 99°.",
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      }
+    },
+    {
+      "propositionId": "lk-d182e25c-1905-47a2-a28b-f9b7dea72e5a",
+      "inputSha256": "0b48361a0faefaefa3e8d3d29294cc0b9ffda78d6218d5783d3e24372dfb5a4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6dacdbcb13c083f40cd39c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22820a3f3b1e94d20399225b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit of 19 November 2010 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used.",
+        "Annex VII (maximum U-values / minimum R-values) of the Energiebesluit: tables not archived, not read.",
+        "Energiebesluit art. 9.1.20, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 36 of the decree of 29 May 2026 only for later files): wording not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "0b48361a0faefaefa3e8d3d29294cc0b9ffda78d6218d5783d3e24372dfb5a4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked art. 9.1.17, § 2/1, 3° (maximum U-value of Annex VII only), definitions 40/1° and 50°, and that arts. 9.1.23/9.1.24 derogate from art. 9.1.15, not expressly from art. 9.1.17.",
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      }
+    },
+    {
+      "propositionId": "lk-e2622962-72e8-4da8-9921-2a4aee713a81",
+      "inputSha256": "b08c31a3d1b761dcd68b398dabecb31c067a2733463841e62798d162c955e55d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-83c75f079f03716c34475963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0014eddea167bfc41992b10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09aa98f04c9dd97d8aa7831d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72a1354add05092178bcec16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit of 19 November 2010 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used.",
+        "Annex V (EPW calculation method) of the Energiebesluit: archived Codex item holds only a Gazette link and later amendment texts; method not read.",
+        "Annex VI (EPN calculation method) of the Energiebesluit: archived Codex item holds only a Gazette link and later amendment texts; method not read.",
+        "Energiebesluit art. 9.1.20, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 36 of the decree of 29 May 2026 only for later files): wording not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "b08c31a3d1b761dcd68b398dabecb31c067a2733463841e62798d162c955e55d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked art. 9.1.17, § 5/1 (version 1545995): 130% minimum for major energy renovations notified or applied for from 1 January 2025; § 5 tightening does not refer to § 5/1. Annex V 10.6 / VI 7.7 legend as quoted.",
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      }
+    },
+    {
+      "propositionId": "lk-e5c56a92-deac-4cd8-b105-3338049e8dd4",
+      "inputSha256": "36f094a962783a456a47e20d50e4f08aef693de3b4e671a5a5ec9716fa08e515",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6dacdbcb13c083f40cd39c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22820a3f3b1e94d20399225b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b24b70f7226aef219e3418f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit of 19 November 2010 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used.",
+        "Annex X (ventilation requirements for non-residential units) of the Energiebesluit: not archived, not read.",
+        "Energiebesluit art. 9.1.20, second paragraph, as it still applies to files notified or applied for before 1 January 2027 (repealed by art. 36 of the decree of 29 May 2026 only for later files): wording not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "36f094a962783a456a47e20d50e4f08aef693de3b4e671a5a5ec9716fa08e515",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked art. 9.1.17, § 2/1, 2° and art. 9.1.7 (Annex X); art. 54 of the decree of 29 May 2026 (new Annex X table row) applies only to files from 1 January 2027 under art. 68.",
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      }
+    },
+    {
+      "propositionId": "lk-f4973d45-4205-449f-89b7-24f68ba81717",
+      "inputSha256": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energy Decree of 8 May 2009 and any amendment after the Codex archive date: not archived, not read; the Codex consolidation was used."
+      ],
+      "attestation": {
+        "propositionSha256": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements bind building works in the Flemish Region that need an environmental permit for urban planning acts or a notification; a Belgian construction company carrying out such works, or acting as promoter-builder or permit holder (then the EPB declarant under Energy Decree art. 11.1.9), must deliver buildings meeting this requirement.",
+        "blind": true
+      },
+      "notes": "Checked Energy Decree art. 11.1.9, § 1, first paragraph (version 1462758, from 1 April 2023) and art. 11.1.1, § 1. Transfer (§ 1, second paragraph) and promoter-builder (§ 2) rules are stated in lk-f6089f0e and lk-bf47cf8c; not duplicates."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.2
+    }
+  ],
+  "notes": "Blind initial review by claude-w25-rev-a (claude-opus-5-5). All members verified against the archived Codex JSON of the Energiebesluit 2010 and Energy Decree 2009 and the archived decree of 29 May 2026 (identical at the base commit and at origin/main b394cb14). Member and dependency digests recomputed with scripts/legal-review.py proposition_digest at origin/main and equal to the prepared bundle. Only bundle passages were cited; no sourceSnapshot needed."
+}
