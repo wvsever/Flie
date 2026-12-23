@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-0676a592-0c03-4591-ad6d-10b59a66547b",
+  "kind": "financial",
+  "title": "Flemish heritage municipality subsidy: yearly health-index adjustment from 1 January 2025 on the December 2024 base (Government decree Article 10.1.43, second paragraph)",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-7fa5f48d-be81-400a-8c53-247abdcbb326"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-dc23f07574d91d4100cc3a14",
+      "versionId": "1456011",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "Vanaf 1 januari 2025 wordt de subsidie vermeld in artikel 10.1.38, eerste lid jaarlijks geïndexeerd aan de hand van het cijfer van de gezondheidsindex van de maand december van het jaar vóór de vastlegging van de subsidie met als basisindexcijfer het cijfer van de gezondheidsindex van december 2024."
+    }
+  ],
+  "actor": {
+    "text": "The authority that calculates the subsidy. The article uses the passive and names no body.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Index the subsidy for recognised heritage municipalities (Article 10.1.38, first paragraph) every year with the health index of December of the year before the subsidy is committed (vastlegging).",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "From 1 January 2025. The index used is that of December of the year before the commitment of the subsidy.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Base index: the health index of December 2024.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Read in the archived Codex Vlaanderen consolidation: Article 10.1.43, version 1456011 (publisher start 1 January 2023, no end date). The publisher dates are not a verified effective period; the Official Gazette text was not compared.",
+    "The amounts of Article 10.1.38, first paragraph (EUR 90,000, EUR 50,000 or EUR 10,000 depending on the municipality) were read but have no record of their own yet; this link is unresolved.",
+    "Negative scenario: a subsidy committed before 1 January 2025 is not indexed under this paragraph.",
+    "LR5 improvement 2026-12-23: split from lk-3e61e7b5-90b7-4a3b-839e-af70033f18ad (review claude-20261223-rv16b, package lp-b66b36060381a050959c1fb3).",
+    "The article gives no rounding rule and no index figures; none are stated here.",
+    "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-3e61e7b5-90b7-4a3b-839e-af70033f18ad",
+      "evidenceIds": ["e1"],
+      "note": "Municipality part of the compound record; e1 repeats its e2."
+    }
+  ],
+  "review": null
+}

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a6570a3b-f524-4bdb-986e-df85724117b2",
   "kind": "exception",
-  "title": "REACH Annex XVII entry 77: construction-envelope formaldehyde derogation",
+  "title": "REACH Annex XVII entry 77 point 1(c) and (d): the formaldehyde emission limits do not apply to certain articles used outside the building envelope or intended only for industrial or professional use",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -25,41 +25,61 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "voorwerpen die uitsluitend bestemd zijn voor industrieel of beroepsmatig gebruik, tenzij het daaruit vrijkomende formaldehyde onder voorzienbare gebruiksomstandigheden leidt tot blootstelling van het grote publiek;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-c835b1fff3ba2f0aa2765241",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De eerste alinea is niet van toepassing op:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-c835b1fff3ba2f0aa2765241",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1. Mogen na 6 augustus 2026 niet in de handel worden gebracht in voorwerpen, indien, onder de in aanhangsel 14 uiteengezette testvoorwaarden, de concentratie van de formaldehyde die uit die voorwerpen vrijkomt hoger is dan:"
     }
   ],
   "actor": {
-    "text": "Supplier assessing entry 77 point 1 applicability.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Anyone placing articles on the market to whom the entry 77 point 1 restriction would otherwise apply.",
+    "evidenceIds": ["e4", "e3"]
   },
   "action": {
-    "text": "Distinguish the specific exterior-envelope exception and the separate qualified industrial or professional-use exception.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "The entry 77 point 1 formaldehyde restriction does not apply to an article that meets either exception (c) or exception (d). The two are alternatives: meeting one is enough.",
+    "evidenceIds": ["e3", "e1", "e2"]
   },
   "conditions": [
     {
-      "text": "Exterior-envelope use must be exclusively outside building envelope and vapour barrier with no release into indoor air.",
-      "evidenceIds": ["e1"]
+      "text": "EITHER exception (c), all of the following together: the article is in construction works, it is used only outside the building envelope and the vapour barrier, and no formaldehyde is released from it into indoor air.",
+      "evidenceIds": ["e3", "e1"]
     },
     {
-      "text": "Industrial or professional-only articles do not qualify for that exception if foreseeable use exposes the general public.",
-      "evidenceIds": ["e2"]
+      "text": "OR exception (d): the article is intended only for industrial or professional use, and the formaldehyde it releases does not lead to exposure of the general public under foreseeable conditions of use.",
+      "evidenceIds": ["e3", "e2"]
     }
   ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Entry 77 point 1(c)–(d) exceptions. No blanket exemption for construction materials or contractors. Verify intended installation and actual release conditions, and other applicable rules.",
+    "Entry 77 point 1(c)–(d) exceptions. No blanket exemption for construction materials or contractors: failing one exception does not rule out the other, and an unknown fact does not satisfy either. Verify intended installation and actual release conditions, and other applicable rules.",
+    "Point 1 lists ten exceptions; the full list is in lk-54064f41-fc07-42bf-846c-e504093c493b, which also states (c) and (d). This record is kept unsplit as the detailed reading of the two exceptions most relevant to construction articles, so that no further duplicate records are created.",
     "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "13c40de42b2a08ccde7070bf651983685277027f4fa2aecb1df682a6ec77063b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex XVII entry 77 point 1 read with all its exceptions; the formaldehyde emission limit for articles placed on the market from 6 August 2026 and its exceptions (c) for articles used only outside the building envelope and (d) for professional-only articles are quoted correctly; it binds whoever places such articles on the market, which may include a company supplying and installing building products."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-54064f41-fc07-42bf-846c-e504093c493b",
+      "evidenceIds": ["e3", "e1", "e2"],
+      "note": "Point 1(c) and (d) each take articles out of the entry 77 point 1 restriction."
+    }
+  ]
 }

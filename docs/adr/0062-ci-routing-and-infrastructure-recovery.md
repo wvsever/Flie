@@ -28,3 +28,21 @@ Review of the queue found three ways for one PR to hold the others indefinitely 
 - Nothing weakens a check: the required check, rulesets, history guard, evidence and graph validation, independent review, package signatures and lockfile integrity are unchanged. Re-running failed jobs runs the same workflow definition on the same commit.
 - A re-run or dispatched run uses the workflow file of the branch it runs on. Publications created before this change keep full CI and the old installation until the Factory synchronizes them with main.
 - The LR7 quality pipeline remains a separate, non-required workflow; its pull-request runs on publication branches still wait for approval, as before.
+
+## Amendment of 23 December 2026: a short routing job and runners for the queue
+
+Measured on the 20 merges between 09:01 and 11:46 UTC on 23 December: a median of 482 s between merges, mostly one CI run after another. Every job waited about 50 s for classification, of which 41 s was a full checkout, and jobs of queued PRs waited about 32 minutes in total for a runner while main's own CI held the most slots (running jobs peaked at 20).
+
+1. **Classification only routes.** It fetches commits and trees, not file contents, and checks out only `.github/scripts`. The history guard, runner policy, routing, retry, receipt and queue tests, and the Markdown-only repository checks moved unchanged to the job `Guard history and test CI policy`, which runs beside the selected jobs. The required check fails unless that job succeeded, in every scope. A failed guard no longer prevents the selected jobs from starting; it still fails the run.
+2. **Main yields runners.** On pushes to `main`, `max-parallel` limits the browser shards to three and the demo rehearsals to one at a time. Every job still runs; main's result, and so the demo refresh, arrives a few minutes later.
+3. **History reconciliations are legal records.** `ci-scope.py` did not know `review/history-reconciliations/hr-<sha256>.json`, so data-only publications ran the full suite and could not be [batched](../merge-queue-batches.md).
+
+The effect on merge throughput is not measured yet.
+
+## Amendment: main pushes reuse the merge queue's verdict (23 December 2026)
+
+Approved by the owner on 23 December 2026 in the project thread. Every merge in the sample of the last 15 landed a tree that the PR head's required CI had already passed, so main-push CI repeated about 22 runner-minutes on identical bytes while the 20 hosted runners were saturated.
+
+- **Decision.** On an unforced push to `main` that is a merge of a PR head onto the previous tip, with an identical tree and a head that already contained that tip, `.github/scripts/ci-adopt.py` finds a completed, successful `ci.yml` run from this repository on that head (pull request or branch dispatch). If every job the push would skip passed there, the push skips static checks, backend, operations, demo rehearsals and browser shards. The aggregate check accepts this only together with the "Reuse merge-queue CI result" marker job. Angular unit tests and the legal knowledge index still run, because they record trusted-main receipts and caches. Main pushes that reuse no verdict keep the earlier amendment's `max-parallel` limits.
+- **Trust.** The adopted run executed the same workflow and code as `main`, so this adds no new trust in pull-request code. Anything unverifiable runs the jobs.
+- **Consequences.** Demo auto-deploy accepts a reused verdict only through the marker and the full verdict on the merged head. The manual `deploy.yml` gate is unchanged, and a dispatch on `main` still runs full CI. The static job's caches are saved only by full main runs, so they refresh less often.
