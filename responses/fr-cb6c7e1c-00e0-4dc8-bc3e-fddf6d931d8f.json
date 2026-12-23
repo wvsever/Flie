@@ -1,0 +1,53 @@
+{
+ "errors": [
+  {
+   "code": "PUBLICATION_EVIDENCE_BINDING_INVALID",
+   "message": "publish.sync: 2 evidence binding blocker(s); nothing was pushed"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-23T15:48:48Z",
+  "executorCommit": "84f03d59ccb6235d9b52f3d41c6c0dccec2cd2f0",
+  "requestCommit": "0153f56056368a94b4e0af1e6717ede081f18a78",
+  "resourceUsage": {
+   "processCpuNanoseconds": 5294117859,
+   "processPeakRssBytes": 435605504,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 5294117829,
+   "waitedChildCpuNanoseconds": 4802623000,
+   "waitedChildPeakRssBytes": 604094464
+  },
+  "runAttempt": "1",
+  "runId": "51373171712",
+  "startedAt": "2026-12-23T15:48:37Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "publish.sync",
+ "requestId": "fr-cb6c7e1c-00e0-4dc8-bc3e-fddf6d931d8f",
+ "requestSha256": "7788e87052294971862f05d7eb6ba3c23d202cf8f0d9d8fb8915222d29ffaf2e",
+ "result": {
+  "blockers": [
+   {
+    "actualDigest": "3976f221e89159ba3d2bb527cc133da09cbf025aa0d8fda3bcf67b83962350fb",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-32c087e1-4fa2-43e8-912d-ad5c696170e1",
+    "expectedDigest": "3a428d998f4bda31091fc528df72517637d69947f8c9031a8e5aef8343935dcb",
+    "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227105",
+    "resultPath": "docs/legal-knowledge/review/results/lp-ee7b1b2176e7371a48840bce-INITIAL_REVIEW-claude-20261223-b39-rv1.json"
+   },
+   {
+    "actualDigest": "3976f221e89159ba3d2bb527cc133da09cbf025aa0d8fda3bcf67b83962350fb",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-32c087e1-4fa2-43e8-912d-ad5c696170e1",
+    "expectedDigest": "3a428d998f4bda31091fc528df72517637d69947f8c9031a8e5aef8343935dcb",
+    "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227110",
+    "resultPath": "docs/legal-knowledge/review/results/lp-ee7b1b2176e7371a48840bce-INITIAL_REVIEW-claude-20261223-b39-rv1.json"
+   }
+  ],
+  "stage": "publish.sync"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "flie-merge-queue",
+ "status": "STALE"
+}
