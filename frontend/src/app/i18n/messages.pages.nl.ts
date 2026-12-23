@@ -3707,6 +3707,15 @@ export const pagesNl: PageMessages = {
     'Kies vandaag of een vroegere dag: alleen werkelijk afgelegde kilometers tellen.',
   'travelDays.source':
     'Bron: collectieve arbeidsovereenkomst van 30 september 2019 over de reiskosten (156421/CO/124), gewijzigd in 2023 en 2026. De omschrijvingen zijn ingekort en niet door een specialist gevalideerd.',
+  'travelYear.title': 'Kilometers in {year}',
+  'travelYear.intro':
+    'Telt mee voor de mobiliteitsdag, die de sector-cao geeft vanaf {limit} km per jaar met een mobiliteitsvergoeding.',
+  'travelYear.total': '{km} van {limit} km',
+  'travelYear.reached':
+    'Volgens deze kilometers heeft de arbeider recht op een mobiliteitsdag, op te nemen in overleg met u tegen 31 maart {next}.',
+  'travelYear.empty': 'Geen kilometers die dit jaar meetellen.',
+  'travelYear.limits':
+    'Alleen dagen die in Flie zijn vastgelegd en nog bewaard worden, tellen mee: dagen met personeelsvervoer volledig, andere dagen vanaf 10 km, de fiets niet. Bron: cao PC 124 van 5 februari 2026 (201204/CO/124), art. 5, en van 30 september 2019, art. 10. Of de cao van 2026 algemeen verbindend is, weet Flie niet, en geen specialist heeft dit nagekeken.',
   'travelDays.role.passenger': 'Passagier in een bedrijfsvoertuig',
   'travelDays.role.driver-staff': 'Vervoerde personeel met een bedrijfsvoertuig',
   'travelDays.role.driver-alone': 'Reed alleen op vraag van de werkgever',
@@ -3926,6 +3935,11 @@ export const pagesNl: PageMessages = {
   'choices.workerFields.on': 'Ja: werknemers mogen ze invullen, nooit verplicht',
   'choices.workerFields.note':
     'Hoe dan ook kan het kantoor beide invullen of verbeteren bij de goedkeuring, en ze staan in het bestand voor de boekhouder en in de facturen van een periode. De schermen van een werknemer blijven eenvoudig, tenzij het bedrijf meer nodig heeft.',
+  'choices.mobility.title': 'Dagelijkse verplaatsingen: kilometers van het jaar',
+  'choices.mobility.question': 'Wat telt de pagina met dagelijkse verplaatsingen op?',
+  'choices.mobility.count': 'De kilometers van elke arbeider in het jaar, voor de mobiliteitsdag',
+  'choices.mobility.note':
+    'Standaard uit. Alleen beheerders zien de telling. Ze gebruikt de verplaatsingen die u al vastlegt en bewaart niets extra; uitschakelen verwijdert niets.',
   'choices.diary.title': 'Werfdagboek: koude en warme dagen',
   'choices.diary.question': 'Wat biedt het werfdagboek aan?',
   'choices.diary.temperature':

@@ -2558,6 +2558,8 @@ async function companyChoices(): Promise<{
     economicNoticeAdvice: 'social-secretariat',
     // The site diary's cold and heat tick list (BC37); off in a new installation.
     diaryTemperature: true,
+    // The yearly kilometres on the daily travel page (BC35); off in a new installation.
+    mobilityCount: true,
     version: 0,
   });
 }

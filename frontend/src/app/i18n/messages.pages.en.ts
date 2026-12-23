@@ -3649,6 +3649,15 @@ export const pagesEn = {
   'travelDays.future': 'Choose today or an earlier day: only kilometres really travelled count.',
   'travelDays.source':
     'Source: collective agreement of 30 September 2019 on travel costs (156421/CO/124), as changed in 2023 and 2026. The descriptions are shortened and have not been validated by a specialist.',
+  'travelYear.title': 'Kilometres in {year}',
+  'travelYear.intro':
+    'Counts towards the mobility day, which the sector agreement gives from {limit} km a year with a mobility allowance.',
+  'travelYear.total': '{km} of {limit} km',
+  'travelYear.reached':
+    'By these kilometres the worker has a right to a mobility day, taken in agreement with you by 31 March {next}.',
+  'travelYear.empty': 'No kilometres that count this year.',
+  'travelYear.limits':
+    'Only days recorded in Flie and still kept are counted: days driving staff in full, other days from 10 km, the bicycle not at all. Source: PC 124 agreement of 5 February 2026 (201204/CO/124), art. 5, and of 30 September 2019, art. 10. Whether the 2026 agreement is generally binding is not known in Flie, and no specialist has checked this.',
   'travelDays.role.passenger': 'Passenger in a company vehicle',
   'travelDays.role.driver-staff': 'Drove staff in a company vehicle',
   'travelDays.role.driver-alone': 'Drove alone at the employer’s request',
@@ -3861,6 +3870,11 @@ export const pagesEn = {
   'choices.workerFields.on': 'Yes: workers may type them, never required',
   'choices.workerFields.note':
     'Either way the office can fill in or correct both at approval, and they appear in the accountant’s file and in the invoices for a period. A worker’s screens stay simple unless the company needs more.',
+  'choices.mobility.title': 'Daily travel: the year’s kilometres',
+  'choices.mobility.question': 'What does the daily travel page add up?',
+  'choices.mobility.count': 'Each worker’s kilometres of the year, towards the mobility day',
+  'choices.mobility.note':
+    'Off by default. Only administrators see the count. It uses the travel you already record and stores nothing more; switching it off deletes nothing.',
   'choices.diary.title': 'Site diary: cold and hot days',
   'choices.diary.question': 'What does the site diary offer?',
   'choices.diary.temperature': 'A tick list of measures for a day marked as cold or hot',

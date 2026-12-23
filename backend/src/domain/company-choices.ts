@@ -74,6 +74,11 @@ export interface CompanyChoiceValues {
   readonly economicNoticeAdvice: ChoiceAdvice | null;
   /** Whether the site diary offers the cold and heat tick list (BC37, ADR 0051 amendment). */
   readonly diaryTemperature: boolean;
+  /**
+   * Whether the daily travel page adds up each worker's kilometres of a year towards the PC 124
+   * mobility day (ADR 0077 amendment); off by default.
+   */
+  readonly mobilityCount: boolean;
 }
 
 /** The six worker-screen choices, in page order; one card on the page holds them. */
@@ -118,7 +123,8 @@ export type ChoiceCard =
   | 'workerInvoiceFields'
   | 'workerScreens'
   | 'economicNotice'
-  | 'diaryTemperature';
+  | 'diaryTemperature'
+  | 'mobilityCount';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -129,6 +135,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'workerScreens',
   'economicNotice',
   'diaryTemperature',
+  'mobilityCount',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -161,6 +168,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   diaryTemperature: false,
+  mobilityCount: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -175,6 +183,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     workerScreens: null,
     economicNotice: null,
     diaryTemperature: null,
+    mobilityCount: null,
   },
   version: 0,
 };
@@ -183,7 +192,7 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `paymentYears`, `workerInvoiceFields`, `diaryTemperature`, a worker-screen choice or the notice count,
+ * `paymentYears`, `workerInvoiceFields`, `diaryTemperature`, `mobilityCount`, a worker-screen choice or the notice count,
  * from a page saved before that choice existed, keeps the current value; null clears the count to
  * unknown.
  */
@@ -238,6 +247,8 @@ export function readChoiceValues(
     return { ok: false, field: 'economicNoticeAdvice' };
   const temperature = body['diaryTemperature'] ?? current.diaryTemperature;
   if (typeof temperature !== 'boolean') return { ok: false, field: 'diaryTemperature' };
+  const mobility = body['mobilityCount'] ?? current.mobilityCount;
+  if (typeof mobility !== 'boolean') return { ok: false, field: 'mobilityCount' };
   return {
     ok: true,
     values: {
@@ -253,6 +264,7 @@ export function readChoiceValues(
       // An adviser without a count says nothing: unknown stays without one.
       economicNoticeAdvice: count === null ? null : (advice as ChoiceAdvice | null),
       diaryTemperature: temperature,
+      mobilityCount: mobility,
     },
   };
 }
@@ -282,6 +294,7 @@ export function changedCards(
   )
     changed.push('economicNotice');
   if (before.diaryTemperature !== after.diaryTemperature) changed.push('diaryTemperature');
+  if (before.mobilityCount !== after.mobilityCount) changed.push('mobilityCount');
   return changed;
 }
 

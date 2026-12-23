@@ -78,6 +78,50 @@ describe('daily travel', () => {
       expect((await call(`${PATH}${query}`, { cookie: admin })).status).toBe(422);
   });
 
+  it('adds up a year only once the company switched it on, from the tenths stored', async () => {
+    const YEAR = '/api/v1/payroll/travel-year';
+    const read = async (year = '2026') =>
+      json(await call(`${YEAR}?year=${year}`, { cookie: admin }));
+    // Written straight to the table: the route refuses a day still to come.
+    const put = (date: string, role: string, tenths: number, worker = ROBIN) =>
+      env.DB.prepare(
+        `INSERT INTO travel_days (id, worker_id, travel_date, role, kilometre_tenths, created_at)
+         VALUES (?, ?, ?, ?, ?, '2026-12-31T00:00:00Z')`,
+      )
+        .bind(crypto.randomUUID(), worker, date, role, tenths)
+        .run();
+    await put('2026-01-01', 'own', 60);
+    await put('2026-01-01', 'train', 40); // together 10 km: counts
+    await put('2026-01-02', 'own', 99); // 9.9 km: does not
+    await put('2026-01-03', 'driver-staff', 42); // driving staff counts from the first kilometre
+    await put('2026-01-03', 'own', 10); // the day stays under 10 km: only the driving counts
+    await put('2026-01-04', 'bicycle', 300); // never
+    await put('2026-12-31', 'passenger', 1001);
+    await put('2025-12-31', 'own', 500);
+    await put('2027-01-01', 'own', 500);
+    const off = { year: 2026, thresholdKilometres: 28500, enabled: false, workers: [] };
+    expect(await read()).toEqual(off);
+
+    const choices = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...choices, mobilityCount: true },
+    });
+    expect(saved.status).toBe(200);
+    expect(await read()).toEqual({
+      ...off,
+      enabled: true,
+      workers: [{ workerId: ROBIN, kilometres: 114.3 }],
+    });
+
+    for (const query of ['', '?year=2025', '?year=26', '?year=2026x'])
+      expect((await call(`${YEAR}${query}`, { cookie: admin })).status).toBe(422);
+    for (const who of [DEMO.supervisor, DEMO.employee])
+      expect((await call(`${YEAR}?year=2026`, { cookie: await signIn(who) })).status).toBe(403);
+    expect((await call(`${YEAR}?year=2026`)).status).toBe(401);
+  });
+
   it('refuses supervisors, workers and visitors on every route, and removes once', async () => {
     const stored = day();
     await post(stored);

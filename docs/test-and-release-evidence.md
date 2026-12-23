@@ -56,3 +56,4 @@
 | [EV-2fdf8acb-2480-4115-b7bf-80aa08ce066c](test-and-release-evidence-details.md#ev-2fdf8acb-2480-4115-b7bf-80aa08ce066c) | References to prevention documents (BC37) |
 | [EV-8bf37272-f7d0-43d0-ae76-0081edb9f958](test-and-release-evidence-details.md#ev-8bf37272-f7d0-43d0-ae76-0081edb9f958) | Cold and heat tick list in the site diary (BC37) |
 | [EV-24728521-40eb-4fe9-a060-fa44f71fb1ca](test-and-release-evidence-details.md#ev-24728521-40eb-4fe9-a060-fa44f71fb1ca) | Structured invoice file (BC38) |
+| [EV-75514920-cc9b-4113-a1b8-74a4edf468c8](test-and-release-evidence-details.md#ev-75514920-cc9b-4113-a1b8-74a4edf468c8) | The year's kilometres towards the mobility day (BC35) |

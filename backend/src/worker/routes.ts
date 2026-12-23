@@ -215,6 +215,7 @@ export type RouteId =
   // Daily travel per worker (BC35, ADR 0077 amendment).
   | 'travelDays.list'
   | 'travelDays.add'
+  | 'travelYear.read'
   | 'travelDay.remove'
   | 'payrollPolicy.get'
   // Company choices (ADR 0045).
@@ -801,6 +802,7 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/payroll/travel-days',
     methods: { GET: 'travelDays.list', POST: 'travelDays.add' },
   },
+  { path: '/payroll/travel-year', methods: { GET: 'travelYear.read' } },
   { path: '/payroll/travel-days/:id', methods: { DELETE: 'travelDay.remove' } },
   {
     path: '/company-choices',

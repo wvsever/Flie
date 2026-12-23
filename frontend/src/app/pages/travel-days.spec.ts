@@ -13,6 +13,7 @@ import {
 } from '../shared/travel-days';
 import { settle } from '../testing/settle';
 import { TravelDays } from './travel-days';
+import type { TravelYear } from './travel-year';
 
 // BC35, ADR 0077 amendment: each worker's daily travel; synthetic data.
 const ANN = '11111111-1111-4111-8111-111111111111';
@@ -67,6 +68,11 @@ describe('TravelDays (BC35)', () => {
   const thisMonth = localToday('Europe/Brussels').slice(0, 7);
   const root = (): HTMLElement => fixture.nativeElement as HTMLElement;
   const text = (): string => root().textContent.replace(/\s+/g, ' ');
+  /** Answers every open request for a year's count; off, as in a new installation. */
+  const year = (enabled = false, workers: TravelYear['workers'] = []): void => {
+    for (const request of http.match((r) => r.url.startsWith('/api/v1/payroll/travel-year')))
+      request.flush({ year: 2026, thresholdKilometres: 28_500, enabled, workers });
+  };
   const month = (value: string, days: TravelDay[]): void => {
     http.expectOne(`${PATH}?month=${value}`).flush({ month: value, days });
   };
@@ -89,6 +95,7 @@ describe('TravelDays (BC35)', () => {
   });
 
   afterEach(() => {
+    year();
     http.verify();
     fixture.destroy();
   });
@@ -123,6 +130,36 @@ describe('TravelDays (BC35)', () => {
     month('2026-06', []);
     await settle(fixture);
     expect(root().querySelector('[role="status"]')?.textContent).toContain('Removed for Ann');
+  });
+
+  it('counts the year only once switched on, notes who reached 28,500 km and reads it again', async () => {
+    set('#travel-month', '2026-06', 'change');
+    month('2026-06', [day('a', '2026-06-01', 'own', 58)]);
+    await settle(fixture);
+    year();
+    await settle(fixture);
+    expect(root().querySelector('#travel-year-heading')).toBeNull();
+    root().querySelector<HTMLButtonElement>('[data-worker] button')?.click();
+    http.expectOne({ method: 'DELETE', url: `${PATH}/a` }).flush({ removed: true });
+    await settle(fixture);
+    month('2026-06', []);
+    year(true, [
+      { workerId: ANN, kilometres: 28_500 },
+      { workerId: 'gone', kilometres: 28_499.9 },
+    ]);
+    await settle(fixture);
+    expect(root().querySelector('#travel-year-heading')?.textContent).toContain('2026');
+    expect(text()).toContain('28,500 of 28,500 km');
+    expect(text()).toContain('28,499.9 of 28,500 km');
+    expect(root().querySelectorAll('[data-reached]')).toHaveLength(1);
+    expect(text()).toContain('by 31 March 2027');
+
+    // The threshold starts in 2026: an earlier year asks nothing and shows nothing.
+    set('#travel-month', '2025-12', 'change');
+    month('2025-12', []);
+    await settle(fixture);
+    http.expectNone((r) => r.url.includes('travel-year'));
+    expect(root().querySelector('#travel-year-heading')).toBeNull();
   });
 
   it('records a day, shows its month and keeps the trip for the next person', async () => {

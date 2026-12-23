@@ -2017,12 +2017,17 @@ function travelDayDeps(c: Context): travelDays.TravelDayDeps {
     store: c.sites.store,
     clock: c.sites.clock,
     companyTimeZone: c.sites.companyTimeZone,
+    choices: new D1CompanyChoicesStore(c.env.DB),
   };
 }
 
 const TRAVEL_DAY_HANDLERS = {
   'travelDays.list': siteRead(
     (c) => travelDays.listTravelDays(travelDayDeps(c), c.actor, c.url.searchParams.get('month')),
+    (value) => value,
+  ),
+  'travelYear.read': siteRead(
+    (c) => travelDays.travelYear(travelDayDeps(c), c.actor, c.url.searchParams.get('year')),
     (value) => value,
   ),
   'travelDays.add': (c) =>

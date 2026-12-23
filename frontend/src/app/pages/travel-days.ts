@@ -24,6 +24,7 @@ import {
   type TravelDay,
   type TravelRole,
 } from '../shared/travel-days';
+import { TravelYearCard } from './travel-year';
 
 /** One worker's day: its totals per role, and whether it stays under 10 km. */
 interface DayRow {
@@ -53,7 +54,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-travel-days',
-  imports: [RouterLink],
+  imports: [RouterLink, TravelYearCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -212,6 +213,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
           }
         }
       </section>
+      @if (year(); as year) {
+        <flie-travel-year [year]="year" [revision]="revision()" [nameOf]="nameOfWorker" />
+      }
       <p class="muted small">{{ i18n.t('travelDays.source') }}</p>
     </div>
   `,
@@ -228,6 +232,10 @@ export class TravelDays implements OnInit {
   protected readonly busy = signal(false);
   protected readonly today = signal('');
   protected readonly month = signal('');
+  /** The year of the month shown, for the yearly count. */
+  protected readonly year = computed(() => Number(this.month().slice(0, 4)));
+  protected readonly revision = signal(0);
+  protected readonly nameOfWorker = (id: string): string => this.nameOf(id);
   protected readonly workerId = signal('');
   protected readonly date = signal('');
   protected readonly role = signal<TravelRole>('passenger');
@@ -370,6 +378,7 @@ export class TravelDays implements OnInit {
     this.busy.set(true);
     try {
       this.notice.set({ text: await action(), error: false });
+      this.revision.update((n) => n + 1);
     } catch (error: unknown) {
       this.fail(error);
     } finally {

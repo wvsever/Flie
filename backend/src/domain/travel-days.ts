@@ -20,6 +20,9 @@ export type TravelRole = (typeof TRAVEL_ROLES)[number];
 /** Longest day accepted, in kilometres: a typing error is refused, not stored. */
 export const MAX_TRAVEL_KILOMETRES = 2_000;
 
+/** The mobility allowance is due from this daily total on (art. 5, § 1). */
+export const ALLOWANCE_FROM_KM = 10;
+
 export interface TravelDay {
   readonly id: string;
   readonly workerId: string;

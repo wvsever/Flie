@@ -2827,3 +2827,15 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screen:** `tests/e2e/invoices.spec.ts` downloads the file of an issued progress claim, on desktop and mobile, with Axe.
 - **Outside the repository, once:** six synthetic files against the UBL 2.1 schemas and OpenPeppol's rules of release 2026.11, without errors ([how](adr/0092-structured-invoice-file.md#how-it-was-checked)).
 - **Not covered:** a real provider or recipient; a specialist's or a native speaker's review.
+
+## EV-75514920-cc9b-4113-a1b8-74a4edf468c8
+
+**The year's kilometres towards the mobility day (BC35)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0127. Hosted CI for the pull request is the authoritative result.
+
+- **Count and access:** `backend/test/worker/travel-days-api.test.ts`: nothing added up while the choice is off; the 10 km a day, driving staff, the bicycle and both ends of the year; earlier years refused; supervisors, workers and visitors refused. `company-choices-api.test.ts` covers the choice itself.
+- **Screen:** `travel-days.spec.ts` and `company-choices.spec.ts`; `tests/e2e/travel-days.spec.ts` on desktop and mobile with Axe, with the switched-on answer as a stub because the choice is one row for the whole company.
+- **Not covered:** a real year of travel; a specialist's or a native speaker's review.

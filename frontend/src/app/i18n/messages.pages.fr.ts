@@ -3745,6 +3745,15 @@ export const pagesFr: PageMessages = {
     'Choisissez aujourd’hui ou un jour passé : seuls les kilomètres réellement parcourus comptent.',
   'travelDays.source':
     'Source : convention collective de travail du 30 septembre 2019 sur les frais de déplacement (156421/CO/124), modifiée en 2023 et 2026. Les descriptions sont abrégées et n’ont pas été validées par un spécialiste.',
+  'travelYear.title': 'Kilomètres en {year}',
+  'travelYear.intro':
+    'Compte pour le jour de mobilité, que la CCT du secteur accorde à partir de {limit} km par an avec une indemnité de mobilité.',
+  'travelYear.total': '{km} sur {limit} km',
+  'travelYear.reached':
+    'Selon ces kilomètres, l’ouvrier a droit à un jour de mobilité, à prendre en accord avec vous au plus tard le 31 mars {next}.',
+  'travelYear.empty': 'Aucun kilomètre qui compte cette année.',
+  'travelYear.limits':
+    'Seuls les jours enregistrés dans Flie et encore conservés comptent : les jours de transport de personnel en entier, les autres à partir de 10 km, le vélo jamais. Source : CCT de la CP 124 du 5 février 2026 (201204/CO/124), art. 5, et du 30 septembre 2019, art. 10. Flie ne sait pas si la CCT de 2026 est rendue obligatoire, et aucun spécialiste n’a vérifié ceci.',
   'travelDays.role.passenger': 'Passager d’un véhicule de l’entreprise',
   'travelDays.role.driver-staff': 'A conduit du personnel avec un véhicule de l’entreprise',
   'travelDays.role.driver-alone': 'A conduit seul à la demande de l’employeur',
@@ -3967,6 +3976,12 @@ export const pagesFr: PageMessages = {
   'choices.workerFields.on': 'Oui : les travailleurs peuvent les saisir, jamais obligatoires',
   'choices.workerFields.note':
     'Dans les deux cas, le bureau peut compléter ou corriger les deux lors de l’approbation, et ils figurent dans le fichier du comptable et dans les factures d’une période. Les écrans d’un travailleur restent simples, sauf si l’entreprise a besoin de plus.',
+  'choices.mobility.title': 'Déplacements journaliers : kilomètres de l’année',
+  'choices.mobility.question': 'Que totalise la page des déplacements journaliers ?',
+  'choices.mobility.count':
+    'Les kilomètres de chaque ouvrier sur l’année, pour le jour de mobilité',
+  'choices.mobility.note':
+    'Désactivé par défaut. Seuls les administrateurs voient le total. Il utilise les déplacements déjà enregistrés et ne conserve rien de plus ; le désactiver ne supprime rien.',
   'choices.diary.title': 'Journal de chantier : journées froides et chaudes',
   'choices.diary.question': 'Que propose le journal de chantier ?',
   'choices.diary.temperature':

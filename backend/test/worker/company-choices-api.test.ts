@@ -25,6 +25,7 @@ const DEFAULTS = {
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   diaryTemperature: false,
+  mobilityCount: false,
 };
 
 let admin = '';
@@ -57,6 +58,7 @@ describe('company choices (ADR 0045)', () => {
         workerScreens: null,
         economicNotice: null,
         diaryTemperature: null,
+        mobilityCount: null,
       },
       version: 0,
     });
@@ -167,6 +169,7 @@ describe('company choices (ADR 0045)', () => {
         economicNoticeCount: null,
         economicNoticeAdvice: null,
         diaryTemperature: 0,
+        mobilityCount: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -186,6 +189,7 @@ describe('company choices (ADR 0045)', () => {
         economicNoticeCount: null,
         economicNoticeAdvice: null,
         diaryTemperature: 0,
+        mobilityCount: 0,
       },
     ]);
   });

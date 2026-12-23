@@ -1,5 +1,5 @@
-import type { TravelDayStore } from '../../application/travel-days';
-import type { TravelDay, TravelRole } from '../../domain/travel-days';
+import type { TravelDayStore, WorkerYear } from '../../application/travel-days';
+import { ALLOWANCE_FROM_KM, type TravelDay, type TravelRole } from '../../domain/travel-days';
 
 interface Row {
   id: string;
@@ -44,6 +44,25 @@ export class D1TravelDayStore implements TravelDayStore {
       .bind(id)
       .first<Row>();
     return row === null ? null : toDay(row);
+  }
+
+  async year(year: number): Promise<WorkerYear[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT worker_id, SUM(CASE WHEN total >= ?2 THEN total ELSE staff END) AS tenths
+         FROM (
+           SELECT worker_id, SUM(kilometre_tenths) AS total,
+             SUM(CASE WHEN role = 'driver-staff' THEN kilometre_tenths ELSE 0 END) AS staff
+           FROM travel_days
+           WHERE travel_date BETWEEN ?1 || '-01-01' AND ?1 || '-12-31' AND role <> 'bicycle'
+           GROUP BY worker_id, travel_date
+         )
+         GROUP BY worker_id HAVING tenths > 0
+         ORDER BY tenths DESC, worker_id`,
+      )
+      .bind(String(year), ALLOWANCE_FROM_KM * 10)
+      .all<{ worker_id: string; tenths: number }>();
+    return rows.results.map((r) => ({ workerId: r.worker_id, kilometres: r.tenths / 10 }));
   }
 
   private audit(action: string, id: string, actorId: string, at: string): D1PreparedStatement {
