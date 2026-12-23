@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-91f00bba5cc67863dee568d80ce1e27fdb1215fbeaf1d9355bd6f0883ca0ed6a",
+        "assessmentSha256": "91f00bba5cc67863dee568d80ce1e27fdb1215fbeaf1d9355bd6f0883ca0ed6a",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-84ca5de45a61b4df5e7ba02e-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      },
+      {
+        "assessmentId": "qa-d693e5556ecf46832794634f5a4a7d6e09930c3e42235482c47aed1c78bbe2dd",
+        "assessmentSha256": "d693e5556ecf46832794634f5a4a7d6e09930c3e42235482c47aed1c78bbe2dd",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "83f4a78bc941adce3b41ce2c7b35383ea0a5d73b5b8277e33a3031ab38144bbf",
+    "propositionId": "lk-abf94503-3706-4b35-b654-630332e91879",
+    "results": [
+      {
+        "completedAt": "2026-12-17T16:57:44Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "462bebca83aef76ca2c969909f6b024173ebc462ad64fa03a520e027f3fc5863",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-84ca5de45a61b4df5e7ba02e-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "7b22d9b550f77892f38c4abec62b241cac43e862c9205e8cb5cd81eff0863101",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-15T09:58:00Z",
+        "disposition": "REJECT",
+        "itemSha256": "c7cf2fcb94142155384a11e0ebd76cdcaf9562310b2b38f4d0f87e6b1e0f644b",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c8f7d5fac997f3768ec28b00b4551fbd3e1de68a5f096d942276f7bab127a589",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-93dff139f42242841c395621",
+  "fence": 788,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["ACTOR", "SCOPE", "EVIDENCE_AVAILABILITY"],
+  "scope": "Energiedecreet art. 8.2.1: Government power to set up support for natural persons, archived Codex version 1135934 (from 2011-01-01).",
+  "conclusion": "The article enables a support programme for natural persons who do not qualify as an enterprise, for three purposes. It creates no entitlement and by its terms does not address companies. Both reviews say so and differ only in relevance and proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-84ca5de45a61b4df5e7ba02e-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Reads the same power and separates it from enterprise support; withholds a pass for the missing amendment chain.",
+    "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and notes that no active programme follows from an enabling power. The wording \"kan een steunprogramma opstellen\" confirms this."
+  },
+  "evidence": [
+    {
+      "passageId": "p-3e8e8046cf6395509a3f2bf7",
+      "passageSha256": "123d81edbd829ef9fb27e85fd1afc821d0efe4f83c9f7e1e75f6be3b9fd38cb0",
+      "provision": "Energiedecreet art. 8.2.1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1135934"
+    }
+  ],
+  "blockers": []
+}
