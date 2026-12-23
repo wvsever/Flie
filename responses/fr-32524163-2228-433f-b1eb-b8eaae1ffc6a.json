@@ -1,0 +1,61 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T20:38:31Z",
+  "executorCommit": "4e73c183c03252f467336842f1d97bca458ad78f",
+  "requestCommit": "94f6e7b2a0e81290830635549eb4a833dd3bba6e",
+  "resourceUsage": {
+   "processCpuNanoseconds": 799963503,
+   "processPeakRssBytes": 829222912,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 799962893,
+   "waitedChildCpuNanoseconds": 186254000,
+   "waitedChildPeakRssBytes": 829222912
+  },
+  "runAttempt": "1",
+  "runId": "51432401091",
+  "startedAt": "2026-12-23T20:38:30Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "staged-names/lp-b5bb1e67811360da32434e2b-INITIAL_REVIEW-opus-20261223-rv279b.json",
+   "sha256": "3f19e5d3eff1089ab512d90474633cebaaac44252603a05a30c3a292c1b6baeb"
+  },
+  {
+   "bytes": 7355,
+   "path": "submissions/fr-32524163-2228-433f-b1eb-b8eaae1ffc6a/assessments/qa-c8e8168a067fd01e78f8ad69c6ea8bb8d8213408a78f871294dc847e8bd8ec5d.json",
+   "sha256": "10dfb8aa331517c74314b89847a60638971239c1e43003b0cc0bbd4004112c83"
+  },
+  {
+   "bytes": 9343,
+   "path": "submissions/fr-32524163-2228-433f-b1eb-b8eaae1ffc6a/result.json",
+   "sha256": "f10bf6691a951ce5804b7d7f215abbd318e592962278cfb11a97b09d21a7b746"
+  }
+ ],
+ "operation": "submit.result",
+ "requestId": "fr-32524163-2228-433f-b1eb-b8eaae1ffc6a",
+ "requestSha256": "07fd58c70c3baf15e26f909cb9f4f2bd3805fcd58218e99e7402bd513c5bdaee",
+ "result": {
+  "assessments": [
+   "qa-c8e8168a067fd01e78f8ad69c6ea8bb8d8213408a78f871294dc847e8bd8ec5d"
+  ],
+  "corrections": [],
+  "fence": 1143,
+  "next": "Complete the claim; leave the accepted result staged for scheduled bulk publication unless bulk is disabled or an urgent explicit publication is needed.",
+  "packageId": "lp-b5bb1e67811360da32434e2b",
+  "phase": "INITIAL_REVIEW",
+  "publicationMode": "BULK_CANDIDATE",
+  "resultFile": "lp-b5bb1e67811360da32434e2b-INITIAL_REVIEW-opus-20261223-rv279b.json",
+  "reviewerSession": "opus-20261223-rv279b",
+  "staged": [
+   "staged-names/lp-b5bb1e67811360da32434e2b-INITIAL_REVIEW-opus-20261223-rv279b.json",
+   "submissions/fr-32524163-2228-433f-b1eb-b8eaae1ffc6a/assessments/qa-c8e8168a067fd01e78f8ad69c6ea8bb8d8213408a78f871294dc847e8bd8ec5d.json",
+   "submissions/fr-32524163-2228-433f-b1eb-b8eaae1ffc6a/result.json"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "opus-20261223-rv279b",
+ "status": "OK"
+}
