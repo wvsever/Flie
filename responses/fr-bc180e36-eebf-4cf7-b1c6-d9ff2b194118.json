@@ -1,0 +1,231 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T18:37:08Z",
+  "executorCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "requestCommit": "6cea590bd4ed777e9630255d141df6dcf8b3a7d4",
+  "resourceUsage": {
+   "processCpuNanoseconds": 10093540992,
+   "processPeakRssBytes": 763154432,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 10093540819,
+   "waitedChildCpuNanoseconds": 1683605000,
+   "waitedChildPeakRssBytes": 763154432
+  },
+  "runAttempt": "1",
+  "runId": "51408493279",
+  "startedAt": "2026-12-23T18:36:54Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 8966,
+   "path": "responses/fr-bc180e36-eebf-4cf7-b1c6-d9ff2b194118/plan.json",
+   "sha256": "638f116ef6e1e46265e23b93b6c286866db32dcbe094aa099db2d181c32fce83"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-bc180e36-eebf-4cf7-b1c6-d9ff2b194118",
+ "requestSha256": "20c710981c0bfcdce1663d5ecf9c41ce2c2197719d48010d08852a68be1d7690",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 4,
+   "NO_EDIT": 0,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "currentDigest": "eb577a72a04f591cb361248b4ec7de8accbf965c71a58dd40cb5627dc2fd485d",
+    "id": "lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039",
+    "pinnedDigest": "eb577a72a04f591cb361248b4ec7de8accbf965c71a58dd40cb5627dc2fd485d",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-p1007-20261214-2110: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-p1-007-20261212-0951: blocked (Full Title IV applicability/exclusions, Annex XIV distinction and current classification/candidate-list source-chain review not completed; no legal defect confirmed yet.)",
+     "Opus claude-20261223-b26-rv3: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-9aadaa75d1a9dbf0d21b2afe-INITIAL_REVIEW-chatgpt-p1007-20261214-2110.json"
+     },
+     {
+      "blockedReason": "Full Title IV applicability/exclusions, Annex XIV distinction and current classification/candidate-list source-chain review not completed; no legal defect confirmed yet.",
+      "disposition": "BLOCKED",
+      "findingIds": [],
+      "result": "lp-a3e46b66961d1bb1241c9634-INITIAL_REVIEW-chatgpt-p1-007-20261212-0951.json",
+      "supersededBy": [
+       "lp-9aadaa75d1a9dbf0d21b2afe-INITIAL_REVIEW-chatgpt-p1007-20261214-2110.json",
+       "lp-ef90ee0fd811ad5888c52c45-INITIAL_REVIEW-claude-20261223-b26-rv3.json"
+      ]
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3",
+       "f4"
+      ],
+      "result": "lp-ef90ee0fd811ad5888c52c45-INITIAL_REVIEW-claude-20261223-b26-rv3.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "24388c7463837f91eed5530dac11a5859d36ab7ee2df06d6605c0cc878d54a7a",
+    "id": "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+    "pinnedDigest": "24388c7463837f91eed5530dac11a5859d36ab7ee2df06d6605c0cc878d54a7a",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: SPLIT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: SPLIT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261221-lr7c-ctx-b731: blocked (LEGISLATIVE_CONTEXT_INCOMPLETE: verify legal force in Flanders of the Royal Decree of 21 October 1968 following the annulment of the 1992 decree (Council of State judgment 52.260 and publication/effect), and reconcile LPG separation distances with art. 5.17.3.3.3 and annex 5.17.1 table C; current article heading retrieved but not the complete operative cross-reference.)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-29053bb1dfc3ba8b18eee042-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-29053bb1dfc3ba8b18eee042-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "blockedReason": "LEGISLATIVE_CONTEXT_INCOMPLETE: verify legal force in Flanders of the Royal Decree of 21 October 1968 following the annulment of the 1992 decree (Council of State judgment 52.260 and publication/effect), and reconcile LPG separation distances with art. 5.17.3.3.3 and annex 5.17.1 table C; current article heading retrieved but not the complete operative cross-reference.",
+      "disposition": "BLOCKED",
+      "findingIds": [],
+      "result": "lp-c45a6427dd1cc165052ae588-INITIAL_REVIEW-chatgpt-20261221-lr7c-ctx-b731.json",
+      "supersededBy": [
+       "lp-29053bb1dfc3ba8b18eee042-INITIAL_REVIEW-claude-w25-rev-a.json",
+       "lp-29053bb1dfc3ba8b18eee042-INITIAL_REVIEW-claude-w25-rev-b.json"
+      ]
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "a93c924caae30f35a96eb205822a808890001c943e08be2f6e7bd576d55cc490",
+    "id": "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23",
+    "pinnedDigest": "a93c924caae30f35a96eb205822a808890001c943e08be2f6e7bd576d55cc490",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: SPLIT with 2 open material finding(s)",
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261221-context-1016: blocked (LEGISLATIVE_CONTEXT_INCOMPLETE: Article 5.28.2.1 excludes stores attached to subrubrics 9.3-9.8; the current operative article 5.9.2.3(2) reference to repealed annex 5.9 and any replacement with annex 5.28 chapter I require the authentic 2019 amendment chain and transitional applicability.)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "blockedReason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Article 5.28.2.1 excludes stores attached to subrubrics 9.3-9.8; the current operative article 5.9.2.3(2) reference to repealed annex 5.9 and any replacement with annex 5.28 chapter I require the authentic 2019 amendment chain and transitional applicability.",
+      "disposition": "BLOCKED",
+      "findingIds": [],
+      "result": "lp-f588de9e97c9cbd6a6c1c90b-INITIAL_REVIEW-chatgpt-20261221-context-1016.json",
+      "supersededBy": [
+       "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json",
+       "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+      ]
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "be55e844cddb29301cff158c1a8ae8e00dad50eb74291d12b2bf6518f0ada65f",
+    "id": "lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b",
+    "pinnedDigest": "be55e844cddb29301cff158c1a8ae8e00dad50eb74291d12b2bf6518f0ada65f",
+    "readinessReasons": [
+     "Opus claude-20261223-b38-rv1: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-p1-007-20261212-0951: blocked (Full Annex XIII context, current CLP relationship and Title IV exclusions not yet verified; no legal defect confirmed yet.)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-9207c87907c92fa9bb48efdb-INITIAL_REVIEW-claude-20261223-b38-rv1.json"
+     },
+     {
+      "blockedReason": "Full Annex XIII context, current CLP relationship and Title IV exclusions not yet verified; no legal defect confirmed yet.",
+      "disposition": "BLOCKED",
+      "findingIds": [],
+      "result": "lp-a3e46b66961d1bb1241c9634-INITIAL_REVIEW-chatgpt-p1-007-20261212-0951.json",
+      "supersededBy": [
+       "lp-9207c87907c92fa9bb48efdb-INITIAL_REVIEW-claude-20261223-b38-rv1.json"
+      ]
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "eb577a72a04f591cb361248b4ec7de8accbf965c71a58dd40cb5627dc2fd485d",
+      "id": "lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039"
+     },
+     {
+      "digest": "24388c7463837f91eed5530dac11a5859d36ab7ee2df06d6605c0cc878d54a7a",
+      "id": "lk-2a2ca13d-80ad-407d-9928-14c72c57f101"
+     },
+     {
+      "digest": "a93c924caae30f35a96eb205822a808890001c943e08be2f6e7bd576d55cc490",
+      "id": "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23"
+     },
+     {
+      "digest": "be55e844cddb29301cff158c1a8ae8e00dad50eb74291d12b2bf6518f0ada65f",
+      "id": "lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b"
+     }
+    ],
+    "packageId": "lp-a8f191503d52b677e3afb84e",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-fef2abaa25ced4d5f365b5a1"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-impunb",
+ "status": "OK"
+}
