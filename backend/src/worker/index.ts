@@ -164,6 +164,8 @@ import * as siteCoordination from '../application/site-coordination';
 import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
+import * as counterpartyPayments from '../application/counterparty-payments';
+import { D1CounterpartyPaymentStore } from './adapters/d1-counterparty-payment-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
 import * as workRulesHours from '../application/work-rules-hours';
@@ -1702,6 +1704,44 @@ const WITHHOLDING_CHECK_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Payments to counterparties recorded by hand (BC3, ADR 0053 amendment). */
+function counterpartyPaymentDeps(c: Context): counterpartyPayments.CounterpartyPaymentDeps {
+  return {
+    payments: new D1CounterpartyPaymentStore(c.env.DB),
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+    years: new D1RetentionStore(c.env.DB),
+  };
+}
+
+const COUNTERPARTY_PAYMENT_HANDLERS = {
+  'counterpartyPayments.list': siteRead(
+    (c) =>
+      counterpartyPayments.listCounterpartyPayments(
+        counterpartyPaymentDeps(c),
+        c.actor,
+        c.url.searchParams.get('companyNumber'),
+      ),
+    (value) => value,
+  ),
+  'counterpartyPayments.record': (c) =>
+    withJson(c, async (body) => {
+      const result = await counterpartyPayments.recordCounterpartyPayment(
+        counterpartyPaymentDeps(c),
+        c.actor,
+        body,
+      );
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'counterpartyPayments.deleteCompany': siteMutation((c, b) =>
+    counterpartyPayments.deleteCompanyPayments(counterpartyPaymentDeps(c), c.actor, b),
+  ),
+  'counterpartyPaymentRetention.preview': siteRead(
+    (c) => counterpartyPayments.previewPaymentRetention(counterpartyPaymentDeps(c), c.actor),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Working-time arrangements (BC22, ADR 0044 amendment of 6 December 2026). */
 function arrangementDeps(c: Context): workingTimeArrangements.ArrangementDeps {
   return {
@@ -2760,6 +2800,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...QUOTATION_HANDLERS,
   ...SITE_COORDINATION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
+  ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
   ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,

@@ -177,6 +177,54 @@ test('before a payment, the office sees what its checks say about the day it pay
   ).toBeVisible();
 });
 
+test('the office records a payment, corrects it, downloads the CSV and deletes it on request', async ({
+  page,
+}) => {
+  // BC3, ADR 0053 amendment: recorded by hand, kept with the check that counted on its day.
+  await signInAs(page, /Alex Admin/);
+  const number = companyNumber();
+  const name = `Plasterers ${test.info().project.name} ${number} (demo)`;
+  await page.goto(`/withholding-checks?${new URLSearchParams({ number, name }).toString()}`);
+  const checkForm = page.getByRole('form', { name: 'Record a check' });
+  await checkForm.getByLabel('What the service reported').selectOption('obligation');
+  await checkForm.getByRole('button', { name: 'Save the check' }).click();
+  await expect(checkForm.getByRole('status')).toContainText('Check recorded.');
+
+  await page
+    .getByRole('link', { name: 'Payments you recorded, with the check behind each' })
+    .click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Payments to companies' }),
+  ).toBeVisible();
+  const form = page.getByRole('form', { name: 'Record a payment' });
+  await form.getByLabel('Company you paid').selectOption(number);
+  const list = page.getByRole('region', { name: `Payments to ${name}` });
+  await expect(list).toContainText('No payments recorded for this company.');
+  await form.getByLabel('Amount paid (€)').fill('1250,50');
+  await form.getByLabel('Invoice reference (optional)').fill('SYNTH-PLASTER-1');
+  await form.getByRole('button', { name: 'Save the payment' }).click();
+  await expect(page.getByRole('status')).toContainText('Payment saved.');
+  await expect(list).toContainText('€1,250.50');
+  await expect(list.locator('[data-finding="obligation"]')).toContainText('Check this');
+  await expectNoAxeViolations(page);
+
+  await list.getByRole('button', { name: /^Correct the payment of/ }).click();
+  const correction = page.getByRole('form', { name: 'Correct a payment' });
+  await correction.getByLabel('Amount paid (€)').fill('1200');
+  await correction.getByRole('button', { name: 'Save the payment' }).click();
+  await expect(list).toContainText('€1,200.00');
+  await expect(list.locator('[data-earlier]')).toContainText('€1,250.50');
+
+  const downloading = page.waitForEvent('download');
+  await list.getByRole('button', { name: 'Download these payments (CSV)' }).click();
+  expect((await downloading).suggestedFilename()).toBe(`flie-payments-${number}.csv`);
+
+  page.once('dialog', (dialog) => void dialog.accept());
+  await list.getByRole('button', { name: 'Delete all payments to this company' }).click();
+  await expect(page.getByRole('status')).toContainText('1 payments deleted.');
+  await expect(list).toContainText('No payments recorded for this company.');
+});
+
 test('supervisors and workers are refused, on the page and by the server', async ({ browser }) => {
   for (const who of [/Sam Supervisor/, /Robin Worker/]) {
     const context = await browser.newContext();
@@ -187,6 +235,7 @@ test('supervisors and workers are refused, on the page and by the server', async
         [
           fetch('/api/v1/withholding-checks'),
           fetch('/api/v1/withholding-check-settings'),
+          fetch('/api/v1/counterparty-payments'),
           fetch('/api/v1/withholding-checks', {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
@@ -201,7 +250,9 @@ test('supervisors and workers are refused, on the page and by the server', async
         ].map(async (request) => (await request).status),
       ),
     );
-    expect(statuses).toEqual([403, 403, 403]);
+    expect(statuses).toEqual([403, 403, 403, 403]);
+    await page.goto('/withholding-checks/payments');
+    await expect(page).not.toHaveURL(/withholding-checks/);
     await page.goto('/withholding-checks');
     await expect(page).not.toHaveURL(/withholding-checks/);
     await expect(page.getByRole('heading', { name: 'Withholding checks' })).toHaveCount(0);

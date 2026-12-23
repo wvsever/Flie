@@ -1527,7 +1527,7 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Advice before a payment to a counterparty, worked out in the browser from the recorded checks; nothing stored or blocked**
 
-**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data. Its proposed amendment, payments recorded by hand, waits for the owner (item 177 on [decisions awaiting the owner](owner-decisions.md)).
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data. Its amendment, payments recorded by hand, was accepted by the owner on 23 December 2026 ([D-21c2fa5e-db65-4759-96ff-50634fa2eb80](#d-21c2fa5e-db65-4759-96ff-50634fa2eb80)).
 
 **Decision and reason** — An administrator chooses a counterparty and the day of a payment; the browser takes the latest withholding check on or before that day, in the company's time zone, and shows it with advice: no check, stale after the company's period counted in calendar days, from an earlier day (the law looks at the debts on the day of each payment), an obligation reported (no amount computed), or no answer from the service; a no-obligation check that day is stated as what was recorded, not a clearance. It reads only the existing listing and stores nothing, so it changes no personal-data handling, no server rule and no access.
 
@@ -1798,3 +1798,17 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC32; every later ticket that changes what Flie covers updates its row.
 
 **Owning detail** — [ADR 0072](adr/0072-obligation-inventory.md).
+
+## D-21c2fa5e-db65-4759-96ff-50634fa2eb80
+
+**The owner accepts payments to counterparties recorded by hand, with the company's own retention, a CSV and early deletion**
+
+**Status** — Accepted by the project owner on 23 December 2026 ("Build payment records"), answering [owner checklist](owner-decisions.md) item 177 and the three questions it left open.
+
+**Decision and reason** — Administrators record payments to counterparties by hand, each keeping the withholding check that counted on its day. A payment to a sole trader is personal data, so the owner decided: the company sets how many years payments are kept, as its own setting; administrators can download one company's payments as CSV; administrators can delete one company's payments before the period ends, when a person asks for erasure. Nothing is blocked and no amount to withhold is computed.
+
+**Alternatives considered** — The years chosen for withholding checks; no export; keeping payments until their period ends whatever the request. Leaving payments out of Flie, which the agent recommended.
+
+**Affected tickets** — BC3, BC34.
+
+**Owning detail** — [ADR 0053, as built](adr/0053-advice-before-a-payment.md#as-built-23-december-2026).

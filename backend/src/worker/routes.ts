@@ -295,6 +295,11 @@ export type RouteId =
   | 'withholdingCheckRetention.preview'
   | 'withholdingCheckSettings.get'
   | 'withholdingCheckSettings.update'
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
+  | 'counterpartyPayments.list'
+  | 'counterpartyPayments.record'
+  | 'counterpartyPayments.deleteCompany'
+  | 'counterpartyPaymentRetention.preview'
   // Expense receipts by photo (BC14, ADR 0037).
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
@@ -721,6 +726,20 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/withholding-check-settings',
     methods: { GET: 'withholdingCheckSettings.get', PUT: 'withholdingCheckSettings.update' },
+  },
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment). Entries are never
+  // changed; a deletion covers every payment to one company, whose number stays out of the URL.
+  {
+    path: '/counterparty-payments',
+    methods: { GET: 'counterpartyPayments.list', POST: 'counterpartyPayments.record' },
+  },
+  {
+    path: '/counterparty-payment-deletions',
+    methods: { POST: 'counterpartyPayments.deleteCompany' },
+  },
+  {
+    path: '/counterparty-payment-retention',
+    methods: { GET: 'counterpartyPaymentRetention.preview' },
   },
   // Expense receipts by photo (BC14, ADR 0037).
   {

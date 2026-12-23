@@ -3464,6 +3464,68 @@ export const pagesNl: PageMessages = {
   'inventory.note': 'Opmerking',
   'inventory.owner': 'Projectticket en beslissing',
   'inventory.back': 'Terug naar Verplichtingen',
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
+  'withholding.payments': 'Betalingen die je vastlegde, met de controle achter elke betaling',
+  'payments.title': 'Betalingen aan bedrijven',
+  'payments.hint':
+    'Leg met de hand vast wat je bedrijf aan een ander bedrijf betaalde. Elke betaling bewaart de controle inhoudingsplicht die op die dag telde: de laatste van op of vóór die dag.',
+  'payments.never':
+    'Flie doet of blokkeert geen betaling, zegt nooit dat een betaling vrijgegeven is en berekent geen in te houden bedrag. Een betaling aan een zelfstandige is een persoonsgegeven: leg alleen vast wat je bedrijf nodig heeft.',
+  'payments.record': 'Een betaling vastleggen',
+  'payments.recordFor': 'Betalingen aan {name}',
+  'payments.correctTitle': 'Een betaling verbeteren',
+  'payments.company': 'Bedrijf dat je betaalde',
+  'payments.amount': 'Betaald bedrag (€)',
+  'payments.amountHint': 'Bijvoorbeeld 1250,50.',
+  'payments.zeroHint': 'Vul 0 in als deze betaling niet gebeurde.',
+  'payments.invoice': 'Factuurreferentie (optioneel)',
+  'payments.save': 'Betaling bewaren',
+  'payments.cancel': 'Verbetering annuleren',
+  'payments.saved': 'Betaling bewaard.',
+  'payments.badAmount': 'Vul een bedrag boven 0 in.',
+  'payments.future': 'De dag van de betaling kan niet in de toekomst liggen.',
+  'payments.changed': 'Deze betaling werd intussen gewijzigd. De lijst toont wat nu is opgeslagen.',
+  'payments.listTitle': 'Betalingen aan {name}',
+  'payments.none': 'Geen betalingen vastgelegd voor dit bedrijf.',
+  'payments.notMade': 'Niet gebeurd (verbeterd)',
+  'payments.invoiceShown': 'Factuur: {reference}',
+  'payments.attention': 'Kijk dit na',
+  'payments.check.none': 'Op of vóór deze dag was geen controle inhoudingsplicht vastgelegd.',
+  'payments.check.stale':
+    'De laatste controle was op deze dag ouder dan de periode die je bedrijf koos.',
+  'payments.check.other-day': 'De laatste controle was van een eerdere dag.',
+  'payments.check.obligation': 'De laatste controle meldde een inhoudingsplicht.',
+  'payments.check.unavailable': 'Bij de laatste controle gaf de dienst geen antwoord.',
+  'payments.check.same-day':
+    'Een controle op deze dag meldde geen inhoudingsplicht. Dat is wat werd vastgelegd, geen vrijgave.',
+  'payments.recordedBy': 'Vastgelegd door {name}, {when}.',
+  'payments.keptUntil': 'Bewaard tot {day}.',
+  'payments.earlier': 'Eerdere invoer: {day}, {amount}, factuur {reference}, door {name}.',
+  'payments.correct': 'Verbeteren',
+  'payments.correctNamed': 'De betaling van {day}, {amount} verbeteren',
+  'payments.truncated':
+    'Alleen de 2.000 laatste invoeren worden getoond, en de download bevat alleen die.',
+  'payments.download': 'Deze betalingen downloaden (CSV)',
+  'payments.deleteTitle': 'Deze betalingen vroeger verwijderen',
+  'payments.deleteHint':
+    'Flie verwijdert betalingen vanzelf na {years} jaar. Vraagt een zelfstandige om zijn of haar gegevens te wissen, dan kun je nu alle betalingen aan die persoon verwijderen. Vraag eerst aan je boekhouder of adviseur of je bedrijf ze moet bewaren: Flie weet dat niet. Controles inhoudingsplicht en al gedownloade bestanden blijven bestaan.',
+  'payments.delete': 'Alle betalingen aan dit bedrijf verwijderen',
+  'payments.confirmDelete':
+    'Alle {count} betalingen aan {name} verwijderen? Dit kan niet ongedaan worden gemaakt, en het verband tussen elke betaling en haar controle gaat verloren.',
+  'payments.deleted': '{count} betalingen verwijderd.',
+  'choices.payments.title': 'Betalingen aan bedrijven: hoe lang bewaard',
+  'choices.payments.question':
+    'Hoeveel jaar bewaart uw bedrijf de betalingen die het met de hand vastlegt onder Controles inhoudingsplicht?',
+  'choices.payments.law':
+    'Flie heeft voor dit gegeven geen wettelijke termijn vastgesteld. Boekhoudstukken worden 7 jaar bewaard, maar een betaling die u hier vastlegt vervangt die niet. Een betaling aan een zelfstandige is een persoonsgegeven: bewaar ze niet langer dan uw bedrijf nodig heeft.',
+  'choices.payments.years': 'Elke betaling bewaren (jaar)',
+  'choices.payments.rule':
+    'Elke betaling wordt bewaard tot 31 december, {years} jaar na het jaar waarin ze gebeurde, en daarna door de nachtelijke opruiming verwijderd. De controle inhoudingsplicht achter een betaling blijft minstens even lang bewaard.',
+  'choices.payments.deletesNone':
+    'Met {years} jaar verwijdert de volgende nachtelijke opruiming geen betalingen.',
+  'choices.payments.deletes':
+    'Met {years} jaar verwijdert de nachtelijke opruiming betalingen van vóór 1 januari {year}: nu {count}, hoogstens 50 per nacht. Bewaren alleen verwijdert niets.',
+  'choices.payments.link': 'De betalingen openen',
   'signIn.microsoftHint':
     'Voor een Microsoft-werk- of schoolaccount kan toestemming van je organisatie nodig zijn. Wordt de aanmelding geweigerd, gebruik dan Google of een code per e-mail.',
   'invoiceExport.title': 'Facturen van een periode',

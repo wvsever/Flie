@@ -1,6 +1,7 @@
 import { RECEIPT_YEARS_DEFAULT } from '../../domain/expense-receipts';
 import { DEFAULT_CHOICES } from '../../domain/company-choices';
 import { CHECK_HELD } from './d1-withholding-check-store';
+import { OLD_PAYMENTS } from './d1-counterparty-payment-store';
 import type { LocalDate } from '../../domain/dates';
 import {
   AUDIT_OCCURRENCE_ACTIONS,
@@ -15,6 +16,7 @@ import type {
   DeletedTrips,
   DeletedLendingNotes,
   DeletedWithholdingChecks,
+  DeletedCounterpartyPayments,
   DeletedPlans,
   DeletedTime,
   DeletedWorkOrders,
@@ -71,6 +73,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
+  'counterparty-payment': 'SELECT 1 FROM counterparty_payments r WHERE r.id = a.resource_id',
   'vehicle-paper': 'SELECT 1 FROM vehicle_papers r WHERE r.id = a.resource_id',
   'lending-note': 'SELECT 1 FROM lending_notes r WHERE r.id = a.resource_id',
   'welcome-record': 'SELECT 1 FROM welcome_records r WHERE r.id = a.resource_id',
@@ -1272,7 +1275,7 @@ export class D1RetentionStore implements RetentionStore {
     beforeIso: string,
     limit: number,
   ): Promise<DeletedWithholdingChecks> {
-    // Nothing refers to a check: no payment or file, only its audit events, which go with it.
+    // A check a payment names is held (CHECK_HELD); otherwise only its audit events refer to it.
     // Its project and member stay; ended-record retention and erasure look after them.
     const old = `SELECT c.id FROM withholding_checks c
       WHERE c.checked_at < ?1 AND NOT ${CHECK_HELD} ORDER BY c.checked_at, c.id LIMIT ?2`;
@@ -1286,6 +1289,46 @@ export class D1RetentionStore implements RetentionStore {
       this.db.prepare(`DELETE FROM withholding_checks WHERE id IN (${old})`).bind(beforeIso, limit),
     ]);
     return { checks: changes(checks), auditEvents: changes(auditEvents) };
+  }
+
+  async counterpartyPaymentYears(): Promise<number> {
+    const row = await this.db
+      .prepare('SELECT payment_years FROM company_choices WHERE id = 1')
+      .first<{ payment_years: number }>();
+    return row?.payment_years ?? DEFAULT_CHOICES.paymentYears;
+  }
+
+  async deleteOldCounterpartyPayments(
+    beforeDay: LocalDate,
+    limit: number,
+  ): Promise<DeletedCounterpartyPayments> {
+    // Whole payments: the ids are read once, so both deletions cover the same revisions.
+    const old = await this.db
+      .prepare(OLD_PAYMENTS)
+      .bind(beforeDay, limit)
+      .all<{ payment_id: string }>();
+    if (old.results.length === 0) return { payments: 0, entries: 0, auditEvents: 0 };
+    const ids = JSON.stringify(old.results.map((row) => row.payment_id));
+    const [auditEvents, entries] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'counterparty-payment'
+             AND resource_id IN (SELECT p.id FROM counterparty_payments p
+               WHERE p.payment_id IN (SELECT value FROM json_each(?)))`,
+        )
+        .bind(ids),
+      this.db
+        .prepare(
+          `DELETE FROM counterparty_payments
+           WHERE payment_id IN (SELECT value FROM json_each(?))`,
+        )
+        .bind(ids),
+    ]);
+    return {
+      payments: old.results.length,
+      entries: changes(entries),
+      auditEvents: changes(auditEvents),
+    };
   }
 
   async deleteOldLendingNotes(beforeDay: string, limit: number): Promise<DeletedLendingNotes> {
