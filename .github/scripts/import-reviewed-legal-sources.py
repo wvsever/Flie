@@ -9,9 +9,10 @@ import html
 import json
 import pathlib
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
-from reviewed_legal_registry import render_registry_entry
+from reviewed_legal_registry import expected_extraction, render_registry_entry, reviewed_blank_pages
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -123,7 +124,26 @@ def validate_review(manifest, source, record, run_id):
     require(source.get("legalForce") == "UNVERIFIED", "import must not establish legal force")
 
 
-def preflight_privacy(id_, ext, data, digest):
+def page_is_blank(path, page):
+    """True only if the rendered page is entirely white: a scan, figure or stray mark is a real gap."""
+    image = subprocess.run(["pdftoppm", "-r", "50", "-gray", "-f", str(page), "-l", str(page), str(path)],
+                           capture_output=True, check=True, timeout=60).stdout
+    header = re.match(rb"P5\s+(\d+)\s+(\d+)\s+255\s", image)
+    require(header, "page could not be rendered for the blank page check")
+    pixels = image[header.end():]
+    return len(pixels) == int(header[1]) * int(header[2]) > 0 and not pixels.strip(b"\xff")
+
+
+def require_blank_pages(path, notes, pages):
+    """The pages without text must be exactly the reviewed ones, and each must render empty."""
+    found = [re.match(r"Low/no text on physical PDF pages: ([0-9, ]+)\.", note) for note in notes]
+    listed = [int(p) for match in found if match for p in match[1].split(",")]
+    require(listed == pages, "pages without text differ from the reviewed blank pages")
+    for page in pages:
+        require(page_is_blank(path, page), f"page {page} is not blank")
+
+
+def preflight_privacy(id_, ext, data, digest, source):
     """Reuse the archive's extraction and privacy checker; fail closed on gaps."""
     spec = importlib.util.spec_from_file_location("legal_personal_data", ROOT / "scripts/legal-personal-data.py")
     privacy = importlib.util.module_from_spec(spec)
@@ -134,8 +154,12 @@ def preflight_privacy(id_, ext, data, digest):
         archive.mkdir()
         name = id_ + "." + ext
         (archive / name).write_bytes(data)
-        blocks, _, status = privacy.index.load_source(root, {"id": id_, "file": name, "sha256": digest})
-        require(status == "EXTRACTED" and bool(blocks), "candidate extraction incomplete; manual review required")
+        blocks, notes, status = privacy.index.load_source(root, {"id": id_, "file": name, "sha256": digest})
+        require(status == expected_extraction(source) and bool(blocks),
+                "candidate extraction incomplete; manual review required")
+        pages = reviewed_blank_pages(source)
+        if pages:
+            require_blank_pages(archive / name, notes, pages)
         require(not privacy.flagged(*privacy.findings("\n".join(b.text for b in blocks))),
                 "privacy screening failed; do not archive")
 
@@ -207,7 +231,7 @@ def main():
         else:
             raise ValueError("unexpected archive format")
         sha = hashlib.sha256(data).hexdigest()
-        preflight_privacy(id_, ext, data, sha)
+        preflight_privacy(id_, ext, data, sha, source)
         path = ROOT / "legal-sources" / (id_ + "." + ext)
         copies.append((path, data))
         entries.append(render_registry_entry(source, sha))
