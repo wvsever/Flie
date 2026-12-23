@@ -2046,7 +2046,7 @@ export const pagesEn = {
   'agents.create': 'Make agent',
   'agents.key': 'Key of {name}',
   'agents.keyReady':
-    'Copy this key now and store it where your agent reads its secrets. Flie shows it only this once.',
+    'Copy this key now and store it where your agent reads its secrets. Flie shows it only this once. How to connect your agent is in docs/agent-connector.md, in Flie’s repository.',
   'agents.copy': 'Copy key',
   'agents.keyLost': 'The agent exists, but its key can no longer be shown. Give it a new key.',
   'agents.replace': 'New key',
@@ -3552,6 +3552,69 @@ export const pagesEn = {
   'inventory.note': 'Note',
   'inventory.owner': 'Project ticket and decision',
   'inventory.back': 'Back to Obligations',
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
+  'withholding.payments': 'Payments you recorded, with the check behind each',
+  'payments.title': 'Payments to companies',
+  'payments.hint':
+    'Record what your company paid a company, by hand. Each payment keeps the withholding check that counted on that day: the latest one made on or before it.',
+  'payments.never':
+    'Flie makes and blocks no payment and never says one is cleared. This page computes no amount to withhold. A payment to a self-employed person is personal data: record only what your company needs.',
+  'payments.record': 'Record a payment',
+  'payments.recordFor': 'Payments to {name}',
+  'payments.correctTitle': 'Correct a payment',
+  'payments.company': 'Company you paid',
+  'payments.amount': 'Amount paid (€)',
+  'payments.amountHint':
+    'What this company received, without any amount you withheld. For example 1250.50.',
+  'payments.zeroHint': 'Enter 0 if this payment was not made.',
+  'payments.invoice': 'Invoice reference (optional)',
+  'payments.save': 'Save the payment',
+  'payments.cancel': 'Cancel the correction',
+  'payments.saved': 'Payment saved.',
+  'payments.badAmount': 'Enter an amount above 0.',
+  'payments.future': 'A payment day cannot be in the future.',
+  'payments.changed': 'This payment was changed meanwhile. The list shows what is stored now.',
+  'payments.listTitle': 'Payments to {name}',
+  'payments.none': 'No payments recorded for this company.',
+  'payments.notMade': 'Not made (corrected)',
+  'payments.invoiceShown': 'Invoice: {reference}',
+  'payments.attention': 'Check this',
+  'payments.check.none': 'No withholding check was recorded on or before this day.',
+  'payments.check.stale':
+    'The latest check was older than your company’s stale period on this day.',
+  'payments.check.other-day': 'The latest check was from an earlier day.',
+  'payments.check.obligation': 'The latest check reported an obligation to withhold.',
+  'payments.check.unavailable': 'At the latest check the service gave no answer.',
+  'payments.check.same-day':
+    'A check on this day reported no obligation to withhold. This is what was recorded, not a clearance.',
+  'payments.recordedBy': 'Recorded by {name}, {when}.',
+  'payments.keptUntil': 'Kept until {day}.',
+  'payments.earlier': 'Earlier entry: {day}, {amount}, invoice {reference}, by {name}.',
+  'payments.correct': 'Correct',
+  'payments.correctNamed': 'Correct the payment of {day}, {amount}',
+  'payments.truncated':
+    'Only the 2,000 latest entries are shown, and the download holds only those.',
+  'payments.download': 'Download these payments (CSV)',
+  'payments.deleteTitle': 'Delete these payments early',
+  'payments.deleteHint':
+    'Flie deletes payments by itself after {years} years. If a self-employed person asks for erasure, you can delete all their payments now. First check with your accountant or adviser whether your company must keep them: Flie does not know. Withholding checks and files already downloaded stay.',
+  'payments.delete': 'Delete all payments to this company',
+  'payments.confirmDelete':
+    'Delete all {count} payments to {name}? This cannot be undone, and the link between each payment and its check is lost.',
+  'payments.deleted': '{count} payments deleted.',
+  'choices.payments.title': 'Payments to companies: how long they are kept',
+  'choices.payments.question':
+    'How many years does your company keep the payments it records by hand under Withholding checks?',
+  'choices.payments.law':
+    'Flie has not established a legal period for this record. Bookkeeping documents are kept 7 years, but a payment recorded here does not replace them. A payment to a self-employed person is personal data: keep it no longer than your company needs.',
+  'choices.payments.years': 'Keep each payment (years)',
+  'choices.payments.rule':
+    'Each payment is kept until 31 December, {years} years after the year it was made, and deleted by the nightly cleanup after that. The withholding check behind a payment is kept at least as long.',
+  'choices.payments.deletesNone':
+    'With {years} years, the next nightly cleanup deletes no payments.',
+  'choices.payments.deletes':
+    'With {years} years, the nightly cleanup deletes payments made before 1 January {year}: {count} now, at most 50 a night. Saving deletes nothing by itself.',
+  'choices.payments.link': 'Open the payments',
   'signIn.microsoftHint':
     "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email.",
   'invoiceExport.title': 'Invoices for a period',
