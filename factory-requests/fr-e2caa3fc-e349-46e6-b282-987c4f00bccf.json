@@ -1,0 +1,820 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-e2caa3fc-e349-46e6-b282-987c4f00bccf",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 892,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-8ebda56fea8d39c3cbb668f1",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "startedAt": "2026-12-23T13:17:57Z",
+      "completedAt": "2026-12-23T13:23:36Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        }
+      ],
+      "assigned": [
+        "lk-99725d9a-a75f-4ef8-b593-52e9f5f94850",
+        "lk-998c645f-8679-4893-ae9b-40f341935d1b",
+        "lk-9cd28853-c75b-4549-afb9-80cfaa43d862",
+        "lk-9f2bf62c-de9b-4ac3-9cab-ac167b283eb8",
+        "lk-9f96830e-4058-4c61-adb4-f1f971ec429d",
+        "lk-9fdbc1e4-c8e1-4a7a-938d-db983321bffa",
+        "lk-9ffc0684-fd0c-4a10-bae5-292064a064e5",
+        "lk-a055e6b9-683b-4583-9f2b-67a887388519",
+        "lk-a4721de7-c408-44a5-b7f1-ba6fb2b17a07",
+        "lk-a4b54a91-956c-4319-a413-b105d73b75c4"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-99725d9a-a75f-4ef8-b593-52e9f5f94850",
+          "inputSha256": "2e2a8b0c6582ea3921c8e7768da7571a7527e87cd8f414e992d2d9e0cbbec08a",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "The record joins two separate rules of \u00a7 3: the first subparagraph lets the inspection periods of \u00a7\u00a7 1 and 2 be departed from outside water-catchment and protection zones with a recognised control method, while the second and third subparagraphs set the date of definitive decommissioning and its extension. The interval deviation is stored as an exception to the decommissioning action, which it does not qualify; it qualifies the inspection-interval rule recorded in lk-5b2ac537-dbe0-4192-a802-db0b21fcd8be (arts. 5.6.1.2.8 \u00a7\u00a7 1-2 and 5.17.4.2.8 \u00a7\u00a7 1-2).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e6",
+                "e7"
+              ],
+              "proposedCorrection": "Keep this record for the decommissioning date (earlier of calculated/expected service life under annex 5.17.2 and remaining minimum service life) with the extension exception (e4, e8); move the \u00a7 3 first-subparagraph deviation (e2, e6) to lk-5b2ac537 as its exception or to its own record.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-20c18d93c7eb9423bb9dad51",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-b6ab68ec5b9a37883d709caf",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-be34f758add79b8a9acbefd7",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-04520f92d1dcb01a7a7d1822",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-45533c9774be09e44cf1cc36",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-28c1fe0d8afd2c8447cfc4c2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-62b9934cd6813ffd5343498c",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 3 in the 13 December 2026 copy, same wording"
+            },
+            {
+              "passageId": "p-9ddf98a9467ae990aed42892",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-33ff888641e0f5103d20da17",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 3 in the 13 December 2026 copy, same wording"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publication of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations archived as flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+          ],
+          "attestation": {
+            "propositionSha256": "2e2a8b0c6582ea3921c8e7768da7571a7527e87cd8f414e992d2d9e0cbbec08a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "A construction company operating a classified underground fuel or dangerous-liquid tank at its depot is the operator bound by these arts."
+          },
+          "notes": "Quotes match; the 13 December 2026 Codex copy lists both articles 'vanaf 2025-01-01' with no end or later version, so currency is confirmed beyond the record's limitation."
+        },
+        {
+          "propositionId": "lk-998c645f-8679-4893-ae9b-40f341935d1b",
+          "inputSha256": "25490524b8edcab21885dc6f5a3e304d5b99e2c01879c7d47e7398a47e3209e4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/quantities/0",
+              "explanation": "Chapter IV \u00a7 1 also sets minimum service lives of 10 years for foil constructions, fibre-cement or plastic sheet covers and other cover types, and \u00a7\u00a7 2-3 require the space under a non-floating cover to communicate with outside air, adjoining floating parts and free movement of a floating cover along the wall; the record lists only part of the chapter while the action reads as a full summary.",
+              "resolution": "OPEN",
+              "proposedCorrection": "List the remaining chapter IV items or state that the action lists a selection.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8715f897616a558e7d5273fd",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-adee974d881f76337baa10bc",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-711b080b97a75dabf60a47c5",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-3458083146227f9fa471b1ee",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-b4ee10c1565793dd75f466db",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-c073a1522e039932ae74d02a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-b1a32f77de84946d0b901a41",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-70dda88878813af82b5a5350",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bccec2bac8a3661809baf34e",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 5.28.2.3 \u00a7 2 b) in the 13 December 2026 copy"
+            },
+            {
+              "passageId": "p-cac99e3ca40f15e311f57561",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0bb00b5d9dd49058d95c425",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 5.28.4.3 \u00a7 2, second and third subparagraphs"
+            },
+            {
+              "passageId": "p-2ba379fd9698a7139dc62a95",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-27a8325c529014a35fdec9e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-18303a1052f6428905468443",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publication of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations archived as flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+          ],
+          "attestation": {
+            "propositionSha256": "25490524b8edcab21885dc6f5a3e304d5b99e2c01879c7d47e7398a47e3209e4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Binding force through arts. 5.28.2.3 \u00a7 2 b) and 5.28.4.3 \u00a7 2 is correctly stated; all three provisions are current (open-ended from 1 October 2019) in the 13 December 2026 copy. Construction relevance is limited to contractors building covers for farm operators."
+        },
+        {
+          "propositionId": "lk-9cd28853-c75b-4549-afb9-80cfaa43d862",
+          "inputSha256": "4d477cd34860cbdae41ac5bc3804e5135299eb188bb839f94c11915d741b3575",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Art. 4.1.2.1 \u00a7 2 (same article and version, 13 December 2026 copy passage p-203c4cb41da6ae7b4ecf3370) provides that compliance with the conditions of VLAREM II and/or the environmental permit is deemed to correspond to the \u00a7 1 BAT obligation. The record states the duty as absolute ('always applies') and its limitation says \u00a7 2 was not read; the deeming rule materially limits how the duty applies to an operator that complies with its general, sectoral and permit conditions.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add \u00a7 2 as a condition or exception: compliance with the conditions of the decree and/or the environmental permit for the classified installation is deemed to correspond to the obligation of \u00a7 1; remove 'Section 2 of the article was not read'.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e40b3557afd0d58a870c6e6c",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-daba1ad11a1c421daa62aa5a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-33cbefc39387747fd40c7c27",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-abf62d02c52a9f0740b538a4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fc2109883beab293c9d5907f",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 1, same wording"
+            },
+            {
+              "passageId": "p-203c4cb41da6ae7b4ecf3370",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 2 deeming rule, missing from the record"
+            },
+            {
+              "passageId": "p-7d62d51379d89e48346c69c0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3d9c1fcf365e10ffbb1200db",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "annex 3.3 version from 3 November 2026"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publication of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations archived as flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+          ],
+          "attestation": {
+            "propositionSha256": "4d477cd34860cbdae41ac5bc3804e5135299eb188bb839f94c11915d741b3575",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "A construction company that operates a classified depot, workshop or site installation is the operator bound by art. 4.1.2.1."
+          },
+          "notes": "Article 4.1.2.1 (from 23 February 2017) and annex 3.3 (from 3 November 2026) are open-ended in the 13 December 2026 copy."
+        },
+        {
+          "propositionId": "lk-9f2bf62c-de9b-4ac3-9cab-ac167b283eb8",
+          "inputSha256": "ec475da61284a8ec93cd6633b5a74d593e0eb5cde21721f3efd36f495214ab3b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f4aec2381511715f1ff53368",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-7e631734c5de845c07153c18",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-941ac638b04ae6c6ccb1ebc6",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 4.1.3.2, 13 December 2026 copy"
+            },
+            {
+              "passageId": "p-0ea0f0741f7737fca76fdc75",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 4.1.3.3"
+            },
+            {
+              "passageId": "p-955c6d36a51b4b23f2455d86",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-262a9dc299742b3b5193b26e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c1a51fa377adda44c986cc30",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d62d51379d89e48346c69c0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publication of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations archived as flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+          ],
+          "attestation": {
+            "propositionSha256": "ec475da61284a8ec93cd6633b5a74d593e0eb5cde21721f3efd36f495214ab3b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "A contractor's classified depot or site installation is an installation whose operator bears this nuisance duty."
+          },
+          "notes": "Wording and versions (from 20 September 2013, open-ended in the 13 December 2026 copy) match. Prevention and immediate remedy are read as one nuisance duty with its corollary; acceptable as one record. No other ACTIVE record states arts. 4.1.3.2-4.1.3.3 (DABM art. 5.4.9 in lk-c6648bfa is a different instrument)."
+        },
+        {
+          "propositionId": "lk-9f96830e-4058-4c61-adb4-f1f971ec429d",
+          "inputSha256": "a3ed3cde4c37ab10a98dff17aa9944f4c386fa7ac376aa1a2f4bbf902c206788",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record combines three independent obligations of art. 5.2.1.5: the entrance sign (\u00a7 1, with its own own-waste exception), the fence, gates and truck entrance (\u00a7 2) and the green screen with its planting timing (\u00a7 5). Each has its own conditions, exception set and timing, so one PASS would cover three rules.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e3",
+                "e5"
+              ],
+              "proposedCorrection": "Split into (a) \u00a7 1 entrance sign with the permit and own-waste exceptions, (b) \u00a7 2 closure, fence, gates and truck entrance, (c) \u00a7 5 green screen and planting timing; keep the section-wide scope exceptions (e8-e10) on each.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "\u00a7 5 also requires the operator to take the measures needed to obtain an efficient green screen as quickly as possible; this sentence is not recorded.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add it to the green-screen record.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1d4e18456919c84f890816a4",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-1cda99383119161eb8159d99",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-71a92fa3d8172b7163529041",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-577faf214a349a9bf2fde6ea",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-5df3a91da09e0d979d427f31",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-516a3862efc1c268a557b9e6",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-0e738df272ffce3c99977ff5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b29e84a0a8ff5f5ce1ec418c",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 1"
+            },
+            {
+              "passageId": "p-645cf5cfdce552de89e618f7",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 2"
+            },
+            {
+              "passageId": "p-282d9dd1b6c07eb1eb523c58",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-11cddf8fcda77f34a5ca170f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-51289a39728b9818c661d8a8",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 5"
+            },
+            {
+              "passageId": "p-21a1a8f39d4ad1234eb0bcb9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 5.2.1.1 \u00a7\u00a7 1, 3 and 6"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publication of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations archived as flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+          ],
+          "attestation": {
+            "propositionSha256": "a3ed3cde4c37ab10a98dff17aa9944f4c386fa7ac376aa1a2f4bbf902c206788",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "A contractor's yard that stores, sorts or crushes construction waste under rubric 2 is a waste-processing installation subject to section 5.2.1."
+          },
+          "notes": "Quotes and version (from 1 October 2019, open-ended in the 13 December 2026 copy) are correct; the legal content is right, only the packaging fails atomicity."
+        },
+        {
+          "propositionId": "lk-9fdbc1e4-c8e1-4a7a-938d-db983321bffa",
+          "inputSha256": "e1220af867efa5824275a3665f58021507fbc351a9b5416665ce012eba697219",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Art. 6.5.7.1 (version from 1 January 2025, 13 December 2026 copy passage p-4b6ed137effd4bbebb26293e) defines existing tanks as tanks first filled before 1 August 1995 and disapplies the chapter's construction and installation methods to them, except on replacement of the tank. The bund requirement of art. 6.5.2.2 is an installation rule, so it does not apply to existing tanks; the record states it without that transitional exception (the rule is recorded in lk-5eb64146-ae50-4668-8dc3-f6dac509f450 but not linked).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add an exception: the chapter's construction and installation rules, including the bund requirement, do not apply to existing tanks first filled before 1 August 1995 (art. 6.5.7.1), but a replacement tank must comply; link lk-5eb64146 as EXCEPTION_TO or cite it.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4c038979db98f02370a19dbc",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-0f774482b41e248fe316019b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-1d33015d5fba66adff4d74f8",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 6.5.1.1 scope"
+            },
+            {
+              "passageId": "p-464665fdc6b8735493dd1d91",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 6.5.2.2, same wording"
+            },
+            {
+              "passageId": "p-12967bd428d69a3270de0d25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b6ed137effd4bbebb26293e",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 6.5.7.1 existing tanks, missing from the record"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publication of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations archived as flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+          ],
+          "attestation": {
+            "propositionSha256": "e1220af867efa5824275a3665f58021507fbc351a9b5416665ce012eba697219",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Heating installers and renovation contractors place private heating-oil tanks covered by chapter 6.5."
+          },
+          "notes": "Quotes and current version (from 1 January 2025, open-ended in the 13 December 2026 copy) are correct."
+        },
+        {
+          "propositionId": "lk-9ffc0684-fd0c-4a10-bae5-292064a064e5",
+          "inputSha256": "3522bd7364a914288db44f5dfb2233c61d6a206ee6e391a12c361b48de4d171b",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record joins at least four separate rules from two articles of two regimes (art. 5.17.3.1.9, section 5.17.3 gas stores, and art. 5.16.1.9, chapter 5.16 gas installations): the content of the expert's certificate (\u00a7 1, the expert's duty), the use restriction (\u00a7 3, operator), the retention of certificates (\u00a7 2, operator) and the prior written consent for repairs, modifications and welding on a gas tank (\u00a7 4), plus the 2011 first-examination transitional rule (\u00a7 5). They have different actors, triggers and timing.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "proposedCorrection": "Split at least into: certificate content (\u00a7 1); use only on a favourable certificate or with shortcomings remedied within the set term (\u00a7 3); retention until the second following certificate (\u00a7 2); expert's prior written consent for repair, modification or welding, with the expert's written safety measures (\u00a7 4); keep the historical \u00a7 5 deadline in its own record or drop it as spent.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "\u00a7 1, 2\u00b0 (motivation of a decision to run a pressure-resistance test), \u00a7 1, 3\u00b0 b) (whether layout or use endangers proper operation; mentioned in the title but not in the conditions) and \u00a7 1, 5\u00b0 (safety facilities and maintenance where no user manual exists) are missing; \u00a7 4 also makes the expert communicate the required safety measures to the operator in writing.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add these items to the certificate-content and consent records after the split.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bfe8dc70fffdc298a6196367",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-ffea21c4d6ecc23a912af8b6",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-a9d58308e31938b5d26883c2",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-a42832eb7d0ba2c6af4cd9d1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-9e2521cb198e07ef999e8b63",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-0431ce45c05a7db852e35005",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-5bc4d086a961c963c02852d6",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-ae73106a0ead3f8fcaf584de",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-35c8dbd653b321e47cb0392e",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-72bc238b6f7263f9cd62683b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d51d3f1ca6e36f4d8bb2a636",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 5.17.3.1.9 \u00a7\u00a7 1-4"
+            },
+            {
+              "passageId": "p-900156aecf20b6c2cad8a227",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3639a0881dcacb62454cf7bf",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 5.16.1.9"
+            },
+            {
+              "passageId": "p-b11bfe6ea2385cf56ba3247f",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 5.16.1.9 \u00a7 5"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publication of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations archived as flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+          ],
+          "attestation": {
+            "propositionSha256": "3522bd7364a914288db44f5dfb2233c61d6a206ee6e391a12c361b48de4d171b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "A contractor operating a classified LPG or gas store at its depot, or welding on such a tank, is concerned."
+          },
+          "notes": "Quotes and versions (5.16.1.9 from 4 October 2014, 5.17.3.1.9 from 1 June 2015, both open-ended in the 13 December 2026 copy) are correct; the content is right but compound."
+        },
+        {
+          "propositionId": "lk-a055e6b9-683b-4583-9f2b-67a887388519",
+          "inputSha256": "58a4b0bf51c4f53be5f393d3f40c7c357cc2eac95ff21c397fe21a207cb617a5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-32a956e5f9a96d92793b5555",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-aa84c399daee66f600d4e69c",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "rubric 1.2 row in the 13 December 2026 copy, same wording"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publication of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations archived as flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+          ],
+          "attestation": {
+            "propositionSha256": "58a4b0bf51c4f53be5f393d3f40c7c357cc2eac95ff21c397fe21a207cb617a5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Road-works and roofing contractors store bitumen, tar and asphalt at yards and on building sites."
+          },
+          "notes": "Rubric 1.2 in the 13 December 2026 copy (block 'Rubriek 1 tot 2.3.4.1', from 3 November 2026, open-ended) reads the same: class 2, VLAREBO A, temporary storage on a building site not classified. The separate archived annex 1 rubrics 1-2 source (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03) shows the same row with class 2 and empty remarks, coordinator and environmental-management cells. No other ACTIVE record states this VLAREM rubric (lk-7016b71a-...-000000000094 is the VLAREBO rubric)."
+        },
+        {
+          "propositionId": "lk-a4721de7-c408-44a5-b7f1-ba6fb2b17a07",
+          "inputSha256": "5c69aca2c833ce9f390b7ef292a9ea6b8ff31948eaeaae640c546f2916648c86",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/quantities/1",
+              "explanation": "The filling prohibition when the plate is missing is a separate prohibition addressed to whoever fills or has the tank filled, but it is stored under quantities with only the technician as actor; it also overlaps the art. 6.5.1.5 record lk-4b4f4ae7-fdbe-4741-ae57-50ec43ae4344.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3",
+                "e5"
+              ],
+              "proposedCorrection": "Move the prohibition to the action or a condition with its own actor (owner, user or supplier), or rely on lk-4b4f4ae7 and keep only a cross-reference.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a259ad0f5685d821a2f4d40b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-0f774482b41e248fe316019b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-c2725fe15e6d8116eaf96dcb",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-a05291c78f7f8bdf8d798c9d",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 6.5.4.3, same wording"
+            },
+            {
+              "passageId": "p-1d33015d5fba66adff4d74f8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4175778c2ad0bcafb8fc7506",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 6.5.1.5"
+            },
+            {
+              "passageId": "p-4b6ed137effd4bbebb26293e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 6.5.7.1; the plate duty is tied to a new installation, so the existing-tank rule does not change it"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publication of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations archived as flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+          ],
+          "attestation": {
+            "propositionSha256": "5c69aca2c833ce9f390b7ef292a9ea6b8ff31948eaeaae640c546f2916648c86",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Heating installers who are recognised technicians place and mark private heating-oil tanks."
+          },
+          "notes": "Art. 6.5.4.3 (from 5 September 2016) and art. 6.5.1.5 (from 1 January 2025) are open-ended in the 13 December 2026 copy."
+        },
+        {
+          "propositionId": "lk-a4b54a91-956c-4319-a413-b105d73b75c4",
+          "inputSha256": "33573d9318feede6fc34e2a3204881bedb145c5212cde38f38a5bbcef07b21c9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e189e1e9e5f391b78cd6a01d",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-89f7035e1410b6e3a3ecc445",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "bundle passage, quotes checked"
+            },
+            {
+              "passageId": "p-49860ac8aa156a8d1fefd8c6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94120b433e2eba70b76ebada",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 1, same wording"
+            },
+            {
+              "passageId": "p-22fc4515feb3a192f9cccbd1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 2, same wording"
+            },
+            {
+              "passageId": "p-e7ea315cb83f2015474f28d1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette publication of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations archived as flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+          ],
+          "attestation": {
+            "propositionSha256": "33573d9318feede6fc34e2a3204881bedb145c5212cde38f38a5bbcef07b21c9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "A company with its own LPG fuelling point for vehicles is the operator of a subrubric 16.4 station."
+          },
+          "notes": "Art. 5.16.4.4.9 is listed in the 13 December 2026 copy as '01/10/2019 - ...' with no later version, which resolves the record's force limitation; no other ACTIVE record states this article."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.7
+        }
+      ],
+      "notes": "Blind INITIAL_REVIEW by claude-w25-rev-b (claude-opus-5-5). Members listed in knownReviewExposure are attested blind false; the others blind true. Each record was checked against the bundle passages of flemish-vlarem-ii-1995 and the current 13 December 2026 Codex copy, including the table-of-contents version entries."
+    }
+  },
+  "baseCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+  "createdAt": "2026-12-23T13:23:59Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
