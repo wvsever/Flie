@@ -1,0 +1,637 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ea7e81d6-036c-4758-84d0-5292f88fe2e5",
+  "sessionId": "claude-20261223-b38-rv1",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 756,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-9207c87907c92fa9bb48efdb",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b38-rv1"
+      },
+      "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+      "startedAt": "2026-12-23T10:48:27Z",
+      "completedAt": "2026-12-23T10:58:39Z",
+      "assigned": [
+        "lk-8f7e14cd-3a4b-4dcf-ace9-3db5c8115c44",
+        "lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b",
+        "lk-bc7a8418-d815-43d9-a866-c7b5ca1bce2a",
+        "lk-c2909afd-338b-44c8-8af7-273e319704f6",
+        "lk-c8a93f09-a450-4926-bbb0-25dc8df1f491",
+        "lk-d9ee77bd-4b86-42d7-923d-e043e95129b8",
+        "lk-e63a1027-ef58-41d1-b7b3-41c23cd90fd8",
+        "lk-e94010bb-082c-41d9-b2e1-4d55c4f86723",
+        "lk-f25df2d9-184d-4c60-99cc-33d4239b8a81",
+        "lk-f3a5fdc1-8c68-4f9c-9e45-8b354cc50cf8"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-8f7e14cd-3a4b-4dcf-ace9-3db5c8115c44",
+          "inputSha256": "3f7470f4c80b573fe8fb9e32cfd265f45da0383df69cca9d919f5114642a84f5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "Article 2(6) disapplies Title IV (including Article 31) for listed finished mixtures intended for the end user (medicinal products, cosmetics, certain medical devices, food and feed). The empty exceptions array and generic limitation do not name this exclusion. Article 31(4) (supply to the general public) refers to hazardous substances or mixtures; whether it reaches a mixture within Article 31(3) is not settled by the text read.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name Article 2(6) as an exclusion and cross-reference Article 31(4) with its uncertain reach.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2c07e7517fbd8b506c025bb2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a3c7d6537782822f2fabb8b0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e5d0a9e4b11877d83c9fb178",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-24609967f83c1cfcca4b56ac",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a7ea385996f766e3e8ff88ef",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ],
+          "attestation": {
+            "propositionSha256": "3f7470f4c80b573fe8fb9e32cfd265f45da0383df69cca9d919f5114642a84f5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b",
+          "inputSha256": "be55e844cddb29301cff158c1a8ae8e00dad50eb74291d12b2bf6518f0ada65f",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The duty is stated without exception. Article 31(4) says the safety data sheet need not be supplied for hazardous substances or mixtures offered or sold to the general public with sufficient information for users to take the necessary protective measures, unless a downstream user or distributor asks for it. That derogation sits in the same article and is not named anywhere in the record; the limitations only say generally that exceptions must be verified.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add an exception with evidence from Article 31(4) (passage p-a3c7d6537782822f2fabb8b0), including the counter-exception for a request by a downstream user or distributor. Also name the Article 2(6) exclusion of listed finished end-user mixtures as a limitation where relevant.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1"
+            },
+            {
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence/0",
+              "explanation": "The quotation begins at \"een overeenkomstig bijlage II opgesteld veiligheidsinformatieblad\" and leaves out the words that name the supplier, the duty to provide (\"verstrekt\") and the recipient. The passage does contain them.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Quote the opening words of Article 31(1) as well.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "EXTRACTION",
+              "id": "f2"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2c07e7517fbd8b506c025bb2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a3c7d6537782822f2fabb8b0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-24609967f83c1cfcca4b56ac",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a7ea385996f766e3e8ff88ef",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ]
+        },
+        {
+          "propositionId": "lk-bc7a8418-d815-43d9-a866-c7b5ca1bce2a",
+          "inputSha256": "aff6c889f249970be584f342b7a0fe06ddaa27db453f8eabf0b82fea33b7b20f",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The title promises the Annex II 11.1.1 rule on reasons for non-classification, but the action and evidence omit it. The second sentence of 11.1.1 requires the sheet, when it states that the substance or mixture is not classified for a hazard class or differentiation, to state clearly whether this is due to lack of data, technical impossibility of obtaining the data, inconclusive data, or conclusive data insufficient for classification; in the last case it must carry the specified statement \"gebaseerd op beschikbare gegevens; aan de indelingscriteria is niet voldaan\". The limitation only tells the reader to consult 11.1.1.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Quote the second sentence of 11.1.1 and state the four alternative reasons and the prescribed wording for the last one, with the trigger (the sheet states non-classification) as a condition.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1"
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The 11.1.4 duty arises only where the classification criteria for a specific hazard class are not met. That trigger is in the action wording but not recorded as a condition.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the trigger as a condition.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "OTHER",
+              "id": "f2"
+            },
+            {
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Three separately worded requirements are combined: information for every hazard class (11.1.1), the reason for non-classification (11.1.1) and substantiation when criteria are not met (11.1.4).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split them, or explain why one record for the same subsection is kept.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "COMPOUND",
+              "id": "f3"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3fedf88ea9421417e85d8bb9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f39ceeea96378d640f295354",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-296eff7ee8ef4f3eb03a5fcb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ed4bf9216d9c5365b9f37521",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8703571373963c5e50a73403",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ]
+        },
+        {
+          "propositionId": "lk-c2909afd-338b-44c8-8af7-273e319704f6",
+          "inputSha256": "0c36d7ed0e6efe336a5ae1c94c117632ec780160c049a5bd16e6c49a19702b35",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "\"authorisation restrictions\" can be read as restrictions of an authorisation. The text concerns Title VII authorisations and, separately, Title VIII restrictions.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use \"authorisations, restrictions and authorisation conditions in SDS\".",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "OTHER",
+              "id": "f1"
+            },
+            {
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "The first paragraph of point 15.1 (relevant Union provisions, national regulatory status, measures for the recipient, national implementing laws) is not covered and the record does not say so.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State that the first paragraph of 15.1 is a separate requirement.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f2"
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Annex II Part A point 0.4 requires the Annex II information to be included where applicable and available and forbids blank subsections. The action is stated without that general qualifier.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention Annex II point 0.4 as a condition or limitation.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f3"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-93ef8c9a4a2a462bdb1f3f68",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-11c76841433d476c57d25e21",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-80249697ee5a09094aa80c15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ed4bf9216d9c5365b9f37521",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8703571373963c5e50a73403",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ],
+          "attestation": {
+            "propositionSha256": "0c36d7ed0e6efe336a5ae1c94c117632ec780160c049a5bd16e6c49a19702b35",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c8a93f09-a450-4926-bbb0-25dc8df1f491",
+          "inputSha256": "252023cce0bd136fe9f997bf498ae9cedd45b92c34d2c1a4c39040e11759ab33",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "\"refer to applicable waste provisions\" drops the order in the text: Union waste provisions are referred to, and relevant national or regional provisions where Union provisions are lacking. Special precautions are likewise required only where appropriate (\"in voorkomend geval\"). Both appear in the quotations.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State the order Union provisions first, national or regional provisions in their absence, and add \"where appropriate\" to the precautions.",
+              "evidenceIds": [
+                "e4",
+                "e5"
+              ],
+              "rootCause": "OTHER",
+              "id": "f1"
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Annex II Part A point 0.4 requires the Annex II information to be included where applicable and available and forbids blank subsections. The action is stated without that general qualifier.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention Annex II point 0.4 as a condition or limitation.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f2"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-11c76841433d476c57d25e21",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4ae69ab529365ecac9676c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-93ef8c9a4a2a462bdb1f3f68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ed4bf9216d9c5365b9f37521",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8703571373963c5e50a73403",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Points (a) to (d) and the reference duty are content items of one SDS subsection with one actor; keeping one record is acceptable.",
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ],
+          "attestation": {
+            "propositionSha256": "252023cce0bd136fe9f997bf498ae9cedd45b92c34d2c1a4c39040e11759ab33",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d9ee77bd-4b86-42d7-923d-e043e95129b8",
+          "inputSha256": "fad02b976574728faddfd40c724135ccb13f546e01496cadfe394d291ce60d96",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "The Article 37(4)(a) to (f) exemptions from the downstream chemical safety report were read. The limitation refers to them only by article number, which is sufficient to bound the claim.",
+              "resolution": "OPEN",
+              "rootCause": "OTHER",
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9234c19e03f7be0cdc55de03",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60658d1af0f79b212f61a757",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-20be1faa4da3e2d8bfb0271c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5eba2ac8f73340b35fe4a69",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ],
+          "attestation": {
+            "propositionSha256": "fad02b976574728faddfd40c724135ccb13f546e01496cadfe394d291ce60d96",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-e63a1027-ef58-41d1-b7b3-41c23cd90fd8",
+          "inputSha256": "237982b50c179cdcd5938b2e1f6cee95c8b4af9f82f0fc731459593ba778557c",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The title and actor present the entry 1 restriction, but the action and evidence cover only the second indent (mixtures or equipment above 50 mg/kg). The first indent bans placing on the market and use of polychlorinated terphenyls \"als stof\" with no concentration threshold. It appears only in a limitation, without evidence, so the affirmative claim suggests that 50 mg/kg is the general limit for entry 1.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the first indent (\"als stof\") to the evidence and action, without a threshold, or narrow the title to mixtures and equipment and create a separate record for the substance.",
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1"
+            },
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "Two exceptions are only hinted at: the Annex XVII preamble (entries 1 to 58 do not apply to storage, keeping, treatment, filling into containers or transfer between containers for export, unless manufacture is prohibited) and Article 67(1) (scientific research and development).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Record both as exceptions with evidence from p-34dc636b313514263b5e8708 and p-4b433aad6f1dd344db8bc976.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f2"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-34dc636b313514263b5e8708",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-81bb997819a7f96ab48ebc8f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ccac7937966882ee11c6cfd9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ]
+        },
+        {
+          "propositionId": "lk-e94010bb-082c-41d9-b2e1-4d55c4f86723",
+          "inputSha256": "7ac83802f4ae5315dd8ab36c23778359a913829c20ca85edd03750bc018bfe49",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "\"disclose unavailable or irrelevant information\" is loosely worded. The text requires a statement that the information is unavailable or irrelevant.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use \"state where that information is not available or not relevant\".",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "TRANSLATION",
+              "id": "f1"
+            },
+            {
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "The next paragraph of section 14 requires, where appropriate, transport classification information for each of ADR, RID, ADN, the IMDG Code and the ICAO Technical Instructions. The record does not state that this paragraph is left out.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention the paragraph as uncovered or add it.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f2"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-11c76841433d476c57d25e21",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4ae69ab529365ecac9676c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-93ef8c9a4a2a462bdb1f3f68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ed4bf9216d9c5365b9f37521",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8703571373963c5e50a73403",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ],
+          "attestation": {
+            "propositionSha256": "7ac83802f4ae5315dd8ab36c23778359a913829c20ca85edd03750bc018bfe49",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f25df2d9-184d-4c60-99cc-33d4239b8a81",
+          "inputSha256": "0d4415606296cdca1898d7f9de12e9fe94d107ae1a3edbf22b5bc0c59d70a524",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "CONDITIONS",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Annex II Part A point 0.4 requires the Annex II information to be included where applicable and available and forbids blank subsections. The action is stated without that general qualifier.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention Annex II point 0.4 as a condition or limitation.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f39ceeea96378d640f295354",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7bcb613fb53ea509d4aa879b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3fedf88ea9421417e85d8bb9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ed4bf9216d9c5365b9f37521",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8703571373963c5e50a73403",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ],
+          "attestation": {
+            "propositionSha256": "0d4415606296cdca1898d7f9de12e9fe94d107ae1a3edbf22b5bc0c59d70a524",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f3a5fdc1-8c68-4f9c-9e45-8b354cc50cf8",
+          "inputSha256": "3b887b72dff58dc515daf4a1c56f991a8221ae4fcc991c5911eff78a741b04cc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9234c19e03f7be0cdc55de03",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60658d1af0f79b212f61a757",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-20be1faa4da3e2d8bfb0271c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5eba2ac8f73340b35fe4a69",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ],
+          "attestation": {
+            "propositionSha256": "3b887b72dff58dc515daf4a1c56f991a8221ae4fcc991c5911eff78a741b04cc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 14.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.5
+        }
+      ],
+      "notes": "Read against the archived Dutch consolidation 02006R1907 of 22 June 2026, which states that it is not legally binding. Applicability was not checked."
+    }
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "createdAt": "2026-12-23T10:58:41Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
