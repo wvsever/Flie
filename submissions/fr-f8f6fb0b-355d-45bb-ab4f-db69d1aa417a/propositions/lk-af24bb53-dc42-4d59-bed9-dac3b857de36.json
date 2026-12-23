@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-af24bb53-dc42-4d59-bed9-dac3b857de36",
+  "kind": "deadline",
+  "title": "Flemish rainwater regulation 2023 arts. 21-22: the regulation entered into force on 2 October 2023 and does not apply to permit applications and notifications filed before that date, nor to permit-exempt acts started before it; its obligations apply to public domain in environmental permit applications filed from 7 January 2025, except public domain that is part of an application for subdividing land",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-79831a29e6baba146fb84b03",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op 2 oktober 2023."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-79831a29e6baba146fb84b03",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verplichtingen, opgenomen in dit besluit, zijn van toepassing op het openbaar domein op aanvragen voor een omgevingsvergunning, ingediend vanaf 7 januari 2025, met uitzondering van het openbaar domein dat deel uitmaakt van een aanvraag tot omgevingsvergunning voor het verkavelen van gronden."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-4d314f3b8558fb42708b064a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit is niet van toepassing op vergunningsaanvragen en meldingen die voor de datum van de inwerkingtreding van dit besluit worden ingediend.\nDit besluit is niet van toepassing op van vergunning vrijgestelde handelingen die voor de datum van de inwerkingtreding van dit besluit zijn aangevat."
+    }
+  ],
+  "actor": {
+    "text": "Permit applicants, notifiers and those carrying out permit-exempt acts (including public road and public domain works) in Flanders.",
+    "evidenceIds": [
+      "e2",
+      "e3"
+    ]
+  },
+  "action": {
+    "text": "Apply the 2023 regulation to applications and notifications filed, and exempt acts started, from 2 October 2023; for public domain, to permit applications filed from 7 January 2025.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Applications and notifications filed, and exempt acts started, before 2 October 2023 are outside the regulation.",
+      "evidenceIds": [
+        "e3"
+      ]
+    },
+    {
+      "text": "Public domain that is part of an application for subdividing land is not covered by the 7 January 2025 rule.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Entry into force: 2 October 2023.",
+      "evidenceIds": [
+        "e1"
+      ]
+    },
+    {
+      "text": "Public domain: permit applications filed from 7 January 2025.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Flemish government decree of 10 February 2023 (Hemelwaterverordening 2023), recorded as the consolidation applicable on 7 December 2026 (SHA-256 c9b2685c…); the article is marked '02/10/2023 - ...'. Later amendments were not checked. Art. 19 required provincial and municipal planning regulations to be brought into line within 24 months; whether a local regulation adds rules for a given site was not checked.",
+    "The guidance page (flemish-rainwater-guidance, INSTRUCTION, SHA-256 a5e14834…, passage p-b5ff6c568c5d35ecafd135c4) is an archived text snapshot of a government web page, not law, and is not cited as evidence. It gives both dates but says that works on public domain must comply from 7 January 2025, whereas art. 22 ties that date to permit applications filed from that date; the binding text governs. The rest of that page (flood-safe building, accessibility) states no rule.",
+    "Art. 4, last subparagraph, excludes public-domain acts fully exempt under art. 10 of the exemption decree of 16 July 2010; that was read as context, is not claimed here and is recorded in lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644. The art. 21 transitional rule is also stated in the art. 4 scope record lk-278071f6-16fb-4e55-9016-5439013ddf0f.",
+    "For a site record, the filing date of the permit application (or the start date of exempt works) decides which rainwater rules apply; Flie can store that date but should not decide applicability.",
+    "LR5 improvement 2026-12-23: following the blind Opus reviews claude-w25-rev-a and claude-w25-rev-b of packages lp-e650922b9c3e07e9c7ce253c, lp-5bfde4cae4baa1a4d9535071 and lp-6a98f951f92a63f3366e6dcf (23 December 2026), the guidance page was removed from the title and from the timing evidence (its quote e4 dropped) and kept only as a limitation; the dates rest on arts. 21 and 22 alone.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
+  ],
+  "review": null
+}

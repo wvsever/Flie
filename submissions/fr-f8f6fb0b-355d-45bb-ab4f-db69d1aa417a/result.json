@@ -1,0 +1,1286 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-51643b806194a48b8bb24007",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:33:57Z",
+  "completedAt": "2026-12-23T18:54:44Z",
+  "assigned": [
+    "lk-07fa74d0-855f-454c-8f7d-be38f9dea8db",
+    "lk-141dd9e1-aef5-4ddb-ae25-59cef321576c",
+    "lk-42f2777e-5ba6-4cf9-9f10-04007ccf4769",
+    "lk-4d4b032b-5974-42d5-acf8-3308a46ce843",
+    "lk-727cf6b8-b0e5-4268-8fee-77964b08b099",
+    "lk-79e5a18b-750e-40be-92ff-4198872fe339",
+    "lk-827f6d2e-8ad9-45f7-b71c-033530861c5d",
+    "lk-af24bb53-dc42-4d59-bed9-dac3b857de36",
+    "lk-b3170017-b064-48d7-94f1-e17330faafda"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8786 propositions, including nine new successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8786 records, 2792 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-be2aa0aa-64ba-473b-9e41-0fef5b378918 and validate.history fr-8685d4de-98ba-47f3-b112-96307b4644d5",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for all 18 records; output digests as recorded"
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  },
+  "items": [
+    {
+      "propositionId": "lk-07fa74d0-855f-454c-8f7d-be38f9dea8db",
+      "inputSha256": "1ceb210133981382b2b9f9aa33764ab24159b3ebd01e505b5c35952bcb0b517f",
+      "outputSha256": "c38b66672f4641be29387aea8d4eaa6bacf807e1767d387aaca1a4945f754d38",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus rev-a lp-6a98f951 f1] Art. 52 is a competence of the two Flemish ministers to set sign dimensions, placement and how works are signalled; it is not a condition of the executor's art. 55 duty and its implementing ministerial decree is not archived.",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ],
+          "proposedCorrection": "Move the art. 52 point to limitations (rules to be set by ministerial decree, not read) or keep it as context only.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 52 (p-57ae1811c145dda158379e08): the ministers jointly set dimensions, placement and how works and obstructions are signalled; this is a delegation, not a condition of the art. 55 duty (p-07eb2ebb82cb67391885fc34). Moved to a limitation and its quotes removed; the art. 55 claims are unchanged.",
+          "resolutionEvidence": [
+            "p-57ae1811c145dda158379e08",
+            "p-07eb2ebb82cb67391885fc34"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus rev-b lp-e650922b f1] Art. 52 is a delegation to the two Flemish ministers to set sign dimensions, placement and the manner of signalling works; it is not a prerequisite of the executor's art. 55 duty. Listing it under conditions is harmless but imprecise.",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ],
+          "proposedCorrection": "Move the art. 52 sentence to limitations as context (implementing ministerial decree not archived).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 52 (p-57ae1811c145dda158379e08): the ministers jointly set dimensions, placement and how works and obstructions are signalled; this is a delegation, not a condition of the art. 55 duty (p-07eb2ebb82cb67391885fc34). Moved to a limitation and its quotes removed; the art. 55 claims are unchanged.",
+          "resolutionEvidence": [
+            "p-57ae1811c145dda158379e08",
+            "p-07eb2ebb82cb67391885fc34"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07eb2ebb82cb67391885fc34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57ae1811c145dda158379e08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Joint ministerial decree under art. 52 (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-23: art. 52 delegation moved from conditions to a limitation; art. 55 duty unchanged."
+    },
+    {
+      "propositionId": "lk-141dd9e1-aef5-4ddb-ae25-59cef321576c",
+      "inputSha256": "8c1dde6b857f7844b73ee6775dfc5539c1683084af23b68287cdf8087dab169d",
+      "outputSha256": "8a08e7ced895de157900c4018a1e307ab77d1f8d43aadeec443722b28df29780",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus rev-a lp-6a98f951 f1] The record bundles four rules with different actors: the duty of whoever carries out works to mark them (art. 8, third sentence), the separate duty of whoever caused an obstruction to mark it with the road authority's fallback and cost recovery (art. 8, first two sentences, art. 10, second sentence), the road authority's competence to place traffic signs (art. 7) and the authority's cost of signs (art. 10, first sentence). Arts. 7 and 10 are placed under conditions although they do not condition the works-marking duty, and the actor field joins two actors with 'or'.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e7"
+          ],
+          "proposedCorrection": "Keep this record for the art. 8 works-marking duty of the executor of works; state the obstruction-marking duty with its authority fallback and cost recovery (art. 8, first two sentences; art. 10, second sentence) as a separate record; drop arts. 7 and 10, first sentence, or record them separately as authority rules.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 8 (p-acdcc323c1d8e63d83885564): 'Verkeersbelemmeringen worden aangeduid door degene die ze heeft doen ontstaan' and 'Werken in uitvoering op de openbare weg worden aangeduid door degene die de werken uitvoert' are two duties with different triggers. Split into lk-82141ab7-c789-40fe-95bd-a9bcd96db281 (works) and lk-b953ad9e-298a-4af9-aa90-5ae2df761bb6 (obstructions, with the road-authority fallback and the art. 10, second sentence, cost rule, p-44f7e9e233a6a0c33e63aefc). Arts. 7 and 10, first sentence (p-c4b5c293552bad510c250e43, p-44f7e9e233a6a0c33e63aefc), are rules for road authorities and are no longer stated as conditions; both successors name them as context only, and the gloss 'other' is gone.",
+          "resolutionEvidence": [
+            "p-acdcc323c1d8e63d83885564",
+            "p-44f7e9e233a6a0c33e63aefc",
+            "p-c4b5c293552bad510c250e43"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus rev-a lp-e650922b f1] The record joins the duty of whoever carries out works or causes an obstruction to mark it (art. 8, with the cost recovery of art. 10, second paragraph) with a separate rule addressed to a different actor: art. 7 (traffic signs are placed by the road authority) and art. 10, first paragraph (the authority that placed signs bears their cost). These are listed as a 'condition' although they do not condition the executor's duty, and the record's gloss 'other traffic signs' is not in art. 7. Read together they can suggest that the cost of works signalling falls on the road authority, which art. 8 does not say.",
+          "evidenceIds": [
+            "e4",
+            "e7"
+          ],
+          "proposedCorrection": "Keep this record to art. 8 (works marked by whoever carries them out; obstructions by whoever caused them, with road-authority fallback) and art. 10, second paragraph (cost of the fallback borne by the causer). Move art. 7 and art. 10, first paragraph, to a separate record on placement and cost of ordinary traffic signs by the road authority, or drop them, and remove the word 'other'.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 8 (p-acdcc323c1d8e63d83885564): 'Verkeersbelemmeringen worden aangeduid door degene die ze heeft doen ontstaan' and 'Werken in uitvoering op de openbare weg worden aangeduid door degene die de werken uitvoert' are two duties with different triggers. Split into lk-82141ab7-c789-40fe-95bd-a9bcd96db281 (works) and lk-b953ad9e-298a-4af9-aa90-5ae2df761bb6 (obstructions, with the road-authority fallback and the art. 10, second sentence, cost rule, p-44f7e9e233a6a0c33e63aefc). Arts. 7 and 10, first sentence (p-c4b5c293552bad510c250e43, p-44f7e9e233a6a0c33e63aefc), are rules for road authorities and are no longer stated as conditions; both successors name them as context only, and the gloss 'other' is gone.",
+          "resolutionEvidence": [
+            "p-acdcc323c1d8e63d83885564",
+            "p-44f7e9e233a6a0c33e63aefc",
+            "p-c4b5c293552bad510c250e43"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus rev-a lp-e650922b f2] The archived Codex document metadata states that the decree entered into force on 5 April 2009 (BVR of 23 January 2009, art. 7); the timing entry only says a date set by the Government.",
+          "evidenceIds": [
+            "e6"
+          ],
+          "proposedCorrection": "State that the decree is in force since 5 April 2009 per the Codex note on the implementing decree of 23 January 2009 (Gazette not read).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The Codex document note of the archived source reads 'Dit decreet treedt in werking op 5 april 2009. Zie BVR 23 januari 2009, B.S., 26 maart 2009, art. 7.'; both successors' timing now gives 5 April 2009 from that note with art. 15 (p-5566286e9ed06aec86bcb6e1) and say the implementing decree and the Gazette were not read.",
+          "resolutionEvidence": [
+            "p-5566286e9ed06aec86bcb6e1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus rev-b lp-6a98f951 f1] The general placement rule of art. 7 (signs placed by the road authority) and the cost rule of art. 10, first paragraph, are separate rules about road authorities, not conditions of the executor's art. 8 marking duty; art. 7 also has further paragraphs (junctions of several road managers, art. 6 roads placed by the Flemish Region, municipalities allowed by the Government) and art. 9 (railway crossings) that the summary leaves out.",
+          "evidenceIds": [
+            "e4",
+            "e7"
+          ],
+          "proposedCorrection": "Move the art. 7 and art. 10, first paragraph, statements to a limitation or context note, or say that art. 7 has further allocation rules not restated.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 8 (p-acdcc323c1d8e63d83885564): 'Verkeersbelemmeringen worden aangeduid door degene die ze heeft doen ontstaan' and 'Werken in uitvoering op de openbare weg worden aangeduid door degene die de werken uitvoert' are two duties with different triggers. Split into lk-82141ab7-c789-40fe-95bd-a9bcd96db281 (works) and lk-b953ad9e-298a-4af9-aa90-5ae2df761bb6 (obstructions, with the road-authority fallback and the art. 10, second sentence, cost rule, p-44f7e9e233a6a0c33e63aefc). Arts. 7 and 10, first sentence (p-c4b5c293552bad510c250e43, p-44f7e9e233a6a0c33e63aefc), are rules for road authorities and are no longer stated as conditions; both successors name them as context only, and the gloss 'other' is gone.",
+          "resolutionEvidence": [
+            "p-acdcc323c1d8e63d83885564",
+            "p-44f7e9e233a6a0c33e63aefc",
+            "p-c4b5c293552bad510c250e43"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus rev-b lp-e650922b f1] The only \"condition\" is art. 7 (traffic signs are placed by the road authority) and art. 10 first paragraph (the placing authority bears the cost of signs). These are separate rules addressed to a different actor (the road authority) and are not prerequisites of the executor's duty under art. 8 to mark works in progress; presenting them as conditions of that obligation misstates the logic and bundles independently amendable rules with a different actor.",
+          "evidenceIds": [
+            "e4",
+            "e7"
+          ],
+          "proposedCorrection": "Remove art. 7 and art. 10 first paragraph from conditions (keep at most as context in limitations, or as a separate authority-side record if wanted); keep art. 8 (works marked by the executor; obstructions by whoever caused them, failing which the road authority) and art. 10 second paragraph (cost of substitute marking borne by the causer).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 8 (p-acdcc323c1d8e63d83885564): 'Verkeersbelemmeringen worden aangeduid door degene die ze heeft doen ontstaan' and 'Werken in uitvoering op de openbare weg worden aangeduid door degene die de werken uitvoert' are two duties with different triggers. Split into lk-82141ab7-c789-40fe-95bd-a9bcd96db281 (works) and lk-b953ad9e-298a-4af9-aa90-5ae2df761bb6 (obstructions, with the road-authority fallback and the art. 10, second sentence, cost rule, p-44f7e9e233a6a0c33e63aefc). Arts. 7 and 10, first sentence (p-c4b5c293552bad510c250e43, p-44f7e9e233a6a0c33e63aefc), are rules for road authorities and are no longer stated as conditions; both successors name them as context only, and the gloss 'other' is gone.",
+          "resolutionEvidence": [
+            "p-acdcc323c1d8e63d83885564",
+            "p-44f7e9e233a6a0c33e63aefc",
+            "p-c4b5c293552bad510c250e43"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus rev-b lp-e650922b f2] Codex records that the decree entered into force on 5 April 2009 (BVR 23 January 2009, art. 7); that is a Codex annotation, so stating only \"a date set by the Flemish Government\" with article versions from 5 April 2009 is acceptable, but the record could name the implementing decree as unread evidence for the date.",
+          "evidenceIds": [
+            "e6"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The Codex document note of the archived source reads 'Dit decreet treedt in werking op 5 april 2009. Zie BVR 23 januari 2009, B.S., 26 maart 2009, art. 7.'; both successors' timing now gives 5 April 2009 from that note with art. 15 (p-5566286e9ed06aec86bcb6e1) and say the implementing decree and the Gazette were not read.",
+          "resolutionEvidence": [
+            "p-5566286e9ed06aec86bcb6e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-acdcc323c1d8e63d83885564",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f7e9e233a6a0c33e63aefc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4b5c293552bad510c250e43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5566286e9ed06aec86bcb6e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9fd63c04d80dd7c2e7af45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e6ec4fb0300b26c5ccc4b00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government decree of 23 January 2009 (entry into force) and the Gazette (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-23: split into lk-82141ab7-c789-40fe-95bd-a9bcd96db281 (art. 8, third sentence, works) and lk-b953ad9e-298a-4af9-aa90-5ae2df761bb6 (art. 8, first two sentences, and art. 10, second sentence, obstructions); arts. 7 and 10, first sentence, no longer conditions; entry into force 5 April 2009 from the Codex note.",
+      "successorIds": [
+        "lk-82141ab7-c789-40fe-95bd-a9bcd96db281",
+        "lk-b953ad9e-298a-4af9-aa90-5ae2df761bb6"
+      ]
+    },
+    {
+      "propositionId": "lk-42f2777e-5ba6-4cf9-9f10-04007ccf4769",
+      "inputSha256": "a5452bcdd82a4955ae38eae6b497b1ab97bfa7f174053f08863137c5525b0c41",
+      "outputSha256": "ea29e37dce5725842c7a573578e137f753e6aa82b4466dacc4d6c67bbdaccb27",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus rev-a lp-5bfde4ca f1] Art. 2, third paragraph, of the archived Justel text says the electricity distribution system operators or their operating company also take part in handling and processing the requests (\"staan mee in voor de behandeling en de verwerking\"); the record presents handling as done by Wonen in Vlaanderen and VEKA only, with the operators only paying and recovering.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Add that the distribution system operators also take part in handling and processing the requests (art. 2, third paragraph).",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 1-3 in the Justel text with updates to 20 June 2025: art. 3 (p-ac52bfad5e28fefa8e518381) is the applicant's filing rule; art. 2 (p-37b28655a808fcbd443e7d0f) allocates tasks to Wonen in Vlaanderen, VEKA and the distribution system operators, which 'staan mee in voor de behandeling en de verwerking' and pay and recover. The record is limited to art. 3 with art. 1 (p-6f4848c2cc4d55170fd4bb4f) for which requests are meant; art. 2 is a limitation (context), so one rule remains. A separate institutional record was not created because art. 2 binds no applicant or company, and lk-adcaecd9 depends on this record for art. 3.",
+          "resolutionEvidence": [
+            "p-ac52bfad5e28fefa8e518381",
+            "p-37b28655a808fcbd443e7d0f",
+            "p-6f4848c2cc4d55170fd4bb4f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus rev-a lp-5bfde4ca f2] The allocation of tasks among the agencies and operators (arts. 1-2) is institutional context rather than a condition on the applicant duty of art. 3; it does not change the applicant rule but would read better as context or a limitation.",
+          "proposedCorrection": "Move the agency/operator task allocation from conditions to a limitation or context note.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 1-3 in the Justel text with updates to 20 June 2025: art. 3 (p-ac52bfad5e28fefa8e518381) is the applicant's filing rule; art. 2 (p-37b28655a808fcbd443e7d0f) allocates tasks to Wonen in Vlaanderen, VEKA and the distribution system operators, which 'staan mee in voor de behandeling en de verwerking' and pay and recover. The record is limited to art. 3 with art. 1 (p-6f4848c2cc4d55170fd4bb4f) for which requests are meant; art. 2 is a limitation (context), so one rule remains. A separate institutional record was not created because art. 2 binds no applicant or company, and lk-adcaecd9 depends on this record for art. 3.",
+          "resolutionEvidence": [
+            "p-ac52bfad5e28fefa8e518381",
+            "p-37b28655a808fcbd443e7d0f",
+            "p-6f4848c2cc4d55170fd4bb4f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus rev-a lp-5bfde4ca f3] The only archived consolidation is Justel with text updates to 20 June 2025 (art. 3 date from BVR 2025-05-23/10, in force 1 July 2025). Whether arts. 1-3 changed after that date is not shown by an archived later version; the limitation should say so explicitly for these articles, not only for the Energy Decision.",
+          "proposedCorrection": "State that arts. 1-3 are read in the Justel text updated to 20 June 2025 and that no later consolidation of this decree was checked.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The Justel header (p-250dde50cbb83633d5dc0fbe) reads 'tekstbijwerking tot 20-06-2025'; the limitation now says arts. 1 to 3 are read in that consolidation and that changes after 20 June 2025 are unknown, as no later consolidation is archived.",
+          "resolutionEvidence": [
+            "p-250dde50cbb83633d5dc0fbe",
+            "p-ac52bfad5e28fefa8e518381"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus rev-a lp-e650922b f1] The record joins three rules of different actors: art. 1 (a single desk is set up for the renovation allowance and the energy premiums), art. 2 (task allocation: Wonen in Vlaanderen and VEKA handle requests, the distribution system operators pay and recover, VEKA supervises) and art. 3 (the applicant files electronically from 1 September 2025 with the listed documents, and on request shows plans, permit and further evidence). The organisational allocation is listed under 'conditions' of the applicant's duty although it does not condition it.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "proposedCorrection": "Split into (a) an institutional record for arts. 1-2 (single desk and roles of Wonen in Vlaanderen, VEKA and the distribution system operators) and (b) an applicant obligation for art. 3 (electronic filing from 1 September 2025, the nine listed annexes including the contractor's certificate under 4°, and the documents shown on request). Keep the currency limitation (text updated to 20 June 2025) on both.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 1-3 in the Justel text with updates to 20 June 2025: art. 3 (p-ac52bfad5e28fefa8e518381) is the applicant's filing rule; art. 2 (p-37b28655a808fcbd443e7d0f) allocates tasks to Wonen in Vlaanderen, VEKA and the distribution system operators, which 'staan mee in voor de behandeling en de verwerking' and pay and recover. The record is limited to art. 3 with art. 1 (p-6f4848c2cc4d55170fd4bb4f) for which requests are meant; art. 2 is a limitation (context), so one rule remains. A separate institutional record was not created because art. 2 binds no applicant or company, and lk-adcaecd9 depends on this record for art. 3.",
+          "resolutionEvidence": [
+            "p-ac52bfad5e28fefa8e518381",
+            "p-37b28655a808fcbd443e7d0f",
+            "p-6f4848c2cc4d55170fd4bb4f"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus rev-b lp-5bfde4ca f1] Arts. 1-3 combine the institutional set-up (art. 1), the agencies' and operators' roles (art. 2, amended separately by BVR 8 December 2023 and 3 May 2024) and the applicant's filing duty (art. 3, amended by BVR 23 May 2025). The applicant's filing duty is the operative rule; the roles are context. Not split because the roles do not create an obligation for the applicant, but they are independently amendable.",
+          "proposedCorrection": "Keep the record on art. 3 (filing and contents, including the contractor's certificate) and present arts. 1-2 as context, or split the roles into a separate record.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 1-3 in the Justel text with updates to 20 June 2025: art. 3 (p-ac52bfad5e28fefa8e518381) is the applicant's filing rule; art. 2 (p-37b28655a808fcbd443e7d0f) allocates tasks to Wonen in Vlaanderen, VEKA and the distribution system operators, which 'staan mee in voor de behandeling en de verwerking' and pay and recover. The record is limited to art. 3 with art. 1 (p-6f4848c2cc4d55170fd4bb4f) for which requests are meant; art. 2 is a limitation (context), so one rule remains. A separate institutional record was not created because art. 2 binds no applicant or company, and lk-adcaecd9 depends on this record for art. 3.",
+          "resolutionEvidence": [
+            "p-ac52bfad5e28fefa8e518381",
+            "p-37b28655a808fcbd443e7d0f",
+            "p-6f4848c2cc4d55170fd4bb4f"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus rev-b lp-5bfde4ca f2] Art. 2, third paragraph, says the electricity distribution system operators or their operating company also take part in handling and processing the requests ('staan mee in voor de behandeling en de verwerking'); the record says only Wonen in Vlaanderen and VEKA handle them. Also, the limitation 'treat this as the 2022 wording' is misdirected for arts. 1-3, which are the decree's own provisions in the Justel consolidation updated to 20 June 2025; what is unknown is whether they were amended after that date.",
+          "evidenceIds": [
+            "e2",
+            "e7"
+          ],
+          "proposedCorrection": "Add that the distribution system operators co-handle requests; state that the consolidation is updated to 20 June 2025 and later amendments were not checked.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 1-3 in the Justel text with updates to 20 June 2025: art. 3 (p-ac52bfad5e28fefa8e518381) is the applicant's filing rule; art. 2 (p-37b28655a808fcbd443e7d0f) allocates tasks to Wonen in Vlaanderen, VEKA and the distribution system operators, which 'staan mee in voor de behandeling en de verwerking' and pay and recover. The record is limited to art. 3 with art. 1 (p-6f4848c2cc4d55170fd4bb4f) for which requests are meant; art. 2 is a limitation (context), so one rule remains. A separate institutional record was not created because art. 2 binds no applicant or company, and lk-adcaecd9 depends on this record for art. 3. The '2022 wording' limitation was replaced by the 20 June 2025 currency note (p-250dde50cbb83633d5dc0fbe).",
+          "resolutionEvidence": [
+            "p-ac52bfad5e28fefa8e518381",
+            "p-37b28655a808fcbd443e7d0f",
+            "p-6f4848c2cc4d55170fd4bb4f",
+            "p-250dde50cbb83633d5dc0fbe"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus rev-b lp-e650922b f1] The applicant's filing obligation (art. 3) is bundled with the institutional allocation of tasks (art. 2: Wonen in Vlaanderen and VEKA handle requests, the distribution system operators co-handle, pay and recover) and the establishment of the desk (art. 1). The art. 2 roles are presented as a \"condition\" of the applicant's obligation although they concern other actors and are independently amendable (art. 2 was amended in 2024).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e7"
+          ],
+          "proposedCorrection": "Limit the record to art. 3 (electronic filing with the listed documents, including the contractor's certificate, and production of plans, permit and further evidence on request); move arts. 1-2 to context/limitations or a separate institutional record.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 1-3 in the Justel text with updates to 20 June 2025: art. 3 (p-ac52bfad5e28fefa8e518381) is the applicant's filing rule; art. 2 (p-37b28655a808fcbd443e7d0f) allocates tasks to Wonen in Vlaanderen, VEKA and the distribution system operators, which 'staan mee in voor de behandeling en de verwerking' and pay and recover. The record is limited to art. 3 with art. 1 (p-6f4848c2cc4d55170fd4bb4f) for which requests are meant; art. 2 is a limitation (context), so one rule remains. A separate institutional record was not created because art. 2 binds no applicant or company, and lk-adcaecd9 depends on this record for art. 3.",
+          "resolutionEvidence": [
+            "p-ac52bfad5e28fefa8e518381",
+            "p-37b28655a808fcbd443e7d0f",
+            "p-6f4848c2cc4d55170fd4bb4f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac52bfad5e28fefa8e518381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b28655a808fcbd443e7d0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f4848c2cc4d55170fd4bb4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250dde50cbb83633d5dc0fbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any consolidation of the single-desk decree after 20 June 2025 (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-23: limited to the art. 3 filing rule with art. 1; art. 2 task allocation (including the operators' part in handling) moved to a limitation; currency note set to the 20 June 2025 consolidation; stale formal review set to null."
+    },
+    {
+      "propositionId": "lk-4d4b032b-5974-42d5-acf8-3308a46ce843",
+      "inputSha256": "29f1a48f5ae0f1e5a80443943b1358d8b7de7c3bcffa67458bea8e0080636b14",
+      "outputSha256": "10dfdc4e82c711f78d3ef713307d236a52f4f04055500e76c1bf91d1fe429c78",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus rev-a lp-5bfde4ca f1] The record joins at least seven independently amendable rules from four instruments with different actors and dates: (a) the decree-level duty of the Vennootschap to conclude a sanitation contract and its scope (IWB decree art. 2.6.2.1 §§ 1-3, actor nv Aquafin); (b) standard contracts and fee calculation (2014 decree arts. 6 and 9); (c) the timetable, indicative dates and 48-hour reporting duty of the operator (art. 10, first two paragraphs); (d) nullity without a valid timetable (art. 10, third paragraph); (e) the application contents for dewatering (art. 22, fourth paragraph); (f) the 28-day signing deadline on pain of nullity (art. 25); (g) the VLAREM II art. 5.53.6.1.3 § 5 consent rule for > 10 m3/h and (h) the rubric 53.2 classification thresholds and exception d of annex 1. Each of these was checked and is quoted correctly, but (g) is already stated in the ACTIVE records lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd and lk-5875fe4f-d972-44ae-8b6a-f33198eb3a8d, and (h) is a separate classification rule with its own versions (3 November 2026 to 25 September 2027).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e6",
+            "e8",
+            "e9",
+            "e10",
+            "e18",
+            "e19"
+          ],
+          "proposedCorrection": "Split into atomic records: (1) IWB art. 2.6.2.1 §§ 1-2 scope of a dewatering sanitation contract (with the unresolved art. 5.53.6.1.1 § 2 cross-reference as a limitation); (2) 2014 decree art. 22, fourth paragraph, application contents; (3) art. 10 timetable and 48-hour report of actual start and end; (4) art. 10, third paragraph, nullity; (5) art. 25, 28-day signature on pain of nullity (read with art. 23, second paragraph); keep arts. 6 and 9 and IWB § 3 as context. Drop the VLAREM consent sentence (kept in lk-a1f28b26) and the rubric 53.2 thresholds (a classification record) from this record, referencing them instead.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 2.6.2.1 §§ 1-3 (p-638b4e6340bf9254e701d353, p-e00d013f49a9c02a4fff279b, p-1d07296aa7072abb39b834fb) and arts. 10, 22 and 25 of the 2014 decree (p-eafafcd57f1d64287f5463ef, p-e37d94f053dd73f3715687cc, p-2329699ea5fd59e361793797). Split into lk-24398a0f-d212-4645-adcd-7583cb2141a2 (contract scope and content, actor Aquafin and operator), lk-61bd4112-aed0-4a5e-af71-b7db78fadd6b (art. 22 application), lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c (art. 10 timetable and 48-hour report), lk-db736c56-3905-4760-ae71-413eda225edd (art. 10 nullity) and lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869 (art. 25 signature); each successor has its own actor. The VLAREM II art. 5.53.6.1.3 § 5 consent rule and the sub-rubric 53.2 classification were dropped and referenced (lk-a1f28b26, lk-5875fe4f, lk-c6609597).",
+          "resolutionEvidence": [
+            "p-638b4e6340bf9254e701d353",
+            "p-eafafcd57f1d64287f5463ef",
+            "p-e37d94f053dd73f3715687cc",
+            "p-2329699ea5fd59e361793797"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus rev-a lp-5bfde4ca f2] The decree-level rule (art. 2.6.2.1 § 1) is addressed to the Vennootschap, while the 2014 decree duties (arts. 10, 22, 25) bind the operator; one actor field cannot carry both. Who is the operator of site dewatering is unresolved, as the record itself says.",
+          "proposedCorrection": "Give each successor its own actor: Aquafin for the decree-level contract duty, the operator (exploitant) for the application, timetable, 48-hour report and signature.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 2.6.2.1 §§ 1-3 (p-638b4e6340bf9254e701d353, p-e00d013f49a9c02a4fff279b, p-1d07296aa7072abb39b834fb) and arts. 10, 22 and 25 of the 2014 decree (p-eafafcd57f1d64287f5463ef, p-e37d94f053dd73f3715687cc, p-2329699ea5fd59e361793797). Split into lk-24398a0f-d212-4645-adcd-7583cb2141a2 (contract scope and content, actor Aquafin and operator), lk-61bd4112-aed0-4a5e-af71-b7db78fadd6b (art. 22 application), lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c (art. 10 timetable and 48-hour report), lk-db736c56-3905-4760-ae71-413eda225edd (art. 10 nullity) and lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869 (art. 25 signature); each successor has its own actor. The VLAREM II art. 5.53.6.1.3 § 5 consent rule and the sub-rubric 53.2 classification were dropped and referenced (lk-a1f28b26, lk-5875fe4f, lk-c6609597).",
+          "resolutionEvidence": [
+            "p-638b4e6340bf9254e701d353",
+            "p-eafafcd57f1d64287f5463ef",
+            "p-e37d94f053dd73f3715687cc",
+            "p-2329699ea5fd59e361793797"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus rev-a lp-e650922b f1] The record joins at least six separately amendable rules from four instruments: Aquafin's duty to conclude a sanitation contract and its scope (integral water policy decree art. 2.6.2.1), the operator's application and its minimum content for dewatering (2014 decree art. 22), the timetable agreed before discharge and the 48-hour reporting of the actual start and end (art. 10, first and second paragraphs), nullity of the contract when discharge starts without a valid timetable (art. 10, third paragraph), the 28-day signature deadline on pain of nullity (art. 25), and the VLAREM II sub-rubric 53.2 classification thresholds, which are not part of the contract rule at all. Each has its own trigger, actor or deadline.",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e19"
+          ],
+          "proposedCorrection": "Split into: (1) art. 2.6.2.1 scope of a sanitation contract for dewatering (with the unsettled cross-reference limitation); (2) art. 22 application to Aquafin and its minimum content; (3) art. 10 timetable agreed before discharge and 48-hour report of actual start and end; (4) art. 10 nullity without a valid timetable, termination fee still due; (5) art. 25 signature within 28 days on pain of nullity. Remove the rubric 53.2 classification quantities, which belong to the dewatering classification records.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 2.6.2.1 §§ 1-3 (p-638b4e6340bf9254e701d353, p-e00d013f49a9c02a4fff279b, p-1d07296aa7072abb39b834fb) and arts. 10, 22 and 25 of the 2014 decree (p-eafafcd57f1d64287f5463ef, p-e37d94f053dd73f3715687cc, p-2329699ea5fd59e361793797). Split into lk-24398a0f-d212-4645-adcd-7583cb2141a2 (contract scope and content, actor Aquafin and operator), lk-61bd4112-aed0-4a5e-af71-b7db78fadd6b (art. 22 application), lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c (art. 10 timetable and 48-hour report), lk-db736c56-3905-4760-ae71-413eda225edd (art. 10 nullity) and lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869 (art. 25 signature); each successor has its own actor. The VLAREM II art. 5.53.6.1.3 § 5 consent rule and the sub-rubric 53.2 classification were dropped and referenced (lk-a1f28b26, lk-5875fe4f, lk-c6609597).",
+          "resolutionEvidence": [
+            "p-638b4e6340bf9254e701d353",
+            "p-eafafcd57f1d64287f5463ef",
+            "p-e37d94f053dd73f3715687cc",
+            "p-2329699ea5fd59e361793797"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus rev-b lp-5bfde4ca f1] The record joins independently amendable rules from four instruments with different actors and triggers: when Aquafin concludes a sanitation contract (decree of 18 July 2003, art. 2.6.2.1), the 2014 decree's dewatering contract procedure (application contents art. 22, timetable and 48-hour report art. 10, nullity, 28-day signing art. 25), the VLAREM II art. 5.53.6.1.3 § 5 consent rule for more than 10 m³ per hour (condition 5) and the classification thresholds and exception d. of annex 1 sub-rubric 53.2 (quantities). The VLAREM consent rule and the 53.2 classification are already stated in active records lk-5875fe4f-d972-44ae-8b6a-f33198eb3a8d and lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac, so the same rules are held twice.",
+          "evidenceIds": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22"
+          ],
+          "proposedCorrection": "Keep this record for the operator's dewatering sanitation-contract procedure under the 2014 decree (arts. 9, 10, 22, 25) with art. 2.6.2.1 as scope; remove the sub-rubric 53.2 classes and exception d. and the VLAREM 10 m³/h consent rule and reference lk-5875fe4f and lk-c6609597 instead; if the art. 2.6.2.1 contract-conclusion conditions are wanted as a rule, give them their own record.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 2.6.2.1 §§ 1-3 (p-638b4e6340bf9254e701d353, p-e00d013f49a9c02a4fff279b, p-1d07296aa7072abb39b834fb) and arts. 10, 22 and 25 of the 2014 decree (p-eafafcd57f1d64287f5463ef, p-e37d94f053dd73f3715687cc, p-2329699ea5fd59e361793797). Split into lk-24398a0f-d212-4645-adcd-7583cb2141a2 (contract scope and content, actor Aquafin and operator), lk-61bd4112-aed0-4a5e-af71-b7db78fadd6b (art. 22 application), lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c (art. 10 timetable and 48-hour report), lk-db736c56-3905-4760-ae71-413eda225edd (art. 10 nullity) and lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869 (art. 25 signature); each successor has its own actor. The VLAREM II art. 5.53.6.1.3 § 5 consent rule and the sub-rubric 53.2 classification were dropped and referenced (lk-a1f28b26, lk-5875fe4f, lk-c6609597).",
+          "resolutionEvidence": [
+            "p-638b4e6340bf9254e701d353",
+            "p-eafafcd57f1d64287f5463ef",
+            "p-e37d94f053dd73f3715687cc",
+            "p-2329699ea5fd59e361793797"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus rev-b lp-e650922b f1] The record combines the Aquafin sanitation-contract procedure (IWB art. 2.6.2.1; decree of 21 February 2014 arts. 6, 9, 10, 22, 25) with two other rules that have their own records: the VLAREM II art. 5.53.6.1.3 § 5 express-consent rule for more than 10 m³/h into a public sewer (already stated in lk-a1f28b26 and lk-5875fe4f) and the rubric 53.2 classification thresholds and exception d (already in lk-5875fe4f). Different actors (Aquafin, the plant operator, the permit/notification authority), triggers and amendment cycles (annex 1 versions end 25 September 2027).",
+          "evidenceIds": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22"
+          ],
+          "proposedCorrection": "Keep this record to the sanitation-contract procedure (scope and content under IWB art. 2.6.2.1 and the dewatering-specific rules of the 2014 decree); drop conditions/4 and quantities/0 and refer instead to lk-a1f28b26 / lk-5875fe4f; keep the cross-reference conflict note in limitations.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 2.6.2.1 §§ 1-3 (p-638b4e6340bf9254e701d353, p-e00d013f49a9c02a4fff279b, p-1d07296aa7072abb39b834fb) and arts. 10, 22 and 25 of the 2014 decree (p-eafafcd57f1d64287f5463ef, p-e37d94f053dd73f3715687cc, p-2329699ea5fd59e361793797). Split into lk-24398a0f-d212-4645-adcd-7583cb2141a2 (contract scope and content, actor Aquafin and operator), lk-61bd4112-aed0-4a5e-af71-b7db78fadd6b (art. 22 application), lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c (art. 10 timetable and 48-hour report), lk-db736c56-3905-4760-ae71-413eda225edd (art. 10 nullity) and lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869 (art. 25 signature); each successor has its own actor. The VLAREM II art. 5.53.6.1.3 § 5 consent rule and the sub-rubric 53.2 classification were dropped and referenced (lk-a1f28b26, lk-5875fe4f, lk-c6609597).",
+          "resolutionEvidence": [
+            "p-638b4e6340bf9254e701d353",
+            "p-eafafcd57f1d64287f5463ef",
+            "p-e37d94f053dd73f3715687cc",
+            "p-2329699ea5fd59e361793797"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus rev-b lp-e650922b f2] \"None stated\" is wrong: art. 25, second paragraph, of the 2014 decree derogates from the 28-day signature-on-pain-of-nullity rule. If the operator appeals against Aquafin's contract proposal within the art. 29 period, the unsigned proposal counts as the sanitation contract until the appeal is decided, and the operator then signs the confirmed or adjusted proposal within 28 days on pain of nullity. The 28-day rule in timing/1 is therefore stated without its derogation.",
+          "evidenceIds": [
+            "e9"
+          ],
+          "proposedCorrection": "Add the art. 25, second paragraph, appeal derogation (passage p-2329699ea5fd59e361793797, block 2) as an exception to timing/1 and remove \"None stated\".",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 25, second paragraph (p-2329699ea5fd59e361793797): on an appeal within the art. 29, first paragraph, period (p-9be97cacc692c948a4775e23) the unsigned proposal counts as the contract until the decision, and 'In afwijking van het eerste lid' the operator signs the confirmed or adjusted proposal on pain of nullity within twenty-eight days. Successor lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869 states this as an exception to the 28-day rule; 'None stated' is gone.",
+          "resolutionEvidence": [
+            "p-2329699ea5fd59e361793797",
+            "p-9be97cacc692c948a4775e23",
+            "p-57e3f04b3bff6cb137fe0dcb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-638b4e6340bf9254e701d353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e00d013f49a9c02a4fff279b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d07296aa7072abb39b834fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022a43be5b3b959dfcef0457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372b3947e7a60414a5d54bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eafafcd57f1d64287f5463ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37d94f053dd73f3715687cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57e3f04b3bff6cb137fe0dcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2329699ea5fd59e361793797",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be97cacc692c948a4775e23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier versions of VLAREM II art. 5.53.6.1.1 (§ 2 wording not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-23: split into lk-24398a0f-d212-4645-adcd-7583cb2141a2 (art. 2.6.2.1 scope and content), lk-61bd4112-aed0-4a5e-af71-b7db78fadd6b (art. 22 application), lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c (art. 10 timetable and 48-hour report), lk-db736c56-3905-4760-ae71-413eda225edd (art. 10 nullity) and lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869 (art. 25 signature with the appeal derogation); VLAREM II consent rule and sub-rubric 53.2 classification dropped as held in lk-a1f28b26 and lk-5875fe4f; stale formal review set to null.",
+      "successorIds": [
+        "lk-24398a0f-d212-4645-adcd-7583cb2141a2",
+        "lk-61bd4112-aed0-4a5e-af71-b7db78fadd6b",
+        "lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c",
+        "lk-db736c56-3905-4760-ae71-413eda225edd",
+        "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869"
+      ]
+    },
+    {
+      "propositionId": "lk-727cf6b8-b0e5-4268-8fee-77964b08b099",
+      "inputSha256": "ac44e0288606a0a2e1f5522b6e74c2cb22fb2b87ba3342a5d6e4636103425a51",
+      "outputSha256": "9a36862665ced175705dbbad0e46eec06ac27fcbf9370a02bd110728eec5e9a2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus rev-a lp-e650922b f1] Art. 12 lets the permit authority grant exceptions to the regulation's obligations on a reasoned request; the record does not mention it, unlike lk-ad6fc243.",
+          "proposedCorrection": "Add a limitation that art. 12 allows permit-authority exceptions on a reasoned request.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 12 (p-e230f7c7fa07d865dd073e3a): on reasoned request the competent authority may allow exceptions to the regulation's obligations; added as an exception with quote e4. Art. 11 (p-18a7fac83783015e8050afec) collective facilities added as a limitation.",
+          "resolutionEvidence": [
+            "e4",
+            "p-e230f7c7fa07d865dd073e3a",
+            "p-18a7fac83783015e8050afec"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus rev-b lp-e650922b f1] Art. 12 of the same regulation lets the permit authority grant exceptions to the obligations of the regulation on a reasoned request of the applicant; the record does not mention it. Art. 11 (collective facilities) is an alternative way to comply. Worth adding to limitations.",
+          "proposedCorrection": "Add a limitation: the permit may grant an exception under art. 12; collective facilities under art. 11 may satisfy the obligation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 12 (p-e230f7c7fa07d865dd073e3a): on reasoned request the competent authority may allow exceptions to the regulation's obligations; added as an exception with quote e4. Art. 11 (p-18a7fac83783015e8050afec) collective facilities added as a limitation.",
+          "resolutionEvidence": [
+            "e4",
+            "p-e230f7c7fa07d865dd073e3a",
+            "p-18a7fac83783015e8050afec"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9bb62197a1b895e2d3ed92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18a7fac83783015e8050afec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-23: art. 12 permit-authority exception added; art. 11 collective facilities noted."
+    },
+    {
+      "propositionId": "lk-79e5a18b-750e-40be-92ff-4198872fe339",
+      "inputSha256": "d2917449ecfb8ab4bf6e2273c1f75cf959763cdaa65db136e2734970193de803",
+      "outputSha256": "2109f02b2858c36fc18449bb96165a018d2fa0ca0a1e0fd52ddb2162919fb816",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus rev-a lp-5bfde4ca f1] The record joins three distinct operative rules plus legislative history: art. 4, fourth paragraph (replacing the finishing layer is not relaying when a foundation layer is present and kept), which applies to all paving on private and public domain; art. 4, fifth paragraph (public-domain acts fully exempt under art. 10 of the exemption decree are outside the regulation and follow the code of good practice of 20 August 2012); and art. 22, second paragraph (public-domain obligations for permit applications filed from 7 January 2025, except subdivision applications). The art. 22 rule is already stated in the ACTIVE record lk-af24bb53-dc42-4d59-bed9-dac3b857de36 of this package (same passage p-79831a29e6baba146fb84b03, same quote), so this record duplicates it in part.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Split into (1) art. 4, fourth paragraph, finishing-layer rule with a general actor (anyone relaying paving, private or public); (2) art. 4, fifth paragraph, public-domain art. 10 exclusion and the code of good practice. Remove the art. 22 timing (kept in lk-af24bb53-dc42-4d59-bed9-dac3b857de36) and refer to it.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 4 (p-ee8b8648599b4ed5b6bd6ebb): the fourth paragraph (finishing layer) is not limited to public domain and the fifth paragraph excludes fully exempt public-domain acts; art. 22 (p-79831a29e6baba146fb84b03) is held in lk-af24bb53. Split into lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2 (art. 4, fourth paragraph, general actor) and lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (art. 4, fifth paragraph); the art. 22 date was dropped and referenced.",
+          "resolutionEvidence": [
+            "p-ee8b8648599b4ed5b6bd6ebb",
+            "p-79831a29e6baba146fb84b03"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus rev-a lp-5bfde4ca f2] The examples of local trenches, speed ramps, raised junctions and utility trenches come from the report to the Flemish Government, which paraphrases art. 10 of the exemption decree as it stood in 2023. They are placed in the exceptions array as if they were exceptions of the regulation; the operative test is whether the act is fully exempt under art. 10 as in force (Codex version from 1 March 2026, where 3° and 4° still cover traffic-calming within the existing paving width and usual underground utility constructions, but 2° now withholds the exemption only where permeable paving is replaced by non-permeable paving).",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Move the report examples to a limitation marked as non-binding legislative history and state that art. 10 of the exemption decree in its current version decides.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The report examples (p-4ae7427e20598f1879a24da5) are no longer exceptions; in lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 they are a limitation marked as non-binding illustrations that hold only insofar as art. 10 of the exemption decree in force exempts the act; the archived Justel art. 10 (p-768bbeec3c015f9fc1e3feaf) shows 2° replaced from 1 January 2025 and 6° from 1 March 2026.",
+          "resolutionEvidence": [
+            "p-4ae7427e20598f1879a24da5",
+            "p-768bbeec3c015f9fc1e3feaf",
+            "p-ee8b8648599b4ed5b6bd6ebb"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus rev-a lp-5bfde4ca f3] The actor is limited to road and utility works on public domain, but the finishing-layer rule of art. 4, fourth paragraph, is not limited to public domain.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Give the finishing-layer rule its own general actor in the split.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 4 (p-ee8b8648599b4ed5b6bd6ebb): the fourth paragraph (finishing layer) is not limited to public domain and the fifth paragraph excludes fully exempt public-domain acts; art. 22 (p-79831a29e6baba146fb84b03) is held in lk-af24bb53. Split into lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2 (art. 4, fourth paragraph, general actor) and lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (art. 4, fifth paragraph); the art. 22 date was dropped and referenced.",
+          "resolutionEvidence": [
+            "p-ee8b8648599b4ed5b6bd6ebb",
+            "p-79831a29e6baba146fb84b03"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus rev-a lp-e650922b f1] The record joins three separate rules: art. 4, fifth subparagraph (public-domain acts fully exempt under art. 10 of the exemption decree fall outside the regulation and follow the 2012 code of good practice), art. 4, fourth subparagraph (replacing only the top layer is not relaying paving if a foundation layer is present and kept, which applies on private and public domain), and art. 22, second paragraph (public-domain obligations from permit applications filed from 7 January 2025). The art. 22 rule is already stated, with the same quote, by the ACTIVE record lk-af24bb53-dc42-4d59-bed9-dac3b857de36, so that part is a duplicate.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Keep this record to the art. 4, fifth subparagraph exclusion of permit-exempt public-domain acts. Move the top-layer rule (art. 4, fourth subparagraph, with the report's explanation that relaying means the foundation is replaced) to its own record or to lk-278071f6. Drop the art. 22 timing and point to lk-af24bb53, which is the record to keep for that rule.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 4 (p-ee8b8648599b4ed5b6bd6ebb): the fourth paragraph (finishing layer) is not limited to public domain and the fifth paragraph excludes fully exempt public-domain acts; art. 22 (p-79831a29e6baba146fb84b03) is held in lk-af24bb53. Split into lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2 (art. 4, fourth paragraph, general actor) and lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (art. 4, fifth paragraph); the art. 22 date was dropped and referenced.",
+          "resolutionEvidence": [
+            "p-ee8b8648599b4ed5b6bd6ebb",
+            "p-79831a29e6baba146fb84b03"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus rev-a lp-e650922b f2] The report's examples (local trench, speed ramps, raised junctions, utility trenches) are placed in 'exceptions' although they are explanatory legislative history; they hold only insofar as the act is fully exempt under art. 10 of the exemption decree, whose current text (Justel, updated to 26 November 2026) differs from the 2023 paraphrase (for example art. 10, 2°, replaced from 1 January 2025).",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Move the examples to limitations as non-binding illustrations tied to art. 10 of the exemption decree as currently in force.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The report examples (p-4ae7427e20598f1879a24da5) are no longer exceptions; in lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 they are a limitation marked as non-binding illustrations that hold only insofar as art. 10 of the exemption decree in force exempts the act; the archived Justel art. 10 (p-768bbeec3c015f9fc1e3feaf) shows 2° replaced from 1 January 2025 and 6° from 1 March 2026.",
+          "resolutionEvidence": [
+            "p-4ae7427e20598f1879a24da5",
+            "p-768bbeec3c015f9fc1e3feaf",
+            "p-ee8b8648599b4ed5b6bd6ebb"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus rev-b lp-5bfde4ca f1] The record joins three independent binding rules and report material: art. 4, fourth paragraph (replacing only the finishing layer is not relaying; applies to all paving, private and public), art. 4, fifth paragraph (public-domain acts fully exempt under art. 10 of the exemption decree are outside the regulation) and art. 22, second paragraph (public-domain obligations for permit applications from 7 January 2025, except subdivision). The art. 22 rule is the core of active record lk-af24bb53-dc42-4d59-bed9-dac3b857de36 (same quote, same passage), so the same rule is held twice.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Keep this record for the art. 4, fifth paragraph public-domain exclusion; drop the art. 22 timing and reference lk-af24bb53; record the finishing-layer rule separately or with the art. 4 scope record lk-278071f6-16fb-4e55-9016-5439013ddf0f.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 4 (p-ee8b8648599b4ed5b6bd6ebb): the fourth paragraph (finishing layer) is not limited to public domain and the fifth paragraph excludes fully exempt public-domain acts; art. 22 (p-79831a29e6baba146fb84b03) is held in lk-af24bb53. Split into lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2 (art. 4, fourth paragraph, general actor) and lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (art. 4, fifth paragraph); the art. 22 date was dropped and referenced.",
+          "resolutionEvidence": [
+            "p-ee8b8648599b4ed5b6bd6ebb",
+            "p-79831a29e6baba146fb84b03"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus rev-b lp-5bfde4ca f2] The exceptions array states, from the explanatory report, that local trenches, speed ramps, raised junctions and long utility trenches fall outside the regulation. The binding text excludes only public-domain acts fully exempt under art. 10 of the exemption decree; the report examples hold only insofar as the current art. 10 exempts them, which the record itself says has changed since 2023.",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Move the report examples to limitations as non-binding illustrations and keep the exception tied to the art. 10 exemption.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The report examples (p-4ae7427e20598f1879a24da5) are no longer exceptions; in lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 they are a limitation marked as non-binding illustrations that hold only insofar as art. 10 of the exemption decree in force exempts the act; the archived Justel art. 10 (p-768bbeec3c015f9fc1e3feaf) shows 2° replaced from 1 January 2025 and 6° from 1 March 2026.",
+          "resolutionEvidence": [
+            "p-4ae7427e20598f1879a24da5",
+            "p-768bbeec3c015f9fc1e3feaf",
+            "p-ee8b8648599b4ed5b6bd6ebb"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus rev-b lp-e650922b f1] The exceptions array (and the title) states as exceptions the examples given in the report to the Flemish Government (local trench, speed ramps, raised junctions, long trenches only to lay a utility). The report is non-binding legislative history; the operative exclusion is art. 4, last paragraph, which depends solely on whether the act is fully exempt under art. 10 of the exemption decree. The report derives its examples from art. 10 as it stood in 2023, and art. 10 has since been amended (BVR 2024-06-07 and 2026-02-06), so the examples cannot stand as legal exceptions.",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e6",
+            "e8"
+          ],
+          "proposedCorrection": "Remove the report examples from exceptions and the title; keep them only in limitations as non-binding illustration, pointing to the current wording of art. 10, 3° (raised junctions, speed ramps within the existing paving width) and 4° (usual underground constructions and connections for utilities) of the exemption decree.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The report examples (p-4ae7427e20598f1879a24da5) are no longer exceptions; in lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 they are a limitation marked as non-binding illustrations that hold only insofar as art. 10 of the exemption decree in force exempts the act; the archived Justel art. 10 (p-768bbeec3c015f9fc1e3feaf) shows 2° replaced from 1 January 2025 and 6° from 1 March 2026.",
+          "resolutionEvidence": [
+            "p-4ae7427e20598f1879a24da5",
+            "p-768bbeec3c015f9fc1e3feaf",
+            "p-ee8b8648599b4ed5b6bd6ebb"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus rev-b lp-e650922b f2] The art. 22, second paragraph, public-domain application rule (permit applications filed from 7 January 2025, except subdivision applications) is also the core claim of lk-af24bb53 in this package; repeating it here makes two records state the same independently amendable rule.",
+          "evidenceIds": [
+            "e3"
+          ],
+          "proposedCorrection": "Drop timing/0 and the art. 22 part of the title; reference lk-af24bb53 for the public-domain date.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 4 (p-ee8b8648599b4ed5b6bd6ebb): the fourth paragraph (finishing layer) is not limited to public domain and the fifth paragraph excludes fully exempt public-domain acts; art. 22 (p-79831a29e6baba146fb84b03) is held in lk-af24bb53. Split into lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2 (art. 4, fourth paragraph, general actor) and lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (art. 4, fifth paragraph); the art. 22 date was dropped and referenced.",
+          "resolutionEvidence": [
+            "p-ee8b8648599b4ed5b6bd6ebb",
+            "p-79831a29e6baba146fb84b03"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae7427e20598f1879a24da5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec0930d70a614f2ba8a749b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da557c0e46e3344e6ad37b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial decree of 20 August 2012 (code of good practice for sewer systems, not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-23: split into lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2 (art. 4, fourth paragraph, finishing layer) and lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (art. 4, fifth paragraph, public-domain exclusion); art. 22 date dropped as held in lk-af24bb53; report examples kept only as non-binding limitations.",
+      "successorIds": [
+        "lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2",
+        "lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644"
+      ]
+    },
+    {
+      "propositionId": "lk-827f6d2e-8ad9-45f7-b71c-033530861c5d",
+      "inputSha256": "78168989a5b7e233f4f6b7c2cacaf9df998d9c2425edda418fdb415af632bc9b",
+      "outputSha256": "10581bca16c4412997c83cb8a213d97ccb0a9295509b7a58614d4c2a7932c838",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus rev-a lp-5bfde4ca f1] Art. 8 §§ 3-6 hold five separable technical requirements (above-ground construction, minimum infiltration surface and buffer volume, groundwater and infiltration tests, measuring method, overflow). They apply to the same facility, actor and time, so the grouping is acceptable, but a split per paragraph would make later amendments easier to track.",
+          "proposedCorrection": "Optionally split by paragraph if any paragraph is amended.",
+          "rootCause": "COMPOUND",
+          "resolution": "DISMISSED",
+          "resolutionNote": "The reviewer itself found the grouping acceptable: art. 8 §§ 3-6 all set requirements for one facility ('Infiltratievoorzieningen worden bovengronds aangelegd', 'De infiltratieoppervlakte van de infiltratievoorziening bedraagt minimaal 8%'), for the same actor and time; the optional per-paragraph split is not made now.",
+          "resolutionEvidence": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus rev-a lp-e650922b f1] The record does not mention that art. 8 § 1 requires an infiltration facility only where the property's parcels together are 120 m² or more (recorded in lk-67c68819), nor the art. 12 permit-authority exceptions; and the VLAREM II overflow reference in exceptions/1 is a condition, not an exception.",
+          "proposedCorrection": "Add a limitation pointing to art. 8 § 1 (lk-67c68819) and art. 12, and move the overflow reference to conditions.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 8 § 1 (p-d4734a86157a8be54a1371b6): a facility is required when art. 4 acts are carried out, 'behalve als de kadastrale percelen in kwestie die tot een eigendom behoren, samen kleiner dan 120 vierkante meter zijn'; added as a condition, exception and quantity (quote e6). Art. 12 (p-e230f7c7fa07d865dd073e3a) added as an exception (e7). The VLAREM II overflow reference moved to the conditions.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-d4734a86157a8be54a1371b6",
+            "p-e230f7c7fa07d865dd073e3a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus rev-b lp-e650922b f1] The record states the design duties of art. 8 §§ 3-6 without the exception in the same article: under art. 8 § 1 no infiltration facility is required where the cadastral parcels of one property together are smaller than 120 m². The action (\"builds the infiltration facility ...\") therefore reads broader than the operative scope. Art. 12 (exceptions granted by the permit authority on reasoned request) is also not mentioned.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Add art. 8 § 1 (trigger: acts of art. 4; no facility below 120 m² of parcels of one property) and the art. 12 permit exception to conditions/exceptions, citing p-d4734a86157a8be54a1371b6 and p-e230f7c7fa07d865dd073e3a.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 8 § 1 (p-d4734a86157a8be54a1371b6): a facility is required when art. 4 acts are carried out, 'behalve als de kadastrale percelen in kwestie die tot een eigendom behoren, samen kleiner dan 120 vierkante meter zijn'; added as a condition, exception and quantity (quote e6). Art. 12 (p-e230f7c7fa07d865dd073e3a) added as an exception (e7). The VLAREM II overflow reference moved to the conditions.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-d4734a86157a8be54a1371b6",
+            "p-e230f7c7fa07d865dd073e3a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e8423ac283d9964237eb30a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eadbb54f4e2b1e31f758349d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0dde57d3fb24129a823557f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50078d8aa3150b14ad0ac494",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4734a86157a8be54a1371b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II art. 6.2.2.1.2 § 4 (not re-read)"
+      ],
+      "notes": "LR5 improvement 2026-12-23: art. 8 § 1 trigger and 120 m² exception and art. 12 exception added; overflow reference moved to conditions; stale formal review set to null."
+    },
+    {
+      "propositionId": "lk-af24bb53-dc42-4d59-bed9-dac3b857de36",
+      "inputSha256": "69d31509cd3b75cb89ef2dd0e76a574eb018c1768fc2ef9506cd707cc97ecc93",
+      "outputSha256": "251e0636146c4e732bdc06cf8c17bef9c1b630fee8139fd901db5482c53bb379",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus rev-a lp-e650922b f1] The title cites the guidance page beside the law, and e4 is listed as evidence for the timing entries; the limitation correctly states it is not law.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "proposedCorrection": "Drop the guidance reference from the title and timing evidence, keeping it only in limitations.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The guidance page was removed from the title and its quote from the timing evidence; the dates rest on arts. 21-22 (p-79831a29e6baba146fb84b03, p-4d314f3b8558fb42708b064a). The limitation keeps the page as non-law and notes its different wording of the 7 January 2025 rule.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-79831a29e6baba146fb84b03"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus rev-b lp-5bfde4ca f1] The guidance page quote e4 is listed as evidence for both timing entries next to the binding arts. 21-22; the binding text alone sets the dates and the guidance should be context only.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "proposedCorrection": "Cite only e1/e2 for timing and keep the guidance as a corroborating limitation.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The guidance page was removed from the title and its quote from the timing evidence; the dates rest on arts. 21-22 (p-79831a29e6baba146fb84b03, p-4d314f3b8558fb42708b064a). The limitation keeps the page as non-law and notes its different wording of the 7 January 2025 rule.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-79831a29e6baba146fb84b03"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus rev-b lp-e650922b f1] The guidance page (e4) is cited as co-evidence for both dates. It says works on public domain must comply from 7 January 2025, whereas art. 22 ties the date to permit applications filed from 7 January 2025; the binding text governs and the limitation already says the page is not law, but the timing entries should rest on e1/e2 alone.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "proposedCorrection": "Drop e4 from the timing evidenceIds and keep it only in limitations.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The guidance page was removed from the title and its quote from the timing evidence; the dates rest on arts. 21-22 (p-79831a29e6baba146fb84b03, p-4d314f3b8558fb42708b064a). The limitation keeps the page as non-law and notes its different wording of the 7 January 2025 rule.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-79831a29e6baba146fb84b03"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus rev-b lp-e650922b f2] The art. 21 transitional exclusion is also stated in lk-278071f6 (art. 4 scope record). Not a full duplicate, but a cross-reference would avoid divergence.",
+          "evidenceIds": [
+            "e3"
+          ],
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A limitation now cross-references lk-278071f6 for the art. 21 transitional rule (p-4d314f3b8558fb42708b064a) and lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 for the art. 4 public-domain exclusion.",
+          "resolutionEvidence": [
+            "p-4d314f3b8558fb42708b064a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5ff6c568c5d35ecafd135c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-23: guidance page removed from the title and timing evidence and kept as a limitation; cross-references added; stale formal review set to null."
+    },
+    {
+      "propositionId": "lk-b3170017-b064-48d7-94f1-e17330faafda",
+      "inputSha256": "9a714c2cd18520393d80a6c4a75ca251a90eda030a368b975f6330c7edf9f583",
+      "outputSha256": "72e9b681a69de1e8bf47295b5bb00705c667bd97b894f4d482cc3db2489ec55c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus rev-a lp-5bfde4ca f1] The record states in the present tense that accesses and driveways are exempt \"only if the rainwater falling on them infiltrates naturally into the soil on the own property\" and that the exemption \"does not cover vaulting over or piping ditches\". That is the wording inserted from 2 October 2023 by arts. 13, 14 and 16, but it is no longer the text in force. The archived Codex consolidation of the exemption decree shows art. 2.1 (version from 5 September 2026), art. 3.1 (version from 5 September 2026) and art. 5.2 (version from 1 March 2026) with a different condition, that the rainwater \"niet wordt afgevoerd van het eigen terrein\", with 2.1, 9° and 3.1, 8° limited to the front garden, and with the ditch exclusion now covering \"grachten en waterlopen, behalve de overwelving of inbuizing van een baangracht\" (art. 12/1.3 for 2.1 and 3.1, art. 5.2, 3°/1 for agricultural areas). Art. 2.1, 8° and 11° also now use the not-drained-off wording. The ACTIVE record lk-44311a43-16ed-4519-bd6e-ccdd6460d09f already states the current art. 2.1 wording. The intermediate amendment (the decree of 7 June 2024 named in the 2026 amending decree) is not archived, so the exact end date of the 2023 wording is unknown.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e5"
+          ],
+          "proposedCorrection": "Restate as a historical amendment: arts. 13, 14 and 16 inserted this wording from 2 October 2023; the wording was later replaced (current Codex text: not drained off the own property; ditch exclusion with a road-ditch exception). Mark the period of application as from 2 October 2023 to an unknown date, refer to lk-44311a43-16ed-4519-bd6e-ccdd6460d09f for current art. 2.1, and do not present the 2023 condition as current law.",
+          "rootCause": "STALE_VERSION",
+          "missingSource": "Flemish Government decree of 7 June 2024 amending the exemption decree (not archived).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived Justel consolidation of the exemption decree (text updates to 26 November 2026): art. 2.1, 8°, 9° and 11° (p-db62df27f549c3d1595f9a97) carry '[6 niet wordt afgevoerd van het eigen terrein]6' with note '(6)<BVR 2024-06-07/26, art. 3, 021; Inwerkingtreding : 24-08-2024>' (p-198352833445d4dccfdc8429); art. 3.1, 8° (note 5, art. 5, p-965aafa027f24637f6687283) and art. 5.2, 3° (note 7, art. 10, p-efbc60f7dbbe2ee54ad7eb1a) likewise, with the 'grachten en waterlopen, behalve ... een baangracht' exclusion. The record is restated as a historical amendment applicable from 2 October 2023 until replaced on 24 August 2024 (quotes e7 to e14), points to lk-44311a43 and lk-fb7f3634 for the current wording, and no longer says the exemption decree was not read. The decree of 7 June 2024 itself is not archived; its date comes from the Justel notes only.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-db62df27f549c3d1595f9a97",
+            "p-198352833445d4dccfdc8429"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus rev-a lp-e650922b f1] The record presents the 2023 wording as the current condition of the exemptions. The archived consolidated exemption decree (flemish-permit-free-acts-decree-2010-07-16, Justel, updated to 26 November 2026) shows that BVR 2024-06-07/26 replaced it from 24 August 2024: art. 2.1, 8°, 9° and 11°, art. 3.1, 8° and art. 5.2, 3° now require that the rainwater 'niet wordt afgevoerd van het eigen terrein' (is not drained off the own land) instead of infiltrating naturally on the own property; 2.1, 9° and 3.1, 8° are limited to the access in the front garden ('in de voortuin'); and the ditch exclusion now covers 'grachten en waterlopen' with an exception for vaulting or piping a 'baangracht' (art. 12/1.3). The 2023 condition therefore only applied from 2 October 2023 to 23 August 2024.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e5"
+          ],
+          "proposedCorrection": "Reframe as a historical amendment: state that arts. 13, 14 and 16 introduced the natural-infiltration condition from 2 October 2023 and that it was replaced from 24 August 2024 by BVR 2024-06-07/26; set actor/action to describe that period only, and point to the current-text record lk-44311a43 (art. 2.1) for the rule now in force. Remove the claim in limitations that the consolidated exemption decree was not read, as it is archived.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived Justel consolidation of the exemption decree (text updates to 26 November 2026): art. 2.1, 8°, 9° and 11° (p-db62df27f549c3d1595f9a97) carry '[6 niet wordt afgevoerd van het eigen terrein]6' with note '(6)<BVR 2024-06-07/26, art. 3, 021; Inwerkingtreding : 24-08-2024>' (p-198352833445d4dccfdc8429); art. 3.1, 8° (note 5, art. 5, p-965aafa027f24637f6687283) and art. 5.2, 3° (note 7, art. 10, p-efbc60f7dbbe2ee54ad7eb1a) likewise, with the 'grachten en waterlopen, behalve ... een baangracht' exclusion. The record is restated as a historical amendment applicable from 2 October 2023 until replaced on 24 August 2024 (quotes e7 to e14), points to lk-44311a43 and lk-fb7f3634 for the current wording, and no longer says the exemption decree was not read. The decree of 7 June 2024 itself is not archived; its date comes from the Justel notes only.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-db62df27f549c3d1595f9a97",
+            "p-198352833445d4dccfdc8429"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus rev-b lp-5bfde4ca f1] The conditions inserted by arts. 13, 14 and 16 were themselves replaced by BVR 7 June 2024 (arts. 3, 5 and 10, in force 24 August 2024): the current Justel text of the exemption decree (update to 26 November 2026) makes art. 2.1, 8°, 9° and 11°, art. 3.1, 8° and art. 5.2, 3° depend on the rainwater 'niet wordt afgevoerd van het eigen terrein' (not drained off the own land) instead of natural infiltration on the own property, and the driveway exemption now excludes covering or piping 'grachten en waterlopen, behalve de overwelving of inbuizing van een baangracht'. The record states the 2023 natural-infiltration condition in the present tense as the condition for relying on the exemption, which has not been the law since 24 August 2024.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e5"
+          ],
+          "proposedCorrection": "Mark the record as historical: the 2023 wording applied from 2 October 2023 to 23 August 2024 and was replaced by BVR 7 June 2024 from 24 August 2024; put the action in the past tense and point to the current text (lk-44311a43-16ed-4519-bd6e-ccdd6460d09f for art. 2.1, and the current art. 3.1, 8° and art. 5.2, 3°).",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived Justel consolidation of the exemption decree (text updates to 26 November 2026): art. 2.1, 8°, 9° and 11° (p-db62df27f549c3d1595f9a97) carry '[6 niet wordt afgevoerd van het eigen terrein]6' with note '(6)<BVR 2024-06-07/26, art. 3, 021; Inwerkingtreding : 24-08-2024>' (p-198352833445d4dccfdc8429); art. 3.1, 8° (note 5, art. 5, p-965aafa027f24637f6687283) and art. 5.2, 3° (note 7, art. 10, p-efbc60f7dbbe2ee54ad7eb1a) likewise, with the 'grachten en waterlopen, behalve ... een baangracht' exclusion. The record is restated as a historical amendment applicable from 2 October 2023 until replaced on 24 August 2024 (quotes e7 to e14), points to lk-44311a43 and lk-fb7f3634 for the current wording, and no longer says the exemption decree was not read. The decree of 7 June 2024 itself is not archived; its date comes from the Justel notes only.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-db62df27f549c3d1595f9a97",
+            "p-198352833445d4dccfdc8429"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus rev-b lp-e650922b f1] The amendments made by arts. 13, 14 and 16 are quoted correctly, but the wording they inserted is no longer in force. In the current exemption decree (Justel, updated to 26 November 2026), BVR 2024-06-07/26 (arts. 3, 5 and 10, in force 24 August 2024) replaced art. 2.1, 8°, 9° and 11°, art. 3.1, 8° and art. 5.2, 3°: the condition is now that the rainwater \"niet wordt afgevoerd van het eigen terrein\" (is not drained off the own site) rather than infiltrating naturally on the own property, and the ditch exclusion now reads \"grachten en waterlopen, behalve de overwelving of inbuizing van een baangracht\" (with art. 2.1, 9° and 3.1, 8° limited to the front garden). The action and exceptions (\"never covered\") are stated as current law although they applied only from 2 October 2023 to 23 August 2024.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e5"
+          ],
+          "proposedCorrection": "Bound the record to its validity period (2 October 2023 to 23 August 2024) as a historical amendment, and record the current wording from BVR 2024-06-07/26 (later amended by BVR 2026-02-06 and 2026-07-10 for some points) in a successor record.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived Justel consolidation of the exemption decree (text updates to 26 November 2026): art. 2.1, 8°, 9° and 11° (p-db62df27f549c3d1595f9a97) carry '[6 niet wordt afgevoerd van het eigen terrein]6' with note '(6)<BVR 2024-06-07/26, art. 3, 021; Inwerkingtreding : 24-08-2024>' (p-198352833445d4dccfdc8429); art. 3.1, 8° (note 5, art. 5, p-965aafa027f24637f6687283) and art. 5.2, 3° (note 7, art. 10, p-efbc60f7dbbe2ee54ad7eb1a) likewise, with the 'grachten en waterlopen, behalve ... een baangracht' exclusion. The record is restated as a historical amendment applicable from 2 October 2023 until replaced on 24 August 2024 (quotes e7 to e14), points to lk-44311a43 and lk-fb7f3634 for the current wording, and no longer says the exemption decree was not read. The decree of 7 June 2024 itself is not archived; its date comes from the Justel notes only.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-db62df27f549c3d1595f9a97",
+            "p-198352833445d4dccfdc8429"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4dc82e955b7e7db11736821e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8faf2910091eda98ca68b45c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed6c05103523fcca6b93f65d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-965aafa027f24637f6687283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9395120f0315534306b1017",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efbc60f7dbbe2ee54ad7eb1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government decree of 7 June 2024 amending the exemption decree (not archived; date from Justel notes)"
+      ],
+      "notes": "LR5 improvement 2026-12-23: restated as a historical amendment applicable from 2 October 2023 until replaced on 24 August 2024 by BVR 2024-06-07/26 (Justel notes); current wording referenced in lk-44311a43 and lk-fb7f3634."
+    }
+  ]
+}
