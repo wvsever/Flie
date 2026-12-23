@@ -1370,6 +1370,72 @@ paths:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/claim-statements:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listClaimStatements
+      summary: The detailed statement of each claim on a public works contract (administrators, BC25).
+      description: Claims without a statement are left out. Earlier quantities are the client's to add up.
+      responses:
+        '200':
+          description: The statements, by the day the claim was received.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [statements]
+                properties:
+                  statements:
+                    type: array
+                    items:
+                      type: object
+                      required: [claimId, lines]
+                      properties:
+                        claimId: { type: string, format: uuid }
+                        lines:
+                          { type: array, items: { $ref: '#/components/schemas/PublicClaimLine' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /public-claims/{id}/statement:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: saveClaimStatement
+      summary: Replace a claim's detailed statement and set the claim's amount (administrators, BC25).
+      description: >-
+        version is the claim's version read; a repeat of the same save answers alike, another stored version is 409
+        stale-version. No lines removes the statement. The values are the office's own; nothing is compared with the
+        quotation and nothing is sent to the authority.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, amountCents, lines]
+              properties:
+                version: { type: integer, minimum: 1 }
+                amountCents: { type: integer, minimum: 1, maximum: 100000000000 }
+                lines:
+                  type: array
+                  maxItems: 300
+                  items: { $ref: '#/components/schemas/PublicClaimLine' }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [claim, lines]
+                properties:
+                  claim: { $ref: '#/components/schemas/PublicClaim' }
+                  lines: { type: array, items: { $ref: '#/components/schemas/PublicClaimLine' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /public-claims/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -12156,6 +12222,30 @@ components:
           required: [id, recordOn, invoiceOn, suspendedDays, paidOn]
           properties:
             id: { type: string, format: uuid }
+    PublicClaimLine:
+      type: object
+      required:
+        [kind, itemKey, description, unit, unitPriceCents, listedThousandths, quantityThousandths]
+      properties:
+        kind:
+          type: string
+          enum: [item, order, proposed]
+          description: >-
+            An item of the priced list, extra work on a written order, or work at a unit price the authority has not
+            accepted yet.
+        itemKey:
+          type: [string, 'null']
+          format: uuid
+          description: The quotation line an item follows through every claim; null for the other kinds.
+        description: { type: string, minLength: 1, maxLength: 200 }
+        unit: { type: string }
+        unitPriceCents: { type: integer, minimum: 0, maximum: 1000000000 }
+        listedThousandths:
+          type: [integer, 'null']
+          description: The priced list's own quantity; null for the other kinds.
+        quantityThousandths:
+          type: integer
+          description: Carried out in this claim; negative to correct an earlier one, never 0.
     CertificateKind:
       type: string
       enum:

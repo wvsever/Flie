@@ -30,3 +30,7 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 - **Storing the deadlines.** They would go stale when a day is corrected or the rule changes.
 - **Computing the interest.** The ticket excludes a binding amount, and the rate has no recorded source here.
 - **Linking claims to invoices.** Useful later; an authority's claim comes before the invoice and may differ from it.
+
+## Follow-up, 23 December 2026
+
+The claim's detailed statement and the contract reference on the e-invoice are built: [ADR 0094](0094-claim-detailed-statement.md).

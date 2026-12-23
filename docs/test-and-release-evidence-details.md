@@ -2998,3 +2998,17 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screens:** `weekend-work.spec.ts` and `catch-up-rest.spec.ts`: the letter filled in, recorded, then printed; nothing printed when the record is refused; the work rules covering the day; construction rest listed apart.
 - **Browser:** `tests/e2e/weekend-work.spec.ts`: from the plan to the recorded letter, on desktop and mobile, with Axe.
 - **Not covered:** legal validation, the office that receives the letter today, and a native speaker's review of the Dutch and French.
+
+
+## EV-b4d54f32-9104-4c63-807d-d9e6101b3d75
+
+**A public claim's detailed statement, and the contract reference on the e-invoice (BC25)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0129. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/public-contracts-api.test.ts`: the lines, the claim's amount and version, a repeated and a stale save, refused lines, supervisors refused, lines gone with their claim. `quotations-api.test.ts`: a version of 200 long lines in one request.
+- **Rules and screen:** `claim-statement-rules.spec.ts`, `claim-statement.spec.ts` and `e-invoice.spec.ts` (the reference in the file, on the card, and when it cannot be read).
+- **Browser:** `tests/e2e/public-contract.spec.ts` on desktop and mobile with Axe: an item typed by hand, 20 m above the list, the claim's new amount and the document.
+- **Not covered:** the printed page itself, the e-invoice file with a contract reference against OpenPeppol's validation rules, and a specialist's or a native speaker's review.

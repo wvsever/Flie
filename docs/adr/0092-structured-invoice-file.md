@@ -30,3 +30,7 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 - **Waiting for an access point.** The file is needed either way, and a company can use it today.
 - **Building it on the server.** It holds no secret and changes no record, so the browser does it.
 - **Storing the VAT category on the tax code.** Better once files are sent automatically; it needs a migration on a table that a later release rebuilds.
+
+## Amendment, 23 December 2026
+
+For a project marked as a public works contract, the card fills in the contract's reference and the file carries it ([ADR 0094](0094-claim-detailed-statement.md)). The other reference rules of public authorities were still not read.

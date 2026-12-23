@@ -113,6 +113,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Wage categories in the payroll file decision | [docs/adr/0077-wage-categories.md](adr/0077-wage-categories.md) |
 | Certificate checklist per project decision | [docs/adr/0079-project-certificates.md](adr/0079-project-certificates.md) |
 | Public works contracts decision | [docs/adr/0082-public-works-contracts.md](adr/0082-public-works-contracts.md) |
+| Detailed statement of a public claim decision | [docs/adr/0094-claim-detailed-statement.md](adr/0094-claim-detailed-statement.md) |
 | Contractor recognition decision | [docs/adr/0083-contractor-recognition.md](adr/0083-contractor-recognition.md) |
 | Prevention documents decision | [docs/adr/0084-prevention-documents.md](adr/0084-prevention-documents.md) |
 | Handover dossier decision | [docs/adr/0085-handover-dossier.md](adr/0085-handover-dossier.md) |

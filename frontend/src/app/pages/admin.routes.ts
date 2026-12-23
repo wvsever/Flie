@@ -69,6 +69,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
   },
+  // A public claim's detailed statement (BC25, ADR 0094), linked from the claim.
+  {
+    path: 'projects/:id/claims/:claimId/statement',
+    loadComponent: () => import('./claim-statement').then((m) => m.ClaimStatementPage),
+  },
   // A project's handover dossier (BC40, ADR 0085), linked from Projects & sites.
   {
     path: 'projects/:id/handover',

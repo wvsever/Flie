@@ -137,6 +137,7 @@ export async function resetDatabase(): Promise<void> {
       'low_emission_zones',
       'project_chain_parties',
       'project_certificates',
+      'public_claim_lines',
       'public_claims',
       'public_contracts',
       'company_recognitions',

@@ -4,6 +4,7 @@
  * out every deadline. Pure functions, no I/O.
  */
 import { isLocalDate, type LocalDate } from './dates';
+import { isQuotationUnit, type QuotationUnit } from './quotations';
 import { isRecognitionCategory } from './recognitions';
 
 export const CLAIMS_PER_CONTRACT = 200;
@@ -150,3 +151,96 @@ export function sameClaim(a: PublicClaim, b: PublicClaim): boolean {
     ] as const
   ).every((key) => a[key] === b[key]);
 }
+
+/** What a line of the detailed statement is (art. 95, § 1): points 1 and 2, 3, and 4. */
+export const CLAIM_LINE_KINDS = ['item', 'order', 'proposed'] as const;
+export type ClaimLineKind = (typeof CLAIM_LINE_KINDS)[number];
+export const LINES_PER_STATEMENT = 300;
+const MAX_THOUSANDTHS = 1_000_000_000;
+
+export interface ClaimLine {
+  readonly kind: ClaimLineKind;
+  /** For an item of the priced list, the line it follows through every claim; null otherwise. */
+  readonly itemKey: string | null;
+  readonly description: string;
+  readonly unit: QuotationUnit;
+  readonly unitPriceCents: number;
+  /** The priced list's own quantity; null for work outside it. */
+  readonly listedThousandths: number | null;
+  /** Carried out in this claim; negative to correct an earlier one. */
+  readonly quantityThousandths: number;
+}
+export interface ClaimStatement {
+  /** The claim's amount without VAT, which the statement supports. */
+  readonly amountCents: number;
+  readonly lines: readonly ClaimLine[];
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+function readClaimLine(raw: unknown): Read<ClaimLine> {
+  const body: Body =
+    typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Body) : {};
+  const kind = CLAIM_LINE_KINDS.find((each) => each === body['kind']);
+  if (kind === undefined) return bad('kind', 'unknown');
+  const itemKey = body['itemKey'] ?? null;
+  const listedThousandths = body['listedThousandths'] ?? null;
+  if (kind === 'item') {
+    if (typeof itemKey !== 'string' || !UUID.test(itemKey)) return bad('itemKey', 'uuid');
+    if (!whole(listedThousandths, 1, MAX_THOUSANDTHS)) return bad('listedThousandths', 'range');
+  } else if (itemKey !== null || listedThousandths !== null) return bad('itemKey', 'not-an-item');
+  const description = line(body['description'], 200);
+  if (description === undefined) return bad('description', 'length');
+  if (description === null) return bad('description', 'required');
+  const unit = body['unit'];
+  if (!isQuotationUnit(unit)) return bad('unit', 'unknown');
+  const unitPriceCents = body['unitPriceCents'];
+  if (!whole(unitPriceCents, 0, 1_000_000_000)) return bad('unitPriceCents', 'range');
+  const quantityThousandths = body['quantityThousandths'];
+  if (!whole(quantityThousandths, -MAX_THOUSANDTHS, MAX_THOUSANDTHS) || quantityThousandths === 0)
+    return bad('quantityThousandths', 'range');
+  return {
+    ok: true,
+    fields: {
+      kind,
+      itemKey: itemKey,
+      description,
+      unit,
+      unitPriceCents,
+      listedThousandths: listedThousandths,
+      quantityThousandths,
+    },
+  };
+}
+
+/** Reads a claim's detailed statement; without lines it removes the one stored. */
+export function readClaimStatement(body: Body): Read<ClaimStatement> {
+  const amountCents = body['amountCents'];
+  if (!whole(amountCents, 1, MAX_CENTS)) return bad('amountCents', 'range');
+  const raw = body['lines'];
+  if (!Array.isArray(raw)) return bad('lines', 'required');
+  if (raw.length > LINES_PER_STATEMENT) return bad('lines', 'too-many');
+  const lines: ClaimLine[] = [];
+  const keys = new Set<string>();
+  for (const each of raw) {
+    const read = readClaimLine(each);
+    if (!read.ok) return read;
+    const { itemKey } = read.fields;
+    if (itemKey !== null) {
+      if (keys.has(itemKey)) return bad('itemKey', 'twice');
+      keys.add(itemKey);
+    }
+    lines.push(read.fields);
+  }
+  return { ok: true, fields: { amountCents, lines } };
+}
+
+export const sameLines = (a: readonly ClaimLine[], b: readonly ClaimLine[]): boolean =>
+  a.length === b.length &&
+  a.every((one, index) => {
+    const other = b[index];
+    return (
+      other !== undefined &&
+      (Object.keys(one) as (keyof ClaimLine)[]).every((key) => one[key] === other[key])
+    );
+  });

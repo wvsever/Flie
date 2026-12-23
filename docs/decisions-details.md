@@ -1937,6 +1937,16 @@ This generalises how the Check in and out at work start date is already handled 
 
 **Owning detail** — [ADR 0082](adr/0082-public-works-contracts.md).
 
+## D-580fa086-7e79-4a8b-8605-c76217410ea0
+
+**The detailed statement behind a public claim**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner accepted the ticket on 5 December 2026.
+
+**Decision and reason** — A claim keeps its own copy of the lines, so a statement handed over does not change with the quotation. The browser adds the earlier claims and shows what passes the listed quantity without refusing it, because art. 95, § 1 provides for it. Saving sets the claim's amount. The contract's reference goes into the e-invoice file.
+
+**Owning detail** — [ADR 0094](adr/0094-claim-detailed-statement.md).
+
 ## D-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1
 
 **Contractor recognition and the chain on a public works contract**
