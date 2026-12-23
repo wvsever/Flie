@@ -1,0 +1,1054 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-84e1325481b18ad24ed2b75a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "startedAt": "2026-12-23T19:56:28Z",
+  "completedAt": "2026-12-23T20:00:35Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-amendment-decree-2026-02-06-justel",
+      "sourceSha256": "84d05a4bfe4ec5d614c66402409d86aef804f254f33299d5018cee3e80c16433"
+    },
+    {
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+    }
+  ],
+  "assigned": [
+    "lk-27de0adf-6522-4fbf-8fc8-fd8e856ae2ae",
+    "lk-37266f26-5470-481e-8120-7c63d2521295",
+    "lk-37cb372c-0554-4b59-9651-c1fc3e6b0210",
+    "lk-5daba718-34eb-4ff9-8255-959e4361ede2",
+    "lk-9214f558-c222-4ede-8c17-1455dd1f06da",
+    "lk-986ac01e-8dc7-4eee-9d9d-9f428497eb0a",
+    "lk-bcaa8a46-2b3d-4b19-be6b-36e92857ac77",
+    "lk-bcc17fcf-ae68-457b-9ca0-db36a1a367c6",
+    "lk-d9a429e8-1621-4a38-8bf5-905d9dded3e2",
+    "lk-efd47405-3c7e-4e83-81dd-2fffca92889f",
+    "lk-f5370e3d-d059-4017-be9b-d9c588017642",
+    "lk-fd967c51-b2ef-42fc-8552-d8fd70f9b79e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-27de0adf-6522-4fbf-8fc8-fd8e856ae2ae",
+      "inputSha256": "820c5ba05844dcf29d2d7cb151b5eebfba7759def89f94c42e228154c094e083",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two separately numbered exemptions of art. 10: item 4° (customary underground constructions and connections, amended by markers 2, 4 and 5) and item 5° (customary appurtenances, unamended and not limited to underground works). They have distinct triggers and independently amendable wording, which is the reason given for splitting the predecessor; no justification for keeping them together is recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Split into one record for art. 10, 4° (with the 'hemelwater' timing from marker 5) and one record for art. 10, 5° (customary appurtenances), each with its own conditions and SPLIT successor edges; keep this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 10 names no actor and applies to whoever carries out the act on public domain or on land that will become public domain (for example a private developer laying out roads to be transferred); the actor text narrows it to road, utility and civil-engineering contractors and public managers.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State that the item names no actor: whoever carries out the act, typically the public manager, a developer of land to be transferred to the public domain, and their contractors.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 10 heading"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10 Justel text, read in full"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10 Justel footnotes"
+        },
+        {
+          "passageId": "p-053988da31ae013c398998ae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 10 version from 1 March 2026, no end date; same wording"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.6 watercourse strips"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rainwater Regulation 2023 art. 4 public-domain exclusion"
+        }
+      ],
+      "unreadSources": [
+        "Municipal and regional road-works and road-manager permission rules (GIPOD etc.) not read; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "820c5ba05844dcf29d2d7cb151b5eebfba7759def89f94c42e228154c094e083",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemption that applies to construction and civil-engineering works on public domain in the Flemish Region carried out by or for construction companies.",
+        "blind": true
+      },
+      "notes": "Quotes, footnote (5) date and scope match Justel and Codex art. 10 (version from 1 March 2026, no end date). No other active record states this rule. Limitations quote outcomes of earlier reviews of the predecessor compound record, not of this digest; no review of this digest was seen."
+    },
+    {
+      "propositionId": "lk-37266f26-5470-481e-8120-7c63d2521295",
+      "inputSha256": "a00fe99f6f1c52223370b54fccd71b801fce9dc7613df82e75acc8915ca68c28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 10 names no actor and applies to whoever carries out the act on public domain or on land that will become public domain (for example a private developer laying out roads to be transferred); the actor text narrows it to road, utility and civil-engineering contractors and public managers.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State that the item names no actor: whoever carries out the act, typically the public manager, a developer of land to be transferred to the public domain, and their contractors.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Rainwater Regulation 2023 art. 4, fifth paragraph (passage p-ee8b8648599b4ed5b6bd6ebb) takes acts on public domain fully exempt under art. 10 out of that regulation and subjects them to the 2012 sewer-system code of good practice; this record does not mention or link the companion record lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation pointing to lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (rainwater rules for art. 10 exempt acts on public domain)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 10 heading"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10 Justel text, read in full"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10 Justel footnotes"
+        },
+        {
+          "passageId": "p-053988da31ae013c398998ae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 10 version from 1 March 2026, no end date; same wording"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.6 watercourse strips"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rainwater Regulation 2023 art. 4 public-domain exclusion"
+        },
+        {
+          "passageId": "p-b4142a5facd7fda82b824bbd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "amending decree 2026-02-06 art. 20"
+        },
+        {
+          "passageId": "p-f0a94749d49a27b3b0dc675c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "amending decree 2026-02-06 art. 27, entry into force 1 March 2026"
+        }
+      ],
+      "unreadSources": [
+        "Municipal and regional road-works and road-manager permission rules (GIPOD etc.) not read; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "a00fe99f6f1c52223370b54fccd71b801fce9dc7613df82e75acc8915ca68c28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemption that applies to construction and civil-engineering works on public domain in the Flemish Region carried out by or for construction companies.",
+        "blind": true
+      },
+      "notes": "Text matches art. 10, 6° as replaced by art. 20, 1°, of the decree of 6 February 2026 (in force 1 March 2026 per its art. 27); Codex confirms. No other active record states this rule. Limitations quote outcomes of earlier reviews of the predecessor compound record, not of this digest; no review of this digest was seen."
+    },
+    {
+      "propositionId": "lk-9214f558-c222-4ede-8c17-1455dd1f06da",
+      "inputSha256": "86e975592b84e9cc2d3d8ec1f88b023f42afe89992cea7255ce8a6f274e1afb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 10 names no actor and applies to whoever carries out the act on public domain or on land that will become public domain (for example a private developer laying out roads to be transferred); the actor text narrows it to road, utility and civil-engineering contractors and public managers.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State that the item names no actor: whoever carries out the act, typically the public manager, a developer of land to be transferred to the public domain, and their contractors.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Rainwater Regulation 2023 art. 4, fifth paragraph (passage p-ee8b8648599b4ed5b6bd6ebb) takes acts on public domain fully exempt under art. 10 out of that regulation and subjects them to the 2012 sewer-system code of good practice; this record does not mention or link the companion record lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation pointing to lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (rainwater rules for art. 10 exempt acts on public domain)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 10 heading"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10 Justel text, read in full"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10 Justel footnotes"
+        },
+        {
+          "passageId": "p-053988da31ae013c398998ae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 10 version from 1 March 2026, no end date; same wording"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.6 watercourse strips"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rainwater Regulation 2023 art. 4 public-domain exclusion"
+        }
+      ],
+      "unreadSources": [
+        "Municipal and regional road-works and road-manager permission rules (GIPOD etc.) not read; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "86e975592b84e9cc2d3d8ec1f88b023f42afe89992cea7255ce8a6f274e1afb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemption that applies to construction and civil-engineering works on public domain in the Flemish Region carried out by or for construction companies.",
+        "blind": true
+      },
+      "notes": "Text, 300 m², 50 cm and footnote (5) date match Justel and Codex art. 10. No other active record states this rule. Limitations quote outcomes of earlier reviews of the predecessor compound record, not of this digest; no review of this digest was seen."
+    },
+    {
+      "propositionId": "lk-986ac01e-8dc7-4eee-9d9d-9f428497eb0a",
+      "inputSha256": "4ff540332236abe0c3718b7d2336fc21c5e6c99ff49971439b295508c3947491",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 10 names no actor and applies to whoever carries out the act on public domain or on land that will become public domain (for example a private developer laying out roads to be transferred); the actor text narrows it to road, utility and civil-engineering contractors and public managers.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State that the item names no actor: whoever carries out the act, typically the public manager, a developer of land to be transferred to the public domain, and their contractors.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 10 heading"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10 Justel text, read in full"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10 Justel footnotes"
+        },
+        {
+          "passageId": "p-053988da31ae013c398998ae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 10 version from 1 March 2026, no end date; same wording"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.6 watercourse strips"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rainwater Regulation 2023 art. 4 public-domain exclusion"
+        }
+      ],
+      "unreadSources": [
+        "Municipal and regional road-works and road-manager permission rules (GIPOD etc.) not read; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "4ff540332236abe0c3718b7d2336fc21c5e6c99ff49971439b295508c3947491",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemption that applies to construction and civil-engineering works on public domain in the Flemish Region carried out by or for construction companies.",
+        "blind": true
+      },
+      "notes": "Item 3° carries no amendment marker; text matches Justel and Codex. No other active record states this rule. Limitations quote outcomes of earlier reviews of the predecessor compound record, not of this digest; no review of this digest was seen."
+    },
+    {
+      "propositionId": "lk-fd967c51-b2ef-42fc-8552-d8fd70f9b79e",
+      "inputSha256": "f153ccdd435859180c7253a1d2156e885fb8944b1e921b5c54b9a77ed7060946",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 10 names no actor and applies to whoever carries out the act on public domain or on land that will become public domain (for example a private developer laying out roads to be transferred); the actor text narrows it to road, utility and civil-engineering contractors and public managers.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State that the item names no actor: whoever carries out the act, typically the public manager, a developer of land to be transferred to the public domain, and their contractors.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Rainwater Regulation 2023 art. 4, fifth paragraph (passage p-ee8b8648599b4ed5b6bd6ebb) takes acts on public domain fully exempt under art. 10 out of that regulation and subjects them to the 2012 sewer-system code of good practice; this record does not mention or link the companion record lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation pointing to lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (rainwater rules for art. 10 exempt acts on public domain)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 10 heading"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10 Justel text, read in full"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10 Justel footnotes"
+        },
+        {
+          "passageId": "p-053988da31ae013c398998ae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 10 version from 1 March 2026, no end date; same wording"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.6 watercourse strips"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rainwater Regulation 2023 art. 4 public-domain exclusion"
+        }
+      ],
+      "unreadSources": [
+        "Municipal and regional road-works and road-manager permission rules (GIPOD etc.) not read; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "f153ccdd435859180c7253a1d2156e885fb8944b1e921b5c54b9a77ed7060946",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemption that applies to construction and civil-engineering works on public domain in the Flemish Region carried out by or for construction companies.",
+        "blind": true
+      },
+      "notes": "Item 2° and its permeable-to-impermeable exclusion match Justel footnote (5) and Codex. No other active record states this rule. Limitations quote outcomes of earlier reviews of the predecessor compound record, not of this digest; no review of this digest was seen."
+    },
+    {
+      "propositionId": "lk-37cb372c-0554-4b59-9651-c1fc3e6b0210",
+      "inputSha256": "3757d4ea09d83137ddad2176265061e1784db064a93604f012e99a6b7d23d3b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel text, read in full"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel footnotes"
+        },
+        {
+          "passageId": "p-d8c44aaf1cfc84e4b3b8ac57",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 6.1 version from 1 March 2026, no end date; same wording"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.6 watercourse strips"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree, Nature Decree and species-protection rules not read; stated as a limitation.",
+        "Decree of 22 December 2006 art. 2, 12°, not read; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "3757d4ea09d83137ddad2176265061e1784db064a93604f012e99a6b7d23d3b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemption that applies to tree felling in the Flemish Region, which construction, landscaping and site-clearance contractors carry out.",
+        "blind": true
+      },
+      "notes": "Item 4° (inserted 2016, marker 1) and tall-tree definition (marker 4, 24 Aug 2024) match Justel and Codex art. 6.1. No other active record states this rule. Limitations quote outcomes of earlier reviews of the predecessor compound record, not of this digest; no review of this digest was seen."
+    },
+    {
+      "propositionId": "lk-5daba718-34eb-4ff9-8255-959e4361ede2",
+      "inputSha256": "153a437264ca61252819d81dfa2819c882d6842d09c6a11087dd26c1fe0e87ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel text, read in full"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel footnotes"
+        },
+        {
+          "passageId": "p-d8c44aaf1cfc84e4b3b8ac57",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 6.1 version from 1 March 2026, no end date; same wording"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.6 watercourse strips"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree, Nature Decree and species-protection rules not read; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "153a437264ca61252819d81dfa2819c882d6842d09c6a11087dd26c1fe0e87ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemption that applies to tree felling in the Flemish Region, which construction, landscaping and site-clearance contractors carry out.",
+        "blind": true
+      },
+      "notes": "Item 7° matches Justel and Codex art. 6.1. No other active record states this rule. Limitations quote outcomes of earlier reviews of the predecessor compound record, not of this digest; no review of this digest was seen."
+    },
+    {
+      "propositionId": "lk-bcaa8a46-2b3d-4b19-be6b-36e92857ac77",
+      "inputSha256": "dd0cbf2355c41a7f799f274bb92bdd0c486d12b32efad2b401d841ebec404bf1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel text, read in full"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel footnotes"
+        },
+        {
+          "passageId": "p-d8c44aaf1cfc84e4b3b8ac57",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 6.1 version from 1 March 2026, no end date; same wording"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.6 watercourse strips"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree, Nature Decree and species-protection rules not read; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "dd0cbf2355c41a7f799f274bb92bdd0c486d12b32efad2b401d841ebec404bf1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemption that applies to tree felling in the Flemish Region, which construction, landscaping and site-clearance contractors carry out.",
+        "blind": true
+      },
+      "notes": "Item 5° a) to c) match Justel and Codex art. 6.1. No other active record states this rule. Limitations quote outcomes of earlier reviews of the predecessor compound record, not of this digest; no review of this digest was seen."
+    },
+    {
+      "propositionId": "lk-bcc17fcf-ae68-457b-9ca0-db36a1a367c6",
+      "inputSha256": "212127a9ed93e90abe00d7c87410a607d2ad52ce95f99412ff942ea27fb5a494",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel text, read in full"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel footnotes"
+        },
+        {
+          "passageId": "p-d8c44aaf1cfc84e4b3b8ac57",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 6.1 version from 1 March 2026, no end date; same wording"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.6 watercourse strips"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree, Nature Decree and species-protection rules not read; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "212127a9ed93e90abe00d7c87410a607d2ad52ce95f99412ff942ea27fb5a494",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemption that applies to tree felling in the Flemish Region, which construction, landscaping and site-clearance contractors carry out.",
+        "blind": true
+      },
+      "notes": "Item 3° matches Justel and Codex art. 6.1. No other active record states this rule. Limitations quote outcomes of earlier reviews of the predecessor compound record, not of this digest; no review of this digest was seen."
+    },
+    {
+      "propositionId": "lk-d9a429e8-1621-4a38-8bf5-905d9dded3e2",
+      "inputSha256": "fa464185700c7158390f6a308f5bc50b487ba7dbb1a3c1599b5dc2512aeb197c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel text, read in full"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel footnotes"
+        },
+        {
+          "passageId": "p-d8c44aaf1cfc84e4b3b8ac57",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 6.1 version from 1 March 2026, no end date; same wording"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.6 watercourse strips"
+        },
+        {
+          "passageId": "p-1c7824aa34045f30493472db",
+          "outcome": "CONTEXT_ONLY",
+          "note": "amending decree 2026-02-06 art. 12"
+        },
+        {
+          "passageId": "p-f0a94749d49a27b3b0dc675c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "amending decree 2026-02-06 art. 27, entry into force 1 March 2026"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree, Nature Decree and species-protection rules not read; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "fa464185700c7158390f6a308f5bc50b487ba7dbb1a3c1599b5dc2512aeb197c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemption that applies to tree felling in the Flemish Region, which construction, landscaping and site-clearance contractors carry out.",
+        "blind": true
+      },
+      "notes": "Item 2° and the words inserted by art. 12 of the decree of 6 February 2026 (in force 1 March 2026) match Justel and Codex. No other active record states this rule. Limitations quote outcomes of earlier reviews of the predecessor compound record, not of this digest; no review of this digest was seen."
+    },
+    {
+      "propositionId": "lk-efd47405-3c7e-4e83-81dd-2fffca92889f",
+      "inputSha256": "cbf3d1e5a30b3a273fa494f2aee87e4e83455e26700d623b8918ffe5f4fe3be1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel text, read in full"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel footnotes"
+        },
+        {
+          "passageId": "p-d8c44aaf1cfc84e4b3b8ac57",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 6.1 version from 1 March 2026, no end date; same wording"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.6 watercourse strips"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree, Nature Decree and species-protection rules not read; stated as a limitation.",
+        "Railway Police Act of 27 April 2018 art. 20 not read; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "cbf3d1e5a30b3a273fa494f2aee87e4e83455e26700d623b8918ffe5f4fe3be1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemption that applies to tree felling in the Flemish Region, which construction, landscaping and site-clearance contractors carry out.",
+        "blind": true
+      },
+      "notes": "Item 6° (marker 4, 24 Aug 2024) matches Justel and Codex art. 6.1. No other active record states this rule. Limitations quote outcomes of earlier reviews of the predecessor compound record, not of this digest; no review of this digest was seen."
+    },
+    {
+      "propositionId": "lk-f5370e3d-d059-4017-be9b-d9c588017642",
+      "inputSha256": "990005d2c8a33fbda453bf6bdf282b040892e6e6f28f8287be3dfda3607a9f5e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel text, read in full"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1 Justel footnotes"
+        },
+        {
+          "passageId": "p-d8c44aaf1cfc84e4b3b8ac57",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 6.1 version from 1 March 2026, no end date; same wording"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.6 watercourse strips"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree, Nature Decree and species-protection rules not read; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "990005d2c8a33fbda453bf6bdf282b040892e6e6f28f8287be3dfda3607a9f5e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemption that applies to tree felling in the Flemish Region, which construction, landscaping and site-clearance contractors carry out.",
+        "blind": true
+      },
+      "notes": "Item 1° a) to d) and the tall-tree definition match Justel and Codex art. 6.1. No other active record states this rule. Limitations quote outcomes of earlier reviews of the predecessor compound record, not of this digest; no review of this digest was seen."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.8
+    }
+  ],
+  "notes": "Blind INITIAL_REVIEW of twelve split successors of art. 6.1 and art. 10 of the Flemish permit-free acts decree, against the archived Justel consolidation (updates to 26 November 2026), the Codex Vlaanderen article versions and the amending decree of 6 February 2026."
+}
