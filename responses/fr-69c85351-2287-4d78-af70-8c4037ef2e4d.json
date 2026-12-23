@@ -1,0 +1,1028 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T12:55:10Z",
+  "executorCommit": "56a5c23ed92ccc2aa02ac7e5b3a6c6eea587f048",
+  "requestCommit": "cbd47e835b1812e16c65279156398f56bbd4038b",
+  "resourceUsage": {
+   "processCpuNanoseconds": 4474649565,
+   "processPeakRssBytes": 693473280,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 4474649862,
+   "waitedChildCpuNanoseconds": 1149004000,
+   "waitedChildPeakRssBytes": 693473280
+  },
+  "runAttempt": "1",
+  "runId": "51337143838",
+  "startedAt": "2026-12-23T12:55:02Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-69c85351-2287-4d78-af70-8c4037ef2e4d",
+ "requestSha256": "20e849ebc698048c9db8c2321bf6c4c01d20beadcd768d8c7f59a34c6cb0e01c",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "4fe550ef2c6b030fc614fd4002f19540262845652a53d7914756b8333865a70b",
+   "digestVersion": "2",
+   "executorCommit": "56a5c23ed92ccc2aa02ac7e5b3a6c6eea587f048",
+   "mainCommit": "56a5c23ed92ccc2aa02ac7e5b3a6c6eea587f048",
+   "propositionDigests": {
+    "lk-414d134f-dbb2-4d9c-b85c-73f1041cdbfa": "559dc0f13fa4b31193fa6fb1b53042f845d7e2b75c8711add7d70952627b7d09",
+    "lk-510c1a3a-0552-412b-bb82-464147b6a031": "b429fa78a05ab14939a0b297c2999bb1d43ab421b51f3aa2066f1d0fc27e12c0",
+    "lk-60b54cf4-1f77-4b86-be15-b758bed71af7": "14373d5afeb5cc9a9d6fd84795895a43a1f6c1ed85b0e7bc8d341e1418467e5b",
+    "lk-68597445-c612-47ae-8aba-ee85c3871606": "48c91a58d30c5062c98a4ce0635846ecf90538882a0773181217ba1dd8280d83",
+    "lk-864272d3-0e10-4d82-86d8-40d917369d70": "c8ca3ed20e4d0341035082e01bf0805771caaa7fabb54264757ed710b09a64d2",
+    "lk-938b197c-c68d-42b8-822b-144ee1d31549": "1ea6df9cf294a6e0872346ccea2f4440aba0109d6496b1b75e92f24c3f90128e",
+    "lk-a9602d90-0e27-4f3e-ac5b-d0d87f79b0e5": "ed4c08d6a8cef881d980c8f0a97c6adbb6b7abb0673c98f708467930a5fbc70d",
+    "lk-aad3d82c-738f-4ace-b88d-ff5c1d7cc6b6": "5cc94c3f66d14cad000742bf4dd459a3d49fb387da46bb6aaa48be4995a1a489",
+    "lk-b87b7a13-68e8-4060-97e5-a86d497f4c87": "f07b1e6ab324457a78c1a17b492f601cd904b73ec9ebcb767497c81b5aa45eef",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000001": "a9c5ee17e5772bc69ded51c769692c7114e903fa1bce738dcf89832f96fb0b2a",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000002": "7b91a90a8e646bf4482ccbb7ae8ddd695bdb9e322872a9873e73f3a7c1959429",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000003": "d468b5671ad472f102c5d628cefef904ec971fe7641eba9fb87eef9c3f4769dc",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000005": "f7227f244ae2d85404c343f45a7d5a66c765a8c25d50f42a9cabf723d435e6ab",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000006": "8214ddf820d87affd6619ff685628215725e9ddb519087ca5af1fa39f987deb6",
+    "lk-f793ddba-9b96-4760-b439-e4d89770c3f3": "a52c698f91bbd4bba96856bdc11691241fd7f66049f9b0e3ae5f957a59f444a9",
+    "lk-f7af966f-df28-4c88-818f-26be9a448e9b": "5b62e415c15a3cc18340ecc6e4470f6daff3d7367cf2e14871cbc377ec7c2290"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "3755c788f02f25d2361ebcd5b6bfd873feed4fb6268c9ff0e79e6250104ad32f",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "1b45cba1372d32743e14b6f388889a4385b14ddb63f153947033188b91cf4622",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1b45cba1372d; this record has 1ea6df9cf294",
+      "propositionId": "lk-938b197c-c68d-42b8-822b-144ee1d31549",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1ea6df9cf294a6e0872346ccea2f4440aba0109d6496b1b75e92f24c3f90128e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b2b3ae4700b06d86d9453d8a",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-42af2978fd14645258f6be37",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b2b3ae4700b06d86d9453d8a",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7a0d20632333fecef5936a43",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d146310f1f6688d219cf0aa9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-938b197c-c68d-42b8-822b-144ee1d31549",
+    "valid": true
+   },
+   {
+    "currentDigest": "c2dd408f04f717d1253a37e69c733b253fddc64536d55f56c520bb7df57048db",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c2dd408f04f7; this record has a9c5ee17e577",
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000001",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a9c5ee17e5772bc69ded51c769692c7114e903fa1bce738dcf89832f96fb0b2a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4858eb448e92a5557dd8b977",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-42af2978fd14645258f6be37",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4858eb448e92a5557dd8b977",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b2b3ae4700b06d86d9453d8a",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7335a09750685a3b206c495c",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-aa26902f8ad12e68300d6829",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8fe3897055308980fe61eea9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d146310f1f6688d219cf0aa9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000001",
+    "valid": true
+   },
+   {
+    "currentDigest": "b6f1a3ce2148ea4d3b2b0fc3e21fc4c1610ef2ccdbfb39676a2ae143fbd0dbc8",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b6f1a3ce2148; this record has 7b91a90a8e64",
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000002",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7b91a90a8e646bf4482ccbb7ae8ddd695bdb9e322872a9873e73f3a7c1959429",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-408b56968f0120fe50c6f5b2",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-42af2978fd14645258f6be37",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d888a7efaf28becda4cd1329",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cea07afca17f0c50500d3a31",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d146310f1f6688d219cf0aa9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000002",
+    "valid": true
+   },
+   {
+    "currentDigest": "149e36fb711761ab89ca521cff47082e670be7a80921987846709125fba352b1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 149e36fb7117; this record has d468b5671ad4",
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000003",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d468b5671ad472f102c5d628cefef904ec971fe7641eba9fb87eef9c3f4769dc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-258151f0bea1dd32bd5e8320",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-42af2978fd14645258f6be37",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d888a7efaf28becda4cd1329",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-258151f0bea1dd32bd5e8320",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d146310f1f6688d219cf0aa9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000003",
+    "valid": true
+   },
+   {
+    "currentDigest": "93f412f5620efd65c62838091ef7c2567966be5e2f67fc5f708b47ad299f64ba",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 93f412f5620e; this record has 8214ddf820d8",
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000006",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8214ddf820d87affd6619ff685628215725e9ddb519087ca5af1fa39f987deb6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-32096663bd6cb37ff2541aa3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-32096663bd6cb37ff2541aa3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-32096663bd6cb37ff2541aa3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-42af2978fd14645258f6be37",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6fff5263bc2b08756e7764de",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7c946bf293af6800b68d8551",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d146310f1f6688d219cf0aa9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d888a7efaf28becda4cd1329",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000006",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "559dc0f13fa4b31193fa6fb1b53042f845d7e2b75c8711add7d70952627b7d09",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-42af2978fd14645258f6be37",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4be11a0cf21bf10898bda2e7",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a1902055f643e6dd7d03e298",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4be11a0cf21bf10898bda2e7",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-4be11a0cf21bf10898bda2e7",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d888a7efaf28becda4cd1329",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d146310f1f6688d219cf0aa9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d888a7efaf28becda4cd1329",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-414d134f-dbb2-4d9c-b85c-73f1041cdbfa",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "48c91a58d30c5062c98a4ce0635846ecf90538882a0773181217ba1dd8280d83",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-42af2978fd14645258f6be37",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a1902055f643e6dd7d03e298",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-47634e71efa6cfd6a482a210",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a1902055f643e6dd7d03e298",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a1902055f643e6dd7d03e298",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1b918ac944b9370e7e20fa24",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d146310f1f6688d219cf0aa9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d888a7efaf28becda4cd1329",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-68597445-c612-47ae-8aba-ee85c3871606",
+    "valid": true
+   },
+   {
+    "currentDigest": "d02d17ff45e3b2174b8f655cfc2a610367d7b194e64f295db9b3fa74ae70b0ae",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d02d17ff45e3; this record has f7227f244ae2",
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000005",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f7227f244ae2d85404c343f45a7d5a66c765a8c25d50f42a9cabf723d435e6ab",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a1902055f643e6dd7d03e298",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a1902055f643e6dd7d03e298",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a1902055f643e6dd7d03e298",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a1902055f643e6dd7d03e298",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000005",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "5b62e415c15a3cc18340ecc6e4470f6daff3d7367cf2e14871cbc377ec7c2290",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-24531d00a08d286705c74e3e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d1decad2f0726a349dc29f0c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d1decad2f0726a349dc29f0c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f7af966f-df28-4c88-818f-26be9a448e9b",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ed4c08d6a8cef881d980c8f0a97c6adbb6b7abb0673c98f708467930a5fbc70d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-24531d00a08d286705c74e3e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d1decad2f0726a349dc29f0c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d1decad2f0726a349dc29f0c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a9602d90-0e27-4f3e-ac5b-d0d87f79b0e5",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "a52c698f91bbd4bba96856bdc11691241fd7f66049f9b0e3ae5f957a59f444a9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-24531d00a08d286705c74e3e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d1decad2f0726a349dc29f0c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d1decad2f0726a349dc29f0c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f793ddba-9b96-4760-b439-e4d89770c3f3",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "f07b1e6ab324457a78c1a17b492f601cd904b73ec9ebcb767497c81b5aa45eef",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e12be6a0c759bbf409f16f5f",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e12be6a0c759bbf409f16f5f",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b87b7a13-68e8-4060-97e5-a86d497f4c87",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "5cc94c3f66d14cad000742bf4dd459a3d49fb387da46bb6aaa48be4995a1a489",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e12be6a0c759bbf409f16f5f",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e12be6a0c759bbf409f16f5f",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e12be6a0c759bbf409f16f5f",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-aad3d82c-738f-4ace-b88d-ff5c1d7cc6b6",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "14373d5afeb5cc9a9d6fd84795895a43a1f6c1ed85b0e7bc8d341e1418467e5b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e12be6a0c759bbf409f16f5f",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e12be6a0c759bbf409f16f5f",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e12be6a0c759bbf409f16f5f",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-60b54cf4-1f77-4b86-be15-b758bed71af7",
+    "valid": true
+   },
+   {
+    "currentDigest": "c7001341c8bf54d4406ebe23dd89cd0967c50ee8e7a0f5cd78f5de7a72178ec1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c7001341c8bf; this record has c8ca3ed20e4d",
+      "propositionId": "lk-864272d3-0e10-4d82-86d8-40d917369d70",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c8ca3ed20e4d0341035082e01bf0805771caaa7fabb54264757ed710b09a64d2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-24531d00a08d286705c74e3e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-24531d00a08d286705c74e3e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-24531d00a08d286705c74e3e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-24531d00a08d286705c74e3e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-24531d00a08d286705c74e3e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-24531d00a08d286705c74e3e",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d1decad2f0726a349dc29f0c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-864272d3-0e10-4d82-86d8-40d917369d70",
+    "valid": true
+   },
+   {
+    "currentDigest": "fcaa2cab100e4f2ac4e6d99ea275f80f568ae8e2e67bc3e7eb5c7abf50a3a904",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fcaa2cab100e; this record has b429fa78a05a",
+      "propositionId": "lk-510c1a3a-0552-412b-bb82-464147b6a031",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b429fa78a05ab14939a0b297c2999bb1d43ab421b51f3aa2066f1d0fc27e12c0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e12be6a0c759bbf409f16f5f",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e12be6a0c759bbf409f16f5f",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d1decad2f0726a349dc29f0c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-510c1a3a-0552-412b-bb82-464147b6a031",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 8
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 8,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 16,
+   "valid": 16
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-b28-im1",
+ "status": "OK"
+}
