@@ -2546,3 +2546,15 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screen:** `frontend/src/app/pages/site-coordination.spec.ts`: the figures go into the form, a typed first day stays and nothing is saved.
 - **Browser:** `tests/e2e/site-coordination.spec.ts`: counted and filled in on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-79d10605-3a1e-4def-93d1-18f79265b83a
+
+**What an invoice must state (BC38)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules and screen:** `frontend/src/app/pages/invoice-particulars.spec.ts`: missing particulars in the decree's order, a customer without a VAT number as a question, 0% lines with and without a statement, an issued invoice's own seller copy, and earlier documents.
+- **Browser:** `tests/e2e/invoices.spec.ts`: an empty seller address shows as missing and the invoice is still issued, on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.

@@ -1,7 +1,6 @@
 /**
  * Invoices to customers (B3, ADR 0068), worked out in the browser for the person: line nets and
- * totals for a draft, typed amounts and quantities, the CSV for the accounting tool and the notes
- * to check with an accountant. The server recomputes every net and total with the same rule when
+ * totals for a draft, typed amounts and quantities, the CSV for the accounting tool. The server recomputes every net and total with the same rule when
  * a line is added and when the invoice is issued, and its figures are the ones kept.
  *
  * One rounding rule: a product or share is rounded once to the nearest cent, halves away from
@@ -243,31 +242,6 @@ export function invoiceCsv(detail: InvoiceDetail): string {
     );
   }
   return `${rows.join('\r\n')}\r\n`;
-}
-
-/** Things the office should check with its accountant: advice only, never a block. */
-export type InvoiceAdvice =
-  | 'seller-vat-number'
-  | 'seller-address'
-  | 'customer-address'
-  | 'no-due-date'
-  | 'zero-rate-without-statement';
-
-export function invoiceAdvice(
-  detail: InvoiceDetail,
-  seller: { readonly sellerVatNumber: string | null; readonly sellerAddress: string } | null,
-): InvoiceAdvice[] {
-  const { invoice, lines } = detail;
-  const advice: InvoiceAdvice[] = [];
-  const vat = invoice.state === 'issued' ? invoice.sellerVatNumber : seller?.sellerVatNumber;
-  const address = invoice.state === 'issued' ? invoice.sellerAddress : seller?.sellerAddress;
-  if (vat === null || vat === undefined) advice.push('seller-vat-number');
-  if (address === null || address === undefined || address === '') advice.push('seller-address');
-  if (invoice.billToAddress === '') advice.push('customer-address');
-  if (invoice.kind === 'invoice' && invoice.paymentTermDays === null) advice.push('no-due-date');
-  if (lines.some((line) => line.taxRateBasisPoints === 0 && line.taxNote === null))
-    advice.push('zero-rate-without-statement');
-  return advice;
 }
 
 /** An approved week's minutes not billed yet. */
