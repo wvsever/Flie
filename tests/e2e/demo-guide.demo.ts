@@ -1,6 +1,15 @@
 import { devices, expect, test, type Page } from '@playwright/test';
-import { belgianPublicHolidays } from '../../frontend/src/app/shared/belgian-holidays';
+import { addDays, isoWeekday, isWorkday } from '../../scripts/demo-calendar.ts';
 import { FIRST_SCREEN_TIMEOUT_MS } from './support';
+
+/** Brussels date `offset` days from today. */
+const brusselsDate = (offset: number): string =>
+  addDays(
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(new Date()),
+    offset,
+  );
+/** Whether the demo plans that day: a weekday that is no Belgian public holiday. */
+const workday = (offset: number): boolean => isWorkday(brusselsDate(offset));
 
 /**
  * Every person and promise the demo guide (docs/demo-guide.md) names, checked in the Dutch
@@ -19,16 +28,6 @@ async function signInAs(page: Page, name: string): Promise<void> {
 
 function card(page: Page, text: string): ReturnType<Page['getByRole']> {
   return page.getByRole('listitem').filter({ hasText: text });
-}
-
-/** The Brussels weekday of today (0) or tomorrow (1), Monday is 1. The demo plans only on a workday. */
-function planDay(offset: 0 | 1): { weekday: number; workday: boolean } {
-  const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
-    new Date(Date.now() + offset * 86_400_000),
-  );
-  const weekday = new Date(`${date}T00:00:00Z`).getUTCDay() || 7;
-  const holiday = belgianPublicHolidays(Number(date.slice(0, 4))).some((h) => h.date === date);
-  return { weekday, workday: weekday <= 5 && !holiday };
 }
 
 test('the sign-in page offers everyone the guide names', async ({ page }) => {
@@ -519,7 +518,7 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
     'zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat',
   );
   // The plan has working days only; check the next one of today and tomorrow.
-  const day = planDay(1).workday ? 1 : planDay(0).workday ? 0 : null;
+  const day = workday(1) ? 1 : workday(0) ? 0 : null;
   test.skip(day === null, 'Neither today nor tomorrow is a working day.');
   if (day === 0) await section.getByRole('button', { name: 'Vandaag' }).click();
   // Appartementen Mechelen has no declaration of works: a gap, with the site page to record it.
@@ -535,7 +534,7 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
   await expect(replacement).toHaveCount(1);
   await expect(replacement).toContainText('van Wout De Smet op Werf Breda');
   // From Tuesday to Thursday the posted roofer, with no Limosa recorded, is a question.
-  const checked = planDay(day ?? 0).weekday;
+  const checked = isoWeekday(brusselsDate(day ?? 0));
   if (checked >= 2 && checked <= 4) {
     const roofer = section.getByRole('listitem').filter({ hasText: 'gedetacheerd naar België' });
     await expect(roofer).toContainText('Niet beslist');
@@ -571,7 +570,7 @@ test('Kevin Vermeulen reads which planned workers belong to another company (BC2
 test('Tom Wouters checks his own sites from the Overview count (BC11, amendment)', async ({
   page,
 }) => {
-  const day = planDay(1).workday ? 1 : planDay(0).workday ? 0 : null;
+  const day = workday(1) ? 1 : workday(0) ? 0 : null;
   test.skip(day === null, 'Neither today nor tomorrow is a working day.');
   await signInAs(page, 'Tom Wouters');
   const count = page.getByRole('status').filter({ hasText: 'Nog niet klaar om te starten:' });

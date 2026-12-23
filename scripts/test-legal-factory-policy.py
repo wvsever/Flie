@@ -10,9 +10,10 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from legalfactory import policy, protocol, queue, record, results  # noqa: E402
+from legalfactory import policy, protocol, queue, record, results, start_dates  # noqa: E402
 
 PID = "lk-11111111-1111-4111-8111-111111111111"
+OTHER = "lk-22222222-2222-4222-8222-222222222222"
 DEP = "lk-33333333-3333-4333-8333-333333333333"
 D1, D2, DEP1, DEP2 = "a" * 64, "b" * 64, "c" * 64, "d" * 64
 PASSAGE = "p-" + "e" * 24
@@ -634,6 +635,82 @@ class FutureTimes(unittest.TestCase):
         self.assertTrue(results._future(r, now))
         r["completedAt"] = "2026-12-10T12:05:00Z"
         self.assertFalse(results._future(r, now))
+
+
+def full_gate(digest=D1, **kw):
+    return [make("Opus", "run-opus-1", blind=True, digest=digest, **kw),
+            make("Opus", "run-opus-2", blind=True, digest=digest, **kw)]
+
+
+class StartDates(unittest.TestCase):
+    """ADR 0058, start-date amendment: a sourced start date added to a fully reviewed text needs one separate review."""
+
+    def edit(self, session="run-dates-1", findings=()):
+        return legacy("Opus", session, phase="IMPROVEMENT", disposition="CORRECT", output=D2, findings=findings,
+                      at="2026-12-10T12:00:00Z")
+
+    def at(self, rs, priority="P0", **kw):
+        kw.setdefault("undated", {PID: D1})
+        return protocol.evaluate(PID, D2, priority, rs, graph_ok=kw.pop("graph_ok", True), evidence_ok=True, **kw)
+
+    def check(self, session="run-check-1", family="Opus", **kw):
+        return make(family, session, phase="FINAL_REVIEW", digest=D2, at="2026-12-10T13:00:00Z", **kw)
+
+    def test_one_separate_opus_check_is_enough(self):
+        out = self.at([*full_gate(), self.edit(), self.check()])
+        self.assertTrue(out["ready"], out["reasons"])
+        self.assertEqual(out["gatePolicy"], "2.1.0")
+        self.assertIn("start date added after the full review and checked by one separate session", out["warnings"])
+
+    def test_without_the_check_or_the_unchanged_text_it_is_not_ready(self):
+        self.assertFalse(self.at([*full_gate(), self.edit()])["ready"])
+        self.assertFalse(self.at([*full_gate(), self.edit(), self.check()], undated={})["ready"])
+        self.assertFalse(self.at([*full_gate(), self.edit(), self.check()], undated={PID: "f" * 64})["ready"])
+
+    def test_the_earlier_text_must_have_met_its_full_gate(self):
+        self.assertFalse(self.at([full_gate()[0], self.edit(), self.check()])["ready"])
+        objection = make("Opus", "run-opus-3", disposition="CORRECT", findings=[finding()], at="2026-12-10T11:30:00Z")
+        self.assertFalse(self.at([*full_gate(), objection, self.edit(), self.check()])["ready"])
+
+    def test_writer_earlier_reviewer_and_other_families_do_not_count(self):
+        for kw in ({"session": "run-dates-1"}, {"session": "run-opus-1"}, {"family": "Sonnet"}):
+            with self.subTest(kw):
+                self.assertFalse(self.at([*full_gate(), self.edit(), self.check(**kw)])["ready"])
+
+    def test_objections_on_the_dated_revision_still_block(self):
+        wrong = self.check("run-check-2", disposition="CORRECT", findings=[finding(code="TIME")])
+        self.assertFalse(self.at([*full_gate(), self.edit(), self.check(), wrong])["ready"])
+        self.assertFalse(self.at([*full_gate(), self.edit(findings=[finding()]), self.check()])["ready"])
+        self.assertFalse(self.at([*full_gate(), self.edit(), self.check()], graph_ok=False)["ready"])
+
+    def test_a_dependency_that_only_gained_a_start_date_stays_bound(self):
+        edges = [{"type": "DEPENDS_ON", "target": OTHER}]
+        rs = full_gate(deps={OTHER: D1})
+        ready = lambda undated: protocol.evaluate(PID, D1, "P0", rs, graph_ok=True, evidence_ok=True,  # noqa: E731
+                                                  relationships=edges, digests={OTHER: D2}, undated=undated)["ready"]
+        self.assertTrue(ready({OTHER: D1}))
+        self.assertFalse(ready({}))
+        self.assertFalse(ready({OTHER: "f" * 64}))
+
+    def test_only_a_sourced_start_date_is_recognized(self):
+        claim = lambda *ids: {"text": "synthetic", "evidenceIds": list(ids)}  # noqa: E731
+        reviewed = {"id": PID, "title": "synthetic", "action": claim("e1"),
+                    "evidence": [{"id": "e1", "quote": "a"}]}
+        start = {"status": "KNOWN", "value": "2026-01-01", "evidenceIds": ["e1", "e2"]}
+        dated = dict(reviewed, evidence=[*reviewed["evidence"], {"id": "e2", "quote": "b"}],
+                     legalValidity={"applicationFrom": start, "applicationUntil": {"status": "OPEN_ENDED"},
+                                    "verifiedOn": "2026-12-23"})
+        self.assertEqual(start_dates.without_start_date(dated), reviewed)
+        self.assertNotEqual(start_dates.without_start_date(dict(dated, title="changed")), reviewed)
+        extra = dict(dated, evidence=[*dated["evidence"], {"id": "e3", "quote": "not cited by the date"}])
+        self.assertNotEqual(start_dates.without_start_date(extra), reviewed)
+        self.assertIsNone(start_dates.without_start_date(reviewed))
+        for change in ({"applicationUntil": dict(start)}, {"repeal": dict(start)}, {"transitional": [claim("e1")]},
+                       {"intervals": []}, {"applicationFrom": {"status": "UNKNOWN"}}):
+            with self.subTest(change):
+                validity = {**dated["legalValidity"], **change}
+                self.assertIsNone(start_dates.without_start_date(dict(dated, legalValidity=validity)))
+
 
 if __name__ == "__main__":
     unittest.main()

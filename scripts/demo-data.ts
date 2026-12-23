@@ -47,6 +47,7 @@ import {
 import { sitePhoto, type PhotoScene } from './demo-photos.ts';
 import { freshLocalDatabase } from './local-d1.ts';
 import { checkPort } from './ports.ts';
+import { addDays, isoWeekday, isWorkday } from './demo-calendar.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
@@ -137,50 +138,9 @@ function instant(date: string, minutes: number): string {
   return new Date(guess - offsetMs(first)).toISOString();
 }
 
-function addDays(date: string, days: number): string {
-  const [y, m, d] = date.split('-').map(Number) as [number, number, number];
-  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
-}
-
-/** 1 for Monday to 7 for Sunday. */
-function isoWeekday(date: string): number {
-  const [y, m, d] = date.split('-').map(Number) as [number, number, number];
-  return ((new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7) + 1;
-}
-
 const mondayOf = (date: string): string => addDays(date, 1 - isoWeekday(date));
 const hhmm = (minutes: number): string =>
   `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
-
-/** Belgian public holidays: fixed dates and the Easter-based ones. */
-function holidays(year: number): Set<string> {
-  // Anonymous Gregorian algorithm for Easter Sunday.
-  const a = year % 19;
-  const b = Math.floor(year / 100);
-  const c = year % 100;
-  const d = Math.floor(b / 4);
-  const e = b % 4;
-  const f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3);
-  const h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4);
-  const k = c % 4;
-  const l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1;
-  const easter = `${String(year)}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-  return new Set([
-    ...['01-01', '05-01', '07-21', '08-15', '11-01', '11-11', '12-25'].map(
-      (md) => `${String(year)}-${md}`,
-    ),
-    addDays(easter, 1),
-    addDays(easter, 39),
-    addDays(easter, 50),
-  ]);
-}
-const isWorkday = (date: string): boolean =>
-  isoWeekday(date) <= 5 && !holidays(Number(date.slice(0, 4))).has(date);
 
 // Every date below counts from one Brussels day, and the server refuses a trip more than seven days
 // old. A build that starts just before midnight would end on the next day, so it waits for that day.
