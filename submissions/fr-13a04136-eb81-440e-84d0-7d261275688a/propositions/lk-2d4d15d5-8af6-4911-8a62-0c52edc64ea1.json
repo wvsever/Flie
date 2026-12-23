@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1",
+  "kind": "prohibition",
+  "title": "Energiebesluit art. 6.4.1/6, § 7 (version 1 July 2025 to 31 December 2026, kept by art. 66 of the decree of 29 May 2026 for art. 6.4.1/5/2, §§ 1, 2 and 4 applications made before 1 January 2027): invoices counted for a premium or housing allowance applied for before 1 July 2025 do not count for a similar premium",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-8b96a4e8fc53106f21a3956f",
+      "versionId": "1527401",
+      "versionStart": "2025-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "Facturen, of gedeelten van facturen, die in aanmerking genomen zijn om een premie als vermeld in deze onderafdeling, of een tegemoetkoming als vermeld in boek 5, deel 5, titel 3, hoofdstuk 1, van het Besluit Vlaamse Codex Wonen van 2021, zoals van kracht vóór 1 juli 2025, te berekenen, en waarbij de aanvraag vóór 1 juli 2025 is ingediend, komen niet in aanmerking voor een gelijkaardige premie volgens deze onderafdeling."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-1ba85ef08a11d2f6708239f4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 66. Artikel 6.4.1/5/2 en artikel 6.4.1/6 van het Energiebesluit van 19 november 2010, zoals van kracht op 31 december 2026, blijven van toepassing op de aanvragen op grond van artikel 6.4.1/5/2, § 1, § 2 en § 4 die zijn aangevraagd vóór 1 januari 2027."
+    }
+  ],
+  "actor": {
+    "text": "Applicant for a premium under the subsection of the Energiebesluit that contains art. 6.4.1/6.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Invoices, or parts of invoices, that were taken into account to calculate a premium under this subsection, or an allowance (tegemoetkoming) under book 5, part 5, title 3, chapter 1, of the Besluit Vlaamse Codex Wonen van 2021 as in force before 1 July 2025, where that application was submitted before 1 July 2025, are not eligible for a similar premium under this subsection.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The earlier premium or allowance application was submitted before 1 July 2025 (strictly before that date), and the invoices or invoice parts were taken into account to calculate it.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Version in force from 1 July 2025 to 31 December 2026. Art. 66 of the Flemish government decree of 29 May 2026 keeps art. 6.4.1/5/2 and art. 6.4.1/6 as in force on 31 December 2026 applicable to applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027; other applications from 1 January 2027 fall under the successor version (held in lk-ffd6353d-e799-4525-a826-e03746455450), whose § 7 has the same wording.",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived article 6.4.1/6., publisher version 1527401, recorded start 2025-07-01T00:00:00, recorded end 2026-12-31T00:00:00; these are metadata, not verified legal applicability.",
+    "Only the narrow cited claim is proposed; surrounding exceptions, related enactments, later amendments and current applicability must be independently checked. No executable rule or entitlement.",
+    "The quoted version is replaced by a later version; see successor lk-ffd6353d-e799-4525-a826-e03746455450. Re-check of 9 December 2026: docs/legal-knowledge/research-results/version-recheck-2026-12-09.md.",
+    "Art. 66 of the decree of 29 May 2026 keeps this version of art. 6.4.1/6 (with art. 6.4.1/5/2) applicable to applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027; for other applications the successor applies from that date.",
+    "LR5 improvement 2026-12-16: bound the art. 66 transitional rule of the decree of 29 May 2026 as primary evidence (e2), stated the before-1-July-2025 condition and the version period as structured fields, and named the subsection and the Codex Wonen allowance in the action. No relationship to the successor record is added: the graph has no version-succession edge, and SUPERSEDES would wrongly mark this version as no longer applicable while art. 66 keeps it for the listed applications.",
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-energy-climate-amending-decree-2026-05-29 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+  ],
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "REJECT_RECOMMENDED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
+}
