@@ -269,9 +269,9 @@ async function abroadDays(
   const fromIso = startOfLocalDay(from, zone);
   const toIso = startOfLocalDay(addDays(date, 1), zone);
   const [shifts, starts, adjustments, weeks] = await Promise.all([
-    deps.planning.shiftsBetween(from, '9999-12-31'),
+    deps.planning.shiftsAtSites([...countryOf.keys()], from),
     deps.time.startsBetweenFor(workerIds, fromIso, toIso),
-    Promise.all(workerIds.map((id) => deps.time.adjustmentsBetween(id, fromIso, toIso))),
+    deps.time.adjustmentsBetweenForAll(fromIso, toIso),
     deps.timesheets.approvedWeeks(workerIds, weekStart(from), weekStart(date)),
   ]);
   const seen = new Set<string>();
@@ -289,9 +289,10 @@ async function abroadDays(
       add({ workerId: shift.workerId, country, date: shift.date, source: 'planned' });
   }
   // Only starts count: a session belongs to the day and site it started at, as in the review.
-  const effective = effectiveEvents(starts, adjustments.flat()).filter(
-    (event) => event.type === 'start',
-  );
+  const effective = effectiveEvents(
+    starts,
+    adjustments.filter((adjustment) => wanted.has(adjustment.workerId)),
+  ).filter((event) => event.type === 'start');
   const links = new Map(
     (
       await deps.time.siteLinksFor(
