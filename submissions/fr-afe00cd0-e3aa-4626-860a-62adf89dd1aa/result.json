@@ -1,0 +1,480 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-180ab14eb4d4afff6e032512",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b26-im1"
+  },
+  "baseCommit": "3e1cdcc14b2ea566a6dc81f6a6a054b3481ae2dd",
+  "startedAt": "2026-12-23T11:54:17Z",
+  "completedAt": "2026-12-23T12:04:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    }
+  ],
+  "assigned": [
+    "lk-0e4aff7a-9f73-4a2a-8434-f68303260fe0",
+    "lk-258bfc23-7e84-48b6-bffa-7a165907375f",
+    "lk-3f80ff43-01cc-4550-81da-d9eb111bc910",
+    "lk-4314e1fc-2020-46c9-9843-733b425552a1",
+    "lk-6d8938bc-ef31-4dbf-8414-93e773ec8bbb",
+    "lk-7cd7f37c-b53a-405b-9c08-0466ceaf97e1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e4aff7a-9f73-4a2a-8434-f68303260fe0",
+      "inputSha256": "63a00e80e75e816ab6666ea68f6b78603fb3c0389e025f37922b123927a1c3ce",
+      "outputSha256": "aef916440de96a1cdad4ce769443bcf09506190a58cc3090735bd948930142ba",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Amended Article 4(1) requires the literacy measures to account for technical knowledge, experience, education and training, the use context and persons or groups on whom the systems will be used. The existing evidence quotation stops before those criteria and the conditions array is empty. The no-guaranteed-level exception is correct; it does not remove these criteria.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Bind exact archived Article 4(1) wording for the required factors; do not limit the duty to high-risk systems. Record the amended wording's effective date of 27 July 2026 separately from the original Chapter I application date of 2 February 2025.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: Article 4(1) lists the factors after the quoted part. They are now a condition with their exact quotation, the actor says the duty is not limited to high-risk systems, and the application date of Chapter I (2 February 2025) is bound. The archive marks Article 4 as replaced by Regulation (EU) 2026/1744 in the consolidation dated 27 July 2026 but does not contain the provision fixing the effective day of the new wording, so that date is a stated limitation, not a timing claim.",
+          "resolutionEvidence": [
+            "e3",
+            "e1",
+            "e4",
+            "p-4cc2465851bc3481408dccbf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f7362368c322e877dbee96a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cc2465851bc3481408dccbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689, its corrigenda and Regulation (EU) 2026/1744, and any change after 27 July 2026: not in the archive."
+      ]
+    },
+    {
+      "propositionId": "lk-258bfc23-7e84-48b6-bffa-7a165907375f",
+      "inputSha256": "c80515adb3cda521b26bf87871aafe2c133b35bdd5706d8e25553648eb2200c4",
+      "outputSha256": "92eddf039eaf56c9a3445eee3d47855d140eba8fd366daadea5f22f59ca68864",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The Article 50(5) timing and accessibility rule is accurate as a dependent rule. Each underlying paragraph 1–4 has distinct actors, triggers and exceptions. Article 50(6) preserves concurrent obligations; Article 111(4) is a specific transition for legacy synthetic-content systems under paragraph 2, not a general postponement of disclosure.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Link or explicitly bound the applicable paragraph 1–4 triggers and exceptions; distinguish paragraph 2 legacy transition from the general 2 August 2026 application date. No standalone blanket disclosure rule.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The triggers, actors and exceptions of Article 50(1) to (4), the concurrency rule of Article 50(6), the general application date and the Article 111(4) transition, which concerns only paragraph 2, are bound with exact quotations. The record states that it creates no general disclosure duty.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e14",
+            "e15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aec36169b0562a76aa9daf1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cc2465851bc3481408dccbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689, its corrigenda and Regulation (EU) 2026/1744, and any change after 27 July 2026: not in the archive."
+      ]
+    },
+    {
+      "propositionId": "lk-3f80ff43-01cc-4550-81da-d9eb111bc910",
+      "inputSha256": "d0690db6f97f242cfeca89939e5ec836444e087d776b37035ef3e925c2d5597d",
+      "outputSha256": "702b07c98ca93aaf5ac489081ad3499af9aa72b619a55b2d28586b68576d4437",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 5(1)(f) prohibits the specified workplace/education emotion inference; Article 3(39) defines emotion-recognition systems by reference to biometric data. Recital 18 distinguishes physical states such as fatigue and mere observable expressions not used to infer emotion. The empty conditions and broad action can overgeneralise to all sentiment analysis or safety monitoring.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Bind the relevant Article 3(39) definition and distinguish physical-state detection; preserve the narrow medical/safety exception and verify the precise interpretation against Commission guidance. Do not equate every monitoring or sentiment tool with prohibited emotion inference.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Article 3(39) is bound and the record no longer suggests that all monitoring or text analysis is prohibited; the application date is added. Article 5(1)(f) does not use the defined term or mention biometric data, and Recital 18 and the Commission guidelines are not in the archive, so the limit to biometric inference and the distinction with physical states are kept as an explicit open interpretation instead of being asserted.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cfbacdaedf6038df26a7167",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7703580785ce574fb8a401e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cc2465851bc3481408dccbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-986d5b3c00a1ccb5f2c614c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7119ee159d6899108fd36773",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-840af3984a72d219cbbf746b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689, its corrigenda and Regulation (EU) 2026/1744, and any change after 27 July 2026: not in the archive.",
+        "Recitals of Regulation (EU) 2024/1689 (among them Recital 18) and Commission guidelines on prohibited AI practices: not in the archive."
+      ]
+    },
+    {
+      "propositionId": "lk-4314e1fc-2020-46c9-9843-733b425552a1",
+      "inputSha256": "c9e50c31f4bb0a9c393c24f6712cb94205ee85883958281286b3ace5bf156b9a",
+      "outputSha256": "b7d636f72e0a553a0181c296aaaf52d47928b98911ebd61e7e7c119b262ab3da",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 3(3) covers development or commissioning of AI systems OR general-purpose AI models, with market placement of the system/model or putting the AI system into service under one's own name/brand, whether paid or free. The current actor and action abbreviate the definition to systems and can obscure the GPAI model-provider role.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "State both statutory branches accurately; preserve the distinct deployer definition and its personal non-professional exception. Treat Article 25 high-risk operator role changes as a separate conditional rule; do not imply roles are mutually exclusive.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed against Article 3(3) and (4). Title and action now state both branches (AI system or general-purpose AI model; placing on the market, or putting the AI system into service), own name or brand, for payment or free. The deployer definition and its exception are kept. Article 25(1) is bound only as a separate rule showing that roles can change, and no exclusivity is implied.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b900341a13885d6cf72fabab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cc2465851bc3481408dccbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689, its corrigenda and Regulation (EU) 2026/1744, and any change after 27 July 2026: not in the archive."
+      ]
+    },
+    {
+      "propositionId": "lk-6d8938bc-ef31-4dbf-8414-93e773ec8bbb",
+      "inputSha256": "e19f16a056453565ff16a68adea0697cfe982b6c944e12cce6b90a29bf75fab7",
+      "outputSha256": "1a0609162abc4d42f93d659d484ebb32a181a421f375945b156fa2fbef021a1b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 26(2) is in Chapter III Section 3. Amended Article 113(c) differentiates 2 December 2027 for Article 6(2)/Annex III systems from 2 August 2028 for Article 6(1)/Annex I systems. Article 2(2) limits applicability for Annex I Section B products and Article 111(2) governs legacy systems and significant design changes. The duty is correctly quoted but timing is empty and the generic verification note does not bind these temporal conditions.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Bind applicable classification, Article 2 scope and Article 111/113 temporal conditions or link exact dependency records. Do not present this as an immediate duty for every AI system.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Read Articles 2(2), 6, 111(2) and 113(c) in the archive. The high-risk classification is a condition, the exclusion of Annex I Section B systems an exception, and both application dates (2 December 2027 and 2 August 2028) and the rule for earlier systems are timing claims with exact quotations.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba4b2e26fc3a9074923d25ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cc2465851bc3481408dccbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b50d2def93e06e82b41964b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc334c939a8da3f0c3457429",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689, its corrigenda and Regulation (EU) 2026/1744, and any change after 27 July 2026: not in the archive."
+      ]
+    },
+    {
+      "propositionId": "lk-7cd7f37c-b53a-405b-9c08-0466ceaf97e1",
+      "inputSha256": "68344c8ecbd86ae1a60d653a97ed1ae95ad0ff18865c046cba1cedb3543cfbc6",
+      "outputSha256": "44cba9371d82ba174c0a0e1385238634df6cec2f152b3261d34cb67c9aabbfb6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The before-use timing in Article 26(7) is correct, but it does not identify when the legal obligation becomes applicable. Article 113(c) and Article 111(2), with Article 2(2), require the classification-specific commencement and legacy-system treatment described for Article 26(2).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Bind high-risk classification, scope and commencement/transition dependencies separately from the event-relative deadline.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Read Articles 2(2), 6, 111(2) and 113(c) in the archive. The moment of the notice (before use) is kept as its own timing claim; the application dates, the rule for earlier systems, the high-risk condition and the Annex I Section B exclusion are bound separately.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The existing record correctly preserves applicable Union and national worker-information procedures without identifying the Belgian procedures. Article 2(11) preserves more favourable protections. The record cannot establish a concrete Belgian information or consultation procedure on its own.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Identify and verify applicable Belgian worker-information instruments and collective agreements before operational use; do not invent a consultation duty or specific notice period.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Article 2(11) is bound. No Belgian worker-information instrument is part of the evidence, so the record states that the Belgian procedures are not identified and that no notice period or consultation duty is asserted.",
+          "resolutionEvidence": [
+            "e2",
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba4b2e26fc3a9074923d25ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cc2465851bc3481408dccbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b50d2def93e06e82b41964b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc334c939a8da3f0c3457429",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689, its corrigenda and Regulation (EU) 2026/1744, and any change after 27 July 2026: not in the archive.",
+        "Belgian legislation and collective agreements on informing workers and their representatives: not identified in this package."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-eff4f847-a055-4c1d-8c6f-9671f43ca670",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-eff4f847-a055-4c1d-8c6f-9671f43ca670",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ]
+}
