@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-73e34d71-6467-4964-b8d5-974e011b6fe8",
+  "sessionId": "claude-20261223-b28-rv2",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 752,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-f1c3341fdc5b866b090d12b5",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b28-rv2"
+      },
+      "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+      "startedAt": "2026-12-23T10:49:30Z",
+      "completedAt": "2026-12-23T11:00:28Z",
+      "assigned": [
+        "lk-ef496290-482c-45ee-a93f-370c657108b8",
+        "lk-ff0826a1-c398-4426-8f6e-4047a42c6754"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-ef496290-482c-45ee-a93f-370c657108b8",
+          "inputSha256": "453bdab4c4eeba2096a99988cb65011ea08c927150bbc9036a6e9ec2913bd752",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/exceptions/1/text",
+              "explanation": "Article 26(4) closes with a further duty that the record does not mention: the economic operator performing the paragraph 3 activities exercises due care regarding the obligations of the Regulation. The record states the notification and preservation duties only. The manufacturer-role claim itself is unaffected.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e14",
+                "e15"
+              ],
+              "proposedCorrection": "Optionally add the due-care sentence of Article 26(4), or refer to the separate Article 26(3-4) record.",
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/timing/0/text",
+              "explanation": "Until a product family is activated under Article 95(9), Articles 94 and 95(8) keep specified provisions of Regulation 305/2011 alive for products under listed legacy standards and assessment documents. The record does not say so; a reader should not infer that no importer or distributor rules apply before activation.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e17"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d1512e4a32292b17e4d355bd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ea0fe084b3a4294199c4de02",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-03b40845f39c9fa6a288216c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7722e71ec22463df2ae39136",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5067b230d2c4acb54322596e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3eda4c6eea7433151e5a475c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "content of the Article 22 consequence"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes were not excluded.",
+            "Product-family implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is held in the archive, so no product-specific start date could be read."
+          ],
+          "notes": "All five paragraph 1 triggers, the three paragraph 2 cases, the paragraph 3 exceptions, Article 20(1) and Article 95(9) were compared with the archived text; alternatives are correctly OR. Definitions in Article 3 points 4, 5, 9, 20, 25, 34 and 35 and recitals on used products and repackaging were read. Non-trigger scenario: a wholesaler that only adds a translation of the manufacturer instructions is not treated as manufacturer (but must notify). The prior MAJOR findings (missing alternatives, exceptions, scope and activation) were read after this assessment and are resolved in the text.",
+          "attestation": {
+            "propositionSha256": "453bdab4c4eeba2096a99988cb65011ea08c927150bbc9036a6e9ec2913bd752",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-ff0826a1-c398-4426-8f6e-4047a42c6754",
+          "inputSha256": "ad806e2a676b6cc711888073f6503ea8feee641867fe3e079a76cc3b3d986d97",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/1/text",
+              "explanation": "Article 25(2)(d) refers to the whole of Article 22(5), which also requires the marking \"Alleen voor professioneel gebruik\" where use needs expertise, and pre-contract display. The condition names only the identification elements (\"includes\"), so an implementer could overlook the professional-use marking. The limitation does tell the reader to consult the complete paragraph.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e6"
+              ],
+              "proposedCorrection": "Mention the professional-use marking and pre-contract display of Article 22(5), second and third subparagraphs, as further parts of the cross-check.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3eda4c6eea7433151e5a475c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fc15bd1e9519519555fa95ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7b6fac3248b1310607b1d59e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-03b40845f39c9fa6a288216c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d1512e4a32292b17e4d355bd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1124c7816862a4b1c03d93b1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7722e71ec22463df2ae39136",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5067b230d2c4acb54322596e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3354b6acd775a90c590c84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes were not excluded.",
+            "Product-family implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is held in the archive, so no product-specific start date could be read."
+          ],
+          "notes": "All four Article 25(2) checks, the \"where required\" qualifiers, the end-user language rule, Article 24(9), Article 20(1), Article 22(7) and Article 95(9) match the archived text. Distributor definition in Article 3(35) read. Negative scenario: a contractor that buys a product and installs it without supplying it on the market in its own commercial activity is not shown to be a distributor by this record. The prior MAJOR findings (missing checks (c-d), passport and label timing, scope and activation) were read after this assessment and are resolved in the text.",
+          "attestation": {
+            "propositionSha256": "ad806e2a676b6cc711888073f6503ea8feee641867fe3e079a76cc3b3d986d97",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.4
+        }
+      ]
+    }
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "createdAt": "2026-12-23T11:00:29Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
