@@ -1,0 +1,840 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T16:27:43Z",
+  "executorCommit": "cc1c190ba67b4a823fef7584514161e626dc92d1",
+  "requestCommit": "842c4e39e93e17823e945d5680f79aeecb95d704",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1311994504,
+   "processPeakRssBytes": 703651840,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1311994254,
+   "waitedChildCpuNanoseconds": 1479255000,
+   "waitedChildPeakRssBytes": 703651840
+  },
+  "runAttempt": "1",
+  "runId": "51381540039",
+  "startedAt": "2026-12-23T16:27:40Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-7c557a31-298b-4e6f-b054-7f968e758098",
+ "requestSha256": "b4ffa7751cf684fd6e26638310ca130d084aad6147286acfe6a82db14a174e25",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "8a8c59d7f7645800086029ce3de6d5c8fa0a06182b0f0a9f67b6e46440c3a8ce",
+   "digestVersion": "2",
+   "executorCommit": "cc1c190ba67b4a823fef7584514161e626dc92d1",
+   "mainCommit": "cc1c190ba67b4a823fef7584514161e626dc92d1",
+   "propositionDigests": {
+    "lk-143ee126-0ebe-4fee-be4e-fb5d441a925a": "0ce88d513f04150b9d2662ff79c94c240bcb6c9cac75be3926e54329d0ee6163",
+    "lk-5da094e0-2631-4c6a-a604-e6c6d9ce49a6": "040b9379d372c1a908cebff2cbc1f95bcf3390b9bbf6d19e6bbdf8e582512864",
+    "lk-62523dff-c094-422a-990b-87fedbb0a4a9": "20b6786280320bd9b57945638844cb4bfa2e94ccc34756ec02bd7620ca6065ef",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000006": "26ac7eb156e299d86aff2ea6906d50f323c46f70f154bed266d1b44f47fc6136",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000008": "1d95d5b000bdd6100c8b807d49e09fa42c3fa84a45bf30145d01ac1937a61c6b",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000013": "e14810d29d3eb61bf7dbdc7f8df5583f56df0dda32eeec0f7f3ffcc1bcdb4dcc",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000018": "4b5f4fde54b747cf54cbc7d1d1129ac142d82fd56a441e5ba0730bd608999715",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000024": "7e99addb0d265ea446b682e72c176498f61c1716eeb9f3eef77ec72e2104f271",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000027": "26fcc8c7075bd33a15efd221e38114f7388da030c93a448097fef1d0dd17fc4c",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000029": "337761138d538d33fdb34b3a21a813cd6963895e24286d23b9e69b6e64cb4f0b",
+    "lk-7b85511b-10bc-4b7f-9ea1-a7ff79d88b27": "cb0af43ce3e920b1b687ef9de623c27f00d69485bcbf62c8607ec59552aa3d2a",
+    "lk-95f954f3-206f-4115-b0aa-0eaccac81446": "997d466aacad9d051cafff8bdfa33a871c31f2cd366300a459a535d7958c3b95"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "8d5fb172014a87e073452f1c5869aa4088fbdcb1eb426622a28edb0673a6a9c2",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "78f23d29849f46626ee04ae22806bca65e53564d0093c7b62ba66574911f7e28",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 78f23d29849f; this record has 26ac7eb156e2",
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000006",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "26ac7eb156e299d86aff2ea6906d50f323c46f70f154bed266d1b44f47fc6136",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6cea57926a7940808d1a7a9e",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d520f30170dc33374bf3e302",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d520f30170dc33374bf3e302",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d520f30170dc33374bf3e302",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000006",
+    "valid": true
+   },
+   {
+    "currentDigest": "f538fdf8af78b0f44ac92aa34f64dfa14bcca33e9565f424518b65fa2ecb99fe",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f538fdf8af78; this record has 1d95d5b000bd",
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000008",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1d95d5b000bdd6100c8b807d49e09fa42c3fa84a45bf30145d01ac1937a61c6b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-77075f83365a9dd160d3df4f",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000008",
+    "valid": true
+   },
+   {
+    "currentDigest": "f5d4cf743239dbd1e00426ff24781c09774c2f3f3d951f1d05c1498007487b83",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f5d4cf743239; this record has e14810d29d3e",
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000013",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e14810d29d3eb61bf7dbdc7f8df5583f56df0dda32eeec0f7f3ffcc1bcdb4dcc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d43856e082c146aca1a7faaa",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6a5e88047de7e6da52a8fab3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f7cb615b726d8647631b3f87",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-0c71ec5b2a656915ff0be4b1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0c71ec5b2a656915ff0be4b1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d520f30170dc33374bf3e302",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000013",
+    "valid": true
+   },
+   {
+    "currentDigest": "c4371b15ec2345f114728e9fa3e00ab0fa3de5956ed5027aa5ac1481cc00e56d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c4371b15ec23; this record has 4b5f4fde54b7",
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000018",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4b5f4fde54b747cf54cbc7d1d1129ac142d82fd56a441e5ba0730bd608999715",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-330a43472ee619578e11ded9",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d520f30170dc33374bf3e302",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000018",
+    "valid": true
+   },
+   {
+    "currentDigest": "5e7c8a38df84fadeb9a1813b763bafa0314ab6f410659f9df7e7152600570ad5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5e7c8a38df84; this record has 7e99addb0d26",
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000024",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7e99addb0d265ea446b682e72c176498f61c1716eeb9f3eef77ec72e2104f271",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-263771f7a993e4b22c7c20a6",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d520f30170dc33374bf3e302",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000024",
+    "valid": true
+   },
+   {
+    "currentDigest": "ac24514cc86d3d4fdbc2d7c3950ea8e74789d132f3953ce950100a0c80e9e5c0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ac24514cc86d; this record has 26fcc8c7075b",
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000027",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "26fcc8c7075bd33a15efd221e38114f7388da030c93a448097fef1d0dd17fc4c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-989f0445580c5d2358f7be1b",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d520f30170dc33374bf3e302",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-930f6f0e953276d4233783d4",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d520f30170dc33374bf3e302",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-20a09a9fee64c7c5c3456f6c",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000027",
+    "valid": true
+   },
+   {
+    "currentDigest": "efcf8b901a3431673d9d359291e42e5c954204557542f9883adeb927e5f37437",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest efcf8b901a34; this record has 337761138d53",
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000029",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "337761138d538d33fdb34b3a21a813cd6963895e24286d23b9e69b6e64cb4f0b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-989f0445580c5d2358f7be1b",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d520f30170dc33374bf3e302",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-20a09a9fee64c7c5c3456f6c",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d520f30170dc33374bf3e302",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000029",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "040b9379d372c1a908cebff2cbc1f95bcf3390b9bbf6d19e6bbdf8e582512864",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-20a09a9fee64c7c5c3456f6c",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5da094e0-2631-4c6a-a604-e6c6d9ce49a6",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "20b6786280320bd9b57945638844cb4bfa2e94ccc34756ec02bd7620ca6065ef",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-20a09a9fee64c7c5c3456f6c",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-62523dff-c094-422a-990b-87fedbb0a4a9",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "997d466aacad9d051cafff8bdfa33a871c31f2cd366300a459a535d7958c3b95",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-20a09a9fee64c7c5c3456f6c",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-95f954f3-206f-4115-b0aa-0eaccac81446",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "0ce88d513f04150b9d2662ff79c94c240bcb6c9cac75be3926e54329d0ee6163",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-20a09a9fee64c7c5c3456f6c",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-448cc3f543ca53a8d02bfbe8",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-143ee126-0ebe-4fee-be4e-fb5d441a925a",
+    "valid": true
+   },
+   {
+    "currentDigest": "cde422f746f4de3122e4ccbe6e90af612025e26bf439ae22c007c9526538c84f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cde422f746f4; this record has cb0af43ce3e9",
+      "propositionId": "lk-7b85511b-10bc-4b7f-9ea1-a7ff79d88b27",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "cb0af43ce3e920b1b687ef9de623c27f00d69485bcbf62c8607ec59552aa3d2a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-20a09a9fee64c7c5c3456f6c",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-20a09a9fee64c7c5c3456f6c",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-20a09a9fee64c7c5c3456f6c",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-20a09a9fee64c7c5c3456f6c",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7b85511b-10bc-4b7f-9ea1-a7ff79d88b27",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 8
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 8,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 12,
+   "valid": 12
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-b28-im3",
+ "status": "OK"
+}
