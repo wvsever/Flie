@@ -2388,7 +2388,7 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **One tax-code list (API):** `backend/test/worker/tax-codes-api.test.ts`, 5 tests: one list for both pages; label and rate never change; supervisors and workers 403, signed out 401; codes the previous release wrote to one table are read; migration 0101 folds equal codes together and keeps the others. `backend/test/domain/tax-codes.test.ts` checks the input reader.
 - **Screens:** `frontend/src/app/pages/invoice.spec.ts` (empty quantity bills what is left, advice above the quote while the line is still sent, the stale refusal in words, another unit), `invoice-rules.spec.ts` and `tax-codes.spec.ts`. `tests/e2e/invoices.spec.ts` bills 25 and then 20 of 40 m² quoted on mobile and desktop Chromium, with Axe passing.
 - **Demo:** `npm run demo:snapshot` passed its self-checks, including "two accepted quotation lines on a draft invoice, one billed above its quote".
-- **Full check:** `CHECK_JOBS=1 npm run check` was still running when this was written; no result yet.
+- **Full check:** `CHECK_JOBS=1 npm run check` passed every step in one run (967 s): backend 554 unit, 1017 in workerd and 21 on Node.js; Angular 960; demo walk 27; browser tests 322; backup, bootstrap and Node.js host rehearsals, workload and smoke ok; first download 299.29 of 300 kB. Only this line changed afterwards. Not run on hosted CI yet.
 - **Not proven:** a rollback to the previous Worker on a deployed database; the contract migration that drops `quotation_tax_codes` is not written; no specialist has read the invoices.
 
 ## EV-08f9cfbe-01d9-49d9-9712-0bda7a444a51
