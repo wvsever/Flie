@@ -54,6 +54,9 @@ export type RouteId =
   | 'publicClaim.save'
   | 'publicClaim.remove'
   | 'project.recognitions.list'
+  | 'preventionDocuments.list'
+  | 'preventionDocuments.add'
+  | 'preventionDocument.remove'
   | 'companyRecognitions.list'
   | 'companyRecognitions.add'
   | 'companyRecognition.remove'
@@ -545,6 +548,11 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/company-recognitions',
     methods: { GET: 'companyRecognitions.list', POST: 'companyRecognitions.add' },
   },
+  {
+    path: '/prevention-documents',
+    methods: { GET: 'preventionDocuments.list', POST: 'preventionDocuments.add' },
+  },
+  { path: '/prevention-documents/:id', methods: { DELETE: 'preventionDocument.remove' } },
   { path: '/company-recognitions/:id', methods: { DELETE: 'companyRecognition.remove' } },
   {
     path: '/public-claims/:id',

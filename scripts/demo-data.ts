@@ -1490,6 +1490,28 @@ async function publicContract(): Promise<void> {
     above = await party({ role: 'subcontractor', parentId: above, name });
   const own = (body: Record<string, unknown>): Promise<unknown> =>
     api('admin', 'POST', '/company-recognitions', { id: randomUUID(), ...body });
+  // The company's prevention documents (BC37, ADR 0084): the yearly plan ends soon.
+  const year = Number(today.slice(0, 4));
+  for (const document of [
+    {
+      kind: 'global-plan',
+      reference: 'SYNTH-GPP',
+      startsOn: `${String(year - 2)}-01-01`,
+      endsOn: `${String(year + 2)}-12-31`,
+    },
+    {
+      kind: 'action-plan',
+      reference: 'SYNTH-JAP',
+      startsOn: addDays(today, -335),
+      endsOn: addDays(today, 30),
+    },
+    {
+      kind: 'external-service',
+      organisation: text.preventionService,
+      startsOn: `${String(year - 3)}-01-01`,
+    },
+  ])
+    await api('admin', 'POST', '/prevention-documents', { id: randomUUID(), ...document });
   await own({
     category: 'D8',
     recognitionClass: 2,

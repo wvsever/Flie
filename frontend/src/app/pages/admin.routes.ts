@@ -54,6 +54,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
   },
+  // References to the company's prevention documents (BC37, ADR 0084), linked from Settings.
+  {
+    path: 'settings/prevention',
+    loadComponent: () => import('./prevention-documents').then((m) => m.PreventionDocuments),
+  },
   // The company's contractor recognitions (BC31, ADR 0083), linked from Settings and from a
   // public works contract.
   {

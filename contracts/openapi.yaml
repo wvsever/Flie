@@ -1281,6 +1281,51 @@ paths:
                         validUntil: { type: [string, 'null'], format: date }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /prevention-documents:
+    get:
+      operationId: listPreventionDocuments
+      summary: References to the company's prevention documents (administrators, BC37, ADR 0084).
+      responses:
+        '200':
+          description: By kind, latest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [documents]
+                properties:
+                  documents:
+                    type: array
+                    items: { $ref: '#/components/schemas/PreventionDocument' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPreventionDocument
+      summary: Record a reference (administrators, BC37).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for
+        other content is 409 mutation-reused. A second document of a kind from the same day is 409
+        start-taken.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PreventionDocument' }
+      responses:
+        '200': { description: A replay of the same line. }
+        '201': { description: Added. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /prevention-documents/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removePreventionDocument
+      summary: Remove a reference (administrators, BC37).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /company-recognitions:
     get:
       operationId: listCompanyRecognitions
@@ -10921,6 +10966,22 @@ components:
       description: >-
         PC 124 agreement of 12 June 2014 on worker categories, arts. 4 to 9; foreman is the meestergast of art.
         13. Null states no category from this date.
+    PreventionDocument:
+      type: object
+      required: [id, kind, startsOn]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [global-plan, action-plan, external-service] }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        organisation:
+          type: [string, 'null']
+          maxLength: 80
+          description: The external service; required for that kind and refused for a plan.
+        startsOn: { type: string, format: date }
+        endsOn:
+          type: [string, 'null']
+          format: date
+          description: Required for a plan.
     CompanyRecognition:
       type: object
       required: [id, category, recognitionClass, provisional]

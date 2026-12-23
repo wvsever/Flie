@@ -199,6 +199,7 @@ export interface DemoText {
   readonly schoolBuilder: string;
   /** The town hall's authority and the companies below the roofer (BC25, BC31). */
   readonly town: string;
+  readonly preventionService: string;
   readonly gutters: string;
   readonly zinc: string;
   /** A qualification in the dossier and why one engagement is exempt (BC4, ADR 0031); invented. */
@@ -486,6 +487,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     schoolClient: 'Schoolbestuur Voorbeeld vzw (demo, opdrachtgever)',
     schoolBuilder: 'Bouwbedrijf Voorbeeld nv (demo, hoofdaannemer)',
     town: 'Gemeente Voorbeeld (demo)',
+    preventionService: 'Externe preventiedienst Voorbeeld (demo)',
     gutters: 'Dakgoten Voorbeeld bv (demo)',
     zinc: 'Zinkwerk Voorbeeld bv (demo)',
     qualification: 'Basisveiligheid (demo)',
@@ -690,6 +692,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     schoolClient: 'Pouvoir organisateur Exemple asbl (démo, maître d’ouvrage)',
     schoolBuilder: 'Construction Exemple sa (démo, entrepreneur principal)',
     town: 'Commune d’Exemple (démo)',
+    preventionService: 'Service externe de prévention Exemple (démo)',
     gutters: 'Gouttières Exemple srl (démo)',
     zinc: 'Zinguerie Exemple srl (démo)',
     qualification: 'Sécurité de base (démo)',

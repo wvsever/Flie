@@ -189,6 +189,8 @@ import * as travelDays from '../application/travel-days';
 import * as projectCertificates from '../application/project-certificates';
 import * as publicContracts from '../application/public-contracts';
 import { D1PublicContractStore } from './adapters/d1-public-contract-store';
+import * as prevention from '../application/prevention-documents';
+import { D1PreventionDocumentStore } from './adapters/d1-prevention-document-store';
 import * as recognitions from '../application/recognitions';
 import { D1RecognitionStore } from './adapters/d1-recognition-store';
 import { D1ProjectCertificateStore } from './adapters/d1-project-certificate-store';
@@ -1925,6 +1927,28 @@ const PUBLIC_CONTRACT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** References to the company's prevention documents (BC37, ADR 0084). */
+function preventionDeps(c: Context): prevention.PreventionDocumentDeps {
+  return { documents: new D1PreventionDocumentStore(c.env.DB), clock: c.sites.clock };
+}
+
+const PREVENTION_HANDLERS = {
+  'preventionDocuments.list': siteRead(
+    (c) => prevention.listPreventionDocuments(preventionDeps(c), c.actor),
+    (value) => value,
+  ),
+  'preventionDocuments.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await prevention.addPreventionDocument(preventionDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'preventionDocument.remove': siteRead(
+    (c) => prevention.removePreventionDocument(preventionDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Contractor recognitions, the company's own and its chain's (BC31, ADR 0083). */
 function recognitionDeps(c: Context): recognitions.RecognitionDeps {
   return {
@@ -3136,6 +3160,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...PROJECT_CERTIFICATE_HANDLERS,
   ...PUBLIC_CONTRACT_HANDLERS,
   ...RECOGNITION_HANDLERS,
+  ...PREVENTION_HANDLERS,
   ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,

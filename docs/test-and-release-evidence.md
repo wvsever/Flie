@@ -52,3 +52,4 @@
 | [EV-3ae2d9cf-b566-4194-9f7a-dce8819ba616](test-and-release-evidence-details.md#ev-3ae2d9cf-b566-4194-9f7a-dce8819ba616) | Asking RSZ's withholding service about one company (BC34) |
 | [EV-146c5ffe-f84f-45ee-821e-f639e8f95d57](test-and-release-evidence-details.md#ev-146c5ffe-f84f-45ee-821e-f639e8f95d57) | Public works contracts, claims and periods (BC25) |
 | [EV-4d9b8a71-15a6-419d-831d-3748b9b9e79c](test-and-release-evidence-details.md#ev-4d9b8a71-15a6-419d-831d-3748b9b9e79c) | Contractor recognition and the chain (BC31) |
+| [EV-2fdf8acb-2480-4115-b7bf-80aa08ce066c](test-and-release-evidence-details.md#ev-2fdf8acb-2480-4115-b7bf-80aa08ce066c) | References to prevention documents (BC37) |

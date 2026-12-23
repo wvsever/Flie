@@ -1946,3 +1946,13 @@ This generalises how the Check in and out at work start date is already handled 
 **Decision and reason** — The office types its recognitions and the contract's category; the browser compares. No class is judged for a subcontractor, because the category of its share is not known, and the printed list leaves contacts and representatives blank so that no new personal data is stored.
 
 **Owning detail** — [ADR 0083](adr/0083-contractor-recognition.md).
+
+## D-faa90762-5e83-4ffb-aeb1-3179daf410d7
+
+**References to the company's prevention documents**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner accepted the ticket on 5 December 2026.
+
+**Decision and reason** — A reference and days per plan and for the external service, no copy and no person, because the plans can hold health and incident details. The page says "not recorded", never "missing".
+
+**Owning detail** — [ADR 0084](adr/0084-prevention-documents.md).

@@ -2777,3 +2777,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Server:** `backend/test/worker/recognitions-api.test.ts`: roles, one line per category, a replay, removal, the audit, and a subcontractor's recognition found by company number.
 - **Screens:** `project-recognition.spec.ts` with the printed list, `company-recognitions.spec.ts`; `tests/e2e/recognitions.spec.ts` on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-2fdf8acb-2480-4115-b7bf-80aa08ce066c
+
+**References to prevention documents (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0118. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/prevention-rules.spec.ts`: the proposed last day, each state, a plan that follows on and one that leaves a gap, and the Committee's day.
+- **Server:** `backend/test/worker/prevention-documents-api.test.ts`: roles, bounds, a replay, removal and the audit.
+- **Screen:** `prevention-documents.spec.ts`; `tests/e2e/prevention-documents.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
