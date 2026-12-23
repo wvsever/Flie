@@ -76,6 +76,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'snag-link': 'SELECT 1 FROM snag_links r WHERE r.id = a.resource_id',
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
   'site-safety-record': 'SELECT 1 FROM site_safety_records r WHERE r.id = a.resource_id',
+  'equipment-inspection': 'SELECT 1 FROM equipment_inspections r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
   'counterparty-payment': 'SELECT 1 FROM counterparty_payments r WHERE r.id = a.resource_id',
@@ -490,6 +491,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = a.vehicle_id
          AND t.worker_id = a.worker_id AND t.trip_date BETWEEN a.starts_on AND a.ends_on)
      LIMIT ?3)`,
+  },
+  // Equipment inspections (BC37, ADR 0111) whose next day, or own day when none is named, is
+  // before the cutoff day; also while the register is switched off.
+  {
+    sql: `DELETE FROM equipment_inspections WHERE id IN (
+     SELECT e.id FROM equipment_inspections e WHERE COALESCE(e.next_on, e.inspected_on) < ?1
+     ORDER BY e.inspected_on, e.id LIMIT ?3)`,
   },
   // A vehicle's papers (BC45, ADR 0049) whose last day is before the cutoff day, and every
   // paper of an archived vehicle that goes next: they describe the vehicle, not a person. Their

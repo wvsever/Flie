@@ -104,6 +104,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Proposed withholding on a payment decision | [docs/adr/0073-proposed-withholding.md](adr/0073-proposed-withholding.md) |
 | Risk assessments and toolbox talks per site decision | [docs/adr/0089-site-safety-records.md](adr/0089-site-safety-records.md) |
 | Inspection dossier decision | [docs/adr/0110-inspection-dossier.md](adr/0110-inspection-dossier.md) |
+| Equipment inspection register decision | [docs/adr/0111-equipment-inspections.md](adr/0111-equipment-inspections.md) |
 | Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |
 | Welcome record and workstation sheet decision | [docs/adr/0065-welcome-record.md](adr/0065-welcome-record.md) |

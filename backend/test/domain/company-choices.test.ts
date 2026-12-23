@@ -31,7 +31,20 @@ describe('company choices', () => {
       // No legal instrument defines the notice's working days: unknown until the company chooses.
       economicNoticeCount: null,
       economicNoticeAdvice: null,
+      equipmentRegister: false,
     });
+  });
+
+  it('keeps the equipment register as it is when a body leaves the choice out', () => {
+    const on = { ...DEFAULT_CHOICES, equipmentRegister: true };
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['equipmentRegister'];
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    expect(readChoiceValues({ ...older, equipmentRegister: 1 })).toEqual({
+      ok: false,
+      field: 'equipmentRegister',
+    });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['equipmentRegister']);
   });
 
   it('keeps the current worker-screen choices when a body leaves them out, as one card', () => {

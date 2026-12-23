@@ -27,6 +27,7 @@ const CHOICES: CompanyChoices = {
     workerInvoiceFields: null,
     workerScreens: null,
     economicNotice: null,
+    equipmentRegister: null,
   },
   version: 0,
 };

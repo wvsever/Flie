@@ -54,6 +54,7 @@ describe('SiteInspection', () => {
       employers: [{ employerId: 'e1', name: 'Own', ownCompany: true, active: true }],
       qualifications: [],
       riskAssessments: [],
+      equipment: null,
       social: {
         sessions: [
           {
@@ -80,6 +81,7 @@ describe('SiteInspection', () => {
     expect(section('inspection-time')).toContain('not Checkinatwork');
     expect(section('inspection-time')).toMatch(/12 Jan 2026Kim07:0015:308:00/);
     expect(section('inspection-outside')).toContain('Dimona declarations');
+    expect(section('inspection-outside')).toContain('Inspection reports of cranes');
 
     // Another choice takes the dossier off the page.
     const kind = root.querySelector<HTMLSelectElement>('#inspection-kind');

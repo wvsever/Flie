@@ -29,7 +29,8 @@ export type ChoiceCard =
   | 'invoiceArchive'
   | 'workerInvoiceFields'
   | 'workerScreens'
-  | 'economicNotice';
+  | 'economicNotice'
+  | 'equipmentRegister';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -93,6 +94,8 @@ export interface CompanyChoices {
   /** The company's own notice count, or null (unknown); absent from an older server. */
   readonly economicNoticeCount?: EconomicNoticeCount | null;
   readonly economicNoticeAdvice?: ChoiceAdvice | null;
+  /** Whether Flie keeps the register of equipment inspections; absent from an older server. */
+  readonly equipmentRegister?: boolean;
   readonly changes: Readonly<Record<ChoiceCard, ChoiceChange | null>>;
   readonly version: number;
 }
@@ -125,6 +128,10 @@ const NOTICE_COUNT: readonly Option<EconomicNoticeCount | null>[] = [
   { value: null, label: 'choices.economic.unknown', isDefault: true },
   { value: 'rva-e21', label: 'choices.economic.rva-e21', isDefault: false },
   { value: 'weekdays', label: 'choices.economic.weekdays', isDefault: false },
+];
+const EQUIPMENT: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.equipment.off', isDefault: true },
+  { value: true, label: 'choices.equipment.on', isDefault: false },
 ];
 const WORKER_FIELDS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.workerFields.off', isDefault: true },
@@ -510,6 +517,37 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('economicNotice') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-equipment">
+            <h2 id="choice-equipment">{{ i18n.t('equipment.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.equipment.question') }}</legend>
+              @for (option of equipment; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="equipmentRegister"
+                    [value]="option.value"
+                    [checked]="draftEquipment() === option.value"
+                    (change)="draftEquipment.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <p class="muted small">{{ i18n.t('choices.equipment.note') }}</p>
+            @if (stored.equipmentRegister) {
+              <p>
+                <a routerLink="/equipment-inspections">{{ i18n.t('choices.equipment.link') }}</a>
+              </p>
+            }
+            <p class="muted small" data-changed>{{ changed('equipmentRegister') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -575,6 +613,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly workerFields = WORKER_FIELDS;
   protected readonly screenFields = WORKER_SCREEN_FIELDS;
   protected readonly noticeCount = NOTICE_COUNT;
+  protected readonly equipment = EQUIPMENT;
   protected readonly advices = ADVICES;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
@@ -588,6 +627,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftScreens = signal<WorkerScreenValues>(NO_SCREENS);
   protected readonly draftNoticeCount = signal<EconomicNoticeCount | null>(null);
   protected readonly draftNoticeAdvice = signal<ChoiceAdvice | null>(null);
+  protected readonly draftEquipment = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -708,6 +748,7 @@ export class CompanyChoicesPage implements OnInit {
     );
     this.draftNoticeCount.set(choices.economicNoticeCount ?? null);
     this.draftNoticeAdvice.set(choices.economicNoticeAdvice ?? null);
+    this.draftEquipment.set(choices.equipmentRegister ?? false);
   }
 
   private text(error: unknown): string {
@@ -740,6 +781,7 @@ export class CompanyChoicesPage implements OnInit {
           ...this.draftScreens(),
           economicNoticeCount: this.draftNoticeCount(),
           economicNoticeAdvice: this.draftNoticeCount() === null ? null : this.draftNoticeAdvice(),
+          equipmentRegister: this.draftEquipment(),
           version: current.version,
         }),
       );

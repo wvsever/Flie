@@ -24,7 +24,7 @@ export interface SiteSafetyRecord extends SiteSafetyFields {
 }
 
 /** One line of text: trimmed, inner whitespace collapsed; undefined when not text or too long. */
-const line = (raw: unknown, max: number): string | null | undefined => {
+export const textLine = (raw: unknown, max: number): string | null | undefined => {
   if (raw === undefined || raw === null) return null;
   if (typeof raw !== 'string') return undefined;
   const value = raw.trim().replace(/\s+/g, ' ');
@@ -40,10 +40,10 @@ export function readSiteSafetyRecord(
   const bad = (field: string, reason: string) => ({ ok: false, field, reason }) as const;
   const kind = SITE_SAFETY_KINDS.find((known) => known === body['kind']);
   if (kind === undefined) return bad('kind', 'unknown');
-  const subject = line(body['subject'], 120);
+  const subject = textLine(body['subject'], 120);
   if (subject === undefined) return bad('subject', 'length');
   if (subject === null) return bad('subject', 'required');
-  const reference = line(body['reference'], 60);
+  const reference = textLine(body['reference'], 60);
   if (reference === undefined) return bad('reference', 'length');
   const doneOn = body['doneOn'];
   if (!isLocalDate(doneOn)) return bad('doneOn', 'date');

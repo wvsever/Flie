@@ -1,0 +1,22 @@
+# ADR 0111 — A register of equipment inspections, as a company choice
+
+Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), after the owner decided the same day that the open questions on this register and five other subjects become settings the company's administrator decides (decision D-4a2d0403-edbe-44a6-8e69-02d820db58e1, recorded with another pull request). Off by default is the agent's reading, not the owner's words. Register entry: [D-b3c14420-5ab2-4d70-8cc5-0739087160c8](../decisions-details.md#d-b3c14420-5ab2-4d70-8cc5-0739087160c8). Built locally with synthetic data; nothing is deployed.
+
+## Context
+
+[BC8](../belgian-construction-plan.md#ticket-bc8) and [BC37](../belgian-construction-plan.md#ticket-bc37) ask for an equipment inspection register. The saved Codex (`wellbeing-at-work-code-2017`) asks that certain inspection reports are kept available for the inspection, such as those on personal fall protection by an external technical inspection body, and refers to the general regulation (ARAB) for the periodic inspection of lifting equipment. The periods in that regulation are not recorded in the project, so Flie states none.
+
+## Decision
+
+- **A company choice, off by default** (`equipment_register`, migration 0144): **Settings → Company choices → Equipment inspections** ([ADR 0045](0045-company-choices.md)). While it is off the server lists and adds nothing and no screen shows the register. Switching it off deletes nothing.
+- **What a line holds:** the kind from a short list, the equipment and an optional serial or fleet number, the day, the company or service that inspected it, what the report concluded (no remarks, remarks, not to be used), and optionally the site, where the report is kept and the next day the report names. Never a copy, and the form asks for no person's name.
+- **Flie works out no interval** and does not say which equipment needs an inspection. The list marks equipment whose latest report names a day that has passed. Nothing is blocked.
+- **Administrators only** read, record and remove. A line is corrected by removing it and recording it again; the audit names the kind, day and result, never what was typed.
+- **In the inspection dossier** ([ADR 0110](0110-inspection-dossier.md)): each equipment's latest inspection at that site, for both kinds of inspection, or that none is recorded. While the choice is off, the dossier keeps naming the reports among what it does not hold.
+- **Retention:** a line goes with ended records once its next day, or its own day when none is named, is before the cutoff, also while the choice is off. It keeps no old site alive: the site's link is cleared.
+
+## Consequences
+
+Two places can hold a vehicle's inspection: [ADR 0049](0049-vehicle-papers.md)'s certificate for the road, and this register for lifting gear mounted on it.
+
+Not in this slice: a reminder on Today or by e-mail, a supervisor's view, and inspection periods, which need the ARAB articles recorded and a specialist's reading. How long reports must be kept is also for a specialist; the company sets the period for ended records itself. Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.

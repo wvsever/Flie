@@ -6526,6 +6526,63 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /equipment-inspections:
+    get:
+      operationId: listEquipmentInspections
+      summary: The register of equipment inspections (administrators, BC37, ADR 0111).
+      description: >-
+        Latest inspection first. While the company choice equipmentRegister is off, enabled is false and the list
+        is empty; what was recorded stays stored.
+      responses:
+        '200':
+          description: Whether the company keeps the register here, and its lines.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, inspections]
+                properties:
+                  enabled: { type: boolean }
+                  inspections:
+                    type: array
+                    items: { $ref: '#/components/schemas/EquipmentInspection' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addEquipmentInspection
+      summary: Record one inspection (administrators).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 switched-off while the company choice is off, too-many-records at 1 000 lines. The
+        audit event names the kind, day and result, never what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EquipmentInspectionFields' }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  inspection: { $ref: '#/components/schemas/EquipmentInspection' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /equipment-inspections/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeEquipmentInspection
+      summary: Remove an inspection recorded by mistake (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /site-safety-records/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -6915,7 +6972,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
+        holds for paymentYears, equipmentRegister, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
         and economicNoticeAdvice; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -6958,6 +7015,7 @@ paths:
                     type: [string, 'null'],
                     enum: [social-secretariat, accountant, lawyer, other, null],
                   }
+                equipmentRegister: { type: boolean }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -9726,6 +9784,45 @@ components:
           explosives,
           heavy-prefabricated,
         ]
+    EquipmentInspectionFields:
+      type: object
+      required: [id, kind, equipment, inspectedOn, inspectedBy, result]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [lifting, scaffold, fall-protection, electrical, other] }
+        equipment: { type: string, minLength: 1, maxLength: 80 }
+        identifier:
+          { type: [string, 'null'], maxLength: 40, description: A serial or fleet number. }
+        worksiteId: { type: [string, 'null'], format: uuid }
+        inspectedOn: { type: string, format: date, description: Not after today. }
+        inspectedBy:
+          {
+            type: string,
+            minLength: 1,
+            maxLength: 80,
+            description: 'A company or service, never a person.',
+          }
+        result:
+          {
+            type: string,
+            enum: [clear, remarks, out-of-use],
+            description: As the report states it.,
+          }
+        reference:
+          { type: [string, 'null'], maxLength: 60, description: Where the office keeps the report. }
+        nextOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The day the report names; Flie works out none.,
+          }
+    EquipmentInspection:
+      allOf:
+        - $ref: '#/components/schemas/EquipmentInspectionFields'
+        - type: object
+          required: [recordedAt]
+          properties:
+            recordedAt: { type: string, format: date-time }
     InspectionDossier:
       type: object
       required:
@@ -9740,6 +9837,7 @@ components:
           employers,
           qualifications,
           riskAssessments,
+          equipment,
           social,
           wellBeing,
         ]
@@ -9769,6 +9867,10 @@ components:
         riskAssessments:
           type: array
           items: { $ref: '#/components/schemas/SiteSafetyRecord' }
+        equipment:
+          type: [array, 'null']
+          items: { $ref: '#/components/schemas/EquipmentInspection' }
+          description: Inspections of equipment at this site up to the last day; null while the register is off.
         social:
           type: [object, 'null']
           properties:
@@ -10147,6 +10249,7 @@ components:
           workerSignature,
           economicNoticeCount,
           economicNoticeAdvice,
+          equipmentRegister,
           changes,
           version,
         ]
@@ -10200,6 +10303,9 @@ components:
           type: [string, 'null']
           enum: [social-secretariat, accountant, lawyer, other, null]
           description: On whose advice the count was chosen, as a kind of adviser; null when not given or no count.
+        equipmentRegister:
+          type: boolean
+          description: Whether the company keeps its register of equipment inspections in Flie (BC37); off by default.
         changes:
           type: object
           required:
@@ -10212,6 +10318,7 @@ components:
               workerInvoiceFields,
               workerScreens,
               economicNotice,
+              equipmentRegister,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -10222,6 +10329,7 @@ components:
             workerInvoiceFields: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerScreens: { $ref: '#/components/schemas/CompanyChoiceChange' }
             economicNotice: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            equipmentRegister: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object

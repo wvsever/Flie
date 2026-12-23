@@ -268,9 +268,9 @@ export class SiteInspection implements OnInit {
   protected readonly open = computed(() => this.lines().filter((l) => l.state !== 'recorded'));
   protected readonly recorded = computed(() => this.lines().filter((l) => l.state === 'recorded'));
   protected readonly outside = computed(() =>
-    OUTSIDE[this.dossier()?.inspector ?? 'social'].map(
-      (item) => `inspection.outside.${item}` as MessageKey,
-    ),
+    OUTSIDE[this.dossier()?.inspector ?? 'social']
+      .filter((item) => item !== 'equipment' || (this.dossier()?.equipment ?? null) === null)
+      .map((item) => `inspection.outside.${item}` as MessageKey),
   );
   protected readonly sessions = computed(() => {
     const dossier = this.dossier();
@@ -380,6 +380,7 @@ export class SiteInspection implements OnInit {
   protected details(line: EvidenceLine): string {
     return [
       ...(line.exempt === true ? [this.i18n.t('inspection.exempt')] : []),
+      ...(line.result === undefined ? [] : [this.i18n.t(`equipment.result.${line.result}`)]),
       ...line.detail,
       ...line.days.map((days) =>
         days.until === days.from

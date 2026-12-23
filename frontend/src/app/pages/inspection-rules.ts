@@ -13,6 +13,44 @@ export const INSPECTORS: readonly Inspector[] = ['social', 'well-being'];
 /** Longest period, first and last day included; the server refuses a longer one. */
 export const DOSSIER_DAYS = 31;
 
+export type EquipmentKind = 'lifting' | 'scaffold' | 'fall-protection' | 'electrical' | 'other';
+export const EQUIPMENT_KINDS: readonly EquipmentKind[] = [
+  'lifting',
+  'scaffold',
+  'fall-protection',
+  'electrical',
+  'other',
+];
+export type InspectionResult = 'clear' | 'remarks' | 'out-of-use';
+export const INSPECTION_RESULTS: readonly InspectionResult[] = ['clear', 'remarks', 'out-of-use'];
+/** A line of the company's register of equipment inspections (ADR 0111). */
+export interface EquipmentInspection {
+  readonly id: string;
+  readonly kind: EquipmentKind;
+  readonly equipment: string;
+  readonly identifier: string | null;
+  readonly worksiteId: string | null;
+  readonly inspectedOn: string;
+  readonly inspectedBy: string;
+  readonly result: InspectionResult;
+  readonly reference: string | null;
+  /** The day the report names for the next one. */
+  readonly nextOn: string | null;
+}
+
+/** Each equipment's latest inspection, from a list with the latest first. */
+export function latestInspections(all: readonly EquipmentInspection[]): EquipmentInspection[] {
+  const seen = new Set<string>();
+  return all.filter((inspection) => {
+    const key = JSON.stringify(
+      [inspection.equipment, inspection.identifier ?? ''].map((text) => text.toLowerCase()),
+    );
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 type PaperKind = 'limosa' | 'a1' | 'work-permit' | 'accident-insurance' | 'liability-insurance';
 interface Days {
   readonly from: string;
@@ -52,6 +90,8 @@ export interface InspectionDossier {
     readonly exempt: boolean;
   }[];
   readonly riskAssessments: readonly SiteSafetyRecord[];
+  /** Null while the company keeps no register of equipment inspections in Flie. */
+  readonly equipment: readonly EquipmentInspection[] | null;
   readonly social: {
     readonly sessions: readonly {
       readonly workerId: string;
@@ -92,6 +132,7 @@ export type EvidenceItem =
   | 'posting'
   | 'time'
   | 'risk-assessment'
+  | 'equipment'
   | 'toolbox-talk'
   | 'notice'
   | 'coordinator'
@@ -112,6 +153,8 @@ export interface EvidenceLine {
   readonly detail: readonly string[];
   readonly days: readonly Days[];
   readonly exempt?: boolean;
+  /** What an equipment inspection's report concluded. */
+  readonly result?: InspectionResult;
 }
 
 /** Whether the ranges together hold every day, some day or no day from `from` to `to`. */
@@ -185,6 +228,25 @@ export function evidence(dossier: InspectionDossier): EvidenceLine[] {
   };
   records('risk-assessment', dossier.riskAssessments);
   if (wellBeing !== null) records('toolbox-talk', wellBeing.toolboxTalks);
+  if (dossier.equipment?.length === 0)
+    lines.push({ item: 'equipment', who: null, state: 'not-recorded', detail: [], days: [] });
+  for (const inspection of latestInspections(dossier.equipment ?? [])) {
+    const days = { from: inspection.inspectedOn, until: inspection.nextOn };
+    lines.push({
+      item: 'equipment',
+      who: null,
+      // Equipment inspected during the period may have arrived then, so earlier days don't count.
+      state: covered([days], later(from, inspection.inspectedOn), to),
+      detail: present([
+        inspection.equipment,
+        inspection.identifier,
+        inspection.inspectedBy,
+        inspection.reference,
+      ]),
+      days: [days],
+      result: inspection.result,
+    });
+  }
 
   /** A company's or person's papers of one kind, over the days they matter. */
   const papers = (
@@ -299,7 +361,10 @@ export function evidence(dossier: InspectionDossier): EvidenceLine[] {
 
 const once = (day: string): Days => ({ from: day, until: day });
 
-/** What an inspector may ask for that Flie does not hold, by kind of inspector. */
+/**
+ * What an inspector may ask for that the dossier does not hold, by kind of inspector; `equipment`
+ * is left out while the company keeps that register.
+ */
 export const OUTSIDE: Readonly<Record<Inspector, readonly string[]>> = {
   social: [
     'attendance',

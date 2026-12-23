@@ -2388,6 +2388,8 @@ async function companyChoices(): Promise<{
     workerSignature: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
+    // On here so the demo shows it; off in a new installation (ADR 0111).
+    equipmentRegister: true,
     version: 0,
   });
 }
@@ -3279,6 +3281,41 @@ async function safetyRecords(): Promise<number> {
 }
 
 /**
+ * The register of equipment inspections (BC37, ADR 0111): Mechelen's hoist, inspected with remarks
+ * and due again later, and a forklift whose report named a day that has passed. All invented.
+ */
+async function equipmentRegister(): Promise<number> {
+  const lines = [
+    {
+      kind: 'lifting',
+      equipment: text.equipment.hoist,
+      identifier: 'SYNTH-HOIST-1',
+      worksiteId: siteIds.mechelen,
+      inspectedOn: addDays(today, -20),
+      result: 'remarks',
+      reference: 'SYNTH-EI-0001',
+      nextOn: addDays(today, 70),
+    },
+    {
+      kind: 'lifting',
+      equipment: text.equipment.forklift,
+      inspectedOn: addDays(today, -95),
+      result: 'clear',
+      reference: 'SYNTH-EI-0002',
+      nextOn: addDays(today, -4),
+    },
+  ];
+  for (const line of lines)
+    await api('admin', 'POST', '/equipment-inspections', {
+      id: randomUUID(),
+      inspectedBy: text.equipment.inspector,
+      ...line,
+    });
+  return (await api<{ inspections: unknown[] }>('admin', 'GET', '/equipment-inspections'))
+    .inspections.length;
+}
+
+/**
  * Whether the ready-to-start check reads Leuven's facts, so the browser shows its coordinator gap
  * (ADR 0046 amendment of 7 December 2026), on today or tomorrow, whichever plans the site; true
  * when neither does, as on a weekend.
@@ -3828,6 +3865,9 @@ const DATE_COLUMNS = new Set([
   'sheet_date',
   // Site diary entries (BC7).
   'diary_date',
+  // Equipment inspections (BC37).
+  'inspected_on',
+  'next_on',
   'valid_from',
   'valid_until',
   'checked_on',
@@ -4100,6 +4140,7 @@ async function main(): Promise<void> {
     const coordinated = await siteCoordination();
     const coordinationGapShown = await coordinationGap();
     const mechelenSafety = await safetyRecords();
+    const inspected = await equipmentRegister();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -4436,6 +4477,7 @@ async function main(): Promise<void> {
         coordinationGapShown,
       ],
       ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
+      ['two equipment inspections, one past the day its report names', inspected === 2],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         // Plus the own newcomer to welcome (BC44), engaged before the dossier is filled.

@@ -1876,3 +1876,13 @@ This generalises how the Check in and out at work start date is already handled 
 **Decision and reason** — The server returns only what the social or the well-being inspection's dossier holds and writes the audit event first, so no dossier is made unrecorded and nothing outside the scope reaches the browser. What is not recorded is listed first. Nothing is stored or sent.
 
 **Owning detail** — [ADR 0110](adr/0110-inspection-dossier.md).
+
+## D-b3c14420-5ab2-4d70-8cc5-0739087160c8
+
+**A register of equipment inspections, as a company choice**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), after the owner decided that day that the administrator decides about this register in the settings.
+
+**Decision and reason** — Off by default. Administrators record what was inspected, by which company, the result and where the report is kept. Flie works out no inspection period, because the articles that set them are not recorded, and blocks nothing.
+
+**Owning detail** — [ADR 0111](adr/0111-equipment-inspections.md).

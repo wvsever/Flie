@@ -82,6 +82,9 @@ export type RouteId =
   | 'worksite.safetyRecords.list'
   | 'worksite.safetyRecords.add'
   | 'siteSafetyRecord.remove'
+  | 'equipmentInspections.list'
+  | 'equipmentInspections.add'
+  | 'equipmentInspection.remove'
   | 'worksite.inspectionDossier.make'
   | 'worker.safetyProfile.set'
   | 'me.safety'
@@ -498,6 +501,12 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { POST: 'worksite.inspectionDossier.make' },
   },
   { path: '/site-safety-records/:id', methods: { DELETE: 'siteSafetyRecord.remove' } },
+  // The register of equipment inspections, a company choice (BC37, ADR 0111).
+  {
+    path: '/equipment-inspections',
+    methods: { GET: 'equipmentInspections.list', POST: 'equipmentInspections.add' },
+  },
+  { path: '/equipment-inspections/:id', methods: { DELETE: 'equipmentInspection.remove' } },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },
   { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },

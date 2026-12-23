@@ -356,6 +356,12 @@ export interface DemoText {
     readonly stairs: string;
     readonly ladders: string;
   };
+  /** Inspected equipment and an invented inspection company (BC37, ADR 0111). */
+  readonly equipment: {
+    readonly hoist: string;
+    readonly forklift: string;
+    readonly inspector: string;
+  };
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
   /**
@@ -575,6 +581,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       stairs: 'Tilwerk in het trappenhuis (demo)',
       ladders: 'Ladders veilig opstellen (demo)',
     },
+    equipment: {
+      hoist: 'Bouwlift (demo)',
+      forklift: 'Heftruck magazijn (demo)',
+      inspector: 'Keuringen Voorbeeld (demo)',
+    },
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     quotation: {
       title: 'Badkamer en keuken vernieuwen (demo)',
@@ -781,6 +792,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       roof: 'Travaux sur le toit en pente (démo)',
       stairs: 'Levage dans la cage d’escalier (démo)',
       ladders: 'Installer une échelle en sécurité (démo)',
+    },
+    equipment: {
+      hoist: 'Monte-charge (démo)',
+      forklift: 'Chariot élévateur du dépôt (démo)',
+      inspector: 'Contrôles Exemple (démo)',
     },
     withholdingFacades: 'Façades Exemple (démo)',
     quotation: {

@@ -29,6 +29,7 @@ const DEFAULTS: CompanyChoices = {
     workerInvoiceFields: null,
     workerScreens: null,
     economicNotice: null,
+    equipmentRegister: null,
   },
   version: 0,
 };
@@ -97,6 +98,7 @@ describe('CompanyChoicesPage', () => {
       'Receipts: supplier and invoice number from workers',
       'What a worker’s phone shows',
       'Economic unemployment: which days count for the notice',
+      'Equipment inspections',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -147,6 +149,7 @@ describe('CompanyChoicesPage', () => {
     radio('subcontractorCounting', 'direct-only').click();
     radio('invoiceArchive', 'true').click();
     radio('workerInvoiceFields', 'true').click();
+    radio('equipmentRegister', 'true').click();
     for (const name of ['workerTimeOff', 'workerSignature'])
       root.querySelector<HTMLInputElement>(`input[type="checkbox"][name="${name}"]`)?.click();
     fixture.detectChanges();
@@ -175,6 +178,7 @@ describe('CompanyChoicesPage', () => {
       workerSignature: true,
       economicNoticeCount: null,
       economicNoticeAdvice: null,
+      equipmentRegister: true,
       version: 0,
     });
     request.flush({

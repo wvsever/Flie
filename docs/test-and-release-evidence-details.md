@@ -2651,3 +2651,15 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules:** `frontend/src/app/pages/inspection-rules.spec.ts`: days covered, partly or not; posted and unknown workers; companies and former workers whose papers are not read; the kinds asked per site.
 - **Screen:** `frontend/src/app/pages/site-inspection.spec.ts`; `tests/e2e/site-inspection.spec.ts` on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-12a591c9-44a9-4d88-a2fe-726d271a3eda
+
+**Register of equipment inspections (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0144. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/equipment-inspections-api.test.ts`: off by default, switched off without losing lines, replay, refused fields, audit without text, roles, the dossier, and retention while switched off; the choice itself in `company-choices.test.ts` and `company-choices-api.test.ts`.
+- **Screen:** `frontend/src/app/pages/equipment-inspections.spec.ts`, `inspection-rules.spec.ts` and `company-choices.spec.ts`; `tests/e2e/equipment-inspections.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.

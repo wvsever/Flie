@@ -174,6 +174,8 @@ import * as siteCoordination from '../application/site-coordination';
 import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as siteSafetyRecords from '../application/site-safety-records';
 import { D1SiteSafetyRecordStore } from './adapters/d1-site-safety-record-store';
+import * as equipmentInspections from '../application/equipment-inspections';
+import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
 import * as inspectionDossier from '../application/inspection-dossier';
 import { D1InspectionDossierLog } from './adapters/d1-inspection-dossier-log';
 import * as withholdingChecks from '../application/withholding-checks';
@@ -1697,6 +1699,14 @@ function siteSafetyRecordDeps(c: Context): siteSafetyRecords.SiteSafetyRecordDep
   return { ...c.sites, safetyRecords: new D1SiteSafetyRecordStore(c.env.DB) };
 }
 
+function equipmentDeps(c: Context): equipmentInspections.EquipmentInspectionDeps {
+  return {
+    ...c.sites,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    equipment: new D1EquipmentInspectionStore(c.env.DB),
+  };
+}
+
 const SITE_SAFETY_RECORD_HANDLERS = {
   'worksite.safetyRecords.list': siteRead(
     (c) => siteSafetyRecords.listSiteSafetyRecords(siteSafetyRecordDeps(c), c.actor, id(c)),
@@ -1723,6 +1733,8 @@ const SITE_SAFETY_RECORD_HANDLERS = {
         coordination: new D1SiteCoordinationStore(c.env.DB),
         safetyRecords: new D1SiteSafetyRecordStore(c.env.DB),
         dossiers: new D1InspectionDossierLog(c.env.DB),
+        choices: new D1CompanyChoicesStore(c.env.DB),
+        equipment: new D1EquipmentInspectionStore(c.env.DB),
       },
       c.actor,
       id(c),
@@ -1731,6 +1743,24 @@ const SITE_SAFETY_RECORD_HANDLERS = {
   ),
   'siteSafetyRecord.remove': siteRead(
     (c) => siteSafetyRecords.removeSiteSafetyRecord(siteSafetyRecordDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  // The register of equipment inspections, while the company keeps one (BC37, ADR 0111).
+  'equipmentInspections.list': siteRead(
+    (c) => equipmentInspections.listEquipmentInspections(equipmentDeps(c), c.actor),
+    (value) => value,
+  ),
+  'equipmentInspections.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await equipmentInspections.addEquipmentInspection(
+        equipmentDeps(c),
+        c.actor,
+        body,
+      );
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'equipmentInspection.remove': siteRead(
+    (c) => equipmentInspections.removeEquipmentInspection(equipmentDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;

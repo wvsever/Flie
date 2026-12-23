@@ -10,6 +10,7 @@
  */
 import { isLocalDate, type LocalDate } from '../domain/dates';
 import type { DocumentKind } from '../domain/dossier';
+import type { EquipmentInspection } from '../domain/equipment-inspections';
 import { hasPermission } from '../domain/roles';
 import type { SafetyKind } from '../domain/safety';
 import type { SiteSafetyRecord } from '../domain/site-safety-records';
@@ -17,6 +18,7 @@ import { addDays } from '../domain/timesheets';
 import type { DossierDeps } from './dossier';
 import type { Actor } from './identity-ports';
 import type { DeclarationDeps } from './declarations';
+import { listEquipmentInspections, type EquipmentInspectionDeps } from './equipment-inspections';
 import { fail, ok, type Result } from './result';
 import type { SafetyDeps } from './safety';
 import type { SiteCoordinationDeps } from './site-coordination';
@@ -74,6 +76,8 @@ export interface InspectionDossier {
     readonly exempt: boolean;
   }[];
   readonly riskAssessments: readonly SiteSafetyRecord[];
+  /** Inspections of equipment at this site up to the last day; null while the register is off. */
+  readonly equipment: readonly EquipmentInspection[] | null;
   readonly social: {
     readonly sessions: readonly {
       readonly workerId: string;
@@ -124,6 +128,7 @@ export type InspectionDossierDeps = TimeDeps &
   SafetyDeps &
   SiteCoordinationDeps &
   SiteSafetyRecordDeps &
+  EquipmentInspectionDeps &
   Pick<DeclarationDeps, 'declarations'> & { readonly dossiers: InspectionDossierLog };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -186,6 +191,9 @@ export async function makeInspectionDossier(
       social ? null : deps.coordination.get(worksiteId),
     ]);
 
+  const register = await listEquipmentInspections(deps, actor);
+  if (!register.ok) return register;
+
   const madeAt = new Date(deps.clock.now()).toISOString();
   const dossier: InspectionDossier = {
     worksiteId,
@@ -230,6 +238,11 @@ export async function makeInspectionDossier(
     riskAssessments: records.filter(
       (record) => record.kind === 'risk-assessment' && record.doneOn <= to,
     ),
+    equipment: register.value.enabled
+      ? register.value.inspections.filter(
+          (inspection) => inspection.worksiteId === worksiteId && inspection.inspectedOn <= to,
+        )
+      : null,
     social: social
       ? {
           sessions: sessions.map((session) => ({

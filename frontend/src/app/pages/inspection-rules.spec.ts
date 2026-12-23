@@ -28,6 +28,7 @@ const base: InspectionDossier = {
   employers: [OWN, SUB],
   qualifications: [],
   riskAssessments: [],
+  equipment: null,
   social: { sessions: [], documents: [], declarations: [] },
   wellBeing: null,
 };
@@ -118,6 +119,35 @@ describe('evidence', () => {
       'gone limosa': 'not-read',
       'gone a1': 'not-read',
     });
+  });
+
+  it('shows each equipment’s latest inspection, and says when none is recorded', () => {
+    const inspection = {
+      id: 'i1',
+      kind: 'lifting' as const,
+      equipment: 'Crane',
+      identifier: 'S-1',
+      worksiteId: 's1',
+      inspectedOn: '2026-02-01',
+      inspectedBy: 'Example Inspections',
+      result: 'remarks' as const,
+      reference: null,
+      nextOn: '2026-03-04',
+    };
+    const equipment = (list: InspectionDossier['equipment']) =>
+      evidence({ ...base, equipment: list }).filter((line) => line.item === 'equipment');
+    expect(equipment(null)).toEqual([]);
+    expect(equipment([]).map((line) => line.state)).toEqual(['not-recorded']);
+    expect(
+      equipment([
+        inspection,
+        { ...inspection, id: 'i0', equipment: 'crane', inspectedOn: '2025-11-01', nextOn: null },
+        { ...inspection, id: 'i2', equipment: 'Lift', inspectedOn: '2026-03-05', nextOn: null },
+      ]).map((line) => [line.detail[0], line.state, line.result]),
+    ).toEqual([
+      ['Crane', 'partly', 'remarks'],
+      ['Lift', 'recorded', 'remarks'],
+    ]);
   });
 
   it('lists the safety kinds the site asks for, and an exemption', () => {

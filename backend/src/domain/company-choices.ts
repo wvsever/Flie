@@ -72,6 +72,11 @@ export interface CompanyChoiceValues {
   readonly economicNoticeCount: EconomicNoticeCount | null;
   /** On whose advice the count was chosen, where given. */
   readonly economicNoticeAdvice: ChoiceAdvice | null;
+  /**
+   * Whether the company keeps its register of equipment inspections in Flie (BC37, ADR 0111). Off
+   * by default; while off the server lists and adds none, and what is there stays.
+   */
+  readonly equipmentRegister: boolean;
 }
 
 /** The six worker-screen choices, in page order; one card on the page holds them. */
@@ -115,7 +120,8 @@ export type ChoiceCard =
   | 'invoiceArchive'
   | 'workerInvoiceFields'
   | 'workerScreens'
-  | 'economicNotice';
+  | 'economicNotice'
+  | 'equipmentRegister';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -125,6 +131,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'workerInvoiceFields',
   'workerScreens',
   'economicNotice',
+  'equipmentRegister',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -156,6 +163,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerSignature: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
+  equipmentRegister: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -169,6 +177,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     workerInvoiceFields: null,
     workerScreens: null,
     economicNotice: null,
+    equipmentRegister: null,
   },
   version: 0,
 };
@@ -177,7 +186,8 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `paymentYears`, `workerInvoiceFields`, a worker-screen choice or the economic-unemployment count,
+ * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the equipment register or the
+ * economic-unemployment count,
  * from a page saved before that choice existed, keeps the current value; null clears the count to
  * unknown.
  */
@@ -230,6 +240,8 @@ export function readChoiceValues(
     'economicNoticeAdvice' in body ? body['economicNoticeAdvice'] : current.economicNoticeAdvice;
   if (advice !== null && !(CHOICE_ADVICES as readonly unknown[]).includes(advice))
     return { ok: false, field: 'economicNoticeAdvice' };
+  const equipmentRegister = body['equipmentRegister'] ?? current.equipmentRegister;
+  if (typeof equipmentRegister !== 'boolean') return { ok: false, field: 'equipmentRegister' };
   return {
     ok: true,
     values: {
@@ -244,6 +256,7 @@ export function readChoiceValues(
       economicNoticeCount: count as EconomicNoticeCount | null,
       // An adviser without a count says nothing: unknown stays without one.
       economicNoticeAdvice: count === null ? null : (advice as ChoiceAdvice | null),
+      equipmentRegister,
     },
   };
 }
@@ -272,6 +285,7 @@ export function changedCards(
     before.economicNoticeAdvice !== after.economicNoticeAdvice
   )
     changed.push('economicNotice');
+  if (before.equipmentRegister !== after.equipmentRegister) changed.push('equipmentRegister');
   return changed;
 }
 

@@ -58,6 +58,7 @@ export async function resetDatabase(): Promise<void> {
       'worksite_temporary_mobile',
       'site_coordination',
       'site_safety_records',
+      'equipment_inspections',
       'worker_safety_profiles',
       'low_emission_day_passes',
       'low_emission_exceptions',
