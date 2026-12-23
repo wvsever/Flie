@@ -1,0 +1,281 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T18:30:36Z",
+  "executorCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "requestCommit": "35f6a36c4683ce05e9a013597d1d030b37598c5b",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1279002589,
+   "processPeakRssBytes": 701198336,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1279002299,
+   "waitedChildCpuNanoseconds": 1486341000,
+   "waitedChildPeakRssBytes": 701198336
+  },
+  "runAttempt": "1",
+  "runId": "51406997281",
+  "startedAt": "2026-12-23T18:30:33Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-38b4af43-4b88-4c2d-aa72-413480833d52",
+ "requestSha256": "73d326a51d1fff6013f8dced7f2d9825a3880dcd5deae922a9d3bd24cb60bdcf",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "7262e3471817fed82d7f4415425af4dfc39af3154f983f7a01473c229b26e36f",
+   "digestVersion": "2",
+   "executorCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+   "mainCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+   "propositionDigests": {
+    "lk-2fc8b258-c123-478e-8e65-a65da50c824e": "09ddb51467c0ab4505db3a602f185ea4b52828ddbc9250624cde25e09e5587ed",
+    "lk-aad5e879-a0bd-4321-89aa-4d4d44c19b61": "a267299655eca41fbcd461309b08dfb07cd625318ff17aec9130812a55c4f499",
+    "lk-d459aa84-f6d1-439e-85c2-86122653766e": "e2a420b0693b5d1e834b31521d42b2f8d84226f12c1988a1e977fb08692059ca",
+    "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5": "b9ebad672eb566603da115202ebf1406875865bda2e44db7403ecaa94db71632"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "b92f31e16bec1de293d60164418fccd0e1da73e4e2828d126e4a23a35bc245c0",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a3493c9c742aa410bd411b3d172b342244b406b4b3b61c545dfe4011791f30eb"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 78ca37e6694e; this record has b9ebad672eb5",
+      "propositionId": "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b9ebad672eb566603da115202ebf1406875865bda2e44db7403ecaa94db71632",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-87bd590fedb882b5dcb8ad75",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-14e19e4fa305f7ce6439158d",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-14e19e4fa305f7ce6439158d",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-14e19e4fa305f7ce6439158d",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-15673ff26b9dec068acb87b7",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-15673ff26b9dec068acb87b7",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "09ddb51467c0ab4505db3a602f185ea4b52828ddbc9250624cde25e09e5587ed",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-87bd590fedb882b5dcb8ad75",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-87bd590fedb882b5dcb8ad75",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2fc8b258-c123-478e-8e65-a65da50c824e",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "a267299655eca41fbcd461309b08dfb07cd625318ff17aec9130812a55c4f499",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-14e19e4fa305f7ce6439158d",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-14e19e4fa305f7ce6439158d",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-15673ff26b9dec068acb87b7",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-15673ff26b9dec068acb87b7",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-aad5e879-a0bd-4321-89aa-4d4d44c19b61",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "e2a420b0693b5d1e834b31521d42b2f8d84226f12c1988a1e977fb08692059ca",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d459aa84-f6d1-439e-85c2-86122653766e",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-impunb",
+ "status": "OK"
+}
