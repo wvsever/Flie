@@ -1613,6 +1613,27 @@ class PublicationCheckpointTest(unittest.TestCase):
         self.assertEqual(plan["propositionCount"], 100)
         self.assertEqual(plan["overlappingSubmissions"], [ids[1]])
         self.assertNotIn(ids[2], plan["submissionRequestIds"])
+        # The independent A/B reviews of one package share a batch when their files differ.
+        for i, row in enumerate(rows):
+            row["reviewTargetPaths"] = [f"results/r{i}.json"]
+        plan = health.review_publication_plan(staged, now)
+        self.assertEqual(plan["overlappingSubmissions"], [])
+        self.assertEqual(plan["submissionRequestIds"][:2], ids[:2])
+        self.assertEqual(plan["propositionCount"], 100)
+        rows[1]["reviewTargetPaths"] = rows[0]["reviewTargetPaths"]
+        self.assertEqual(health.review_publication_plan(staged, now)["overlappingSubmissions"], [ids[1]])
+        rows[1]["reviewTargetPaths"] = ["results/r1.json"]
+        for row in rows[3:]:  # every submission counts against the publication record budget
+            row["reviewPropositionIds"] = rows[0]["reviewPropositionIds"]
+        with mock.patch.object(health.remote, "MAX_EXPANDED_PUBLICATION_RECORDS", 50):
+            budget = health.review_publication_plan(staged, now)
+        self.assertEqual(budget["submissionRequestIds"], [ids[0], ids[1], ids[3], ids[4], ids[5]])
+        self.assertEqual(budget["propositionCount"], 10)
+        self.assertEqual(budget["deferredSubmissions"], ids[6:12])
+        for i, row in enumerate(rows):
+            row["reviewPropositionIds"] = [pid(n) for n in range(i*10, (i+1)*10)]
+            row.pop("reviewTargetPaths")
+        rows[1]["reviewPropositionIds"] = rows[0]["reviewPropositionIds"]
         staged["rows"] = rows[:1]
         self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")
         self.assertEqual(health.review_publication_plan(
@@ -2049,6 +2070,17 @@ class PublicationCheckpointTest(unittest.TestCase):
         self.assertEqual(row["publicationEligibility"], "NOT_EVALUATED")
         self.assertEqual(row["fence"], 3)
         self.assertEqual(row["laterClaimFences"], [4])
+        # A live claim of another session holds this review back, earlier or later (blindness).
+        self.assertEqual(row["otherLiveClaimFences"], [4])
+        ledger[1].update(state="COMPLETE")
+        self.assertEqual(run()["otherLiveClaimFences"], [])
+        ledger[1] = {"packageId": package, "session": SESSION_B, "fence": 2, "state": "CLAIMED",
+                     "role": "REVIEWER", "expiresAt": "2999-01-01T00:00:00Z"}
+        self.assertEqual(run()["otherLiveClaimFences"], [2])
+        self.assertNotIn("reviewPropositionIds", run())
+        ledger[1].update(expiresAt="2000-01-01T00:00:00Z")
+        self.assertEqual(run()["otherLiveClaimFences"], [])
+        ledger[1] = {"packageId": package, "session": SESSION_B, "fence": 4, "state": "CLAIMED", "role": "REVIEWER"}
         self.assertEqual(run(main=blob)["state"], "MAIN_PATH_OCCUPIED")
         self.assertEqual(run(history=[{"status": "UNANSWERED"}])["state"], "PREPARE_REQUEST_UNANSWERED")
         self.assertEqual(run(history=[{"status": "OK"}])["state"], "PREPARE_OK_WITHOUT_MARKER")

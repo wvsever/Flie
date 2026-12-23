@@ -9,7 +9,7 @@ import pathlib
 import subprocess
 import sys
 
-from . import pilot, protocol, results as results_mod
+from . import pilot, protocol, results as results_mod, start_dates
 from .priority import ORDER, gate_priority, priority_of
 
 QUEUE_VERSION = "1.0.0"
@@ -230,8 +230,9 @@ def _records(raw, sources, results, digest_fn, graph_ok, evidence_ok):
         count = collections.Counter(e["sourceId"] for e in p.get("evidence", []))
         review = p.get("review")
         life = p.get("lifecycle") or {}
+        undated = start_dates.without_start_date(p)
         base[pid] = {
-            "id": pid, "digest": digest_fn(p), "priority": level, "gatePriority": gate_priority(p),
+            "id": pid, "digest": digest_fn(p), "undatedDigest": digest_fn(undated) if undated else None, "priority": level, "gatePriority": gate_priority(p),
             "status": review["decision"] if review else "PROPOSED",
             "lifecycle": life.get("state", "ACTIVE"), "successorIds": sorted(life.get("successorIds", [])),
             "sourceIds": [{"sourceId": s, "sha256": h} for s, h in hashes],
