@@ -1,0 +1,776 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-5f02c2ea-768d-48a0-a531-2bcd71974e3c",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 727,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-4ce0523b7702f5af9bb144ab",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+      "startedAt": "2026-12-23T08:59:39Z",
+      "completedAt": "2026-12-23T09:07:19Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "vcro-codex",
+          "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+        }
+      ],
+      "assigned": [
+        "lk-049eff59-18f7-46dc-a9b6-038018acc777",
+        "lk-080d82a9-833a-4715-8a10-2d88d13eda66",
+        "lk-094b16cf-3765-4d54-9197-718ba89652df",
+        "lk-0a464e13-6212-443b-8cd3-58c3f3e4acf6",
+        "lk-1e16879b-8a51-4bcd-9cb8-2f1d6bc08684",
+        "lk-21afa945-f924-4a0e-a973-7eb90b86b4f2",
+        "lk-2ddfadb2-0573-4b76-adda-4fe084915f44",
+        "lk-35c4413d-847c-464d-8778-ab117cc303c7",
+        "lk-f2644987-b68c-4ce4-8c21-9baede56723d",
+        "lk-fb7f3634-2929-4dc1-a733-20ca35877d34"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-049eff59-18f7-46dc-a9b6-038018acc777",
+          "inputSha256": "a079c269f1783b366f907cd53a2b46960bc5015bf6ba4684fa1b72d79de35932",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-212daf195571fd61271f5526",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-23bd28b35633b3b2a8129220",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58196b2bd8e7347c458c3990",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish rainwater regulation 2023 (Hemelwaterverordening) arts. 5 and following were not reread by this reviewer; the record states them only as repeated in the form."
+          ],
+          "attestation": {
+            "propositionSha256": "a079c269f1783b366f907cd53a2b46960bc5015bf6ba4684fa1b72d79de35932",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Building contractors place the rainwater tanks, infiltration and buffer facilities that the B25a declaration lists for Flemish urban-development applications and notifications.",
+            "blind": true
+          },
+          "notes": "Checked against Bijlage 2 (Codex item 1534814, from 1 December 2025, no end date, no future version in the archive); quotes and paraphrase match addendum B25a question 32. Form text in an annex to the decree, framed as such in the limitations. No duplicate ACTIVE record found."
+        },
+        {
+          "propositionId": "lk-080d82a9-833a-4715-8a10-2d88d13eda66",
+          "inputSha256": "fcdd9212a12285ab5002c9103e37c863865d475c4c1e709681fdf3046f1dc48d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "explanation": "The timing entry (e2) is art. 84, first subparagraph: the minimum content of a decision taken in the simplified procedure. That is a separate rule and not a timing of the stop rule in the second subparagraph.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Remove the e2 timing entry (or move it to a limitation as context) so the record states only the stop of the simplified procedure.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-83c67ba6d43ea239a9150349",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ea842eab46bdcc3baf1bc11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b8bd9b46aa3b76dba20ca20",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Environmental Permit Decree of 25 April 2014 art. 46 not reread by this reviewer (not needed for the stop rule)."
+          ],
+          "attestation": {
+            "propositionSha256": "fcdd9212a12285ab5002c9103e37c863865d475c4c1e709681fdf3046f1dc48d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company carrying out building works in Flanders meets this permit-procedure rule as applicant, contractor or adviser; it is context for Flie, not an executable rule.",
+            "blind": false
+          },
+          "notes": "Art. 84 (Codex 1283700, from 23 February 2017) has no end date and no future version in the archive; the quoted second subparagraph matches. Not attested blind: the record text itself carries reviewer-history wording flagged by the Factory (knownReviewExposure); no review results were opened."
+        },
+        {
+          "propositionId": "lk-094b16cf-3765-4d54-9197-718ba89652df",
+          "inputSha256": "5f64180ea13893b73889bcd710008e78465e4efe747be55236d18461b57bdbcf",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The title and conditions[0] state that an A3 print attached to a yellow A2 poster also meets the format requirement. Only the explanatory report to the Flemish Government (Codex item 1283612, not normative) says so; art. 20, \u00a7 1 (version from 23 February 2017, in force) requires the art. 18 text to be printed in black letters on a yellow poster of at least A2 format. The report's relaxation is guidance and is presented as a compliance conclusion.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e7"
+              ],
+              "proposedCorrection": "State the format rule from art. 20, \u00a7 1 only; move the A3-on-A2 point to a limitation as the explanatory report's reading, which is not law and does not establish compliance (instrument in force governs; company decides under the conflicting-sources procedure).",
+              "rootCause": "GUIDANCE_AS_LAW"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "'In practice often the building owner with the contractor or architect placing the poster' has no support in the archived texts; art. 20, \u00a7 2 places the posting and the declaration on the applicant.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e5"
+              ],
+              "proposedCorrection": "Drop the practice remark or move it to a limitation as an unverified observation.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e313a34afdb0ca8fb67069d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3fe5fa88679354ee7ccc497d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-811dad4af07d3bea43a88ce4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-124b06157e6f0ad1d9dcaf17",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-11c668eb2968b13daa032291",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-65e10b08c4ee354c1f1947c2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0791e2afb41eac631eca06a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-15669fa538a338555791d202",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3969f3eee05d7e7949b87027",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "5f64180ea13893b73889bcd710008e78465e4efe747be55236d18461b57bdbcf",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction sites in Flanders under a permit application with a public inquiry carry this poster; the contractor may place it for the applicant, who remains the duty-holder.",
+            "blind": false
+          },
+          "notes": "Arts. 16, 18, 19 and 20 read in their versions from 23 February 2017 (no end date, no future version). Posting rule, timing, place, mounting and the mobile-installation route of art. 16, fourth subparagraph, are correct. Not attested blind: the record text itself carries reviewer-history wording flagged by the Factory (knownReviewExposure); no review results were opened."
+        },
+        {
+          "propositionId": "lk-0a464e13-6212-443b-8cd3-58c3f3e4acf6",
+          "inputSha256": "6babffc3aad9aa94e0a4567f6a8dac0ad5dafc5741220d1a5b296fb05cc5b30a",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins two separate advisory competences in two articles with different scopes: art. 35, \u00a7 3 (urban-development acts and parcelling: protected heritage, heritage landscapes, world heritage and buffer zones) and art. 37, \u00a7 14 (classified installations or activities in or at protected heritage only). Each has its own appeal derogation in its own second subparagraph.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e4",
+                "e5"
+              ],
+              "proposedCorrection": "Split into one record for art. 35, \u00a7 3 (with its second subparagraph) and one for art. 37, \u00a7 14 (with its own second subparagraph, which the record does not quote; add it as evidence).",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ed25387492a0db7a5762c33f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2b681742a2407e5906a34ac3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e499fb7844a1d9e1358d3ab5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-14dd7f0f1d4bebac9eccb7e6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-50c712c7cc8b3b606782bc73",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c9dac7b64a108cafb7d30ed5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e2b0b9764399c6c94effe22f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ca4f905921452ab2c51a4dc9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Immovable Heritage Decree of 12 July 2013 (protection categories, transition zones) not read by this reviewer."
+          ],
+          "attestation": {
+            "propositionSha256": "6babffc3aad9aa94e0a4567f6a8dac0ad5dafc5741220d1a5b296fb05cc5b30a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company carrying out building works in Flanders meets this permit-procedure rule as applicant, contractor or adviser; it is context for Flie, not an executable rule.",
+            "blind": false
+          },
+          "notes": "Art. 35 (Codex 1533853, from 1 December 2025) and art. 37 (Codex 1516687, from 20 September 2024) have no end date and no future version; quotes match. No duplicate ACTIVE record found. Not attested blind: the record text itself carries reviewer-history wording flagged by the Factory (knownReviewExposure); no review results were opened."
+        },
+        {
+          "propositionId": "lk-1e16879b-8a51-4bcd-9cb8-2f1d6bc08684",
+          "inputSha256": "5310448ba486e70597db2e7e30ceaa250088d1b6e99c2c3ace5366c2a615cadb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The action says a limited change falls under the simplified procedure (art. 11, 1\u00b0, a)). Art. 11 applies that only to a project that relates exclusively to the permit-bound operation of a classified installation, and keeps art. 17, \u00a7\u00a7 3 and 4 of the decree of 25 April 2014 applicable.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e5"
+              ],
+              "proposedCorrection": "Add 'for a project relating exclusively to the operation of a classified installation, without prejudice to art. 17, \u00a7\u00a7 3 and 4 of the Environmental Permit Decree' to the action.",
+              "rootCause": "OVERGENERALISED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6f225306456045a321d9def3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-15669fa538a338555791d202",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2a39630564231c3c48a68b3d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-69895b3f44ba44374f4103b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f3c4c9293170448c0da47777",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM II classification list and DABM art. 5.1.1 not read by this reviewer, as the record states."
+          ],
+          "attestation": {
+            "propositionSha256": "5310448ba486e70597db2e7e30ceaa250088d1b6e99c2c3ace5366c2a615cadb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company operating a classified depot or workshop in Flanders uses this definition when it changes the permitted operation.",
+            "blind": false
+          },
+          "notes": "Art. 12 (Codex 1283627, from 23 February 2017) and art. 11 (Codex 1406270, from 23 October 2020) in force with no end date; definition and the four deemed-significant cases match. Not attested blind: the record text itself carries reviewer-history wording flagged by the Factory (knownReviewExposure); no review results were opened."
+        },
+        {
+          "propositionId": "lk-21afa945-f924-4a0e-a973-7eb90b86b4f2",
+          "inputSha256": "6211537c22c061ab8566f33aa15a8374baa7f5ffd7c831777aa194eaffc7de68",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "MAJOR",
+              "path": "/limitations/2",
+              "explanation": "The record bases the definition of stabiliteitswerken on form text (addenda B38 and B39 of Bijlage 2) and states that the saved texts hold no operative definition and that the VCRO was not read. The archived VCRO (vcro-codex, art. 4.1.1, 11\u00b0, Codex version 1510516 from 20 July 2024, no end date) defines stabiliteitswerken in binding law with the same wording. Binding text must lead; the form only repeats it.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "vcro-codex art. 4.1.1, 11\u00b0 (archived; not cited)",
+              "proposedCorrection": "Rebase the definition on VCRO art. 4.1.1, 11\u00b0 (p-76017944172658422393ecec, p-c803303b139b81db17c3a525), keep the B38/B39 question as context of the notification form, and delete the statement that no operative definition is archived.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The limitation says the repealing decree is not archived. The Flemish Government decree of 6 February 2026 amending the notification decree is archived (flemish-notification-acts-amendment-decree-2026-02-06, Codex and Justel copies).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Correct the limitation and cite the archived amending decree for the repeal of arts. 2 to 5.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-387ffbe2e5bac6820dc98615",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c20d1af119d7e54a2d30c57",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1561599049d9d0fc5405ceaf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e387591e5451cc6cfed60198",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ca90a8678e074425480184e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76017944172658422393ecec",
+              "outcome": "CONTEXT_ONLY",
+              "note": "VCRO art. 4.1.1, 11\u00b0: binding definition of stabiliteitswerken"
+            },
+            {
+              "passageId": "p-c803303b139b81db17c3a525",
+              "outcome": "CONTEXT_ONLY",
+              "note": "VCRO art. 4.1.1, 11\u00b0 a) and b)"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "6211537c22c061ab8566f33aa15a8374baa7f5ffd7c831777aa194eaffc7de68",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Renovation and structural works by construction companies are stability works under this definition, which decides architect and permit questions in Flanders.",
+            "blind": true
+          },
+          "notes": "Addenda B38 and B39 in Bijlage 2 version 1552757 (from 3 November 2026) read; quotes match. No duplicate ACTIVE record of the VCRO definition found."
+        },
+        {
+          "propositionId": "lk-2ddfadb2-0573-4b76-adda-4fe084915f44",
+          "inputSha256": "ef1b6ac16c2598b4fd8d3e31bc65cdc691ccbd36643437077ccf43533a465120",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-65f9fb143ed84aa3c02057bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9b3ae135b61a203066f323f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d76c3121494b946f84900ce7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-24f469d5646dea0809b2b28c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6c6f8dcdbdf738d15bd34070",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b1d40b5cec457e51411550d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1aad9c5ee7160478910e8521",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-adb8c976c0bc35340c762255",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b81458d13cd128fab4ef5a90",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76e0128e0bb3827c8ff8d6dd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-510a78d6f7f6e0a6d35790d3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3c9390a0ab5bf531d6b14aac",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-efb2a35bff75b00bebf2845d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2a1ce330c2735f9ef5900774",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e3241fdf01ea802bdc593ec2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-01117a3835d78b13debedc44",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-84cb9aff4dccf35bf40ed49b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a9868fb69f7516fdea69d605",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-999d4913b9797b9ff332b9ae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8e8b133d626665d0406ae3b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-61cd2a31e9b52b3136954791",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Royal decree of 25 July 2008 on the ASTRID safety commission not read by this reviewer; the record does not rely on it beyond naming the commission."
+          ],
+          "attestation": {
+            "propositionSha256": "ef1b6ac16c2598b4fd8d3e31bc65cdc691ccbd36643437077ccf43533a465120",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Large building and infrastructure works by construction companies in Flanders meet these ASTRID advice thresholds in the permit procedure; the rule binds the advisory body, not the contractor.",
+            "blind": false
+          },
+          "notes": "Art. 35, \u00a7 17 (Codex 1533853, from 1 December 2025) matches; the repeal of the royal decree of 11 January 1993 from 1 June 2015 and the open reading of the reference are stated correctly as unknown. No duplicate ACTIVE record found (other ASTRID records concern the Act of 1998 and the royal decree of 2008). Not attested blind: the record text itself carries reviewer-history wording flagged by the Factory (knownReviewExposure); no review results were opened."
+        },
+        {
+          "propositionId": "lk-35c4413d-847c-464d-8778-ab117cc303c7",
+          "inputSha256": "579e670c21cb77aedb419c35a2427fa887853558407b05a179657d8a9f5fbc11",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a06df09c68ae91f97841662a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6c1210063c930ca66967d19e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d0f7bcd28a9e9c7482b62694",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Architect Act of 20 February 1939 and VCRO architect exemptions not read by this reviewer (when an architect is mandatory is outside this record)."
+          ],
+          "attestation": {
+            "propositionSha256": "579e670c21cb77aedb419c35a2427fa887853558407b05a179657d8a9f5fbc11",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applications for building works prepared for clients of construction companies are filed through the omgevingsloket, with an architect where required.",
+            "blind": false
+          },
+          "notes": "Art. 155 (Codex 1283771, from 23 February 2017, no end date, no future version) matches all three subparagraphs. No duplicate ACTIVE record found. Not attested blind: the record text itself carries reviewer-history wording flagged by the Factory (knownReviewExposure); no review results were opened."
+        },
+        {
+          "propositionId": "lk-f2644987-b68c-4ce4-8c21-9baede56723d",
+          "inputSha256": "111d22637e4c3d10a226547c213284e1cd3061820c949efeaf1cabc9f8651a10",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The exemption in art. 12.4 applies to the acts, whoever carries them out; it is not limited to telecom and fibre contractors and network operators.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Describe the actor as whoever places the listed cables, pipes or installations or rolls out fibre networks (owners, operators or contractors).",
+              "rootCause": "OVERGENERALISED"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "Art. 12.4 holds three independent exemptions (exterior cables and boxes on existing buildings; underground installations and pipes to telecom installations; fibre roll-out). They are kept together correctly but could be split for clean rule use.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally split into three records, one per subparagraph.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-02e7896b6eaeed592ba5f2ea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6fa19445bfbc2db0c1c94161",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e419a703d7502fac7bf3f467",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Arts. 1.2 to 1.6 of the permit-free acts decree (general limits) not reread by this reviewer; the record refers to a companion proposition."
+          ],
+          "attestation": {
+            "propositionSha256": "111d22637e4c3d10a226547c213284e1cd3061820c949efeaf1cabc9f8651a10",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction and installation companies place cables, pipes and fibre networks covered by this Flemish permit exemption.",
+            "blind": false
+          },
+          "notes": "Checked against the Codex consolidation, art. 12.4 version 1539395 from 1 March 2026 (no end date, no future version), chapter 12 Telecommunicatie; Justel quotes and the 1 March 2026 footnote for the fibre paragraph match. Not attested blind: the record text itself carries reviewer-history wording flagged by the Factory (knownReviewExposure); no review results were opened."
+        },
+        {
+          "propositionId": "lk-fb7f3634-2929-4dc1-a733-20ca35877d34",
+          "inputSha256": "664917cf3446c4a8456c03a499d14122a10d80174979d99dcedec0819a3e66dc",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record compresses the whole of art. 3.1 (about 17 separate exemptions, each with its own conditions), the art. 3.2 conditions, the architect-condition history from the decrees of 6 February and 10 July 2026 and the repeal of item 8\u00b0/1 into one proposition. It cannot be checked, applied or later amended as one rule.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e9",
+                "e15",
+                "e19"
+              ],
+              "proposedCorrection": "Split into per-item (or tightly grouped) exemption records for art. 3.1 with the applicable art. 3.2 conditions, a separate record for the architect condition of items 2\u00b0 and 4\u00b0 (from 5 September 2026, Council of State actions pending), and leave the 8\u00b0/1 repeal to the art. 12/1.3 record.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "Details lost in the compression: item 10\u00b0 does not cover solar panels, solar boilers or above-ground heat-pump and air-conditioning parts; the 30 m radius of art. 3.2, 1\u00b0 does not apply to items 7\u00b0/1 and 14\u00b0, although the title says 'the listed works'; item 8\u00b0 (strictly necessary access and driveway, rainwater kept on own land) is omitted.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e6",
+                "e9"
+              ],
+              "proposedCorrection": "Carry these limits into the split records.",
+              "rootCause": "OVERGENERALISED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2c42d51a7592efffe0efb834",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-38265b790236627d547b1344",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-965aafa027f24637f6687283",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c05ab76186f3e24bedc530ce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-236bb62c07b42eac8ea5d508",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c31a0b43a5a54e9b870430c0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5bdd3ceba6c2aa7471c5fa5c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-96fa612104af220317177dd4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e07906a3f54ffa68effa23da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8d5a02cd361ce32266e5d129",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-548eb1b5e1b68b3381633efa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-282d3c3c88d03d495aee7d84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-87f1f7e6dcb8792edc331cd0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9d3de627036248ed2e9a810b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6ec7e2272857d66f9ddc5c96",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d54638ea71939790ebb0e894",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f1ceaf5104b91dd7644a623a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-71edb344e542537ab763445b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-da2dda6a8509d14dfed9e7f7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Arts. 1.2 to 1.6 of the permit-free acts decree (general limits) not reread by this reviewer."
+          ],
+          "attestation": {
+            "propositionSha256": "664917cf3446c4a8456c03a499d14122a10d80174979d99dcedec0819a3e66dc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies carry out fa\u00e7ade, roof, insulation, interior and installation works on non-residential buildings in Flanders under these exemptions.",
+            "blind": false
+          },
+          "notes": "Checked against Codex art. 3.1 version 1549452 (from 5 September 2026) and art. 3.2 version 1539366 (from 1 March 2026), art. 12/1.3 and arts. 14, 15 and 19 of the decree of 10 July 2026; the quoted wording and the timing statement are correct. Not attested blind: the record text itself carries reviewer-history wording flagged by the Factory (knownReviewExposure); no review results were opened."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 36.1,
+          "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 4.3,
+          "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880"
+        }
+      ],
+      "effort": {
+        "toolCalls": 76
+      }
+    }
+  },
+  "baseCommit": "034064f1983847db7ece09c2888ff615f4d4fe6f",
+  "createdAt": "2026-12-23T09:07:19Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
