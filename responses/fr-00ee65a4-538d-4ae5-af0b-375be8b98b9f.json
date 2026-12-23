@@ -1,0 +1,43 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T08:47:29Z",
+  "executorCommit": "9e0a81b0464bc5fb21753cca8204f0809e42ad8d",
+  "requestCommit": "4f8d7246ac1905bc72d2ffe4263a219648cd60e5",
+  "resourceUsage": {
+   "processCpuNanoseconds": 3199715,
+   "processPeakRssBytes": 48340992,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 3199070,
+   "waitedChildCpuNanoseconds": 91304000,
+   "waitedChildPeakRssBytes": 48340992
+  },
+  "runAttempt": "1",
+  "runId": "51290219601",
+  "startedAt": "2026-12-23T08:47:29Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "issues.status",
+ "requestId": "fr-00ee65a4-538d-4ae5-af0b-375be8b98b9f",
+ "requestSha256": "75e259b00b0326652cdd4f30717fc47917b4d4894d16504a72d009fc8b441632",
+ "result": {
+  "claim": {
+   "branch": "legal-factory/fix/issue-1202-1",
+   "claimedAt": "2026-12-22T20:54:46Z",
+   "expiresAt": "2026-12-23T00:54:46Z",
+   "fence": 1,
+   "issue": 1202,
+   "session": "gpt62-regression-20261222-0844",
+   "state": "CLAIMED"
+  },
+  "leaseUsable": false,
+  "pullRequestDirectives": {
+   "COMPLETE": "Closes #1202",
+   "PARTIAL": "Refs #1202"
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-tk18",
+ "status": "OK"
+}
