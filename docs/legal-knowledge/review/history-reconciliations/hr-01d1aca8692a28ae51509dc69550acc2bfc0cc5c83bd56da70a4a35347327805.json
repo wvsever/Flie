@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-a005f955c5f0c2d1a4c5b8f85b0f5f7f9a5e9e36c9fc809becc2c30fe78cac70",
+        "assessmentSha256": "a005f955c5f0c2d1a4c5b8f85b0f5f7f9a5e9e36c9fc809becc2c30fe78cac70",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-f6b07cb3464455643ae9b26ab64ba900d767966e3d04f64e7d60ba59e6762e0c",
+        "assessmentSha256": "f6b07cb3464455643ae9b26ab64ba900d767966e3d04f64e7d60ba59e6762e0c",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "7274b13fbb99728962ba6656e5f769e8c45fb6777556c676e4950ffc4972ce96",
+    "propositionId": "lk-8f8b239e-6380-4b51-bd41-073244630f61",
+    "results": [
+      {
+        "completedAt": "2026-12-15T09:58:00Z",
+        "disposition": "REJECT",
+        "itemSha256": "d421fe1c92bcb58f48df349cbb448f6e592a2c3304897cd3f5e61d2fb59eb64d",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c8f7d5fac997f3768ec28b00b4551fbd3e1de68a5f096d942276f7bab127a589",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T21:56:38Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "1d0b8475f097bc7ae2c01e48db5bc19ca870410d23a437e07b09f68250ed94d6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "ff062d4da3d21c8365eb4d2f7284062524fc00c26b3423b1f336b75b71b21634",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-93dff139f42242841c395621",
+  "fence": 788,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["ACTOR", "SCOPE", "EVIDENCE_AVAILABILITY"],
+  "scope": "Energiedecreet art. 8.2.2 § 1: Government power to provide energy loans, archived Codex version 1463228 (from 2023-01-23).",
+  "conclusion": "The paragraph gives the Government a power (\"kan\"), with a route through energy houses for owners and end consumers and a direct route for end consumers. It is not an operative loan programme and gives nobody a right to a loan. Both reviews say so; relevance and present force are separate. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and notes that the two routes have different applicants. The text confirms this.",
+    "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "States the same power and the optional conditions, and withholds a pass for the missing amendment chain."
+  },
+  "evidence": [
+    {
+      "passageId": "p-0646adc542ed9ee05ad71865",
+      "passageSha256": "361b34b869b3cabd94de527bf33831b6dac80eb15b88b6cb5e56efe218ed4f37",
+      "provision": "Energiedecreet art. 8.2.2 § 1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1463228"
+    }
+  ],
+  "blockers": []
+}

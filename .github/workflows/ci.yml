@@ -54,7 +54,29 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Full history is required by the guard and routing, including an older PR event base.
+          # Routing compares trees over the full history, never file contents. Every job waits for it, so fetch
+          # commits and trees only and check out just the scripts.
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github/scripts
+      - name: Classify changes
+        id: scope
+        env:
+          CI_FULL: ${{ inputs.full }}
+        run: python3 .github/scripts/ci-scope.py
+
+  policy:
+    # Runs beside the selected jobs, so its full checkout (about 40 s) does not delay them. The aggregate check
+    # requires it in every scope.
+    needs: scope
+    name: Guard history and test CI policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Full history is required by the guard, including an older PR event base.
           # Profiling #445 showed that a shallow checkout plus an unshallow fetch added about 19 s.
           # Use the faster single checkout; retain the legal npm and formatting caches below.
           fetch-depth: 0
@@ -81,11 +103,6 @@ jobs:
           python3 .github/scripts/test-merge-queue-recovery.py
           python3 .github/scripts/test-merge-queue-reviewed-import.py
           python3 .github/scripts/test-queue-cancellation-report.py
-      - name: Classify changes
-        id: scope
-        env:
-          CI_FULL: ${{ inputs.full }}
-        run: python3 .github/scripts/ci-scope.py
       - name: Guard proposition revisions and append-only review history
         if: github.event_name == 'pull_request' || github.event_name == 'push'
         env:
@@ -107,12 +124,12 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
         run: python3 scripts/legal-factory.py guard --base origin/main
       - name: Set up Node.js for reduced checks
-        if: steps.scope.outputs.mode == 'markdown'
+        if: needs.scope.outputs.mode == 'markdown'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
       - name: Documentation, secret, licence and release-note checks
-        if: steps.scope.outputs.mode == 'markdown'
+        if: needs.scope.outputs.mode == 'markdown'
         run: npm run check:repo
 
   format:
@@ -431,6 +448,9 @@ jobs:
       actions: read
     strategy:
       fail-fast: false
+      # Main's own run follows every merge and competes with the next queued PR for the account's 20 runners.
+      # It still runs every shard, half at a time.
+      max-parallel: ${{ github.event_name == 'push' && 3 || 6 }}
       matrix:
         project: [mobile-chromium, desktop-chromium]
         shard: [1, 2, 3]
@@ -571,6 +591,8 @@ jobs:
     name: Demo rehearsal (${{ matrix.suite }})
     strategy:
       fail-fast: false
+      # One at a time on main, for the reason given at the browser matrix.
+      max-parallel: ${{ github.event_name == 'push' && 1 || 2 }}
       matrix:
         suite: [guide, export]
     runs-on: ubuntu-24.04
@@ -918,7 +940,19 @@ jobs:
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
     name: Lint, test, build, smoke and browser tests
-    needs: [scope, format, static, backend, frontend, operations, browser, demo-guide, legal_index]
+    needs:
+      [
+        scope,
+        policy,
+        format,
+        static,
+        backend,
+        frontend,
+        operations,
+        browser,
+        demo-guide,
+        legal_index,
+      ]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -927,6 +961,7 @@ jobs:
       - name: Require every selected job to succeed
         env:
           SCOPE_RESULT: ${{ needs.scope.result }}
+          POLICY_RESULT: ${{ needs.policy.result }}
           MODE: ${{ needs.scope.outputs.mode }}
           REDUCED_LEGAL_RESULT: ${{ needs.format.result }}
           STATIC_RESULT: ${{ needs.static.result }}
@@ -940,6 +975,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$SCOPE_RESULT" == success ]] || exit 1
+          [[ "$POLICY_RESULT" == success ]] || { echo "POLICY: $POLICY_RESULT (expected success)"; exit 1; }
           case "$MODE" in
             full|legal|legal-tooling|queue-tooling|markdown) ;;
             *) echo "Invalid CI scope: $MODE"; exit 1 ;;
