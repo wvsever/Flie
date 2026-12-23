@@ -606,9 +606,48 @@ class PreparedPoolTest(Fixture):
         replay = self.send(self.runner(), request)
         self.assertEqual(replay["status"], "OK", replay["errors"])
         self.assertTrue(replay["result"]["replayed"])
+        self.assertIs(response["result"]["poolRefillSuggested"], True)
+        self.assertIs(replay["result"].get("poolRefillSuggested"), True)
         self.assertEqual(replay["result"]["fence"], response["result"]["fence"])
         self.assertEqual(replay["result"]["preparedReview"], response["result"]["preparedReview"])
         self.assertEqual(len(self.runner().ledger_factory().load()["claims"]), 1)
+
+    def test_replayed_pool_claim_keeps_original_or_defaults_missing_refill_hint(self):
+        ex = self.runner()
+        self.assertEqual(self.refill(ex)["status"], "OK")
+        request = self.request("claims.nextPrepared", {})
+        with mock.patch.object(remote, "pool_low_water", return_value=0):
+            response, _ = ex.process(json.dumps(request).encode(), request["requestId"] + ".json", SESSION_A)
+        self.assertEqual(response["status"], "OK", response["errors"])
+        self.assertIs(response["result"]["poolRefillSuggested"], False)
+        fresh = self.runner()
+        led = fresh.ledger(request)
+        self.assertIs(remote.replayed(fresh, led, request)["poolRefillSuggested"], False)
+        # Claims recorded before the hint was persisted must still wake the refill check.
+        data = led.load()
+        del data["claims"][0]["poolRefillSuggested"]
+        with mock.patch.object(led, "load", return_value=data):
+            self.assertIs(remote.replayed(fresh, led, request)["poolRefillSuggested"], True)
+
+    def test_replayed_low_water_allocation_wakes_refill_job(self):
+        ex = self.runner()
+        self.assertEqual(self.refill(ex)["status"], "OK")
+        request = self.request("claims.nextPrepared", {})
+        raw = json.dumps(request).encode()
+        lost, _ = ex.process(raw, request["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        fresh = self.runner()
+        rows = [(request["createdAt"], f"{remote.REQUEST_DIR}/{request['requestId']}.json", raw)]
+        output = self.base / "output"
+        with mock.patch.object(cli, "branch_problem", return_value=None), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.process_branch(fresh, remote.REQUEST_PREFIX + SESSION_A, fresh.head(),
+                                                "origin/main", lane="serialized", pending_rows=rows), 1)
+        self.assertEqual(output.read_text(), "pool_refill=1\n")
+        self.assertEqual(len(fresh.ledger_factory().load()["claims"]), 1)
 
     def test_live_pool_claim_refreshes_context_after_main_changes(self):
         old = self.runner()
