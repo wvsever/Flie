@@ -58,8 +58,6 @@ export type RouteId =
   | 'invoice.lines.add'
   | 'invoice.line.remove'
   | 'project.billable'
-  | 'invoiceTaxCodes.create'
-  | 'invoiceTaxCode.update'
   | 'invoiceSettings.save'
   | 'engagement.posting.set'
   | 'engagement.workerCategory.set'
@@ -425,8 +423,6 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/invoices/:id/lines', methods: { POST: 'invoice.lines.add' } },
   { path: '/invoices/:id/lines/:lineId/remove', methods: { POST: 'invoice.line.remove' } },
   { path: '/projects/:id/billable', methods: { GET: 'project.billable' } },
-  { path: '/invoice-tax-codes', methods: { POST: 'invoiceTaxCodes.create' } },
-  { path: '/invoice-tax-codes/:id', methods: { PATCH: 'invoiceTaxCode.update' } },
   { path: '/invoice-settings', methods: { PUT: 'invoiceSettings.save' } },
   { path: '/safety', methods: { GET: 'safety.get' } },
   { path: '/safety-qualifications', methods: { POST: 'safetyQualifications.create' } },

@@ -1,4 +1,5 @@
 import type { QuotationStore, StoredRevision } from '../../application/quotations';
+import { mirrorTaxCodes } from './d1-tax-code-store';
 import type {
   LineKind,
   Quotation,
@@ -6,16 +7,7 @@ import type {
   QuotationRevision,
   QuotationUnit,
   RevisionState,
-  TaxCode,
 } from '../../domain/quotations';
-
-interface TaxCodeRow {
-  id: string;
-  label: string;
-  rate_basis_points: number;
-  state: 'active' | 'archived';
-  version: number;
-}
 
 interface QuotationRow {
   id: string;
@@ -58,14 +50,6 @@ interface LineRow {
   tax_rate_basis_points: number;
   net_cents: number;
 }
-
-const toTaxCode = (r: TaxCodeRow): TaxCode => ({
-  id: r.id,
-  label: r.label,
-  rateBasisPoints: r.rate_basis_points,
-  archived: r.state === 'archived',
-  version: r.version,
-});
 
 const toQuotation = (r: QuotationRow): Quotation => ({
   id: r.id,
@@ -131,7 +115,7 @@ export class D1QuotationStore implements QuotationStore {
   private audit(
     actorId: string,
     action: string,
-    type: 'quotation-tax-code' | 'quotation' | 'quotation-revision',
+    type: 'quotation' | 'quotation-revision',
     id: string,
     version: number,
     now: string,
@@ -144,68 +128,6 @@ export class D1QuotationStore implements QuotationStore {
          ${onlyIfChanged ? 'WHERE changes() = 1' : ''}`,
       )
       .bind(this.newId(), actorId, action, type, id, now, version);
-  }
-
-  async listTaxCodes(): Promise<TaxCode[]> {
-    const rows = await this.db
-      .prepare('SELECT * FROM quotation_tax_codes ORDER BY state, label, id LIMIT 500')
-      .all<TaxCodeRow>();
-    return rows.results.map(toTaxCode);
-  }
-
-  async getTaxCode(id: string): Promise<TaxCode | null> {
-    const row = await this.db
-      .prepare('SELECT * FROM quotation_tax_codes WHERE id = ?')
-      .bind(id)
-      .first<TaxCodeRow>();
-    return row === null ? null : toTaxCode(row);
-  }
-
-  async createTaxCode(
-    actorId: string,
-    code: TaxCode,
-    now: string,
-  ): Promise<'created' | 'duplicate'> {
-    try {
-      await this.db.batch([
-        this.db
-          .prepare(
-            `INSERT INTO quotation_tax_codes (id, label, rate_basis_points, state, version, created_at, updated_at)
-             VALUES (?, ?, ?, 'active', 1, ?, ?)`,
-          )
-          .bind(code.id, code.label, code.rateBasisPoints, now, now),
-        this.audit(actorId, 'quotation-tax-code.added', 'quotation-tax-code', code.id, 1, now),
-      ]);
-      return 'created';
-    } catch (error: unknown) {
-      if (isDuplicate(error)) return 'duplicate';
-      throw error;
-    }
-  }
-
-  async updateTaxCode(
-    actorId: string,
-    code: TaxCode,
-    expectedVersion: number,
-    now: string,
-  ): Promise<boolean> {
-    const [updated] = await this.db.batch([
-      this.db
-        .prepare(
-          `UPDATE quotation_tax_codes SET state = ?, version = version + 1, updated_at = ?
-           WHERE id = ? AND version = ?`,
-        )
-        .bind(code.archived ? 'archived' : 'active', now, code.id, expectedVersion),
-      this.audit(
-        actorId,
-        code.archived ? 'quotation-tax-code.archived' : 'quotation-tax-code.restored',
-        'quotation-tax-code',
-        code.id,
-        code.version,
-        now,
-      ),
-    ]);
-    return (updated?.meta.changes ?? 0) === 1;
   }
 
   async listQuotations(): Promise<Quotation[]> {
@@ -379,6 +301,7 @@ export class D1QuotationStore implements QuotationStore {
   ): Promise<boolean> {
     try {
       await this.db.batch([
+        ...mirrorTaxCodes(this.db),
         this.db
           .prepare(
             `UPDATE quotation_revisions SET title = ?, version = version + 1, updated_at = ?
