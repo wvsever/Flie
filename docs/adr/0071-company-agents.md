@@ -1,6 +1,6 @@
 # ADR 0071 — The company's own agent proposes, a person decides
 
-Status: proposed on 23 December 2026, not built. It adds a way to sign in and lets software outside Flie read company records, so it waits for the project owner ([D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6)); item 193 of the [owner's checklist](../owner-decisions.md). Nothing here is legal advice.
+Status: accepted by the project owner on 23 December 2026, with all three recommendations under [What the owner decides](#what-the-owner-decides); item 193 of the [owner's checklist](../owner-decisions.md). Register entry: [D-169a0cc3-e22b-4705-98c8-3a985cc4172e](../decisions-details.md#d-169a0cc3-e22b-4705-98c8-3a985cc4172e). Step 1 of the [delivery](#delivery-and-acceptance) is built locally with synthetic data ([notes](#implementation-notes-step-1-23-december-2026)); steps 2 to 4 are not built, and the pilot needs its own approval. Nothing here is legal advice.
 
 ## Context
 
@@ -121,3 +121,15 @@ Each permission is given separately; none is on by default.
 1. **The principle:** an agent only proposes, and a person records each item. *Recommended: yes.*
 2. **Worker papers in the first version,** as a separate permission that is off by default. *Recommended: yes; the alternative is company papers only, which shares less personal data but leaves out Limosa and A1.*
 3. **Local MCP program first,** with web-only assistants waiting for a later decision. *Recommended: yes; the alternative is OAuth from the start, which reaches more assistants but is a larger security change.*
+
+## Implementation notes: step 1 (23 December 2026)
+
+Built: the agent's record and key, the separate routes, the limits and **Settings → Agents**. An agent can read and nothing else; the page says so. Where the build adds detail to the decision:
+
+- **Migration 0101** adds `agents`. An agent needs at least one permission, and the server refuses to make one unless the administrator confirmed what is shared. An agent whose key ended still counts towards the five until it is revoked.
+- **Two agent routes**, both reads: `GET /agent/self` (what this key may do, until when) and `GET /agent/papers` (the subjects and their current papers, field by field, with the company's date).
+- **Permissions do not change.** To give an agent other permissions, revoke it and make another.
+- **The third rate limit** has its own binding, `AGENT_RATE_LIMIT`. An installation without it counts in memory. A refusal is logged and does not appear in the administrators' alert, which lists members.
+- **Last use** is written at most once an hour, so reading costs few database writes. Reads are not in the audit trail; making an agent, replacing its key and revoking it are.
+- **The agent column in `audit_events`** comes with proposals, since an agent records nothing yet.
+- **A key outlives the administrator who made it.** Deactivating that member does not end the agent, because the agent belongs to the company. The page shows who made each agent; revoke it or give it a new key when a person who could have copied the key leaves.

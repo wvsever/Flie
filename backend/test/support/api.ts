@@ -27,6 +27,7 @@ export function execStatements(sql: string): string {
 export async function resetDatabase(): Promise<void> {
   await env.DB.batch(
     [
+      'agents',
       'snag_links',
       'snag_photos',
       'snag_changes',
@@ -159,6 +160,7 @@ export function workerEnv(overrides: EnvOverrides = {}): Env {
     DEV_SIGN_IN: 'enabled',
     AUTH_RATE_LIMIT: UNLIMITED,
     MUTATION_RATE_LIMIT: UNLIMITED,
+    AGENT_RATE_LIMIT: UNLIMITED,
     ...overrides,
   } as Env;
 }

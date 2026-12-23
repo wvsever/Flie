@@ -14,6 +14,7 @@ import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 const SMALL: Readonly<Record<LimitKind, LimitRule>> = {
   auth: { limit: 3, periodSeconds: 60 },
   mutation: { limit: 3, periodSeconds: 60 },
+  agent: { limit: 3, periodSeconds: 60 },
 };
 
 /** Bindings backed by a memory limiter with small limits and a clock the test moves. */
@@ -96,17 +97,20 @@ describe('which requests are limited', () => {
   it('match the bindings in the deployment template, in every environment', () => {
     const entries = [
       ...template.matchAll(
-        /"name": "(AUTH|MUTATION)_RATE_LIMIT",[^}]*"simple": \{ "limit": (\d+), "period": (\d+) \}/g,
+        /"name": "(AUTH|MUTATION|AGENT)_RATE_LIMIT",[^}]*"simple": \{ "limit": (\d+), "period": (\d+) \}/g,
       ),
     ].map(([, name, limit, period]) => [name, Number(limit), Number(period)]);
     expect(entries).toEqual([
       // staging, demo (ADR 0016) and production
       ['AUTH', LIMITS.auth.limit, LIMITS.auth.periodSeconds],
       ['MUTATION', LIMITS.mutation.limit, LIMITS.mutation.periodSeconds],
+      ['AGENT', LIMITS.agent.limit, LIMITS.agent.periodSeconds],
+      // A demo has no agents (ADR 0071), so no limit for them.
       ['AUTH', LIMITS.auth.limit, LIMITS.auth.periodSeconds],
       ['MUTATION', LIMITS.mutation.limit, LIMITS.mutation.periodSeconds],
       ['AUTH', LIMITS.auth.limit, LIMITS.auth.periodSeconds],
       ['MUTATION', LIMITS.mutation.limit, LIMITS.mutation.periodSeconds],
+      ['AGENT', LIMITS.agent.limit, LIMITS.agent.periodSeconds],
     ]);
   });
 

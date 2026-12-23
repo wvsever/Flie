@@ -2021,6 +2021,49 @@ export const pagesNl: PageMessages = {
   'customerInvite.expires': 'Deze uitnodiging werkt één keer, tot {date}.',
   'customerInvite.invalid':
     'Deze uitnodigingslink is niet geldig, verlopen of al gebruikt. Vraag {company} om een nieuwe.',
+  'agents.title': 'Agents',
+  'agents.linkHint': 'een sleutel voor de eigen AI-assistent van je bedrijf',
+  'agents.back': 'Instellingen',
+  'agents.intro':
+    'Geef de eigen AI-assistent van je bedrijf een eigen sleutel in plaats van de aanmelding van een collega. Voorlopig kan een agent alleen de velden hieronder lezen. Papieren klaarzetten voor je goedkeuring komt later.',
+  'agents.active': 'Actief',
+  'agents.expired': 'Sleutel verlopen',
+  'agents.revoked': 'Ingetrokken',
+  'agents.none': 'Nog geen agents.',
+  'agents.list': 'Jullie agents',
+  'agents.until': 'sleutel werkt tot {date}',
+  'agents.lastUsed': 'laatst gebruikt op {date}',
+  'agents.neverUsed': 'nog niet gebruikt',
+  'agents.madeBy': 'gemaakt door {name}',
+  'agents.company': 'Papieren van bedrijven',
+  'agents.worker': 'Papieren van werknemers',
+  'agents.companyShares':
+    'Deelt de namen van je onderaannemers en, voor hun verzekeringen en andere papieren, de soort, naam, referentie en datums.',
+  'agents.workerShares':
+    'Deelt de namen van werknemers die nu of binnen 30 dagen aan de slag zijn, hun werkgever en, voor hun Limosa, A1, arbeidsvergunning en kwalificaties, de referentie, de datums en het land van een A1.',
+  'agents.new': 'Nieuwe agent',
+  'agents.name': 'Naam',
+  'agents.nameHint': 'Bijvoorbeeld de naam van de assistent. Ze staat in het auditspoor.',
+  'agents.may': 'Wat hij mag lezen',
+  'agents.days': 'Sleutel werkt gedurende',
+  'agents.daysOption': '{days} dagen',
+  'agents.confirm':
+    'Ik begrijp dat wat de agent leest naar de AI-leverancier gaat die ons bedrijf koos, en dat ons bedrijf beslist of dat mag.',
+  'agents.create': 'Agent maken',
+  'agents.key': 'Sleutel van {name}',
+  'agents.keyReady':
+    'Kopieer deze sleutel nu en bewaar hem waar je agent zijn geheimen leest. Flie toont hem alleen deze keer.',
+  'agents.copy': 'Sleutel kopiëren',
+  'agents.keyLost':
+    'De agent bestaat, maar zijn sleutel kan niet meer getoond worden. Geef hem een nieuwe sleutel.',
+  'agents.replace': 'Nieuwe sleutel',
+  'agents.replaceFor': 'Nieuwe sleutel voor {name}',
+  'agents.confirmReplace': '{name} een nieuwe sleutel geven? De oude sleutel stopt meteen.',
+  'agents.revoke': 'Intrekken',
+  'agents.revokeFor': '{name} intrekken',
+  'agents.confirmRevoke':
+    '{name} intrekken? De sleutel stopt meteen en de agent kan niet meer gebruikt worden.',
+  'agents.tooMany': 'Hoogstens vijf agents. Trek er een in die je niet meer gebruikt.',
   'links.title': 'Een leeslink delen',
   'links.intro':
     'Stuur de klant voor een kleine klus een link in plaats van een uitnodiging. Die toont de bevestigde bezoeken, wat voor te bereiden en de foto’s die u voor de klant koos, verder niets, en laat geen wijzigingen toe.',

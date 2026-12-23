@@ -2053,6 +2053,50 @@ export const pagesFr: PageMessages = {
   'customerInvite.expires': 'Cette invitation peut être utilisée une fois, jusqu’au {date}.',
   'customerInvite.invalid':
     'Ce lien d’invitation n’est pas valide, a expiré ou a déjà été utilisé. Demandez-en un nouveau à {company}.',
+  'agents.title': 'Agents',
+  'agents.linkHint': 'une clé pour l’assistant IA de votre entreprise',
+  'agents.back': 'Paramètres',
+  'agents.intro':
+    'Donnez à l’assistant IA de votre entreprise sa propre clé plutôt que la connexion d’un collègue. Pour l’instant, un agent peut seulement lire les champs ci-dessous. La préparation de documents à approuver viendra plus tard.',
+  'agents.active': 'Actif',
+  'agents.expired': 'Clé expirée',
+  'agents.revoked': 'Retiré',
+  'agents.none': 'Pas encore d’agent.',
+  'agents.list': 'Vos agents',
+  'agents.until': 'clé valable jusqu’au {date}',
+  'agents.lastUsed': 'utilisé la dernière fois le {date}',
+  'agents.neverUsed': 'pas encore utilisé',
+  'agents.madeBy': 'créé par {name}',
+  'agents.company': 'Documents des entreprises',
+  'agents.worker': 'Documents des travailleurs',
+  'agents.companyShares':
+    'Partage les noms de vos sous-traitants et, pour leurs assurances et autres documents, le type, le nom, la référence et les dates.',
+  'agents.workerShares':
+    'Partage les noms des travailleurs occupés maintenant ou qui commencent dans les 30 jours, leur employeur et, pour leurs Limosa, A1, permis de travail et qualifications, la référence, les dates et le pays d’un A1.',
+  'agents.new': 'Nouvel agent',
+  'agents.name': 'Nom',
+  'agents.nameHint': 'Par exemple le nom de l’assistant. Il figure dans la piste d’audit.',
+  'agents.may': 'Ce qu’il peut lire',
+  'agents.days': 'Clé valable pendant',
+  'agents.daysOption': '{days} jours',
+  'agents.confirm':
+    'Je comprends que ce que l’agent lit est transmis au fournisseur d’IA choisi par notre entreprise, et que notre entreprise décide si c’est permis.',
+  'agents.create': 'Créer l’agent',
+  'agents.key': 'Clé de {name}',
+  'agents.keyReady':
+    'Copiez cette clé maintenant et conservez-la là où votre agent lit ses secrets. Flie ne l’affiche qu’une seule fois.',
+  'agents.copy': 'Copier la clé',
+  'agents.keyLost':
+    'L’agent existe, mais sa clé ne peut plus être affichée. Donnez-lui une nouvelle clé.',
+  'agents.replace': 'Nouvelle clé',
+  'agents.replaceFor': 'Nouvelle clé pour {name}',
+  'agents.confirmReplace':
+    'Donner une nouvelle clé à {name} ? L’ancienne clé cesse aussitôt de fonctionner.',
+  'agents.revoke': 'Retirer',
+  'agents.revokeFor': 'Retirer {name}',
+  'agents.confirmRevoke':
+    'Retirer {name} ? Sa clé cesse aussitôt de fonctionner et l’agent ne pourra plus être utilisé.',
+  'agents.tooMany': 'Cinq agents au maximum. Retirez-en un que vous n’utilisez plus.',
   'links.title': 'Partager un lien en lecture seule',
   'links.intro':
     'Pour un petit chantier, envoyez au client un lien plutôt qu’une invitation. Il montre les passages confirmés, ce qu’il faut préparer et les photos choisies pour le client, rien d’autre, et ne permet aucune modification.',

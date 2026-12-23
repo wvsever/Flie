@@ -133,6 +133,9 @@ import {
   updateDocument,
   type DossierDeps,
 } from '../application/dossier';
+import * as agents from '../application/agents';
+import type { AgentActor } from '../application/agent-ports';
+import { agentDeps, resolveAgent } from './agent-auth';
 import { D1DossierStore } from './adapters/d1-dossier-store';
 import * as safety from '../application/safety';
 import { D1SafetyStore } from './adapters/d1-safety-store';
@@ -238,7 +241,7 @@ import {
 } from './cookies';
 import type { Env } from './env';
 import { jsonResponse, problemResponse, readJson, type ProblemDetails } from './http';
-import { API_VERSION, classifyRoute, isCustomerRoute, type RouteId } from './routes';
+import { API_VERSION, classifyRoute, isAgentRoute, isCustomerRoute, type RouteId } from './routes';
 import * as customers from '../application/customers';
 import type { CustomerDeps } from '../application/customers';
 import type {
@@ -285,6 +288,9 @@ interface Context {
   /** The customer behind a request to a customer route (BC18); always null on staff routes. */
   readonly customer: CustomerActor | null;
   readonly customers: CustomerDeps;
+  /** The agent behind a request to an agent route (ADR 0071); always null elsewhere. */
+  readonly agent: AgentActor | null;
+  readonly agents: agents.AgentDeps;
 }
 
 type Handler = (context: Context) => Promise<Response>;
@@ -2418,6 +2424,47 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       ),
     ),
 
+  // ---- The company's agents (ADR 0071): administrators manage, an agent reads ----
+  'agents.list': async (c) =>
+    respond(c, await agents.listAgents(c.agents, c.actor), (list) => ({ agents: list })),
+  'agents.create': (c) =>
+    demoRestricted(c.demo)
+      ? Promise.resolve(demoDisabled(c))
+      : withJson(c, async (body) => {
+          const result = await agents.createAgent(c.agents, c.actor, body);
+          const replayed = result.ok && result.value.key === null;
+          return respond(c, result, (created) => created, replayed ? 200 : 201);
+        }),
+  'agents.key.replace': (c) =>
+    demoRestricted(c.demo)
+      ? Promise.resolve(demoDisabled(c))
+      : withJson(c, async (body) =>
+          respond(
+            c,
+            await agents.replaceAgentKey(c.agents, c.actor, id(c), body),
+            (replaced) => replaced,
+          ),
+        ),
+  'agents.revoke': async (c) =>
+    respond(c, await agents.revokeAgent(c.agents, c.actor, id(c)), (agent) => agent),
+  'agent.self': (c) =>
+    Promise.resolve(
+      c.agent === null
+        ? failureResponse({ kind: 'unauthenticated' }, c.requestId)
+        : jsonResponse(
+            {
+              displayName: c.agent.displayName,
+              companyPapers: c.agent.companyPapers,
+              workerPapers: c.agent.workerPapers,
+              keyExpiresAt: c.agent.keyExpiresAt,
+            },
+            200,
+            c.requestId,
+          ),
+    ),
+  'agent.papers': async (c) =>
+    respond(c, await agents.readAgentPapers(c.sites, c.agent), (papers) => papers),
+
   // ---- Read-only project links (BC18 slice 2): administrators share, anyone with one reads ----
   'project.links.list': async (c) =>
     respond(
@@ -2934,7 +2981,7 @@ export default {
           // (BC18, ADR 0029): each kind of session is anonymous on the other's routes.
           const customerRoute = isCustomerRoute(match.route);
           const actor =
-            customerRoute || demo === 'misconfigured'
+            customerRoute || isAgentRoute(match.route) || demo === 'misconfigured'
               ? null
               : demo === 'authenticated'
                 ? (reviewer?.persona ?? null)
@@ -2945,6 +2992,10 @@ export default {
             demo === 'none' || demo === 'public'
               ? await resolveCustomerActor(match.route, request, customersDeps)
               : null;
+          // Agents exist only on a company's own installation, never on a demo.
+          const agentsDeps = agentDeps(env.DB, deps);
+          const agent =
+            demo === 'none' ? await resolveAgent(match.route, request, agentsDeps) : null;
           const limit = limitFor(
             match.route,
             request.method,
@@ -2952,17 +3003,19 @@ export default {
             request.headers.get('cf-connecting-ip'),
             reviewer?.reviewerId ?? null,
             customer?.customerId ?? null,
+            agent?.agentId ?? null,
           );
           // Counted before the handler runs, so a refused request changes nothing.
           if (limit !== null && !(await rateLimiter(env).allow(limit.kind, limit.key))) {
-            if (customer !== null)
-              // Logged only: the administrator's alert lists members' limits, not customers'.
+            if (customer !== null || limit.kind === 'agent')
+              // Logged only: the administrator's alert lists members' limits, not customers' or
+              // agents'.
               console.warn(
                 JSON.stringify({
                   level: 'warn',
                   requestId,
                   message: 'rate limit hit',
-                  kind: 'customer',
+                  kind: customer !== null ? 'customer' : 'agent',
                 }),
               );
             else await noteRefusal(env, requestId, limit.kind, actor?.userId ?? null);
@@ -2994,6 +3047,8 @@ export default {
             reviewerDeps,
             customer,
             customers: customersDeps,
+            agent,
+            agents: agentsDeps,
           };
           return await HANDLERS[match.route](context);
         }

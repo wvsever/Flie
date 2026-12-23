@@ -1993,6 +1993,48 @@ export const pagesEn = {
   'customerInvite.expires': 'This invitation can be used once, until {date}.',
   'customerInvite.invalid':
     'This invitation link is not valid, has expired or was already used. Ask {company} for a new one.',
+  'agents.title': 'Agents',
+  'agents.linkHint': 'a key for your company’s own AI assistant',
+  'agents.back': 'Settings',
+  'agents.intro':
+    'Give your company’s own AI assistant its own key instead of a colleague’s sign-in. For now an agent can only read the fields listed below. Preparing papers for your approval comes later.',
+  'agents.active': 'Active',
+  'agents.expired': 'Key ended',
+  'agents.revoked': 'Revoked',
+  'agents.none': 'No agents yet.',
+  'agents.list': 'Your agents',
+  'agents.until': 'key works until {date}',
+  'agents.lastUsed': 'last used on {date}',
+  'agents.neverUsed': 'not used yet',
+  'agents.madeBy': 'made by {name}',
+  'agents.company': 'Company papers',
+  'agents.worker': 'Worker papers',
+  'agents.companyShares':
+    'Shares the names of your subcontractors and, for their insurance and other papers, the kind, name, reference and dates.',
+  'agents.workerShares':
+    'Shares the names of workers engaged now or starting within 30 days, their employer and, for their Limosa, A1, work permit and qualifications, the reference, dates and an A1’s country.',
+  'agents.new': 'New agent',
+  'agents.name': 'Name',
+  'agents.nameHint': 'For example the assistant’s name. It appears in the audit trail.',
+  'agents.may': 'What it may read',
+  'agents.days': 'Key works for',
+  'agents.daysOption': '{days} days',
+  'agents.confirm':
+    'I understand that what the agent reads goes to the AI provider our company chose, and that our company decides whether that is allowed.',
+  'agents.create': 'Make agent',
+  'agents.key': 'Key of {name}',
+  'agents.keyReady':
+    'Copy this key now and store it where your agent reads its secrets. Flie shows it only this once.',
+  'agents.copy': 'Copy key',
+  'agents.keyLost': 'The agent exists, but its key can no longer be shown. Give it a new key.',
+  'agents.replace': 'New key',
+  'agents.replaceFor': 'New key for {name}',
+  'agents.confirmReplace': 'Give {name} a new key? The old key stops at once.',
+  'agents.revoke': 'Revoke',
+  'agents.revokeFor': 'Revoke {name}',
+  'agents.confirmRevoke':
+    'Revoke {name}? Its key stops at once and the agent cannot be used again.',
+  'agents.tooMany': 'At most five agents. Revoke one you no longer use.',
   'links.title': 'Share a read-only link',
   'links.intro':
     'For a small job, send the customer a link instead of an invitation. It shows the confirmed visits, what to prepare and the photos you chose for the customer, nothing else, and allows no changes.',

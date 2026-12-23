@@ -186,6 +186,7 @@ export const AUDIT_RECORD_TYPES = [
   'trip',
   // Read-only project links (BC18): their events go once the link itself is deleted.
   'project-link',
+  'agent',
   'customer',
   'customer-invitation',
   'customer-access',

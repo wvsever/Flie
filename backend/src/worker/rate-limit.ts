@@ -1,13 +1,14 @@
 /**
- * Rate limits (REL1, ADR 0015). Two limits, each a fixed window of 60 seconds:
- * sign-in steps per client address, and changes per signed-in member. Both are
+ * Rate limits (REL1, ADR 0015). Three limits, each a fixed window of 60 seconds:
+ * sign-in steps per client address, changes per signed-in member, and every request
+ * of one of the company's agents (ADR 0071). The first two are
  * generous: a crew signing in from one site network, or a phone replaying a
  * fortnight's offline backlog, stays well under them. They stop a runaway client
  * or script from filling D1 and the free daily allowances.
  */
-import { isCustomerRoute, type RouteId } from './routes';
+import { isAgentRoute, isCustomerRoute, type RouteId } from './routes';
 
-export type LimitKind = 'auth' | 'mutation';
+export type LimitKind = 'auth' | 'mutation' | 'agent';
 
 export interface LimitRule {
   /** Requests allowed in one window. */
@@ -20,6 +21,7 @@ export interface LimitRule {
 export const LIMITS: Readonly<Record<LimitKind, LimitRule>> = {
   auth: { limit: 600, periodSeconds: 60 },
   mutation: { limit: 300, periodSeconds: 60 },
+  agent: { limit: 60, periodSeconds: 60 },
 };
 
 /**
@@ -57,8 +59,11 @@ export function limitFor(
   clientAddress: string | null,
   reviewerId: string | null = null,
   customerId: string | null = null,
+  agentId: string | null = null,
 ): { kind: LimitKind; key: string } | null {
   if (AUTH_ROUTES.has(route)) return { kind: 'auth', key: `auth:${clientAddress ?? 'unknown'}` };
+  if (isAgentRoute(route))
+    return agentId === null ? null : { kind: 'agent', key: `agent:${agentId}` };
   if (isCustomerRoute(route))
     return customerId === null ? null : { kind: 'mutation', key: `customer:${customerId}` };
   // Research requests are read-only but consume bounded storage reads. Use the existing
@@ -135,9 +140,17 @@ const memory = new MemoryRateLimiter();
 export function rateLimiter(env: {
   readonly AUTH_RATE_LIMIT?: RateLimit;
   readonly MUTATION_RATE_LIMIT?: RateLimit;
+  readonly AGENT_RATE_LIMIT?: RateLimit;
 }): RateLimiter {
   if (env.AUTH_RATE_LIMIT !== undefined && env.MUTATION_RATE_LIMIT !== undefined)
-    return new BindingRateLimiter({ auth: env.AUTH_RATE_LIMIT, mutation: env.MUTATION_RATE_LIMIT });
+    return new BindingRateLimiter({
+      auth: env.AUTH_RATE_LIMIT,
+      mutation: env.MUTATION_RATE_LIMIT,
+      // An installation configured before ADR 0071 has no third binding: count in memory.
+      agent: env.AGENT_RATE_LIMIT ?? {
+        limit: async ({ key }) => ({ success: await memory.allow('agent', key) }),
+      },
+    });
   return memory;
 }
 

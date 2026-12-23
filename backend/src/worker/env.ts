@@ -33,6 +33,7 @@ export interface Env {
    */
   readonly AUTH_RATE_LIMIT?: RateLimit;
   readonly MUTATION_RATE_LIMIT?: RateLimit;
+  readonly AGENT_RATE_LIMIT?: RateLimit;
   /** "enabled" only in local development configuration; also requires a loopback host. */
   readonly DEV_SIGN_IN?: string;
   /**

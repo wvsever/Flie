@@ -248,7 +248,10 @@ export async function setPosting(
  * The engagement shown for a worker: the one covering the day or, failing that, the first one
  * starting within the next 30 days, as the Dossier page lists it.
  */
-function shownEngagement(engagements: readonly Engagement[], date: LocalDate): Engagement | null {
+export function shownEngagement(
+  engagements: readonly Engagement[],
+  date: LocalDate,
+): Engagement | null {
   const current = engagements.find(
     (engagement) =>
       engagement.startsOn <= date && (engagement.endsOn === null || engagement.endsOn >= date),

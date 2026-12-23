@@ -60,6 +60,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/permit-reminders',
     loadComponent: () => import('./permit-reminders').then((m) => m.PermitRemindersPage),
   },
+  // The company's own agents and their keys (ADR 0071), linked from Settings.
+  {
+    path: 'settings/agents',
+    loadComponent: () => import('./agents').then((m) => m.Agents),
+  },
   // The yearly counts of royal decree no. 213, art. 7 for construction (BC22, ADR 0044), linked
   // from Hours and from the working-time arrangements.
   {

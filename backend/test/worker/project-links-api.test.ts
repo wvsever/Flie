@@ -419,7 +419,11 @@ describe('opening a read-only project link', () => {
     });
     const { token } = await newLink();
     const limiter = new MemoryRateLimiter(
-      { auth: { limit: 2, periodSeconds: 60 }, mutation: { limit: 100, periodSeconds: 60 } },
+      {
+        auth: { limit: 2, periodSeconds: 60 },
+        mutation: { limit: 100, periodSeconds: 60 },
+        agent: { limit: 100, periodSeconds: 60 },
+      },
       () => 0,
     );
     const binding = (kind: LimitKind): RateLimit => ({

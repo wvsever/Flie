@@ -119,6 +119,7 @@ export class Settings implements OnInit {
       title: 'permitReminders.title',
       hint: 'permitReminders.linkHint',
     },
+    { path: '/settings/agents', title: 'agents.title', hint: 'agents.linkHint' },
   ];
   private readonly api = inject(Api);
   private readonly profile = inject(CompanyProfile);

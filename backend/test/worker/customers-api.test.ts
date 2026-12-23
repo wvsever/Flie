@@ -621,7 +621,11 @@ describe('customer rate limits', () => {
     const firstSession = await customerSignIn(first.id);
     const secondSession = await customerSignIn(second.id);
     const limiter = new MemoryRateLimiter(
-      { auth: { limit: 100, periodSeconds: 60 }, mutation: { limit: 3, periodSeconds: 60 } },
+      {
+        auth: { limit: 100, periodSeconds: 60 },
+        mutation: { limit: 3, periodSeconds: 60 },
+        agent: { limit: 3, periodSeconds: 60 },
+      },
       () => 60_000 * 1000,
     );
     const binding = (kind: LimitKind): RateLimit => ({

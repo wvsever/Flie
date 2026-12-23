@@ -2410,3 +2410,21 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `CHECK_JOBS=1 CHECK_PORT_OFFSET=7 npm run check` passed every step in one run (778 s), with BC29's item 178 included: backend 549 unit, 1004 in workerd and 21 on Node.js; Angular 955 tests in 137 files; demo walk 27; browser tests 320; first download 299.29 kB of 300 kB (80.89 kB Brotli), unchanged; the new page is a lazy chunk of about 25 kB. A first build added 0.34 kB to the first download, because two template expressions pulled extra Angular instructions into the shared runtime; they moved into the component and the size returned to 299.29 kB.
 - **Not covered:** a social secretariat's confirmation of the counts; the RVA application's own fields (unknown); planning a crew or a site in one action; Fable's review of the wording; physical phones.
 
+## EV-a390a359-9d61-44df-b924-cc607b22c636
+
+**Company agents: identity, key and separate routes (ADR 0071, step 1)**
+
+**Gate** — [ADR 0071](adr/0071-company-agents.md), delivery step 1, accepted by the project owner on 23 December 2026.
+
+**Required evidence** — A missing, wrong, ended, revoked or replaced key gets 401; a key gives nothing on any staff or customer route and a session nothing on any agent route, over the whole route list; each permission shows only its listed fields; the limits hold.
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0101. Linux container, Node 22. Hosted CI has not run on this change.
+
+- **API:** `backend/test/worker/agents-api.test.ts`, 14 tests: the key is shown once and only its hash is stored, in no answer or audit event; administrators only; the refusals per field; five agents, also when six are asked for at once; a replaced, ended or revoked key refused on the next request; none made or honoured on a demo; over every route outside `/agent/`, a key gets the answer an anonymous request gets; every member session gets 401 on the agent routes; wrong, malformed and misplaced keys; 60 requests a minute per agent, also without the third binding; last use noted hourly; each permission shows only its fields, no note or *seen* mark, and only workers engaged now or starting within 30 days.
+- **Screen:** `frontend/src/app/pages/agents.spec.ts`, 3 tests: nothing ticked by default, the confirmation, the key shown once, a lost answer retried as the same request, replacing and revoking after a question.
+- **Browser:** `tests/e2e/agents.spec.ts` (an administrator makes an agent, its key reads papers and gets 401 on the dossier, then it is revoked; a supervisor finds no page) with `accessibility.spec.ts`, where the page is checked in three languages, and `shell.spec.ts`: 58 passed on mobile and desktop Chromium.
+- **Suites:** backend 553 unit, 1,019 in workerd and 21 on Node.js; Angular 958 in 138 files; type checks, lint and repository checks passed. Backup rehearsal 18/18 and Node.js host rehearsal 15/15 with the new table.
+- **First download:** 299.29 kB of 300 kB, unchanged; the page loads lazily.
+- **Not covered:** the other browser tests and the demo walk (left to hosted CI), a real AI agent, Cloudflare's own rate-limit binding, a native speaker's review of the Dutch and French texts, and a deployed installation.

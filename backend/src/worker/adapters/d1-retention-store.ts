@@ -51,6 +51,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   vehicle: 'SELECT 1 FROM vehicles r WHERE r.id = a.resource_id',
   'vehicle-assignment': 'SELECT 1 FROM vehicle_assignments r WHERE r.id = a.resource_id',
   trip: 'SELECT 1 FROM vehicle_trips r WHERE r.id = a.resource_id',
+  agent: 'SELECT 1 FROM agents r WHERE r.id = a.resource_id',
   'project-link': 'SELECT 1 FROM project_links r WHERE r.id = a.resource_id',
   customer: 'SELECT 1 FROM customers r WHERE r.id = a.resource_id',
   'customer-invitation': 'SELECT 1 FROM customer_invitations r WHERE r.id = a.resource_id',

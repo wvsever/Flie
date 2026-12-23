@@ -1177,6 +1177,174 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /agents:
+    get:
+      operationId: listAgents
+      summary: The company's own agents (ADR 0071). Administrators only.
+      description: Agents that are not revoked first. Never a key or its hash.
+      responses:
+        '200':
+          description: The agents.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [agents]
+                properties:
+                  agents:
+                    type: array
+                    items: { $ref: '#/components/schemas/Agent' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createAgent
+      summary: Make an agent with a key of its own. Administrators only.
+      description: >-
+        At least one permission, and sharingConfirmed true: the administrator saw which fields go to the
+        agent's provider. The key is returned only in the 201 answer; only its SHA-256 hash is stored. The id is
+        chosen by the client: the same request again answers 200 with key null, and the id with other values
+        is 409 mutation-reused. At most five agents that are not revoked (409 too-many-agents). Audited. 403 on
+        a demo installation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, displayName, companyPapers, workerPapers, sharingConfirmed]
+              properties:
+                id: { type: string, format: uuid }
+                displayName: { type: string, minLength: 1, maxLength: 60 }
+                companyPapers: { type: boolean }
+                workerPapers: { type: boolean }
+                keyDays: { type: integer, minimum: 1, maximum: 365, default: 90 }
+                sharingConfirmed: { type: boolean, const: true }
+      responses:
+        '200':
+          description: A replay of the same request (key null).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentWithKey' }
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentWithKey' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /agents/{id}/key:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: replaceAgentKey
+      summary: Give an agent a new key; the old one stops at once. Administrators only.
+      description: 409 stale-version against another version, 409 agent-revoked for a revoked agent. Audited.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer }
+                keyDays: { type: integer, minimum: 1, maximum: 365, default: 90 }
+      responses:
+        '200':
+          description: The agent and its new key.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentWithKey' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /agents/{id}/revoke:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: revokeAgent
+      summary: End an agent for good. Administrators only; revoking a revoked agent returns it unchanged.
+      responses:
+        '200':
+          description: The revoked agent.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Agent' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /agent/self:
+    get:
+      operationId: getAgentSelf
+      summary: What the agent behind the key may do, and until when (ADR 0071).
+      security:
+        - agentKey: []
+      responses:
+        '200':
+          description: The agent.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [displayName, companyPapers, workerPapers, keyExpiresAt]
+                properties:
+                  displayName: { type: string }
+                  companyPapers: { type: boolean }
+                  workerPapers: { type: boolean }
+                  keyExpiresAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /agent/papers:
+    get:
+      operationId: getAgentPapers
+      summary: The subjects a paper can belong to, with their current papers (ADR 0071).
+      description: >-
+        companies (active subcontractors) only with company papers; workers (active, engaged today or starting
+        within 30 days) only with worker papers; otherwise an empty list. Papers only of the listed subjects.
+        Never notes, who saw a paper, posting statuses, official numbers or contact data.
+      security:
+        - agentKey: []
+      responses:
+        '200':
+          description: Subjects and papers.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [today, companies, workers, papers]
+                properties:
+                  today:
+                    {
+                      type: string,
+                      format: date,
+                      description: The date in the company's time zone.,
+                    }
+                  companies:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name]
+                      properties:
+                        id: { type: string, format: uuid }
+                        name: { type: string }
+                  workers:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name, employerName]
+                      properties:
+                        id: { type: string, format: uuid }
+                        name: { type: string }
+                        employerName: { type: string }
+                  papers:
+                    type: array
+                    items: { $ref: '#/components/schemas/AgentPaper' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
   /dossier:
     get:
       operationId: getDossier
@@ -7816,6 +7984,12 @@ components:
       in: cookie
       name: __Host-flie_session
       description: HttpOnly session cookie. Mutations must also be same-origin (Sec-Fetch-Site or Origin), or they get 403.
+    agentKey:
+      type: http
+      scheme: bearer
+      description: >-
+        An agent's key (ADR 0071). Accepted only on paths under /agent/, which accept no session; ignored
+        everywhere else. 60 requests a minute per agent, reads included.
   parameters:
     Id:
       name: id
@@ -10535,6 +10709,58 @@ components:
             properties:
               id: { type: string, format: uuid }
               createdAt: { type: string, format: date-time }
+    Agent:
+      type: object
+      required:
+        [
+          id,
+          displayName,
+          companyPapers,
+          workerPapers,
+          state,
+          keyExpiresAt,
+          createdAt,
+          createdByName,
+          lastUsedAt,
+          revokedAt,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string, maxLength: 60 }
+        companyPapers: { type: boolean }
+        workerPapers: { type: boolean }
+        state: { type: string, enum: [active, expired, revoked] }
+        keyExpiresAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+        createdByName: { type: string }
+        lastUsedAt:
+          { type: [string, 'null'], format: date-time, description: Noted at most once an hour. }
+        revokedAt: { type: [string, 'null'], format: date-time }
+        version: { type: integer }
+    AgentWithKey:
+      type: object
+      required: [agent, key]
+      properties:
+        agent: { $ref: '#/components/schemas/Agent' }
+        key: { type: [string, 'null'], description: Shown once. }
+    AgentPaper:
+      type: object
+      required:
+        [id, companyId, workerId, kind, label, reference, issuingCountry, validFrom, validUntil]
+      properties:
+        id: { type: string, format: uuid }
+        companyId: { type: [string, 'null'], format: uuid }
+        workerId: { type: [string, 'null'], format: uuid }
+        kind:
+          type: string
+          enum:
+            [limosa, a1, work-permit, qualification, liability-insurance, accident-insurance, other]
+        label: { type: [string, 'null'] }
+        reference: { type: [string, 'null'] }
+        issuingCountry: { type: [string, 'null'] }
+        validFrom: { type: string, format: date }
+        validUntil: { type: [string, 'null'], format: date }
     ProjectLink:
       type: object
       required:
