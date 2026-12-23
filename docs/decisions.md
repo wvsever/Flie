@@ -125,3 +125,4 @@
 | [D-3b8a51d6-90f7-4c1e-a2d4-7be06c95f318](decisions-details.md#d-3b8a51d6-90f7-4c1e-a2d4-7be06c95f318) | An agent may connect by web address, with its key or by an administrator signing in (OAuth) |
 | [D-b4fd9533-628f-4c26-9410-2bdeb2d332c3](decisions-details.md#d-b4fd9533-628f-4c26-9410-2bdeb2d332c3) | BC34, first slice: a proposed withholding on a payment, worked out in the browser, confirmed by the office and not stored |
 | [D-0cf2a34e-8154-45de-aa4c-571959003a1e](decisions-details.md#d-0cf2a34e-8154-45de-aa4c-571959003a1e) | BC30, first slice: a shipped list of the PC 124 collective agreements behind Flie's figures, checked against the saved texts |
+| [D-4a08e122-f78b-4614-8c07-c063a3cdf607](decisions-details.md#d-4a08e122-f78b-4614-8c07-c063a3cdf607) | The owner accepts the Flemish dust rules (VLAREM II, chapter 6.12) on Flemish sites, for the office and supervisors, as advice only |

@@ -1318,17 +1318,18 @@ def op_next_prepared(ex, request, given):
         if remote_branch_tip(ex, ex.main_ref) != base:
             report("MAIN_CHANGED")
             raise Refusal("STALE", "PREPARATION_STALE", "main changed before prepared allocation")
-        # Persist the exact preparation reference in the same exclusive claim
-        # transaction, so a response lost after acquisition can be replayed.
-        allocation = dict(pack, preparedPool=reference)
+        counts["remainingPackages"] = max(0, eligible_count - 1)
+        refill = counts["remainingPackages"] < low_water
+        # Persist the exact preparation reference and refill hint in the same
+        # exclusive claim transaction, so a response lost after acquisition can
+        # be replayed without losing the low-water wake.
+        allocation = dict(pack, preparedPool=reference, poolRefillSuggested=refill)
         phase_started = time.monotonic()
         revision = led.retrying(lambda: led.claim(allocation, request["sessionId"], "REVIEWER",
                                                   p.get("ttl", 3600), data["revision"], base))
         view = ex.claim_view(led, pack["packageId"], request["sessionId"], led.last_fence)
         phases["ledgerSeconds"] = round(time.monotonic() - phase_started, 3)
         counts["allocatedPropositions"] = pack["size"] if view else 0
-        counts["remainingPackages"] = max(0, eligible_count - 1)
-        refill = counts["remainingPackages"] < low_water
         report("ALLOCATED" if view else "LEASE_UNUSABLE")
         return {"revision": revision, "fence": led.last_fence, "claim": view,
                 "leaseUsable": view is not None, "replayed": False, "poolStatus": "ALLOCATED",
@@ -1503,7 +1504,10 @@ def replayed(ex, led, request):
         if request["operation"] == "claims.nextPrepared":
             if "preparedPool" not in view:
                 raise pool_refusal("replayed allocation has no durable preparation binding")
-            answer.update(preparedReview=view["preparedPool"], poolStatus="ALLOCATED")
+            # A claim recorded before the hint was persisted wakes the refill
+            # job, which rechecks current inventory before preparing anything.
+            answer.update(preparedReview=view["preparedPool"], poolStatus="ALLOCATED",
+                          poolRefillSuggested=claim.get("poolRefillSuggested", True))
     return answer
 
 
@@ -3614,6 +3618,57 @@ def check_fresh_publication(root, paths, stage):
                       {"stage": stage, "blockers": blockers})
 
 
+def live_objections(result, digests):
+    """Propositions whose current digest this review objects to or could not review; readiness must keep seeing them."""
+    found = {i["propositionId"] for i in result.get("items", [])
+             if i["inputSha256"] == digests.get(i["propositionId"])
+             and (i["disposition"] != "PASS" or any(f["severity"] in protocol.BLOCKING and f["resolution"] == "OPEN"
+                                                    for f in i["findings"]))}
+    for b in result.get("blocked", []):
+        current = digests.get(b["propositionId"])
+        if b.get("inputSha256", current) == current:
+            found.add(b["propositionId"])
+    return sorted(found)
+
+
+def withhold_stale_reviews(ex, wt, base_ref, paths):
+    """Drop independent reviews whose dependency changed on main from a bulk publication, or change nothing.
+
+    One such review used to block every other review of its publication. Only a publication of nothing but new ordinary
+    initial or final review results qualifies, and only for a changed dependency digest. A result with an objection to
+    a current proposition is never withheld: readiness would no longer see the objection. So withholding can only
+    remove passes. Each result is a separate accepted submission: a withheld one is never edited or published and stays
+    staged as evidence, so its propositions still need a new review. Every remaining file passes the complete
+    publication checks. Returns the withheld rows.
+    """
+    from . import quality
+    paths = [path for path in paths if path]
+    if len(paths) < 2 or not all(path.startswith(queue.RESULTS + "/") and path.endswith(".json") for path in paths):
+        return []
+    blockers = quality.fresh_publication_blockers(wt, [], paths)
+    stale = sorted({b.get("resultPath") for b in blockers} - {None})
+    if (not stale or len(stale) == len(paths) or not set(stale) <= set(paths)
+            or any(b.get("code") != "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED" or not b.get("resultPath")
+                   for b in blockers)):
+        return []
+    if ex.git("ls-tree", "-r", "--name-only", base_ref, "--", *stale, cwd=wt):
+        return []  # never remove a result that main already holds
+    if any(not RESULT_FILE.fullmatch(pathlib.PurePosixPath(path).name) or "-IMPROVEMENT-" in path for path in paths):
+        return []
+    digests = {pid: record["digest"] for pid, record in queue.snapshot(wt)["records"].items()}
+    for path in stale:
+        result = json.loads((wt / path).read_bytes())
+        if (result.get("phase") not in REVIEW_PHASES or result.get("reviewPurpose") == "ADVERSARIAL"
+                or live_objections(result, digests)):
+            return []
+    ex.git("rm", "--quiet", "--", *stale, cwd=wt)
+    ex.git("commit", "--quiet", "--no-verify", "-m",
+           f"Withhold {len(stale)} review result(s) with a changed dependency\n\n"
+           "A proposition they rely on changed on main after the review, so they need a new review.\n\n"
+           + "\n".join(f"- {pathlib.PurePosixPath(path).name}" for path in stale), cwd=wt)
+    return [{"resultPath": path, "blockers": [b for b in blockers if b["resultPath"] == path]} for path in stale]
+
+
 def assessment_check(ex, worktree):
     """Every committed LR7 assessment must stay valid with the published results (exit 1 on an invalid one)."""
     with tempfile.TemporaryDirectory() as out:
@@ -4115,6 +4170,10 @@ def op_publish_sync(ex, request, given):
                           {"paths": foreign[:50]})
         changed_paths = ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
                                cwd=wt).split("\0")
+        withheld = withhold_stale_reviews(ex, wt, base_ref, changed_paths)
+        if withheld:
+            changed_paths = ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
+                                   cwd=wt).split("\0")
         check_fresh_publication(wt, changed_paths, "publish.sync")
         temporal_paths = [path for path in changed_paths if path.startswith(temporal_attestation.DIRECTORY + "/")]
         check_temporal_publication(ex, wt, temporal_paths, p["publicationRequestId"])
@@ -4148,7 +4207,7 @@ def op_publish_sync(ex, request, given):
             # A crash before answer() cannot leave a moved head with no response.
             ex.pending_publication = (branch, after, actual_base, before)
     return {"branch": branch, "before": before, "after": after, "baseCommit": actual_base,
-            "merged": after != before, "checks": checks}, {}
+            "merged": after != before, "checks": checks, **({"withheld": withheld} if withheld else {})}, {}
 
 
 # ---- operations: metrics ------------------------------------------------------------------------------------------

@@ -470,6 +470,17 @@ export const pagesEn = {
   'workRules.none': 'Nothing entered yet.',
   'workRules.remove': 'Remove',
   'workRules.removeOne': 'Remove the hours from {from}',
+  'workRules.suggest.title': 'Start from your plan',
+  'workRules.suggest.hint':
+    'Flie can show the days and hours that your plan of the last 26 weeks fits, as a start for the form below. It shows what was planned, not what your work rules say or may say.',
+  'workRules.suggest.look': 'Look at the last 26 weeks',
+  'workRules.suggest.none': 'Nothing was planned in the last 26 weeks.',
+  'workRules.suggest.days': 'Shifts planned: {count}. Per day: {days}.',
+  'workRules.suggest.hours':
+    'From {start} to {end}. Per person: {min} to {max} h a day, at most {week} h a week, breaks included.',
+  'workRules.suggest.take': 'Fill in the form',
+  'workRules.suggest.taken':
+    'Filled in below. Compare it with your work rules, correct it and save.',
   'workRules.addTitle': 'Enter the hours from a date',
   'workRules.from': 'From',
   'workRules.days': 'Days of the week',
@@ -501,6 +512,7 @@ export const pagesEn = {
   'planWorkRules.early': '{name}, {date} {time}: starts before {limit}',
   'planWorkRules.late': '{name}, {date} {time}: ends after {limit}',
   'planWorkRules.dailyMax': '{name}, {date}: {hours} h planned, above {limit} h',
+  'planWorkRules.dailyMin': '{name}, {date}: {hours} h planned, below {limit} h',
   'planWorkRules.weeklyMax': '{name}, this week: {hours} h planned, above {limit} h',
   'planWorkRules.next':
     'Outside the hours in your work rules: a schedule outside them needs a work-rules change (Work Rules Act arts. 11 and 12) or a derogation.',
@@ -1029,6 +1041,45 @@ export const pagesEn = {
   'copy.error.rejected': 'The mail service refused the message or the address.',
   'copy.error.rate-limited': 'The mail service’s limit is reached; try again later.',
   'copy.error.unavailable': 'The mail service could not be reached; try again later.',
+  'catena.title': 'Compare with Catena (RSZ)',
+  'catena.hint':
+    'Reads your company’s declarations from RSZ and compares them with the chain above. Nothing is stored, and nothing is declared or changed at RSZ.',
+  'catena.mock': 'Test data: nothing comes from RSZ',
+  'catena.simulation': 'RSZ simulation',
+  'catena.fetch': 'Fetch from Catena',
+  'catena.busy': 'Reading…',
+  'catena.none': 'Catena shows no declaration in which your company takes part.',
+  'catena.choose': 'Choose the declaration of this project.',
+  'catena.from': 'from {day}',
+  'catena.compare': 'Compare',
+  'catena.compareWith': 'Compare with {reference}',
+  'catena.more':
+    'The first {shown} of {total} are shown. Look for another one in RSZ’s own service.',
+  'catena.compared': 'Compared with {reference}',
+  'catena.notJudged':
+    'Companies are matched by company number. Either side can be out of date; Flie does not judge which.',
+  'catena.status': 'Status at RSZ: {status}.',
+  'catena.partial': 'Not everything could be read, so a company can be missing here.',
+  'catena.both': 'In both',
+  'catena.same': 'no differences found',
+  'catena.onlyCatena': 'Only in Catena',
+  'catena.onlyFlie': 'Only in Flie',
+  'catena.withoutNumber': 'In Flie without a company number, so not compared',
+  'catena.use': 'Use this reference',
+  'catena.useFor': 'Use this reference for {name}',
+  'catena.unnamed': 'A company without a name or number',
+  'catena.notShown': 'Catena shows your company no declaration {reference}.',
+  'catena.ownNumber': 'Add your own company to the chain first, with its company number.',
+  'catena.refused': 'RSZ refused the request ({code}). Nothing was read.',
+  'catena.unreadable': 'RSZ’s answer was not in the published form, so Flie shows none of it.',
+  'catena.unavailable': 'RSZ gave no answer. Nothing was read; you can try again.',
+  'catena.noToken':
+    'RSZ gave no access. Whoever manages this installation checks the Catena settings.',
+  'catena.differs.starts': 'Starts on {flie} in Flie, on {catena} in Catena.',
+  'catena.differs.ends': 'Ends on {flie} in Flie, on {catena} in Catena.',
+  'catena.differs.amount':
+    '{flie} without VAT in Flie, {catena} in Catena, which does not say whether VAT is included.',
+  'catena.differs.hiredBy': 'Hired by {flie} in Flie, by company number {catena} in Catena.',
   'chain.title': 'Chain of companies ({count})',
   'chain.empty': 'No companies recorded yet. Start with the client.',
   'chain.own': 'our company',
@@ -2773,6 +2824,29 @@ export const pagesEn = {
   'coordination.person.hint':
     'Only when the coordinator is already a worker or member in Flie. The site’s supervisor sees the name, to know whom to contact. Erasing the person removes the link; the company stays.',
   'coordination.person.contact': 'Coordinator to contact on site: {name}.',
+  'siteDust.title': 'Dust on site (Flanders)',
+  'siteDust.scope':
+    'For building, demolition and infrastructure works in the open air carried out by a contractor.',
+  'siteDust.oneOf':
+    'When crushing, sandblasting, polishing, grinding, drilling, milling, sawing or demolishing, take at least one of these measures, as far as safety allows. This does not apply when the works on the site last less than a day in total (art. 6.12.3).',
+  'siteDust.screen': 'Screen off the work with cloths or sheets',
+  'siteDust.mist': 'Mist the place where the work is done',
+  'siteDust.wet': 'Wet the material at the equipment that makes the dust',
+  'siteDust.extract':
+    'Use direct dust extraction on breakers, polishers, grinding discs, drills, milling machines and sanders',
+  'siteDust.more': 'Other dust rules',
+  'siteDust.low': 'Keep dust from the works as low as possible.',
+  'siteDust.demolition':
+    'Demolition in dry weather, or in wind that visibly spreads dust: mist or wet as far as safety allows, except for demolition that lasts less than a day.',
+  'siteDust.speed':
+    'Vehicles drive at most 20 km/h on a building site. On road works: at most 30 km/h from 3,500 kg gross weight, and at most 40 km/h below that.',
+  'siteDust.equipment':
+    'Maintain and check equipment that makes or removes dust, and replace dust filters in time.',
+  'siteDust.instructions':
+    'Give your own staff and the staff of others procedures and instructions for dusty work and for moving, loading and unloading dusty materials, with the relevant points of annex 6.12.',
+  'siteDust.article': '(art. {articles})',
+  'siteDust.source':
+    'VLAREM II, chapter 6.12, binding on contractors since 1 January 2017, as read on 23 December 2026. Not validated by a specialist. Flie records nothing here and blocks nothing.',
   'siteDossier.title': 'Papers on file',
   'siteDossier.hint':
     'The office keeps the dossier. References and copies are not shown here. Ask the office to record or correct a paper.',
@@ -3150,6 +3224,14 @@ export const pagesEn = {
   'ready.months.unknown': 'The limit for a posting is unknown here: its text is not saved in Flie.',
   'ready.months.how':
     'Flie counts calendar months with a planned day, or a day worked in an approved week, on a site in that country. The 24 months are the foreseen duration of one posting, not a running total, so this count is only a guide. It does not know where one posting starts or ends and decides nothing: ask your social secretariat or adviser. This is not the 24 months of a Limosa declaration, which is for work done in Belgium.',
+  'ready.replace.title': 'Possible replacement of a posted worker',
+  'ready.replace.line':
+    '{name}’s first day planned or worked at {site} is {first}, after the last planned day there of {earlier} ({last}).',
+  'ready.replace.rule':
+    'If this is a replacement, ask your social secretariat or adviser before the work starts: under art. 12 of Regulation (EC) No 883/2004, as it applies to postings that start before 2 November 2028, a worker sent to replace another posted person does not stay under the sending country’s social security. The plan does not say who replaces whom; Flie only compares these days and decides nothing. Not checked by a specialist.',
+  'ready.a1.request':
+    'An employer requests an A1 certificate from the RSZ on its own service, with a secure sign-in. Flie requests nothing.',
+  'ready.a1.link': 'RSZ: working abroad (in Dutch)',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Expense receipts to review',
   'expenseReceipts.cardTitle': 'Expenses',
@@ -3481,6 +3563,11 @@ export const pagesEn = {
     'Your company keeps checks {years} years (Company choices): until 31 December of the year that many years after the check, then the nightly cleanup deletes them.',
   // Advice before a payment to a counterparty (BC3, ADR 0053).
   'withholding.beforePayment': 'Before a payment: what your checks say on the day you pay',
+  'paymentAdvice.earlierReading': 'Reading this company’s earlier checks…',
+  'paymentAdvice.earlierFailed':
+    'This company’s earlier checks could not be read, so Flie says nothing about this day.',
+  'paymentAdvice.earlierCut':
+    'Flie read this company’s latest {count} checks, and all are later than this day. An older check may exist, so Flie says nothing about this day.',
   'paymentAdvice.title': 'Before a payment',
   'paymentAdvice.titleFor': 'Before a payment to {name}',
   'paymentAdvice.hint':
@@ -4094,7 +4181,7 @@ export const pagesEn = {
     'The count your company applies: its own value, recorded on {when} by {name} on the advice of its {advice}, not validated by Flie.',
   'econDays.title': 'Economic unemployment per worker (PC 124)',
   'econDays.intro':
-    'Plan days of “no work, economic reasons” for a worker and see, per worker, the periods against their limits, the days planned in Flie per service year and the RVA monthly-message checklist. Advice only: nothing is refused. Workers see only “no work” on their plan. Flie sends nothing to the RVA.',
+    'Plan days of “no work, economic reasons” for a worker or a site’s crew and see, per worker, the periods against their limits, the days planned in Flie per service year and the RVA monthly-message checklist. Advice only: nothing is refused. Workers see only “no work” on their plan. Flie sends nothing to the RVA.',
   'econDays.noticeHelper': 'Notice days and printable notice',
   'econDays.yearNav': 'Service year',
   'econDays.previousYear': 'Previous service year',
@@ -4113,6 +4200,26 @@ export const pagesEn = {
   'econDays.tooMany': 'At most {count} days at once.',
   'econDays.marked': '{count} days planned.',
   'econDays.markedSome': '{count} days planned, {failed} not: {reason}',
+  'econDays.who': 'For whom',
+  'econDays.who.worker': 'One worker',
+  'econDays.who.crew': 'A site’s crew',
+  'econDays.crew.days': 'Days chosen: {count}',
+  'econDays.crew.legend': 'Crew of the site',
+  'econDays.crew.none': 'Nobody is assigned to this site on these days.',
+  'econDays.crew.member': '{name} ({count} days to plan)',
+  'econDays.crew.other': 'Not recorded as a PC 124 manual worker.',
+  'econDays.crew.rule':
+    'Each worker is planned on the days they are assigned to the site. Someone with a shift or another absence on one of those days gets none of them and is named, so you can sort that out first; the others are planned.',
+  'econDays.crew.mark': 'Plan {count} workers as no work, economic reasons',
+  'econDays.crew.tooMany':
+    'At most {count} days for all workers together. Choose fewer days or workers.',
+  'econDays.crew.planned': '{days} days planned for {workers} workers.',
+  'econDays.crew.already': '{count} workers already had these days.',
+  'econDays.crew.leftOut': 'Not planned:',
+  'econDays.crew.reason.not-on-site': 'not assigned to this site on these days',
+  'econDays.crew.reason.worker-inactive': 'no longer active',
+  'econDays.crew.reason.overlapping-shift': 'has a shift that must move first',
+  'econDays.crew.reason.worker-absent': 'is already absent',
   'econDays.removed': 'Day removed.',
   'econDays.removeDay': 'Remove {date} for {name}',
   'econDays.countsTitle': 'Counts per worker',

@@ -1503,6 +1503,29 @@ async function economicUnemployment(): Promise<number> {
   return full.length + partial.length;
 }
 
+/** The two days, five weeks ahead, on which the Mechelen crew has no work (BC42). */
+const crewEconomicDays = [addDays(thisMonday, 35), addDays(thisMonday, 36)];
+
+/**
+ * The same for a crew in one action (ADR 0064 amendment of 23 December 2026): the supervisor of the
+ * Mechelen flats plans two days without work for two workers of the site at once. Returns how many
+ * days were planned.
+ */
+async function crewEconomicUnemployment(): Promise<number> {
+  const { planned } = await api<{ planned: { days: number }[] }>(
+    'sup1',
+    'POST',
+    '/economic-unemployment/crew-days',
+    {
+      worksiteId: siteIds.mechelen,
+      workerIds: [workerOf('e3'), workerOf('e4')],
+      dates: crewEconomicDays,
+      reason: text.crewEconomicReason,
+    },
+  );
+  return planned.reduce((sum, worker) => sum + worker.days, 0);
+}
+
 /** Next week's Saturday, planned outside the hours the work rules state (BC41). */
 const workRulesSaturday = addDays(thisMonday, 12);
 
@@ -2608,7 +2631,9 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
  * so the ready-to-start check on the Plan page asks one question. Nothing is requested from any
  * service; the reference is synthetic. Both worked there the last two weeks, entered by the
  * office from a paper sheet and approved, so the check also counts their months abroad (ADR
- * 0048 amendment of 7 December 2026).
+ * 0048 amendment of 7 December 2026). The week before, the first of them was planned there with
+ * an earlier colleague, so the check asks whether the second replaces that colleague (amendment
+ * of 23 December 2026).
  */
 async function crewAbroad(): Promise<{
   readonly site: string;
@@ -2621,6 +2646,7 @@ async function crewAbroad(): Promise<{
     timezone: 'Europe/Amsterdam',
     country: 'NL',
   });
+  const weekBefore = addDays(twoWeeksAgo, -7);
   const workers: string[] = [];
   for (const displayName of text.abroad.workers) {
     const worker = await api<{ id: string }>('admin', 'POST', '/workers', {
@@ -2631,7 +2657,7 @@ async function crewAbroad(): Promise<{
     await api('admin', 'POST', `/worksites/${site.id}/assignments`, {
       workerId: worker.id,
       siteRole: 'crew',
-      startsOn: today,
+      startsOn: weekBefore,
     });
     workers.push(worker.id);
   }
@@ -2645,21 +2671,36 @@ async function crewAbroad(): Promise<{
     validUntil: addDays(today, 180),
     checkedOn: today,
   });
+  const earlier = await api<{ id: string }>('admin', 'POST', '/workers', {
+    displayName: text.abroad.earlier,
+    employerId: employerIds.own,
+    startsOn: setupDate,
+  });
+  await api('admin', 'POST', `/worksites/${site.id}/assignments`, {
+    workerId: earlier.id,
+    siteRole: 'crew',
+    startsOn: weekBefore,
+  });
+  const planned = [
+    { from: weekBefore, to: addDays(weekBefore, 7), workerIds: [workers[0], earlier.id] },
+    { from: today, to: addDays(thisMonday, 14), workerIds: workers },
+  ];
   let shifts = 0;
-  for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
-    if (!isWorkday(date)) continue;
-    for (const workerId of workers) {
-      await api('admin', 'POST', '/plan/shifts', {
-        id: randomUUID(),
-        workerId,
-        worksiteId: site.id,
-        date,
-        startsAt: '07:30',
-        endsAt: '16:00',
-      });
-      shifts += 1;
+  for (const { from, to, workerIds } of planned)
+    for (let date = from; date < to; date = addDays(date, 1)) {
+      if (!isWorkday(date)) continue;
+      for (const workerId of workerIds) {
+        await api('admin', 'POST', '/plan/shifts', {
+          id: randomUUID(),
+          workerId,
+          worksiteId: site.id,
+          date,
+          startsAt: '07:30',
+          endsAt: '16:00',
+        });
+        shifts += 1;
+      }
     }
-  }
   let approvedWeeks = 0;
   for (const week of [twoWeeksAgo, lastWeek]) {
     for (const workerId of workers) {
@@ -3990,6 +4031,7 @@ async function main(): Promise<void> {
     await workingTimeArrangements();
     await jointCommittee();
     const economicDays = await economicUnemployment();
+    const crewDays = await crewEconomicUnemployment();
     await workRulesHours();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
@@ -4224,6 +4266,18 @@ async function main(): Promise<void> {
       economic.notices.length === 2 &&
       economic.notices.some((n) => n.form === 'letter' && n.rvaNumber === ECONOMIC_RVA_NUMBER);
 
+    // The Mechelen crew's two days, planned in one action and read by the site's supervisor.
+    const crewEconomic = await api<{ days: { workerId: string }[] }>(
+      'sup1',
+      'GET',
+      `/economic-unemployment?from=${String(crewEconomicDays[0])}&to=${String(crewEconomicDays[1])}`,
+    );
+    const crewEconomicShown =
+      crewDays === 4 &&
+      (['e3', 'e4'] as const).every(
+        (key) => crewEconomic.days.filter((day) => day.workerId === workerOf(key)).length === 2,
+      );
+
     // The work rules' hours: a framework in force and next Saturday planned outside it (BC41).
     const workRules = await api<{ workRules: { hours: { days: number[] } | null }[] }>(
       'admin',
@@ -4243,6 +4297,10 @@ async function main(): Promise<void> {
       [
         'economic unemployment: a full week and partial work planned at Leuven, two notices, one with the RVA number',
         economicShown,
+      ],
+      [
+        'economic unemployment for a crew: two days for two workers at Mechelen in one action',
+        crewEconomicShown,
       ],
       [
         'work rules hours: Monday to Friday recorded, next Saturday planned outside them',

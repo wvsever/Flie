@@ -222,8 +222,15 @@ class GitStore:
         except GitUnavailable:
             check(self.fetches < 128, "local Git fetch count exceeds worker bound")
             self.fetches += 1
-            self.run("fetch", "--no-tags", "--no-recurse-submodules", "--no-auto-gc",
-                     "--filter=blob:none", "origin", sha + ":refs/queue/objects/" + sha, fetch=True)
+            command = ("fetch", "--no-tags", "--no-recurse-submodules", "--no-auto-gc",
+                       "--filter=blob:none", "origin", sha + ":refs/queue/objects/" + sha)
+            try:
+                self.run(*command, fetch=True)
+            except GitUnavailable:
+                # One retry: a single failed transfer otherwise removes a PR from its group.
+                check(self.fetches < 128, "local Git fetch count exceeds worker bound")
+                self.fetches += 1
+                self.run(*command, fetch=True)
             kind = self.run("cat-file", "-t", sha).strip()
         check(kind == b"commit", "requested Git object is not a commit")
         check(self.run("rev-parse", "--is-shallow-repository").strip() == b"false",

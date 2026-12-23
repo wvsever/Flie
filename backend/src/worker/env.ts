@@ -81,6 +81,17 @@ export interface Env {
   /** Secret. */
   readonly CIAO_PRIVATE_KEY?: string;
   /**
+   * RSZ's Catena, reading only (ADR 0043): off unless "enabled", with the same kind of settings as
+   * CIaO: CATENA_ENVIRONMENT, CATENA_CLIENT_ID, CATENA_KEY_ALGORITHM and the secret
+   * CATENA_PRIVATE_KEY. No configuration in the repository sets any of them.
+   */
+  readonly CATENA_ADAPTER?: string;
+  readonly CATENA_ENVIRONMENT?: string;
+  readonly CATENA_CLIENT_ID?: string;
+  readonly CATENA_KEY_ALGORITHM?: string;
+  /** Secret. */
+  readonly CATENA_PRIVATE_KEY?: string;
+  /**
    * Secret: 32 random bytes in base64, the AES-GCM key that seals national numbers at rest
    * (ADR 0019). Without it, national numbers can be neither stored nor read.
    */

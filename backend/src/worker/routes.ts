@@ -40,6 +40,7 @@ export type RouteId =
   | 'projects.create'
   | 'project.chain.list'
   | 'project.chain.add'
+  | 'project.catena.read'
   | 'chainParty.update'
   | 'dossier.get'
   | 'dossierDocuments.create'
@@ -64,6 +65,7 @@ export type RouteId =
   | 'workerCategories.list'
   | 'economicUnemployment.get'
   | 'economicUnemployment.days.create'
+  | 'economicUnemployment.crewDays.create'
   | 'economicUnemployment.day.delete'
   | 'economicUnemployment.notices.create'
   | 'economicUnemployment.notice.update'
@@ -447,6 +449,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { POST: 'economicUnemployment.days.create' },
   },
   {
+    path: '/economic-unemployment/crew-days',
+    methods: { POST: 'economicUnemployment.crewDays.create' },
+  },
+  {
     path: '/economic-unemployment/days/:id',
     methods: { DELETE: 'economicUnemployment.day.delete' },
   },
@@ -499,6 +505,7 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/projects/:id/chain',
     methods: { GET: 'project.chain.list', POST: 'project.chain.add' },
   },
+  { path: '/projects/:id/catena', methods: { POST: 'project.catena.read' } },
   { path: '/chain-parties/:id', methods: { PATCH: 'chainParty.update' } },
   {
     path: '/projects/:id/visits',

@@ -1,0 +1,31 @@
+{
+  "page": 1,
+  "pageSize": 50,
+  "total": 2,
+  "totalPages": 1,
+  "items": [
+    {
+      "id": "syn1",
+      "contractId": "1Y1SYNTHCAT09/1",
+      "startDate": "2026-11-02",
+      "subContractor": {
+        "type": "organization",
+        "identifier": { "type": "enterpriseNumber", "value": "0123456749" },
+        "name": "Synthetic Builders"
+      }
+    },
+    {
+      "id": "syn1.a",
+      "contractId": "1Y1SYNTHCAT09/1",
+      "parent": { "id": "syn1" },
+      "startDate": "2026-11-16",
+      "subContractor": {
+        "type": "organization",
+        "identifier": { "type": "vatNumber", "value": "PL000" },
+        "name": "Synthetic Abroad",
+        "justification": "SECRET JUSTIFICATION",
+        "address": { "street": "SECRET STREET" }
+      }
+    }
+  ]
+}

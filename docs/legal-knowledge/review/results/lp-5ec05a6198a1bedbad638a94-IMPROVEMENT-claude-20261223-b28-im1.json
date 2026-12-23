@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5ec05a6198a1bedbad638a94",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-im1"
+  },
+  "baseCommit": "56a5c23ed92ccc2aa02ac7e5b3a6c6eea587f048",
+  "startedAt": "2026-12-23T12:59:24Z",
+  "completedAt": "2026-12-23T13:02:12Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-bc7a8418-d815-43d9-a866-c7b5ca1bce2a",
+    "lk-e63a1027-ef58-41d1-b7b3-41c23cd90fd8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-bc7a8418-d815-43d9-a866-c7b5ca1bce2a",
+      "inputSha256": "aff6c889f249970be584f342b7a0fe06ddaa27db453f8eabf0b82fea33b7b20f",
+      "outputSha256": "39235a7b1154ee6f92891f14f2d09897f7fce339963d18c4dde7da10b10f9903",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The title promises the Annex II 11.1.1 rule on reasons for non-classification, but the action and evidence omit it. The second sentence of 11.1.1 requires the sheet, when it states that the substance or mixture is not classified for a hazard class or differentiation, to state clearly whether this is due to lack of data, technical impossibility of obtaining the data, inconclusive data, or conclusive data insufficient for classification; in the last case it must carry the specified statement \"gebaseerd op beschikbare gegevens; aan de indelingscriteria is niet voldaan\". The limitation only tells the reader to consult 11.1.1.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote the second sentence of 11.1.1 and state the four alternative reasons and the prescribed wording for the last one, with the trigger (the sheet states non-classification) as a condition.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Confirmed: the second sentence of 11.1.1 was missing. It is quoted in full; the action gives the four alternative reasons and the prescribed statement for the last one, with the trigger as a condition.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The 11.1.4 duty arises only where the classification criteria for a specific hazard class are not met. That trigger is in the action wording but not recorded as a condition.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the trigger as a condition.",
+          "evidenceIds": ["e2"],
+          "rootCause": "OTHER",
+          "id": "f2",
+          "resolutionNote": "The trigger of 11.1.4 is now a condition.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Three separately worded requirements are combined: information for every hazard class (11.1.1), the reason for non-classification (11.1.1) and substantiation when criteria are not met (11.1.4).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split them, or explain why one record for the same subsection is kept.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolutionNote": "One record is kept, as the finding allows, and the reason is stated in the limitations: the same actor, document and subsection, with each trigger as its own condition.",
+          "resolutionEvidence": ["e1", "e3", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3fedf88ea9421417e85d8bb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39ceeea96378d640f295354",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-e63a1027-ef58-41d1-b7b3-41c23cd90fd8",
+      "inputSha256": "237982b50c179cdcd5938b2e1f6cee95c8b4af9f82f0fc731459593ba778557c",
+      "outputSha256": "6ea2b35a9dc8388463d66ebd330438dee026276ba24589ec145009f84912eb12",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The title and actor present the entry 1 restriction, but the action and evidence cover only the second indent (mixtures or equipment above 50 mg/kg). The first indent bans placing on the market and use of polychlorinated terphenyls \"als stof\" with no concentration threshold. It appears only in a limitation, without evidence, so the affirmative claim suggests that 50 mg/kg is the general limit for entry 1.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the first indent (\"als stof\") to the evidence and action, without a threshold, or narrow the title to mixtures and equipment and create a separate record for the substance.",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Confirmed: the first indent bans PCTs as a substance without a threshold. It is quoted and part of the title and action; the 50 mg/kg limit is tied to mixtures and equipment only.",
+          "resolutionEvidence": ["e4", "e3"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Two exceptions are only hinted at: the Annex XVII preamble (entries 1 to 58 do not apply to storage, keeping, treatment, filling into containers or transfer between containers for export, unless manufacture is prohibited) and Article 67(1) (scientific research and development).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record both as exceptions with evidence from p-34dc636b313514263b5e8708 and p-4b433aad6f1dd344db8bc976.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Both exceptions are recorded with quotations from the introduction to Annex XVII and Art. 67(1). Whether manufacture of PCTs is prohibited elsewhere stays UNKNOWN in the limitations.",
+          "resolutionEvidence": ["e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34dc636b313514263b5e8708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: not archived."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-c843f8dd-196c-41c6-8a9d-78b3e21f01d8",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-c843f8dd-196c-41c6-8a9d-78b3e21f01d8",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-3be0e451-1204-459a-a0e5-56b473a9e3d1",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}
