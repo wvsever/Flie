@@ -1,0 +1,548 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a1fd270cf60252f57e6f05c3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b26-im2"
+  },
+  "baseCommit": "95244c72abc0ef92e2067ad3052279227c409446",
+  "startedAt": "2026-12-23T13:25:30Z",
+  "completedAt": "2026-12-23T13:30:28Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "sourceSha256": "993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243"
+    }
+  ],
+  "assigned": [
+    "lk-95bdd858-f8cf-4fc6-9cd4-dfc29534df40",
+    "lk-a81f3b7c-c7b1-48d3-9a2e-b7c1d9a30002",
+    "lk-b813ec4a-0c9d-4ad2-91b5-ade8b4e10005",
+    "lk-c48b09ae-e25a-4b13-8c40-8df9b31c0003",
+    "lk-e19307e4-c795-49e3-9436-524d9eb01b78"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-95bdd858-f8cf-4fc6-9cd4-dfc29534df40",
+      "inputSha256": "9ae68d9fe0801d7239aaf22eb534752da60a49de49e61f094759f3b29c38b9ec",
+      "outputSha256": "ba3c3a09359dc7b973d1f9a116c6147314391a565e91e2f9650b40febc4a822e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action ties \"indien water het risico vergroot\" to the flammable-liquid row only. The archived plain text prints a column 5 text once, on the first row of an entry, even when it serves every row: P501 shows its disposal instruction only on the flammable-liquid row although \"…\" in column 2 is common to all classes listed. The same cell of P378 holds the duty to specify media, which must also serve all rows. The text therefore does not support limiting the water condition to flammable liquids.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Do not assign the water condition to flammable liquids alone. Check the cell span in the Official Journal or EUR-Lex table, then state its scope; until then record it as unresolved.",
+          "rootCause": "EXTRACTION",
+          "missingSource": "Original table layout (row spans) of Annex IV table 6.3, P378, as replaced by Regulation (EU) 2016/918",
+          "resolutionNote": "Confirmed: the archived plain text does not show which rows the water condition covers. The action no longer ties it to flammable liquids; its reach is kept as UNKNOWN in the conditions, with the missing table layout named in the limitations. For type B the combined statement states the condition expressly, and this is quoted.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The obligation has no stated trigger: only flammable liquids 1-3 are quoted. The entry continues with flammable solids 1-2, self-reactive types B-F, pyrophoric liquids 1 and solids 1, water-reactive 1-3, oxidising liquids 1-3 and solids 1-3, and organic peroxides types B-F.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote the complete entry (it continues in the next passage) and list the classes and categories in conditions.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "The complete entry is quoted from both passages and all classes and categories are listed as conditions, with the label selection rules.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e6",
+            "e8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0820b479ce8cfc03bd5bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e8df47803097d7a4dbd92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2b3ae4700b06d86d9453d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258151f0bea1dd32bd5e8320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12d41c9d7b0c551719a8df73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV: not archived.",
+        "Original table layout (row spans) of Annex IV table 6.3, entry P378, Regulation (EU) 2016/918: not archived, not read."
+      ]
+    },
+    {
+      "propositionId": "lk-a81f3b7c-c7b1-48d3-9a2e-b7c1d9a30002",
+      "inputSha256": "5ee8b1ca41021ac9499cdd2fec8f144f57f26fa178bf39d8472484f381f211e5",
+      "outputSha256": "0d40011da06061f21d5afd250bb64a47ef330d68b0cd839af64033519b279e02",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Article 11 names no actor. It makes listed chapters of Regulation (EU) 2023/988 applicable to products. 'Operator of product with digital elements' is not a CRA term (the CRA defines 'marktdeelnemer', Article 3(12)) and reads as the person using the product, for example a construction company running a connected device, who then appears to carry the duty.",
+          "proposedCorrection": "Use the products as the subject ('Products with digital elements, for aspects and risks not covered by the CRA'), and leave the duty holders to Regulation (EU) 2023/988.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: Article 11 names no person with a duty. The subject is now the products, and the duty holders are left to Regulation (EU) 2023/988. The kind was changed to reference.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "'The specified provisions' are not specified. The quotation lists Chapter III (its part 1), Chapters V and VII, and Chapters IX, X and XI.",
+          "proposedCorrection": "Name the chapters in the action.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The chapters are named in the action. Regulation (EU) 2023/988 is archived (source eu-gpsr-regulation-2023-988), contrary to the unread-source note of the review; its Article 2(1), its Article 3(27) and the chapter headings were read and quoted.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e10"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: this provision applies from 11 December 2027 (Article 71(2)), not yet on 23 December 2026.",
+          "proposedCorrection": "State the application date and the relevant Article 69 transition with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The application date of 11 December 2027 and the Article 69(2) transition are quoted as timing. How the transition affects a rule on the scope of another Regulation is kept as UNKNOWN.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c8c6a2a7b7f4ca0d2a5813e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e4ee6ae619c3255f475cb79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-810fdaa040c5f111c8b93982",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9797ebe4ab52c529f4c0f0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a2750c0987d3ded74abc714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07edfd88e344f10e7d5daf5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bad7717db48338aaf5c2266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3f9ceedadfcfb69e47f634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3127a5830a523b22f2b56ef4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847, its delegated and implementing acts and any later amendment: not archived, not read.",
+        "Regulation (EU) 2019/1020, Annex I: not read for this record.",
+        "Amendments of Regulation (EU) 2023/988 after publication: not examined."
+      ]
+    },
+    {
+      "propositionId": "lk-b813ec4a-0c9d-4ad2-91b5-ade8b4e10005",
+      "inputSha256": "00bbe1af0d52f103a62012a39a078abb75866a21589518ac952c33e7a7a4de1a",
+      "outputSha256": "1a0ceaf1c0be512385ae563c97f4d126075b0fbff39fd683fa3ce6fa1b7910f8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "In Annex I, Part II, point 8, the words 'tenzij anders overeengekomen ... op maat' stand between 'onverwijld en' and 'kosteloos'. They qualify only 'free of charge'. The record presents a 'different arrangement' as an exception to the whole duty, so an agreement would also seem able to set aside distribution without delay and the user advice. The quotations are cut around the clause, which hides its position.",
+          "proposedCorrection": "Quote the point as one continuous passage and write: 'Free of charge, unless a manufacturer and a business user agree otherwise for a bespoke product; the duties to distribute without delay and to add advice are not affected.'",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: the clause qualifies only \"kosteloos\". The point is quoted as one continuous passage and the exception is limited to \"free of charge\".",
+          "resolutionEvidence": [
+            "e5",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: this provision applies from 11 December 2027 (Article 71(2)), not yet on 23 December 2026.",
+          "proposedCorrection": "State the application date and the relevant Article 69 transition with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The application date of 11 December 2027 and the Article 69(2) transition are quoted as timing.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-932661a36c657c87d0cd444c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847, its delegated and implementing acts and any later amendment: not archived, not read."
+      ]
+    },
+    {
+      "propositionId": "lk-c48b09ae-e25a-4b13-8c40-8df9b31c0003",
+      "inputSha256": "2299b7dfdfb3f66d18a354e75b10a1dcdc96f2cfdd805666c9ab6418f5b85dd1",
+      "outputSha256": "2958fa81b90d108181c2af2d486193a3e626d2f856c3d0bb8eeefeda67f3d011",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "The record gives the internal deadlines but not that they already apply. Article 14 applies from 11 September 2026 (Article 71(2), second subparagraph), earlier than the general date of 11 December 2027, and Article 69(3) extends it to in-scope products placed on the market before 11 December 2027. The generic limitation ('Verify ... Article 71 application dates') does not reveal this.",
+          "proposedCorrection": "Add the 11 September 2026 date and the Article 69(3) extension with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: Article 14 applies from 11 September 2026 and Article 69(3) extends it to products placed on the market before 11 December 2027. Both are quoted as timing and the date is in the title.",
+          "resolutionEvidence": [
+            "e15",
+            "e17"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The early warning and the notification are due 'zonder onnodige vertraging en in elk geval binnen' 24 and 72 hours. The timing states only the outer limits.",
+          "proposedCorrection": "Write 'without undue delay and in any event within 24 / 72 hours'.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "\"Without undue delay and in any event\" is now stated for both the 24-hour and the 72-hour limit, and each stage has its own timing claim.",
+          "resolutionEvidence": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The recipients and channel are missing: the coordinating CSIRT and ENISA at the same time, through the central reporting platform (Article 14(3) and (7)).",
+          "proposedCorrection": "Add recipients and channel with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The recipients (coordinating CSIRT and ENISA at the same time) and the single reporting platform are quoted, with the rule on which CSIRT endpoint is used.",
+          "resolutionEvidence": [
+            "e5",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b399a48edea1fba954bcc93e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-033a198a79f41609190697cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a2c1519d91f97512bc7eb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a64c4fd7451e46c5aa055a30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847, its delegated and implementing acts and any later amendment: not archived, not read."
+      ]
+    },
+    {
+      "propositionId": "lk-e19307e4-c795-49e3-9436-524d9eb01b78",
+      "inputSha256": "8e54d04cd0b8870f5b5d6ee9bd810d153c87a315363a46dc4c3ec1d0451d0b5c",
+      "outputSha256": "4d22226c4be4c41e986371ab9582b2e7f56bb5562295c5597f71e1a7aac664be",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The listed condition is a working note, not a condition in the text. The real trigger is missing: P501 is listed for about twenty hazard classes (table 6.5: from flammable liquids through self-reactive, water-reactive and oxidising products to acute toxicity, skin corrosion, sensitisation, CMR, STOT, aspiration and aquatic hazard). The quotation shows only flammable liquids 1-3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Replace the condition by the hazard classes and categories of the complete P501 entry and quote the remaining rows; move the note to limitations.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "The complete P501 entry is quoted and all hazard classes and categories are conditions; the working note was moved to the limitations.",
+          "resolutionEvidence": [
+            "e1",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 28(2) governs disposal statements and is not mentioned. For supply to the public one statement on disposal of the product and of the packaging is given unless Art. 22 does not require it; in all other cases disposal statements are not required when disposal clearly presents no hazard to health or the environment.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the Art. 28(2) rule with a quotation from passage p-d146310f1f6688d219cf0aa9.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both subparagraphs of Art. 28(2) are quoted as exceptions, for supply to the public and for all other cases.",
+          "resolutionEvidence": [
+            "e10",
+            "e11"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12d41c9d7b0c551719a8df73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdde5280676a246e50af76aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV: not archived."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-3e38faea-8ffe-4326-aa41-d5adbd436b14",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-3e38faea-8ffe-4326-aa41-d5adbd436b14",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-0ae7b0b4-0a8f-444a-b453-9824e5a6566b",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}
