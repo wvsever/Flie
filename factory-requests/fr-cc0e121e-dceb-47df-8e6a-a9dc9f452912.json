@@ -1,0 +1,714 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-cc0e121e-dceb-47df-8e6a-a9dc9f452912",
+  "sessionId": "claude-20261223-b26-rv4",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 905,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-abaee99c912f1d600d9b5395",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b26-rv4"
+      },
+      "baseCommit": "b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+      "startedAt": "2026-12-23T14:35:11Z",
+      "completedAt": "2026-12-23T14:40:08Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-ai-act-regulation-2024-1689",
+          "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+        }
+      ],
+      "assigned": [
+        "lk-0e4aff7a-9f73-4a2a-8434-f68303260fe0",
+        "lk-258bfc23-7e84-48b6-bffa-7a165907375f",
+        "lk-3f80ff43-01cc-4550-81da-d9eb111bc910",
+        "lk-4314e1fc-2020-46c9-9843-733b425552a1",
+        "lk-6d8938bc-ef31-4dbf-8414-93e773ec8bbb",
+        "lk-7cd7f37c-b53a-405b-9c08-0466ceaf97e1",
+        "lk-873324c6-b57f-4bb5-bbf2-4c8f78196032"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0e4aff7a-9f73-4a2a-8434-f68303260fe0",
+          "inputSha256": "aef916440de96a1cdad4ce769443bcf09506190a58cc3090735bd948930142ba",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Article 3(56) defines AI literacy (skills, knowledge and understanding that enable providers, deployers and affected persons to deploy AI systems in an informed way and be more aware of opportunities, risks and possible harm). The record uses the term without citing or mentioning the definition.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Bind Article 3(56) or state in the limitations that the term is defined there."
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "INFO",
+              "path": "/limitations/2",
+              "explanation": "The Article 2 exclusions are bounded with personal use as the only example. Article 2(12) also takes systems released under free and open-source licences outside the Regulation unless they are marketed or put into service as high-risk or fall under Article 5 or 50, which matters for a duty covering systems of every risk level.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name Article 2(12) in the limitation."
+            },
+            {
+              "id": "f3",
+              "code": "EVIDENCE",
+              "severity": "INFO",
+              "path": "/title",
+              "explanation": "The Dutch text reads 'exploiteren en gebruiken' (and); the title says 'operate or use' while the action says 'operate and use'.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use the same wording in title and action.",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cca9b2cd66b1202351ab0de7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f7362368c322e877dbee96a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fa71ee8deadcc40e585c2f5a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b7b97e893121fd2b1f539379",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 3(56)"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 itself, the authentic Official Journal texts of Regulation (EU) 2024/1689 and its corrigenda, and any change after 27 July 2026: not in the archive (only the information-only Dutch consolidation of 27 July 2026)."
+          ],
+          "notes": "Article 4(1) read in full with Articles 2, 3 and 113. The MAJOR finding on the earlier revision (missing factors) is resolved: they are quoted in e3. The refusal to state an effective date for the replaced wording is correct, since the archive has no provision fixing it.",
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "aef916440de96a1cdad4ce769443bcf09506190a58cc3090735bd948930142ba",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-258bfc23-7e84-48b6-bffa-7a165907375f",
+          "inputSha256": "92eddf039eaf56c9a3445eee3d47855d140eba8fd366daadea5f22f59ca68864",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "In paragraphs 1 and 3 the exception for systems authorised by law for criminal offences is subject to appropriate safeguards for the rights and freedoms of third parties (paragraph 3 also: in accordance with Union law). The quotations e9 and e11 contain this, but the summaries omit it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the safeguards qualifier to the paragraph 1 and paragraph 3 exceptions.",
+              "evidenceIds": [
+                "e9",
+                "e11"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "The general exclusions of Article 2 are not mentioned. Article 2(12) does not exempt open-source systems falling under Article 50.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add that Article 2 exclusions are not modelled."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d1598328f41fd4dd23bbbe33",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aec36169b0562a76aa9daf1f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-518476543e71a9381f1ab7f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 itself, the authentic Official Journal texts of Regulation (EU) 2024/1689 and its corrigenda, and any change after 27 July 2026: not in the archive (only the information-only Dutch consolidation of 27 July 2026)."
+          ],
+          "notes": "Article 50(1) to (7), 111(4) and 113 read in full. The earlier MINOR finding on triggers, exceptions and the paragraph 2 transition is resolved. The transition is correctly confined to Article 50(2).",
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "92eddf039eaf56c9a3445eee3d47855d140eba8fd366daadea5f22f59ca68864",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-3f80ff43-01cc-4550-81da-d9eb111bc910",
+          "inputSha256": "702b07c98ca93aaf5ac489081ad3499af9aa72b619a55b2d28586b68576d4437",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "The general exclusions of Article 2 (for example military, defence and national security, and pre-market research) are not mentioned, although the actor is 'anyone'. They do not change the reading of Article 5(1)(f) for a workplace.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add that Article 2 exclusions are not modelled."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-986d5b3c00a1ccb5f2c614c3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cfbacdaedf6038df26a7167",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-76f0f39f5e9b62b0e4050c27",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7119ee159d6899108fd36773",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7703580785ce574fb8a401e5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bdeef1367d5a51839c3aade9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 itself, the authentic Official Journal texts of Regulation (EU) 2024/1689 and its corrigenda, and any change after 27 July 2026: not in the archive (only the information-only Dutch consolidation of 27 July 2026).",
+            "Recitals of Regulation (EU) 2024/1689 and the Commission guidelines on prohibited AI practices: not found in the archive."
+          ],
+          "notes": "Article 5(1)(a) to (h), Article 3(34) to (39) and Article 113(a) read. The later date of 2 December 2026 indeed concerns only points (ba), (bb) and paragraphs 1a and 1b. The earlier MAJOR scope finding is honestly bounded: Article 3(39) is quoted and the biometric question is left open, because the consolidation holds no recitals and the guidelines are not archived.",
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "702b07c98ca93aaf5ac489081ad3499af9aa72b619a55b2d28586b68576d4437",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-4314e1fc-2020-46c9-9843-733b425552a1",
+          "inputSha256": "b7d636f72e0a553a0181c296aaaf52d47928b98911ebd61e7e7c119b262ab3da",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/conditions/0",
+              "explanation": "The Article 25(1) role change is in Chapter III, Section 3, so it applies only from the Article 113(c) dates, not from 2 February 2025. Article 25(2) and (3) also provide that the first provider ceases to be the provider and that a product manufacturer can be considered provider. The record says duties have their own dates and that Article 25 is a separate rule, so nothing false follows.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention that Article 25 follows the Article 113(c) dates.",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-83059fe26d5bf1956c357bfb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-30000e57c194c33b3b7ca068",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b900341a13885d6cf72fabab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8c8d8f6790acb369c67243e9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 itself, the authentic Official Journal texts of Regulation (EU) 2024/1689 and its corrigenda, and any change after 27 July 2026: not in the archive (only the information-only Dutch consolidation of 27 July 2026)."
+          ],
+          "notes": "Article 3(3), (4), (9) to (11), Article 25 and Article 113(a) read. The earlier MAJOR finding is resolved: both the system and the general-purpose model branches are stated, and putting into service is confined to AI systems.",
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "b7d636f72e0a553a0181c296aaaf52d47928b98911ebd61e7e7c119b262ab3da",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-6d8938bc-ef31-4dbf-8414-93e773ec8bbb",
+          "inputSha256": "1a0609162abc4d42f93d659d484ebb32a181a421f375945b156fa2fbef021a1b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "INFO",
+              "path": "/conditions",
+              "explanation": "Article 26(3) leaves other Union or national duties unaffected and preserves the deployer's freedom to organise its own resources for the oversight measures indicated by the provider. The record does not mention this.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally bind Article 26(3)."
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions/0",
+              "explanation": "Article 2(2) adds that Articles 57, 58 and 59 apply to Annex I Section B systems only in so far as the high-risk requirements have been integrated into that legislation. The word 'only' in the summary omits this sentence. It does not affect the conclusion that Article 26 is excluded.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally mention the limited application of Articles 57 to 59."
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/actor",
+              "explanation": "The meaning of deployer comes from Article 3(4), researched separately in lk-4314e1fc-2020-46c9-9843-733b425552a1; the record has no edge to it. The claims are entailed without the edge.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Consider an explicit dependency edge to the definition record."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8c8d8f6790acb369c67243e9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba4b2e26fc3a9074923d25ce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b50d2def93e06e82b41964b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a08e2b4e68504d56169e7821",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8a0aac205b4891fba2c60e7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7aca8284f01699e612a0c91d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-20153e11ac2ce5ce0a22e222",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 itself, the authentic Official Journal texts of Regulation (EU) 2024/1689 and its corrigenda, and any change after 27 July 2026: not in the archive (only the information-only Dutch consolidation of 27 July 2026)."
+          ],
+          "notes": "Article 26 read in full with Articles 2(2), 2(13), 6, 111 and 113(c). The Article 2(13) power to limit requirements covers Articles 9 to 15 and 17 to 25, not Article 26. The earlier MAJOR timing finding is resolved.",
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "1a0609162abc4d42f93d659d484ebb32a181a421f375945b156fa2fbef021a1b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7cd7f37c-b53a-405b-9c08-0466ceaf97e1",
+          "inputSha256": "44cba9371d82ba174c0a0e1385238634df6cec2f152b3261d34cb67c9aabbfb6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations/2",
+              "explanation": "The archived NAR table of April 2026 lists CAO no. 39 of 13 December 1983 on information and consultation about the social consequences of new technologies, with Articles 1 to 7 declared generally binding by royal decree of 25 January 1984. Its text was not found in the archive, so its content and relevance stay unknown.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name CAO no. 39 as an unread instrument to verify."
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions/0",
+              "explanation": "Article 2(2) adds that Articles 57, 58 and 59 apply to Annex I Section B systems only in so far as the high-risk requirements have been integrated into that legislation. The word 'only' in the summary omits this sentence. It does not affect the conclusion that Article 26 is excluded.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally mention the limited application of Articles 57 to 59."
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/actor",
+              "explanation": "The meaning of deployer comes from Article 3(4), researched separately in lk-4314e1fc-2020-46c9-9843-733b425552a1; the record has no edge to it. The claims are entailed without the edge.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Consider an explicit dependency edge to the definition record."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8c8d8f6790acb369c67243e9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba4b2e26fc3a9074923d25ce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b50d2def93e06e82b41964b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a08e2b4e68504d56169e7821",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8a0aac205b4891fba2c60e7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7aca8284f01699e612a0c91d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-20153e11ac2ce5ce0a22e222",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 itself, the authentic Official Journal texts of Regulation (EU) 2024/1689 and its corrigenda, and any change after 27 July 2026: not in the archive (only the information-only Dutch consolidation of 27 July 2026).",
+            "CAO no. 39 of 13 December 1983 (text): only listed or mentioned in other archived sources, text not found."
+          ],
+          "notes": "Article 26(7) read with Articles 2(2), 2(11), 6, 111 and 113(c). The event-relative timing and the application dates are separate claims, which resolves the earlier MAJOR finding. The Belgian procedure is honestly bounded; no notice period or consultation duty is invented.",
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "44cba9371d82ba174c0a0e1385238634df6cec2f152b3261d34cb67c9aabbfb6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-873324c6-b57f-4bb5-bbf2-4c8f78196032",
+          "inputSha256": "f13ea025e5188b7360bc9c36b69743076b82b96c5bf0e8c773236b1e3c6c6e4f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions/0",
+              "explanation": "Article 2(2) adds that Articles 57, 58 and 59 apply to Annex I Section B systems only in so far as the high-risk requirements have been integrated into that legislation. The word 'only' in the summary omits this sentence. It does not affect the conclusion that Article 26 is excluded.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally mention the limited application of Articles 57 to 59."
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/actor",
+              "explanation": "The meaning of deployer comes from Article 3(4), researched separately in lk-4314e1fc-2020-46c9-9843-733b425552a1; the record has no edge to it. The claims are entailed without the edge.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Consider an explicit dependency edge to the definition record."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ba4b2e26fc3a9074923d25ce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b50d2def93e06e82b41964b0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-00337c731c9b9f7c110fa370",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a08e2b4e68504d56169e7821",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8a0aac205b4891fba2c60e7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7aca8284f01699e612a0c91d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-20153e11ac2ce5ce0a22e222",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ae321e69025d5cc91ee3d826",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8626d14396ff64b24c30c090",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 itself, the authentic Official Journal texts of Regulation (EU) 2024/1689 and its corrigenda, and any change after 27 July 2026: not in the archive (only the information-only Dutch consolidation of 27 July 2026).",
+            "Article 35 of Regulation (EU) 2016/679 and Article 27 of Directive (EU) 2016/680: conditions not read for this review; the record does not model them."
+          ],
+          "notes": "Article 26(9) read with Articles 2(7), 6, 13, 27, 111 and 113(c). The earlier MAJOR timing finding is resolved. The record creates no standalone assessment duty and separates the Article 27 assessment.",
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "f13ea025e5188b7360bc9c36b69743076b82b96c5bf0e8c773236b1e3c6c6e4f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.3
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.9
+        }
+      ]
+    }
+  },
+  "baseCommit": "ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+  "createdAt": "2026-12-23T14:40:10Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
