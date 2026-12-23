@@ -14,6 +14,8 @@ interface Card {
   /** When the rules do not apply, or no report is needed. */
   readonly free: readonly Rule[];
   readonly rules: readonly Rule[];
+  /** Said below the exceptions. */
+  readonly others: MessageKey;
   readonly source: MessageKey;
 }
 
@@ -36,6 +38,7 @@ const WALLONIA: Card = {
     { text: 'siteSoil.wallonia.pollution', articles: '28' },
     { text: 'siteSoil.wallonia.cost', articles: '27, § 2' },
   ],
+  others: 'siteSoil.others',
   source: 'siteSoil.wallonia.source',
 };
 
@@ -58,11 +61,40 @@ const BRUSSELS: Card = {
     { text: 'siteSoil.brussels.receipt', articles: '4.9.13' },
     { text: 'siteSoil.brussels.contract', articles: '4.9.9' },
   ],
+  others: 'siteSoil.others',
   source: 'siteSoil.brussels.source',
 };
 
+/** VLAREBO (Flemish government decree of 14 December 2007), title III, chapter XIII. */
+const FLANDERS: Card = {
+  title: 'siteSoil.flanders.title',
+  scope: 'siteSoil.flanders.scope',
+  freeTitle: 'siteSoil.flanders.free',
+  free: [
+    { text: 'siteSoil.flanders.small', articles: '173, 1°' },
+    { text: 'siteSoil.flanders.zone', articles: '173, 2°' },
+    { text: 'siteSoil.flanders.back', articles: '166; 173, 3°' },
+    { text: 'siteSoil.flanders.cleanup', articles: '173, 4°' },
+  ],
+  rules: [
+    { text: 'siteSoil.flanders.report', articles: '173; 175; 176; 180; 186' },
+    { text: 'siteSoil.flanders.contract', articles: '174' },
+    { text: 'siteSoil.flanders.registered', articles: '174/1' },
+    { text: 'siteSoil.flanders.start', articles: '189' },
+    { text: 'siteSoil.flanders.permit', articles: '190, § 1' },
+    { text: 'siteSoil.flanders.transport', articles: '183; 191' },
+    { text: 'siteSoil.flanders.receipt', articles: '192' },
+    { text: 'siteSoil.flanders.noReport', articles: '173/1; 200' },
+    { text: 'siteSoil.flanders.mix', articles: '160' },
+  ],
+  others: 'siteSoil.flanders.others',
+  source: 'siteSoil.flanders.source',
+};
+
+const CARDS = { wallonia: WALLONIA, brussels: BRUSSELS, flanders: FLANDERS } as const;
+
 /**
- * The rules for excavated soil in Wallonia or Brussels (BC39, ADR 0093). Advice only: Flie asks
+ * The rules for excavated soil per region (BC39, ADR 0093). Advice only: Flie asks
  * for no volume, does not know whether a site is suspect, notifies nobody and records nothing.
  */
 @Component({
@@ -90,7 +122,7 @@ const BRUSSELS: Card = {
             </li>
           }
         </ul>
-        <p>{{ i18n.t('siteSoil.others') }}</p>
+        <p>{{ i18n.t(card().others) }}</p>
       </details>
       <p class="muted small">{{ i18n.t(card().source) }}</p>
     </section>
@@ -98,8 +130,8 @@ const BRUSSELS: Card = {
 })
 export class SiteSoilCard {
   protected readonly i18n = inject(I18n);
-  readonly region = input.required<'wallonia' | 'brussels'>();
-  protected readonly card = computed(() => (this.region() === 'wallonia' ? WALLONIA : BRUSSELS));
+  readonly region = input.required<keyof typeof CARDS>();
+  protected readonly card = computed(() => CARDS[this.region()]);
 
   protected article(rule: Rule): string {
     return this.i18n.t('siteDust.article', { articles: rule.articles });

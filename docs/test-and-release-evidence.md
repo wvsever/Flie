@@ -54,6 +54,9 @@
 | [EV-3ae2d9cf-b566-4194-9f7a-dce8819ba616](evidence/ev-3ae2d9cf-b566-4194-9f7a-dce8819ba616.md#ev-3ae2d9cf-b566-4194-9f7a-dce8819ba616) | Asking RSZ's withholding service about one company (BC34) |
 | [EV-146c5ffe-f84f-45ee-821e-f639e8f95d57](evidence/ev-146c5ffe-f84f-45ee-821e-f639e8f95d57.md#ev-146c5ffe-f84f-45ee-821e-f639e8f95d57) | Public works contracts, claims and periods (BC25) |
 | [EV-b4d54f32-9104-4c63-807d-d9e6101b3d75](evidence/ev-b4d54f32-9104-4c63-807d-d9e6101b3d75.md#ev-b4d54f32-9104-4c63-807d-d9e6101b3d75) | A public claim's detailed statement and the contract reference on the e-invoice (BC25) |
+| [EV-83c8b062-26fe-4d18-a746-d7673f54d42e](evidence/ev-83c8b062-26fe-4d18-a746-d7673f54d42e.md#ev-83c8b062-26fe-4d18-a746-d7673f54d42e) | The withholding service's debts in the proposed withholding (BC34) |
+| [EV-5e2ec53e-d679-41a4-aacd-fffaa6c37aef](evidence/ev-5e2ec53e-d679-41a4-aacd-fffaa6c37aef.md#ev-5e2ec53e-d679-41a4-aacd-fffaa6c37aef) | Subcontractors for a public site's supervisor, and the recognition reminder (BC31) |
+| [EV-fc700b53-3696-43d4-981c-07ad6a985d21](evidence/ev-fc700b53-3696-43d4-981c-07ad6a985d21.md#ev-fc700b53-3696-43d4-981c-07ad6a985d21) | Excavated soil in Flanders as a regional rule (BC39) |
 | [EV-4d9b8a71-15a6-419d-831d-3748b9b9e79c](evidence/ev-4d9b8a71-15a6-419d-831d-3748b9b9e79c.md#ev-4d9b8a71-15a6-419d-831d-3748b9b9e79c) | Contractor recognition and the chain (BC31) |
 | [EV-2fdf8acb-2480-4115-b7bf-80aa08ce066c](evidence/ev-2fdf8acb-2480-4115-b7bf-80aa08ce066c.md#ev-2fdf8acb-2480-4115-b7bf-80aa08ce066c) | References to prevention documents (BC37) |
 | [EV-8bf37272-f7d0-43d0-ae76-0081edb9f958](evidence/ev-8bf37272-f7d0-43d0-ae76-0081edb9f958.md#ev-8bf37272-f7d0-43d0-ae76-0081edb9f958) | Cold and heat tick list in the site diary (BC37) |

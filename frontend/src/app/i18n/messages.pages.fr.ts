@@ -3696,6 +3696,39 @@ export const pagesFr: PageMessages = {
   'siteSoil.jump': 'Terres excavées',
   'siteSoil.others':
     'Il existe d’autres exceptions, par exemple pour les routes, les chemins de fer et les terres issues d’un assainissement.',
+  'siteSoil.flanders.title': 'Terres excavées (Flandre)',
+  'siteSoil.flanders.scope':
+    'Pour les terres excavées sur ce chantier et réutilisées, ici ou ailleurs : comme sol, dans un ouvrage ou une route, ou dans un produit lié.',
+  'siteSoil.flanders.free': 'Quand aucun rapport technique n’est requis',
+  'siteSoil.flanders.small': 'Au total, moins de 250 m³ sont excavés, sur un terrain non suspect.',
+  'siteSoil.flanders.zone':
+    'Moins de 250 m³ sont excavés sur un terrain suspect et réutilisés dans la zone de travail cadastrale délimitée, selon le code de bonne pratique.',
+  'siteSoil.flanders.back':
+    'Les terres sont remises au même endroit dans une zone délimitée, par exemple lors de la pose de conduites d’utilité publique, selon le code de bonne pratique.',
+  'siteSoil.flanders.cleanup':
+    'Les terres sont excavées et utilisées dans le cadre d’un projet d’assainissement du sol approuvé.',
+  'siteSoil.flanders.report':
+    'Le maître d’ouvrage fait établir un rapport technique avant l’utilisation des terres, sous la direction d’un expert en assainissement du sol. L’organisation de gestion du sol agréée se prononce dans les trente jours ouvrables.',
+  'siteSoil.flanders.contract':
+    'Le maître d’ouvrage veille à ce que le rapport technique et sa déclaration de conformité fassent partie des documents de marché ou contractuels.',
+  'siteSoil.flanders.registered':
+    'L’entrepreneur et le transporteur sont tous deux inscrits auprès d’une organisation de gestion du sol agréée.',
+  'siteSoil.flanders.start':
+    'Avant le début des travaux, l’entrepreneur communique la date de début à l’organisation.',
+  'siteSoil.flanders.permit':
+    'Avant de déplacer les terres, l’entrepreneur demande une autorisation de mouvement de terres (grondverzettoelating). L’organisation la délivre dans les cinq jours ouvrables si les terres conviennent à l’usage prévu.',
+  'siteSoil.flanders.transport':
+    'Un document de transport accompagne les terres. L’entrepreneur conserve le document complété pendant au moins cinq ans.',
+  'siteSoil.flanders.receipt':
+    'Le destinataire confirme les quantités livrées. L’entrepreneur remet cet accusé à l’organisation, reçoit le rapport de gestion du sol et en donne une copie au maître d’ouvrage et à l’utilisateur final.',
+  'siteSoil.flanders.noReport':
+    'Pas de rapport requis ? L’entrepreneur notifie quand même le transport à l’organisation avant qu’il commence, puis la quantité, et dispose de la déclaration du maître d’ouvrage selon laquelle aucun rapport n’est requis. Les véhicules d’une masse maximale autorisée de moins de 3,5 tonnes sont dispensés de la notification du transport.',
+  'siteSoil.flanders.mix':
+    'Ne mélangez pas des lots de qualité différente pour les rendre utilisables.',
+  'siteSoil.flanders.others':
+    'La voie publique, un ancien lit de route et un accotement sont aussi des terrains suspects. Si de petits lots d’origines différentes sont réunis en plus de 250 m³, un rapport est quand même requis.',
+  'siteSoil.flanders.source':
+    'VLAREBO (arrêté du Gouvernement flamand du 14 décembre 2007), art. 158 à 200, lus le 23 décembre 2026. Les codes de bonne pratique n’ont pas été lus. Non validé par un spécialiste. Flie ne sait pas si un terrain est suspect, et ne notifie ni n’enregistre rien.',
   'siteSoil.wallonia.title': 'Terres excavées (Wallonie)',
   'siteSoil.wallonia.scope': 'Pour les terres excavées sur ce chantier et évacuées.',
   'siteSoil.wallonia.free': 'Quand ces règles ne s’appliquent pas',
@@ -4918,6 +4951,7 @@ export const pagesFr: PageMessages = {
   'choices.regional.dewatering': 'Flandre : rabattement de nappe',
   'choices.regional.walloonSoil': 'Wallonie : terres excavées',
   'choices.regional.brusselsSoil': 'Bruxelles : terres excavées',
+  'choices.regional.flemishSoil': 'Flandre : terres excavées',
   'choices.regional.note':
     'Les administrateurs et les responsables du chantier les voient sur un chantier actif dont la région est enregistrée. Ce sont des conseils : rien n’est enregistré ni bloqué.',
   'choices.diary.title': 'Journal de chantier : journées froides et chaudes',

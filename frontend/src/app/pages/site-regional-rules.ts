@@ -30,6 +30,9 @@ import { SiteSoilCard } from './site-soil';
     @if (shown().includes('dewatering')) {
       <flie-site-dewatering />
     }
+    @if (shown().includes('flemish-soil')) {
+      <flie-site-soil region="flanders" />
+    }
     @if (shown().includes('walloon-soil')) {
       <flie-site-soil region="wallonia" />
     }

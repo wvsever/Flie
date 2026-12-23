@@ -2785,6 +2785,7 @@ async function companyChoices(): Promise<{
     limosaSeen: true,
     regionalWalloonSoil: true,
     regionalBrusselsSoil: true,
+    regionalFlemishSoil: true,
     version: 0,
   });
 }

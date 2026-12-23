@@ -3660,6 +3660,40 @@ export const pagesNl: PageMessages = {
   'siteSoil.jump': 'Uitgegraven grond',
   'siteSoil.others':
     'Er zijn nog andere uitzonderingen, bijvoorbeeld voor wegen, spoorwegen en grond uit een sanering.',
+  'siteSoil.flanders.title': 'Uitgegraven bodem (Vlaanderen)',
+  'siteSoil.flanders.scope':
+    'Voor bodem die op deze werf wordt uitgegraven en opnieuw gebruikt, hier of elders: als bodem, in een bouwwerk of weg, of in een vormvast product.',
+  'siteSoil.flanders.free': 'Wanneer er geen technisch verslag nodig is',
+  'siteSoil.flanders.small':
+    'Er wordt in totaal minder dan 250 m³ uitgegraven, op grond die niet verdacht is.',
+  'siteSoil.flanders.zone':
+    'Er wordt minder dan 250 m³ uitgegraven op verdachte grond, en die wordt binnen de afgebakende kadastrale werkzone gebruikt volgens de code van goede praktijk.',
+  'siteSoil.flanders.back':
+    'De bodem gaat terug op dezelfde plaats binnen een afgebakende zone, bijvoorbeeld bij de aanleg van nutsleidingen, volgens de code van goede praktijk.',
+  'siteSoil.flanders.cleanup':
+    'De bodem wordt uitgegraven en gebruikt binnen een goedgekeurd bodemsaneringsproject.',
+  'siteSoil.flanders.report':
+    'De bouwheer laat een technisch verslag opmaken voor de bodem wordt gebruikt, onder leiding van een bodemsaneringsdeskundige. De erkende bodembeheerorganisatie spreekt zich er binnen dertig werkdagen over uit.',
+  'siteSoil.flanders.contract':
+    'De bouwheer zorgt dat het technisch verslag en de conformverklaring deel uitmaken van de aanbestedings- of contractdocumenten.',
+  'siteSoil.flanders.registered':
+    'De aannemer en de vervoerder zijn allebei aangemeld bij een erkende bodembeheerorganisatie.',
+  'siteSoil.flanders.start':
+    'Voor de werken starten, meldt de aannemer de startdatum aan de organisatie.',
+  'siteSoil.flanders.permit':
+    'Voor de bodem wordt verplaatst, vraagt de aannemer een grondverzettoelating aan. De organisatie reikt ze uit binnen vijf werkdagen als de bodem geschikt is voor het beoogde gebruik.',
+  'siteSoil.flanders.transport':
+    'Bij de bodem hoort tijdens het vervoer een transportdocument. De aannemer bewaart het ingevulde document minstens vijf jaar.',
+  'siteSoil.flanders.receipt':
+    'De ontvanger bevestigt de geleverde hoeveelheden. De aannemer bezorgt die ontvangstverklaring aan de organisatie, krijgt het bodembeheerrapport en geeft een kopie aan de bouwheer en de eindgebruiker.',
+  'siteSoil.flanders.noReport':
+    'Geen verslag nodig? De aannemer meldt het vervoer toch aan de organisatie voor het begint en de hoeveelheid achteraf, en heeft de verklaring van de bouwheer dat er geen verslag nodig is. Voertuigen met een maximaal toegelaten massa van minder dan 3,5 ton zijn vrijgesteld van de transportmelding.',
+  'siteSoil.flanders.mix':
+    'Meng geen partijen van verschillende kwaliteit om ze bruikbaar te maken.',
+  'siteSoil.flanders.others':
+    'Ook de openbare weg, een oude wegbedding en een wegberm zijn verdachte grond. Worden kleine partijen van verschillende herkomst samengevoegd tot meer dan 250 m³, dan is er toch een verslag nodig.',
+  'siteSoil.flanders.source':
+    'VLAREBO (besluit van de Vlaamse Regering van 14 december 2007), art. 158 tot 200, zoals gelezen op 23 december 2026. De codes van goede praktijk zijn niet gelezen. Niet gevalideerd door een specialist. Flie weet niet of een grond verdacht is, en meldt en registreert niets.',
   'siteSoil.wallonia.title': 'Uitgegraven grond (Wallonië)',
   'siteSoil.wallonia.scope': 'Voor grond die op deze werf wordt uitgegraven en afgevoerd.',
   'siteSoil.wallonia.free': 'Wanneer deze regels niet gelden',
@@ -4875,6 +4909,7 @@ export const pagesNl: PageMessages = {
   'choices.regional.dewatering': 'Vlaanderen: grondwater verlagen',
   'choices.regional.walloonSoil': 'Wallonië: uitgegraven grond',
   'choices.regional.brusselsSoil': 'Brussel: uitgegraven grond',
+  'choices.regional.flemishSoil': 'Vlaanderen: uitgegraven bodem',
   'choices.regional.note':
     'Beheerders en de werfleiders van de werf zien ze op een actieve werf waarvan het gewest is vastgelegd. Het is advies: er wordt niets vastgelegd of geblokkeerd.',
   'choices.diary.title': 'Werfdagboek: koude en warme dagen',

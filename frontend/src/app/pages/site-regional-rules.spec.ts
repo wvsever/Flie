@@ -60,6 +60,12 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
       ['in total at most 400 m³', 'within eight working days', 'at most 20 m³', '(art. 28)'],
     ],
     [
+      'flanders',
+      'flemish-soil',
+      'Excavated soil (Flanders)',
+      ['within five working days', 'below 3.5 tonnes', 'Less than 250 m³', '(art. 174/1)'],
+    ],
+    [
       'brussels',
       'brussels-soil',
       'Excavated soil (Brussels)',

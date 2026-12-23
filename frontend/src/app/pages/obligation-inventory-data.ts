@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 5, date: '2026-12-23' } as const;
+export const INVENTORY_VERSION = { number: 6, date: '2026-12-23' } as const;
 
 export interface Text {
   readonly en: string;
@@ -1766,20 +1766,28 @@ export const INVENTORY: readonly Obligation[] = [
       'Uitgegraven bodem opvolgen (Vlaanderen)',
       'Tracer les terres excavées (Flandre)',
     ),
-    instruments: [],
+    instruments: ['VLAREBO, Flemish government decree of 14 December 2007, arts. 158 to 200'],
     from: null,
     until: null,
     region: 'flanders',
     actors: [],
-    trigger: null,
+    trigger: text(
+      'Using excavated soil; below 250 m³ from land that is not suspect no technical report is needed.',
+      'Gebruik van uitgegraven bodem; onder 250 m³ van niet-verdachte grond is geen technisch verslag nodig.',
+      'L’utilisation de terres excavées ; en dessous de 250 m³ d’un terrain non suspect, aucun rapport technique n’est requis.',
+    ),
     deadline: null,
-    evidence: null,
+    evidence: text(
+      'The transport document, kept by the contractor at least five years, and the soil management report.',
+      'Het transportdocument, minstens vijf jaar bewaard door de aannemer, en het bodembeheerrapport.',
+      'Le document de transport, conservé au moins cinq ans par l’entrepreneur, et le rapport de gestion du sol.',
+    ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
     rules: [],
     registers: ['REG-1cc2f949-a294-424f-92f2-1da01744e317'],
     tickets: ['BC39'],
-    adrs: [],
+    adrs: ['0093'],
   },
   {
     id: 'OBL-a8d41d94-c578-47e2-82bd-f7f4fa49809e',

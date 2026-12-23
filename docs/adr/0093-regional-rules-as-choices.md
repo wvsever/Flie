@@ -43,4 +43,15 @@ Status: accepted by the agent on 23 December 2026 on the same terms: two more ru
 - **What the cards leave open.** They say that other exceptions exist. Flie does not know whether a site is suspect or in the soil inventory, asks for no volume, and notifies and records nothing. The file fees of the Walloon decree are left out because they are indexed and the indexed amounts are not saved.
 - **A site in every region asks the server** which rules it shows. Only a Flemish site has a rule to fall back on when the answer cannot be read.
 
-Not built: the soil rules of Flanders (VLAREBO), the Brussels waste transport document, recycled aggregates, and a record of the documents.
+Not built: the Brussels waste transport document, recycled aggregates, and a record of the documents.
+
+## Amendment, 23 December 2026: excavated soil in Flanders
+
+Status: accepted by the agent on 23 December 2026 on the same terms: one more rule with its own choice, off until the administrator switches it on (migration 0132). Built locally with synthetic data; not legal advice, and not validated by a specialist.
+
+Read in VLAREBO (`flemish-vlarebo-2007`), title III, chapter XIII, arts. 158 to 200, each in the version in force on 23 December 2026:
+
+- **No technical report** below 250 m³ from land that is not suspect; below 250 m³ from suspect land when reused in the cadastral work zone; for soil put back in the same marked-out zone; and under a soil remediation project (art. 173). Small lots put together into more than 250 m³ need one after all. Public roads, old road beds and verges are suspect land (art. 158, 11°).
+- **Who does what.** The client has the report made and puts it in the tender or contract documents (arts. 174 and 175). The contractor and the carrier are registered with a recognised soil management organisation (art. 174/1). The contractor reports the start (art. 189), asks for the soil movement permit before the soil moves (art. 190), keeps the transport document five years (art. 183) and passes on the receipt and the soil management report (art. 192).
+- **Without a report** the contractor still reports the transport, except with vehicles below 3.5 tonnes, and holds the client's statement (arts. 173/1 and 200).
+- **What the card leaves open.** The codes of good practice for a cadastral work zone and for reuse on the spot are not saved and were not read, and the card says so. The limit values for use, dredged material and the shorter procedure for small quantities (arts. 197 to 199) are left out.

@@ -3603,6 +3603,38 @@ export const pagesEn = {
   'siteSoil.jump': 'Excavated soil',
   'siteSoil.others':
     'Other exceptions exist, for example for roads, railways and soil from a clean-up.',
+  'siteSoil.flanders.title': 'Excavated soil (Flanders)',
+  'siteSoil.flanders.scope':
+    'For soil dug up on this site and used again, here or elsewhere: as soil, in a building or road structure, or in a bound product.',
+  'siteSoil.flanders.free': 'When no technical report is needed',
+  'siteSoil.flanders.small': 'Less than 250 m³ is dug up in all, on land that is not suspect.',
+  'siteSoil.flanders.zone':
+    'Less than 250 m³ is dug up on suspect land, and it is reused within the marked-out cadastral work zone under the code of good practice.',
+  'siteSoil.flanders.back':
+    'The soil goes back in the same place within a marked-out zone, for example when laying utility pipes, under the code of good practice.',
+  'siteSoil.flanders.cleanup':
+    'The soil is dug up and used under an approved soil clean-up project.',
+  'siteSoil.flanders.report':
+    'The client has a technical report drawn up before the soil is used, under the direction of a soil remediation expert. The recognised soil management organisation decides on it within 30 working days.',
+  'siteSoil.flanders.contract':
+    'The client makes sure the technical report and its declaration of conformity are part of the tender or contract documents.',
+  'siteSoil.flanders.registered':
+    'The contractor and the carrier are both registered with a recognised soil management organisation.',
+  'siteSoil.flanders.start':
+    'Before the works start, the contractor reports the start date to the organisation.',
+  'siteSoil.flanders.permit':
+    'Before the soil moves, the contractor asks for a soil movement permit (grondverzettoelating). The organisation issues it within five working days if the soil suits the intended use.',
+  'siteSoil.flanders.transport':
+    'A transport document travels with the soil. The contractor keeps the completed document for at least five years.',
+  'siteSoil.flanders.receipt':
+    'The recipient confirms the quantities delivered. The contractor sends that receipt to the organisation, gets the soil management report and passes a copy to the client and the end user.',
+  'siteSoil.flanders.noReport':
+    'No report needed? The contractor still reports the transport to the organisation before it starts and the quantity afterwards, and holds the client’s statement that no report is needed. Vehicles with a maximum authorised mass below 3.5 tonnes are exempt from the transport notice.',
+  'siteSoil.flanders.mix': 'Do not mix lots of different quality to make them usable.',
+  'siteSoil.flanders.others':
+    'Suspect land includes public roads, old road beds and verges. If small lots from different places are put together into more than 250 m³, a report is needed after all.',
+  'siteSoil.flanders.source':
+    'VLAREBO (decree of the Flemish Government of 14 December 2007), arts. 158 to 200, as read on 23 December 2026. The codes of good practice were not read. Not validated by a specialist. Flie does not know whether land is suspect, and reports and records nothing.',
   'siteSoil.wallonia.title': 'Excavated soil (Wallonia)',
   'siteSoil.wallonia.scope': 'For soil dug up on this site and taken away.',
   'siteSoil.wallonia.free': 'When these rules do not apply',
@@ -4788,6 +4820,7 @@ export const pagesEn = {
   'choices.regional.dewatering': 'Flanders: lowering groundwater',
   'choices.regional.walloonSoil': 'Wallonia: excavated soil',
   'choices.regional.brusselsSoil': 'Brussels: excavated soil',
+  'choices.regional.flemishSoil': 'Flanders: excavated soil',
   'choices.regional.note':
     'Administrators and the site’s supervisors see them on an active site with that region recorded. They are advice: nothing is recorded or blocked.',
   'choices.diary.title': 'Site diary: cold and hot days',

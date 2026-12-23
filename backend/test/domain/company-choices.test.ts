@@ -47,6 +47,7 @@ describe('company choices', () => {
       limosaSeen: false,
       regionalWalloonSoil: false,
       regionalBrusselsSoil: false,
+      regionalFlemishSoil: false,
     });
   });
 
