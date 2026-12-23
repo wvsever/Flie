@@ -1,0 +1,1038 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5dc8c86f47450d3de13437dc",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b26-rv4"
+  },
+  "baseCommit": "ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+  "startedAt": "2026-12-23T14:42:36Z",
+  "completedAt": "2026-12-23T14:45:50Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    }
+  ],
+  "assigned": [
+    "lk-01e9b64d-0c9d-4ad2-91b5-ade8b4e10003",
+    "lk-109ab7f2-a8d1-42b7-9c3e-ace8f13b0004",
+    "lk-1af2d8c3-a37b-4ce2-9d81-b6c21f3a0000",
+    "lk-1c62a9ed-a16b-46c8-8d3f-7c9e24b10000",
+    "lk-24ec91c7-a39d-4c72-9b56-8e21d4f9a004",
+    "lk-2a91e703-0c9d-4ad2-91b5-ade8b4e10004",
+    "lk-3a61b2c9-a72c-4bd9-8e61-dc39a7b20000",
+    "lk-7b29f3c1-a72c-4bd9-8e61-dc39a7b20003",
+    "lk-9f3c21a7-c48a-49e1-8d72-b7c1a6e20002",
+    "lk-a1d3bf71-73d2-48b6-9fa1-fc7ab2e10002"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01e9b64d-0c9d-4ad2-91b5-ade8b4e10003",
+      "inputSha256": "18f0af774fc3b748b192e5fe41b9df2b332645db0de3b77b2519d4792af01f3e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Annex II point 9 shows that giving the software bill of materials to users is the manufacturer's choice. The record does not claim a duty to publish it, but does not say so either.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention that the text sets no general duty to give the bill of materials to users."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/2",
+          "explanation": "Article 69(3) derogates from Article 69(2) for the obligations of Article 14. The sentence on earlier products is unqualified, but this record concerns no Article 14 duty, so it is correct for its own subject.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally write 'for this requirement' in the sentence.",
+          "evidenceIds": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932661a36c657c87d0cd444c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aee8b647a6157ac6d41e562c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bac246b027fe8835a6202f20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c5481ece1662f94d9ef3809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cae60e611a5cfc2f0bb48843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-025f9c0332917d7a8d92208c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847 and its corrigenda, delegated and implementing acts, and any later amendment: not in the archive (only the information-only Dutch consolidation dated 20 November 2024)."
+      ],
+      "notes": "Annex I Part II, Articles 2, 3, 13(8) and (24), 69, 71 and Annex II read. The earlier MAJOR currency finding is honestly bounded: scope, dates and definitions are quoted and the missing authentic text is a stated limitation.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "18f0af774fc3b748b192e5fe41b9df2b332645db0de3b77b2519d4792af01f3e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-109ab7f2-a8d1-42b7-9c3e-ace8f13b0004",
+      "inputSha256": "3e7a8d71ff95f02e8c19d9ebdbc59c9618a33668fad3899c7819e7132eb3b7b9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "The claim says that products placed on the market before 11 December 2027 are covered only if they are substantially modified from that date, quoting Article 69(2) alone. Article 69(3) derogates from paragraph 2: the obligations of Article 14 apply to all in-scope products placed on the market before 11 December 2027. This record's action imposes exactly the obligations of Articles 13 and 14, so the unqualified 'only if' is wrong for the Article 14 half. It also decides, without support, the case of a person who modified an older product before that date: how Article 69(3) works together with Article 22 is not settled by the text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the sentence to requirements other than Article 14, quote Article 69(3) (same passage) as the derogation for Article 14, and state in the limitations that its effect on a person who carried out the modification before 11 December 2027 is open.",
+          "evidenceIds": ["e2", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eaa4f3e5c048ef61db54fb1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d445853fecedb4d36358a8b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-024cd3fb60c54c8281103724",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bac246b027fe8835a6202f20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847 and its corrigenda, delegated and implementing acts, and any later amendment: not in the archive (only the information-only Dutch consolidation dated 20 November 2024)."
+      ],
+      "notes": "Articles 3(17), (22) and (30), 13, 14, 21, 22, 69 and 71 read. The earlier CONDITIONS finding is resolved and the statement that Article 22 itself does not apply early is correct. The correction introduced the transition claim that omits Article 69(3).",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-1af2d8c3-a37b-4ce2-9d81-b6c21f3a0000",
+      "inputSha256": "9897e3706325a98d23fb36e5deacfbb9dffe979f18c249cbf7ce7ad3e7190212",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Annex VIII Part IV point 2 requires the manufacturer to maintain the effectiveness of the approved quality system during the support period and subjects it to surveillance under point 4. The record says the system must remain adequate and effective but gives no duration.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the support-period duration of Annex VIII Part IV point 2."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "'Must meet its obligations' can be read as all obligations of the manufacturer. The text concerns the obligations arising from the approved quality system, as the action says.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'the obligations arising from that system' in the title.",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "explanation": "Article 69(3) derogates from Article 69(2) for the obligations of Article 14. The sentence on earlier products is unqualified, but this record concerns no Article 14 duty, so it is correct for its own subject.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally write 'for this requirement' in the sentence.",
+          "evidenceIds": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-886c3c688a250dff41ac2763",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b6c83734bdd3f5fbca982dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f46e27a2726ec6eec3d56d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18602c49d135914bb55807d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d58d4c99c8b96a7c326aac81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f6585d7606fee7edb887523",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fceb1a0740aa96791f9d741",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-894343d0dc40025a9fbd70dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847 and its corrigenda, delegated and implementing acts, and any later amendment: not in the archive (only the information-only Dutch consolidation dated 20 November 2024)."
+      ],
+      "notes": "Annex VIII Part IV points 1 to 5 and Article 32(1) to (5) read. The choice of procedure for class I, class II and open-source products is summarised correctly, and critical products are bounded. The earlier MAJOR finding is honestly bounded.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9897e3706325a98d23fb36e5deacfbb9dffe979f18c249cbf7ce7ad3e7190212",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1c62a9ed-a16b-46c8-8d3f-7c9e24b10000",
+      "inputSha256": "f89eda72ea1a3d79ecea59c7fb9e5d709ce0f69a07d5ef222f0dbb0cad2dcf7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/exceptions/1",
+          "explanation": "Article 5(1) allows additional requirements for purchase or use. It is a parallel rule rather than an exception written into Article 4(3). The claim itself matches the text and its limits are referred to.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider moving it to conditions or limitations.",
+          "evidenceIds": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c5481ece1662f94d9ef3809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaa37c81b66c92cff083f8a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0591af909d6aeded24f6a20e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a6c54b62d07b449f266d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847 and its corrigenda, delegated and implementing acts, and any later amendment: not in the archive (only the information-only Dutch consolidation dated 20 November 2024)."
+      ],
+      "notes": "Articles 4, 5 and 71 read. Both conditions, the safety-component exclusion and the addressee (Member States) match the text. The earlier MAJOR finding is honestly bounded.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f89eda72ea1a3d79ecea59c7fb9e5d709ce0f69a07d5ef222f0dbb0cad2dcf7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-24ec91c7-a39d-4c72-9b56-8e21d4f9a004",
+      "inputSha256": "40e8500bbff8e23052132d2197794fb5f6549b207ecb70abfc1af19ca419470d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "explanation": "The 72-hour notification also indicates, where applicable, how sensitive the manufacturer considers the notified information. This last element of Article 14(2)(b) is not listed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the sensitivity indication.",
+          "evidenceIds": ["e13"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/2",
+          "explanation": "The fallback order is applied on the basis of the information available to the manufacturer. For the user-based case, later notifications may go to the same CSIRT as the first.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally add both points.",
+          "evidenceIds": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-025f9c0332917d7a8d92208c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-033a198a79f41609190697cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b399a48edea1fba954bcc93e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aee8b647a6157ac6d41e562c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bac246b027fe8835a6202f20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c5481ece1662f94d9ef3809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9a2c1519d91f97512bc7eb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50de55d9825793d0320e6190",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847 and its corrigenda, delegated and implementing acts, and any later amendment: not in the archive (only the information-only Dutch consolidation dated 20 November 2024)."
+      ],
+      "notes": "Article 14 read in full with Articles 3, 24(3), 69 and 71. All three time limits, their triggers, the prior-information exception, the routing and the Article 69(3) extension match the text. The earlier TIME finding is resolved and the currency finding is bounded.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "40e8500bbff8e23052132d2197794fb5f6549b207ecb70abfc1af19ca419470d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-2a91e703-0c9d-4ad2-91b5-ade8b4e10004",
+      "inputSha256": "cc47481d6fe68a431cd3c9d3a8085d84cf6471ba0ed8add8e1091376fae0bf4e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/2",
+          "explanation": "Article 69(3) derogates from Article 69(2) for the obligations of Article 14. The sentence on earlier products is unqualified, but this record concerns no Article 14 duty, so it is correct for its own subject.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally write 'for this requirement' in the sentence.",
+          "evidenceIds": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932661a36c657c87d0cd444c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53a46caedf7d5db92c1c4d9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aee8b647a6157ac6d41e562c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cae60e611a5cfc2f0bb48843",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847 and its corrigenda, delegated and implementing acts, and any later amendment: not in the archive (only the information-only Dutch consolidation dated 20 November 2024)."
+      ],
+      "notes": "Annex I Part II points 5 and 6, Article 13(8) and (17) and Annex II point 2 read. The policy, the contact point and the user information are kept apart. The earlier MAJOR finding is honestly bounded.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cc47481d6fe68a431cd3c9d3a8085d84cf6471ba0ed8add8e1091376fae0bf4e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-3a61b2c9-a72c-4bd9-8e61-dc39a7b20000",
+      "inputSha256": "d14e8f092478ca214adbe21e13d5a73e5ad58558cdc8ad5ceab5b0f468bcec10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The named factors (nature, gravity and duration, earlier fines for a similar infringement, size and market share) are correct under Article 64(5)(a) to (c), but e4 quotes only the introductory sentence.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote Article 64(5)(a) to (c) from the same passage.",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "Article 64(9) allows fines in addition to other corrective or restrictive measures for the same infringement. This is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally add Article 64(9)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18ce444508f3fcf450a9c098",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2ca313764f4aa2fcbf35864",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25173600543e4876112cfcfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f6b8f2c9684b025505a16cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847 and its corrigenda, delegated and implementing acts, and any later amendment: not in the archive (only the information-only Dutch consolidation dated 20 November 2024)."
+      ],
+      "notes": "Article 64 read in full with Articles 3(19), 14 and 71. Ceilings, the higher-of rule for undertakings and both Article 64(10) exclusions are correct. The earlier EXCEPTIONS finding is resolved and the currency finding is bounded.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d14e8f092478ca214adbe21e13d5a73e5ad58558cdc8ad5ceab5b0f468bcec10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-7b29f3c1-a72c-4bd9-8e61-dc39a7b20003",
+      "inputSha256": "a402f525fe51921cccbaa4ee868d38856795bae5c4638fa9edaab89a18215506",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "Article 24(3) also applies Article 14(3) and (8) to stewards where severe incidents affect the systems they provide for development. The record introduces its list with 'such as', so it is not wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally mention severe incidents and user information.",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2ca313764f4aa2fcbf35864",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25173600543e4876112cfcfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f6b8f2c9684b025505a16cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-024cd3fb60c54c8281103724",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a64c4fd7451e46c5aa055a30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de99a811566a62f4972ad1f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847 and its corrigenda, delegated and implementing acts, and any later amendment: not in the archive (only the information-only Dutch consolidation dated 20 November 2024)."
+      ],
+      "notes": "Articles 3(14), 24, 64(10) and 71 read. The earlier SCOPE finding is resolved. Leaving the start of the Article 24(3) reporting duty open is justified by the text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a402f525fe51921cccbaa4ee868d38856795bae5c4638fa9edaab89a18215506",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9f3c21a7-c48a-49e1-8d72-b7c1a6e20002",
+      "inputSha256": "c1c0afe74de7d1a721227a55d611bd69ed747da523729365b7ee3209aa5e5d04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "explanation": "Article 69(3) derogates from Article 69(2) for the obligations of Article 14. The sentence on earlier products is unqualified, but this record concerns no Article 14 duty, so it is correct for its own subject.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally write 'for this requirement' in the sentence.",
+          "evidenceIds": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aee8b647a6157ac6d41e562c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932661a36c657c87d0cd444c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53a46caedf7d5db92c1c4d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-513dc82e2ef930f3c6265a15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847 and its corrigenda, delegated and implementing acts, and any later amendment: not in the archive (only the information-only Dutch consolidation dated 20 November 2024)."
+      ],
+      "notes": "Annex I Part I point 2(c), Article 13(1) to (4) and Annex II point 8(e) read. The risk-assessment basis, the 'where applicable' qualifier, the opt-out and the postponement are preserved. The earlier MAJOR finding is honestly bounded.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c1c0afe74de7d1a721227a55d611bd69ed747da523729365b7ee3209aa5e5d04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a1d3bf71-73d2-48b6-9fa1-fc7ab2e10002",
+      "inputSha256": "9e788fad9036714d946b31c5dd625ac9191faaca407526336fa76f892dbd598d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Three duties are combined and the sharing duty has its own trigger. They form one paragraph with one actor and one triggering vulnerability, and each trigger is stated separately, so the non-split is acceptable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/2",
+          "explanation": "Article 69(3) derogates from Article 69(2) for the obligations of Article 14. The sentence on earlier products is unqualified, but this record concerns no Article 14 duty, so it is correct for its own subject.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally write 'for this requirement' in the sentence.",
+          "evidenceIds": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932661a36c657c87d0cd444c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aee8b647a6157ac6d41e562c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847 and its corrigenda, delegated and implementing acts, and any later amendment: not in the archive (only the information-only Dutch consolidation dated 20 November 2024)."
+      ],
+      "notes": "Article 13(5), (6) and (8) and Annex I Part II point 2 read. The conditional sharing duty is now present, which resolves the earlier CONDITIONS finding. The currency finding is bounded.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9e788fad9036714d946b31c5dd625ac9191faaca407526336fa76f892dbd598d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.5
+    }
+  ]
+}

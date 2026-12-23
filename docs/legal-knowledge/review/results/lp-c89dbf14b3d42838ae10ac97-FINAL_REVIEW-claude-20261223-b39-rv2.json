@@ -1,0 +1,542 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c89dbf14b3d42838ae10ac97",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b39-rv2"
+  },
+  "baseCommit": "ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+  "startedAt": "2026-12-23T14:42:47Z",
+  "completedAt": "2026-12-23T14:46:15Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-0b0250b1-8298-4fe6-9f62-83a750c9d4cd",
+    "lk-0c129510-b685-4d54-bd99-046fb6dbce6a",
+    "lk-272f6b8c-fb0e-49db-98bb-3d47950cb091",
+    "lk-32c087e1-4fa2-43e8-912d-ad5c696170e1",
+    "lk-39007810-0ec8-49e0-8d74-79bdc1754754",
+    "lk-47134f61-ecf3-4f82-97c0-7e12309605a3",
+    "lk-93cd9fdc-3c88-4194-94a9-49968c8e5098",
+    "lk-d4dce6c7-ad85-4fc7-aafc-02c61f10ab89",
+    "lk-de6e7c01-88e1-4e27-9f7d-245fd188bc8b",
+    "lk-fa24e709-8a7b-4c75-81b1-67f301e39be4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b0250b1-8298-4fe6-9f62-83a750c9d4cd",
+      "inputSha256": "e5b6450a5e6ec5c31de08728bfdd1bc04bd3c1337c2d3275caa6b1f5797a472b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "evidenceIds": ["e1"],
+          "explanation": "The successor act is now publicly available. On 23 December 2026 the reviewer consulted Regulation (EU) 2026/2593 on EUR-Lex through a web reader that gave a paraphrase, not the full wording: it replaces entry 31 and applies from 16 December 2027 (status line: effect 16 December 2026). The replacement appears to be built differently: a general ban on marketing and using treated wood with narrow exceptions, without the present list of banned uses. This agrees with the reported dates, so the archived text still states the rule applying today, but the limitation 'content and dates are unknown' can be improved once the act is archived.",
+          "proposedCorrection": "Archive Regulation (EU) 2026/2593, replace the unverified note with its dates, and prepare a separate successor record for 16 December 2027.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "Two of the uses banned by point 3 are combined and the others are left out. The two are alternatives with the same actor and trigger, and the limitation lists the omitted uses.",
+          "proposedCorrection": "",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-106710999fcf41d45aa88ed5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd16825060481468011b4882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ec2dc71fcd97e1bf8642e87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived.",
+        "Regulation (EU) 2026/2593: not archived; only a web paraphrase of the EUR-Lex page was seen."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. Both banned uses and the point 2(b) and 2(c) wood categories match entry 31. The earlier MAJOR currency finding is honestly bounded. Non-trigger: wood not treated with an entry 31 substance.",
+      "attestation": {
+        "propositionSha256": "e5b6450a5e6ec5c31de08728bfdd1bc04bd3c1337c2d3275caa6b1f5797a472b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-0c129510-b685-4d54-bd99-046fb6dbce6a",
+      "inputSha256": "17cb71c6594f8a69f61b1ce9bcc969ff484926430eaccf605890fe0b483e8c6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "evidenceIds": ["e7"],
+          "explanation": "The last two paragraphs of point 3 are not mentioned although the limitation says that point 3 is covered: employers and self-employed workers preferably replace dichloromethane by a substance or process with no or lower risk, and the professional user applies all relevant safety measures, including personal protective equipment.",
+          "proposedCorrection": "Add both paragraphs, or name them in the limitation as not stated.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ef6554e9eb4b976cda3379ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-877766a5e384e0be0e108368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fe7ddde8f96b244b6412dec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c64b487f6aa3e2dfa6dba707",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived.",
+        "Commission list of Member States using the entry 59 derogation: not archived, not read."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. The ban, the definitions and the national derogation match entry 59. The earlier MAJOR conditions finding is resolved: training alone gives no permission and a Belgian permission stays unknown. No Belgian measure was found in a search of the archive for dichloromethane and paint strippers. Non-trigger: stripping inside an industrial installation (point 4).",
+      "attestation": {
+        "propositionSha256": "17cb71c6594f8a69f61b1ce9bcc969ff484926430eaccf605890fe0b483e8c6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-272f6b8c-fb0e-49db-98bb-3d47950cb091",
+      "inputSha256": "51b6e4516c170a3360084287dc7ab8f2f4d8d80d92763b27b5809b8311860a85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0f63a696e13edbd75bad9733",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2bc2a893a5cdad158f2fcfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddff64ab5f22c70599bf65e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived.",
+        "CEN test standard of entry 47 point 4: not archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. Limit, dry-weight basis, automated-process exception and test method match entry 47 points 1, 3 and 4. The earlier MINOR finding is resolved. Non-trigger: exactly 2 mg/kg or less.",
+      "attestation": {
+        "propositionSha256": "51b6e4516c170a3360084287dc7ab8f2f4d8d80d92763b27b5809b8311860a85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-32c087e1-4fa2-43e8-912d-ad5c696170e1",
+      "inputSha256": "3a428d998f4bda31091fc528df72517637d69947f8c9031a8e5aef8343935dcb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e2"],
+          "explanation": "The limitation says that professional construction work is not in itself 'exclusively industrial use' and then that the entry does not define the term. The first statement is an interpretation without a quoted basis. It is cautious and does not change the ban.",
+          "proposedCorrection": "Say that it is unknown whether professional construction work can count as industrial use.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "evidenceIds": ["e5"],
+          "explanation": "Point 6 defines aircraft for exception (b): civil aircraft with the stated type certificate, design approval or ICAO certificate of airworthiness, or military aircraft. The definition is not mentioned.",
+          "proposedCorrection": "Add the point 6 definition or name it in the limitation.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd04057003a78fa3aff8ee95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1ae219f6e8f5d7819f9ff20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3283a1a37ed602e833085afa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5893554e8767b045ca3c0937",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69f8d5c827be5c21503d2891",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. The four phthalates, the individual or combined limit, the plasticised-material basis and all ten exceptions match entry 51 points 3 to 5. The earlier MAJOR exceptions finding is resolved. Non-trigger: article placed on the market before 7 July 2020.",
+      "attestation": {
+        "propositionSha256": "3a428d998f4bda31091fc528df72517637d69947f8c9031a8e5aef8343935dcb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-39007810-0ec8-49e0-8d74-79bdc1754754",
+      "inputSha256": "9a3b400422c846a5e5c0099ba4111fc8063a2b671c04386d3658119142d980d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The marking paragraph states no date of its own. Point 16 dates only point 15 (29 November 2024). The record does not say from when, or until when, the marking duty applies.",
+          "proposedCorrection": "State the unknown start and end of the marking duty in the limitation.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6de48dc9d3b098cf20105cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7fea338050d01d6074f7c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1caf7eecb6d46ad9688eff62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. Marking text, whole-PVC threshold and packaging fallback match entry 63(18). The earlier MINOR finding is resolved. Non-trigger: lead below 0.1% of the PVC material.",
+      "attestation": {
+        "propositionSha256": "9a3b400422c846a5e5c0099ba4111fc8063a2b671c04386d3658119142d980d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-47134f61-ecf3-4f82-97c0-7e12309605a3",
+      "inputSha256": "51724e0556d48db00d3603cb6c3ba75b047023ff16bc8f077e05b0cbc4c7f57e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e2"],
+          "explanation": "The third-party certificate for imported articles must accompany the claim itself; the text does not tie it to a request. It is stored as a condition of the on-request duty, although its wording is correct.",
+          "proposedCorrection": "Consider a separate record, or say that this duty does not depend on a request.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6de48dc9d3b098cf20105cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7fea338050d01d6074f7c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1caf7eecb6d46ad9688eff62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived.",
+        "EN 15343:2007: not archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. The on-request evidence duty, the optional Union certificates and the import certificate match entry 63(18). The earlier MINOR finding is resolved. Non-trigger: article without recovered rigid PVC.",
+      "attestation": {
+        "propositionSha256": "51724e0556d48db00d3603cb6c3ba75b047023ff16bc8f077e05b0cbc4c7f57e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-93cd9fdc-3c88-4194-94a9-49968c8e5098",
+      "inputSha256": "033476e147e439e4fda8958d062260a4f5e5a911b6bfc3f8669033e4d33cf288",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-035474a0febb7af305d3ab48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6de48dc9d3b098cf20105cfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7fea338050d01d6074f7c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1caf7eecb6d46ad9688eff62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. All six categories with their own conditions, the 1.5% and 0.1% limits with their bases, the 28 May 2026 reuse rule and the 28 May 2033 end date match entry 63(18). The earlier MAJOR conditions finding is resolved. Non-trigger: fittings for drinking water pipes.",
+      "attestation": {
+        "propositionSha256": "033476e147e439e4fda8958d062260a4f5e5a911b6bfc3f8669033e4d33cf288",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d4dce6c7-ad85-4fc7-aafc-02c61f10ab89",
+      "inputSha256": "780a7213cacfaf3772021c54dad435c00bcd30415e8d387a86903420b882abb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The limitation says that entry 82 applies separately. Entry 82 point 2(b) excludes C9-C14 PFCAs restricted under entry 68 from its point 1; under point 3 they still count in the sum of all PFAS. The plain statement can mislead about the relation between the two entries. The expired derogation itself is not affected.",
+          "proposedCorrection": "Say that entry 82 point 2(b) excludes these substances from its point 1 while point 3 counts them in the sum of all PFAS.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-593c7573af2755d518f22e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b50121dafc3ed5ad913f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd0e6f24dc1ff558896b13ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4427e67485e037aa0792851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived.",
+        "Regulation (EU) 2019/1021: not archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. The foam scope, the four conditions and the end date match entry 68(5)(iv), and the record gives no current permission. The earlier MAJOR conditions finding is resolved. Non-trigger: foam used after 4 July 2025.",
+      "attestation": {
+        "propositionSha256": "780a7213cacfaf3772021c54dad435c00bcd30415e8d387a86903420b882abb2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-de6e7c01-88e1-4e27-9f7d-245fd188bc8b",
+      "inputSha256": "144c802c0e886dfb725630d52b132f5aac6bfd017cadea7f837e3677012d7f83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-035474a0febb7af305d3ab48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6de48dc9d3b098cf20105cfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7fea338050d01d6074f7c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1caf7eecb6d46ad9688eff62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. The ban, its start date and the exceptions of points 17 to 20 match entry 63, with point 17 marked expired. The earlier MAJOR exceptions finding is resolved. Non-trigger: PVC article placed on the market up to and including 28 November 2024.",
+      "attestation": {
+        "propositionSha256": "144c802c0e886dfb725630d52b132f5aac6bfd017cadea7f837e3677012d7f83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-fa24e709-8a7b-4c75-81b1-67f301e39be4",
+      "inputSha256": "706e054bf31e1906bf486ef049db25a2734aab8eac95c605b2f149a3119f636c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-849977615451b4d27b3eb68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89839e4a77ceaea6c07e64e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f63a696e13edbd75bad9733",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2bc2a893a5cdad158f2fcfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. The substances, the threshold and both alternative exceptions match entry 46(1). The earlier MAJOR exceptions finding is resolved. Non-trigger: cleaning in a controlled closed dry cleaning system with recycling of the washing liquid.",
+      "attestation": {
+        "propositionSha256": "706e054bf31e1906bf486ef049db25a2734aab8eac95c605b2f149a3119f636c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.8
+    }
+  ],
+  "notes": "Final review of the revisions of 23 December 2026. Applicability was not confirmed beyond the archived Dutch consolidation. Regulation (EU) 2026/2593 is not archived; only a web paraphrase of it was consulted."
+}
