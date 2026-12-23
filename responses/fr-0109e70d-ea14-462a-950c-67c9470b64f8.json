@@ -1,0 +1,119 @@
+{
+ "errors": [
+  {
+   "code": "PUBLICATION_EVIDENCE_BINDING_INVALID",
+   "message": "publish.sync: 11 evidence binding blocker(s); nothing was pushed"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-23T21:42:34Z",
+  "executorCommit": "9cc2af21110182eacc3459a0bdd3d8df23b58661",
+  "requestCommit": "6d8e8459bce2a1857b1f3bd2b0d5705090abe42b",
+  "resourceUsage": {
+   "processCpuNanoseconds": 6115598310,
+   "processPeakRssBytes": 453046272,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 6115598220,
+   "waitedChildCpuNanoseconds": 5450326000,
+   "waitedChildPeakRssBytes": 615485440
+  },
+  "runAttempt": "1",
+  "runId": "51444724351",
+  "startedAt": "2026-12-23T21:42:21Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "publish.sync",
+ "requestId": "fr-0109e70d-ea14-462a-950c-67c9470b64f8",
+ "requestSha256": "fb08b96bc0b4274553cf06178285206ad4467393ed2b490950f707bb11ceb003",
+ "result": {
+  "blockers": [
+   {
+    "actualDigest": "00d8ab1134de3f8b2aa76cf561749b540228ce048669a32d5f1455c5b607cdea",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-47f4364c-db3f-4846-b262-8988321a843c",
+    "expectedDigest": "9c861f9aa6b17ed9d7bae0e02f98f476521bd4d6d4291dbb5e6b90c7b2629bac",
+    "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+    "resultPath": "docs/legal-knowledge/review/results/lp-c271793e014dd11fa525745e-FINAL_REVIEW-claude-20261223-lr7g-fr-g.json"
+   },
+   {
+    "actualDigest": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+    "assessmentPath": "docs/legal-knowledge/review/assessments/qa-01c2b46e8edc5d44f3ed47c627b2d48b0c4145fa736ba28d78efbafc406e125e.json",
+    "code": "PROPOSITION_DIGEST_CHANGED",
+    "expectedDigest": "e5782cf68feeeef40eaa32fc101481ed184f98efc72fe96ed923678211c3b713",
+    "propositionId": "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce"
+   },
+   {
+    "actualDigest": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+    "assessmentPath": "docs/legal-knowledge/review/assessments/qa-241a59e7ed520a23bef108cfcac17eaec591c5fbd9d2ee029763c2c987c0ba5e.json",
+    "code": "PROPOSITION_DIGEST_CHANGED",
+    "expectedDigest": "ea1727a59ed582a2197bbb56b4aa550e53029d0070a94b5e7dcd299a1e25c2f0",
+    "propositionId": "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1"
+   },
+   {
+    "actualDigest": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+    "assessmentPath": "docs/legal-knowledge/review/assessments/qa-565cb1c2c3e09049bde74893b4d0fd2e4d9a3f8a5fb3d0713f9bf23b10c397d5.json",
+    "code": "PROPOSITION_DIGEST_CHANGED",
+    "expectedDigest": "1ae2e42d4364adf7b39b470ebccaa69ecf3c7a3f1d3ef9cfbffb2e274a9fa3f9",
+    "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d"
+   },
+   {
+    "actualDigest": null,
+    "assessmentPath": "docs/legal-knowledge/review/assessments/qa-565cb1c2c3e09049bde74893b4d0fd2e4d9a3f8a5fb3d0713f9bf23b10c397d5.json",
+    "code": "SOURCE_DIGEST_CHANGED_OR_MISSING",
+    "expectedDigest": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf",
+    "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+    "registryDigest": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf",
+    "sourceId": "withholding-registration-royal-decree-2012-08-03"
+   },
+   {
+    "actualDigest": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+    "assessmentPath": "docs/legal-knowledge/review/assessments/qa-5fb62b420994ebe3d1a1ff108bd969c3b160ea5c7b749794593ac4b8a45b2dfd.json",
+    "code": "PROPOSITION_DIGEST_CHANGED",
+    "expectedDigest": "21505f28562031574ddf8eeb6a704e0d84e6d2575c8db20cdf08ee8dcb42232a",
+    "propositionId": "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68"
+   },
+   {
+    "actualDigest": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828",
+    "assessmentPath": "docs/legal-knowledge/review/assessments/qa-79d3ad134dedb2c28204ba54193912a43158180a595c9356ff0a9e54a6f5c6ae.json",
+    "code": "PROPOSITION_DIGEST_CHANGED",
+    "expectedDigest": "ffd2df8973169466d5dd775fe1d5a5514b4892331cc20ffa93eb312224bd1f43",
+    "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b"
+   },
+   {
+    "actualDigest": "bd73be210bcb0330c4714c56263673308c32e4da45528d3dd47f4ebcc012151e",
+    "assessmentPath": "docs/legal-knowledge/review/assessments/qa-84e53fb72506931b38d2fdef6d82d115e3f0a897ed53db3334b7bb2ef4c0d96a.json",
+    "code": "PROPOSITION_DIGEST_CHANGED",
+    "expectedDigest": "d1514a7a155e6f11739fb9b1b0b19dc0415484d57a1ff13cd3e9e17051857ee8",
+    "propositionId": "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb"
+   },
+   {
+    "actualDigest": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+    "assessmentPath": "docs/legal-knowledge/review/assessments/qa-c57da5fd5acdf70c0f6d0626586b14d66ac86fd0e70a6dbcb1d2b8e7a81050fc.json",
+    "code": "PROPOSITION_DIGEST_CHANGED",
+    "expectedDigest": "bd1bed867855b657be03613359da88c577273b26dff874a7e2193493b928d35f",
+    "propositionId": "lk-cead0189-3e18-4ae5-ab52-d993d91b6655"
+   },
+   {
+    "actualDigest": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+    "assessmentPath": "docs/legal-knowledge/review/assessments/qa-d7a32fbefc5723ca7258bfc39b0c4fcbe67f916f953e554d69b338ddeaaf0dad.json",
+    "code": "PROPOSITION_DIGEST_CHANGED",
+    "expectedDigest": "48b3d46ebb749d3404755e850b6c828d125f4d08939cbf524fd9a8c19ec8c93a",
+    "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb"
+   },
+   {
+    "actualDigest": null,
+    "assessmentPath": "docs/legal-knowledge/review/assessments/qa-d7a32fbefc5723ca7258bfc39b0c4fcbe67f916f953e554d69b338ddeaaf0dad.json",
+    "code": "SOURCE_DIGEST_CHANGED_OR_MISSING",
+    "expectedDigest": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf",
+    "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+    "registryDigest": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf",
+    "sourceId": "withholding-registration-royal-decree-2012-08-03"
+   }
+  ],
+  "stage": "publish.sync"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "flie-merge-queue",
+ "status": "STALE"
+}
