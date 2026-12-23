@@ -2074,7 +2074,7 @@ export const pagesNl: PageMessages = {
   'agents.create': 'Agent maken',
   'agents.key': 'Sleutel van {name}',
   'agents.keyReady':
-    'Kopieer deze sleutel nu en bewaar hem waar je agent zijn geheimen leest. Flie toont hem alleen deze keer.',
+    'Kopieer deze sleutel nu en bewaar hem waar je agent zijn geheimen leest. Flie toont hem alleen deze keer. Hoe je je agent verbindt, staat in docs/agent-connector.md in de repository van Flie (in het Engels).',
   'agents.copy': 'Sleutel kopiëren',
   'agents.keyLost':
     'De agent bestaat, maar zijn sleutel kan niet meer getoond worden. Geef hem een nieuwe sleutel.',
@@ -3612,6 +3612,68 @@ export const pagesNl: PageMessages = {
   'inventory.note': 'Opmerking',
   'inventory.owner': 'Projectticket en beslissing',
   'inventory.back': 'Terug naar Verplichtingen',
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
+  'withholding.payments': 'Betalingen die je vastlegde, met de controle achter elke betaling',
+  'payments.title': 'Betalingen aan bedrijven',
+  'payments.hint':
+    'Leg met de hand vast wat je bedrijf aan een ander bedrijf betaalde. Elke betaling bewaart de controle inhoudingsplicht die op die dag telde: de laatste van op of vóór die dag.',
+  'payments.never':
+    'Flie doet of blokkeert geen betaling en zegt nooit dat een betaling vrijgegeven is. Deze pagina berekent geen in te houden bedrag. Een betaling aan een zelfstandige is een persoonsgegeven: leg alleen vast wat je bedrijf nodig heeft.',
+  'payments.record': 'Een betaling vastleggen',
+  'payments.recordFor': 'Betalingen aan {name}',
+  'payments.correctTitle': 'Een betaling verbeteren',
+  'payments.company': 'Bedrijf dat je betaalde',
+  'payments.amount': 'Betaald bedrag (€)',
+  'payments.amountHint': 'Wat dit bedrijf ontving, zonder wat je inhield. Bijvoorbeeld 1250,50.',
+  'payments.zeroHint': 'Vul 0 in als deze betaling niet gebeurde.',
+  'payments.invoice': 'Factuurreferentie (optioneel)',
+  'payments.save': 'Betaling bewaren',
+  'payments.cancel': 'Verbetering annuleren',
+  'payments.saved': 'Betaling bewaard.',
+  'payments.badAmount': 'Vul een bedrag boven 0 in.',
+  'payments.future': 'De dag van de betaling kan niet in de toekomst liggen.',
+  'payments.changed': 'Deze betaling werd intussen gewijzigd. De lijst toont wat nu is opgeslagen.',
+  'payments.listTitle': 'Betalingen aan {name}',
+  'payments.none': 'Geen betalingen vastgelegd voor dit bedrijf.',
+  'payments.notMade': 'Niet gebeurd (verbeterd)',
+  'payments.invoiceShown': 'Factuur: {reference}',
+  'payments.attention': 'Kijk dit na',
+  'payments.check.none': 'Op of vóór deze dag was geen controle inhoudingsplicht vastgelegd.',
+  'payments.check.stale':
+    'De laatste controle was op deze dag ouder dan de periode die je bedrijf koos.',
+  'payments.check.other-day': 'De laatste controle was van een eerdere dag.',
+  'payments.check.obligation': 'De laatste controle meldde een inhoudingsplicht.',
+  'payments.check.unavailable': 'Bij de laatste controle gaf de dienst geen antwoord.',
+  'payments.check.same-day':
+    'Een controle op deze dag meldde geen inhoudingsplicht. Dat is wat werd vastgelegd, geen vrijgave.',
+  'payments.recordedBy': 'Vastgelegd door {name}, {when}.',
+  'payments.keptUntil': 'Bewaard tot {day}.',
+  'payments.earlier': 'Eerdere invoer: {day}, {amount}, factuur {reference}, door {name}.',
+  'payments.correct': 'Verbeteren',
+  'payments.correctNamed': 'De betaling van {day}, {amount} verbeteren',
+  'payments.truncated':
+    'Alleen de 2.000 laatste invoeren worden getoond, en de download bevat alleen die.',
+  'payments.download': 'Deze betalingen downloaden (CSV)',
+  'payments.deleteTitle': 'Deze betalingen vroeger verwijderen',
+  'payments.deleteHint':
+    'Flie verwijdert betalingen vanzelf na {years} jaar. Vraagt een zelfstandige om zijn of haar gegevens te wissen, dan kun je nu alle betalingen aan die persoon verwijderen. Vraag eerst aan je boekhouder of adviseur of je bedrijf ze moet bewaren: Flie weet dat niet. Controles inhoudingsplicht en al gedownloade bestanden blijven bestaan.',
+  'payments.delete': 'Alle betalingen aan dit bedrijf verwijderen',
+  'payments.confirmDelete':
+    'Alle {count} betalingen aan {name} verwijderen? Dit kan niet ongedaan worden gemaakt, en het verband tussen elke betaling en haar controle gaat verloren.',
+  'payments.deleted': '{count} betalingen verwijderd.',
+  'choices.payments.title': 'Betalingen aan bedrijven: hoe lang bewaard',
+  'choices.payments.question':
+    'Hoeveel jaar bewaart uw bedrijf de betalingen die het met de hand vastlegt onder Controles inhoudingsplicht?',
+  'choices.payments.law':
+    'Flie heeft voor dit gegeven geen wettelijke termijn vastgesteld. Boekhoudstukken worden 7 jaar bewaard, maar een betaling die u hier vastlegt vervangt die niet. Een betaling aan een zelfstandige is een persoonsgegeven: bewaar ze niet langer dan uw bedrijf nodig heeft.',
+  'choices.payments.years': 'Elke betaling bewaren (jaar)',
+  'choices.payments.rule':
+    'Elke betaling wordt bewaard tot 31 december, {years} jaar na het jaar waarin ze gebeurde, en daarna door de nachtelijke opruiming verwijderd. De controle inhoudingsplicht achter een betaling blijft minstens even lang bewaard.',
+  'choices.payments.deletesNone':
+    'Met {years} jaar verwijdert de volgende nachtelijke opruiming geen betalingen.',
+  'choices.payments.deletes':
+    'Met {years} jaar verwijdert de nachtelijke opruiming betalingen van vóór 1 januari {year}: nu {count}, hoogstens 50 per nacht. Bewaren alleen verwijdert niets.',
+  'choices.payments.link': 'De betalingen openen',
   'signIn.microsoftHint':
     'Voor een Microsoft-werk- of schoolaccount kan toestemming van je organisatie nodig zijn. Wordt de aanmelding geweigerd, gebruik dan Google of een code per e-mail.',
   'invoiceExport.title': 'Facturen van een periode',
@@ -3741,14 +3803,38 @@ export const pagesNl: PageMessages = {
   'invoices.correct': 'Corrigeren met een creditnota',
   'invoices.print': 'Afdrukken',
   'invoices.csv': 'CSV voor de boekhouding downloaden',
-  'invoices.adviceTitle': 'Vraag het je boekhouder',
-  'invoices.advice.seller-vat-number': 'Je btw-nummer is niet ingevuld.',
-  'invoices.advice.seller-address': 'Je adres is niet ingevuld.',
-  'invoices.advice.customer-address': 'Het adres van de klant is leeg.',
+  'invoices.particulars.title': 'Wat de factuur moet vermelden',
+  'invoices.particulars.summary': 'Ontbreekt: {missing}. Zelf na te kijken: {check}.',
+  'invoices.particulars.rest': 'Toon de rest van de lijst',
+  'invoices.particulars.missing': 'Ontbreekt',
+  'invoices.particulars.check': 'Nakijken',
+  'invoices.particulars.present': 'Ingevuld',
+  'invoices.particulars.article': 'art. 5, § 1, {number}',
+  'invoices.particulars.hint':
+    'Uit het koninklijk besluit nr. 1 over de btw, art. 5, zoals Flie het leest en niet nagekeken door een specialist. Bijzondere gevallen, zoals een verkoper of klant buiten België, staan er niet in. Je kunt de factuur altijd uitreiken, en een volledige lijst betekent niet dat ze geldig is. Vraag het je boekhouder.',
+  'invoices.particular.number-and-date': 'Nummer en datum van uitreiking',
+  'invoices.particular.number-on-issue': 'Nummer en datum: Flie vult die in bij het uitreiken',
+  'invoices.particular.seller': 'Je naam en adres',
+  'invoices.particular.seller-vat-number': 'Je btw-nummer',
+  'invoices.particular.customer': 'Naam en adres van de klant',
+  'invoices.particular.customer-vat-number': 'Het btw-nummer van de klant, als die er een heeft',
+  'invoices.particular.other-date':
+    'De dag van het werk of van een voorschot, als die vaststaat en verschilt van de factuurdatum: zet die in de opmerking',
+  'invoices.particular.description': 'Wat geleverd is en hoeveel',
+  'invoices.particular.amounts':
+    'Eenheidsprijzen, het bedrag per btw-tarief, de tarieven en het totaal van de btw',
+  'invoices.particular.zero-rate':
+    'Een lijn aan 0% heeft geen vermelding waarom er geen btw wordt aangerekend. Voeg die toe aan de btw-code',
+  'invoices.particular.zero-rate-wording':
+    'De woorden voor de lijnen aan 0%: “Btw verlegd” als de klant de btw verschuldigd is, “Bijzondere vrijstellingsregeling van belasting” voor de regeling voor kleine ondernemingen, of de grond van de vrijstelling',
+  'invoices.particular.earlier-documents':
+    'Het nummer van de eerdere factuur of facturen voor hetzelfde werk',
+  'invoices.particular.earlier-documents-unknown':
+    'Eerdere facturen voor hetzelfde werk, als die er zijn: Flie vindt alleen eerdere vorderingen op het contract',
+  'invoices.particular.other-statements':
+    'Vermeldingen die andere btw-regels vragen, zoals bij het verlaagde tarief voor renovatie',
   'invoices.advice.no-due-date':
     'Er is geen betalingstermijn, dus er wordt geen vervaldag gedrukt.',
-  'invoices.advice.zero-rate-without-statement':
-    'Een lijn heeft een btw-code van 0% zonder te drukken vermelding, zoals de reden waarom geen btw wordt aangerekend.',
   'invoices.creditNotes': 'Creditnota’s voor deze factuur:',
   'invoices.lines': 'Lijnen',
   'invoices.noLines': 'Nog geen lijnen.',

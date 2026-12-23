@@ -110,6 +110,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |
 | Try Flie with the demo company, by role (for evaluators) | [docs/demo-guide.md](demo-guide.md) |
+| Connecting a company's own AI agent, with invented test papers | [docs/agent-connector.md](agent-connector.md) |
 | Company deployment with an AI agent | [docs/company-deployment.md](company-deployment.md) |
 | Local development and deployment engineering | [docs/deployment.md](deployment.md) |
 | Node.js host with SQLite and S3-compatible storage (experimental) | [docs/node-host.md](node-host.md) |

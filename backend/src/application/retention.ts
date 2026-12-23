@@ -202,6 +202,8 @@ export const SUBMISSIONS_PER_SWEEP = 100;
 export const TRIPS_PER_SWEEP = 100;
 /** Withholding checks deleted per run, each with its one audit event (ADR 0045). */
 export const WITHHOLDING_CHECKS_PER_SWEEP = 100;
+/** Payments to counterparties deleted per run, each with its few revisions and audit events. */
+export const COUNTERPARTY_PAYMENTS_PER_SWEEP = 50;
 /** Lending notes deleted per run, each with its few audit events (BC26). */
 export const LENDING_NOTES_PER_SWEEP = 100;
 
@@ -209,7 +211,7 @@ export const LENDING_NOTES_PER_SWEEP = 100;
  * Deletes plans, accepted work orders and audit events past the company's periods. Each kind
  * does nothing until its period is set, and records are deleted only once their whole period
  * has passed. Withholding checks always have a period, chosen on Company choices (7 years by
- * default, ADR 0045), counted to the end of a year. Bounded per run and safe to repeat; a
+ * default, ADR 0045), counted to the end of a year; so do payments to counterparties. Bounded per run and safe to repeat; a
  * backlog drains over several nights. Records nothing on a night with no period set and no
  * check deleted.
  */
@@ -227,9 +229,10 @@ export async function sweepOldRecords(
     mileageYears: policy.mileageYears,
   };
   const noPeriods = Object.values(years).every((value) => value === null);
-  const [timeZone, withholdingCheckYears] = await Promise.all([
+  const [timeZone, withholdingCheckYears, counterpartyPaymentYears] = await Promise.all([
     deps.companyTimeZone(),
     deps.retention.withholdingCheckYears(),
+    deps.retention.counterpartyPaymentYears(),
   ]);
   const today = localDateIn(new Date(now), timeZone);
   const cutoffs = recordCutoffs(today, years);
@@ -320,6 +323,11 @@ export async function sweepOldRecords(
       ? null
       : await deps.retention.deleteOldTrips(cutoffs.mileage, TRIPS_PER_SWEEP);
 
+  // Payments before the checks they rely on, so a check only a deleted payment held can go too.
+  const counterpartyPayments = await deps.retention.deleteOldCounterpartyPayments(
+    checkCutoffDay(today, counterpartyPaymentYears),
+    COUNTERPARTY_PAYMENTS_PER_SWEEP,
+  );
   // Withholding checks consulted before 1 January of the year that many years back. A project
   // archived before the ended-record cutoff that only a deleted check still named goes on a later
   // night, like everything else the ended records wait for.
@@ -334,7 +342,12 @@ export async function sweepOldRecords(
     LENDING_NOTES_PER_SWEEP,
   );
   if (noPeriods) {
-    if (withholdingChecks.checks === 0 && lendingNotes.notes === 0) return null;
+    if (
+      withholdingChecks.checks === 0 &&
+      counterpartyPayments.payments === 0 &&
+      lendingNotes.notes === 0
+    )
+      return null;
     const record: RecordsSweepRecord = {
       ended: null,
       officialSubmissions: null,
@@ -344,8 +357,9 @@ export async function sweepOldRecords(
       snags: null,
       audit: null,
       withholdingChecks,
+      counterpartyPayments,
       lendingNotes,
-      years: { ...years, withholdingCheckYears },
+      years: { ...years, withholdingCheckYears, counterpartyPaymentYears },
     };
     await deps.retention.recordRecordsSweep(record, now);
     return record;
@@ -368,7 +382,8 @@ export async function sweepOldRecords(
     (officialSubmissions?.submissions ?? 0) > 0 ||
     (officialSubmissions?.complianceEvidence ?? 0) > 0 ||
     (mileage?.trips ?? 0) > 0 ||
-    withholdingChecks.checks > 0;
+    withholdingChecks.checks > 0 ||
+    counterpartyPayments.payments > 0;
   const ended =
     cutoffs.ended === null || plansDeleted
       ? null
@@ -396,8 +411,9 @@ export async function sweepOldRecords(
     snags,
     audit,
     withholdingChecks,
+    counterpartyPayments,
     lendingNotes,
-    years: { ...years, withholdingCheckYears },
+    years: { ...years, withholdingCheckYears, counterpartyPaymentYears },
   };
   await deps.retention.recordRecordsSweep(record, now);
   return record;
