@@ -1,0 +1,144 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T12:24:01Z",
+  "executorCommit": "2145c5788e23e1841a3a419af86e560b89a6e557",
+  "requestCommit": "1402873e2ea4e27e61483af790322811fd8f2690",
+  "resourceUsage": {
+   "processCpuNanoseconds": 20370803,
+   "processPeakRssBytes": 47697920,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 20370513,
+   "waitedChildCpuNanoseconds": 145197000,
+   "waitedChildPeakRssBytes": 47697920
+  },
+  "runAttempt": "1",
+  "runId": "51331336903",
+  "startedAt": "2026-12-23T12:24:00Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-b2900947-e04b-41a7-9369-0e63a6055b9f",
+ "requestSha256": "d70e2bdc842adc0b12d86f6b4aa5696ac34845396512e5f7b0fd995703cfbd6a",
+ "result": {
+  "ownClaims": [
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 854,
+    "packageId": "lp-0d770aa91020a1828bbc3584",
+    "role": "IMPROVER",
+    "state": "COMPLETE"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 855,
+    "packageId": "lp-b2bb754d968294790ef8d5a1",
+    "role": "IMPROVER",
+    "state": "COMPLETE"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 856,
+    "packageId": "lp-23a721e997be8de109a36505",
+    "role": "IMPROVER",
+    "state": "COMPLETE"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": "2026-12-23T16:14:45Z",
+    "fence": 857,
+    "packageId": "lp-c73ba5a09bfbefefbfb78f56",
+    "role": "IMPROVER",
+    "state": "CLAIMED"
+   }
+  ],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-23T16:09:26Z",
+     "fence": 847,
+     "packageId": "lp-19c4f5afb38eba3118f43f52",
+     "role": "IMPROVER",
+     "session": "claude-20261223-lr7g-imp",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-23T16:13:43Z",
+     "fence": 853,
+     "packageId": "lp-f89b1ae37a5d55d0d3a425bf",
+     "role": "IMPROVER",
+     "session": "claude-20261223-im4",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-23T16:14:45Z",
+     "fence": 857,
+     "packageId": "lp-c73ba5a09bfbefefbfb78f56",
+     "role": "IMPROVER",
+     "session": "claude-20261223-im1",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-23T16:16:26Z",
+     "fence": 859,
+     "packageId": "lp-0b831efc0fc433662e9efb25",
+     "role": "REVIEWER",
+     "session": "claude-20261223-lr7c-rec",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 743,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 1,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 4,
+     "COMPLETE": 390,
+     "IMPROVING": 0,
+     "QUEUED": 348,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 860
+   },
+   "membersBlocked": 66,
+   "membersCompleted": 3788,
+   "revision": 1373,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 4,
+    "COMPLETE": 391,
+    "IMPROVING": 0,
+    "QUEUED": 464,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-im1",
+ "status": "OK"
+}
