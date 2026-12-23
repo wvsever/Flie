@@ -8,3 +8,5 @@
 - **Screen:** `trip-card.spec.ts`, 1 new test (valid until, ended, none recorded, choice off; a trip can be entered either way); `company-choices.spec.ts` extended.
 - **Browser:** one new demo test (Dries reads his van's line); a worker's Today with the defaults is unchanged (`worker-today.spec.ts`, `worker-today-bare.spec.ts`).
 - **Not proven:** that the typed date matches the paper; a specialist's reading; a deployed installation.
+
+**Links to the regions' pages, 23 December 2026** ([ADR 0049 amendment](../../adr/0049-vehicle-papers.md#amendment-23-december-2026-links-to-the-regions-pages), accepted by the agent). No migration and no change to the API. `vehicles.spec.ts` extended: three links per kind of paper, different for each kind. On 23 December 2026 the three pages on exceptional transport and Brussels's inspection page answered 200; the Flemish and Walloon inspection pages did not answer an automated request, so a person should open those two once.

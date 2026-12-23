@@ -3952,6 +3952,7 @@ export const pagesEn = {
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
     'In Wallonia the authorisation and any annexes must be on board the exceptional vehicle, or in the traffic coordinator’s escort vehicle when there is one (Walloon decree of 4 April 2019, art. 8, § 2). Flie does not check this. Not checked by a specialist.',
+  'vehiclePapers.regionalPages': 'The regions’ official pages on this paper:',
   'vehiclePapers.item': '{name}, until {date}',
   'vehiclePapers.itemRef': '{name} {reference}, until {date}',
   'vehiclePapers.state.valid': 'Valid',

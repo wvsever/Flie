@@ -4019,6 +4019,7 @@ export const pagesNl: PageMessages = {
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
     'In Wallonië moeten de vergunning en de eventuele bijlagen aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is (Waals decreet van 4 april 2019, art. 8, § 2). Flie controleert dit niet. Niet nagekeken door een specialist.',
+  'vehiclePapers.regionalPages': 'Officiële pagina’s van de gewesten over dit document:',
   'vehiclePapers.item': '{name}, tot {date}',
   'vehiclePapers.itemRef': '{name} {reference}, tot {date}',
   'vehiclePapers.state.valid': 'Geldig',

@@ -9,6 +9,43 @@ import { shiftDays } from '../shared/today';
 
 export const VEHICLE_PAPER_KINDS = ['inspection-certificate', 'exceptional-transport'] as const;
 export type VehiclePaperKind = (typeof VEHICLE_PAPER_KINDS)[number];
+/**
+ * The regions' own pages on each paper, looked up on 23 December 2026. The regions run the
+ * inspections and give the authorisations; Flie does not know which region a trip or a vehicle
+ * falls under, so it lists all three and reads nothing from them.
+ */
+export const REGIONAL_PAGES: Readonly<
+  Record<
+    VehiclePaperKind,
+    readonly { readonly region: 'flanders' | 'brussels' | 'wallonia'; readonly url: string }[]
+  >
+> = {
+  'inspection-certificate': [
+    {
+      region: 'flanders',
+      url: 'https://www.vlaanderen.be/en/mobility/vehicle-inspection',
+    },
+    {
+      region: 'brussels',
+      url: 'https://be.brussels/en/transport-mobility/drivers-license-and-vehicle-registration/vehicle-inspection-stations',
+    },
+    {
+      region: 'wallonia',
+      url: 'https://mobilite.wallonie.be/fr/demandes/2915_soumettre-son-vehicule-au-controle-technique.html',
+    },
+  ],
+  'exceptional-transport': [
+    { region: 'flanders', url: 'https://wegenenverkeer.be/zakelijk/uitzonderlijk-vervoer' },
+    {
+      region: 'brussels',
+      url: 'https://be.brussels/en/transport-mobility/freight-transport-and-business-mobility/exceptional-transport',
+    },
+    {
+      region: 'wallonia',
+      url: 'https://infrastructures.wallonie.be/entreprises--non-marchand/nos-thematiques/routes/reglementation-routiere-1/transport-exceptionnel.html',
+    },
+  ],
+};
 export const TRANSPORT_CATEGORIES = [1, 2, 3, 4] as const;
 export type TransportCategory = (typeof TRANSPORT_CATEGORIES)[number];
 

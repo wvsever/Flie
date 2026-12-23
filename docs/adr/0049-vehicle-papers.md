@@ -76,4 +76,15 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 - **Not an authorisation's day.** Exceptional-transport authorisations are left out: Flie does not know which trip is an exceptional transport, and the Flemish and Brussels readings are not reviewed.
 - **Advice only.** A trip is recorded whatever the note says.
 
-Still not built: links to regional pages, any computed interval, and the driving bans.
+Still not built: links to regional pages (built later the same day, see [below](#amendment-23-december-2026-links-to-the-regions-pages)), any computed interval, and the driving bans.
+
+## Amendment, 23 December 2026: links to the regions' pages
+
+Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), within the ticket the owner accepted, which names these links. No migration, no change to the API and no call from Flie: a link opens in a new tab when an administrator chooses it.
+
+- **What.** On the form for a vehicle's papers, the official page of Flanders, Brussels and Wallonia on the chosen paper: the inspection, or the authorisation for exceptional transport.
+- **All three, always.** Flie does not know which region a vehicle or a trip falls under, so it names none as the right one.
+- **How they were found.** By a web search on the regions' own sites on 23 December 2026. The three pages on exceptional transport and Brussels's inspection page opened; the Flemish and Walloon inspection pages did not answer an automated request, so those two addresses come from the search results only and should be opened once by a person.
+- **Not a source.** The pages are not read for any rule.
+
+Still not built: any computed interval, and the driving bans.
