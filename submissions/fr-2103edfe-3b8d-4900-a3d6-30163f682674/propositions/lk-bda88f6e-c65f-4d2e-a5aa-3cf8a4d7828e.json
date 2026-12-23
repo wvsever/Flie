@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-bda88f6e-c65f-4d2e-a5aa-3cf8a4d7828e",
+  "kind": "financial",
+  "title": "Brussels road works ordinance art. 81, § 8 and implementing decree of 4 April 2019, art. 44: the amounts of the administrative fines of art. 81 are indexed as fine amount x consumer price index of the month in which the fine is imposed / consumer price index of the month in which the decree was published in the Moniteur belge (29 April 2019)",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-a1eff7e515c121605ce7e85b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Regering kan de bedragen voorzien in onderhavig artikel aanpassen aan de evolutie van het indexcijfer der consumptieprijzen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70",
+      "passageId": "p-5a2a07d7d8478d7442d84e68",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le montant des amendes prévues à l'article 81 de l'ordonnance est indexé suivant la formule suivante :\n\" [montant de l'amende x IPC indice du mois de l'imposition de l'amende] / IPC indice du mois de publication du présent arrêté au Moniteur belge] \"."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70",
+      "passageId": "p-3545b53a685f09a3a77e9b16",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le présent arrêté entre en vigueur le 1er octobre 2019"
+    }
+  ],
+  "actor": {
+    "text": "The sanctioning official who imposes an administrative fine under art. 81 of the ordinance, and the person fined.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "action": {
+    "text": "Apply the indexed amount: the art. 81 fine amount multiplied by the consumer price index of the month in which the fine is imposed and divided by the consumer price index of the month in which the decree of 4 April 2019 was published in the Moniteur belge.",
+    "evidenceIds": [
+      "e2"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Art. 81, § 8 empowers the Government to adapt the amounts of art. 81 to the consumer price index; decree art. 44 uses that power.",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "text": "The decree, including art. 44, is in force from 1 October 2019.",
+      "evidenceIds": [
+        "e3"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The index of the month in which the fine is imposed is used; the base is the month of publication of the decree (published 29 April 2019, so April 2019).",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Justel texts of the ordinance of 3 May 2018 (Dutch) and of the decree of 4 April 2019 (French, SHA-256 a66d566b…; the Moniteur belge bilingual copy of art. 44 is also archived). Decree art. 49, § 2 (quoted) puts the decree in force on 1 October 2019; art. 44 is not among the provisions deferred. Entry into force: art. 49, § 1 of the implementing decree of 4 April 2019 (archived, quoted) puts the ordinance in force on 1 October 2019, except Book II title 4 (coordination), the delegation to the Commission, art. 45, art. 62, the appeals book, art. 80, § 4, second paragraph, and part of art. 91, which take effect on a date still to be set (no such date is archived). The articles relied on here are not among those exceptions. Justel records no amendment of the ordinance in the archived copy; later amendments and the text in force on 16 December 2026 were not verified.",
+    "The formula does not say whether it applies to the 50,000, 100,000 and 150,000 euro cumulation caps of art. 81, §§ 6 and 7 as well as to the ranges, nor which consumer price index series is meant; the index figures and the resulting amounts on any date were not archived and stay unknown.",
+    "The formula as printed in the Justel text has an unbalanced closing bracket; the quotation keeps it.",
+    "Check wording against the authentic Moniteur belge publication.",
+    "LR5 improvement 2026-12-16: split from lk-9fea7664-bb8f-4c6d-b47c-6c1d9e2381d6 after two blind Opus reviews (run-lr5-opus-w21-1dd8-a and -b); indexation was listed as an exception to the repeat-offence rule but is a separate rule covering all art. 81 amounts.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from brussels-road-works-implementing-decree-2019-04-04 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-9fea7664-bb8f-4c6d-b47c-6c1d9e2381d6",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "Atomic successor holding the art. 81, § 8 indexation power and its use in decree art. 44."
+    }
+  ],
+  "review": null
+}
