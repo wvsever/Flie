@@ -52,7 +52,7 @@ import type { SiteCoordinationStore } from './site-coordination';
 import type { SitePermitStore } from './site-permits';
 import { today } from './sites';
 import type { TimesheetDeps } from './timesheets';
-import type { WelcomeStore } from './welcome';
+import { engagementWelcome, type EngagementWelcome, type WelcomeStore } from './welcome';
 import type { WorkOrderStore } from './work-order-ports';
 
 export interface ReadyCheckDeps extends TimesheetDeps {
@@ -113,35 +113,6 @@ export interface ReadySafetyRecord {
   readonly kind: string;
   readonly obtainedOn: string;
   readonly validUntil: string | null;
-}
-
-/**
- * A planned worker's engagement that day with its welcome (BC44, ADR 0065): who organised it,
- * who accompanied the newcomer and the day. The workstation sheet of an agency engagement goes to
- * administrators only (`sheet` is absent for a supervisor). Whether a welcome is missing is
- * worked out in the browser.
- */
-export interface ReadyWelcome {
-  readonly workerId: string;
-  readonly engagementId: string;
-  readonly startsOn: string;
-  /** The employer is a temporary work agency (ADR 0038). */
-  readonly agency: boolean;
-  readonly record: {
-    readonly id: string;
-    readonly welcomedOn: string;
-    readonly accompaniedById: string | null;
-    readonly accompaniedByName: string;
-    readonly organiserName: string;
-    readonly recordedAt: string;
-    readonly version: number;
-  } | null;
-  readonly sheet?: {
-    readonly sheetNumber: string | null;
-    readonly sheetDate: string | null;
-    readonly healthSurveillance: 'yes' | 'no' | 'unknown';
-    readonly version: number;
-  } | null;
 }
 
 /**
@@ -207,7 +178,7 @@ export interface ReadyCheckAnswer {
     readonly firstSiteDays: readonly FirstSiteDay[];
   };
   /** The planned workers' engagements that day with their welcome (BC44, ADR 0065). */
-  readonly welcome: readonly ReadyWelcome[];
+  readonly welcome: readonly EngagementWelcome[];
   /** The day's work orders marked as mechanical ground works (BC27, ADR 0069). */
   readonly groundWorks: readonly ReadyGroundWorks[];
   /** The planned sites' prior notice and coordination facts, where any were saved (BC23). */
@@ -520,45 +491,15 @@ export async function readyCheckInputs(
       temporaryMobile: answers.filter((entry) => siteIds.includes(entry.worksiteId)),
       firstSiteDays: firstDayPerWorker(firstSiteDays),
     },
-    welcome: covering.map((engagement) => {
-      const record = welcomes.find((each) => each.engagementId === engagement.id);
-      const agency = agencies.has(engagement.employerId);
-      const sheet = sheets.find((each) => each.engagementId === engagement.id);
-      return {
-        workerId: engagement.workerId,
-        engagementId: engagement.id,
-        startsOn: engagement.startsOn,
-        agency,
-        record:
-          record === undefined
-            ? null
-            : {
-                id: record.id,
-                welcomedOn: record.welcomedOn,
-                accompaniedById: record.accompaniedByWorkerId,
-                accompaniedByName:
-                  record.accompaniedByWorkerId === null
-                    ? ''
-                    : (workerName.get(record.accompaniedByWorkerId) ?? ''),
-                organiserName: record.organiserName,
-                recordedAt: record.recordedAt,
-                version: record.version,
-              },
-        ...(admin && agency
-          ? {
-              sheet:
-                sheet === undefined
-                  ? null
-                  : {
-                      sheetNumber: sheet.sheetNumber,
-                      sheetDate: sheet.sheetDate,
-                      healthSurveillance: sheet.healthSurveillance,
-                      version: sheet.version,
-                    },
-            }
-          : {}),
-      };
-    }),
+    welcome: covering.map((engagement) =>
+      engagementWelcome(
+        engagement,
+        agencies.has(engagement.employerId),
+        welcomes.find((each) => each.engagementId === engagement.id),
+        workerName,
+        admin ? (sheets.find((each) => each.engagementId === engagement.id) ?? null) : undefined,
+      ),
+    ),
     groundWorks: marked.map((order) => ({
       workOrderId: order.id,
       title: order.title,

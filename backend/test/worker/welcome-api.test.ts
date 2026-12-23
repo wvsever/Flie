@@ -483,3 +483,56 @@ describe('export, erasure and retention', () => {
     expect((await welcomeOf(lee, TEMP))?.record?.organiserName).toBe('Lee Lead (synthetic)');
   });
 });
+
+describe('the welcome of one engagement, for the Workers page', () => {
+  const readOne = (cookie: string | undefined, engagement: string) =>
+    call(`/api/v1/engagements/${engagement}/welcome`, cookie === undefined ? {} : { cookie });
+
+  it('lets an administrator record and read a welcome for someone not planned at all', async () => {
+    // Nothing is planned or published here.
+    const before = await readOne(admin, NEWBIE_ENGAGEMENT);
+    expect(before.status).toBe(200);
+    expect(await json<Welcome>(before)).toEqual({
+      workerId: NEWBIE,
+      engagementId: NEWBIE_ENGAGEMENT,
+      startsOn: tomorrow(),
+      agency: false,
+      record: null,
+    });
+    expect((await record(admin, {})).status).toBe(201);
+    expect((await json<Welcome>(await readOne(admin, NEWBIE_ENGAGEMENT))).record).toMatchObject({
+      welcomedOn: today(),
+      accompaniedById: ROBIN,
+      accompaniedByName: 'Robin Worker (demo)',
+      organiserName: 'Alex Admin (demo)',
+      version: 1,
+    });
+  });
+
+  it('holds the workstation sheet of an agency engagement only', async () => {
+    expect(await json<Welcome>(await readOne(admin, TEMP_ENGAGEMENT))).toMatchObject({
+      agency: true,
+      sheet: null,
+    });
+    const saved = await sheet(admin, {
+      version: 0,
+      sheetNumber: 'WPF-7',
+      healthSurveillance: 'no',
+    });
+    expect(saved.status).toBe(200);
+    expect((await json<Welcome>(await readOne(admin, TEMP_ENGAGEMENT))).sheet).toEqual({
+      sheetNumber: 'WPF-7',
+      sheetDate: null,
+      healthSurveillance: 'no',
+      version: 1,
+    });
+  });
+
+  it('refuses supervisors, workers and strangers, and does not find an unknown engagement', async () => {
+    await planTomorrow();
+    expect((await readOne(supervisor, NEWBIE_ENGAGEMENT)).status).toBe(403);
+    expect((await readOne(employee, ROBIN_ENGAGEMENT)).status).toBe(403);
+    expect((await readOne(undefined, NEWBIE_ENGAGEMENT)).status).toBe(401);
+    expect((await readOne(admin, crypto.randomUUID())).status).toBe(404);
+  });
+});

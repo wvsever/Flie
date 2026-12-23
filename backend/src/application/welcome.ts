@@ -12,6 +12,7 @@
  * browser, as advice; nothing is held because of it.
  */
 import { hasPermission } from '../domain/roles';
+import type { Engagement } from '../domain/sites';
 import { addDays } from '../domain/timesheets';
 import {
   readSheet,
@@ -27,6 +28,80 @@ import { today, type SiteDeps } from './sites';
 /** A welcome as it is read back: with the organiser's current name (a neutral label once erased). */
 export interface WelcomeView extends WelcomeRecord {
   readonly organiserName: string;
+}
+
+/**
+ * An engagement with its welcome (BC44, ADR 0065): who organised it,
+ * who accompanied the newcomer and the day. The workstation sheet of an agency engagement goes to
+ * administrators only (`sheet` is absent for a supervisor). Whether a welcome is missing is
+ * worked out in the browser.
+ */
+export interface EngagementWelcome {
+  readonly workerId: string;
+  readonly engagementId: string;
+  readonly startsOn: string;
+  /** The employer is a temporary work agency (ADR 0038). */
+  readonly agency: boolean;
+  readonly record: {
+    readonly id: string;
+    readonly welcomedOn: string;
+    readonly accompaniedById: string | null;
+    readonly accompaniedByName: string;
+    readonly organiserName: string;
+    readonly recordedAt: string;
+    readonly version: number;
+  } | null;
+  readonly sheet?: {
+    readonly sheetNumber: string | null;
+    readonly sheetDate: string | null;
+    readonly healthSurveillance: 'yes' | 'no' | 'unknown';
+    readonly version: number;
+  } | null;
+}
+
+/**
+ * An engagement as the ready-to-start check and the Workers page read it. `sheet` is undefined
+ * for a reader who may not see workstation sheets.
+ */
+export function engagementWelcome(
+  engagement: Engagement,
+  agency: boolean,
+  record: WelcomeView | undefined,
+  workerName: ReadonlyMap<string, string>,
+  sheet: WorkstationSheet | null | undefined,
+): EngagementWelcome {
+  const colleagueId = record?.accompaniedByWorkerId ?? null;
+  return {
+    workerId: engagement.workerId,
+    engagementId: engagement.id,
+    startsOn: engagement.startsOn,
+    agency,
+    record:
+      record === undefined
+        ? null
+        : {
+            id: record.id,
+            welcomedOn: record.welcomedOn,
+            accompaniedById: colleagueId,
+            accompaniedByName: colleagueId === null ? '' : (workerName.get(colleagueId) ?? ''),
+            organiserName: record.organiserName,
+            recordedAt: record.recordedAt,
+            version: record.version,
+          },
+    ...(agency && sheet !== undefined
+      ? {
+          sheet:
+            sheet === null
+              ? null
+              : {
+                  sheetNumber: sheet.sheetNumber,
+                  sheetDate: sheet.sheetDate,
+                  healthSurveillance: sheet.healthSurveillance,
+                  version: sheet.version,
+                },
+        }
+      : {}),
+  };
 }
 
 export interface WelcomeStore {
@@ -199,6 +274,38 @@ function administrator(actor: Actor | null): Result<Actor> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   if (!hasPermission(actor.role, 'workers:manage')) return fail({ kind: 'forbidden' });
   return ok(actor);
+}
+
+/**
+ * One engagement's welcome and, with an agency, its workstation sheet, for the Workers page
+ * (ADR 0065 amendment of 23 December 2026). Administrators only: a supervisor reads those of the
+ * people planned at their sites on the ready-to-start check.
+ */
+export async function readEngagementWelcome(
+  deps: WelcomeDeps,
+  actor: Actor | null,
+  engagementId: string,
+): Promise<Result<EngagementWelcome>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const engagement = UUID.test(engagementId) ? await deps.store.getEngagement(engagementId) : null;
+  if (engagement === null) return fail({ kind: 'not-found' });
+  const [employer, [record], sheet] = await Promise.all([
+    deps.store.getEmployer(engagement.employerId),
+    deps.welcome.forEngagements([engagementId]),
+    deps.welcome.sheet(engagementId),
+  ]);
+  const colleagueId = record?.accompaniedByWorkerId ?? null;
+  const colleague = colleagueId === null ? null : await deps.store.getWorker(colleagueId);
+  return ok(
+    engagementWelcome(
+      engagement,
+      employer?.temporaryAgency === true,
+      record,
+      new Map(colleague === null ? [] : [[colleague.id, colleague.displayName]]),
+      sheet,
+    ),
+  );
 }
 
 /** The engagement of a sheet: it must exist and be with a temporary work agency (ADR 0038). */
