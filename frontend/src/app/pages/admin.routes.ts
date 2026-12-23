@@ -22,6 +22,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'withholding-checks/before-payment',
     loadComponent: () => import('./payment-advice').then((m) => m.PaymentAdvicePage),
   },
+  // The obligation inventory and coverage matrix (BC32, ADR 0072), linked from Obligations.
+  {
+    path: 'obligations/inventory',
+    loadComponent: () => import('./obligation-inventory').then((m) => m.ObligationInventoryPage),
+  },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   // Itemised quotations (B1, ADR 0067); one quotation is linked from the list.
   { path: 'quotations', loadComponent: () => import('./quotations').then((m) => m.Quotations) },

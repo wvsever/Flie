@@ -1784,3 +1784,17 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC29, BC42, B3.
 
 **Owning detail** — ADR 0050 and ADR 0064; ADR 0068 for the invoice points.
+
+## D-aef17912-3112-4b8d-9c03-be55fe4c44a2
+
+**BC32: the obligation inventory and coverage matrix ship with the release**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6).
+
+**Decision and reason** — One versioned list in the browser's code says, per obligation, what the register records and what Flie covers. It holds no company data, so it needs no table, route or request. What the register does not record reads *unknown*. A repository check ties the rows to the engine's rules, the register, the tickets and the ADRs, so the list cannot silently fall behind. It is no statement of compliance.
+
+**Alternatives considered** — A table each company edits; rows generated from the register's Markdown; keeping the rows inside the compliance engine.
+
+**Affected tickets** — BC32; every later ticket that changes what Flie covers updates its row.
+
+**Owning detail** — [ADR 0072](adr/0072-obligation-inventory.md).
