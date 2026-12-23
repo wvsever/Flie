@@ -1,0 +1,2458 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T17:34:38Z",
+  "executorCommit": "c389b17f4ac794e78087c4bd79e419d78efa7d7c",
+  "requestCommit": "5d62309aa85871f7c225ea458111e967b799ba71",
+  "resourceUsage": {
+   "processCpuNanoseconds": 199050587,
+   "processPeakRssBytes": 758140928,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 199050978,
+   "waitedChildCpuNanoseconds": 5387000,
+   "waitedChildPeakRssBytes": 758140928
+  },
+  "runAttempt": "1",
+  "runId": "51395005078",
+  "startedAt": "2026-12-23T17:34:38Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-01a990eb-42af-4439-8576-d8e5226b7c57",
+ "requestSha256": "ae7df331926613823fa7bfd3572e2d202ac989192d7e0d040adf5553c3c390bd",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "06a049165ae080ddbcb310980b6e4e7687c829b5ce21067c8de0815aa8187131",
+   "digestVersion": "2",
+   "executorCommit": "c389b17f4ac794e78087c4bd79e419d78efa7d7c",
+   "mainCommit": "c389b17f4ac794e78087c4bd79e419d78efa7d7c",
+   "propositionDigests": {
+    "lk-0ffcc0dc-3590-432a-ba7c-a409b4974031": "0985b68351e583a3ca8c1f416480870f2d31d50ed4eeee0221233dac338fee6c",
+    "lk-184a284d-0122-40b1-b4f1-5dfc6732683f": "620f353fd663d46f5d367273d13790085be6a48bb0e25162adce4bd5c2a57e4f",
+    "lk-23236fa4-f425-4b38-80bf-a78114252b06": "332f4beee08c674767d065cd45aec9d17c3d400498e82de99e7e38e33961677b",
+    "lk-238ccbaf-e0d4-438e-9acf-1f46cb65a260": "028d48d1a780aff1008973d34169494a718852215e94e9513c9c0f4f4578d500",
+    "lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0": "661f8bd7a7f9d48ab0d47bafc90bbd177984bbb38112e4aa547b7d2ff7cc243b",
+    "lk-4126323b-c74e-4de9-aa44-f19ca53a404e": "fdd129210daaaf86ae8804836cef19b1008ebe1d7122216341d2224412eacbc9",
+    "lk-94d596fb-056f-43bc-9cf3-7ff96b214452": "f349d2f60efbc7f93bb1e1fce13b470e5276790a43b9eb676f5f3e268af7d411",
+    "lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9": "aab8486bee46dc8286a6fc4fa15c161fb4b9a00a452ab533d0735a73f261bbb2",
+    "lk-ab2fe062-e476-42d7-ac89-ef4c0911c429": "df8423f20038d0d751fa4d032bf4179cf86ccf4ae296924f0d13884608aaaa81",
+    "lk-cb7e2891-6887-4608-8c4d-09d70f2db3af": "27f48d0bfd93da3d15a1eaba62ca1a3a86b59f53c69f22f08ce6bb42266929a3",
+    "lk-d068f894-2ae0-4532-91e4-256a26f1762c": "615860ba416c1dc568a0e02f2b2382e3215eb0fb4d6eebf4cc7fcd20f7935933",
+    "lk-d8834d9f-1065-4251-bc28-88b037e5f2a0": "eeb22fc5f3613ddf2a836376cbf327bd1646be78633ced6bb9a39148c12f0e38",
+    "lk-e6c17041-c675-454d-a202-c4d5122f36b8": "0abd8d6c1ac3c2d10ed3c939b5d64b7d86cf545a8d41ec074caaeae052be6bd4",
+    "lk-fe18a541-36b3-48e0-8188-5f2ab590fd72": "84f2560a6ad81e7f033f6d546e23a2858f25db5fbf75d525d60dc075685ae3a3"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "272f6338e666f953be5e8355b250e18e9fb2847a3364f2c18c92ac5aceccb769",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b22a63836bd33521b904589efab3ad3b6c86ef4c892bb8b4b8b33841e1049013"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "3e64853253bc16fa98b36d77407fed78747fb6d81b0643fdb549625c2cab8cd4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3e64853253bc; this record has df8423f20038",
+      "propositionId": "lk-ab2fe062-e476-42d7-ac89-ef4c0911c429",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "df8423f20038d0d751fa4d032bf4179cf86ccf4ae296924f0d13884608aaaa81",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fdc691ca89255ea38349680e",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-fdc691ca89255ea38349680e",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fdc691ca89255ea38349680e",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fdc691ca89255ea38349680e",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fdc691ca89255ea38349680e",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fdc691ca89255ea38349680e",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-24eb0f022bb574667f1d0703",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+      "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b44c42ae752b8896aed383dc",
+      "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a17050e697340b125590ae0d",
+      "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b44c42ae752b8896aed383dc",
+      "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-384076158ee5caffb9ca3388",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ab2fe062-e476-42d7-ac89-ef4c0911c429",
+    "valid": true
+   },
+   {
+    "currentDigest": "92adc951e2637b79885efdcfa36d72e861a7567ddf335c3917403b804eb5222c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 92adc951e263; this record has 615860ba416c",
+      "propositionId": "lk-d068f894-2ae0-4532-91e4-256a26f1762c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "615860ba416c1dc568a0e02f2b2382e3215eb0fb4d6eebf4cc7fcd20f7935933",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e6bca10949a10df821933ddb",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e6bca10949a10df821933ddb",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e6bca10949a10df821933ddb",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e6bca10949a10df821933ddb",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-905df2e6c119c52c9b1490e6",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-905df2e6c119c52c9b1490e6",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-905df2e6c119c52c9b1490e6",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-9ea9fd02413f94bd6d36f399",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-24eb0f022bb574667f1d0703",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+      "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b44c42ae752b8896aed383dc",
+      "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a17050e697340b125590ae0d",
+      "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b44c42ae752b8896aed383dc",
+      "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-384076158ee5caffb9ca3388",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d068f894-2ae0-4532-91e4-256a26f1762c",
+    "valid": true
+   },
+   {
+    "currentDigest": "2de325920bcb072987238e208299cb4fe726197b175ff9e94457ace0424d6179",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2de325920bcb; this record has 620f353fd663",
+      "propositionId": "lk-184a284d-0122-40b1-b4f1-5dfc6732683f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "620f353fd663d46f5d367273d13790085be6a48bb0e25162adce4bd5c2a57e4f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2ea7b7bdf00ece43f5a51340",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2ea7b7bdf00ece43f5a51340",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2ea7b7bdf00ece43f5a51340",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a53255fc3d1bd0c39471a5c5",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a53255fc3d1bd0c39471a5c5",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8f1e22026bff8b2811e48e85",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1e2cfa2094d9c720769c7c00",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f0ca026f5264d89acb617943",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-5b840e083428d4c78d360f4c",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f225974f6fee2172acb7043b",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-47a0d51bd5e07fe4c6e6d87e",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-184a284d-0122-40b1-b4f1-5dfc6732683f",
+    "valid": true
+   },
+   {
+    "currentDigest": "1bd1c2f46102026a238c5b60e9ed5034df7e157ce86c00cadc9ee9b505cfd4dd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1bd1c2f46102; this record has 332f4beee08c",
+      "propositionId": "lk-23236fa4-f425-4b38-80bf-a78114252b06",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "332f4beee08c674767d065cd45aec9d17c3d400498e82de99e7e38e33961677b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-638e29f8862107375ff24e08",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5f7be50f40f1a0ddca275855",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5f7be50f40f1a0ddca275855",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-5f7be50f40f1a0ddca275855",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-5f7be50f40f1a0ddca275855",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2c36695fa71be414be30c851",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-2c36695fa71be414be30c851",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-952176e8187fc951aa2fc823",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-c4cff17a2a082e1f1c296475",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-9c80802500f02a3c75c49c3c",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-b7fa779292bd989a25679cc1",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-384076158ee5caffb9ca3388",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f225974f6fee2172acb7043b",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f0ca026f5264d89acb617943",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-1e2cfa2094d9c720769c7c00",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-23236fa4-f425-4b38-80bf-a78114252b06",
+    "valid": true
+   },
+   {
+    "currentDigest": "1d98f1988959c446ef05d7bc63bfcca57036325794a991c2151237aac804e91c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1d98f1988959; this record has 028d48d1a780",
+      "propositionId": "lk-238ccbaf-e0d4-438e-9acf-1f46cb65a260",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "028d48d1a780aff1008973d34169494a718852215e94e9513c9c0f4f4578d500",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-150b85320014a83cf4898dfc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-150b85320014a83cf4898dfc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-150b85320014a83cf4898dfc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-150b85320014a83cf4898dfc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-150b85320014a83cf4898dfc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-150b85320014a83cf4898dfc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-150b85320014a83cf4898dfc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-24ff730dd2565320c7e476ad",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-24ff730dd2565320c7e476ad",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0aa82286abc791a91a873144",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-86ce34c41bf059fa55b0816c",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-86ce34c41bf059fa55b0816c",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-92c5224ff56643e9da7c8f5c",
+      "sourceId": "pc124-cao-2016-02-11-travel-baremas",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-92c5224ff56643e9da7c8f5c",
+      "sourceId": "pc124-cao-2016-02-11-travel-baremas",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-952176e8187fc951aa2fc823",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-c4cff17a2a082e1f1c296475",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-9c80802500f02a3c75c49c3c",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-b7fa779292bd989a25679cc1",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-384076158ee5caffb9ca3388",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-f225974f6fee2172acb7043b",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-f0ca026f5264d89acb617943",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-1e2cfa2094d9c720769c7c00",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-238ccbaf-e0d4-438e-9acf-1f46cb65a260",
+    "valid": true
+   },
+   {
+    "currentDigest": "58c045121543e223fb58d19d57bd8b572195fc538221f8dc946a17af7d342eec",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 58c045121543; this record has f349d2f60efb",
+      "propositionId": "lk-94d596fb-056f-43bc-9cf3-7ff96b214452",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f349d2f60efbc7f93bb1e1fce13b470e5276790a43b9eb676f5f3e268af7d411",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dc6d5b648a364277e62c2b3a",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-dc6d5b648a364277e62c2b3a",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-dc6d5b648a364277e62c2b3a",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-dc6d5b648a364277e62c2b3a",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-da2947ab39f84a772225ea2c",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-da2947ab39f84a772225ea2c",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-da2947ab39f84a772225ea2c",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-952176e8187fc951aa2fc823",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-c4cff17a2a082e1f1c296475",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-da2947ab39f84a772225ea2c",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-da2947ab39f84a772225ea2c",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f225974f6fee2172acb7043b",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f0ca026f5264d89acb617943",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-aa57b5f23eae2327da3cbbb4",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-1e2cfa2094d9c720769c7c00",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-94d596fb-056f-43bc-9cf3-7ff96b214452",
+    "valid": true
+   },
+   {
+    "currentDigest": "f3026089cc3f68669b15199d95b0ab0200361a74ac72ed8a08139b42f18e23d5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f3026089cc3f; this record has 84f2560a6ad8",
+      "propositionId": "lk-fe18a541-36b3-48e0-8188-5f2ab590fd72",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "84f2560a6ad81e7f033f6d546e23a2858f25db5fbf75d525d60dc075685ae3a3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-86ce34c41bf059fa55b0816c",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-86ce34c41bf059fa55b0816c",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f9690e14723a534efa59fd75",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f9690e14723a534efa59fd75",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-86ce34c41bf059fa55b0816c",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-952176e8187fc951aa2fc823",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-c4cff17a2a082e1f1c296475",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-14e191b543b3daaed826bb53",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-14e191b543b3daaed826bb53",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-14e191b543b3daaed826bb53",
+      "sourceId": "pc124-travel-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-9c80802500f02a3c75c49c3c",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-b7fa779292bd989a25679cc1",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-384076158ee5caffb9ca3388",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-84ef1c28f35ee93a2936a3f2",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-84ef1c28f35ee93a2936a3f2",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fe18a541-36b3-48e0-8188-5f2ab590fd72",
+    "valid": true
+   },
+   {
+    "currentDigest": "a8cb546633202327b6d715d470bcb6f59514dbdda7d6ae0d82b651938759ab9c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a8cb54663320; this record has aab8486bee46",
+      "propositionId": "lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "aab8486bee46dc8286a6fc4fa15c161fb4b9a00a452ab533d0735a73f261bbb2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e48e5738f9a37663b00c4bf9",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e48e5738f9a37663b00c4bf9",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e2546be1be955c0f2a6e3c91",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-48f90d63dc4170dea69a6f19",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f10d37be0057b8e753a4cd24",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f10d37be0057b8e753a4cd24",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ec08af7588c73f51f927e13e",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ec08af7588c73f51f927e13e",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c35d901a488c4c48d9861cb4",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e48e5738f9a37663b00c4bf9",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6891b8ffff0f71a68f016629",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-c9161992e2d90cd627b15edb",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-c9161992e2d90cd627b15edb",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-764f2e088b03c8b93b717d9d",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-764f2e088b03c8b93b717d9d",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-384076158ee5caffb9ca3388",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9",
+    "valid": true
+   },
+   {
+    "currentDigest": "000227be7e88be616a2c2dbe78431dabab50754cff407066eb675c53d2d6e5cf",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 000227be7e88; this record has 0985b68351e5",
+      "propositionId": "lk-0ffcc0dc-3590-432a-ba7c-a409b4974031",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0985b68351e583a3ca8c1f416480870f2d31d50ed4eeee0221233dac338fee6c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-26408cc76ead80c6c0ca28d1",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-26408cc76ead80c6c0ca28d1",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-26408cc76ead80c6c0ca28d1",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-26408cc76ead80c6c0ca28d1",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-26408cc76ead80c6c0ca28d1",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-83a96805d70870efa39b588b",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-83a96805d70870efa39b588b",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-83a96805d70870efa39b588b",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d462fa77aca15a4ce58f3444",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d462fa77aca15a4ce58f3444",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d462fa77aca15a4ce58f3444",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-4d789a9db4cc7ab79bd51a0e",
+      "sourceId": "fps-employment-posting-sheet-pc124-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-af1d38ee3476adf2f2d975c0",
+      "sourceId": "fps-employment-posting-sheet-pc124-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-4d789a9db4cc7ab79bd51a0e",
+      "sourceId": "fps-employment-posting-sheet-pc124-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-cf20268c4056e2aee410f6e6",
+      "sourceId": "fps-employment-posting-sheet-pc124-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-83a96805d70870efa39b588b",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-580b3607063b82a16b0b9547",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-580b3607063b82a16b0b9547",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-cb40e55580f8dc3c7d7c1be3",
+      "sourceId": "fps-employment-posting-sheet-pc124-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-cb40e55580f8dc3c7d7c1be3",
+      "sourceId": "fps-employment-posting-sheet-pc124-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-3fe03841ddcede5f989af9e3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-3fe03841ddcede5f989af9e3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-f2508cdd54ddf66605b8e6a5",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-882fa18d3cbeb63fe9f2c651",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-7c4296cc60e5c5d07cb8d749",
+      "sourceId": "pc124-cao-2011-10-13-conditions",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-d462fa77aca15a4ce58f3444",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-aad22f4b428cc007967513b0",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-aad22f4b428cc007967513b0",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-aad22f4b428cc007967513b0",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-99bd15ab06a6e7227a7487f4",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-29b88c4a09599f34b1290995",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-d7fb04535dfe3b853a1fb17b",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-d7fb04535dfe3b853a1fb17b",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-6c0f9d22cc19a38477e939f5",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-6c0f9d22cc19a38477e939f5",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-6c0f9d22cc19a38477e939f5",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-6c0f9d22cc19a38477e939f5",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-6c0f9d22cc19a38477e939f5",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-6c0f9d22cc19a38477e939f5",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-6c0f9d22cc19a38477e939f5",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-6c0f9d22cc19a38477e939f5",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-33a8a433b17da8ccb8efe4e3",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-167b1a9f743ac0ebbba20037",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-66bcf6b3bc44746783360b19",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-66bcf6b3bc44746783360b19",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e49",
+      "passageId": "p-66bcf6b3bc44746783360b19",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e50",
+      "passageId": "p-66bcf6b3bc44746783360b19",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e51",
+      "passageId": "p-e2e8b457c1ae1751f7cca34f",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e52",
+      "passageId": "p-e2e8b457c1ae1751f7cca34f",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e53",
+      "passageId": "p-e2e8b457c1ae1751f7cca34f",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e54",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e55",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e56",
+      "passageId": "p-e2e8b457c1ae1751f7cca34f",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e57",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e58",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e59",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e60",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e61",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e62",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e63",
+      "passageId": "p-6606ba3411b9e510e733ee83",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e64",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e65",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e66",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e67",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e68",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e69",
+      "passageId": "p-6606ba3411b9e510e733ee83",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e70",
+      "passageId": "p-6606ba3411b9e510e733ee83",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e71",
+      "passageId": "p-6606ba3411b9e510e733ee83",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0ffcc0dc-3590-432a-ba7c-a409b4974031",
+    "valid": true
+   },
+   {
+    "currentDigest": "803c922e6293ac5d58ce5b1ad06aa3ebac329e5a4755f352d867fed4e4680fa0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 803c922e6293; this record has fdd129210daa",
+      "propositionId": "lk-4126323b-c74e-4de9-aa44-f19ca53a404e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "fdd129210daaaf86ae8804836cef19b1008ebe1d7122216341d2224412eacbc9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-882fa18d3cbeb63fe9f2c651",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-882fa18d3cbeb63fe9f2c651",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-882fa18d3cbeb63fe9f2c651",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-882fa18d3cbeb63fe9f2c651",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-882fa18d3cbeb63fe9f2c651",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-882fa18d3cbeb63fe9f2c651",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5a5776d92f1fffe336215e5b",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5a5776d92f1fffe336215e5b",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-5a5776d92f1fffe336215e5b",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-9c80802500f02a3c75c49c3c",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-aad22f4b428cc007967513b0",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-aad22f4b428cc007967513b0",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-aad22f4b428cc007967513b0",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-99bd15ab06a6e7227a7487f4",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-29b88c4a09599f34b1290995",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-d7fb04535dfe3b853a1fb17b",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-d7fb04535dfe3b853a1fb17b",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-7a5ef7877bc1f9e45de50333",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-6606ba3411b9e510e733ee83",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-6606ba3411b9e510e733ee83",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-6606ba3411b9e510e733ee83",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-6606ba3411b9e510e733ee83",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-6606ba3411b9e510e733ee83",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-6606ba3411b9e510e733ee83",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-2e0e9c2149be74c81b5839dc",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-d48b0ff3e2349efc67b77c9a",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-384076158ee5caffb9ca3388",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-f2508cdd54ddf66605b8e6a5",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-66bcf6b3bc44746783360b19",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-66bcf6b3bc44746783360b19",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-66bcf6b3bc44746783360b19",
+      "sourceId": "pc124-wage-supplements-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-882fa18d3cbeb63fe9f2c651",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-882fa18d3cbeb63fe9f2c651",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-882fa18d3cbeb63fe9f2c651",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-5a5776d92f1fffe336215e5b",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-5a5776d92f1fffe336215e5b",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4126323b-c74e-4de9-aa44-f19ca53a404e",
+    "valid": true
+   },
+   {
+    "currentDigest": "fff17ae6c50e2cba45ba829e5a9abf51739642a113bf2d0bb46dc5d009ffa092",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fff17ae6c50e; this record has 661f8bd7a7f9",
+      "propositionId": "lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "661f8bd7a7f9d48ab0d47bafc90bbd177984bbb38112e4aa547b7d2ff7cc243b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-85809bdb7d406f58fe05f6a6",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-85809bdb7d406f58fe05f6a6",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-643781e84eff6d4a22698310",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-643781e84eff6d4a22698310",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f027bc07e4321f64ce4aee15",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e0e0d220b057ce1e1d426af6",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-24e406a644ff851ff24c1896",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-4962b864d41cbe12267d8ccc",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-627ec4fcdbb885d3c86f02c3",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-17104f53c206fbaf2713a53e",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-13d771029f473ad6c454af37",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-97e942f67aa2d19acfc56197",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-9c80802500f02a3c75c49c3c",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-b7fa779292bd989a25679cc1",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-384076158ee5caffb9ca3388",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0",
+    "valid": true
+   },
+   {
+    "currentDigest": "bb28407e43250c81b118901d8cc3b5ad19b920a142d5d8d80e26b58cfc86bd54",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest bb28407e4325; this record has 27f48d0bfd93",
+      "propositionId": "lk-cb7e2891-6887-4608-8c4d-09d70f2db3af",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "27f48d0bfd93da3d15a1eaba62ca1a3a86b59f53c69f22f08ce6bb42266929a3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e5eb778782f9f6537dd20f24",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e5eb778782f9f6537dd20f24",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e5eb778782f9f6537dd20f24",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e5eb778782f9f6537dd20f24",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e5eb778782f9f6537dd20f24",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-5949c77240f8785fc55561c2",
+      "sourceId": "pc124-cao-2014-06-12-worker-categories",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5949c77240f8785fc55561c2",
+      "sourceId": "pc124-cao-2014-06-12-worker-categories",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5949c77240f8785fc55561c2",
+      "sourceId": "pc124-cao-2014-06-12-worker-categories",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-5949c77240f8785fc55561c2",
+      "sourceId": "pc124-cao-2014-06-12-worker-categories",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-5949c77240f8785fc55561c2",
+      "sourceId": "pc124-cao-2014-06-12-worker-categories",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-643781e84eff6d4a22698310",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-643781e84eff6d4a22698310",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f027bc07e4321f64ce4aee15",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e0e0d220b057ce1e1d426af6",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-24e406a644ff851ff24c1896",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-3dfae0d117c38193d269bd3f",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-b8cb2c3db9302475c07b874e",
+      "sourceId": "fps-employment-posting-sheet-pc124-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-b8cb2c3db9302475c07b874e",
+      "sourceId": "fps-employment-posting-sheet-pc124-nl",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cb7e2891-6887-4608-8c4d-09d70f2db3af",
+    "valid": true
+   },
+   {
+    "currentDigest": "0357cd21312fef69fdabd0552d6ce56bbf874c4be60ebd248a5af7a382531fc2",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0357cd21312f; this record has eeb22fc5f361",
+      "propositionId": "lk-d8834d9f-1065-4251-bc28-88b037e5f2a0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "eeb22fc5f3613ddf2a836376cbf327bd1646be78633ced6bb9a39148c12f0e38",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-54b25dbd55c9d19a80c164ce",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-54b25dbd55c9d19a80c164ce",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-54b25dbd55c9d19a80c164ce",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-54b25dbd55c9d19a80c164ce",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-643781e84eff6d4a22698310",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-643781e84eff6d4a22698310",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f027bc07e4321f64ce4aee15",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e0e0d220b057ce1e1d426af6",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-24e406a644ff851ff24c1896",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-ae9af0b546140dc8994fe9d5",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-627ec4fcdbb885d3c86f02c3",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-17104f53c206fbaf2713a53e",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-13d771029f473ad6c454af37",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-97e942f67aa2d19acfc56197",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-54b25dbd55c9d19a80c164ce",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-b510aee7af0fca0ca9be736f",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-ae9af0b546140dc8994fe9d5",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-9c80802500f02a3c75c49c3c",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-b7fa779292bd989a25679cc1",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-384076158ee5caffb9ca3388",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d8834d9f-1065-4251-bc28-88b037e5f2a0",
+    "valid": true
+   },
+   {
+    "currentDigest": "27f72adedf359a2de7d544ef983dd174cac19072072e2d7d411b6b6bfdf58eb8",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 27f72adedf35; this record has 0abd8d6c1ac3",
+      "propositionId": "lk-e6c17041-c675-454d-a202-c4d5122f36b8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0abd8d6c1ac3c2d10ed3c939b5d64b7d86cf545a8d41ec074caaeae052be6bd4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f873fcda1d69ae500b49e940",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f873fcda1d69ae500b49e940",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f873fcda1d69ae500b49e940",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-643781e84eff6d4a22698310",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-643781e84eff6d4a22698310",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f027bc07e4321f64ce4aee15",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e0e0d220b057ce1e1d426af6",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-24e406a644ff851ff24c1896",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7f1d17a2c7c0ae515dcf59c8",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-627ec4fcdbb885d3c86f02c3",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-17104f53c206fbaf2713a53e",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-13d771029f473ad6c454af37",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-97e942f67aa2d19acfc56197",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-176325024dd1390703c07732",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-e66567acab60cdc8a8565a3b",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-e66567acab60cdc8a8565a3b",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-e66567acab60cdc8a8565a3b",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-9c80802500f02a3c75c49c3c",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-b7fa779292bd989a25679cc1",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-384076158ee5caffb9ca3388",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e6c17041-c675-454d-a202-c4d5122f36b8",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 14
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 14,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 14,
+   "valid": 14
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-imp1298",
+ "status": "OK"
+}
