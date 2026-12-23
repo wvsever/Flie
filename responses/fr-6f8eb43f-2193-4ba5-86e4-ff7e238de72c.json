@@ -1,0 +1,60 @@
+{
+ "errors": [
+  {
+   "code": "RESULT_EVIDENCE_BINDING_INVALID",
+   "message": "asserted result bindings are not current"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-23T09:06:27Z",
+  "executorCommit": "034064f1983847db7ece09c2888ff615f4d4fe6f",
+  "requestCommit": "9b9a0457729e030d7b4f2e4b21c817bf3f1d5af6",
+  "resourceUsage": {
+   "processCpuNanoseconds": 727393216,
+   "processPeakRssBytes": 449179648,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 727392738,
+   "waitedChildCpuNanoseconds": 54557000,
+   "waitedChildPeakRssBytes": 449179648
+  },
+  "runAttempt": "1",
+  "runId": "51293415550",
+  "startedAt": "2026-12-23T09:06:26Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "submit.result",
+ "requestId": "fr-6f8eb43f-2193-4ba5-86e4-ff7e238de72c",
+ "requestSha256": "667faa1e203ea826071c15c258c9eb4124a689463b1138e4c2bcc3f3b88eaabb",
+ "result": {
+  "blockers": [
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9",
+    "passageId": "p-e25b2617549f239ff6b21ecf",
+    "propositionId": "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+    "sourceId": "flemish-enforcement-framework-decree-2023-codex"
+   },
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+    "passageId": "p-2b75e34e9fdddcae613b458d",
+    "propositionId": "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+    "sourceId": "flemish-permit-government-decree-2015"
+   },
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+    "passageId": "p-e928c9f19b3a897496966bce",
+    "propositionId": "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+    "sourceId": "flemish-dabm-decree-1995"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-rev-a",
+ "status": "STALE"
+}
