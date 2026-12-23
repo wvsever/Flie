@@ -1866,3 +1866,13 @@ This generalises how the Check in and out at work start date is already handled 
 **Decision and reason** — A subject, a day and a reference per line, no copy, no attendance list and no names. The Code asks for a risk analysis at company, group and individual level (art. I.2-6), so Flie does not say that a site needs its own.
 
 **Owning detail** — [ADR 0089](adr/0089-site-safety-records.md).
+
+## D-46942384-dd87-45e7-804f-86e925a2028e
+
+**An inspection dossier per site and period**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner accepted the ticket on 5 December 2026.
+
+**Decision and reason** — The server returns only what the social or the well-being inspection's dossier holds and writes the audit event first, so no dossier is made unrecorded and nothing outside the scope reaches the browser. What is not recorded is listed first. Nothing is stored or sent.
+
+**Owning detail** — [ADR 0110](adr/0110-inspection-dossier.md).

@@ -2638,3 +2638,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screen:** `frontend/src/app/pages/site-safety-records.spec.ts`: what an administrator and a supervisor see and send, the review day and a line added later.
 - **Browser:** `tests/e2e/site-safety-records.spec.ts` on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-53ff67b4-c217-4a19-a1e1-97d8f142c9e6
+
+**Inspection dossier per site and period (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/inspection-dossier-api.test.ts`: what each kind holds and leaves out, another site's hours, a former worker, the audit event, refused periods with nothing audited, roles, and an unknown site.
+- **Rules:** `frontend/src/app/pages/inspection-rules.spec.ts`: days covered, partly or not; posted and unknown workers; companies and former workers whose papers are not read; the kinds asked per site.
+- **Screen:** `frontend/src/app/pages/site-inspection.spec.ts`; `tests/e2e/site-inspection.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.

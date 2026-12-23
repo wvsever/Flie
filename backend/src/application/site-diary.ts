@@ -138,19 +138,26 @@ function group<T extends { readonly workerId: string }>(items: readonly T[]): Ma
   return byWorker;
 }
 
+const daySessions = (
+  deps: TimeDeps,
+  worksiteId: string,
+  date: LocalDate,
+): Promise<WorkerSession[]> => siteSessionsBetween(deps, worksiteId, date, date);
+
 /**
- * The day's sessions at the site from every worker's effective timeline, as the weekly review
+ * The sessions at the site that started from `first` to `last`, both included, from every worker's effective timeline, as the weekly review
  * counts them: a session belongs to the local day it started, at the site of its start or the
  * site linked to it later. Three D1 calls, however large the crew.
  */
-async function daySessions(
-  deps: SiteDiaryDeps,
+export async function siteSessionsBetween(
+  deps: TimeDeps,
   worksiteId: string,
-  date: LocalDate,
+  first: LocalDate,
+  last: LocalDate,
 ): Promise<WorkerSession[]> {
   const timeZone = await deps.companyTimeZone();
-  const from = startOfLocalDay(date, timeZone);
-  const to = startOfLocalDay(addDays(date, 1), timeZone);
+  const from = startOfLocalDay(first, timeZone);
+  const to = startOfLocalDay(addDays(last, 1), timeZone);
   // A day of margin either side, so a session crossing midnight is complete.
   const readFrom = new Date(Date.parse(from) - 86_400_000).toISOString();
   const readTo = new Date(Date.parse(to) + 86_400_000).toISOString();

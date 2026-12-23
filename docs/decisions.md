@@ -125,3 +125,4 @@
 | [D-b4fd9533-628f-4c26-9410-2bdeb2d332c3](decisions-details.md#d-b4fd9533-628f-4c26-9410-2bdeb2d332c3) | BC34, first slice: a proposed withholding on a payment, worked out in the browser, confirmed by the office and not stored |
 | [D-0cf2a34e-8154-45de-aa4c-571959003a1e](decisions-details.md#d-0cf2a34e-8154-45de-aa4c-571959003a1e) | BC30, first slice: a shipped list of the PC 124 collective agreements behind Flie's figures, checked against the saved texts |
 | [D-8817b23b-4165-44f6-8c65-20a18984d850](decisions-details.md#d-8817b23b-4165-44f6-8c65-20a18984d850) | BC37: a site's risk assessments and toolbox talks as references, without attendance or names (ADR 0089) |
+| [D-46942384-dd87-45e7-804f-86e925a2028e](decisions-details.md#d-46942384-dd87-45e7-804f-86e925a2028e) | BC37: an inspection dossier per site and period, scoped by the server to the kind of inspection and always audited (ADR 0110) |

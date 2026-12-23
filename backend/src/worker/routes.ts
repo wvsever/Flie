@@ -82,6 +82,7 @@ export type RouteId =
   | 'worksite.safetyRecords.list'
   | 'worksite.safetyRecords.add'
   | 'siteSafetyRecord.remove'
+  | 'worksite.inspectionDossier.make'
   | 'worker.safetyProfile.set'
   | 'me.safety'
   | 'project.update'
@@ -491,6 +492,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/worksites/:id/safety-records',
     methods: { GET: 'worksite.safetyRecords.list', POST: 'worksite.safetyRecords.add' },
+  },
+  {
+    path: '/worksites/:id/inspection-dossiers',
+    methods: { POST: 'worksite.inspectionDossier.make' },
   },
   { path: '/site-safety-records/:id', methods: { DELETE: 'siteSafetyRecord.remove' } },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },

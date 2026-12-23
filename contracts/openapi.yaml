@@ -6494,6 +6494,38 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/inspection-dossiers:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: makeInspectionDossier
+      summary: Make an inspection dossier for a site and period (administrators, BC37, ADR 0110).
+      description: >-
+        Returns what is recorded for the period, scoped to the kind of inspector: `social` holds hours, posting
+        papers, insurance and basic safety training, and `wellBeing` is null; `well-being` holds the prior notice,
+        the coordinator's company, toolbox talks and every safety qualification, and `social` is null. Every call
+        writes an audit event with the inspector, the days and the number of people before it answers. At most 31
+        days, none after today. Nothing is stored or sent. Not in either: national numbers, health data, notes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [inspector, from, to]
+              properties:
+                inspector: { type: string, enum: [social, well-being] }
+                from: { $ref: '#/components/schemas/LocalDate' }
+                to: { $ref: '#/components/schemas/LocalDate' }
+      responses:
+        '200':
+          description: The dossier's facts; the browser words what is not recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InspectionDossier' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /site-safety-records/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -9694,6 +9726,67 @@ components:
           explosives,
           heavy-prefabricated,
         ]
+    InspectionDossier:
+      type: object
+      required:
+        [
+          worksiteId,
+          inspector,
+          from,
+          to,
+          madeAt,
+          site,
+          people,
+          employers,
+          qualifications,
+          riskAssessments,
+          social,
+          wellBeing,
+        ]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        inspector: { type: string, enum: [social, well-being] }
+        from: { $ref: '#/components/schemas/LocalDate' }
+        to: { $ref: '#/components/schemas/LocalDate' }
+        madeAt: { type: string, format: date-time }
+        site:
+          type: object
+          properties:
+            label: { type: string }
+            address: { type: string }
+        people:
+          type: array
+          description: Everyone assigned to the site or with time recorded there in the period.
+          items:
+            type: object
+            properties:
+              workerId: { type: string, format: uuid }
+              name: { type: string }
+              active: { type: boolean, description: A former worker's papers are not read. }
+              engagements: { type: array, items: { type: object } }
+        employers: { type: array, items: { type: object } }
+        qualifications: { type: array, items: { type: object } }
+        riskAssessments:
+          type: array
+          items: { $ref: '#/components/schemas/SiteSafetyRecord' }
+        social:
+          type: [object, 'null']
+          properties:
+            sessions: { type: array, items: { type: object } }
+            documents: { type: array, items: { type: object } }
+            declarations: { type: array, items: { type: object } }
+        wellBeing:
+          type: [object, 'null']
+          properties:
+            toolboxTalks:
+              type: array
+              items: { $ref: '#/components/schemas/SiteSafetyRecord' }
+            temporaryMobile: { type: string, enum: ['yes', 'no', unknown] }
+            requiredKinds: { type: array, items: { type: string } }
+            noticeSentOn: { type: [string, 'null'], format: date }
+            noticeReference: { type: [string, 'null'] }
+            coordinatorAppointedOn: { type: [string, 'null'], format: date }
+            coordinatorCompany: { type: [string, 'null'] }
     SiteSafetyRecord:
       type: object
       required: [id, kind, subject, doneOn]

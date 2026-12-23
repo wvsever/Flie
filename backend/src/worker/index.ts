@@ -174,6 +174,8 @@ import * as siteCoordination from '../application/site-coordination';
 import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as siteSafetyRecords from '../application/site-safety-records';
 import { D1SiteSafetyRecordStore } from './adapters/d1-site-safety-record-store';
+import * as inspectionDossier from '../application/inspection-dossier';
+import { D1InspectionDossierLog } from './adapters/d1-inspection-dossier-log';
 import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as counterpartyPayments from '../application/counterparty-payments';
@@ -1711,6 +1713,22 @@ const SITE_SAFETY_RECORD_HANDLERS = {
       // A replay answers 200 with the stored value, so a retried request is safe.
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
+  // An inspection dossier for a site and period (BC37, from BC7, ADR 0110): each one is audited.
+  'worksite.inspectionDossier.make': siteMutation((c, b) =>
+    inspectionDossier.makeInspectionDossier(
+      {
+        ...c.sites,
+        declarations: new D1DeclarationStore(c.env.DB),
+        safety: new D1SafetyStore(c.env.DB),
+        coordination: new D1SiteCoordinationStore(c.env.DB),
+        safetyRecords: new D1SiteSafetyRecordStore(c.env.DB),
+        dossiers: new D1InspectionDossierLog(c.env.DB),
+      },
+      c.actor,
+      id(c),
+      b,
+    ),
+  ),
   'siteSafetyRecord.remove': siteRead(
     (c) => siteSafetyRecords.removeSiteSafetyRecord(siteSafetyRecordDeps(c), c.actor, id(c)),
     (value) => value,

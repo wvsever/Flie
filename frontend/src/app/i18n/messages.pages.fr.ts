@@ -3855,6 +3855,81 @@ export const pagesFr: PageMessages = {
   'invoiceExport.offline': 'L’export s’est arrêté : pas de connexion. Réessayez une fois en ligne.',
   'invoiceExport.failed': 'L’export s’est arrêté avant d’être complet. Réessayez.',
   // The site diary (BC7, ADR 0051).
+  // An inspection dossier per site and period (BC37, ADR 0110).
+  'inspection.title': 'Dossier d’inspection',
+  'inspection.intro':
+    'Ce que Flie contient sur ce chantier pour un contrôle, avec ce qui n’est pas renseigné. Vous l’imprimez et le remettez vous-même ; Flie n’envoie rien.',
+  'inspection.for': 'Établi pour',
+  'inspection.kind.social': 'Inspection sociale',
+  'inspection.kind.well-being': 'Inspection du bien-être au travail',
+  'inspection.scope.social':
+    'Contient les personnes, les employeurs, les heures, les documents de détachement, les assurances, la formation de base à la sécurité et les analyses des risques. Laisse de côté l’avis préalable, le coordinateur, les réunions toolbox et les autres qualifications.',
+  'inspection.scope.well-being':
+    'Contient les personnes, les employeurs, les qualifications de sécurité, les analyses des risques, les réunions toolbox, l’avis préalable et l’entreprise du coordinateur. Laisse de côté les heures, les documents de détachement et les assurances.',
+  'inspection.from': 'Premier jour',
+  'inspection.to': 'Dernier jour',
+  'inspection.make': 'Établir le dossier',
+  'inspection.audited':
+    '{days} jours au maximum. Flie consigne dans le journal d’audit qui a établi un dossier, pour quelle inspection et pour quels jours.',
+  'inspection.print': 'Imprimer ou enregistrer en PDF',
+  'inspection.madeAt': 'Établi par {company} avec Flie le {when}.',
+  'inspection.notComplete':
+    'Ceci reprend ce qui était renseigné dans Flie à ce moment. Ce n’est pas un document officiel et il ne dit pas que le dossier est complet. Un inspecteur peut demander davantage.',
+  'inspection.open': 'Non renseigné ou à vérifier',
+  'inspection.noneOpen': 'Rien de cette liste.',
+  'inspection.recorded': 'Renseigné',
+  'inspection.noneRecorded': 'Rien n’est renseigné pour cette période.',
+  'inspection.state.recorded': 'Renseigné',
+  'inspection.state.partly': 'Renseigné pour une partie des jours seulement',
+  'inspection.state.not-recorded': 'Non renseigné',
+  'inspection.state.not-read':
+    'Non lu : n’est plus actif dans Flie. Vérifiez vos propres dossiers.',
+  'inspection.time.not-recorded': 'Affecté au chantier, aucun temps enregistré',
+  'inspection.time.partly': 'Un temps de travail qui n’a pas été arrêté',
+  'inspection.exempt': 'dispense renseignée',
+  'inspection.item.declaration': 'Déclaration de travaux',
+  'inspection.item.engagement': 'Employeur',
+  'inspection.item.posting': 'Détachement en Belgique ou non',
+  'inspection.item.time': 'Temps de travail',
+  'inspection.item.risk-assessment': 'Analyse des risques',
+  'inspection.item.toolbox-talk': 'Réunion toolbox',
+  'inspection.item.notice': 'Avis préalable',
+  'inspection.item.coordinator': 'Coordinateur de sécurité désigné',
+  'inspection.time': 'Temps de travail sur ce chantier',
+  'inspection.timeHint':
+    'Temps de travail interne, et non Checkinatwork ou CIaO. Ces données ne remplacent pas l’enregistrement officiel des présences.',
+  'inspection.notStopped': 'non arrêté',
+  'inspection.col.day': 'Jour',
+  'inspection.col.person': 'Personne',
+  'inspection.col.start': 'Début',
+  'inspection.col.stop': 'Fin',
+  'inspection.col.worked': 'Travaillé',
+  'inspection.outside': 'Pas dans ce dossier',
+  'inspection.outsideHint':
+    'Un inspecteur peut aussi demander ceci. Adressez-vous à votre secrétariat social ou conseiller, ou consultez vos propres dossiers.',
+  'inspection.outside.attendance': 'Enregistrements dans Checkinatwork ou CIaO',
+  'inspection.outside.dimona': 'Déclarations Dimona',
+  'inspection.outside.contracts': 'Contrats de travail, d’intérim et d’étudiant',
+  'inspection.outside.pay': 'Comptes individuels, fiches de paie et preuves de paiement',
+  'inspection.outside.work-rules': 'Règlement de travail avec tous les horaires',
+  'inspection.outside.permits':
+    'Titres de séjour et cartes professionnelles, et permis de travail non repris ici',
+  'inspection.outside.control-cards': 'Cartes de contrôle de chômage',
+  'inspection.outside.company':
+    'Inscription à la BCE et à l’ONSS, registre des actions et factures',
+  'inspection.outside.chemicals': 'Formation sur les diisocyanates',
+  'inspection.outside.equipment':
+    'Rapports de contrôle des grues, nacelles, chariots élévateurs et accessoires de levage',
+  'inspection.outside.health':
+    'Formulaires d’évaluation de santé, qui n’ont pas leur place dans Flie',
+  'inspection.outside.plan':
+    'Plan de sécurité et de santé, journal de coordination et dossier d’intervention ultérieure',
+  'inspection.outside.prevention':
+    'Plan global de prévention, plan annuel d’action et service externe de prévention',
+  'inspection.outside.accidents': 'Fiches d’accident du travail et registre des premiers secours',
+  'inspection.error.order': 'Le dernier jour ne peut pas précéder le premier.',
+  'inspection.error.tooLong': 'Choisissez 31 jours au maximum.',
+  'inspection.error.future': 'Le dernier jour ne peut pas être après aujourd’hui.',
   'sites.diary': 'Journal de chantier',
   'sites.jumpTo': 'Sur cette page',
   'diary.back': 'Retour au chantier',
