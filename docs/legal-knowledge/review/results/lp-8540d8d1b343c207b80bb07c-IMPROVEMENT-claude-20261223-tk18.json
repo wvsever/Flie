@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8540d8d1b343c207b80bb07c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-tk18"
+  },
+  "baseCommit": "9d0a4f0eaca169aa9d0a40c9d7bb6e6f536d6c9f",
+  "startedAt": "2026-12-23T09:36:55Z",
+  "completedAt": "2026-12-23T09:47:10Z",
+  "assigned": ["lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed"],
+  "items": [
+    {
+      "propositionId": "lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed",
+      "inputSha256": "66928376722181da17426c55d7fc39ec59158e00a7c48ba135ee9c7f46c037c0",
+      "outputSha256": "f0f836a8d33c696daaa71b331d08649322e2b7515e40f8785ea724a0d3bd7bfc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[chatgpt-20261220-1725-6d3e f1; chatgpt-20261220-1731-b8d7 f2] Arts. 13 to 16 and 22 hold independent rules on knowledge, proof, retaking the examination, training duration, renewal and punishment, joined in one record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-c17e11fe-48b9-4d5b-b170-4d412109012e (knowledge), lk-0f2bcb88-7abd-432d-ab3d-4d6fd41c9609 (proof), lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9 (retake), lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d (minimum hours), lk-886536e8-1d87-4ceb-ba59-5147768b4eb7 (renewal) and lk-0e0dd44d-9a86-4044-8ddf-b057b54de8ff (offence). Hours are stated as minimums.",
+          "resolutionEvidence": [
+            "p-b81bd6728fdef4afde4ea0b3",
+            "p-9406d15d23043023038ec0c3",
+            "p-29747dbceda005b4fced097f",
+            "p-74b40278815c609a3ff994c2",
+            "p-2e55146f8688f0cda92cdeec"
+          ],
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2", "e4", "e6", "e7", "e8", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[chatgpt-20261220-1731-b8d7 f1; chatgpt-20261220-1725-6d3e f1] Art. 3, 9° deems managers of public spaces professional users and art. 3, 13° includes private persons acting for public services; the record omits them.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-c17e11fe-48b9-4d5b-b170-4d412109012e states the deemed category with both definitions quoted, and the restriction to plant protection products (art. 2).",
+          "resolutionEvidence": [
+            "p-bf2dd94b6642619e7a4bf07d",
+            "p-0a1f19539edb0305a8de14f4",
+            "p-94f415f804cd415240b43158"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e9", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[gpt62-pesticide-federal10-20261214 f1] P2s is excepted from the basic-examination route, not from the knowledge requirement; the federal P2s route was not bound and the limitations refer to historical split parents.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Royal decree of 19 March 2013, art. 32 read: examination before a jury and an existing P2 or P3 licence. Quoted in lk-0f2bcb88-7abd-432d-ab3d-4d6fd41c9609, with links to the active federal and Brussels records instead of the historical parents; lk-c17e11fe-48b9-4d5b-b170-4d412109012e states that the knowledge requirement also covers P2s.",
+          "resolutionEvidence": ["p-b81bd6728fdef4afde4ea0b3", "p-3b29656c30d8fcd8d5f76907"],
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[chatgpt-20261220-1731-b8d7 f3] Authentic amendments and the implementing rules are not completely verified.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Only the P2s part is settled (f3). The authentic Gazette text, later amendments, the unread implementing decrees and art. 31, § 1 of the enforcement code are not archived; every successor keeps this as UNKNOWN.",
+          "resolutionEvidence": ["p-9bd8e2752f934a4d4d173f0c"],
+          "rootCause": "OTHER",
+          "evidenceIds": ["e11", "e12"],
+          "missingSource": "Authentic Gazette text and amendments of the ordinance of 20 June 2013; Brussels environmental enforcement code, art. 31, § 1; the other implementing decrees"
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[run-lr5-opus-p116-fin-a f1] The title reads as if one examination opened all four licences.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-0f2bcb88-7abd-432d-ab3d-4d6fd41c9609 says there is a separate basic examination per licence type (art. 14, § 1, second paragraph).",
+          "resolutionEvidence": ["p-9406d15d23043023038ec0c3"],
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "successorIds": [
+        "lk-c17e11fe-48b9-4d5b-b170-4d412109012e",
+        "lk-0f2bcb88-7abd-432d-ab3d-4d6fd41c9609",
+        "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+        "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d",
+        "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7",
+        "lk-0e0dd44d-9a86-4044-8ddf-b057b54de8ff"
+      ],
+      "passages": [
+        {
+          "passageId": "p-b81bd6728fdef4afde4ea0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9406d15d23043023038ec0c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29747dbceda005b4fced097f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74b40278815c609a3ff994c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e55146f8688f0cda92cdeec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94f415f804cd415240b43158",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b29656c30d8fcd8d5f76907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34a0f060d14d5696b9b7cb32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ced0e3f30a1d7375d8e15a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Code of inspection, prevention, establishment and punishment of environmental offences, art. 31, § 1 (not archived)",
+        "Authentic Belgian Official Gazette text of the ordinance of 20 June 2013 and any amendment after the archived consolidation (not archived)",
+        "The implementing decrees other than those of 31 March 2017 and 6 June 2024 (not archived)"
+      ],
+      "notes": "Split only; the other members of lp-54ea39eec7d1861c097a9168 were not touched. The successors still need independent review by other sessions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8580 propositions; also Factory validate.proposition fr-89131fba-af75-411a-9dba-991493248603, 7 of 7 valid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 0 cycles"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-90af457e-7df4-46fd-8563-48e4b297dfc6; 7 of 7 valid"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-8540d8d1b343c207b80bb07c, fence 736. Delivered by an ordinary pull request because submit.result refuses new successor records (fr-70427b09-bde4-4c04-bdbe-159406e06cce, INVALID_PARAMETER)."
+}

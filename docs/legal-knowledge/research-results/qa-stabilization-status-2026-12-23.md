@@ -13,6 +13,19 @@ Status for [issue #217](https://github.com/wvsever/Flie/issues/217), following t
 - `lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed` (Brussels phytolicence knowledge requirement). Three reviews of its current digest (14 and 20 December) leave material findings open. They ask to split it by event (knowledge and examination, basic training, renewal, enforcement), to name managers of public spaces as professional users (art. 3, 9°), to say that art. 15 gives minimum hours, and to read the federal P2s route and later amendments. This needs an IMPROVER claim, and then independent reviews by other sessions.
 - "Prior P0 exclusions": neither the issue nor the audit lists which records these are, so this point is not assessed here.
 
+## Later on 23 December: the split of `lk-a3b1430c`
+
+The record is now a historical composite, replaced by six records. The tables below still show the earlier snapshot.
+
+- [lk-c17e11fe](../propositions/lk-c17e11fe-48b9-4d5b-b170-4d412109012e.json): knowledge requirement, including managers of public spaces
+- [lk-0f2bcb88](../propositions/lk-0f2bcb88-7abd-432d-ab3d-4d6fd41c9609.json): proof by examination or diploma, with the federal P2s route
+- [lk-73f428fb](../propositions/lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9.json): retaking the examination after basic training
+- [lk-d1a9c8d4](../propositions/lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d.json): minimum hours of basic training
+- [lk-886536e8](../propositions/lk-886536e8-1d87-4ceb-ba59-5147768b4eb7.json): continuing training for renewal
+- [lk-0e0dd44d](../propositions/lk-0e0dd44d-9a86-4044-8ddf-b057b54de8ff.json): offence of art. 22, b)
+
+The six records are **not ready**: each needs independent reviews by other sessions. Still UNKNOWN, because the texts are not archived: the authentic Gazette text and any later amendments of the ordinance, the implementing decrees not read, and the penalty in art. 31, § 1 of the Brussels environmental enforcement code. The [improvement result](../review/results/lp-8540d8d1b343c207b80bb07c-IMPROVEMENT-claude-20261223-tk18.json) lists how each finding was handled.
+
 ## The 29 corrected records
 
 | Record | Lifecycle | Digest (first 16) | Factory readiness |
