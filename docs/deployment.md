@@ -158,6 +158,8 @@ The browser jobs build the frontend independently and use separate local Worker 
 
 When formatting fails, the job log ends the Prettier output with the exact correction as a diff, so an author without a local checkout can apply it in one commit. CI never edits the branch.
 
+### Change routing
+
 Markdown-only pull requests confined to root or `docs/` Markdown files run repository checks (links, register consistency, secrets, licences and release-note consistency) and the final gate: three jobs, with no npm dependency installation. Legal knowledge Markdown, source/regulation register Markdown and UUID-named proposition JSON changes also run formatting and the legal knowledge index/evidence checks: five jobs. Demo-guide changes, code, configuration, unusual file modes, mixed changes and unknown diffs run full CI. The structured legal export no longer triggers on authored proposition-only edits; source, relevant register, generated index, schema or extraction changes retain the full export. The routing script compares the actual PR merge tree with its verified base parent and falls back to full CI if uncertain. No check name or branch protection is changed.
 
 Runs dispatched on a branch other than `main` (the Legal Factory and the [merge queue](merge-queue.md) start CI this way on publication branches) are routed the same way, comparing the branch head with its merge base with current `main` ([ADR 0062](adr/0062-ci-routing-and-infrastructure-recovery.md)). A dispatch on `main`, or one started with the `full` input (**Actions → CI → Run workflow**, tick *Run the full suite*), runs full CI.
