@@ -710,6 +710,8 @@ export const pagesEn = {
   'compliance.noProject': 'Sites without a project',
   'compliance.counts': '{required} required, {unknown} not decided yet',
   'compliance.noSites': 'No active sites to check.',
+  'compliance.abroad':
+    'Outside Belgium: {names}. Flie’s obligations are written for sites in Belgium, so Belgian rules are not evaluated for these sites, and Flie checks no rule of the country where the work is done.',
   'compliance.next': 'Next:',
   'compliance.toDecide': 'To decide:',
   'compliance.installation': 'For the whole installation',
@@ -1036,6 +1038,17 @@ export const pagesEn = {
   'chain.note': 'Why not required (optional)',
   'chain.save': 'Save',
   'chain.cancel': 'Cancel',
+  'chain.clause':
+    'This written contract lists the instructions one company may give the other’s workers',
+  'chain.clauseOn': 'Contract signed on (optional)',
+  'chain.clauseReference': 'Contract reference (optional)',
+  'chain.clauseNone': 'Instructions clause: not recorded.',
+  'chain.clauseRecorded': 'Instructions clause: recorded.',
+  'chain.clauseRecordedWith': 'Instructions clause: recorded ({details}).',
+  'chain.recordClause': 'Record the instructions clause',
+  'chain.recordClauseFor': 'Record the instructions clause for {name}',
+  'chain.clauseHint':
+    'Giving another employer’s workers instructions is allowed only where a written contract between the two companies lists them expressly and in detail; the duties of well-being at work, such as safety instructions, are excepted (Act of 24 July 1987, art. 31). Tick the clause on a contract your company is party to, and a crew message to that company’s workers no longer shows the note. Flie reads no contract and decides nothing; this has not been checked by a specialist.',
   'chain.recordDeclaration': 'Record the declaration',
   'chain.add': 'Add a company',
   'chain.role': 'Role',
@@ -1310,6 +1323,10 @@ export const pagesEn = {
   'settings.recordYears': 'Keep time records for',
   'settings.recordNotSet': 'Not set: keep everything',
   'settings.receiptYears': 'Keep decided expense receipts for',
+  'settings.coordinatorLinkDays':
+    'Unlink a site’s coordinator from a person in Flie, days after the site is archived',
+  'settings.coordinatorLinkHint':
+    'From 1 to 365 days; 365 until you change it. A longer period is not offered. The coordinator’s company and the dates stay with the site. Erasing the person clears the link at once.',
   'settings.receiptHint':
     'Counted from the year it was decided, to 31 December: with seven years, a receipt decided in 2026 is kept until 31 December 2033. Receipts waiting for a decision are never deleted. Photos have their own period under Photo storage.',
   'settings.retentionLaw':
@@ -1318,7 +1335,7 @@ export const pagesEn = {
     'Flie keeps a working copy of a receipt. It is not your invoice archive: keep the paper or the original with your accounts as before. If your financial year is not the calendar year, set eight years. Receipts for such a building may need fifteen or twenty-five years; give those to your accountant before Flie deletes them.',
   'settings.recordYearsOption': '{years} year(s)',
   'settings.recordUnsetHint':
-    'Apart from expense receipts, nothing is deleted until you choose a period. Choose each from your legal duties and your own needs; records are deleted each night once their whole period has passed.',
+    'Apart from expense receipts and a site coordinator’s link to a person, nothing is deleted until you choose a period. Choose each from your legal duties and your own needs; records are deleted each night once their whole period has passed.',
   'settings.recordHint':
     'Approved weeks that ended more than this long ago are deleted with their corrections and approvals. A week that is not approved is never deleted. Choose this from your legal duty to keep working-time records.',
   'settings.planYears': 'Keep past plans for',
@@ -2311,6 +2328,8 @@ export const pagesEn = {
   'crewMessages.removeTranslation': 'Remove',
   'crewMessages.removeTranslationFor': 'Remove the version in {language}',
   'crewMessages.addTranslation': 'Add a version in another language',
+  'crewMessages.instructionsNote':
+    'Recipients who work for another company that day: {count} ({employers}). No contract your company is party to in this site’s project chain records that it lists the instructions you may give them. Instructions to another employer’s workers are allowed only where a written contract between the two companies lists them expressly and in detail; the duties of well-being at work, such as safety instructions, are excepted (Act of 24 July 1987, art. 31). An administrator can record the clause on the project’s chain under Sites. You can still send the message; Flie decides nothing, and this has not been checked by a specialist.',
   'crewMessages.translateHint':
     'Type or paste each version yourself, or have someone who speaks the language check it. Where this browser has a built-in translator, it can suggest a version on this device; read and correct it before sending. A message cannot be changed once sent.',
   'crewMessages.duplicateLanguage': 'Each language can have one version only.',
@@ -2957,6 +2976,9 @@ export const pagesEn = {
   'vehiclePapers.categoryOption': 'Category {category}',
   'vehiclePapers.categoryHint':
     'As the authorisation states it. Flie works out no validity from the category: type the end date printed on the authorisation.',
+  // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
+  'vehiclePapers.onBoardHint':
+    'In Wallonia the authorisation and any annexes must be on board the exceptional vehicle, or in the traffic coordinator’s escort vehicle when there is one (Walloon decree of 4 April 2019, art. 8, § 2). Flie does not check this. Not checked by a specialist.',
   'vehiclePapers.item': '{name}, until {date}',
   'vehiclePapers.itemRef': '{name} {reference}, until {date}',
   'vehiclePapers.state.valid': 'Valid',
@@ -2986,27 +3008,34 @@ export const pagesEn = {
   'sitePermits.reminderDays': 'Days before the last day',
   'sitePermits.settingsSaved': 'Reminder saved.',
   // Permit reminders by e-mail (BC16, ADR 0052).
-  'permitReminders.title': 'Permit reminders by e-mail',
-  'permitReminders.linkHint': 'an e-mail to the office before a site permit ends',
+  'permitReminders.title': 'Reminders by e-mail',
+  'permitReminders.linkHint':
+    'an e-mail to the office before a site permit or a vehicle paper ends',
   'permitReminders.back': 'Settings',
   'permitReminders.intro':
-    'Each night Flie can e-mail the company’s own mailbox, the address your installation sends e-mail from, once for each site permit whose last day comes within the reminder period with no later permit of the same kind recorded. Advice only: it repeats what the office recorded.',
+    'Each night Flie can e-mail the company’s own mailbox, the address your installation sends e-mail from, once for each site permit or vehicle paper whose last day comes within the reminder period with no later one of the same kind recorded. Advice only: it repeats what the office recorded.',
   'permitReminders.settingTitle': 'E-mail the office',
   'permitReminders.enable': 'E-mail the office before a permit ends',
   'permitReminders.enableHint':
     'Sent once per permit and last day, at most {days} days ahead, as set under Settings. Extending a permit gives one new reminder.',
+  'permitReminders.enablePapers': 'E-mail the office before a vehicle paper ends',
+  'permitReminders.enablePapersHint':
+    'An inspection certificate or exceptional-transport authorisation of an active vehicle, once per paper and last day, at most {days} days ahead. The e-mail names the vehicle, the paper and its last day; never the plate or who drives it.',
+  'permitReminders.papersLogTitle': 'Vehicle paper reminders sent',
+  'permitReminders.papersAdvice':
+    'Flie repeats the date typed from the paper: it works out no inspection interval or validity, and blocks no trip.',
   'permitReminders.mail.configured':
     'A mail provider is set up: reminders go to the address your installation sends from.',
   'permitReminders.mail.notConfigured':
     'No mail provider is set up for this installation, so nothing is sent. The Overview still lists permits ending soon. Whoever runs the installation can set one up (deployment guide, mail provider).',
   'permitReminders.mail.demo': 'This is a demo: it never sends e-mail. The list below is invented.',
   'permitReminders.saved': 'E-mail reminders saved.',
-  'permitReminders.logTitle': 'Reminders sent',
+  'permitReminders.logTitle': 'Permit reminders sent',
   'permitReminders.none': 'No reminder has been e-mailed.',
   'permitReminders.sent': 'E-mailed on {when}.',
   'permitReminders.pending': 'Being sent.',
   'permitReminders.failed':
-    'Not sent on {when}: {reason} Flie tries again the next night while the permit has not ended.',
+    'Not sent on {when}: {reason} Flie tries again the next night until the last day has passed.',
   'permitReminders.failure.unauthorized': 'the mail provider refused the key.',
   'permitReminders.failure.rejected': 'the mail provider refused the message.',
   'permitReminders.failure.rate-limited': 'the mail provider’s limit was reached.',
@@ -3107,8 +3136,20 @@ export const pagesEn = {
   'welcome.erased': 'This worker’s data was erased.',
   'welcome.stale': 'Someone changed this meanwhile. Open the check again and try once more.',
   'welcome.notAgency': 'This engagement is not with a temporary work agency.',
+  'ready.code.prior-notice-missing':
+    'the facts recorded for this site make a prior notice to the labour inspection appear to be needed (royal decree of 25 January 2001, art. 45), and none is recorded. Check the facts on the site page, send the notice if it applies and record its day. Where 15 days were not possible, art. 47 asks for a communication with the same data at the latest on the first day.',
+  'ready.code.coordinator-missing':
+    'two or more contractors are recorded for this site, so an execution safety coordinator appears to be needed before works start (arts. 4undecies and 16), and no appointment is recorded. Record the appointment on the site page.',
   'ready.abroad':
     'Outside Belgium: {names}. Flie’s obligations are written for sites in Belgium, so none are shown for these sites, and Flie checks no rule of the country where the work is done.',
+  'ready.months.title': 'Months on sites abroad',
+  'ready.months.line':
+    '{name} in {country}: months with a day planned or worked there since {from}: {count} (still ahead: {ahead}).',
+  'ready.months.limit':
+    'Regulation (EC) No 883/2004, art. 12, keeps a posted worker under the sending country’s social security if the foreseen duration of the work is no more than {months} months, and not when sent to replace another posted person.',
+  'ready.months.unknown': 'The limit for a posting is unknown here: its text is not saved in Flie.',
+  'ready.months.how':
+    'Flie counts calendar months with a planned day, or a day worked in an approved week, on a site in that country. The 24 months are the foreseen duration of one posting, not a running total, so this count is only a guide. It does not know where one posting starts or ends and decides nothing: ask your social secretariat or adviser. This is not the 24 months of a Limosa declaration, which is for work done in Belgium.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Expense receipts to review',
   'expenseReceipts.cardTitle': 'Expenses',

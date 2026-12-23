@@ -32,9 +32,10 @@ SOFT_FILES = 120
 PREPARE_MINUTES = 10
 # Batch recovery must fit inside the preparation timeout, unlike ordinary sync.
 SYNC_WAKE_GRACE_SECONDS = 120
-# One durable bypass per skipped PR, at most three skipped PRs and twelve inspected per batch.
-LOOKAHEAD = 12
-MAX_DEFERRED = 3
+# One durable bypass per skipped PR, at most eight skipped PRs and 24 inspected per batch.
+# Three skips ended the search at the fourth application PR and left later legal PRs to merge singly.
+LOOKAHEAD = 24
+MAX_DEFERRED = 8
 DEFER_MARKER = "<!-- flie-merge-queue:batch-deferral:v1 -->"
 # Only this human-readable acquisition backlog has an explicitly supported line merge.
 SHARED_TEXT = {"docs/texts-to-download.md"}
@@ -85,6 +86,8 @@ _recovery_spec.loader.exec_module(_recovery)
 # Legal tooling retains static checks and legal regressions but has no
 # application/browser jobs. Keep its budget conservative until sampled.
 WORKLOAD_SETUP = {"markdown": 45, "legal": 180, "legal-tooling": 360, "queue-tooling": 180, "full": 600}
+# One corpus validation serves every member of these groups, so a batch relieves busy runners instead of loading them.
+PRESSURE_EXEMPT = {"markdown", "legal"}
 WORKLOAD_LIMIT = {"markdown": 480, "legal": 1100, "legal-tooling": 1800, "queue-tooling": 1100, "full": 2200}
 
 
@@ -215,6 +218,10 @@ def workload_estimate(profiles):
     return mode, setup + sum(profile["marginal"] for profile in profiles) + risk
 
 
+def workload_budget(mode, pressure):
+    return WORKLOAD_LIMIT[mode] * (100 if mode in PRESSURE_EXEMPT else pressure) // 100
+
+
 def workload_admits(profiles, candidate, pressure, hard_files):
     combined = profiles + [candidate]
     if sum(len(profile["paths"]) for profile in combined) > hard_files:
@@ -223,7 +230,7 @@ def workload_admits(profiles, candidate, pressure, hard_files):
         # Keep the queue head available for ordinary single-PR fallback.
         return True
     mode, cost = workload_estimate(combined)
-    if cost > WORKLOAD_LIMIT[mode] * pressure // 100:
+    if cost > workload_budget(mode, pressure):
         return False
     # Compare like-for-like: one combined validation versus independent
     # validations of the same members. Observed exact-head timings inform
@@ -725,6 +732,7 @@ def exact_blobs(q, shas, cache):
 
 
 RECONCILIATIONS = "docs/legal-knowledge/review/history-reconciliations/"
+REPAIRS = "docs/legal-knowledge/review/evidence-repairs/"
 
 
 def legal_write_ids(path):
@@ -735,13 +743,13 @@ def legal_write_ids(path):
             return {path}
         if path.startswith(("docs/legal-knowledge/review/assessments/",
                             "docs/legal-knowledge/review/temporal-attestations/",
-                            RECONCILIATIONS)):
+                            RECONCILIATIONS, REPAIRS)):
             return {path, Path(path).stem}
     return set()
 
 
 def record_refs(value):
-    """Find explicit proposition, assessment, attestation, reconciliation and result identities."""
+    """Find explicit proposition, assessment, attestation, reconciliation, repair and result identities."""
     refs, todo = set(), [value]
     while todo:
         item = todo.pop()
@@ -751,12 +759,12 @@ def record_refs(value):
         elif isinstance(item, list):
             todo.extend(item)
         elif isinstance(item, str) and (PROP_ID.fullmatch(item)
-                or re.fullmatch(r"(?:qa|ta|hr)-[0-9a-f]{64}", item)
+                or re.fullmatch(r"(?:qa|ta|hr|er)-[0-9a-f]{64}", item)
                 or (_scope.LEGAL_RECORD.fullmatch(item)
                     and item.startswith(("docs/legal-knowledge/review/results/",
                                          "docs/legal-knowledge/review/assessments/",
                                          "docs/legal-knowledge/review/temporal-attestations/",
-                                         RECONCILIATIONS)))):
+                                         RECONCILIATIONS, REPAIRS)))):
             refs.add(item)
     return refs
 
@@ -770,9 +778,11 @@ def decode_record(raw):
         raise Ineligible("invalid legal record in batch") from error
 
 
-def reconciliation_target(record):
-    target = record.get("target")
-    pid = target.get("propositionId") if isinstance(target, dict) else None
+def pinned_proposition(path, record):
+    """The proposition whose reviews a reconciliation or evidence repair pins."""
+    for key in ("target",) if path.startswith(RECONCILIATIONS) else ("receipt", "proposal"):
+        record = record.get(key) if isinstance(record, dict) else None
+    pid = record.get("propositionId") if isinstance(record, dict) else None
     require(isinstance(pid, str) and PROP_ID.fullmatch(pid), "invalid legal record in batch")
     return pid
 
@@ -783,8 +793,9 @@ def member_dependency_check(q, members, cache):
     Independent reviews of unchanged records can batch. A reference to a
     proposition, assessment, attestation or result written by another member
     cannot establish independence merely by merging both trees together.
-    A history reconciliation pins every current review of its target, so any
-    record of another member about that same proposition also depends on it.
+    A history reconciliation pins every current review of its target, and an
+    evidence repair pins one assessment and its evidence, so any record of
+    another member about that same proposition also depends on it.
     """
     if len(members) < 2:
         return
@@ -807,8 +818,8 @@ def member_dependency_check(q, members, cache):
                 else:
                     cache[key] = record_refs(decode_record(raw))
             refs.update(cache[key])
-            if change["path"].startswith(RECONCILIATIONS):
-                targets.add(reconciliation_target(decode_record(blobs[change["sha"]])))
+            if change["path"].startswith((RECONCILIATIONS, REPAIRS)):
+                targets.add(pinned_proposition(change["path"], decode_record(blobs[change["sha"]])))
         member_refs.append(refs)
         member_targets.append(targets)
     for i, refs in enumerate(member_refs):
@@ -1171,7 +1182,7 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
                 mode, cost = workload_estimate(profiles + [profile])
                 batch_diagnostic(q, "workload_rejection", pr=pr["number"], base=base,
                                  mode=mode, estimatedSeconds=cost, pressure=pressure,
-                                 budgetSeconds=WORKLOAD_LIMIT[mode] * pressure // 100,
+                                 budgetSeconds=workload_budget(mode, pressure),
                                  fileCount=sum(len(p["paths"]) for p in profiles + [profile]),
                                  fileCap=hard_limit, independentSeconds=independent_workload(profiles + [profile]),
                                  previousEstimate=workload_estimate(profiles)[1] if profiles else 0,
@@ -1910,8 +1921,15 @@ def prepare(q, listed, owner, base, size):
     for pr in selected:
         # Re-read membership and exact head before any write.
         fresh = q.api("GET", f"/pulls/{pr['number']}")
-        if not eligible(q, fresh, owner) or fresh["head"]["sha"] != pr["head"]["sha"]:
+        if not eligible(q, fresh, owner):
             return "fallback"
+        if fresh["head"]["sha"] != pr["head"]["sha"]:
+            # The requested sync of a publication can land between the scan and this read. Prepare the new head;
+            # it still needs its own green CI and the complete final admission. Any other push ends preparation.
+            if not q.publication_id(fresh["head"]["ref"]):
+                return "fallback"
+            batch_diagnostic(q, "preparation_head_moved", pr=pr["number"], base=base,
+                             previous=pr["head"]["sha"], head=fresh["head"]["sha"])
         head = fresh["head"]["sha"]
         comparison = comparison_for(q, base, head)
         (stale if comparison["behind_by"] and q.publication_id(fresh["head"]["ref"]) else current).append(fresh)
@@ -1923,7 +1941,7 @@ def prepare(q, listed, owner, base, size):
                      staleMembers=len(stale), currentMembers=len(current),
                      prepared=[p["number"] for p in selected],
                      stale=[p["number"] for p in stale], current=[p["number"] for p in current],
-                     estimatedReservationSeconds=preparation_budget(q, 600))
+                     estimatedReservationSeconds=preparation_budget(q, 900))
     # Start/approve checks on all current members, not just the first one.
     # Unlisted original runs now get bounded grace while other members start CI.
     waiting = []
