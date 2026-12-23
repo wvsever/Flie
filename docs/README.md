@@ -35,9 +35,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Texts still to download, with where to get each and what it unblocks | [docs/texts-to-download.md](texts-to-download.md) |
 | Paid standards the saved texts cite, for a company that wants to buy them | [docs/texts-to-buy.md](texts-to-buy.md) |
 | Photo capture and private uploads | [docs/photos.md](photos.md) |
-| What works today and what is next | [STATUS.md](../STATUS.md) |
+| What works today and what is next | [STATUS.md](../STATUS.md); superseded notes in the [status history](status-history.md) |
 | Release scope and sequencing | [ROADMAP.md](../ROADMAP.md) |
-| Implementation tickets, dependencies and release gates | [docs/implementation-plan.md](implementation-plan.md) |
+| Implementation tickets, dependencies and release gates | [docs/implementation-plan.md](implementation-plan.md); earlier tasks and notes in the [plan history](implementation-plan-history.md) |
 | Architecture and runtime boundaries | [ARCHITECTURE.md](../ARCHITECTURE.md) |
 | Project decisions and their status | [docs/decisions.md](decisions.md) |
 | Open questions, owners and resolution criteria | [docs/open-questions.md](open-questions.md) |
