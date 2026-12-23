@@ -1,0 +1,52 @@
+{
+ "errors": [
+  {
+   "code": "RESULT_EVIDENCE_BINDING_INVALID",
+   "message": "asserted result bindings are not current"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-23T11:22:17Z",
+  "executorCommit": "0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+  "requestCommit": "8c752bfc1a511508012d4db2df7a559f9bbebb60",
+  "resourceUsage": {
+   "processCpuNanoseconds": 804503324,
+   "processPeakRssBytes": 728055808,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 804502894,
+   "waitedChildCpuNanoseconds": 109790000,
+   "waitedChildPeakRssBytes": 728055808
+  },
+  "runAttempt": "1",
+  "runId": "51319043165",
+  "startedAt": "2026-12-23T11:22:16Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "submit.result",
+ "requestId": "fr-db485455-d0f6-449d-972e-3a915f4dc47f",
+ "requestSha256": "7d5ec5ac13378d9fb3a68a38316d6472db11ac234844ebe4854e338ceabb39f3",
+ "result": {
+  "blockers": [
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9",
+    "passageId": "p-d14bfaff509c05d9c6c3201d",
+    "propositionId": "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+    "sourceId": "flemish-enforcement-framework-decree-2023-codex"
+   },
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9",
+    "passageId": "p-e25b2617549f239ff6b21ecf",
+    "propositionId": "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+    "sourceId": "flemish-enforcement-framework-decree-2023-codex"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-rv17a",
+ "status": "STALE"
+}
