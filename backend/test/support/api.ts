@@ -95,6 +95,7 @@ export async function resetDatabase(): Promise<void> {
       'photo_policy',
       'compliance_policy',
       'payroll_policy',
+      'schedule_revision_parts',
       'schedule_revisions',
       'calendar_entries',
       'working_time_arrangements',

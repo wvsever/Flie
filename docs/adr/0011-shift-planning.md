@@ -17,3 +17,9 @@ Administrators plan who works where and when, and change their minds. Workers ne
 ## Consequences
 
 Reading a worker's schedule costs one or two revision rows, whatever the plan's size. A snapshot grows with the number of future shifts; a crew of 25 planned four weeks ahead is a few tens of kilobytes per revision. Not in this slice: overnight shifts, recurring patterns, supervisors planning their own sites, notifications, and keeping or pruning old revisions.
+
+## Amendment, 23 December 2026: large plans are published whole
+
+Accepted by the agent on 23 December 2026. The draft was read through a query that stopped at 2,000 shifts, so publishing a larger plan left out its newest shifts without saying so, and the planning page saw no difference. The draft and its absences are now read without a cut.
+
+D1 holds at most 2,000,000 bytes in one row ([limits](https://developers.cloudflare.com/d1/platform/limits/)), about 7,000 shifts without notes. A longer snapshot therefore continues in `schedule_revision_parts` (migration 0120), at most 1.5 MB of shifts a row, written in the same transaction as the revision: it is published whole or not at all. Smaller plans, and revisions already published, are stored as before. Parts are read, and deleted by retention, with their revision. A revision published before this change may still miss shifts; publishing again completes it. Code from before migration 0120 reads only the first part of such a large revision.

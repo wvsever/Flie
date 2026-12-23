@@ -259,6 +259,10 @@ describe('nightly sweep of plans, work orders and audit events', () => {
     const keptAbsence = await absence(boundary);
     // Four revisions, all old: the newest two stay, because workers' plans are read from them.
     for (const number of [1, 2, 3, 4]) await revision(number, addDays(boundary, -30 + number));
+    // A large plan's further parts (migration 0120) go and stay with their revision.
+    await env.DB.prepare(
+      "INSERT INTO schedule_revision_parts (revision_number, position, shifts) VALUES (2, 2, '[]'), (4, 2, '[]')",
+    ).run();
     await setPeriods(admin, { planYears: 1 });
     await runMaintenance();
 
@@ -275,6 +279,8 @@ describe('nightly sweep of plans, work orders and audit events', () => {
         }>()
       ).results.map((row) => row.number),
     ).toEqual([3, 4]);
+    expect(await count('schedule_revision_parts')).toBe(1);
+    expect(await count('schedule_revision_parts', 'revision_number = 4')).toBe(1);
     expect(await count('audit_events', "resource_type = 'shift' AND resource_id = ?", old)).toBe(0);
     expect(await count('audit_events', "resource_type = 'shift' AND resource_id = ?", kept)).toBe(
       1,
