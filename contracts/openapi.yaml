@@ -8117,8 +8117,10 @@ paths:
                       Administrators only (BC28, ADR 0048 amendment of 7 December 2026): for each own worker planned that
                       day on a site outside Belgium, the days planned (draft plan) or worked (a start in a week approved
                       now) on any site outside Belgium from `from`, the first day of the month 23 months before the day's,
-                      with the site's country only. The browser counts the months. Absent for a supervisor.
-                    required: [from, days]
+                      with the site's country only. The browser counts the months. stays (amendment of 23 December 2026) gives,
+                      per site abroad where an own worker is planned that day, each own worker's first and last day in the
+                      draft plan from `from` on; for the workers planned that day, days worked in approved weeks count too. Absent for a supervisor.
+                    required: [from, days, stays]
                     properties:
                       from: { type: string, format: date }
                       days:
@@ -8131,6 +8133,17 @@ paths:
                             country: { type: string, pattern: '^[A-Z]{2}$' }
                             date: { type: string, format: date }
                             source: { type: string, enum: [planned, worked] }
+                      stays:
+                        type: array
+                        items:
+                          type: object
+                          required: [worksiteId, workerId, workerName, firstOn, lastOn]
+                          properties:
+                            worksiteId: { type: string, format: uuid }
+                            workerId: { type: string, format: uuid }
+                            workerName: { type: string }
+                            firstOn: { type: string, format: date }
+                            lastOn: { type: string, format: date }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }

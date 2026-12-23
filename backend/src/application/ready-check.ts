@@ -227,8 +227,28 @@ export interface ReadyCheckAnswer {
   readonly pipelineWorks: readonly PipelineWorks[];
   /** The planned sites' prior notice and coordination facts, where any were saved (BC23). */
   readonly coordination: readonly ReadyCoordination[];
-  /** Administrators only: the abroad days, from `from` on (ADR 0048 amendment). */
-  readonly abroad?: { readonly from: string; readonly days: readonly AbroadDay[] };
+  /** Administrators only: the abroad days and stays, from `from` on (ADR 0048 amendments). */
+  readonly abroad?: AbroadAnswer;
+}
+
+/**
+ * An own worker's first and last day at a site abroad where an own worker is planned that day,
+ * from the window's start on (BC28, ADR 0048 amendment of 23 December 2026): days in the draft
+ * plan and, for the workers planned that day only, days worked in approved weeks.
+ * The browser asks whether a newcomer replaces someone who left; Flie does not know.
+ */
+export interface AbroadStay {
+  readonly worksiteId: string;
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly firstOn: string;
+  readonly lastOn: string;
+}
+
+interface AbroadAnswer {
+  readonly from: string;
+  readonly days: readonly AbroadDay[];
+  readonly stays: readonly AbroadStay[];
 }
 
 /** The first day of the month 23 months before the day's: 24 calendar months up to the day's. */
@@ -242,32 +262,36 @@ export function abroadWindowStart(date: LocalDate): LocalDate {
 /**
  * The days the given own workers were planned (draft plan, any day from the window's start on)
  * or worked (an effective start in a week approved now, up to the checked day) on a site outside
- * Belgium, by the site's country today. Five D1 reads whatever the window.
+ * Belgium, by the site's country today, with the stays at the given sites. Five D1 reads
+ * whatever the window.
  */
 async function abroadDays(
   deps: ReadyCheckDeps,
   workerIds: readonly string[],
+  siteIds: ReadonlySet<string>,
+  ownNameOn: (workerId: string, day: string) => string | null,
   date: LocalDate,
-): Promise<{ readonly from: string; readonly days: readonly AbroadDay[] }> {
+): Promise<AbroadAnswer> {
   const from = abroadWindowStart(date);
-  if (workerIds.length === 0) return { from, days: [] };
+  if (workerIds.length === 0) return { from, days: [], stays: [] };
   const sites = await deps.store.listWorksites();
   const countryOf = new Map(
     sites.filter((site) => site.country !== HOME_COUNTRY).map((site) => [site.id, site.country]),
   );
-  if (countryOf.size === 0) return { from, days: [] };
+  if (countryOf.size === 0) return { from, days: [], stays: [] };
   const wanted = new Set(workerIds);
   const zone = await deps.companyTimeZone();
   const fromIso = startOfLocalDay(from, zone);
   const toIso = startOfLocalDay(addDays(date, 1), zone);
   const [shifts, starts, adjustments, weeks] = await Promise.all([
-    deps.planning.shiftsBetween(from, '9999-12-31'),
+    deps.planning.shiftsAtSites([...countryOf.keys()], from),
     deps.time.startsBetweenFor(workerIds, fromIso, toIso),
-    Promise.all(workerIds.map((id) => deps.time.adjustmentsBetween(id, fromIso, toIso))),
+    deps.time.adjustmentsBetweenForAll(fromIso, toIso),
     deps.timesheets.approvedWeeks(workerIds, weekStart(from), weekStart(date)),
   ]);
   const seen = new Set<string>();
   const days: AbroadDay[] = [];
+  const worked: SiteDay[] = [];
   const add = (day: AbroadDay): void => {
     const key = `${day.workerId}|${day.country}|${day.date}|${day.source}`;
     if (seen.has(key)) return;
@@ -280,9 +304,10 @@ async function abroadDays(
       add({ workerId: shift.workerId, country, date: shift.date, source: 'planned' });
   }
   // Only starts count: a session belongs to the day and site it started at, as in the review.
-  const effective = effectiveEvents(starts, adjustments.flat()).filter(
-    (event) => event.type === 'start',
-  );
+  const effective = effectiveEvents(
+    starts,
+    adjustments.filter((adjustment) => wanted.has(adjustment.workerId)),
+  ).filter((event) => event.type === 'start');
   const links = new Map(
     (
       await deps.time.siteLinksFor(
@@ -298,8 +323,35 @@ async function abroadDays(
     const day = localDateIn(new Date(event.occurredAt), zone);
     if (day < from || day > date || !approved.has(`${event.workerId}|${weekStart(day)}`)) continue;
     add({ workerId: event.workerId, country, date: day, source: 'worked' });
+    if (site !== null) worked.push({ worksiteId: site, workerId: event.workerId, date: day });
   }
-  return { from, days };
+  return { from, days, stays: staysAt([...shifts, ...worked], siteIds, ownNameOn) };
+}
+
+type SiteDay = Pick<PlannedShift, 'worksiteId' | 'workerId' | 'date'>;
+
+/** Each own worker's first and last day per site; own means engaged by the company on the last. */
+function staysAt(
+  siteDays: readonly SiteDay[],
+  siteIds: ReadonlySet<string>,
+  ownNameOn: (workerId: string, day: string) => string | null,
+): AbroadStay[] {
+  const stays = new Map<string, Omit<AbroadStay, 'workerName'>>();
+  for (const { worksiteId, workerId, date } of siteDays) {
+    if (!siteIds.has(worksiteId)) continue;
+    const key = `${worksiteId}|${workerId}`;
+    const stay = stays.get(key);
+    stays.set(key, {
+      worksiteId,
+      workerId,
+      firstOn: stay === undefined || date < stay.firstOn ? date : stay.firstOn,
+      lastOn: stay === undefined || date > stay.lastOn ? date : stay.lastOn,
+    });
+  }
+  return [...stays.values()].flatMap((stay) => {
+    const workerName = ownNameOn(stay.workerId, stay.lastOn);
+    return workerName === null ? [] : [{ ...stay, workerName }];
+  });
 }
 
 /** The ready-to-start check's reads for one day, today or tomorrow, within the caller's scope. */
@@ -410,25 +462,25 @@ export async function readyCheckInputs(
   const abroadSiteIds = new Set(
     worksites.filter((site) => site.country !== HOME_COUNTRY).map((site) => site.id),
   );
+  const ownOn = (workerId: string, day: string): boolean =>
+    engagements.some(
+      (engagement) =>
+        engagement.workerId === workerId &&
+        isActiveOn(engagement, day) &&
+        own.has(engagement.employerId),
+    );
   const ownAbroad = admin
-    ? [
-        ...new Set(
-          shifts
-            .filter(
-              (shift) =>
-                abroadSiteIds.has(shift.worksiteId) &&
-                engagements.some(
-                  (engagement) =>
-                    engagement.workerId === shift.workerId &&
-                    isActiveOn(engagement, date) &&
-                    own.has(engagement.employerId),
-                ),
-            )
-            .map((shift) => shift.workerId),
-        ),
-      ]
+    ? shifts.filter((shift) => abroadSiteIds.has(shift.worksiteId) && ownOn(shift.workerId, date))
     : [];
-  const abroad = admin ? await abroadDays(deps, ownAbroad, date) : null;
+  const abroad = admin
+    ? await abroadDays(
+        deps,
+        [...new Set(ownAbroad.map((shift) => shift.workerId))],
+        new Set(ownAbroad.map((shift) => shift.worksiteId)),
+        (workerId, day) => (ownOn(workerId, day) ? (workerName.get(workerId) ?? '') : null),
+        date,
+      )
+    : null;
 
   return ok({
     date,

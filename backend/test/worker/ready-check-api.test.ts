@@ -370,9 +370,9 @@ describe('the ready-to-start check reads', () => {
       shift(addDays(today(), -400)),
       shift(addDays(today(), -800)),
     ]);
-    const office = await json<Answer & { abroad: { from: string; days: unknown[] } }>(
-      await read(admin),
-    );
+    const office = await json<
+      Answer & { abroad: { from: string; days: unknown[]; stays: unknown[] } }
+    >(await read(admin));
     expect(office.abroad.from <= addDays(today(), -400)).toBe(true);
     expect(office.abroad.from > addDays(today(), -800)).toBe(true);
     expect(office.abroad.days).toEqual(
@@ -386,6 +386,37 @@ describe('the ready-to-start check reads', () => {
     // Kim works for another employer: nothing of theirs; nothing outside the window, in Belgium,
     // voided or in a week not approved.
     expect(office.abroad.days).toHaveLength(4);
+    // Robin's first and last planned day there within the window; Kim is not an own worker.
+    expect(office.abroad.stays).toEqual([
+      {
+        worksiteId: SITE.harbour,
+        workerId: ROBIN,
+        workerName: 'Robin Worker (demo)',
+        firstOn: addDays(today(), -400),
+        lastOn: tomorrow(),
+      },
+    ]);
+    // More planned days than one planning read returns, all at a Belgian site before tomorrow,
+    // change nothing: the newest days abroad are not cut off.
+    await env.DB.prepare(
+      `WITH RECURSIVE n(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 2099)
+       INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, created_by, created_at)
+       SELECT 'many-' || i, ?1, ?2, date(?3, '-' || (i % 300) || ' days'), '07:00', '15:00', ?4, ?5 FROM n`,
+    )
+      .bind(KIM, SITE.yard, today(), DEMO.admin, at(today()))
+      .run();
+    const busy = await json<{ abroad: { days: unknown[]; stays: unknown[] } }>(await read(admin));
+    expect(busy.abroad.days).toHaveLength(4);
+    expect(busy.abroad.days).toEqual(expect.arrayContaining(office.abroad.days));
+    expect(busy.abroad.stays).toEqual(office.abroad.stays);
+    // Without that old shift, the first day worked in an approved week counts, not only the plan.
+    await env.DB.prepare('DELETE FROM shifts WHERE worker_id = ? AND shift_date < ?')
+      .bind(ROBIN, addDays(today(), -300))
+      .run();
+    const later = await json<{ abroad: { stays: unknown[] } }>(await read(admin));
+    expect(later.abroad.stays).toMatchObject([
+      { workerId: ROBIN, firstOn: addDays(approvedWeek, 1), lastOn: tomorrow() },
+    ]);
     // A supervisor reads none of it.
     await publish();
     const crew = await json<Answer>(await read(supervisor));

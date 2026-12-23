@@ -553,6 +553,47 @@ describe('readyCheck for sites outside Belgium', () => {
     ]);
   });
 
+  it('asks about a replacement only after an own colleague left the same site abroad', () => {
+    const stay = (workerId: string, firstOn: string, lastOn: string, worksiteId = 's1') => ({
+      worksiteId,
+      workerId,
+      workerName: workerId,
+      firstOn,
+      lastOn,
+    });
+    const found = (stays: NonNullable<ReadyInputs['abroad']>['stays']) =>
+      readyCheck(
+        abroad({
+          abroad: { from: '2025-01-01', days: [], stays },
+          workers: [own('w1')],
+          shifts: [shift('w1', 'Ana (synthetic)', 's1', 'Breda works')],
+        }),
+      ).replacements;
+    const ana = stay('w1', DAY, DAY);
+    // After 20 months: those who left last, not who left earlier or was at another site.
+    expect(
+      found([
+        ana,
+        stay('w2', '2025-01-10', '2026-08-28'),
+        stay('w3', '2025-01-10', '2025-06-27'),
+        stay('w4', '2025-01-10', '2026-09-30', 's2'),
+      ]),
+    ).toEqual([
+      {
+        workerId: 'w1',
+        name: 'w1',
+        site: 'Breda works',
+        firstOn: DAY,
+        earlier: ['w2'],
+        lastOn: '2026-08-28',
+      },
+    ]);
+    // Side by side, or nobody before: nothing to ask.
+    expect(found([ana, stay('w2', '2025-01-10', DAY)])).toEqual([]);
+    expect(found([ana])).toEqual([]);
+    expect(found(undefined)).toEqual([]);
+  });
+
   it('counts per own worker and country the months with a day planned or worked there', () => {
     const check = readyCheck(
       abroad({
