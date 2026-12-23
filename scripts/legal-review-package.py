@@ -113,7 +113,7 @@ def _passage_text(archive, sid, pas, quotes):
         text = archive.text(sid, pas)
     except (KeyError, ValueError, OSError) as error:
         return f"[passage not available: {error}]", False
-    shown = excerpt(text, quotes)
+    shown = excerpt(text, [archive.corrected(sid, pas, q) for q in quotes])
     return shown, shown != text
 
 

@@ -15,6 +15,8 @@
 
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
+- Text encoding needs review: the archived copy itself holds replacement characters, so the lost characters need a new copy. Read affected characters (accents, §, °, €) in the official text.
+
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |
 |---|---|---|---|---|
 | <a id="p-cc4c193a9bbd16927ad85d89"></a>p-cc4c193a9bbd16927ad85d89 |  |  | text-range | [HTML line 24, block 1 — HTML line 151, block 16](../../../../legal-sources/royal-decree-1974-04-18.html#L24) |

@@ -100,7 +100,7 @@ class LegalIndexTests(unittest.TestCase):
                 raw = (f'<meta charset="{label}"><p>Art. 7. Texte.</p>'
                        '<p>Overeenkomstig artikel 4, comité.</p>').encode(encoding)
                 source = self.source()
-                corrected = index.dependency_html_blocks(raw, source)
+                corrected = index.corrected_html_blocks(raw)
                 self.assertIn("comité", corrected[-1].text)
                 self.assertNotIn("\ufffd", corrected[-1].text)
                 legacy = index.html_blocks(raw.decode("utf-8-sig", errors="replace"))
@@ -114,7 +114,7 @@ class LegalIndexTests(unittest.TestCase):
         self.assertIn("café", index.decode_archived_html(
             b'<!-- <meta charset="unknown"> --><p>caf\xc3\xa9</p>'))
 
-    def test_strict_html_dependency_refuses_uncertain_text_or_changed_ranges(self):
+    def test_strict_html_dependency_refuses_uncertain_text(self):
         cases = [
             (b'<meta charset="unknown"><p>example</p>', "unsupported"),
             (b'<meta charset="utf-8"><meta charset="latin1"><p>example</p>', "conflicting"),
@@ -125,54 +125,57 @@ class LegalIndexTests(unittest.TestCase):
             (b'<p>caf\xe9</p>', "utf-8"),
             (b'<meta charset="utf-8"><p>caf\xe9</p>', "utf-8"),
             (b'<p>&#65533;</p>', "replacement"),
-            (b'<meta charset="latin1"><p>Art. 7. Intro.</p><p>\xa7 2. Text.</p>', "migration"),
         ]
         for raw, expected in cases:
             with self.subTest(raw=raw):
                 with self.assertRaisesRegex(ValueError, expected):
-                    index.dependency_html_blocks(raw, self.source())
+                    index.corrected_html_blocks(raw)
 
-    def test_canonical_html_promotion_is_digest_pinned_and_navigation_stable(self):
+    def test_corrected_text_keeps_historical_ranges_ids_and_quotations(self):
+        # Read as UTF-8, the section sign of "\u00a7 2." was lost and started no paragraph range.
+        raw = (b'<meta charset="iso-8859-1"><h1>Comit\xe9</h1><p>Art. 7. Intro.</p>'
+               b'<p>\xa7 2. Texte caf\xe9.</p>')
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
             (root / "legal-sources").mkdir()
             (root / "docs/legal-knowledge/propositions").mkdir(parents=True)
-            raw = b'<meta charset="iso-8859-1"><p>Art. 7.</p><p>Texte caf\xe9.</p>'
             path = root / "legal-sources/synthetic.html"
             path.write_bytes(raw)
             source = dict(self.source(file=path.name), sha256=index.sha(raw))
-            historical = index.html_blocks(raw.decode("utf-8", errors="replace"))
-            with patch.object(index, "CACHE", root / "cache"), \
-                    patch.object(index, "HTML_CANONICAL_MIGRATIONS", {}):
-                self.assertEqual(index.load_source(root, source)[0], historical)
-            with patch.object(index, "HTML_CANONICAL_MIGRATIONS", {"synthetic": index.sha(raw)}):
-                blocks, notes, state = index.load_source(root, source)
-                self.assertEqual(state, "EXTRACTED")
-                self.assertEqual(notes, [])
-                self.assertIn("café", blocks[-1].text)
-                self.assertEqual(index.passages(source, blocks), index.passages(source, historical))
-                pid = index.passages(source, blocks)[0]["id"]
-                with patch.object(index, "manifest", return_value=[source]):
-                    self.assertIn("café", index.render_passages(root, "synthetic", [pid])[pid])
-                    self.assertEqual(index.audit_html_encodings(root)["counts"],
-                                     {"UNCHANGED_NAVIGATION_CANDIDATE": 1})
-                    proposal = root / "docs/legal-knowledge/propositions/test.json"
-                    proposal.write_text(json.dumps({"evidence": [{
-                        "sourceId": "synthetic", "sourceSha256": source["sha256"],
-                        "passageId": pid, "quote": "caf\ufffd"}]}), encoding="utf-8")
-                    report = index.audit_html_encodings(root)
-                    self.assertEqual(report["counts"], {"EVIDENCE_REVIEW_REQUIRED": 1})
-                    self.assertEqual(report["rows"][0]["unmatchedCurrentEvidence"], 1)
-                    self.assertNotIn("caf", json.dumps(report))
+            historical = index.html_blocks(index.historical_html(raw))
+            expected = index.passages(source, historical)
+            with patch.object(index, "CACHE", root / "cache"), patch.object(index, "manifest", return_value=[source]):
+                for _ in ("extracted", "from cache"):
+                    blocks, notes, state = index.load_source(root, source)
+                    self.assertEqual((notes, state), ([], "EXTRACTED"))
+                    self.assertEqual([b.text for b in blocks], ["Comit\u00e9", "Art. 7. Intro.", "\u00a7 2. Texte caf\u00e9."])
+                    self.assertEqual(index.passages(source, blocks), expected)
+                heading, article = (row["id"] for row in expected)
+                self.assertIn("\u00a7 2. Texte caf\u00e9.", index.render_passages(root, "synthetic", [article])[article])
+                self.assertNotIn("\ufffd", index.render_passages(root, "synthetic", [heading])[heading])
+                binding = {"sourceId": "synthetic", "sourceSha256": source["sha256"], "passageId": article}
+                (root / "docs/legal-knowledge/propositions/test.json").write_text(json.dumps({"evidence": [
+                    {**binding, "quote": "caf\u00e9"}, {**binding, "quote": "caf\ufffd"}, {**binding, "quote": "cafe"}]}),
+                    encoding="utf-8")
+                report = index.audit_html_encodings(root)
+                self.assertEqual(report["counts"], {"CORRECTED": 1})
+                self.assertEqual((report["rows"][0]["historicalQuotations"],
+                                  report["rows"][0]["unmatchedCurrentEvidence"]), (1, 1))
+                self.assertNotIn("caf", json.dumps(report))
             self.assertEqual(path.read_bytes(), raw)
 
-    def test_canonical_html_promotion_refuses_changed_heading(self):
-        raw = b'<meta charset="latin1"><h1>Caf\xe9</h1><p>Text.</p>'
-        source = self.source()
-        # The heading's text changes even though its passage ID is stable.
-        self.assertTrue(index.dependency_html_blocks(raw, source))
-        with self.assertRaisesRegex(ValueError, "canonical navigation changed"):
-            index.canonical_html_blocks(raw, source)
+    def test_uncertain_encoding_is_reported_and_keeps_the_historical_text(self):
+        for raw, reason in [("<meta charset='latin1'><p>v\ufffdr</p>".encode(), "need a new copy"),
+                            (b"<p>caf\xe9</p>", "undeclared or invalid"),
+                            (b"<meta charset='koi8-r'><p>caf\xe9</p>", "unsupported")]:
+            with self.subTest(raw=raw):
+                blocks, notes = index.extract(pathlib.Path("test.html"), raw)
+                self.assertEqual(blocks, index.html_blocks(index.historical_html(raw)))
+                self.assertEqual(len(notes), 1)
+                self.assertTrue(notes[0].startswith(index.ENCODING_REVIEW))
+                self.assertRegex(notes[0], reason)
+        # A publisher's own mis-typed character in valid UTF-8 is no decoding doubt.
+        self.assertEqual(index.extract(pathlib.Path("test.html"), "<p>l\u00e2\u0080\u0099objet</p>".encode())[1], [])
 
     def test_multilingual_article_candidates(self):
         for text, expected in [("Article premier. Le texte", "Art. premier"),
