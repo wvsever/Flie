@@ -1455,13 +1455,16 @@ def op_packages_find(ex, request, given):
         if data is None:
             raise Refusal("NOT_FOUND", "QUEUE_NOT_FOUND", f"no queue file in response {p['queueRequestId']}")
         packages = data["packages"]
+        if lr7c_queue(data):  # the claim policy of the original queue follows its packages into this response
+            packages = [dict(k, exclusiveLR7C=True) for k in packages]
     else:
         packages = queue.build_queue(snap, "all", 20, 25, protocol.CURRENT_PROTOCOL_VERSION)["packages"]
-    matches, placed = [], set()
+    matches, matched, placed = [], [], set()
     for pack in packages:
         hit = sorted({m["id"] for m in pack["members"]} & wanted)
         if hit:
             placed.update(hit)
+            matched.append(pack)
             matches.append({"packageId": pack["packageId"], "priority": pack["priority"], "size": pack["size"],
                             "matchingMembers": hit, "openFindings": sum(len(findings.get(i, [])) for i in hit)})
     limit = p.get("limit", 50)
@@ -1472,7 +1475,8 @@ def op_packages_find(ex, request, given):
     return {"matchedPropositions": len(wanted), "packages": matches[:limit], "packagesTruncated": len(matches) > limit,
             "notQueued": unqueued[:limit], "notQueuedTotal": len(unqueued),
             "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made "
-                    "with packages.define"}, {}
+                    "with packages.define; claim a listed package with this response as queueRequestId"}, {
+                        "queue.json": dumps({"packages": matched[:limit]})}
 
 
 # ---- operations: claims -------------------------------------------------------------------------------------------
@@ -1626,7 +1630,8 @@ def op_claim(ex, request, given):
             recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
                                                 [m["id"] for m in package["members"]],
                                                 package["assessmentAsOf"], led.load(), ex.now(),
-                                                run_reports=ex._remediation_reports)
+                                                run_reports=ex._remediation_reports,
+                                                authenticate_reconciliation=reconciliation_authenticator(ex))
         except ValueError as error:
             raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
         if not any(k["packageId"] == package["packageId"] for k in recheck["recheckPackages"]):
@@ -1640,7 +1645,8 @@ def op_claim(ex, request, given):
             recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
                                                 [m["id"] for m in package["members"]],
                                                 claim_now.date().isoformat(), led.load(), claim_now,
-                                                run_reports=ex._remediation_reports)
+                                                run_reports=ex._remediation_reports,
+                                                authenticate_reconciliation=reconciliation_authenticator(ex))
         except ValueError as error:
             raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
         if (recheck["counts"]["RECHECK"] or
@@ -2131,7 +2137,8 @@ def op_remediation_plan(ex, request, given):
     try:
         plan = improvement.plan_rejected(ex.root, ex.snapshot(True), package, p["selectedIds"],
                                          p["asOf"], ex.ledger(request).load(), ex.now(),
-                                         run_reports=ex._remediation_reports)
+                                         run_reports=ex._remediation_reports,
+                                         authenticate_reconciliation=reconciliation_authenticator(ex))
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     if "findingTargetHashes" in package:
@@ -2153,7 +2160,8 @@ def op_remediation_discover(ex, request, given):
     snap = ex.snapshot(True)
     try:
         plan = improvement.plan_rejected(ex.root, snap, None, None, p["asOf"], ex.ledger(request).load(), ex.now(),
-                                         run_reports=ex._remediation_reports)
+                                         run_reports=ex._remediation_reports,
+                                         authenticate_reconciliation=reconciliation_authenticator(ex))
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     data = improvement.source_recheck.discovery(plan, p.get("sourceIds"))
@@ -3227,6 +3235,10 @@ def check_reconciliation_publication(ex, wt, paths, publication_id, submission_i
         check_reconciliation_records(wt, queue.snapshot(wt), pending, ex.now())
 
 
+def reconciliation_authenticator(ex):
+    return lambda path, record: verified_reconciliation_publication(ex, path, record)
+
+
 def verified_reconciliation_publication(ex, path, record):
     try:
         ident = path.stem
@@ -4285,7 +4297,7 @@ def op_quality_report(ex, request, given):
     report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None,
                            assessment_cache=_assessment_cache(ex),
                            authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att),
-                           authenticate_reconciliation=lambda path, rec: verified_reconciliation_publication(ex, path, rec))
+                           authenticate_reconciliation=reconciliation_authenticator(ex))
     if p.get("temporalCandidatesOnly"):
         from . import temporal_discovery
         candidates = temporal_discovery.discover(report)
@@ -4408,7 +4420,7 @@ def op_retrieval_query(ex, request, given):
         report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex),
                                assessment_cache=_assessment_cache(ex),
                                authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att),
-                               authenticate_reconciliation=lambda path, rec: verified_reconciliation_publication(ex, path, rec))
+                               authenticate_reconciliation=reconciliation_authenticator(ex))
         domain = p.get("domain", "construction")
         if domain not in report["domains"]:
             raise invalid("unknown trusted retrieval domain")
@@ -4448,7 +4460,7 @@ def mapping_inputs(ex, as_of):
     report = quality.build(ex.root, as_of, evidence_cache=_quality_cache(ex),
                            assessment_cache=_assessment_cache(ex),
                            authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att),
-                           authenticate_reconciliation=lambda path, rec: verified_reconciliation_publication(ex, path, rec))
+                           authenticate_reconciliation=reconciliation_authenticator(ex))
     return semantic_mapping.inventory(ex.root, report)
 
 

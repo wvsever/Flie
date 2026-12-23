@@ -1,0 +1,635 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cd963bc1fdd06f187bb5f7e7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-rv6"
+  },
+  "baseCommit": "84f03d59ccb6235d9b52f3d41c6c0dccec2cd2f0",
+  "startedAt": "2026-12-23T15:44:05Z",
+  "completedAt": "2026-12-23T15:50:31Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-32026r1310-nl-original",
+      "sourceSha256": "6121206b7c4f1fd54e85a2e0cd5df52f8ca982db93411327803be3b24257585b"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    },
+    {
+      "sourceId": "regulation-1182-71-time-limits",
+      "sourceSha256": "6abdb3b5ad99c3d6a63eb5f39e1912f1e8c30716590386006ddf4583cfcb4750"
+    }
+  ],
+  "assigned": [
+    "lk-05378dd6-112b-421f-b610-2c3643d9d536",
+    "lk-2cc7ee57-37e8-4b24-acb2-1ad4150bbe0e",
+    "lk-33b8c746-7d77-4b89-8d36-342c4d296f5a",
+    "lk-3b8a761f-40d6-450f-9b07-1eb86e1d4cec",
+    "lk-53b3d735-f2b4-4f20-9ada-92fce9f29a4f",
+    "lk-6416ab77-faa1-443d-9202-da1c660ec046",
+    "lk-67ab6757-5e1c-4baa-84c0-341aa8d8a111",
+    "lk-683dfdbf-dc3f-4d3e-ace4-7f880b0ad4a9",
+    "lk-a62bc821-b31c-46c5-853a-718bdf3e448b",
+    "lk-b8d7a2c2-7f6f-4f29-b5ab-1b9f1f8d4a9d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05378dd6-112b-421f-b610-2c3643d9d536",
+      "inputSha256": "78b0168907e1cc7530633f12a323e727fe8a43ceaa3d8075d8923546ecfcf56d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6e992fbe69df93d9286223",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 96 application dates"
+        },
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 22(11)-(12), a duty to which the scope rule applies"
+        },
+        {
+          "passageId": "p-6408277dac016b3d4a0500f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 3 definitions"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110: the archive holds only the Dutch Official Journal text of the basic act, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ],
+      "notes": "Findings of the initial review and their resolutions were read after my own reading; all CRITICAL/MAJOR findings are resolved in this revision. Article 20(1) read with Articles 3(9), 3(42), 95 and 96. The rule, the OR between the two groups and the separate Article 95(9) test are entailed. Non-triggering scenario: a product with no harmonised technical specification and no ETA-based CE marking.",
+      "attestation": {
+        "propositionSha256": "78b0168907e1cc7530633f12a323e727fe8a43ceaa3d8075d8923546ecfcf56d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-2cc7ee57-37e8-4b24-acb2-1ad4150bbe0e",
+      "inputSha256": "4fd4860bb631aabf6953d6e129cfd7779399ac3c7d427a8cabf78f74e721d2dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/0/text",
+          "explanation": "\"Manufacturer\" is right, but the record does not say that Article 26(1) treats an importer or distributor as a manufacturer, with the duties of Article 22, in five cases (own name or trademark, modification that may affect conformity, different declared use, deviating characteristics, or by choice), and Article 26(2) extends this to an economic operator placing certain used products or a remanufactured product on the market. This matters for a contractor that alters or resells products. The claim itself stays correct for a manufacturer.",
+          "proposedCorrection": "Add a limitation that Article 26 can make another operator subject to this notification duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1512e4a32292b17e4d355bd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 26: importers, distributors and others treated as manufacturer"
+        },
+        {
+          "passageId": "p-68917095a03f269d5fddb656",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 3(50) service provider"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110: the archive holds only the Dutch Official Journal text of the basic act, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ],
+      "notes": "Findings of the initial review and their resolutions were read after my own reading; all CRITICAL/MAJOR findings are resolved in this revision. The findings were made on the predecessor lk-0cfd2bf4-f7b5-48a4-90f2-4c2954ea11c2. Trigger, addressees and the absence of a deadline in the second sentence match the text. Non-triggering scenario: a non-conformity caused wholly by the manufacturer itself.",
+      "attestation": {
+        "propositionSha256": "4fd4860bb631aabf6953d6e129cfd7779399ac3c7d427a8cabf78f74e721d2dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-33b8c746-7d77-4b89-8d36-342c4d296f5a",
+      "inputSha256": "a5fdf3964bd8df38a04cf83fc4579ab16c783246af6d722ce82029650ee376a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/0/text",
+          "explanation": "\"Manufacturer\" is right, but the record does not say that Article 26(1) treats an importer or distributor as a manufacturer, with the duties of Article 22, in five cases (own name or trademark, modification that may affect conformity, different declared use, deviating characteristics, or by choice), and Article 26(2) extends this to an economic operator placing certain used products or a remanufactured product on the market. This matters for a contractor that alters or resells products. The claim itself stays correct for a manufacturer.",
+          "proposedCorrection": "Add a limitation that Article 26 can make another operator subject to this corrective-action duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1512e4a32292b17e4d355bd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 26: importers, distributors and others treated as manufacturer"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110: the archive holds only the Dutch Official Journal text of the basic act, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read.",
+        "Regulation (EU) 2019/1020: not archived, so its definitions of manufacturer, serious risk, withdrawal and recall were not read."
+      ],
+      "notes": "Findings of the initial review and their resolutions were read after my own reading; all CRITICAL/MAJOR findings are resolved in this revision. The findings were made on the predecessor lk-0cfd2bf4-f7b5-48a4-90f2-4c2954ea11c2. Both alternative triggers, both yardsticks and \"immediately\" match the first sentence of Article 22(11). Non-triggering scenario: a product that the manufacturer never placed on the market.",
+      "attestation": {
+        "propositionSha256": "a5fdf3964bd8df38a04cf83fc4579ab16c783246af6d722ce82029650ee376a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-3b8a761f-40d6-450f-9b07-1eb86e1d4cec",
+      "inputSha256": "e5f67a1a089f712b567b80c56f1d31c771aad6f913b3bf9b517c955c9122fc5c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "explanation": "The record gives three working days without saying what a working day is. Regulation (EEG, Euratom) 1182/71 is archived: Article 2(2) counts all days other than public holidays, Sundays and Saturdays, and Article 3(1) excludes the day of the event when a period in days runs from an event. By its Article 1 it applies to acts of the Council and the Commission unless otherwise provided; whether that covers this act of the Parliament and the Council was not verified from archived text. The UNKNOWN starting point remains correct.",
+          "proposedCorrection": "Add a limitation that refers to Articles 2 and 3 of Regulation 1182/71 for the working-day count and states the open question on its application.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/0/text",
+          "explanation": "\"Manufacturer\" is right, but the record does not say that Article 26(1) treats an importer or distributor as a manufacturer, with the duties of Article 22, in five cases (own name or trademark, modification that may affect conformity, different declared use, deviating characteristics, or by choice), and Article 26(2) extends this to an economic operator placing certain used products or a remanufactured product on the market. This matters for a contractor that alters or resells products. The claim itself stays correct for a manufacturer.",
+          "proposedCorrection": "Add a limitation that Article 26 can make another operator subject to this notification duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e8025ecc55928f351bd65f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1512e4a32292b17e4d355bd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 26: importers, distributors and others treated as manufacturer"
+        },
+        {
+          "passageId": "p-9badd6e431967999933d43fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation 1182/71 Article 2: working days"
+        },
+        {
+          "passageId": "p-545846aacd04215405806a05",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation 1182/71 Article 3: calculation of periods"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110: the archive holds only the Dutch Official Journal text of the basic act, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read.",
+        "Regulation (EU) 2019/1020: not archived, so its definitions of manufacturer, serious risk, withdrawal and recall were not read."
+      ],
+      "notes": "Findings of the initial review and their resolutions were read after my own reading; all CRITICAL/MAJOR findings are resolved in this revision. The findings were made on the predecessor lk-5c743219-1b8c-496c-9e45-93fbf0d39a10. The addressees, the three-working-day limit, the content of the notice and the Article 3(59) test match the text. Non-triggering scenario: a non-conformity that does not meet the Article 3(59) risk test.",
+      "attestation": {
+        "propositionSha256": "e5f67a1a089f712b567b80c56f1d31c771aad6f913b3bf9b517c955c9122fc5c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-53b3d735-f2b4-4f20-9ada-92fce9f29a4f",
+      "inputSha256": "94d6598a9fe8e071ab6f600b8e9a4bccab7c32f28c0ec926bafc4e3f7d5bd801",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 13(1) also allows a declaration for a product not covered by a harmonised technical specification, and Article 15(2) speaks of every declaration. Article 95(9) names only acts under Articles 5(8) and 6(1). The sister records state that its effect on a product CE-marked solely on the basis of a European technical assessment is UNKNOWN; this record does not.",
+          "proposedCorrection": "Add the same UNKNOWN sentence about products with only a European technical assessment.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f6ff00a4480a3f58230b268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 96 application dates"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110: the archive holds only the Dutch Official Journal text of the basic act, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ],
+      "notes": "Findings of the initial review and their resolutions were read after my own reading; all CRITICAL/MAJOR findings are resolved in this revision. Most recent version, packaging, mandatory date one year after publication and voluntary earlier use match Article 15(2). The reading that the previous version stays usable during the year is marked as a reading. Non-triggering scenario: no declaration is drawn up under Article 14.",
+      "attestation": {
+        "propositionSha256": "94d6598a9fe8e071ab6f600b8e9a4bccab7c32f28c0ec926bafc4e3f7d5bd801",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6416ab77-faa1-443d-9202-da1c660ec046",
+      "inputSha256": "e2ef8d6c8209812fc3ba0f9f5e0e8fd4c31d4a7ea1272f0edca7400ba350ae28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/0/text",
+          "explanation": "\"Manufacturer\" is right, but the record does not say that Article 26(1) treats an importer or distributor as a manufacturer, with the duties of Article 22, in five cases (own name or trademark, modification that may affect conformity, different declared use, deviating characteristics, or by choice), and Article 26(2) extends this to an economic operator placing certain used products or a remanufactured product on the market. This matters for a contractor that alters or resells products. The claim itself stays correct for a manufacturer.",
+          "proposedCorrection": "Add a limitation that Article 26 can make another operator subject to this withdrawal and recall duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e8025ecc55928f351bd65f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1512e4a32292b17e4d355bd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 26: importers, distributors and others treated as manufacturer"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110: the archive holds only the Dutch Official Journal text of the basic act, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read.",
+        "Regulation (EU) 2019/1020: not archived, so its definitions of manufacturer, serious risk, withdrawal and recall were not read."
+      ],
+      "notes": "Findings of the initial review and their resolutions were read after my own reading; all CRITICAL/MAJOR findings are resolved in this revision. The findings were made on the predecessor lk-5c743219-1b8c-496c-9e45-93fbf0d39a10. Withdrawal AND recall, own expense and the serious-risk trigger match the fourth sentence of Article 22(12); the unread definition is disclosed. Non-triggering scenario: a product that poses a risk that is not serious.",
+      "attestation": {
+        "propositionSha256": "e2ef8d6c8209812fc3ba0f9f5e0e8fd4c31d4a7ea1272f0edca7400ba350ae28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-67ab6757-5e1c-4baa-84c0-341aa8d8a111",
+      "inputSha256": "0941e7cce42dca184df5603b50700e49a75592ad893006f5a45f3b02221c3f0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/0/text",
+          "explanation": "\"Manufacturer\" is right, but the record does not say that Article 26(1) treats an importer or distributor as a manufacturer, with the duties of Article 22, in five cases (own name or trademark, modification that may affect conformity, different declared use, deviating characteristics, or by choice), and Article 26(2) extends this to an economic operator placing certain used products or a remanufactured product on the market. This matters for a contractor that alters or resells products. The claim itself stays correct for a manufacturer.",
+          "proposedCorrection": "Add a limitation that Article 26 can make another operator subject to this duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bbadfcf835818d2d10f8eb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-479f7d3b1359e68a87205541",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1512e4a32292b17e4d355bd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 26: importers, distributors and others treated as manufacturer"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 96 application dates"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110: the archive holds only the Dutch Official Journal text of the basic act, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ],
+      "notes": "Findings of the initial review and their resolutions were read after my own reading; all CRITICAL/MAJOR findings are resolved in this revision. Trigger, declaration under Articles 13 to 15, CE marking under Articles 17 and 18, the Article 14 exemption and the two \"before placing on the market\" dates match the text. The declaration and the marking share one actor and one trigger in one sentence, so no split is needed. Non-triggering scenario: a qualifying custom-made product for which the manufacturer uses Article 14.",
+      "attestation": {
+        "propositionSha256": "0941e7cce42dca184df5603b50700e49a75592ad893006f5a45f3b02221c3f0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-683dfdbf-dc3f-4d3e-ace4-7f880b0ad4a9",
+      "inputSha256": "e291acbf848161641abafce84c6c2a2c424ccd50b2c216eb337b6e40ab710d08",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record says without qualification that a Member State must not prohibit or impede a product that complies with the Regulation, and lists four exceptions, but omits Article 67(1) of the same Regulation. Where a market surveillance authority finds that a product that complies with the Regulation nevertheless poses a risk to health or safety, the environment or other public interests, it requires the economic operator to remove the risk, or to withdraw or recall the product within a reasonable period. The Commission then decides whether the national measure is justified (Article 67(4)). For that situation the record gives the wrong answer, and neither the exceptions nor the limitations mention it.",
+          "missingSource": "Article 67 of Regulation (EU) 2024/3110, archived in eu-construction-products-regulation-2024-3110, passage p-0459cc69c0b242e80f0783ef",
+          "proposedCorrection": "Add an exception for Article 67 with an exact quotation from passage p-0459cc69c0b242e80f0783ef: measures against a compliant product that nevertheless poses a risk, subject to the Commission decision.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation on which products are covered now mentions only implementing acts under Articles 5(8) and 6(1). Under Article 3(42) delegated acts under Articles 7(1), 9(3) and 10(2) are also harmonised technical specifications, and one under Article 10(2) is archived: Delegated Regulation (EU) 2026/1310 on assessment and verification systems for product families and categories, published 28 August 2026 and in force on the twentieth day after publication. Whether it brings products into the harmonised zone by itself is open. UNKNOWN stays the right conclusion, but its stated basis is incomplete.",
+          "proposedCorrection": "Mention Article 3(42) and the archived Delegated Regulation (EU) 2026/1310 and keep the coverage UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a4a80a74904e25d677d44aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d457abf9cd25801e50e3abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c934baebb6e2d7c21bf3c36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0459cc69c0b242e80f0783ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 67: compliant products that nevertheless pose a risk"
+        },
+        {
+          "passageId": "p-6408277dac016b3d4a0500f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 3 definitions"
+        },
+        {
+          "passageId": "p-7b3fc3cae4c82e504ea3d40a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Delegated Regulation 2026/1310 Article 4: entry into force"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110: the archive holds only the Dutch Official Journal text of the basic act, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ],
+      "notes": "Judged on its own first; the initial findings were read afterwards. Those findings (Article 11(5)-(8), title, condition, addressee) are resolved and the new quotations and the Article 96 date are correct. A further exception, Article 67, is still missing."
+    },
+    {
+      "propositionId": "lk-a62bc821-b31c-46c5-853a-718bdf3e448b",
+      "inputSha256": "9004489dda4de9bc8720b48638bb1b675abf6f3e43f692aba648bcf432f8aef6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record expressly covers a declaration based on a European assessment document (Article 13(1), last sentence). Article 95(9) names only acts under Articles 5(8) and 6(1). The sister records state that its effect on a product CE-marked solely on the basis of a European technical assessment is UNKNOWN; this record does not.",
+          "proposedCorrection": "Add the same UNKNOWN sentence about products with only a European technical assessment.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f6ff00a4480a3f58230b268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 96 application dates"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110: the archive holds only the Dutch Official Journal text of the basic act, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ],
+      "notes": "Findings of the initial review and their resolutions were read after my own reading; all CRITICAL/MAJOR findings are resolved in this revision. Annex V model, performance statement and the conditional statement on Article 7 product requirements match Article 15(1). Non-triggering scenario: no product requirements under Article 7 apply, so no statement about them is needed.",
+      "attestation": {
+        "propositionSha256": "9004489dda4de9bc8720b48638bb1b675abf6f3e43f692aba648bcf432f8aef6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b8d7a2c2-7f6f-4f29-b5ab-1b9f1f8d4a9d",
+      "inputSha256": "a0aaf0c7f4dde0611a3991eb95ad3c6262276d28a6d98dfe09c4fad7a4817d3a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7722e71ec22463df2ae39136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 96 application dates"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 14"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110: the archive holds only the Dutch Official Journal text of the basic act, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ],
+      "notes": "Findings of the initial review and their resolutions were read after my own reading; all CRITICAL/MAJOR findings are resolved in this revision. The restriction, its Article 14 exception and the continued application of Article 19(3) match the text; the unnamed actor is disclosed. Non-triggering scenario: a claim about a characteristic that no harmonised technical specification covers.",
+      "attestation": {
+        "propositionSha256": "a0aaf0c7f4dde0611a3991eb95ad3c6262276d28a6d98dfe09c4fad7a4817d3a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 84f03d59ccb6235d9b52f3d41c6c0dccec2cd2f0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 84f03d59ccb6235d9b52f3d41c6c0dccec2cd2f0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.7
+    }
+  ]
+}

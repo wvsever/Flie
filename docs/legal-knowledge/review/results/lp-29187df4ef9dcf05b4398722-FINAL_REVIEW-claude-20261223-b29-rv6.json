@@ -1,0 +1,1112 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-29187df4ef9dcf05b4398722",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-rv6"
+  },
+  "baseCommit": "90fa90b41db8d55a91e36da3f8accff13f53785b",
+  "startedAt": "2026-12-23T15:33:53Z",
+  "completedAt": "2026-12-23T15:37:01Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-265b2972-c840-4904-8b19-20c4f3e15792",
+    "lk-58454ee9-6088-44fb-be9a-3a2ee249375a",
+    "lk-6ad58e63-c959-46b1-b29d-82b11158daa9",
+    "lk-b667c243-da9f-400b-806b-92787bd0c5db",
+    "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000",
+    "lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c",
+    "lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf",
+    "lk-f187c2e6-0c9d-4ad2-91b5-ade8b4e1000d",
+    "lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-265b2972-c840-4904-8b19-20c4f3e15792",
+      "inputSha256": "7d5d0e0a8d65b5c57729c94e3b6d4f1af09c9f4eb0e8bf74b8d8677b0b2a3c0d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record does not mention the products that Article 1(2) excludes from the Directive, or Article 3, which gives way to more specific directives for the hazards they cover. The limitations do not name them as unchecked. The duty itself is stated correctly for products in scope.",
+          "proposedCorrection": "Add a limitation that Article 1(2) (link lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000) and Article 3 must be checked for the product.",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf7e10c38af4cbed54665323",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438178ace560d7657e1cf38e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb5f751fd6e265fcc1b69882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fdce880c5fcfa0a7dfd9682",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ef08b2d1e7b272becc6842d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714b1e2d02c98a6600f7bfe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c916cc9bf09ef413d5277737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f2a2abc637af9fc2439721",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5285050b25db7f94cdeaee0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25ca5e3d0b55080bdae4cabe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2422a94787778f96309dc223",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81ea19ccfca3ef74e62f5196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a803bdc0a3ba67567fef3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-03a902515415f41c171e2c06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived.",
+        "Regulation (EU) 2024/2747 and any activation or implementing act under it: not read; the record keeps this unknown."
+      ],
+      "notes": "Article 5(1)(d), the three routes of Article 12(2) to (4) and the emergency derogation with its three activation conditions match the archived text. Split findings on the parent are resolved for this point. Negative scenario: Annex IV machinery not built to harmonised standards cannot use Annex VIII internal checks alone.",
+      "attestation": {
+        "propositionSha256": "7d5d0e0a8d65b5c57729c94e3b6d4f1af09c9f4eb0e8bf74b8d8677b0b2a3c0d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-58454ee9-6088-44fb-be9a-3a2ee249375a",
+      "inputSha256": "c31cb3dd3852e088dd7082861ab53cc262ed673b5ff881e6a939a046d3ebbfb7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record does not mention the products that Article 1(2) excludes from the Directive, or Article 3, which gives way to more specific directives for the hazards they cover. The limitations do not name them as unchecked. The duty itself is stated correctly for products in scope.",
+          "proposedCorrection": "Add a limitation that Article 1(2) (link lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000) and Article 3 must be checked for the product.",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf7e10c38af4cbed54665323",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438178ace560d7657e1cf38e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb5f751fd6e265fcc1b69882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fdce880c5fcfa0a7dfd9682",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-03a902515415f41c171e2c06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-81ea19ccfca3ef74e62f5196",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-e4a803bdc0a3ba67567fef3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-70d911b07c1b2c4e88260444",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "Article 5(1)(e) matches the archived text, including that the declaration accompanies the machinery. Article 21d(7) derogates from Articles 6 and 16, not from this point. Split findings on the parent are resolved for this point.",
+      "attestation": {
+        "propositionSha256": "c31cb3dd3852e088dd7082861ab53cc262ed673b5ff881e6a939a046d3ebbfb7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6ad58e63-c959-46b1-b29d-82b11158daa9",
+      "inputSha256": "2a618076ce3369a75d059ccc6ead17b8e015810779ac260eeadf2fad18bfb91c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record does not mention the products that Article 1(2) excludes from the Directive, or Article 3, which gives way to more specific directives for the hazards they cover. The limitations do not name them as unchecked. The duty itself is stated correctly for products in scope.",
+          "proposedCorrection": "Add a limitation that Article 1(2) (link lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000) and Article 3 must be checked for the product.",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf7e10c38af4cbed54665323",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438178ace560d7657e1cf38e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb5f751fd6e265fcc1b69882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fdce880c5fcfa0a7dfd9682",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d739209fed3e9c69537530ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc9062a57d4296dfcdbbcbec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375855448035a9765232865d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f2a2abc637af9fc2439721",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5285050b25db7f94cdeaee0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25ca5e3d0b55080bdae4cabe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2422a94787778f96309dc223",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81ea19ccfca3ef74e62f5196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a803bdc0a3ba67567fef3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee33387469d7f72d6af84ebe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-03a902515415f41c171e2c06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived.",
+        "Regulation (EU) 2024/2747 and any activation or implementing act under it: not read; the record keeps this unknown."
+      ],
+      "notes": "Article 5(1)(f), Article 16(2) and the emergency rule of Article 21d(7), including its continuation under Article 21b(3), match the archived text. Split findings on the parent are resolved for this point.",
+      "attestation": {
+        "propositionSha256": "2a618076ce3369a75d059ccc6ead17b8e015810779ac260eeadf2fad18bfb91c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b667c243-da9f-400b-806b-92787bd0c5db",
+      "inputSha256": "41a0a5dadd534bceafc2992d339e7da3d9b4d051e85bd9ff9a11dcfdc6c8d8c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record does not mention the products that Article 1(2) excludes from the Directive, or Article 3, which gives way to more specific directives for the hazards they cover. The limitations do not name them as unchecked. The duty itself is stated correctly for products in scope.",
+          "proposedCorrection": "Add a limitation that Article 1(2) (link lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000) and Article 3 must be checked for the product.",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "Annex VII, part A, point 2 (p-165a0960e5787b5dfc9dbb52) qualifies \"available\": the file need not be in the Community or permanently exist in material form, but the person named in the EC declaration must be able to assemble it and make it available within a time that fits its complexity. The record does not say so, and a reader may expect a finished physical file.",
+          "proposedCorrection": "Add this qualification with its quotation, or point to it in the limitation on Annex VII.",
+          "evidenceIds": ["e2", "e6"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf7e10c38af4cbed54665323",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438178ace560d7657e1cf38e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb5f751fd6e265fcc1b69882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fdce880c5fcfa0a7dfd9682",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d72dc514ad8421b5ebc8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-755e353b8734af93a09a6378",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbc1b5ad6526b973ee4cc019",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-03a902515415f41c171e2c06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-165a0960e5787b5dfc9dbb52",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "Article 5(1)(b) and the Annex VII A purpose sentence match the archived text. Split findings on the parent are resolved for this point.",
+      "attestation": {
+        "propositionSha256": "41a0a5dadd534bceafc2992d339e7da3d9b4d051e85bd9ff9a11dcfdc6c8d8c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000",
+      "inputSha256": "acc4bdddb8f4c6a0f1c8fe7416f41f66e6a766e301fd5e2f829c73c0ff7ea14c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 3 (p-cb5f751fd6e265fcc1b69882) also limits the scope: where other directives cover the Annex I hazards more specifically, this Directive does not, or no longer, apply to the machinery for those hazards. The record names only the Article 1(2) exclusions.",
+          "proposedCorrection": "Add Article 3 as a second limit on the scope, with its quotation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dfc80625046962c41dee26b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fdce880c5fcfa0a7dfd9682",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb5f751fd6e265fcc1b69882",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-03a902515415f41c171e2c06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "The seven categories, the Article 2 meaning of \"machinery\" and the range (a) to (l) of Article 1(2) match the archived text; the earlier findings are resolved.",
+      "attestation": {
+        "propositionSha256": "acc4bdddb8f4c6a0f1c8fe7416f41f66e6a766e301fd5e2f829c73c0ff7ea14c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c",
+      "inputSha256": "f5c6676277935622a11e74465881cbb8b987e677bb921035b6231a3419220528",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record does not mention the products that Article 1(2) excludes from the Directive, or Article 3, which gives way to more specific directives for the hazards they cover. The limitations do not name them as unchecked. The duty itself is stated correctly for products in scope.",
+          "proposedCorrection": "Add a limitation that Article 1(2) (link lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000) and Article 3 must be checked for the product.",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the emergency rules concern the notified-body procedures and the CE marking. Article 21e also creates, in an emergency, a presumption of conformity with the essential requirements through designated standards or common specifications, which touches this duty. It does not remove the duty.",
+          "proposedCorrection": "Add the Article 21e presumption of conformity to the limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf7e10c38af4cbed54665323",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438178ace560d7657e1cf38e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb5f751fd6e265fcc1b69882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fdce880c5fcfa0a7dfd9682",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62d69c2fe0bee7b26a22ae0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-03a902515415f41c171e2c06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-ee33387469d7f72d6af84ebe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "Article 5(1)(a) and General principles 2 and 3 match the archived text. Split findings on the parent are resolved for this point. Negative scenario: partly completed machinery follows Articles 5(2) and 13.",
+      "attestation": {
+        "propositionSha256": "f5c6676277935622a11e74465881cbb8b987e677bb921035b6231a3419220528",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf",
+      "inputSha256": "85e977ceb48e4929ead4734d77f2702ee4b017c2677ca149ad707316099b8579",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record does not mention the products that Article 1(2) excludes from the Directive, or Article 3, which gives way to more specific directives for the hazards they cover. The limitations do not name them as unchecked. The duty itself is stated correctly for products in scope.",
+          "proposedCorrection": "Add a limitation that Article 1(2) (link lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000) and Article 3 must be checked for the product.",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "A comma is missing after \"instructions\", so the title reads as if the instructions preceded the placing on the market.",
+          "proposedCorrection": "Write \"such as the instructions, before placing\"."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf7e10c38af4cbed54665323",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438178ace560d7657e1cf38e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb5f751fd6e265fcc1b69882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fdce880c5fcfa0a7dfd9682",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-03a902515415f41c171e2c06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-2cb9fcd940e7ce337e75082a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-dfff77513e205385d2080f6f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "Article 5(1)(c) matches the archived text, including \"in particular\" and the instructions as an example. Point 1.7.4 is correctly named as the source for content and language. Split findings on the parent are resolved for this point.",
+      "attestation": {
+        "propositionSha256": "85e977ceb48e4929ead4734d77f2702ee4b017c2677ca149ad707316099b8579",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f187c2e6-0c9d-4ad2-91b5-ade8b4e1000d",
+      "inputSha256": "3f1a14a5e5ac82eae31b5346e92839565a2dc0a0e80153bacb82550a73e45eca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The record does not mention the products that Article 1(2) excludes from the Directive, or Article 3, which gives way to more specific directives for the hazards they cover. The limitations do not name them as unchecked. The duty itself is stated correctly for products in scope.",
+          "proposedCorrection": "Add a limitation that Article 1(2) (link lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000) and Article 3 must be checked for the product.",
+          "evidenceIds": ["e6"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a7a32eed2e834f69fb9d999",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fa5409a5c27eec422a932dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fea486ad3a55f0cdc6cd8c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf7e10c38af4cbed54665323",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438178ace560d7657e1cf38e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb5f751fd6e265fcc1b69882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62d69c2fe0bee7b26a22ae0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-03a902515415f41c171e2c06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-0fdce880c5fcfa0a7dfd9682",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "Point 1.2.4.3, both exclusions with their reasons, and General principles 2 and 3 match the archived text; the earlier findings are resolved. Negative scenario: a hand-held grinder is excluded.",
+      "attestation": {
+        "propositionSha256": "3f1a14a5e5ac82eae31b5346e92839565a2dc0a0e80153bacb82550a73e45eca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001",
+      "inputSha256": "ef27df4765ea9527dc0803826fa703e18048e03313cbbb0d089477231fdb462a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03a902515415f41c171e2c06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfc80625046962c41dee26b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "Both conditions and the operative exclusion words match the archived text, and the EXCEPTION_TO target was read at its current digest; the earlier findings are resolved. Negative scenario: an identical component from another supplier is not excluded.",
+      "dependencyDigests": {
+        "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000": "acc4bdddb8f4c6a0f1c8fe7416f41f66e6a766e301fd5e2f829c73c0ff7ea14c"
+      },
+      "attestation": {
+        "propositionSha256": "ef27df4765ea9527dc0803826fa703e18048e03313cbbb0d089477231fdb462a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 90fa90b41db8d55a91e36da3f8accff13f53785b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 90fa90b41db8d55a91e36da3f8accff13f53785b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.5
+    }
+  ],
+  "notes": "Each revision was judged on its own text first; the improvement result and the findings it answered (for the six Article 5(1) records, those on the split parent) were read afterwards, so blind is false."
+}

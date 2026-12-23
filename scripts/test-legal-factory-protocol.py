@@ -253,6 +253,22 @@ class MalformedResults(unittest.TestCase):
         r["items"][0]["passages"][0]["note"] = "n"
         protocol.validate_result(r)
 
+    def test_finding_mapping_accepts_real_finding_ids_and_rejects_others(self):
+        r = result(phase="IMPROVEMENT", disposition="CORRECT", output=D2, session="run-improver",
+                   findings=[finding("SCOPE")])
+        r.update(schemaVersion="1.1.0", protocolVersion="1.1.0", policyVersion="2.1.0",
+                 remediationClaim={"fence": 1, "findingTargetsSha256": D1})
+        r["items"][0].update(digestVersion="2", changeKind="SUBSTANTIVE")
+        mapping = {"observationId": "lf-" + D1, "originResultReference": "docs/r.json", "originResultSha256": D1,
+                   "originFindingId": "f1", "originFindingSha256": D1, "improvementFindingId": "f1"}
+        for ident in ("f1", "f9", "f10", "f123"):
+            r["items"][0]["findingMappings"] = [dict(mapping, originFindingId=ident)]
+            protocol.validate_result(r)
+        for ident in ("f0", "f01", "f", "f1\\", "f1\\d", "x1", "f1 ", 1, None):
+            r["items"][0]["findingMappings"] = [dict(mapping, originFindingId=ident)]
+            with self.assertRaisesRegex(protocol.ProtocolError, "invalid finding mapping"):
+                protocol.validate_result(r)
+
     def test_malformed_input_raises_protocol_error_only(self):  # M4
         def at(*path, value):
             def mutate(r):
