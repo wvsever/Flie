@@ -90,6 +90,34 @@ test('an administrator records a newcomer’s welcome on the ready-to-start chec
   await expect(welcome.getByRole('button', { name: 'Print the statement' }).first()).toBeVisible();
 });
 
+test('an administrator records a welcome on Workers for a newcomer who is not planned', async ({
+  page,
+}) => {
+  const name = `Unplanned ${test.info().project.name} ${String(Date.now())} (synthetic)`;
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/workers');
+  await page.getByLabel('Name', { exact: true }).fill(name);
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  const row = page.getByRole('listitem').filter({ hasText: name });
+  await row.getByRole('button', { name: `Welcome of ${name}` }).click();
+  await expect(row).toContainText('Welcome not recorded.');
+  await row
+    .getByLabel('Experienced colleague who accompanies them')
+    .selectOption({ label: 'Robin Worker (demo)' });
+  await row.getByLabel('The information and instructions were given').check();
+  await expectNoAxeViolations(page);
+  await row.getByRole('button', { name: 'Record the welcome' }).click();
+  await expect(row.getByRole('status')).toHaveText('Saved.');
+  await expect(row).toContainText('organised by Alex Admin (demo), accompanied by Robin Worker');
+  await expect(row.getByRole('button', { name: 'Print the statement' })).toBeVisible();
+  await expectNoAxeViolations(page);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
+});
+
 test('a worker cannot record a welcome or a workstation sheet', async ({ page }) => {
   await signInAs(page, /Robin Worker/);
   const statuses = await page.evaluate(async () => {

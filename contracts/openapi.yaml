@@ -7929,40 +7929,7 @@ paths:
                       accompanied the newcomer and the day. sheet is an agency engagement's workstation sheet, to
                       administrators only (absent for a supervisor and for other engagements). Whether a welcome is
                       missing is worked out in the browser, as advice.
-                    items:
-                      type: object
-                      required: [workerId, engagementId, startsOn, agency, record]
-                      properties:
-                        workerId: { type: string, format: uuid }
-                        engagementId: { type: string, format: uuid }
-                        startsOn: { type: string, format: date }
-                        agency: { type: boolean }
-                        record:
-                          oneOf:
-                            - type: 'null'
-                            - type: object
-                              required:
-                                [
-                                  id,
-                                  welcomedOn,
-                                  accompaniedById,
-                                  accompaniedByName,
-                                  organiserName,
-                                  recordedAt,
-                                  version,
-                                ]
-                              properties:
-                                id: { type: string, format: uuid }
-                                welcomedOn: { type: string, format: date }
-                                accompaniedById: { type: [string, 'null'], format: uuid }
-                                accompaniedByName: { type: string }
-                                organiserName: { type: string }
-                                recordedAt: { type: string, format: date-time }
-                                version: { type: integer }
-                        sheet:
-                          oneOf:
-                            - type: 'null'
-                            - $ref: '#/components/schemas/WorkstationSheet'
+                    items: { $ref: '#/components/schemas/EngagementWelcome' }
                   groundWorks:
                     type: array
                     description: >-
@@ -8056,6 +8023,25 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /engagements/{id}/welcome:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readEngagementWelcome
+      summary: One engagement's welcome and, with an agency, its workstation sheet (BC44, ADR 0065).
+      description: >-
+        Administrators only, for the Workers page: also for a newcomer not planned today or tomorrow. A supervisor gets
+        403 and reads the welcomes of the people planned at their sites on the ready-to-start check. sheet is absent for
+        an engagement that is not with a temporary work agency.
+      responses:
+        '200':
+          description: The engagement with its welcome; record is null when none is recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EngagementWelcome' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /welcome-records:
     post:
       operationId: recordWelcome
@@ -12016,6 +12002,40 @@ components:
       properties:
         welcome: { $ref: '#/components/schemas/WelcomeRecord' }
         replayed: { type: boolean }
+    EngagementWelcome:
+      type: object
+      required: [workerId, engagementId, startsOn, agency, record]
+      properties:
+        workerId: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        startsOn: { type: string, format: date }
+        agency: { type: boolean }
+        record:
+          oneOf:
+            - type: 'null'
+            - type: object
+              required:
+                [
+                  id,
+                  welcomedOn,
+                  accompaniedById,
+                  accompaniedByName,
+                  organiserName,
+                  recordedAt,
+                  version,
+                ]
+              properties:
+                id: { type: string, format: uuid }
+                welcomedOn: { type: string, format: date }
+                accompaniedById: { type: [string, 'null'], format: uuid }
+                accompaniedByName: { type: string }
+                organiserName: { type: string }
+                recordedAt: { type: string, format: date-time }
+                version: { type: integer }
+        sheet:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/WorkstationSheet'
     WorkstationSheet:
       description: >-
         An agency engagement's workstation sheet (BC44, ADR 0065): its number and date, never its content, and whether
