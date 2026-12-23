@@ -472,7 +472,7 @@ export const pagesFr: PageMessages = {
   'workRules.intro':
     'Saisissez une fois les horaires que mentionne votre règlement de travail. Depuis le 1er juin 2026, le règlement de travail peut mentionner un cadre au lieu d’horaires fixes : les jours de la semaine, une plage journalière, les durées journalières minimale et maximale, et les durées hebdomadaires normale et maximale (loi sur les règlements de travail, art. 6, § 1er, 1°). Le planning affiche alors une remarque discrète sur un service en dehors. Facultatif : sans données, aucune remarque n’apparaît.',
   'workRules.fixedHint':
-    'Si votre règlement de travail mentionne des horaires fixes, cochez leurs jours et saisissez leur début et leur fin comme plage. Des horaires fixes qui changent d’un jour à l’autre ne peuvent pas encore être saisis.',
+    'Si votre règlement de travail mentionne des horaires fixes, cochez leurs jours et saisissez leur début et leur fin comme plage.',
   'workRules.todayTitle': 'En vigueur aujourd’hui',
   'workRules.todayNone': 'Aucun horaire saisi. Le planning n’affiche aucune remarque.',
   'workRules.todayCleared':
@@ -503,6 +503,11 @@ export const pagesFr: PageMessages = {
   'workRules.days': 'Jours de la semaine',
   'workRules.windowStart': 'Début au plus tôt',
   'workRules.windowEnd': 'Fin au plus tard',
+  'workRules.otherDays': 'Jours avec d’autres heures',
+  'workRules.otherDaysHint':
+    'Uniquement pour un jour qui diffère des heures ci-dessus, comme un vendredi plus court. Laissez les autres vides.',
+  'workRules.dayStart': '{day} : début',
+  'workRules.dayEnd': '{day} : fin',
   'workRules.minDailyLabel': 'Heures minimales par jour (facultatif)',
   'workRules.maxDailyLabel': 'Heures maximales par jour (facultatif)',
   'workRules.normalWeeklyLabel': 'Heures normales par semaine (facultatif)',

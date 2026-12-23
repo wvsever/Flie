@@ -456,7 +456,7 @@ export const pagesEn = {
   'workRules.intro':
     'Type the hours your work rules state once. Since 1 June 2026 the work rules may state a framework instead of fixed hours: the days of the week, a daily window, minimum and maximum daily hours, and normal and maximum weekly hours (Work Rules Act, art. 6, § 1, 1°). The plan then shows a quiet note on a shift outside them. Optional: with nothing entered, no note appears.',
   'workRules.fixedHint':
-    'If your work rules state fixed hours, tick their days and enter their start and end as the window. Fixed hours that differ from one day to the next cannot be entered yet.',
+    'If your work rules state fixed hours, tick their days and enter their start and end as the window.',
   'workRules.todayTitle': 'In force today',
   'workRules.todayNone': 'No hours entered. The plan shows no notes.',
   'workRules.todayCleared': 'No hours stated since {from}. The plan shows no notes.',
@@ -486,6 +486,11 @@ export const pagesEn = {
   'workRules.days': 'Days of the week',
   'workRules.windowStart': 'Earliest start',
   'workRules.windowEnd': 'Latest end',
+  'workRules.otherDays': 'Days with other hours',
+  'workRules.otherDaysHint':
+    'Only for a day that differs from the hours above, such as a shorter Friday. Leave the others empty.',
+  'workRules.dayStart': '{day}: start',
+  'workRules.dayEnd': '{day}: end',
   'workRules.minDailyLabel': 'Minimum hours a day (optional)',
   'workRules.maxDailyLabel': 'Maximum hours a day (optional)',
   'workRules.normalWeeklyLabel': 'Normal hours a week (optional)',

@@ -74,4 +74,12 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 - **What was planned, not what is allowed.** The card says so, and shows the number of shifts per weekday so that one exceptional Saturday stands out. It suggests no normal week, because the plan does not say which one applies. It names no worker.
 - **The daily minimum.** The Plan page notes a person's day below the minimum the work rules state, as it does above the maximum: planned time from start to end, all shifts of the day together.
 
-Still not built: fixed hours that differ per day.
+Not built then: fixed hours that differ per day, now below.
+
+## Amendment, 23 December 2026: days with other hours
+
+Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). A company setting, as the rest; nothing is blocked and no worker screen changes. Built locally with synthetic data; not legal advice.
+
+- **What.** The form gets **Days with other hours**: a start and an end per ticked day, for a shorter Friday for example. An empty time takes the general one. Migration `0114_work_rules_day_windows.sql` adds `day_windows` to the dated value; the API nests it as `hours.dayWindows` and an absent one means that every day has the same hours.
+- **The plan's notes** use the day's own hours. The daily minimum is never read as more than those hours allow, so a full short Friday gets no note. The daily maximum is unchanged.
+- **More than one window a day is left out.** The plan holds one start and end per shift and no breaks. Two windows could mean a morning and an afternoon with a break, or an early and a late shift, and a shift from 07:00 to 16:00 would be inside one reading and outside the other. It needs a company that uses it before it is built.

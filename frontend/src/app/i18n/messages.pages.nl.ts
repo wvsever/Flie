@@ -463,7 +463,7 @@ export const pagesNl: PageMessages = {
   'workRules.intro':
     'Typ één keer de uren die je arbeidsreglement vermeldt. Sinds 1 juni 2026 mag het arbeidsreglement in plaats van vaste uren een kader vermelden: de dagen van de week, een dagelijks tijdvenster, minimum- en maximumuren per dag, en normale en maximale uren per week (Arbeidsreglementenwet, art. 6, § 1, 1°). De planning toont dan een rustige opmerking bij een shift daarbuiten. Optioneel: zonder gegevens verschijnt geen opmerking.',
   'workRules.fixedHint':
-    'Vermeldt je arbeidsreglement vaste uren, vink dan de dagen aan en vul begin en einde in als tijdvenster. Vaste uren die van dag tot dag verschillen kunnen nog niet ingevuld worden.',
+    'Vermeldt je arbeidsreglement vaste uren, vink dan de dagen aan en vul begin en einde in als tijdvenster.',
   'workRules.todayTitle': 'Vandaag van kracht',
   'workRules.todayNone': 'Geen uren ingevuld. De planning toont geen opmerkingen.',
   'workRules.todayCleared': 'Geen uren vermeld sinds {from}. De planning toont geen opmerkingen.',
@@ -493,6 +493,11 @@ export const pagesNl: PageMessages = {
   'workRules.days': 'Dagen van de week',
   'workRules.windowStart': 'Vroegste begin',
   'workRules.windowEnd': 'Laatste einde',
+  'workRules.otherDays': 'Dagen met andere uren',
+  'workRules.otherDaysHint':
+    'Alleen voor een dag die afwijkt van de uren hierboven, zoals een kortere vrijdag. Laat de andere leeg.',
+  'workRules.dayStart': '{day}: begin',
+  'workRules.dayEnd': '{day}: einde',
   'workRules.minDailyLabel': 'Minimumuren per dag (optioneel)',
   'workRules.maxDailyLabel': 'Maximumuren per dag (optioneel)',
   'workRules.normalWeeklyLabel': 'Normale uren per week (optioneel)',

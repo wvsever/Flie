@@ -69,6 +69,7 @@ describe('WorkRulesHoursPage (BC41)', () => {
     type('work-rules-from', '2026-06-01');
     type('work-rules-start', '06:00');
     type('work-rules-end', '19:00');
+    type('work-rules-end-5', '13:00');
     type('work-rules-max-day', '9');
     type('work-rules-max-week', '45.5');
     root().querySelector<HTMLFormElement>('form')?.dispatchEvent(new Event('submit'));
@@ -82,6 +83,7 @@ describe('WorkRulesHoursPage (BC41)', () => {
         days: [1, 2, 3, 4, 5],
         windowStart: '06:00',
         windowEnd: '19:00',
+        dayWindows: [{ day: 5, windowStart: '06:00', windowEnd: '13:00' }],
         minDailyMinutes: null,
         maxDailyMinutes: 540,
         normalWeeklyMinutes: null,
