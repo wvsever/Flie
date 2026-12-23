@@ -1,0 +1,461 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-81394ef54e17623c0a4a622d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr1299b"
+  },
+  "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+  "startedAt": "2026-12-23T16:50:24Z",
+  "completedAt": "2026-12-23T17:05:07Z",
+  "assigned": [
+    "lk-c4701093-8350-4bd0-9747-95b0c5d05876",
+    "lk-c5ab9bf2-05cc-42a4-83d9-42f603672546",
+    "lk-c8e81afb-a02a-4aed-ba8d-9f7eec77a488",
+    "lk-d7902175-56dc-4aeb-ae55-6ae5d501c1bf",
+    "lk-e45f43dc-080a-4a46-acfc-40f416723c85",
+    "lk-e5847c6e-4c02-4fb3-ad0b-2eeca2d0accd",
+    "lk-f1ac4a9e-1955-4501-b2cd-4af16779f706",
+    "lk-f2b2085d-ecde-4e66-bf19-d4a97bd4a8ee",
+    "lk-f2c8a9e3-7d54-4b16-b093-61e7c2d85f4a",
+    "lk-f39acfe4-2022-43de-8c38-4e8d897dccae"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c4701093-8350-4bd0-9747-95b0c5d05876",
+      "inputSha256": "e6e1ea60753807c736e3043796d3c0615b32aa5cf55c7a86f693a8fee4465bfe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. It is neither quoted nor stated as a condition, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The note that the extraction replaces the accents of 'één' is outdated: the quotation now has the correct spelling.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove the note.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c5ab9bf2-05cc-42a4-83d9-42f603672546",
+      "inputSha256": "54cb80e231e2762b312e436a780aa2dbf698730718a5a7717b6e9acd47d83926",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c8e81afb-a02a-4aed-ba8d-9f7eec77a488",
+      "inputSha256": "1f9bd036f3d5894ea6c77908b7731c24642d68ad32d46dbf926bdec95746dff3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The sentence that existing buildings are outside the basic standards rests on art. 1 (p-cf0feb19), which this record does not quote.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a quotation of art. 1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1f9bd036f3d5894ea6c77908b7731c24642d68ad32d46dbf926bdec95746dff3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d7902175-56dc-4aeb-ae55-6ae5d501c1bf",
+      "inputSha256": "ba2cdfa22ed3683544edb439894f71f478b0dcaaa2436bc79720ffce2b92af8a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The text names no designer or installer as duty-holder; the record does not mark this as an inference.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that no duty-holder is named.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e45f43dc-080a-4a46-acfc-40f416723c85",
+      "inputSha256": "1aabf7fe50aa3cae834e63d9b6451334a528d71e78b285e29021a26148fe4d2b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e5847c6e-4c02-4fb3-ad0b-2eeca2d0accd",
+      "inputSha256": "3276ec5c7ace0972a5b10746ebdd229703f329202c81eadb03915b2524ced503",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "The anti-burglary grille is a permission, not an exception to the opening requirement.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f34daf29b79eeea15044877",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3276ec5c7ace0972a5b10746ebdd229703f329202c81eadb03915b2524ced503",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f1ac4a9e-1955-4501-b2cd-4af16779f706",
+      "inputSha256": "09c566146d55296adbe1c2ca1f7b57560b73b6a7d206926b8a6fe510026043df",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "'Covered heating departments' does not say which ones: point 4.2 limits chapter 4 to point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. Art. 1 (p-cf0feb19) disapplies the basic standards for existing buildings (high and medium-high: application before 26 May 1995; low: before 1 January 1998) and limits extensions to the extended part. The record does not state this limit, and its exception, which only covers equipment installed before 1 July 2022, wrongly suggests that such buildings are covered for later equipment.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the annexes and add the art. 1 scope with quotations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f2b2085d-ecde-4e66-bf19-d4a97bd4a8ee",
+      "inputSha256": "d171eb8ae4444dba1183aba2df8b99d4fd386348cee2f5fd46a704d677c236d2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The text names no designer or installer as duty-holder; the record does not mark this as an inference.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that no duty-holder is named.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f2c8a9e3-7d54-4b16-b093-61e7c2d85f4a",
+      "inputSha256": "9e8eaf95f155e9731850d3ba5adec86dcdf9a7a7adc55153cd6b9ef995a43c84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9e8eaf95f155e9731850d3ba5adec86dcdf9a7a7adc55153cd6b9ef995a43c84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f39acfe4-2022-43de-8c38-4e8d897dccae",
+      "inputSha256": "0d54ee9691f505ed244ad4335619309039da19839d9b663a6762f1f7a94e21cb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. It is neither quoted nor stated as a condition, so the record reads as a rule for every such room, including one in an industrial building under annex 6. Art. 1 (p-cf0feb19) disapplies the basic standards for existing buildings (high and medium-high: application before 26 May 1995; low: before 1 January 1998) and limits extensions to the extended part. The record does not say so either.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the point 4.2 scope and the art. 1 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The text says 'de verwarming van het gebouw en de productie van warm water' (and); the record says 'or' without marking the reading.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote the wording or mark the alternative reading as an interpretation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.7
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf"
+    }
+  ],
+  "notes": "Second independent final review of the revisions published by PR #1299. The reviewer did not see any conclusion of another session on these digests. Limitations inside some records mention findings of reviews of earlier digests; those were visible while reading the records."
+}
