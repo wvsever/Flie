@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-cb7b60760a371d44ed57e2ad800b8fda03b6cbfb3bcae1ac1dbe0849449136b4",
+        "assessmentSha256": "cb7b60760a371d44ed57e2ad800b8fda03b6cbfb3bcae1ac1dbe0849449136b4",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      },
+      {
+        "assessmentId": "qa-db92690689d6d52a03ce195bc5cfb9bd48bace05de1ef24a264c2a33685ab39d",
+        "assessmentSha256": "db92690689d6d52a03ce195bc5cfb9bd48bace05de1ef24a264c2a33685ab39d",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "755911aca9166ea30268d6eb9a3f65f1ead031d5116ef33ad5cc637affc4cce6",
+    "propositionId": "lk-51db0f17-2309-465c-884e-bc68af2c4c67",
+    "results": [
+      {
+        "completedAt": "2026-12-17T21:56:38Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "332cc3f4a91202f7336eb41e4699d80a87a420c5bad6765076fb734425d8b197",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "ff062d4da3d21c8365eb4d2f7284062524fc00c26b3423b1f336b75b71b21634",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-14T19:32:34.196Z",
+        "disposition": "REJECT",
+        "itemSha256": "35d4f4aef1036f2805510e54828de0a096c825204bb309a29290c279eee421ed",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-93dff139f42242841c395621",
+  "fence": 788,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "ACTOR",
+    "SCOPE",
+    "EVIDENCE_AVAILABILITY"
+  ],
+  "scope": "Energiedecreet art. 4.5.1 § 2: prior permission for a direct line or pipe that crosses the boundary of the own site, archived Codex version 1507375 (from 2025-01-01).",
+  "conclusion": "The paragraph supports sixty days for the regulator and fifteen days for the advice. It also contains exclusive refusal grounds, lapse after five years without commissioning and grounds for withdrawal, which the record leaves out. Both reviews saw these omissions and graded them MINOR. They differ in the question answered, not in the reading. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Lists the same omitted refusal and lapse rules and adds only that present force is unproven.",
+    "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the relevance rejection and flags two actors with two periods in one record. The text confirms this."
+  },
+  "evidence": [
+    {
+      "passageId": "p-3438f2c8ae1829df234f740a",
+      "passageSha256": "3151b038d9623f3c9c55f1080df20a2c2929724ac97acd61b8a30072e68672f6",
+      "provision": "Energiedecreet art. 4.5.1 § 2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1507375"
+    }
+  ],
+  "blockers": []
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-2797f5b3ab6172192533b32a3ecada1204a69d6e4acd6e9e55480983087d7e63",
+        "assessmentSha256": "2797f5b3ab6172192533b32a3ecada1204a69d6e4acd6e9e55480983087d7e63",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      },
+      {
+        "assessmentId": "qa-e984277f57a3faa4e5a853555c678b9affd5b7bd81974b2e95aad928d1827c10",
+        "assessmentSha256": "e984277f57a3faa4e5a853555c678b9affd5b7bd81974b2e95aad928d1827c10",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "ec24e2750bc4c4e27301e36213591906e4e23b53ebec2defca4d4af5eb407997",
+    "propositionId": "lk-3f3c1f25-1957-4e27-acfc-185fdd62bf69",
+    "results": [
+      {
+        "completedAt": "2026-12-15T09:43:49.363Z",
+        "disposition": "REJECT",
+        "itemSha256": "29d3799bcda01c49a6a717827fe8e08ee1768254604a9cfc3b75ba157b255883",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c15776556a44cd196f9a111fe03c47a213cbe249f035822a26dfcb4d723af85f",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T20:10:33Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "04fcb6748fed6871398bd8d07cc6073e6e0cc88e5c19fc084a82b8459edc0d6c",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "21e5cd5ca60365d5ea77c9eab7b3860738f4aecaf1f1cf4213c078e00b3b45fe",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-93dff139f42242841c395621",
+  "fence": 788,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "ACTOR",
+    "SCOPE",
+    "EVIDENCE_AVAILABILITY"
+  ],
+  "scope": "Energiedecreet art. 4.1.22/4: control of the data subject over meter data, archived Codex version 1375229 (from 2019-06-21).",
+  "conclusion": "The article keeps control with the data subject, subject to exceptions set by or under law or decree. Both reviews read it as qualified control and not as ownership or as consent being the only basis. They differ on use for this register and on proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the relevance rejection and points to art. 4.1.22/5 for access by authorised parties. That is context the short record does not state, not a contradiction.",
+    "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Finds the same qualified control supported and withholds a pass for the missing amendment chain."
+  },
+  "evidence": [
+    {
+      "passageId": "p-4401169bac2bcbdf9ef1d677",
+      "passageSha256": "dd36e19bfc76ba208fbfc9337b9bff8ae80cc999ed139053904fd141c6b0b487",
+      "provision": "Energiedecreet art. 4.1.22/4",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1375229"
+    }
+  ],
+  "blockers": []
+}

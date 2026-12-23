@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-3350769a469f57c2ea44e238324132b3bfc74c9f23aebe96bc02bf24ffcd687d",
+        "assessmentSha256": "3350769a469f57c2ea44e238324132b3bfc74c9f23aebe96bc02bf24ffcd687d",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-cee7f438a25bf6a889f93c31113a3374f4ee6b13217772fcbf350423e338cf2f",
+        "assessmentSha256": "cee7f438a25bf6a889f93c31113a3374f4ee6b13217772fcbf350423e338cf2f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-8032cd56aa593743f1da3db3-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "ccda6208398b44fb39e44d0e70e1f72af9be7a61bb0015583967d40d6b6fc571",
+    "propositionId": "lk-098cf0bb-c677-4d5c-90ab-c7b5d2ab5a30",
+    "results": [
+      {
+        "completedAt": "2026-12-15T09:43:49.363Z",
+        "disposition": "REJECT",
+        "itemSha256": "f0ff11f5c9530bd5dd4dd050f46df3c444d064d688443ca8597d7a93e459c4a3",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c15776556a44cd196f9a111fe03c47a213cbe249f035822a26dfcb4d723af85f",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T21:49:49Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "cbd9dea711d233a70f73fd3beca1ff126c27b8d801e1a053443fedb87191026d",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-8032cd56aa593743f1da3db3-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "c05fb7edb5e50ae21bfa76965375c6c7d2516d6d31b635270f48edbb587b55b7",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-93dff139f42242841c395621",
+  "fence": 788,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "ACTOR",
+    "SCOPE",
+    "EVIDENCE_AVAILABILITY"
+  ],
+  "scope": "Energiedecreet art. 4.1.34: appeal by an interested person against decisions of the Vlaamse Nutsregulator under title IV, chapter I, section XII, archived Codex version 1507366 (from 2025-01-01).",
+  "conclusion": "The article supports the thirty-day period and its three starting points, the signed petition, inadmissibility and the exceptional power to preserve effects. The appeal concerns regulator decisions under one section, not construction work as such. The results answer different questions: whether the record is of use here, and whether its present force is proven. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the relevance rejection and notes that clerk, regulator and court steps have separate actors. The article shows that this atomicity remark is right; the main content is not contradicted.",
+    "docs/legal-knowledge/review/results/lp-8032cd56aa593743f1da3db3-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Reads the same rule in full and withholds a pass only because the amendment chain was not available. This does not contradict the relevance rejection."
+  },
+  "evidence": [
+    {
+      "passageId": "p-da003c3b939323a00dcfa9a2",
+      "passageSha256": "3c7bfe1dbf6bb2e4f7287a0308fa9d2429c98933024eacd85df61d7d00faf084",
+      "provision": "Energiedecreet art. 4.1.34",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1507366"
+    }
+  ],
+  "blockers": []
+}
