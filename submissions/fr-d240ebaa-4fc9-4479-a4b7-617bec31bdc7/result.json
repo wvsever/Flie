@@ -1,0 +1,1180 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6ddb281659701d654ead5096",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:33:33Z",
+  "completedAt": "2026-12-23T18:53:07Z",
+  "assigned": [
+    "lk-1605dee7-c12a-4e0d-bc1b-b7da7389de2d",
+    "lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b",
+    "lk-47315b62-9bf3-4f48-9df3-9829e368f487",
+    "lk-5f0224b1-74cd-40f7-9e91-be89ad6376f2",
+    "lk-665d775a-17cd-46af-8a23-a553b05a875a",
+    "lk-6730e5c5-2edd-4a33-a6f4-4cde93fe18f7",
+    "lk-76bd7e3a-4248-47d2-8ec3-4581a917598c",
+    "lk-8f0471c2-10cd-4495-aada-9e140a4ccad0",
+    "lk-a4759219-47fb-4299-8358-b44829055791",
+    "lk-c614948d-42b8-4803-b319-b4a13aa78f78"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1605dee7-c12a-4e0d-bc1b-b7da7389de2d",
+      "inputSha256": "e9ca48aedcec5c7fc90403f441622e6113518c6e73b837f2ba2cf6dedc6c727f",
+      "outputSha256": "1f8541383296226e9cb7553a2fabaf5acba0f219105463e5d2c477f46f32d336",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f1] Art. 35, § 1 (version from 1 December 2025, passage p-ca4f905921452ab2c51a4dc9) limits all advice under art. 35, including § 9, to permit applications or appeals concerning permit-requiring urban-development acts (stedenbouwkundige handelingen) or the subdivision of land. The title, action and second condition speak of 'a permit application' and 'an application for an environmental permit' without that limit; the deemed authorisation of art. 12, § 1, third subparagraph, of the 1967 law is likewise limited to environmental permits for urban-development acts or subdivision. In the archived decree no other article gives the water manager this advisory role, so the record overgeneralises its scope to every environmental permit (for example one only for operating a classified installation).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "proposedCorrection": "State in the title, action and conditions that art. 35, § 9 applies only within applications or appeals for an environmental permit for permit-requiring urban-development acts or for subdividing land (art. 35, § 1), cite § 1 as evidence, and restore 'for urban-development acts or for subdividing land' in the second condition's description of art. 12, § 1, third subparagraph.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Art. 35, § 1 (e5, version from 1 December 2025) is quoted: the advice cases of art. 35 concern permit applications or appeals for permit-requiring urban-development acts or the subdivision of land. Title, action and a new first condition state that scope, appeals included, and the art. 12, § 1, third-subparagraph description again names environmental permits for urban-development acts or subdividing land.",
+          "resolutionEvidence": [
+            "e5",
+            "p-ca4f905921452ab2c51a4dc9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f1] Art. 35, § 1 of the Omgevingsvergunningsbesluit (version 1533853 from 1 December 2025, no later or future version archived) limits every advice case of art. 35, including § 9, to permit applications or appeals concerning permit-requiring urban-development acts (stedenbouwkundige handelingen) or the subdivision of land; the classified-installation applications are governed separately by art. 37. The record states the water-manager advice as applying to \"a permit application\" in general and also omits that the advice applies in appeals.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the art. 35, § 1 scope (passage p-ca4f905921452ab2c51a4dc9) as a condition and in the title: the case applies to permit applications or appeals concerning permit-requiring urban-development acts or land subdivision.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 35, § 1 (e5, version from 1 December 2025) is quoted: the advice cases of art. 35 concern permit applications or appeals for permit-requiring urban-development acts or the subdivision of land. Title, action and a new first condition state that scope, appeals included, and the art. 12, § 1, third-subparagraph description again names environmental permits for urban-development acts or subdividing land.",
+          "resolutionEvidence": [
+            "e5",
+            "p-ca4f905921452ab2c51a4dc9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b, lp-6a98f951f92a63f3366e6dcf f1] Art. 35, § 1 limits the advice regime of art. 35 to permit applications or appeals concerning permit-required urban-development acts (stedenbouwkundige handelingen) or subdividing land; the title and action speak of 'a permit application' without that limit and without appeals.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that § 9 applies to applications and appeals concerning permit-required urban-development acts or subdividing land (art. 35, § 1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 35, § 1 (e5, version from 1 December 2025) is quoted: the advice cases of art. 35 concern permit applications or appeals for permit-requiring urban-development acts or the subdivision of land. Title, action and a new first condition state that scope, appeals included, and the art. 12, § 1, third-subparagraph description again names environmental permits for urban-development acts or subdividing land.",
+          "resolutionEvidence": [
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f82b7ec03008fe1cb3602f35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca4f905921452ab2c51a4dc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c51e0c0605746399fec02",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 35, § 1 scope (applications and appeals for urban-development acts or land subdivision) added."
+    },
+    {
+      "propositionId": "lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b",
+      "inputSha256": "7282851deffe0daa3fd27d37822a2ce6a6eb25cf83f8d35e951862b6715ae48a",
+      "outputSha256": "07fd35db964a394f53ca99b41d801971477742c35d17b99ff37a88d939305b89",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f1] In art. 6, 7°, a) the qualifier \"voor zover die niet vergunningsplichtig zijn\" grammatically follows \"horizontale boringen\" but could also be read as qualifying the whole list of excluded borings; the record adopts the narrower reading without saying that the text is open to the other.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a limitation that the permit-free qualifier may be read as attached only to horizontal borings (record reading) or to all excluded borings.",
+          "resolutionNote": "Limitation added: the record reads 'voor zover die niet vergunningsplichtig zijn' as qualifying only horizontal borings, the text can also be read as qualifying the whole list, and the archived text does not settle it.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f2] Both sub-items of discipline 4) (rubric 55.1 vertical borings and borings under the rubric 55.1 exception) exclude the borings of point 3); the action text omits that carve-out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "State that discipline 4) excludes the stability and geotechnical borings of point 3).",
+          "resolutionNote": "The action now states that both items of discipline 4) except the borings of point 3).",
+          "resolutionEvidence": [
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14aee1e494f1d917ca142080",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Discipline 4) carve-out of point 3) stated; open reading of the permit-free qualifier recorded."
+    },
+    {
+      "propositionId": "lk-47315b62-9bf3-4f48-9df3-9829e368f487",
+      "inputSha256": "9e954748c3634384e39f65cb3b864ad6fcf1e43a3442c7be78aebf5ae67febcf",
+      "outputSha256": "4139de120e242c1d7334baddaeeb8cb5c4ae076c8079d12175a0c926cd3628ed",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f1] Art. 54/2, § 1 (version from 3 May 2013, passage p-895d00158733ce28b7a9a7f1) requires that the annex 18, A and B amounts 'worden jaarlijks aangepast' to the health index: amount x the health index of October of the previous year / the base index of October 2010 (113.46, base 2004), rounded to a whole number; § 2 has the indexed amounts published yearly on the competent division's website. The title and quantities present 25, 30 and 100 euro as the fees the holders pay. They are only the base amounts of annex 18, B, and the fee actually due in any year is the indexed amount. The limitation says only that art. 54/1 'allows' indexation, which misstates a mandatory rule and the article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "proposedCorrection": "Describe the 25/30/100/25 euro figures as the annex 18, B base amounts at the October 2010 health index (113.46, base 2004). State that art. 54/2, § 1 indexes them every year and rounds them to a whole euro, and that the indexed amounts are published on the division's website (not archived, so the amounts currently due are UNKNOWN). Cite art. 54/2 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Split: the successor lk-c3a006e8-ae94-428e-9469-85c41e2e846c states the annex 18, B figures as base amounts and the mandatory yearly indexation of art. 54/2, § 1 (formula, October 2010 base index 113.46 with base year 2004, rounding to a whole number) and § 2 (indexed amounts published yearly on the competent division's website at the latest fifteen days before the year; not archived, so the amount due is unknown). The original's limitation that art. 54/1 'allows' indexation is corrected in its LR5 line.",
+          "resolutionEvidence": [
+            "p-895d00158733ce28b7a9a7f1",
+            "p-67247f086065dca14690e3ed"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f2] The record joins the yearly supervision-fee duty (art. 54/1, § 2 with annex 18, B) with a separate legal consequence in another article. Under art. 55, § 2/2 the recognition is suspended by right and then lapses by right when the fee stays unpaid after a formal notice. That rule has its own trigger (non-payment after a notice), its own operator (suspension and lapse by right) and can be amended separately. None of the art. 55 records in the corpus (lk-42f99247, lk-7d67a560, lk-86fe1719, lk-97f53fc1, lk-e42e3712) covers § 2/2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e7"
+          ],
+          "proposedCorrection": "Split. Keep the fee duty, its timing and the art. 54/1, §§ 3, 4 and 6 limits in this record. Put art. 55, § 2/2 (suspension 30 days after the formal notice is sent, until payment; lapse by right 30 days after the suspension started; unchanged in the version from 1 January 2027) in a successor record that DEPENDS_ON this one, and add SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-325bfcf5-c193-43ec-93be-67ae6b3d6ad6 states only art. 55, § 2/2 (suspension by right thirty days after the formal notice is sent, until payment; lapse by right thirty days after the suspension began; same wording in the version from 1 January 2027) and DEPENDS_ON the fee record lk-c3a006e8-ae94-428e-9469-85c41e2e846c; lk-c3a006e8-ae94-428e-9469-85c41e2e846c keeps the fee duty, its due dates and the art. 54/1, §§ 3, 4 and 6 limits.",
+          "resolutionEvidence": [
+            "p-4c0e5a6f5f41863bec3dea4a",
+            "p-40af349db8ce4902ccd16f5e",
+            "p-6a50d54d2fddfcefb4c8a905"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f3] The actor is 'holders of a VLAREL recognition', but the amounts list only technicians, the airco-energy expert and three companies. Other annex 18, B rows are left out, such as the 100 euro noise and vibration expert (lk-5f0224b1 in this package), the soil remediation experts (50/100 euro) and the laboratories. The art. 54/1, § 3 exclusion of training centres and inspection bodies is also not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Either narrow the actor to the listed categories or say that the other annex 18, B rows exist and are not restated, and add the § 3 exclusion.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The successor lk-c3a006e8-ae94-428e-9469-85c41e2e846c narrows the actor to the listed recognitions, says that annex 18, B has further rows (environmental experts, laboratories, soil remediation experts) that are not restated, and adds the art. 54/1, § 3 exclusion of training centres and inspection bodies.",
+          "resolutionEvidence": [
+            "p-1ffdbd49b3cf6a7806733f38",
+            "p-671b168c3917a74eae75905a",
+            "p-bf2368ed913f4ad41ded6ba7"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f1] VLAREL art. 54/2, § 1 (from 3 May 2013, binding) requires the amounts of annex 18, A and B to be adjusted every year to the health index (October of the previous year over the October 2010 base 113.46, rounded to a whole number), with the indexed amounts published under § 2. The title and quantities state the base amounts (25, 30, 100 euro) as what holders pay; only a limitation mentions indexation, so the payable yearly amount is misstated as the base figure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "proposedCorrection": "Describe the annex 18, B figures as base amounts that art. 54/2, § 1 indexes yearly (formula and base index), cite passage p-895d00158733ce28b7a9a7f1, and keep the published indexed amounts as UNKNOWN unless an archived publication is read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Split: the successor lk-c3a006e8-ae94-428e-9469-85c41e2e846c states the annex 18, B figures as base amounts and the mandatory yearly indexation of art. 54/2, § 1 (formula, October 2010 base index 113.46 with base year 2004, rounding to a whole number) and § 2 (indexed amounts published yearly on the competent division's website at the latest fifteen days before the year; not archived, so the amount due is unknown). The original's limitation that art. 54/1 'allows' indexation is corrected in its LR5 line.",
+          "resolutionEvidence": [
+            "p-895d00158733ce28b7a9a7f1",
+            "p-67247f086065dca14690e3ed"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f2] The suspension and lapse by right for non-payment (art. 55, § 2/2) is a separate consequence rule bundled with the fee amounts and due date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e7"
+          ],
+          "proposedCorrection": "Consider moving art. 55, § 2/2 into its own record linked to this one.",
+          "resolutionNote": "Split: lk-325bfcf5-c193-43ec-93be-67ae6b3d6ad6 states only art. 55, § 2/2 (suspension by right thirty days after the formal notice is sent, until payment; lapse by right thirty days after the suspension began; same wording in the version from 1 January 2027) and DEPENDS_ON the fee record lk-c3a006e8-ae94-428e-9469-85c41e2e846c; lk-c3a006e8-ae94-428e-9469-85c41e2e846c keeps the fee duty, its due dates and the art. 54/1, §§ 3, 4 and 6 limits.",
+          "resolutionEvidence": [
+            "p-4c0e5a6f5f41863bec3dea4a",
+            "p-6a50d54d2fddfcefb4c8a905"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-a, lp-6a98f951f92a63f3366e6dcf f1] The annex 18, B amounts are base amounts: VLAREL art. 54/2, § 1 (version from 3 May 2013) provides that they 'worden jaarlijks aangepast' to the health index (October of the previous year over October 2010, 113.46, rounded) and § 2 that the indexed amounts are published yearly. The record states 25, 30 and 100 euro as the yearly fee payable and its limitation says the amounts are merely 'allowed' to be indexed, so the stated quantities are not the amounts due.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "proposedCorrection": "State the amounts as annex 18, B base amounts subject to mandatory yearly indexation under art. 54/2, § 1, with the indexed amount published under § 2 (not archived, unknown); correct the limitation ('allows' to 'requires').",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Split: the successor lk-c3a006e8-ae94-428e-9469-85c41e2e846c states the annex 18, B figures as base amounts and the mandatory yearly indexation of art. 54/2, § 1 (formula, October 2010 base index 113.46 with base year 2004, rounding to a whole number) and § 2 (indexed amounts published yearly on the competent division's website at the latest fifteen days before the year; not archived, so the amount due is unknown). The original's limitation that art. 54/1 'allows' indexation is corrected in its LR5 line.",
+          "resolutionEvidence": [
+            "p-895d00158733ce28b7a9a7f1",
+            "p-67247f086065dca14690e3ed"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a, lp-6a98f951f92a63f3366e6dcf f2] The actor is all holders of a VLAREL recognition, but the quantities list only technician, airco-energy expert and company rows; expert rows (for example the noise and vibration expert, 100 euro) are left out without saying so.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Limit the actor to the listed categories or say that the other annex 18, B rows are not restated.",
+          "resolutionNote": "The successor lk-c3a006e8-ae94-428e-9469-85c41e2e846c narrows the actor to the listed recognitions, says that annex 18, B has further rows (environmental experts, laboratories, soil remediation experts) that are not restated, and adds the art. 54/1, § 3 exclusion of training centres and inspection bodies.",
+          "resolutionEvidence": [
+            "p-671b168c3917a74eae75905a",
+            "p-bf2368ed913f4ad41ded6ba7"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-b, lp-6a98f951f92a63f3366e6dcf f1] Art. 54/2, § 1 (version from 3 May 2013, no later version) provides that the fee amounts of annex 18, A and B 'worden jaarlijks aangepast' to the health index (amount x new index of October of the previous year / base index of October 2010, 113.46), rounded to a whole number, and § 2 has the indexed amounts published yearly on the division's website. The annex amounts (25, 30, 100 euro) are therefore base amounts, not the amounts payable in 2026 or 2027; the title and quantities present them as the fees holders pay, and the limitation wrongly says art. 54/1 merely 'allows' indexation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "proposedCorrection": "Describe the annex 18, B figures as base amounts that art. 54/2, § 1 obliges to be indexed every year (with formula and base index), state that the payable amount is the yearly published indexed amount (not archived, UNKNOWN), cite art. 54/2 with an evidence quote, and correct the limitation from 'allows' to mandatory annual adjustment.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Split: the successor lk-c3a006e8-ae94-428e-9469-85c41e2e846c states the annex 18, B figures as base amounts and the mandatory yearly indexation of art. 54/2, § 1 (formula, October 2010 base index 113.46 with base year 2004, rounding to a whole number) and § 2 (indexed amounts published yearly on the competent division's website at the latest fifteen days before the year; not archived, so the amount due is unknown). The original's limitation that art. 54/1 'allows' indexation is corrected in its LR5 line.",
+          "resolutionEvidence": [
+            "p-895d00158733ce28b7a9a7f1",
+            "p-67247f086065dca14690e3ed"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b, lp-6a98f951f92a63f3366e6dcf f2] The actor is 'holders of a VLAREL recognition', but the record lists only some annex 18, B rows; environmental experts, laboratories and others pay other amounts, and art. 54/1, § 3 exempts training centres and inspection bodies entirely.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Limit the actor to the listed technicians, the airco-energy expert and the listed companies, or note the art. 54/1, § 3 exemptions.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The successor lk-c3a006e8-ae94-428e-9469-85c41e2e846c narrows the actor to the listed recognitions, says that annex 18, B has further rows (environmental experts, laboratories, soil remediation experts) that are not restated, and adds the art. 54/1, § 3 exclusion of training centres and inspection bodies.",
+          "resolutionEvidence": [
+            "p-1ffdbd49b3cf6a7806733f38"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a50d54d2fddfcefb4c8a905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ffdbd49b3cf6a7806733f38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-895d00158733ce28b7a9a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67247f086065dca14690e3ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22dbcad7970e3eeb73072530",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40af349db8ce4902ccd16f5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-671b168c3917a74eae75905a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2368ed913f4ad41ded6ba7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-838bfd55a70c736453870119",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Indexed supervision-fee amounts published on the competent division's website under VLAREL art. 54/2, § 2 (not archived)"
+      ],
+      "notes": "Split into the supervision fee with mandatory indexation and the art. 55, § 2/2 suspension and lapse.",
+      "successorIds": [
+        "lk-c3a006e8-ae94-428e-9469-85c41e2e846c",
+        "lk-325bfcf5-c193-43ec-93be-67ae6b3d6ad6"
+      ]
+    },
+    {
+      "propositionId": "lk-5f0224b1-74cd-40f7-9e91-be89ad6376f2",
+      "inputSha256": "6581f3a2477009e3b1f8708d0a3764f275e373f07e5200b7ba614545a093b279",
+      "outputSha256": "fa081ecbb26af9bc1e8c8374069a65b33c6d2b90b98a48026e2d8a6862e46d27",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f1] The definition record also carries one special recognition condition (art. 11, 1°, natural person) and a transitional recognition by right of bodies recognised under the royal decree of 2 April 1974 (art. 91, § 2). Because of art. 91, § 2, the title's 'the recognition is held by a natural person' is not absolute. This is a justified definitional cluster, but the wording could mislead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e5",
+            "e7"
+          ],
+          "proposedCorrection": "In the title say 'an individually recognised expert must be a natural person (art. 11, 1°); bodies recognised under the royal decree of 2 April 1974 are recognised by right for testing and checking devices only (art. 91, § 2)', or move art. 11, 1° into the art. 11 conditions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The title now says that an individually recognised expert must be a natural person (art. 11, 1°) and that bodies recognised under the royal decree of 2 April 1974 are recognised within the noise subdomain only for testing and checking devices (art. 91, § 2, quoted in full as e11).",
+          "resolutionEvidence": [
+            "e5",
+            "e7",
+            "e11"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a, lp-6a98f951f92a63f3366e6dcf f1] The evidence and timing cite the art. 6 version from 1 January to 10 December 2026, which is no longer in force; the version from 11 December 2026 (and from 1 January 2027) has the same art. 6, 1°, c) wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e8"
+          ],
+          "proposedCorrection": "Cite the art. 6 version from 11 December 2026 as the current wording and keep the earlier version as history.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "e1 to e4 and e8 now cite the art. 6 version from 11 to 31 December 2026 (passage p-2c1c256e6620333a0ccd02fe), in force on 23 December 2026, with identical wording; the timing names the earlier and the 2027 versions.",
+          "resolutionEvidence": [
+            "e1",
+            "e8",
+            "p-2c1c256e6620333a0ccd02fe"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c1c256e6620333a0ccd02fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c6164ef053fcbf5348a2cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-210680f2eccc32b92194e441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4d0be9119fdb71d977fa93",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 6 quotations moved to the version in force; title qualifies the natural-person condition with art. 91, § 2."
+    },
+    {
+      "propositionId": "lk-665d775a-17cd-46af-8a23-a553b05a875a",
+      "inputSha256": "2fd4a442e7e5d9e92b67f65374bc0e4f6ed2f0cc718fec4d3aa5bafcf0b64aba",
+      "outputSha256": "602867a10758eeb93f1e5379555a58ee71c560aba7b089fc22b1a38af799145e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f1] The record joins five usage requirements that have different triggers and can each be amended separately: (7°) work on classified installations only when the permit or acknowledged notification is available, prior DOV notification of every drilling and backfilling start, and compliance with the environmental conditions; (8°) a five-year inventory for the supervisors; (9°) a DOV inventory at least every two months; (12°) the VLAREM II art. 5.53.6.1.2, § 2 flow-meter data; (13°) the art. 5.53.6.6.1 report within two months. The triggers are each start of works, keeping records, a periodic report, placing or dismantling a dewatering pump, and the ten-yearly well inspection.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Split into at least: (a) 7° (permit or acknowledged notification precondition, prior DOV start notification, compliance with environmental conditions); (b) 8° and 9° (inventory and bimonthly DOV reporting); (c) 13° (report on the ten-yearly inspection of permit-requiring groundwater extractions of rubric 53.8 under VLAREM II art. 5.53.6.6.1, fourth subparagraph, within two months). For 12° see f2. Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-a7efa27e-7c78-4477-b590-80aabb1616fc (7°), lk-45f7f24c-4bdf-4846-b338-e05e5fddc21b (8°), lk-8e3b9b81-9844-4d02-99c1-3e04bd50fd71 (9°), lk-9bec2a04-1cf7-4f3c-aa98-f9dbea41a722 (12°) and lk-b3e938dd-5f03-4367-b5a5-b7955d6f06b8 (13°), each with its own trigger, timing and evidence and SPLIT_FROM edges; the original is SPLIT. 13° now quotes VLAREM II art. 5.53.6.6.1 (rubric 53.8, ten-yearly check, report for the operator).",
+          "resolutionEvidence": [
+            "p-845b0f007a8dcbd78183f0e1",
+            "p-da69295135ab934e4098902b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f2] Point 12° refers to VLAREM II art. 5.53.6.1.2, § 2 (version from 8 April 2025, passage p-21a8abe9eb453e638317e326). That paragraph sets the deadlines: by the third working day after a dewatering pump is placed and after it is dismantled. Under its last subparagraph, the first and second subparagraphs do not apply to activities permitted or acknowledged before 1 July 2025 and started by 31 December 2026. The record gives only 'within the set terms' and leaves out this transitional exclusion. The same duty of the same actor is already recorded, with the deadlines and the transition, in lk-8a43afdf-d5d4-459a-b13d-1fb56916d123. Restating it here without the exclusion creates a conflicting partial duplicate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4"
+          ],
+          "proposedCorrection": "Do not restate the 12° duty in a successor record. Keep lk-8a43afdf-d5d4-459a-b13d-1fb56916d123 for the substantive duty and record VLAREL art. 53/6, 12° only as a usage requirement that DEPENDS_ON it. If it is kept, state the third-working-day deadlines and the transitional exclusion for activities permitted or acknowledged before 1 July 2025 and started by 31 December 2026.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The 12° successor lk-9bec2a04-1cf7-4f3c-aa98-f9dbea41a722 now quotes VLAREM II art. 5.53.6.1.2, § 2 (version from 8 April 2025): third working day after placement and after dismantling, and the last subparagraph excluding activities permitted or acknowledged before 1 July 2025 and started by 31 December 2026; it DEPENDS_ON lk-8a43afdf-d5d4-459a-b13d-1fb56916d123 for the substantive duty and says the texts do not settle whether 12° then requires anything.",
+          "resolutionEvidence": [
+            "p-21a8abe9eb453e638317e326",
+            "p-845b0f007a8dcbd78183f0e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f3] Point 7° ends with 'en houdt zich aan de geldende milieuvoorwaarden'. The title and action leave out this part of the quoted text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the duty to comply with the applicable environmental conditions to the 7° successor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The 7° successor lk-a7efa27e-7c78-4477-b590-80aabb1616fc states the duty to comply with the applicable environmental conditions ('en houdt zich aan de geldende milieuvoorwaarden').",
+          "resolutionEvidence": [
+            "p-845b0f007a8dcbd78183f0e1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f1] The record bundles at least six independent duties of art. 53/6 with different triggers and deadlines: working on classified installations only with a permit or acknowledged notification (7°), advance start notification through DOV (7°), keeping a five-year inventory (8°), bimonthly DOV reporting (9°), dewatering flow-meter data within the VLAREM II terms (12°) and the art. 5.53.6.6.1 report within two months (13°); each needs its own condition, timing and evidence set, which one obligation record cannot express unambiguously.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Split into separate records at least for 7° (permit precondition and start notification), 8° (inventory), 9° (bimonthly inventory), 12° and 13°, keeping the shared actor and version notes.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-a7efa27e-7c78-4477-b590-80aabb1616fc (7°), lk-45f7f24c-4bdf-4846-b338-e05e5fddc21b (8°), lk-8e3b9b81-9844-4d02-99c1-3e04bd50fd71 (9°), lk-9bec2a04-1cf7-4f3c-aa98-f9dbea41a722 (12°) and lk-b3e938dd-5f03-4367-b5a5-b7955d6f06b8 (13°), each with its own trigger, timing and evidence and SPLIT_FROM edges; the original is SPLIT.",
+          "resolutionEvidence": [
+            "p-845b0f007a8dcbd78183f0e1"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f2] Point 7° also requires the company to comply with the applicable environmental conditions (\"houdt zich aan de geldende milieuvoorwaarden\"); the record omits that part.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the compliance duty of 7° to the successor record for 7°.",
+          "resolutionNote": "The 7° successor lk-a7efa27e-7c78-4477-b590-80aabb1616fc states the duty to comply with the applicable environmental conditions ('en houdt zich aan de geldende milieuvoorwaarden').",
+          "resolutionEvidence": [
+            "p-845b0f007a8dcbd78183f0e1"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a, lp-6a98f951f92a63f3366e6dcf f1] Five separate reporting and record-keeping duties (points 7°, 8°, 9°, 12°, 13°) are combined; acceptable as one cluster of DOV duties of the same actor, but point 7° also requires compliance with the applicable environmental conditions, which is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Mention or expressly exclude the last clause of point 7° ('houdt zich aan de geldende milieuvoorwaarden').",
+          "resolutionNote": "The 7° successor lk-a7efa27e-7c78-4477-b590-80aabb1616fc states the duty to comply with the applicable environmental conditions ('en houdt zich aan de geldende milieuvoorwaarden'). The record is also split.",
+          "resolutionEvidence": [
+            "p-845b0f007a8dcbd78183f0e1"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b, lp-6a98f951f92a63f3366e6dcf f1] Point 7° also ends with 'en houdt zich aan de geldende milieuvoorwaarden'; the quoted evidence includes it but the action and title omit the duty to comply with the applicable environmental conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add 'and complies with the applicable environmental conditions' to the 7° part of the action.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The 7° successor lk-a7efa27e-7c78-4477-b590-80aabb1616fc states the duty to comply with the applicable environmental conditions ('en houdt zich aan de geldende milieuvoorwaarden').",
+          "resolutionEvidence": [
+            "p-845b0f007a8dcbd78183f0e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-845b0f007a8dcbd78183f0e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-092a2bc275e1c228fb9e8f81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21a8abe9eb453e638317e326",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052c41a519fa0dac1bcb47a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da69295135ab934e4098902b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8a43afdf-d5d4-459a-b13d-1fb56916d123": "a2477c5551341885ac3fdc8d66442097cc8dc9c7c4cf64fb9707bfb0a52962d5"
+      },
+      "unreadSources": [],
+      "notes": "Split into one record per point 7°, 8°, 9°, 12° and 13° of art. 53/6.",
+      "successorIds": [
+        "lk-a7efa27e-7c78-4477-b590-80aabb1616fc",
+        "lk-45f7f24c-4bdf-4846-b338-e05e5fddc21b",
+        "lk-8e3b9b81-9844-4d02-99c1-3e04bd50fd71",
+        "lk-9bec2a04-1cf7-4f3c-aa98-f9dbea41a722",
+        "lk-b3e938dd-5f03-4367-b5a5-b7955d6f06b8"
+      ]
+    },
+    {
+      "propositionId": "lk-6730e5c5-2edd-4a33-a6f4-4cde93fe18f7",
+      "inputSha256": "448632f259efe3448a332b05858b839483e14355a10074b7dbf9c579ab75e34c",
+      "outputSha256": "9f9f0072432e7291057afc818e022a1bcde27bfb14f13f892a5c0a2006ea38e7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f1] Art. 1, second subparagraph, of the same cited passage (p-744580074a94b9e2d2a27771) excludes rail vehicles that use the public road: 'Spoorvoertuigen die van de openbare weg gebruik maken, vallen niet onder de toepassing van dit besluit.' The record's subject is the scope article, yet its title, actor and condition state the scope without this express exclusion. This matters for rail-bound vehicles in tram or track works on the public road.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e8"
+          ],
+          "proposedCorrection": "Quote art. 1, second subparagraph, and add the exclusion of rail vehicles using the public road to the title, the actor and the scope condition.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Added art. 1, second subparagraph (e10), excluding rail vehicles that use the public road, to the title, actor and a new exception.",
+          "resolutionEvidence": [
+            "e10",
+            "p-744580074a94b9e2d2a27771"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f2] The statements that the 1975 Road Code is repealed at the same time by the federal government and the regions, and that the decree 'moet worden gelezen in samenhang met' the royal decree of 3 June 2024, come from the preamble's 'Motivering' and 'Juridisch kader', not from an operative article. The operative links are art. 61 (repeal) and art. 2, second subparagraph (definitions).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ],
+          "proposedCorrection": "Label e6 and e7 as preamble statements of motivation. Base the link to the federal Code on art. 2, second subparagraph, and say that the federal and other regional repeals are not shown by this source.",
+          "rootCause": "OTHER",
+          "resolutionNote": "e6 and e7 are now labelled as preamble (Motivering) statements in a context-only condition and the title; the operative links are art. 61 (e5) and art. 2, second subparagraph (e9); the federal and other regional repeals are stated as not shown by this source.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f3] The 1 June 2027 date rests on Justel's footnote. The amending decree of 26 June 2026 is archived as flemish-traffic-regulation-start-date-decree-2026-06-26 (art. 1: '1 september 2026' replaced by '1 juni 2027'; in force 20 July 2026) and confirms it, but the record does not cite it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Add the amending decree as primary evidence for the start date.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The 1 June 2027 date now also rests on art. 1 of the archived amending decree of 26 June 2026 (e11, e12; in force 20 July 2026).",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "p-e76976572aeebbd8240d5fb6"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f1] Art. 1, second paragraph of the decree excludes rail vehicles using the public road (\"Spoorvoertuigen die van de openbare weg gebruik maken, vallen niet onder de toepassing van dit besluit\"); the record states the scope of art. 1 but omits this exclusion, which matters for road-rail machines used in track works.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e8"
+          ],
+          "proposedCorrection": "Add the art. 1, second paragraph exclusion as an exception and quote it from passage p-744580074a94b9e2d2a27771.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added art. 1, second subparagraph (e10), excluding rail vehicles that use the public road, to the title, actor and a new exception.",
+          "resolutionEvidence": [
+            "e10",
+            "p-744580074a94b9e2d2a27771"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f2] That the 1975 Road Code is repealed \"at the same time by the federal government and the regions\" and that the decree \"must be read together with\" the federal royal decree comes from the Motivering recitals (e6, e7), which are not normative; the title states the first as fact. The binding link is art. 2, last paragraph (definitions) and art. 61 (repeal by this decree).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ],
+          "proposedCorrection": "Mark the simultaneous federal/regional repeal as a statement of the recitals, not as a rule of this decree.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "e6 and e7 are now labelled as preamble (Motivering) statements in a context-only condition and the title; the operative links are art. 61 (e5) and art. 2, second subparagraph (e9); the federal and other regional repeals are stated as not shown by this source.",
+          "resolutionEvidence": [
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f3] Scope, definitions reference, repeal of the 1975 Road Code and commencement are combined in one deadline record.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3",
+            "e5",
+            "e8",
+            "e9"
+          ],
+          "proposedCorrection": "Consider keeping the commencement (art. 62) as the deadline record and moving scope and repeal into their own records.",
+          "resolutionNote": "Not split: scope (art. 1), definitions reference (art. 2) and repeal (art. 61) are kept with the commencement (art. 62) because they state what enters into force on 1 June 2027; the LR5 line records this choice. A later package may split them.",
+          "resolutionEvidence": [
+            "e3",
+            "e5",
+            "e8"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a, lp-6a98f951f92a63f3366e6dcf f1] That the 1975 Road Code is repealed 'at the same time' by the federal government and the regions and that the decree is read together with the royal decree of 3 June 2024 comes from the preamble (Motivering), not from an operative article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ],
+          "proposedCorrection": "Label e6 and e7 as preamble statements; only art. 61 (repeal for Flanders) and art. 2 (definitions) are operative.",
+          "resolutionNote": "e6 and e7 are now labelled as preamble (Motivering) statements in a context-only condition and the title; the operative links are art. 61 (e5) and art. 2, second subparagraph (e9); the federal and other regional repeals are stated as not shown by this source.",
+          "resolutionEvidence": [
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence/5",
+          "explanation": "[Opus claude-w25-rev-b, lp-6a98f951f92a63f3366e6dcf f1] e6 and e7 (simultaneous repeal by the federal government and the regions; read together with the RD of 3 June 2024) come from the preamble's 'Motivering', not from an operative article; the title states the simultaneous repeal as fact. Only art. 61 (repeal for the Flemish Region) is operative here; the other governments' repeal is in their own instruments.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ],
+          "proposedCorrection": "Mark e6/e7 as preamble recitals and state that other governments' repeal of the 1975 decree is not established by this source.",
+          "rootCause": "OTHER",
+          "resolutionNote": "e6 and e7 are now labelled as preamble (Motivering) statements in a context-only condition and the title; the operative links are art. 61 (e5) and art. 2, second subparagraph (e9); the federal and other regional repeals are stated as not shown by this source.",
+          "resolutionEvidence": [
+            "e6",
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-744580074a94b9e2d2a27771",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5f39022c3539bebdd0f242a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b8549961f39363b14fa27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e76976572aeebbd8240d5fb6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Rail-vehicle exclusion added; preamble statements labelled; amending decree cited."
+    },
+    {
+      "propositionId": "lk-76bd7e3a-4248-47d2-8ec3-4581a917598c",
+      "inputSha256": "c8edc778ed46adfcdd5063a456add34261b69c1682d479b75fa5aafbd429f426",
+      "outputSha256": "b60fa799e1d319ba9a7b79e6ffc4538b725ad3bedaa9e3bd1a575eb2390fe5f7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f1] Art. 12, § 1, fourth subparagraph: the deemed authorisation through a favourable advice 'doet geen afbreuk aan artikel 9, § 2, noch aan het precaire recht van gebruik op het domein van de waterbeheerder'. The record does not mention this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3"
+          ],
+          "proposedCorrection": "Add that the deemed authorisation leaves art. 9, § 2 and the precarious right of use of the water manager's domain unaffected.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added the art. 12, § 1, fourth subparagraph reservation (e13): the deemed authorisation leaves art. 9, § 2 and the precarious right of use of the water manager's domain unaffected.",
+          "resolutionEvidence": [
+            "e13"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f1] The art. 19 appeal right and its sixty-day term (open also to the province, municipality, polder or watering and the public concerned) is a separate procedural rule bundled with the art. 12 authorisation duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e7",
+            "e8",
+            "e11"
+          ],
+          "proposedCorrection": "Consider a separate record for the art. 19 appeal and link it.",
+          "resolutionNote": "Not split: the art. 19 appeal stays in this record as the remedy against the authorisation decision; the timing now names all appellants (e14). A separate record can follow in a later package.",
+          "resolutionEvidence": [
+            "e7",
+            "e14"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b, lp-6a98f951f92a63f3366e6dcf f1] Art. 12, § 1, fourth subparagraph says the integrated-advice rule of the third subparagraph is without prejudice to art. 9, § 2 and to the precarious right of use on the water manager's domain; the record does not mention this reservation.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the fourth-subparagraph reservation to the exception or a limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the art. 12, § 1, fourth subparagraph reservation (e13): the deemed authorisation leaves art. 9, § 2 and the precarious right of use of the water manager's domain unaffected.",
+          "resolutionEvidence": [
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de5c51e0c0605746399fec02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b5b94350d786823fee390cb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Law of 28 December 1967 on unnavigable watercourses, art. 9, § 2 (archived, not read)"
+      ],
+      "notes": "Art. 12, § 1, fourth subparagraph reservation and the other art. 19 appellants added."
+    },
+    {
+      "propositionId": "lk-8f0471c2-10cd-4495-aada-9e140a4ccad0",
+      "inputSha256": "159bf2b69a7d2cfe6cbe87469e07ea7f157af8f0f3d96b141d73a6c48d15de25",
+      "outputSha256": "f5457335e0fcdaf1d8376f146ec332bb7ea5d6489ebbef95cc4ddde515af917a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f1] The actor names 'a recognised drilling company and its client'. Only the drilling company bears the duty; the client is the recipient of the information.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Make the actor the recognised drilling company (art. 6, 7°, a)) alone and name the client as the recipient.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The actor is now the recognised drilling company alone; the client is named as the recipient ('informeert de klant').",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-845b0f007a8dcbd78183f0e1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Actor narrowed to the drilling company."
+    },
+    {
+      "propositionId": "lk-a4759219-47fb-4299-8358-b44829055791",
+      "inputSha256": "8467249a19caf738dcbaa4fff5304eded0af92c9dc19fa9e26b403906335981d",
+      "outputSha256": "59cd2eee2fe757df92bf86b619aa17e8540eee607c0d6c4fc95b6bb2d6f834ed",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f1] The limitation says the royal decree of 3 June 2024 'is not archived with this source and was not read'. It is archived as public-road-code-royal-decree-2024. Its art. 7, § 3 (passage p-ada8952f5234015ac3ef38e4) prohibits hindering or endangering traffic by throwing, placing, leaving or dropping objects, litter or substances on the public road, and the existing record lk-7b7d082d-fbab-44af-8479-800fb6efc718 covers it. The Flemish art. 7 prohibits the act itself without the hindrance condition. The rules overlap but are not duplicates, and they are not linked. The art. 1 exclusion of rail vehicles also applies.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a relationship note to lk-7b7d082d (federal art. 7, § 3) explaining the overlap and the difference, read the federal definitions of art. 2 that the Flemish art. 2 adopts, and mention the art. 1 exclusion of rail vehicles.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The limitation now says the royal decree of 3 June 2024 is archived (public-road-code-royal-decree-2024) and that its art. 2 definitions were not read; the art. 1 rail-vehicle exclusion is an exception (e2). The overlap with federal art. 7, § 3 (passage p-ada8952f5234015ac3ef38e4, record lk-7b7d082d-fbab-44af-8479-800fb6efc718; hindrance condition) is described in this record; lk-7b7d082d is outside this package and was not edited, so no note was added there.",
+          "resolutionEvidence": [
+            "e2",
+            "p-ada8952f5234015ac3ef38e4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f1] The limitation says the federal royal decree of 3 June 2024 is not archived; it is archived as public-road-code-royal-decree-2024. The record also does not note the rail-vehicle exclusion of art. 1, second paragraph.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Correct the limitation to say the archived federal Code was not read for the definition of the public road, and mention the art. 1 rail-vehicle exclusion.",
+          "resolutionNote": "Limitation corrected (the federal Code is archived; its definitions were not read for this record) and the art. 1 rail-vehicle exclusion added as an exception.",
+          "resolutionEvidence": [
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc8093fe6b05dd74f405721c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-744580074a94b9e2d2a27771",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ada8952f5234015ac3ef38e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 3 June 2024 on the Code of the public road, art. 2 definitions (archived as public-road-code-royal-decree-2024, not read)"
+      ],
+      "notes": "Limitation on the federal Code corrected; rail-vehicle exclusion added; overlap with the federal art. 7, § 3 described."
+    },
+    {
+      "propositionId": "lk-c614948d-42b8-4803-b319-b4a13aa78f78",
+      "inputSha256": "f8b4a72254c1c23c2efd742c16004385627bc1ecab5cb7b5cec551d498f1fbc8",
+      "outputSha256": "7ba0cc5313aaba031b046707a60f701a0035f4a4ac5f641eaa96800be8a4d0a1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f1] The record joins the usage requirements of the airco-energy expert (art. 39/1, 1° to 6°) with art. 58/1, § 2, a power of a different actor: the competent division may at any time have the inspections or reports checked by a designated inspection body, and a random selection of reports is checked every year. Within art. 39/1, the points also have distinct triggers that can be amended separately: on request (1°), at each inspection (2°-3°), record keeping for at least three years (4°), a yearly overview (5°) and a five-yearly refresher (6°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e7",
+            "e10"
+          ],
+          "proposedCorrection": "Split art. 58/1, § 2 (supervisory sampling by the competent division, both inspections and reports) into its own record. Split the report duty of 39/1, 3° (content to the building operator) and the record-keeping of 4° and 5° from the conduct duties of 1° and 2°. Keep the SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-20c462d7-0f4b-4a55-8d2d-4d39dd15d0e4 (art. 39/1, 1° and 2°), lk-a1ef41bf-0f96-489a-ba68-5867006e620f (3°, report to the building operator for systems above 70 kW), lk-5c93f4ac-a5dc-459c-ba60-3c7f147668f4 (4° and 5°, record keeping) and lk-f574fa51-cbd1-40d1-b654-136d5223491c (art. 58/1, § 2, a power of the competent division), with SPLIT_FROM edges; the original is SPLIT.",
+          "resolutionEvidence": [
+            "p-75218895d2230b033e383519",
+            "p-91228dfe74eae1f76ecdf5db"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f2] The five-yearly refresher and exam of art. 39/1, 6° is already stated in lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f, together with the last subparagraph of art. 39/1. Restating it here without a link duplicates part of that record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e6"
+          ],
+          "proposedCorrection": "In the successor, drop 6° or link it to lk-00f1ceb3 instead of restating it.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Point 6° (five-yearly refresher and its exam) and the last subparagraph of art. 39/1 are not restated in a successor: lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f states both, and the 1°-2° successor and the original's LR5 line name that record.",
+          "resolutionEvidence": [
+            "p-75218895d2230b033e383519"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a, lp-76ebe38e3b498343bdcee9c0 f3] The title says only that 'inspection reports may be sampled'. Art. 58/1, § 2 also lets the division have the inspections themselves (art. 39/1, 2°) checked at any time.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e10"
+          ],
+          "proposedCorrection": "Say that both the inspections and the reports can be checked.",
+          "rootCause": "OTHER",
+          "resolutionNote": "lk-f574fa51-cbd1-40d1-b654-136d5223491c states that the competent division may have both the inspections (39/1, 2°) and the reports (39/1, 3°) checked.",
+          "resolutionEvidence": [
+            "p-91228dfe74eae1f76ecdf5db"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f1] The record combines six separate usage duties of art. 39/1 (showing equipment, correct inspection, report to the building operator, three-year retention, yearly overview list, five-yearly refresher) with a power of a different actor, the competent division, to have inspections and reports checked by a designated inspection body with mandatory random sampling (art. 58/1, § 2); a single obligation record with one actor cannot express these rules unambiguously.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e10"
+          ],
+          "proposedCorrection": "Split at least the art. 58/1, § 2 control power into its own record and separate the reporting/retention duties from the refresher duty (the latter is already covered with its last-paragraph condition in lk-00f1ceb3).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-20c462d7-0f4b-4a55-8d2d-4d39dd15d0e4 (art. 39/1, 1° and 2°), lk-a1ef41bf-0f96-489a-ba68-5867006e620f (3°, report to the building operator for systems above 70 kW), lk-5c93f4ac-a5dc-459c-ba60-3c7f147668f4 (4° and 5°, record keeping) and lk-f574fa51-cbd1-40d1-b654-136d5223491c (art. 58/1, § 2, a power of the competent division), with SPLIT_FROM edges; the original is SPLIT. Point 6° (five-yearly refresher and its exam) and the last subparagraph of art. 39/1 are not restated in a successor: lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f states both, and the 1°-2° successor and the original's LR5 line name that record.",
+          "resolutionEvidence": [
+            "p-75218895d2230b033e383519",
+            "p-91228dfe74eae1f76ecdf5db"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b, lp-76ebe38e3b498343bdcee9c0 f2] The last paragraph of art. 39/1 (refresher and exam required before the recognition by right may be used when the competence certificate is older than five years after its issue date) is not mentioned, although the record restates the five-yearly refresher; the report duty of 3° concerns systems above 70 kW.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2",
+            "e6"
+          ],
+          "proposedCorrection": "Cross-reference lk-00f1ceb3 for the refresher and state the 70 kW threshold in the report duty.",
+          "resolutionNote": "Point 6° (five-yearly refresher and its exam) and the last subparagraph of art. 39/1 are not restated in a successor: lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f states both, and the 1°-2° successor and the original's LR5 line name that record. The report successor lk-a1ef41bf-0f96-489a-ba68-5867006e620f states the 70 kW threshold.",
+          "resolutionEvidence": [
+            "p-75218895d2230b033e383519"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a, lp-6a98f951f92a63f3366e6dcf f1] The action omits that the inspection data must be kept so that the course of the inspection can be checked (4°) and that the expert must pass the refresher exam (6°); the last paragraph of art. 39/1 (refresher before using the by-right recognition when the competence certificate is older than five years) is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4",
+            "e6"
+          ],
+          "proposedCorrection": "Add the record-keeping manner and the exam to the action, and note the last paragraph of art. 39/1 or refer to the record that states it.",
+          "resolutionNote": "lk-5c93f4ac-a5dc-459c-ba60-3c7f147668f4 states that all inspection data are kept so that the course of the inspection can be checked (4°). Point 6° (five-yearly refresher and its exam) and the last subparagraph of art. 39/1 are not restated in a successor: lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f states both, and the 1°-2° successor and the original's LR5 line name that record. lk-00f1ceb3 states that point 6° requires following the refresher and passing its exam.",
+          "resolutionEvidence": [
+            "p-75218895d2230b033e383519"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b, lp-6a98f951f92a63f3366e6dcf f1] Art. 39/1, 6° requires both following the five-yearly refresher and passing its exam at a centre recognised under art. 6, 4°, f); the action and title mention only following the refresher.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e6"
+          ],
+          "proposedCorrection": "Say 'follows the five-yearly refresher and passes its exam'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Point 6° (five-yearly refresher and its exam) and the last subparagraph of art. 39/1 are not restated in a successor: lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f states both, and the 1°-2° successor and the original's LR5 line name that record. lk-00f1ceb3 states that point 6° requires following the refresher and passing its exam.",
+          "resolutionEvidence": [
+            "p-75218895d2230b033e383519"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75218895d2230b033e383519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3caf20b1616d3c6ce8fc069b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91228dfe74eae1f76ecdf5db",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into art. 39/1, 1°-2°, 3°, 4°-5° and art. 58/1, § 2; point 6° left to lk-00f1ceb3.",
+      "successorIds": [
+        "lk-20c462d7-0f4b-4a55-8d2d-4d39dd15d0e4",
+        "lk-a1ef41bf-0f96-489a-ba68-5867006e620f",
+        "lk-5c93f4ac-a5dc-459c-ba60-3c7f147668f4",
+        "lk-f574fa51-cbd1-40d1-b654-136d5223491c"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8788 propositions (worktree at main cd757a12c779 with the corrections and 11 new successors)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8788 records, 2796 edges, 0 errors, 0 dependency cycles, 27 warnings (including DEPENDENCY_ON_INACTIVE from lk-3e88c220 and lk-97f53fc1 to split originals)"
+    },
+    {
+      "command": "validate.proposition fr-86a0ff91-61c8-43a6-94c1-e2a47ca798c7 and validate.history fr-ae60ac58-c0a1-4a6c-9f36-b6468e54bf41",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 21 records at main 68a7125be3ec, expectedDigests not stale; history requires an IMPROVEMENT chain from the 10 starting digests; 11 new successor records"
+    }
+  ],
+  "effort": {
+    "toolCalls": 95
+  }
+}
