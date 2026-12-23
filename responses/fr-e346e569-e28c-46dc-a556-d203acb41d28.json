@@ -1,0 +1,1687 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T17:34:30Z",
+  "executorCommit": "c389b17f4ac794e78087c4bd79e419d78efa7d7c",
+  "requestCommit": "5d62309aa85871f7c225ea458111e967b799ba71",
+  "resourceUsage": {
+   "processCpuNanoseconds": 559513545,
+   "processPeakRssBytes": 738963456,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 559513435,
+   "waitedChildCpuNanoseconds": 4935000,
+   "waitedChildPeakRssBytes": 738963456
+  },
+  "runAttempt": "1",
+  "runId": "51395005078",
+  "startedAt": "2026-12-23T17:34:30Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-e346e569-e28c-46dc-a556-d203acb41d28",
+ "requestSha256": "f5541737ca09303adc1ce84aa922eb93356e05f51f89eaf4f4a20485dd3b6f04",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "7d4d73561342c154c724c220080e84478b0d18deb1e833169348fae6a996db35",
+   "digestVersion": "2",
+   "executorCommit": "c389b17f4ac794e78087c4bd79e419d78efa7d7c",
+   "mainCommit": "c389b17f4ac794e78087c4bd79e419d78efa7d7c",
+   "propositionDigests": {
+    "lk-034ea728-5bcc-4e8b-836b-9f943effe097": "e63ec18c3714672ff2e907f75c2190edbac8233ec654d656edcc372e51b08230",
+    "lk-084cef52-cd06-4d45-a845-96b61f7d4a94": "068cd98d331ab4dd7b59b0216bdd0b1efe0d287e8ea2d71759a563ce3ad3b2cc",
+    "lk-1673d337-3395-40c6-9cfb-76b3098aa811": "2f898a403b171ad3a33b72c79a4595a5960276df40bb14652ef51d16444df51b",
+    "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f": "ce1ae26c99a7a44d40d3decd3a29f65e5353ecd8c4eab89270214e4b07a3b704",
+    "lk-26f40e4d-1acb-4558-9a79-1f05f7e8d13a": "04ea226390fb03cb0d2cf4d0ab450aa8b8b1c4b5640fa94df96760c65108dedd",
+    "lk-44888d9b-3f70-4bc1-8e53-dfbdb0a2e770": "5965a30367be8858fb60e64a31a97af8325970861757ae4d2b91592360ec4340",
+    "lk-4dc44abd-3c08-42b0-8132-5d2065b715b3": "c9e0b6c33c65d9e70ae11f145834d80c35dcb49a7e0aee2f8c095d7704445553",
+    "lk-5113d183-3bf4-4a92-9c2b-4339fda0173b": "e9cb928c0d62bc11d608b9088bd54460dc2a9e0236218fdf9cba811177f134c3",
+    "lk-93f9a781-c4fd-4afe-a204-10c0b8a4ce01": "6059bc474f9873b4968d77d691b9d17301a98959cb64b59e34255d2f266659f5",
+    "lk-abe0e395-7735-4f33-80c0-8308ea63866e": "ecfbd8eed7f0de02e132b4ede719e7e92eff007fa4a7ffaa0834c4d9f16146ed",
+    "lk-b06e7bf8-f75c-4a49-929a-26e0d360a567": "a720db20b0d36c78819768233132edbd5a127433bc86a605341464876878fe4d",
+    "lk-b9de5988-4bc6-458a-abab-43296e568523": "93cec31342d9e9cceda9fa27e76e51d947713bec90f76a78710be6b1ef56a17c",
+    "lk-d2df6b36-f254-49c8-910c-e4cbe8dfa882": "b92ceadc7ec5125b7a35f33335e50df3d67eca9aa278782d53759fc7524698f5",
+    "lk-e31b338b-abb6-40dc-9500-8c5e75017ef4": "d6bc29293ca7469b44ffcaf96777936e43f367e6eeacb47f863321a88f9b3de5"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "e1809ba0ddb91ba088d210d05aba0275b3fa53274c9a63abc63982ff48154aa2",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b22a63836bd33521b904589efab3ad3b6c86ef4c892bb8b4b8b33841e1049013"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "92d4d39822d85122404db798659836498de92203e6c9ed61b258adfdccc173d2",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 92d4d39822d8; this record has b92ceadc7ec5",
+      "propositionId": "lk-d2df6b36-f254-49c8-910c-e4cbe8dfa882",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b92ceadc7ec5125b7a35f33335e50df3d67eca9aa278782d53759fc7524698f5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-94695c74fea9c5629d42f6c6",
+      "sourceId": "flemish-foreign-workers-amendment-2024-04-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-94695c74fea9c5629d42f6c6",
+      "sourceId": "flemish-foreign-workers-amendment-2024-04-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4850a00d0dfa9caa77eaaab2",
+      "sourceId": "flemish-social-supervision-amendment-decree-2023-10-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-466ae65c68eba9c12bcd3c72",
+      "sourceId": "flemish-social-supervision-amendment-decree-2023-10-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+      "sourceId": "flemish-foreign-workers-amendment-2024-04-26-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9bd465e8d6ac9df0f73e5c74",
+      "sourceId": "flemish-foreign-workers-amendment-2024-04-26-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+      "sourceId": "flemish-foreign-workers-amendment-2024-04-26-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-84d487f67eab8f1fb546a962",
+      "sourceId": "flemish-foreign-workers-amendment-2024-12-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2c7a94324071413467302c5e",
+      "sourceId": "flemish-foreign-workers-amendment-2024-12-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-4772b98c8efc917e6930d370",
+      "sourceId": "flemish-foreign-workers-amendment-2024-12-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8c702c801b37e52b62548619",
+      "sourceId": "foreign-workers-act-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-17de30dafa592b7fe1c5fd10",
+      "sourceId": "foreign-workers-act-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-8c702c801b37e52b62548619",
+      "sourceId": "foreign-workers-act-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-17de30dafa592b7fe1c5fd10",
+      "sourceId": "foreign-workers-act-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-17de30dafa592b7fe1c5fd10",
+      "sourceId": "foreign-workers-act-1999",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d2df6b36-f254-49c8-910c-e4cbe8dfa882",
+    "valid": true
+   },
+   {
+    "currentDigest": "13f5aa7de67cdd0faadcc79ca8ad1fe3ad4900d59411e5b18d89e61995078630",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 13f5aa7de67c; this record has 5965a30367be",
+      "propositionId": "lk-44888d9b-3f70-4bc1-8e53-dfbdb0a2e770",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5965a30367be8858fb60e64a31a97af8325970861757ae4d2b91592360ec4340",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-44888d9b-3f70-4bc1-8e53-dfbdb0a2e770",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "6059bc474f9873b4968d77d691b9d17301a98959cb64b59e34255d2f266659f5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-93f9a781-c4fd-4afe-a204-10c0b8a4ce01",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "93cec31342d9e9cceda9fa27e76e51d947713bec90f76a78710be6b1ef56a17c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b9de5988-4bc6-458a-abab-43296e568523",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "e63ec18c3714672ff2e907f75c2190edbac8233ec654d656edcc372e51b08230",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-034ea728-5bcc-4e8b-836b-9f943effe097",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "068cd98d331ab4dd7b59b0216bdd0b1efe0d287e8ea2d71759a563ce3ad3b2cc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-084cef52-cd06-4d45-a845-96b61f7d4a94",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "a720db20b0d36c78819768233132edbd5a127433bc86a605341464876878fe4d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d2468476d92d8240d8cc36be",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fdd7b7d5a130a168f1ee3102",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b06e7bf8-f75c-4a49-929a-26e0d360a567",
+    "valid": true
+   },
+   {
+    "currentDigest": "1691c5efb2eeb4bab8bc1c3d57c84f9e89f715de795f5a5850b4f65e1223efe3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1691c5efb2ee; this record has 2f898a403b17",
+      "propositionId": "lk-1673d337-3395-40c6-9cfb-76b3098aa811",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2f898a403b171ad3a33b72c79a4595a5960276df40bb14652ef51d16444df51b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bd9b0845db93614fff882821",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-98d4334e48577c8559e3f01d",
+      "sourceId": "social-security-principles-act-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-774c94e04414badb26e18144",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1673d337-3395-40c6-9cfb-76b3098aa811",
+    "valid": true
+   },
+   {
+    "currentDigest": "8c0aaa0e2e00aecd59ca1657bcf1bec1f8432b3c48c18606770f90cbce4f2cb1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8c0aaa0e2e00; this record has ecfbd8eed7f0",
+      "propositionId": "lk-abe0e395-7735-4f33-80c0-8308ea63866e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ecfbd8eed7f0de02e132b4ede719e7e92eff007fa4a7ffaa0834c4d9f16146ed",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b563d7be23efc5f483a5a830",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b563d7be23efc5f483a5a830",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b563d7be23efc5f483a5a830",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b563d7be23efc5f483a5a830",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b563d7be23efc5f483a5a830",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b1c7894082b53cdb63c9edbd",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-abe0e395-7735-4f33-80c0-8308ea63866e",
+    "valid": true
+   },
+   {
+    "currentDigest": "0ec79c4ed504fee7a5b78ba3d742ffe07b05df9db782a3ec6871b7db8ecaa854",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0ec79c4ed504; this record has 04ea226390fb",
+      "propositionId": "lk-26f40e4d-1acb-4558-9a79-1f05f7e8d13a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "04ea226390fb03cb0d2cf4d0ab450aa8b8b1c4b5640fa94df96760c65108dedd",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ff956e1f5040ea3564f20762",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7718f8c9c18de88e0b38507e",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-7718f8c9c18de88e0b38507e",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-439bc5a4d1330db3b847801d",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d65a1f4731be8238e6669c1e",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5ed616d21d3cf9c0e780426d",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-c5d5cfd0758a573963a998bf",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-739c3b86722262f5c7dc1e2f",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-9a6e1377e8647755f16c613a",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-f0803676ea34e8a468ce19c1",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-fec251b6d4ba6ab18f130cd2",
+      "sourceId": "criminal-code-harmonisation-act-ii-2026-03-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-dfc34090c97f54c48e6d52ac",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-dfc34090c97f54c48e6d52ac",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-bb94911432f8080c435524d0",
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-896b7e4c44bf199b92deda4b",
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-cea0d2f18e3456d586e6a3f6",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-cea0d2f18e3456d586e6a3f6",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-236dd8ad99820ff0e4142145",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-236dd8ad99820ff0e4142145",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-2234b6e075b7b51a1fe55cc3",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-4e777d6e08874120257c81d8",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-137607982e6acc6e6ac2bd77",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-1c1034a374b5e7dd7bf7ee48",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-d65a1f4731be8238e6669c1e",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-26f40e4d-1acb-4558-9a79-1f05f7e8d13a",
+    "valid": true
+   },
+   {
+    "currentDigest": "27739504e75bfd170479941af3bc9b8d952bdecba784102cbc984063498ee0ff",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 27739504e75b; this record has e9cb928c0d62",
+      "propositionId": "lk-5113d183-3bf4-4a92-9c2b-4339fda0173b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e9cb928c0d62bc11d608b9088bd54460dc2a9e0236218fdf9cba811177f134c3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-29bb94a4656a6e71b33425b4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-003b5b8aba936478aae85743",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-003b5b8aba936478aae85743",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-c1f72e7d5fb1b595a39cfb23",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-94b97f2d540930087f62017f",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-e5ddd191bd54c475d2df97c3",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-e5ddd191bd54c475d2df97c3",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-e5ddd191bd54c475d2df97c3",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-e5ddd191bd54c475d2df97c3",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-e5ddd191bd54c475d2df97c3",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5113d183-3bf4-4a92-9c2b-4339fda0173b",
+    "valid": true
+   },
+   {
+    "currentDigest": "2c5ed1195011476f28c0d455eb71dd749dc5bc3c220e6d85418143b706ba3c54",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2c5ed1195011; this record has d6bc29293ca7",
+      "propositionId": "lk-e31b338b-abb6-40dc-9500-8c5e75017ef4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d6bc29293ca7469b44ffcaf96777936e43f367e6eeacb47f863321a88f9b3de5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1977135873f09a92ec9c79a1",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1977135873f09a92ec9c79a1",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1977135873f09a92ec9c79a1",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1977135873f09a92ec9c79a1",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1977135873f09a92ec9c79a1",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1977135873f09a92ec9c79a1",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1977135873f09a92ec9c79a1",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-6bb9998fec128aa6f4a6cb8a",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6bb9998fec128aa6f4a6cb8a",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6bb9998fec128aa6f4a6cb8a",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-94b97f2d540930087f62017f",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e5ddd191bd54c475d2df97c3",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e5ddd191bd54c475d2df97c3",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-e5ddd191bd54c475d2df97c3",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-e5ddd191bd54c475d2df97c3",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-e5ddd191bd54c475d2df97c3",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e31b338b-abb6-40dc-9500-8c5e75017ef4",
+    "valid": true
+   },
+   {
+    "currentDigest": "8b81d948dab514016fe1c779f156eeea39fb0ce491ab36ffc307d0e72a2d12cf",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8b81d948dab5; this record has ce1ae26c99a7",
+      "propositionId": "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ce1ae26c99a7a44d40d3decd3a29f65e5353ecd8c4eab89270214e4b07a3b704",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-5924b8ff13a9595089b4c1ac",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-5924b8ff13a9595089b4c1ac",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d3c8f9a36e52ed883cc9a477",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d3c8f9a36e52ed883cc9a477",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6ed6a3e11f7bc9913bb85ce6",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-230115811614637416317aae",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-1da7cae447e3176d6d4514e5",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-127dbfd51e6ad65aef7922ea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-127dbfd51e6ad65aef7922ea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-127dbfd51e6ad65aef7922ea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-121cac168b882ef0e255ed53",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-685c522352731d4143c80b7f",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-685c522352731d4143c80b7f",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-4d493570f69d3307b88bc988",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-32fa47e567caad6a41a17bc4",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-32fa47e567caad6a41a17bc4",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-32fa47e567caad6a41a17bc4",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-32fa47e567caad6a41a17bc4",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-32fa47e567caad6a41a17bc4",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-32fa47e567caad6a41a17bc4",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-6bee939b0777ada28605c66b",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-8a3a8d9bc83da0e0a96e7d51",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-6b5533515547a569f75a1064",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e49",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e50",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e51",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e52",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e53",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e54",
+      "passageId": "p-e61844f8077ddb2905fab5e4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e55",
+      "passageId": "p-e61844f8077ddb2905fab5e4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e56",
+      "passageId": "p-08d8ea4057b8711c0d292ae6",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e57",
+      "passageId": "p-08d8ea4057b8711c0d292ae6",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e58",
+      "passageId": "p-08d8ea4057b8711c0d292ae6",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e59",
+      "passageId": "p-8dc2df2af5f63adea9f49d6b",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+    "valid": true
+   },
+   {
+    "currentDigest": "fe91fdb62235a22ba8590668e4c02764514baf6f5348704ac921d71a508feec0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fe91fdb62235; this record has c9e0b6c33c65",
+      "propositionId": "lk-4dc44abd-3c08-42b0-8132-5d2065b715b3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c9e0b6c33c65d9e70ae11f145834d80c35dcb49a7e0aee2f8c095d7704445553",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-893d9d1ad9451b3191a4c9f1",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f0803676ea34e8a468ce19c1",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4dc44abd-3c08-42b0-8132-5d2065b715b3",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 9
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 9,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 14,
+   "valid": 14
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-imp1298",
+ "status": "OK"
+}
