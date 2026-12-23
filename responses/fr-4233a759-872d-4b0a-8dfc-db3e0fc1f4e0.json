@@ -1,0 +1,756 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T10:28:15Z",
+  "executorCommit": "4fc102f3a62d925f399624b6fa1d2f41724c9afe",
+  "requestCommit": "73610eb8549ee266ac173e8247b5ceea5c8498cf",
+  "resourceUsage": {
+   "processCpuNanoseconds": 4514111153,
+   "processPeakRssBytes": 678744064,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 4514110886,
+   "waitedChildCpuNanoseconds": 1213683000,
+   "waitedChildPeakRssBytes": 678744064
+  },
+  "runAttempt": "1",
+  "runId": "51309275667",
+  "startedAt": "2026-12-23T10:28:05Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-4233a759-872d-4b0a-8dfc-db3e0fc1f4e0",
+ "requestSha256": "f9720bfe4ce8c8b666704291506b0d8aac300711688653867d767ed9f595efa3",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "0b7b0857693e326109bdd1dec7d4549f47a0dcc0e065957012edda665873826a",
+   "digestVersion": "2",
+   "executorCommit": "4fc102f3a62d925f399624b6fa1d2f41724c9afe",
+   "mainCommit": "4fc102f3a62d925f399624b6fa1d2f41724c9afe",
+   "propositionDigests": {
+    "lk-37ec7331-aac5-499d-ab99-462f926bdc99": "8b96822fc29e8f5c6ec9a30501f6e083556c0faa7ec4062a9b36ccb21d6f2cb4",
+    "lk-45f735c6-af76-4a60-a176-79aa2fbbd574": "a1e659dfc43b6b60cc2bcb7eb429758da611897abff75175627870ecfe80e3e1",
+    "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733": "e45666dd5211285064004f128fbd8b933b8637ae4f8a9cf60d23eed961950e7e",
+    "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7": "445bffd7a7bf5af14cc9ea0620823d4bb2949f662e4cf6b06afce6f5c661fa6c",
+    "lk-851009b9-9a36-4878-bf2f-1eefddcf8097": "277e97000adb17cfe89233d7199a71ab1170adea258edc18b08a8b712bfc39cb",
+    "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c": "d15ed66d63c9bf7ea6e93cdf5323278487a9d8334ef2aec0812860506b1414b1",
+    "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00": "57ed24d77fc0506fa48a5fa54f7b01ccdb1084eef29af0cdbd66258c1f542283",
+    "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e": "a6e955eccfc1f63acd392f9ca0c0feb418be9fd9723a969c7794cf583e16ea3d",
+    "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac": "4ee9f4f78e2a26cd58d6210dddecf4f24d88d48ca4419d21615107fe61a9bc14"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "5de67ce2399736dd1e323e335f33128077831bee30cb6baeaec4f0325e8b695e",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "7f89fcd17150e8f9b3a00fe7b858ca3737e7d7cf423520574ebcfc86269d749c"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "bfecf1784db29eebeccf320813e940c67be8a8d76cb31a6468d41d0a7258f61d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest bfecf1784db2; this record has 8b96822fc29e",
+      "propositionId": "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8b96822fc29e8f5c6ec9a30501f6e083556c0faa7ec4062a9b36ccb21d6f2cb4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-06f83c8ee913496b1538646d",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-06f83c8ee913496b1538646d",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a2b0b16fbbbc1179e8356b10",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a2b0b16fbbbc1179e8356b10",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f7ea911ef6c876803c389bd2",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f7ea911ef6c876803c389bd2",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f7ea911ef6c876803c389bd2",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-9ecd975e8673189c934d48e0",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-06f83c8ee913496b1538646d",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-06f83c8ee913496b1538646d",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-06f83c8ee913496b1538646d",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-9124e3d03ffe1aaa5b927841",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-cb7df2ba234f5c50c9c3969c",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f4485e513dc3cafe28391e6d",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-a2b0b16fbbbc1179e8356b10",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f7ea911ef6c876803c389bd2",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f7ea911ef6c876803c389bd2",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+    "valid": true
+   },
+   {
+    "currentDigest": "d26f4d64427dc82a0e3c61faa1f7c72cc703d8724faf934eba4079ec5ea24c48",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d26f4d64427d; this record has a1e659dfc43b",
+      "propositionId": "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a1e659dfc43b6b60cc2bcb7eb429758da611897abff75175627870ecfe80e3e1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9124e3d03ffe1aaa5b927841",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9124e3d03ffe1aaa5b927841",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9124e3d03ffe1aaa5b927841",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9124e3d03ffe1aaa5b927841",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9124e3d03ffe1aaa5b927841",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-775847e36d4e8cef08f5f9f0",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ffbc8ce116323716dfd7c969",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ffbc8ce116323716dfd7c969",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-ffbc8ce116323716dfd7c969",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-9124e3d03ffe1aaa5b927841",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-9124e3d03ffe1aaa5b927841",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+    "valid": true
+   },
+   {
+    "currentDigest": "fd58922c87ee9566d29b95512391a8bcfbdf40a76c1ff203cc647b56e4c1e79e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fd58922c87ee; this record has e45666dd5211",
+      "propositionId": "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e45666dd5211285064004f128fbd8b933b8637ae4f8a9cf60d23eed961950e7e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2a9564610d4a8904a9140f25",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d21383a276a182f1536792c4",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d21383a276a182f1536792c4",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-83dd6c56ad4adf702ec6bb70",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-220effd103562ed007ae41cc",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9ecd975e8673189c934d48e0",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-03e012237f82195197df33f0",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d21383a276a182f1536792c4",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+    "valid": true
+   },
+   {
+    "currentDigest": "35759300a8dec1c5f32da562f2b1ad2e6a79f3d7e1c94829029e9b45953a0950",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 35759300a8de; this record has 445bffd7a7bf",
+      "propositionId": "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "445bffd7a7bf5af14cc9ea0620823d4bb2949f662e4cf6b06afce6f5c661fa6c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1c8c431b2d38c28b946ed7bd",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0b6a6fbde827c082f9551d25",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0b6a6fbde827c082f9551d25",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-775847e36d4e8cef08f5f9f0",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0b6a6fbde827c082f9551d25",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-775847e36d4e8cef08f5f9f0",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+    "valid": true
+   },
+   {
+    "currentDigest": "91c14db9b22615dc5e2c21bd263ff427c4f763502d5f5098bffa71191a81d6f1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 91c14db9b226; this record has 277e97000adb",
+      "propositionId": "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "277e97000adb17cfe89233d7199a71ab1170adea258edc18b08a8b712bfc39cb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-76e0ae58501d3e2733aef2a9",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-76e0ae58501d3e2733aef2a9",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-76e0ae58501d3e2733aef2a9",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-76e0ae58501d3e2733aef2a9",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-76e0ae58501d3e2733aef2a9",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-76e0ae58501d3e2733aef2a9",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+    "valid": true
+   },
+   {
+    "currentDigest": "2103ee3b9ce5a926dd62bbf79762344793d536be5186e20b9081665844e8507e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2103ee3b9ce5; this record has d15ed66d63c9",
+      "propositionId": "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d15ed66d63c9bf7ea6e93cdf5323278487a9d8334ef2aec0812860506b1414b1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6f46bbba925346795895dd90",
+      "sourceId": "flemish-permit-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6f46bbba925346795895dd90",
+      "sourceId": "flemish-permit-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6f46bbba925346795895dd90",
+      "sourceId": "flemish-permit-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6f46bbba925346795895dd90",
+      "sourceId": "flemish-permit-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6f46bbba925346795895dd90",
+      "sourceId": "flemish-permit-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6f46bbba925346795895dd90",
+      "sourceId": "flemish-permit-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ee5bdd5c2b1652da4e1b9e70",
+      "sourceId": "flemish-permit-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d91ce628abcbcabaf9203a23",
+      "sourceId": "flemish-permit-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d91ce628abcbcabaf9203a23",
+      "sourceId": "flemish-permit-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c",
+    "valid": true
+   },
+   {
+    "currentDigest": "f481eb27ac14af93eb00355a24693caa0a02541dfe99a8f52cd2719d296ffaa7",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f481eb27ac14; this record has 57ed24d77fc0",
+      "propositionId": "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "57ed24d77fc0506fa48a5fa54f7b01ccdb1084eef29af0cdbd66258c1f542283",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7d579b744db4614b87bbfe93",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7d579b744db4614b87bbfe93",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7d579b744db4614b87bbfe93",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7d579b744db4614b87bbfe93",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7d579b744db4614b87bbfe93",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-79e408298b51b6f511c1ecc7",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7d579b744db4614b87bbfe93",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7d579b744db4614b87bbfe93",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7d579b744db4614b87bbfe93",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7d579b744db4614b87bbfe93",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-7d579b744db4614b87bbfe93",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-7d579b744db4614b87bbfe93",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+    "valid": true
+   },
+   {
+    "currentDigest": "fec0646e656114c6fd73576ca07d1dd94305e504c00d5ce4cd2309339dcb7c4d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fec0646e6561; this record has a6e955eccfc1",
+      "propositionId": "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a6e955eccfc1f63acd392f9ca0c0feb418be9fd9723a969c7794cf583e16ea3d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-99f3481021252dffe47169d6",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-99f3481021252dffe47169d6",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-99f3481021252dffe47169d6",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-99f3481021252dffe47169d6",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-99f3481021252dffe47169d6",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+    "valid": true
+   },
+   {
+    "currentDigest": "dacd64abd2850d98d44508f579f993f1f14526556420e64f60bc0d483c51ebf4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest dacd64abd285; this record has 4ee9f4f78e2a",
+      "propositionId": "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4ee9f4f78e2a26cd58d6210dddecf4f24d88d48ca4419d21615107fe61a9bc14",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f665f22f236c0893616f7b7c",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-03e012237f82195197df33f0",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 9
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 9,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 9,
+   "valid": 9
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
