@@ -1,0 +1,919 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b62e116dc091ae6edb4049e8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:34:02Z",
+  "completedAt": "2026-12-23T18:54:56Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dangerous-mixtures-royal-decree-1993-01-11",
+      "sourceSha256": "c7b3780715e6bda794baf58b0c49afa162ca5f6a7f0cea8ad76240e32050b677"
+    },
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "flemish-notification-acts-amendment-decree-2026-02-06",
+      "sourceSha256": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-amendment-decree-2026-02-06",
+      "sourceSha256": "86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-architect-amendment-decree-2026-07-10",
+      "sourceSha256": "e72f2002172483d6d7ac46c8543ae968b8ce7519dfde9c8768e2da16189bdcb7"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    },
+    {
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+    },
+    {
+      "sourceId": "reach-clp-implementation-royal-decree-2010-02-11",
+      "sourceSha256": "d75386111cfa9032f2831a0ebf1c4442c68e4b735d65a5910fc7aebc90dcbabc"
+    },
+    {
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+    }
+  ],
+  "assigned": [
+    "lk-049eff59-18f7-46dc-a9b6-038018acc777",
+    "lk-080d82a9-833a-4715-8a10-2d88d13eda66",
+    "lk-094b16cf-3765-4d54-9197-718ba89652df",
+    "lk-0a464e13-6212-443b-8cd3-58c3f3e4acf6",
+    "lk-1e16879b-8a51-4bcd-9cb8-2f1d6bc08684",
+    "lk-21afa945-f924-4a0e-a973-7eb90b86b4f2",
+    "lk-2ddfadb2-0573-4b76-adda-4fe084915f44",
+    "lk-ee178905-8769-4ce3-8812-a3e4156cf2e5",
+    "lk-f2644987-b68c-4ce4-8c21-9baede56723d",
+    "lk-fb7f3634-2929-4dc1-a733-20ca35877d34"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-049eff59-18f7-46dc-a9b6-038018acc777",
+      "inputSha256": "a079c269f1783b366f907cd53a2b46960bc5015bf6ba4684fa1b72d79de35932",
+      "outputSha256": "40b159cb70e21800528a48e83725a4064e4b3cc30bc72cec59b3961b75867a7b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e5"
+          ],
+          "explanation": "Review claude-w25-rev-a f1: The timing entry rests on the form's repetition of the Rainwater Regulation 2023 art. 5. The regulation itself is archived (flemish-rainwater-decree-2023, art. 5, version from 2 October 2023) and its wording is substantively the same. The binding article should be the evidence, with the form text cited only as a restatement.",
+          "proposedCorrection": "Cite flemish-rainwater-decree-2023 art. 5 for the timing, and drop the limitation saying art. 5 is in another batch.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading art. 5 of the archived Rainwater Regulation 2023 (p-77c0ef9e8592b31b2bf060e3, shown from 2 October 2023): the timing now cites it as e9, with the form text e5 as its repetition, and the limitation saying art. 5 is in another batch is replaced.",
+          "resolutionEvidence": [
+            "e9",
+            "e5",
+            "p-77c0ef9e8592b31b2bf060e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23bd28b35633b3b2a8129220",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77c0ef9e8592b31b2bf060e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b88b1fea646c38550a49a2e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-080d82a9-833a-4715-8a10-2d88d13eda66",
+      "inputSha256": "fcdd9212a12285ab5002c9103e37c863865d475c4c1e709681fdf3046f1dc48d",
+      "outputSha256": "71efdd66fa410668811fbd90e31a761e78454ca0c175d89fa5881e293cc90035",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "Review claude-w25-rev-a f1: The timing entry is art. 84, first paragraph: the minimum content of a decision in the simplified procedure. That is a separate rule and not timing. It does not change the main rule, which is to stop the simplified procedure and refile under the ordinary procedure.",
+          "proposedCorrection": "Remove the timing entry and evidence e2, or move it to a separate record or a limitation.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 84, first paragraph (p-2ea842eab46bdcc3baf1bc11) is the minimum content of a decision under art. 46 of the decree, a separate rule. The timing entry and evidence e2 were removed, the title now names the second paragraph, and a limitation says the first paragraph is not stated here.",
+          "resolutionEvidence": [
+            "e1",
+            "p-2ea842eab46bdcc3baf1bc11"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "Review claude-w25-rev-b f1: The only timing entry (e2) is the first paragraph of art. 84 on the minimum content of a decision taken under art. 46 of the decree of 25 April 2014. It is a separate rule and not a time element of the stop of the simplified procedure.",
+          "proposedCorrection": "Remove /timing/0 (and e2) or move that rule to its own record; keep the record to the second paragraph of art. 84.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 84, first paragraph (p-2ea842eab46bdcc3baf1bc11) is the minimum content of a decision under art. 46 of the decree, a separate rule. The timing entry and evidence e2 were removed, the title now names the second paragraph, and a limitation says the first paragraph is not stated here.",
+          "resolutionEvidence": [
+            "e1",
+            "p-2ea842eab46bdcc3baf1bc11"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ea842eab46bdcc3baf1bc11",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-094b16cf-3765-4d54-9197-718ba89652df",
+      "inputSha256": "5f64180ea13893b73889bcd710008e78465e4efe747be55236d18461b57bdbcf",
+      "outputSha256": "5eddcc10031ff152f33ec5e7b4a43d2cc36e0c4b756c354814240fa30b7f0271",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e7",
+            "e1"
+          ],
+          "explanation": "Review claude-w25-rev-a f1: The title states as law that 'an A3 print on a yellow A2 poster also meets the format requirement', and conditions[0] says it 'also complies'. The binding art. 20, § 1 only says the text is printed in black letters on a yellow poster of at least A2 format. The A3 tolerance comes only from the non-binding explanatory report to the Flemish Government (item 1283612), which is not law. The record's own limitation admits that the article governs.",
+          "proposedCorrection": "Present the A3-on-A2 statement only as the explanatory report's non-binding reading, outside the title's rule, and state the binding requirement as the article's text: printed on a yellow poster of at least A2.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 20, § 1 (e1) requires only a yellow poster of at least A2; the A3-on-A2 sentence is in the explanatory report (e7, Codex item 1283612). The title and the first condition now give it only as the report's non-binding reading and say the article does not contain it.",
+          "resolutionEvidence": [
+            "e1",
+            "e7",
+            "p-3fe5fa88679354ee7ccc497d",
+            "p-65e10b08c4ee354c1f1947c2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "Review claude-w25-rev-a f2: The duty to inform the municipality of the posting start date, with the declaration (art. 20, § 2, first paragraph), is part of the same posting regime for the same actor. Not splitting it is acceptable, but the record should say so explicitly.",
+          "proposedCorrection": "Add a note that the posting and the start-date declaration are kept together as one art. 20 regime.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: a limitation now says that the posting and the start-date declaration of art. 20, § 2, first paragraph are kept together as one posting regime for the same applicant.",
+          "resolutionEvidence": [
+            "e2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e7"
+          ],
+          "explanation": "Review claude-w25-rev-b f1: That an A3 print fixed on a yellow A2 poster also meets the format requirement rests only on the explanatory report to the Flemish Government (Codex item 1283612, which I read: art. 20 commentary), not on art. 20, § 1, which requires the text to be printed in black letters on a yellow poster of at least A2. The title and condition present the report statement as satisfying the binding requirement, although the limitations correctly say the report is not law.",
+          "proposedCorrection": "Phrase the A3-on-A2 point as the explanatory report's explanation (not law) in the title and /conditions/0, e.g. \"according to the non-binding explanatory report, ...\".",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same correction as for the other review: the A3-on-A2 point is the report's explanation, not law, in the title and the first condition.",
+          "resolutionEvidence": [
+            "e1",
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3fe5fa88679354ee7ccc497d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-811dad4af07d3bea43a88ce4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e10b08c4ee354c1f1947c2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-0a464e13-6212-443b-8cd3-58c3f3e4acf6",
+      "inputSha256": "6babffc3aad9aa94e0a4567f6a8dac0ad5dafc5741220d1a5b296fb05cc5b30a",
+      "outputSha256": "450d8c90e9434f42d4c972c7e60fc4d9fec92eff9aec4d81b1913fca1022aca3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "explanation": "Review claude-w25-rev-a f1: The record combines two independently amendable provisions with different triggers. Art. 35, § 3 (version from 1 December 2025) covers urban-development acts and parcelling, with heritage landscapes and world-heritage cases. Art. 37, § 14 (version from 20 September 2024) covers classified installations in or at protected heritage. They sit in different sections (title 3, chapter 6, sections 2 and 3) and carry their own appeal derogations.",
+          "proposedCorrection": "Split into a record for art. 35, § 3 (with its appeal derogation) and a record for art. 37, § 14 (with its own second-paragraph derogation to the Vlaamse Commissie Onroerend Erfgoed).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading art. 35, §§ 1 and 3 and art. 37, §§ 1 and 14: split into lk-e1e73c04-7d98-49ed-b19f-a2a910cde4a9 (art. 35, § 3 with § 1 and its second-paragraph derogation) and lk-ee791d3b-6797-4ff4-a48c-9e2e79f74fea (art. 37, § 14 with § 1 and its own second-paragraph derogation); the original is SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "p-2b681742a2407e5906a34ac3",
+            "p-50c712c7cc8b3b606782bc73",
+            "p-ca4f905921452ab2c51a4dc9",
+            "p-5a2b15deafd65289d09fd42a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e4"
+          ],
+          "explanation": "Review claude-w25-rev-a f2: Evidence e4 is only the art. 35, § 3 derogation. Art. 37, § 14, second paragraph contains the same derogation for classified installations, but the record does not cite it.",
+          "proposedCorrection": "Cite art. 37, § 14, second paragraph in the art. 37 successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the art. 37, § 14 successor quotes and cites its own second paragraph (p-50c712c7cc8b3b606782bc73) for the Heritage Commission derogation.",
+          "resolutionEvidence": [
+            "e5",
+            "p-50c712c7cc8b3b606782bc73"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "explanation": "Review claude-w25-rev-b f1: The record joins two independently amendable advisory rules from different articles with different triggers: art. 35, § 3 (urban-development acts and parcelling, three categories of heritage, version from 1 December 2025) and art. 37, § 14 (classified installations or activities in or at protected heritage, version from 20 September 2024). Each article carries its own Flemish Heritage Commission derogation and they have been amended on different dates.",
+          "proposedCorrection": "Split into one record for art. 35, § 3 (with its second paragraph on the Commission) and one for art. 37, § 14 (with its own second paragraph); keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading art. 35, §§ 1 and 3 and art. 37, §§ 1 and 14: split into lk-e1e73c04-7d98-49ed-b19f-a2a910cde4a9 (art. 35, § 3 with § 1 and its second-paragraph derogation) and lk-ee791d3b-6797-4ff4-a48c-9e2e79f74fea (art. 37, § 14 with § 1 and its own second-paragraph derogation); the original is SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "p-2b681742a2407e5906a34ac3",
+            "p-50c712c7cc8b3b606782bc73",
+            "p-ca4f905921452ab2c51a4dc9",
+            "p-5a2b15deafd65289d09fd42a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ],
+          "explanation": "Review claude-w25-rev-b f2: The Commission derogation is evidenced only from art. 35, § 3 (e4). Art. 37, § 14 has an identical second paragraph (archived version 1516687) that the record does not quote, although the action covers art. 37, § 14 as well.",
+          "proposedCorrection": "In the art. 37, § 14 successor, quote and cite its own second paragraph for the Commission derogation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the art. 37, § 14 successor quotes and cites its own second paragraph (p-50c712c7cc8b3b606782bc73) for the Heritage Commission derogation.",
+          "resolutionEvidence": [
+            "e5",
+            "p-50c712c7cc8b3b606782bc73"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-e1e73c04-7d98-49ed-b19f-a2a910cde4a9",
+        "lk-ee791d3b-6797-4ff4-a48c-9e2e79f74fea"
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b681742a2407e5906a34ac3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca4f905921452ab2c51a4dc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c712c7cc8b3b606782bc73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a2b15deafd65289d09fd42a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-1e16879b-8a51-4bcd-9cb8-2f1d6bc08684",
+      "inputSha256": "5310448ba486e70597db2e7e30ceaa250088d1b6e99c2c3ace5366c2a615cadb",
+      "outputSha256": "35243f309b4d6b020a1c9403c2071e92cc9d71573c9f407039399f1813f17483",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e5"
+          ],
+          "explanation": "Review claude-w25-rev-a f1: The action says a limited change of a classified installation 'falls under the simplified permit procedure (art. 11, 1°, a))'. Art. 11, 1° applies only to a project that concerns exclusively the operation of a classified installation, and it is without prejudice to art. 17, §§ 3 and 4 of the decree of 25 April 2014. Both qualifiers are missing, and art. 11 is a separate provision (covered by lk-f3d8d795).",
+          "proposedCorrection": "Add 'for a project that exclusively concerns the operation of a classified installation, and without prejudice to art. 17, §§ 3-4 of the decree', or move the art. 11 consequence to a limitation that points to lk-f3d8d795.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading art. 11 (p-69895b3f44ba44374f4103b1): the action now states both qualifiers (a project concerning exclusively the operation of a classified installation; without prejudice to art. 17, §§ 3 and 4, of the decree of 25 April 2014), with the new quote e6, and points to lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "p-69895b3f44ba44374f4103b1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15669fa538a338555791d202",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69895b3f44ba44374f4103b1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Art. 17, §§ 3 and 4, of the decree of 25 April 2014 (reserved by art. 11) were not read."
+      ]
+    },
+    {
+      "propositionId": "lk-21afa945-f924-4a0e-a973-7eb90b86b4f2",
+      "inputSha256": "6211537c22c061ab8566f33aa15a8374baa7f5ffd7c831777aa194eaffc7de68",
+      "outputSha256": "d644c3f18c549881aa84e9df988dc1ba35f2c4df59aef325b1f70a242f917fac",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "missingSource": "vcro-codex art. 4.1.1, 11°",
+          "explanation": "Review claude-w25-rev-a f1: The record takes the definition of stabiliteitswerken from notification form addenda B38 and B39. Its limitation says the saved texts hold no operative definition and that the VCRO was not read. The archived VCRO (vcro-codex, art. 4.1.1, 11°, version 1510516 from 20 July 2024, current, no future version) contains the binding definition, word for word the same, for the application of VCRO title IV. A form that repeats a statutory definition is not the source of that definition.",
+          "proposedCorrection": "Cite VCRO art. 4.1.1, 11° (p-76017944172658422393ecec, p-c803303b139b81db17c3a525) as the primary evidence, with its scope ('voor de toepassing van deze titel', VCRO title IV). Keep the B38 and B39 form text only as the place where the definition is repeated, and remove the claim that no operative definition is archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading VCRO art. 4.1.1 (version 1510516 from 20 July 2024, the only version in the archive): the record now cites art. 4.1.1, introduction and 11° (e4 to e6) as the binding definition with its scope (\"voor de toepassing van deze titel\"); the B38 and B39 form text stays as its repetition, and the claim that no operative definition is archived is removed. Whether the forms rely on it is left open.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "p-76017944172658422393ecec",
+            "p-c803303b139b81db17c3a525"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Review claude-w25-rev-a f2: The limitation says 'the repealing decree is not archived'. The Flemish Government decree of 6 February 2026 amending the notification decree is archived (flemish-notification-acts-amendment-decree-2026-02-06 and its Justel copy) and is described in ACTIVE record lk-25165a94.",
+          "proposedCorrection": "Correct the limitation to refer to the archived amending decree and lk-25165a94.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the limitations now refer to the archived amending decree of 6 February 2026 and lk-25165a94-d2ef-4f27-bdb1-3edc581a73df.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Review claude-w25-rev-b f1: The limitation says the repealing decree is not archived and the last limitation says the B38 route \"may no longer exist\". The Flemish Government decree of 6 February 2026 amending the notification decree is archived (flemish-notification-acts-amendment-decree-2026-02-06, Codex JSON, which I read): its art. 2, 1° repeals arts. 2 to 4 (art. 4 being the basis of addendum B38) and art. 2, 2° repeals art. 5, in force 1 March 2026 (art. 4); art. 3 keeps the old procedure for acts notified before that date; art. 5/1 (B39) is not repealed. The form text quoted is accurately the current bijlage 2 text, so the definition itself is unaffected.",
+          "proposedCorrection": "Replace \"the repealing decree is not archived\" and the hedged B38 sentence with: the B38 notification route was repealed from 1 March 2026 by art. 2, 1° of the decree of 6 February 2026 (archived), except for acts notified before that date (art. 3); the definition remains operative for B39 (art. 5/1).",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading arts. 2 to 4 of the decree of 6 February 2026: art. 2, 1° repeals arts. 2 to 4, art. 4 sets 1 March 2026 and art. 3 keeps the old procedural rules for acts notified before that date; the hedged B38 sentence is replaced by these facts (new timing entry with e7 to e9), and art. 5/1 is not among the repealed articles.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "p-afd5d0d1695cfe9152320d03",
+            "p-da3d76fae107b527d3539c12",
+            "p-c3d01c53412c531904c2cdf5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c20d1af119d7e54a2d30c57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76017944172658422393ecec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c803303b139b81db17c3a525",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929df028d0619d80fa5ac73a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-2ddfadb2-0573-4b76-adda-4fe084915f44",
+      "inputSha256": "ef1b6ac16c2598b4fd8d3e31bc65cdc691ccbd36643437077ccf43533a465120",
+      "outputSha256": "dcb1f9732ded03b9bb0de64227f4ff63b388f569468781928ebe1a01ddd2ed41",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Review claude-w25-rev-b f1: The limitation says the royal decrees referred to were not read. The federal royal decree of 15 December 2013 (astrid-coverage-criteria-royal-decree-2013-12-15, archived, which I read) defines \"large construction and infrastructure works\" in art. 1, § 2 with the same three criteria and the same reference to the royal decree of 11 January 1993, and the royal decree of 25 July 2008 is archived (see lk-5dd3dd5d). Linking them would show that § 17 mirrors the federal criteria.",
+          "proposedCorrection": "Note that art. 35, § 17 repeats the criteria of art. 1, § 2 of the royal decree of 15 December 2013 (archived) and link the related record lk-5dd3dd5d on the federal referral duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading art. 1 of the royal decree of 15 December 2013 (p-dbcef822b7fc835adab00540): its § 2 has the same three criteria and the same reference to the royal decree of 11 January 1993; the limitation now says so and links lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1.",
+          "resolutionEvidence": [
+            "p-dbcef822b7fc835adab00540"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b3ae135b61a203066f323f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbcef822b7fc835adab00540",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The royal decree of 25 July 2008 (astrid-safety-commission-royal-decree-2008-07-25) was not re-read; only the title of lk-5dd3dd5d was read."
+      ]
+    },
+    {
+      "propositionId": "lk-ee178905-8769-4ce3-8812-a3e4156cf2e5",
+      "inputSha256": "8ef035ea585d8bf87ad9790ad2e1330ae55fd2957308df3c51746879e5851fee",
+      "outputSha256": "f0d7fb17df2c97029f15345f79de5a30ea3179b6ade82d81c186671df276a175",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "Review claude-w25-rev-a f1: Art. 7.1 has two independent exemptions with different triggers, conditions and deadlines. The first paragraph covers temporary acts needed to carry out works on public domain, the property or the delineated works and site strip, undone within 30 days after the works end. The second paragraph covers temporary movable constructions housing functions displaced by a renovation, with limits of 2 years or 1 year, 3.5 m height and 2 m distance, removed within 30 days after use resumes.",
+          "proposedCorrection": "Split into one record for art. 7.1, first paragraph and one for art. 7.1, second paragraph, each with its own timing and evidence.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading art. 7.1 in the Codex version from 1 March 2026 and the Justel text: split into lk-01c1d237-09a3-4152-9eee-3e3420ac79cd (first paragraph) and lk-d1a78b41-8337-430f-99a5-f24cccc2fe61 (second paragraph), each with its own timing and evidence; the original is SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-18dc736d0ae7d5a619e93129",
+            "p-ed5e1ae7866cf652e1b9ccb1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e3"
+          ],
+          "explanation": "Review claude-w25-rev-a f2: The title says 'during permitted, notified, exempt or non-permit-bound renovation or rebuilding'. The Codex text (version 1539380 from 1 March 2026) covers permitted or notified verbouwingen of herbouwingen, but only exempt or non-permit-bound verbouwingen (renovations), not rebuilding.",
+          "proposedCorrection": "Limit the exempt and non-permit-bound case to renovations.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the text covers \"van vergunning vrijgestelde of niet vergunningsplichtige verbouwingen\" only; the second-paragraph successor limits the exempt and non-permit-bound case to renovations.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "p-18dc736d0ae7d5a619e93129"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "Review claude-w25-rev-b f1: Art. 7.1 contains two independent exemptions with different triggers, conditions and deadlines: the first paragraph (temporary acts needed to carry out works, on public domain, the property or the site strip, undone within 30 days after the works) and the second paragraph (temporary movable constructions housing displaced functions during renovation or rebuilding, with five conditions including 2-year/1-year limits, 3.5 m height and 2 m distance). They are independently amendable and were amended separately (footnotes 2 and 3; 2026 amendment of each paragraph by different points of art. 15 of the decree of 6 February 2026).",
+          "proposedCorrection": "Split into one record per paragraph of art. 7.1 and keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading art. 7.1 in the Codex version from 1 March 2026 and the Justel text: split into lk-01c1d237-09a3-4152-9eee-3e3420ac79cd (first paragraph) and lk-d1a78b41-8337-430f-99a5-f24cccc2fe61 (second paragraph), each with its own timing and evidence; the original is SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-18dc736d0ae7d5a619e93129",
+            "p-ed5e1ae7866cf652e1b9ccb1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "explanation": "Review claude-w25-rev-b f2: The title says movable constructions may be placed during \"exempt or non-permit-bound renovation or rebuilding\". For works that are exempt or not permit-bound the second paragraph covers only renovations (verbouwingen); rebuilding (herbouwingen) is covered only when permitted or acknowledged-notified.",
+          "proposedCorrection": "State that for exempt or non-permit-bound works only renovations (verbouwingen) qualify.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the text covers \"van vergunning vrijgestelde of niet vergunningsplichtige verbouwingen\" only; the second-paragraph successor limits the exempt and non-permit-bound case to renovations.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "p-18dc736d0ae7d5a619e93129"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-01c1d237-09a3-4152-9eee-3e3420ac79cd",
+        "lk-d1a78b41-8337-430f-99a5-f24cccc2fe61"
+      ],
+      "passages": [
+        {
+          "passageId": "p-18dc736d0ae7d5a619e93129",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed5e1ae7866cf652e1b9ccb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3dd292e2fedd6f569638292",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-f2644987-b68c-4ce4-8c21-9baede56723d",
+      "inputSha256": "111d22637e4c3d10a226547c213284e1cd3061820c949efeaf1cabc9f8651a10",
+      "outputSha256": "e0256550d26956f8057073a039d5f1af2dc015bf87cc018cf9b42b2e0be6f6a5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "Review claude-w25-rev-a f1: Art. 12.4 (Codex version 1539395 from 1 March 2026) has three separate exemptions, each in its own paragraph with its own amendment history. They cover: cables, pipes and junction boxes on the outside of existing buildings (colour and height condition); underground technical installations and pipes and cables to telecom installations; and the roll-out of fibre networks, except buildings (added from 1 March 2026).",
+          "proposedCorrection": "Split into three records, one per paragraph of art. 12.4.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading art. 12.4 (Codex version 1539395 from 1 March 2026, Justel text with notes 1 to 3, and art. 23 of the decree of 6 February 2026): split into lk-a82406f5-aa48-4379-88ec-e36d3868d06c, lk-cf181e0f-f9a8-49c2-89d8-23d79af17de2 and lk-3437d40b-2606-47da-ad9c-3fa16391c27c, one per paragraph; the original is SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-463649a910e40f0a14e5afb9",
+            "p-6fa19445bfbc2db0c1c94161",
+            "p-c9968c75ba111659ed6f9696"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Review claude-w25-rev-a f2: The actor is limited to telecom and fibre contractors and network operators. The first paragraph covers 'communicatiekabels, leidingen en bijbehorende aanhorigheden' on the outside of existing buildings, which is not limited to telecom operators.",
+          "proposedCorrection": "Describe the actor as anyone placing the listed cables or pipes, for example installers or contractors.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the first-paragraph successor names anyone placing the cables, pipes or appurtenances, for example an installer or contractor, not only telecom operators.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "Review claude-w25-rev-b f1: Art. 12.4 contains three independently amendable exemptions in three paragraphs with different objects and conditions: cables, pipes and junction boxes on the outside of existing buildings (colour and height conditions, inserted 2016); underground technical installations and underground pipes and cables to telecom installations (2018); and the roll-out of fibre-optic networks except erecting buildings (inserted from 1 March 2026). Each has its own trigger and amendment history.",
+          "proposedCorrection": "Split into one record per paragraph of art. 12.4 (the fibre-network record carrying the 1 March 2026 start) and keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading art. 12.4 (Codex version 1539395 from 1 March 2026, Justel text with notes 1 to 3, and art. 23 of the decree of 6 February 2026): split into lk-a82406f5-aa48-4379-88ec-e36d3868d06c, lk-cf181e0f-f9a8-49c2-89d8-23d79af17de2 and lk-3437d40b-2606-47da-ad9c-3fa16391c27c, one per paragraph; the original is SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-463649a910e40f0a14e5afb9",
+            "p-6fa19445bfbc2db0c1c94161",
+            "p-c9968c75ba111659ed6f9696"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-a82406f5-aa48-4379-88ec-e36d3868d06c",
+        "lk-cf181e0f-f9a8-49c2-89d8-23d79af17de2",
+        "lk-3437d40b-2606-47da-ad9c-3fa16391c27c"
+      ],
+      "passages": [
+        {
+          "passageId": "p-463649a910e40f0a14e5afb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fa19445bfbc2db0c1c94161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9968c75ba111659ed6f9696",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-fb7f3634-2929-4dc1-a733-20ca35877d34",
+      "inputSha256": "664917cf3446c4a8456c03a499d14122a10d80174979d99dcedec0819a3e66dc",
+      "outputSha256": "7a6b0fbc58d40fddcf8679d15fd97af81e32a4cda8ad8e8c98977b58e1bad0cd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e9"
+          ],
+          "explanation": "Review claude-w25-rev-a f1: The record compresses the whole of art. 3.1 (items 1° to 14°, with different conditions and amendment dates) and art. 3.2 into one proposition, plus the history of item 8°/1. These are many independently amendable exemptions with distinct triggers and limits, and the title cannot be checked as a single rule.",
+          "proposedCorrection": "Split into records per exemption or coherent group of items of art. 3.1, each bound to the art. 3.2 conditions that apply to it. Keep the 8°/1 repeal and the 2026 architect-condition history in their own amendment records.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading art. 3.1 (Codex version 1549452 from 5 September 2026), art. 3.2 (version from 1 March 2026), art. 12/1.3, the Justel text and arts. 4 and 25 of the decree of 6 February 2026: split into eleven successors, one per item (1°, 2°, 2/1°, 3°, 4°, 7°/1, 7°/2, 10°, 12°, 14°) each with the art. 3.2 conditions that apply to it, and one for art. 12/1.3 with the 8°/1 repeal. The architect-condition history is held in ACTIVE lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3 and cross-referenced, not duplicated. Items 5°, 6°, 7°, 8°, 9°, 11° and 13°, which the original did not detail, have no successor yet.",
+          "resolutionEvidence": [
+            "e1",
+            "e9",
+            "p-8d5a02cd361ce32266e5d129",
+            "p-548eb1b5e1b68b3381633efa",
+            "p-73566ae9256c5c4618935a55",
+            "p-87f1f7e6dcb8792edc331cd0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": [
+            "e6"
+          ],
+          "explanation": "Review claude-w25-rev-a f2: Item 10° (technical constructions up to 3 m above the ridge) is stated without its second sentence. Since 1 March 2026 that sentence says: 'Deze vrijstelling geldt niet voor de plaatsing van zonnepanelen en zonneboilers, bovengrondse onderdelen van warmtepompen en airco's'. It is in both the Justel passage p-38265b790236627d547b1344 and the Codex version 1549452. Without it, the title and quantities suggest that solar panels and heat-pump units up to 3 m above the ridge are exempt under 10°.",
+          "proposedCorrection": "Add the item 10° exclusion of solar panels, solar water heaters and above-ground heat-pump and air-conditioning parts, quoting the second sentence of 10°.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the item 10° successor lk-204b7eb6-6fe5-418e-ba5e-2dd7321d39fc quotes the second sentence of 10° and states the exclusion of solar panels, solar water heaters and above-ground parts of heat pumps and air conditioners, added by art. 4, 8° of the decree of 6 February 2026; the original records the omission in a limitation.",
+          "resolutionEvidence": [
+            "e6",
+            "p-8d5a02cd361ce32266e5d129",
+            "p-5bdd3ceba6c2aa7471c5fa5c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e9",
+            "e10",
+            "e17"
+          ],
+          "explanation": "Review claude-w25-rev-b f1: The record states in one record about fifteen separate exemptions of art. 3.1 (underground constructions, façade and roof works, insulation, solar panels, interior renovations, port-area fences, heat pumps, technical constructions, waste storage, charging points, and others), the art. 3.2 conditions that apply to different subsets of items, and the separate art. 12/1.3 culvert exemption. These are independently amendable items with different triggers and conditions (several were amended on 1 March 2026 and again on 5 September 2026). The dwelling counterpart, art. 2.1, is already split by item group (for example lk-db306c74, lk-35b1e930).",
+          "proposedCorrection": "Split by item group mirroring the art. 2.1 records (for example 1°-4° with the architect condition and the art. 3.2, 4° heritage exclusion; fences and gates 5°-7°/1; 7°/2 heat pumps; 10° technical constructions; 12°-14° waste, containers and charging points), each with the art. 3.2 conditions that apply to it; move the culvert point to a record on art. 12/1.3; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same split as for the other review, by item rather than by the proposed groups, with art. 12/1.3 in its own record.",
+          "resolutionEvidence": [
+            "e1",
+            "e9",
+            "e10",
+            "e17",
+            "p-8d5a02cd361ce32266e5d129",
+            "p-73566ae9256c5c4618935a55",
+            "p-87f1f7e6dcb8792edc331cd0"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-2ff08778-95d0-4e2f-a947-d90641dadf81",
+        "lk-6f6cc798-6c20-4bd8-87f9-605aef8accb8",
+        "lk-71dd9132-6671-4b64-be7e-052234818721",
+        "lk-deb3de1c-2248-4876-9666-dc8fe48d04ed",
+        "lk-7f10f981-62d8-40ce-877c-52dce033e7fd",
+        "lk-b5e92628-edb9-435d-8135-1bdeaa1dca24",
+        "lk-df0a928b-06ff-4e70-888a-40b4ac909316",
+        "lk-204b7eb6-6fe5-418e-ba5e-2dd7321d39fc",
+        "lk-efa803b5-894b-430b-be64-15480be4d6f6",
+        "lk-8d854ebc-cfd0-4af8-bbcc-68970904f6b7",
+        "lk-d759d1bf-047b-49e8-80ab-d6a9738b7979"
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d5a02cd361ce32266e5d129",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548eb1b5e1b68b3381633efa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73566ae9256c5c4618935a55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f1f7e6dcb8792edc331cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-965aafa027f24637f6687283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c05ab76186f3e24bedc530ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bdd3ceba6c2aa7471c5fa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc36a61bd4f79c7f9d8251a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54638ea71939790ebb0e894",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Items 5°, 6°, 7°, 8°, 9°, 11° and 13° of art. 3.1 were read but have no successor (the original did not detail them)."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "private worktree of main cd757a12 with the 10 changed and 18 new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors; private worktree of main cd757a12 with the 10 changed and 18 new records"
+    },
+    {
+      "command": "remote validate.proposition and validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-0d5110fe-9e1b-49bc-9845-44bba56a0a57 and fr-34b5409e-8c6f-4dbe-9476-e4e995110ec6 (validate.proposition, all 28 records valid, 0 errors, expectedDigests current) and fr-2b6494ae-4d8f-4d04-8656-4efdddabf6b5 and fr-9c10126c-80ea-4825-ab12-8657eff7f979 (validate.history, 0 errors; inputSha256 values as returned), main 68a7125b"
+    }
+  ],
+  "notes": "Improvement of package lp-f8c491698baa510100a427c0 (improvement scope lp-b62e116dc091ae6edb4049e8) on the findings of the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b. Every finding was checked against the archived binding text and accepted; four records were split (18 successors) and six corrected. No typed relationship in main points to any split original; lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3 (to lk-fb7f3634) and lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee (to lk-ee178905) mention a split original in limitation text only and were not edited."
+}
