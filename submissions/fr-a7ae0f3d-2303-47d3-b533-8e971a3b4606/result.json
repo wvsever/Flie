@@ -1,0 +1,442 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3a2a2b9d3b16e3ef66e90aa2",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+  "startedAt": "2026-12-23T11:52:53Z",
+  "completedAt": "2026-12-23T11:58:13Z",
+  "assigned": [
+    "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+    "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+    "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3",
+    "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+    "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+    "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+    "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+    "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+      "inputSha256": "e37f09d4d2872f91f6e11d7096f77c2914677e33916b0701c412291e94e3cacf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4f3c8da72c4bc8b20e8464df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e3fd153c2108021d1ce7701",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the GIPOD decree not archived; GIPOD implementing decree deadlines (flemish-gipod-government-decree-2016) not read because the record does not state them."
+      ],
+      "attestation": {
+        "propositionSha256": "e37f09d4d2872f91f6e11d7096f77c2914677e33916b0701c412291e94e3cacf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out or commissions earthworks or works on the public road must enter them in GIPOD under arts. 8 to 12 and is therefore bound by the art. 7 registration duty.",
+        "blind": true
+      },
+      "notes": "Art. 7 (version 1243454, only archived version, no end date) matches the quote; read with arts. 3, 5, 8, 9, 9/1, 9/2, 9/3, 10, 11, 11/1 and 12 in their archived versions, including those from 23 July 2026, which leave art. 7 unchanged. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+      "inputSha256": "f1a9e474b012d7c0967f3dcc688e272877650572aafe1629aebbec40fa945037",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title bundles the whole annex 4 art. 1 method (base amounts, zone columns, floor-area measurement, three exclusions, indexation and rounding) in one sentence. All parts belong to one valuation rule of annex 4 art. 1 and art. 15 of the decree, so this does not block, but the title is hard to use.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Shorten the title to the core rule (annex 4 flat amounts as starting point for the art. 48 § 3 valuation of spatial-planning damage) and leave measurement, exclusions and indexation to the structured fields.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d6bac7e968f55fcce40a0da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beae06e0b2c8840d32a6603b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023c9b13a0e46aac34dd58ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a075ca19f779188ef35bd7cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e97b177bb27d1bfd3d492c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7476566b494b75eea4d0a9f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1de62c97b0c9aced89b8ee8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b5f1c28ee6c54ada61db43e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0974e224fec88c0b4852769d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex 4 amount table (image, not extracted in the archived Codex text).",
+        "Authentic Belgian Official Gazette text of the Omgevingshandhavingsbesluit not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "f1a9e474b012d7c0967f3dcc688e272877650572aafe1629aebbec40fa945037",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that built or altered without or against a permit can be ordered to restore spatial-planning damage by financial equivalent valued under annex 4.",
+        "blind": true
+      },
+      "notes": "Art. 15 (from 1 April 2026) and annex 4 art. 1 (only version, from 1 April 2026; table of contents shows no later version) match all quotes; the table is an image and the amounts stay unknown as the record says. Kaderdecreet art. 48 (version 1483337, only version) read in full. The indexation divisor inconsistency is correctly flagged as a limitation. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3",
+      "inputSha256": "19767e4ac62d0f281c2cce629a540f6c681edcc078cb647e6e3001bcea94b1d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record combines art. 5 of the decree (location of the list), the art. 16.6.6 § 1 DABM limits on what may be listed, the § 2 fine range and the art. 16.1.3 § 4 derogation. These together describe one infringement regime and are correct, but the fine range and listing limits are also stated in lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb (whose core is the art. 16.6.1 criminal offence), so the overlap is partial, not a true duplicate.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally cross-refer lk-97ada61c in the limitations so the fine range is maintained in one place.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1992596fd3afdf4ef136c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e741039a1f63c29dcdcc0749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6130cb0bf16b3b3756a8c3b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3e5e6dcfd1712c26cac941f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a4d481b0eb47d8cf9f8d15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the decree and DABM not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "19767e4ac62d0f281c2cce629a540f6c681edcc078cb647e6e3001bcea94b1d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating classified installations or handling soil and waste can commit the listed administrative infringements.",
+        "blind": true
+      },
+      "notes": "Verified against DABM arts. 16.1.3, 16.6.1, 16.6.5 and 16.6.6 (versions from 1 April 2026) and the decree arts. 5 and 25 and the annex 1 table of contents (art. 12 version from 3 November 2026). Art. 16.6.1 § 1, second paragraph, 1° confirms listed infringements are excluded from the criminal penalties. The fine is administrative, so Criminal Code Book I art. 78 does not apply."
+    },
+    {
+      "propositionId": "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+      "inputSha256": "e03f9ce352afe1b7f0d922a5ff06168563a6a6ad82ae4d468a928bfd1af8ebb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/evidence/2",
+          "explanation": "Evidence e3 quotes only the version heading 'ART 25. (vanaf 2026-04-01)', which is publisher metadata rather than a legal statement; the date is consistent with the table of contents and art. 25 of the decree.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally cite the decree's entry-into-force article (art. 25, 3°, of the decree itself) instead of the annex heading."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7609550279961aa2042ad3d8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "e03f9ce352afe1b7f0d922a5ff06168563a6a6ad82ae4d468a928bfd1af8ebb5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified installation or activity (for example a site dewatering or crusher installation) is an operator bound by art. 98 of the 2015 decree.",
+        "blind": false
+      },
+      "notes": "Annex 1 art. 25 (from 1 April 2026, only version in the table of contents) matches the quote; art. 98 of the decree of 27 November 2015 (flemish-permit-government-decree-2015, version 1283714, only archived version) read in full at the base commit and confirms the first and third paragraphs and the omitted second paragraph. Not blind: listed in knownReviewExposure. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+      "inputSha256": "eec618daa84aa0a3f209db9a94532d33ec8e121736147dd3c0c7b4b5487bd53a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-df8cbde6c67b63fa63f0f8b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35aa7198109dd0fb6092f82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b4b963e73aafdb607f3194",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a41a8213268cb83adc13ffbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-842b7e7a3df3776c9e4b351b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial calls (Belgian Official Gazette) and authentic Gazette text not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "eec618daa84aa0a3f209db9a94532d33ec8e121736147dd3c0c7b4b5487bd53a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The beneficiary is a non-commercial institution (sector federation); a construction company is at most a member that benefits indirectly, as the record states.",
+        "blind": true
+      },
+      "notes": "Arts. 7.18.1 to 7.18.5 (versions from 10 September 2022, only archived versions) read in full; quotes, caps and actor match. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+      "inputSha256": "c4e94c53ea899569f7b793c6ef705e3bd5322274165d5fd89eafb6294881ed0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 7.9.2/0/5 (version 1439329 from 2 January 2022) sets the consequence when the label result is not reached (interest at the statutory rate, minimum 2%, applied and the benefit recovered) and § 2 limits recovery to 50% or 75% when the borrower reached one or two labels below the target. This bears on how the no-interest exemption works in practice and is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation naming art. 7.9.2/0/5 §§ 1 and 2 (recovery of the interest benefit, partial recovery for a near-miss label) as a related rule not restated here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9cec5b05ad8d6811aee022b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc7d68d911463f477a2418e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf445c85783899851a888001",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4821ad1e4800fadc2035e778",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53b70519656c81c66623aab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df9cdfbef905b42f9ba3b858",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "c4e94c53ea899569f7b793c6ef705e3bd5322274165d5fd89eafb6294881ed0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The energielening+ is granted only to natural persons who inherited or received a home; a construction company is not the borrower.",
+        "blind": true
+      },
+      "notes": "Arts. 7.9.2/0 (version 1454622) and 7.9.2/0/1 to 7.9.2/0/5 read in full; all quotes match and no later version is archived. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+      "inputSha256": "2b760f27f33b458320891f037ae59d332cd9d17752cedea6679d715e64c15444",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-50e8d67d7e72e0df5501297c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energy Decree art. 7.7.3 § 1 (definition of public organisations) not read; authentic Gazette text not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "2b760f27f33b458320891f037ae59d332cd9d17752cedea6679d715e64c15444",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The data request addresses public organisations (art. 7.7.3 § 1, third paragraph, Energy Decree) or offtakers of their buildings, not a private construction company as such.",
+        "blind": true
+      },
+      "notes": "Art. 6.7.7 (version 1508305, only version) and art. 6.7.6 (version 1471367) match; compared with art. 6.7.2 (1 GWh, private owners) and arts. 6.7.1, 6.7.3 to 6.7.5. The minimaal/meer dan boundary question is correctly left open. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692",
+      "inputSha256": "e68b11698ac3c9adb509c3229c41fc6744fba5450c46a3c59b15e119ae762e2d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0594c8c73e1e78cbcd78d7f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399cfd02e9f07ed9acdaea90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-867211b9b699b7721d8e0776",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c984186de090aaf02f135bdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1195e3ec1fcc2961188364a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and any later reopening instrument not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "e68b11698ac3c9adb509c3229c41fc6744fba5450c46a3c59b15e119ae762e2d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company (identified by enterprise number, art. 6.4.2 § 3, 1°) that was the offtaker of an access point with a small production installation could apply; the window closed before 1 January 2023.",
+        "blind": true
+      },
+      "notes": "Art. 6.4.2 (version 1449251, only archived version) read in full, including §§ 1 to 7; quotes and conditions match. No duplicate ACTIVE record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 33.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.8
+    }
+  ],
+  "notes": "Blind FINAL_REVIEW of changed revisions; each record verified against the archived binding texts at the base commit. lk-dfa51f10 attested non-blind because of known review exposure."
+}
