@@ -1,0 +1,45 @@
+{
+ "errors": [
+  {
+   "code": "PUBLICATION_EVIDENCE_BINDING_INVALID",
+   "message": "publish.sync: 1 evidence binding blocker(s); nothing was pushed"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-23T15:33:42Z",
+  "executorCommit": "90fa90b41db8d55a91e36da3f8accff13f53785b",
+  "requestCommit": "256e0679fc2817b563c381b40e6aca058e49d7ef",
+  "resourceUsage": {
+   "processCpuNanoseconds": 18112620553,
+   "processPeakRssBytes": 1137864704,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 6707986303,
+   "waitedChildCpuNanoseconds": 13490367000,
+   "waitedChildPeakRssBytes": 1306705920
+  },
+  "runAttempt": "1",
+  "runId": "51369366210",
+  "startedAt": "2026-12-23T15:33:22Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "publish.sync",
+ "requestId": "fr-96924d75-82f1-41dc-a8e9-d2c0a08667e2",
+ "requestSha256": "2c20e7cbc063e9a5fa3a14370ccb3a348116103cc4c3be129f2552aca3607fd6",
+ "result": {
+  "blockers": [
+   {
+    "actualDigest": "e91715b1fd924ad97919fc1c06cc8664cfe88df2d1d1ed6553071b27b73430f9",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-381c19f8-e092-4d90-8f78-8058529949c4",
+    "expectedDigest": "35f33152f5cc1086649485953b25d57680a0517a2a774d79a882a68b3436b8b8",
+    "propositionId": "lk-fc4916c8-bd92-4987-a25d-79b6e3f1aa4e",
+    "resultPath": "docs/legal-knowledge/review/results/lp-8abab9d35eff9e1937255aba-FINAL_REVIEW-claude-20261223-fr3.json"
+   }
+  ],
+  "stage": "publish.sync"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "flie-merge-queue",
+ "status": "STALE"
+}
