@@ -1,0 +1,825 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-e6bb7e57-a662-496a-ab46-f6555cf2ae91",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 879,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-6a98f951f92a63f3366e6dcf",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "startedAt": "2026-12-23T13:17:57Z",
+      "completedAt": "2026-12-23T13:23:00Z",
+      "assigned": [
+        "lk-07fa74d0-855f-454c-8f7d-be38f9dea8db",
+        "lk-141dd9e1-aef5-4ddb-ae25-59cef321576c",
+        "lk-1605dee7-c12a-4e0d-bc1b-b7da7389de2d",
+        "lk-47315b62-9bf3-4f48-9df3-9829e368f487",
+        "lk-5f0224b1-74cd-40f7-9e91-be89ad6376f2",
+        "lk-665d775a-17cd-46af-8a23-a553b05a875a",
+        "lk-6730e5c5-2edd-4a33-a6f4-4cde93fe18f7",
+        "lk-76bd7e3a-4248-47d2-8ec3-4581a917598c",
+        "lk-c614948d-42b8-4803-b319-b4a13aa78f78",
+        "lk-cc9c7408-40f0-431c-a80c-49ac19bc691b"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-07fa74d0-855f-454c-8f7d-be38f9dea8db",
+          "inputSha256": "1ceb210133981382b2b9f9aa33764ab24159b3ebd01e505b5c35952bcb0b517f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/conditions/2",
+              "explanation": "Art. 52 is a competence of the two Flemish ministers to set sign dimensions, placement and how works are signalled; it is not a condition of the executor's art. 55 duty and its implementing ministerial decree is not archived.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e7",
+                "e8"
+              ],
+              "proposedCorrection": "Move the art. 52 point to limitations (rules to be set by ministerial decree, not read) or keep it as context only."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c6811e36d20ff58989a2dc30",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-07eb2ebb82cb67391885fc34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee1947cf76b3130ca81e50d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f7cce2f204ad4694d0ea1408",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-57ae1811c145dda158379e08",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-340716f46485b863b2814211",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Royal decree of 3 June 2024 on the Code of the public road (definitions under art. 2, second paragraph): not archived with this source, not read.",
+            "Joint ministerial decree under art. 52 on signalling works: not archived, not read."
+          ],
+          "attestation": {
+            "propositionSha256": "1ceb210133981382b2b9f9aa33764ab24159b3ebd01e505b5c35952bcb0b517f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors executing works on Flemish public roads carry the signalling and authorisation duty of art. 55 from 1 June 2027.",
+            "blind": true
+          },
+          "notes": "Art. 55 read in full in the archived Justel text with arts. 1-2, 50-57 and 61-63; art. 62 as amended by BVR 26 June 2026 sets entry into force on 1 June 2027, so the rule is correctly stated as not yet in force on 23 December 2026. No other ACTIVE record states art. 55 (lk-4decdd2d is a Ghent municipal rule)."
+        },
+        {
+          "propositionId": "lk-141dd9e1-aef5-4ddb-ae25-59cef321576c",
+          "inputSha256": "8c1dde6b857f7844b73ee6775dfc5539c1683084af23b68287cdf8087dab169d",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record bundles four rules with different actors: the duty of whoever carries out works to mark them (art. 8, third sentence), the separate duty of whoever caused an obstruction to mark it with the road authority's fallback and cost recovery (art. 8, first two sentences, art. 10, second sentence), the road authority's competence to place traffic signs (art. 7) and the authority's cost of signs (art. 10, first sentence). Arts. 7 and 10 are placed under conditions although they do not condition the works-marking duty, and the actor field joins two actors with 'or'.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e7"
+              ],
+              "proposedCorrection": "Keep this record for the art. 8 works-marking duty of the executor of works; state the obstruction-marking duty with its authority fallback and cost recovery (art. 8, first two sentences; art. 10, second sentence) as a separate record; drop arts. 7 and 10, first sentence, or record them separately as authority rules.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c4b5c293552bad510c250e43",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-acdcc323c1d8e63d83885564",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-028d9b04174da38322faa5a4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-44f7e9e233a6a0c33e63aefc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0c3ae8d803aed96d20c5818e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-39c0b730522ee33b08f67242",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e9fd63c04d80dd7c2e7af45",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3e6ec4fb0300b26c5ccc4b00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-012c9649bf4573273f082f6c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5566286e9ed06aec86bcb6e1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7e457991cce9dea11f8d2e0c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish Government decree of 23 January 2009 (entry-into-force decree, art. 7): not archived, only the Codex comment was read."
+          ],
+          "attestation": {
+            "propositionSha256": "8c1dde6b857f7844b73ee6775dfc5539c1683084af23b68287cdf8087dab169d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies carrying out works on Flemish public roads must mark those works under art. 8.",
+            "blind": false
+          },
+          "notes": "Arts. 1-15 and 10/1-10/3 of the Codex JSON read; arts. 7, 8 and 10 have a single version from 5 April 2009 without end date; the decree entered into force on 5 April 2009 per the Codex document comment. The Flemish traffic regulation (from 1 June 2027) does not repeal this decree."
+        },
+        {
+          "propositionId": "lk-1605dee7-c12a-4e0d-bc1b-b7da7389de2d",
+          "inputSha256": "e9ca48aedcec5c7fc90403f441622e6113518c6e73b837f2ba2cf6dedc6c727f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b5bbc4e943873d6c76e9e1a4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f82b7ec03008fe1cb3602f35",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1399ee7fdb06c2a3860a0c1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-047e7d135d255598b84e83cf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-de5c51e0c0605746399fec02",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e6f5412354b98af84ee298fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7c24e8cfd3e6689c33a18ab4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c8daa3ac5f3a6f4ad658112",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-da246554e884a341863f179d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Decree of 26 April 2019 (art. 13) repealing the chapter containing art. 14 of the law of 28 December 1967: not archived; only the Codex empty version of art. 14 was read."
+          ],
+          "attestation": {
+            "propositionSha256": "e9ca48aedcec5c7fc90403f441622e6113518c6e73b837f2ba2cf6dedc6c727f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company applying for an environmental permit for works on second- or third-category unnavigable watercourses meets this advice step.",
+            "blind": false
+          },
+          "notes": "Art. 35 (version from 1 December 2025, no later version in the archive) read in full; art. 12 of the 1967 law (version from 20 July 2024) and empty art. 14 (from 29 June 2019) confirmed. The mismatch between art. 35, \u00a7 9 and current art. 12 is correctly left unresolved."
+        },
+        {
+          "propositionId": "lk-47315b62-9bf3-4f48-9df3-9829e368f487",
+          "inputSha256": "9e954748c3634384e39f65cb3b864ad6fcf1e43a3442c7be78aebf5ae67febcf",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/quantities",
+              "explanation": "The annex 18, B amounts are base amounts: VLAREL art. 54/2, \u00a7 1 (version from 3 May 2013) provides that they 'worden jaarlijks aangepast' to the health index (October of the previous year over October 2010, 113.46, rounded) and \u00a7 2 that the indexed amounts are published yearly. The record states 25, 30 and 100 euro as the yearly fee payable and its limitation says the amounts are merely 'allowed' to be indexed, so the stated quantities are not the amounts due.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "proposedCorrection": "State the amounts as annex 18, B base amounts subject to mandatory yearly indexation under art. 54/2, \u00a7 1, with the indexed amount published under \u00a7 2 (not archived, unknown); correct the limitation ('allows' to 'requires').",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The actor is all holders of a VLAREL recognition, but the quantities list only technician, airco-energy expert and company rows; expert rows (for example the noise and vibration expert, 100 euro) are left out without saying so.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Limit the actor to the listed categories or say that the other annex 18, B rows are not restated."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-25a282975625d7921b7f5234",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6a50d54d2fddfcefb4c8a905",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ffdbd49b3cf6a7806733f38",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-671b168c3917a74eae75905a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bf2368ed913f4ad41ded6ba7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-838bfd55a70c736453870119",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-743f7c4bdc979e7b19b4cbf0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-703c7f8145ff1a2b35f861e6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a2f55c5bc4aae5cbaf3e09c5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-74af18caec36e0f8648a9ff1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aed38ff61fc47a975f6c7f93",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f18698fe15aea237113d4cd9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f90b682ce7bf7f9a7f62bb52",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-770f04f32997ca5ffa5d9a73",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-895d00158733ce28b7a9a7f1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 54/2: mandatory yearly health-index indexation of annex 18 amounts"
+            },
+            {
+              "passageId": "p-482fa78652b49843b57c8df2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 54/1 version from 1 January 2027"
+            },
+            {
+              "passageId": "p-05ca564b477692740f383bdc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-299cc69857e00108a6372012",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8b8dd39db440c2b699a22c88",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c92d628ecb95fd10fc84e843",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a1783c31a444c6e256d03d1e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d3e2c0b2088ecfe8d0048d03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f2b5304d36a608f087734456",
+              "outcome": "CONTEXT_ONLY",
+              "note": "annex 18 version from 1 January 2027"
+            },
+            {
+              "passageId": "p-00d07ed4a213e557406e873b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8fac6c71bf06a5331fd62132",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-eeeb36bf7260f9a9679f5e85",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79cff4229780f473ec515fbb",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 55 version from 1 January 2027"
+            },
+            {
+              "passageId": "p-5e66257c3c50671a5a39ea76",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40af349db8ce4902ccd16f5e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Yearly indexed fee amounts published under VLAREL art. 54/2, \u00a7 2 and the health-index values: not archived, not read."
+          ],
+          "attestation": {
+            "propositionSha256": "9e954748c3634384e39f65cb3b864ad6fcf1e43a3442c7be78aebf5ae67febcf",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies holding a drilling, refrigeration or fire-protection company recognition, or employing recognised technicians, owe this supervision fee.",
+            "blind": false
+          },
+          "notes": "Arts. 54/1 (versions to 31 December 2026 and from 1 January 2027), 54/2, 55 \u00a7 2/2 and annex 18 (both versions) read in the archived Codex text; quoted wording, due dates, exemptions and the suspension/lapse rule are correct and unchanged from 1 January 2027 for the listed categories. lk-3e88c220 (proof of payment, art. 34, \u00a7 9) overlaps but states a different duty; not a duplicate."
+        },
+        {
+          "propositionId": "lk-5f0224b1-74cd-40f7-9e91-be89ad6376f2",
+          "inputSha256": "6581f3a2477009e3b1f8708d0a3764f275e373f07e5200b7ba614545a093b279",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "explanation": "The evidence and timing cite the art. 6 version from 1 January to 10 December 2026, which is no longer in force; the version from 11 December 2026 (and from 1 January 2027) has the same art. 6, 1\u00b0, c) wording.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e8"
+              ],
+              "proposedCorrection": "Cite the art. 6 version from 11 December 2026 as the current wording and keep the earlier version as history.",
+              "rootCause": "STALE_VERSION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-90bb5697c77a526a3d608f02",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f6c6164ef053fcbf5348a2cc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-249bc6a48b44d16b96006a10",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-841d56a1f20c4cf7b72c1a7b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f4d0be9119fdb71d977fa93",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78a9dbd97cd93248c61dad91",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-37ed6edf26a1bee103b19837",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fa8179b1028bdebef5ca8ad2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6801b64f63f57aeeec3b6f4c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-83e16c23e7ac83f2788a7f4f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-210680f2eccc32b92194e441",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c46f0930d183e4fce62e0d72",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fbde868f384bd1aa340a49c3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9560cc6c4357d024c490cfce",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM II annexes 4.5.2 and 4.5.3 and the royal decree of 2 April 1974: not read."
+          ],
+          "attestation": {
+            "propositionSha256": "6581f3a2477009e3b1f8708d0a3764f275e373f07e5200b7ba614545a093b279",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies may need to hire a recognised noise and vibration expert where VLAREM II or a permit requires an acoustic study.",
+            "blind": false
+          },
+          "notes": "VLAREL art. 6, 1\u00b0, c) (versions to 10 December 2026 and from 11 December 2026), art. 11 and art. 91 read; VLAREM II art. 1.3.1.1, \u00a7 2 (from 1 April 2019) read in the archived Codex copies. No duplicate ACTIVE record found."
+        },
+        {
+          "propositionId": "lk-665d775a-17cd-46af-8a23-a553b05a875a",
+          "inputSha256": "2fd4a442e7e5d9e92b67f65374bc0e4f6ed2f0cc718fec4d3aa5bafcf0b64aba",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Five separate reporting and record-keeping duties (points 7\u00b0, 8\u00b0, 9\u00b0, 12\u00b0, 13\u00b0) are combined; acceptable as one cluster of DOV duties of the same actor, but point 7\u00b0 also requires compliance with the applicable environmental conditions, which is not mentioned.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Mention or expressly exclude the last clause of point 7\u00b0 ('houdt zich aan de geldende milieuvoorwaarden')."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bc89f6459e3f72dfe019f4ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-845b0f007a8dcbd78183f0e1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-308148606eb1e7f5dcd435ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-092a2bc275e1c228fb9e8f81",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 53/6 version from 1 January 2027: points 7-10, 12, 13 unchanged"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM II arts. 5.53.6.1.2, \u00a7 2 and 5.53.6.6.1: not read for this item."
+          ],
+          "attestation": {
+            "propositionSha256": "2fd4a442e7e5d9e92b67f65374bc0e4f6ed2f0cc718fec4d3aa5bafcf0b64aba",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies recognised as drilling companies (dewatering, boreholes) bear these duties.",
+            "blind": false
+          },
+          "notes": "Art. 53/6 read in both versions (to 31 December 2026 and from 1 January 2027); quoted points unchanged. lk-8a43afdf states the VLAREM II flow-meter duty, not this VLAREL duty; no duplicate."
+        },
+        {
+          "propositionId": "lk-6730e5c5-2edd-4a33-a6f4-4cde93fe18f7",
+          "inputSha256": "448632f259efe3448a332b05858b839483e14355a10074b7dbf9c579ab75e34c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "That the 1975 Road Code is repealed 'at the same time' by the federal government and the regions and that the decree is read together with the royal decree of 3 June 2024 comes from the preamble (Motivering), not from an operative article.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e6",
+                "e7"
+              ],
+              "proposedCorrection": "Label e6 and e7 as preamble statements; only art. 61 (repeal for Flanders) and art. 2 (definitions) are operative."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e2bbb6811dbf33a7c42fe427",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6a3ffd3cfd288f888e55db54",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-85e18185c3a0ba600d89bf96",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5f39022c3539bebdd0f242a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-da66ec27b48244ef0bde6917",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5266f9d7f33372debb099edc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-50ca62741d7cd66cc20924e6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2afff791fdb8f0231bc4a29d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a4b8549961f39363b14fa27b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c12b76eeef1db2c3541c1135",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6668cd77f0620334ac99112c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-744580074a94b9e2d2a27771",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12aea6a5af80fb8c9fb45508",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Royal decree of 3 June 2024 on the Code of the public road: not part of this source, not read."
+          ],
+          "attestation": {
+            "propositionSha256": "448632f259efe3448a332b05858b839483e14355a10074b7dbf9c579ab75e34c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Company drivers, vehicles and road works in Flanders become subject to this regulation from 1 June 2027.",
+            "blind": true
+          },
+          "notes": "Arts. 1, 2, 61-63, preamble and header read in the archived Justel text; the archived start-date decree of 26 June 2026 (art. 1) confirms the replacement of 1 September 2026 by 1 June 2027. No duplicate ACTIVE record found."
+        },
+        {
+          "propositionId": "lk-76bd7e3a-4248-47d2-8ec3-4581a917598c",
+          "inputSha256": "c8edc778ed46adfcdd5063a456add34261b69c1682d479b75fa5aafbd429f426",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-047e7d135d255598b84e83cf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-de5c51e0c0605746399fec02",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e6f5412354b98af84ee298fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aab14f4acf0f5304824a15c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9cefbd18e93a914646d70d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7ae35afb6a4c23ccab2f15de",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b5b94350d786823fee390cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f74188696ddc3e9eb3beb0f7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Integrated Water Policy Decree art. 1.2.2 (objectives referred to in art. 12): not read."
+          ],
+          "attestation": {
+            "propositionSha256": "c8edc778ed46adfcdd5063a456add34261b69c1682d479b75fa5aafbd429f426",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies carrying out works on, over or under an unnavigable watercourse need this authorisation.",
+            "blind": false
+          },
+          "notes": "Arts. 1, 7, 11, 12 (version from 20 July 2024), 19 (from 15 June 2024) and 20 read in the archived Codex JSON; no later version of art. 12. No duplicate ACTIVE record (lk-1605dee7 states the permit-advice rule and refers to this one)."
+        },
+        {
+          "propositionId": "lk-c614948d-42b8-4803-b319-b4a13aa78f78",
+          "inputSha256": "f8b4a72254c1c23c2efd742c16004385627bc1ecab5cb7b5cec551d498f1fbc8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The action omits that the inspection data must be kept so that the course of the inspection can be checked (4\u00b0) and that the expert must pass the refresher exam (6\u00b0); the last paragraph of art. 39/1 (refresher before using the by-right recognition when the competence certificate is older than five years) is not mentioned.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4",
+                "e6"
+              ],
+              "proposedCorrection": "Add the record-keeping manner and the exam to the action, and note the last paragraph of art. 39/1 or refer to the record that states it."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a24c2252bf52bf39e24ac122",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75218895d2230b033e383519",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0cafff3531c292a2941c89a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b45c4a293b17f42b460d83d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-91228dfe74eae1f76ecdf5db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c57a4c977ef2c4e79620047",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM II art. 5.16.3.3, \u00a7 3: not read for this item."
+          ],
+          "attestation": {
+            "propositionSha256": "f8b4a72254c1c23c2efd742c16004385627bc1ecab5cb7b5cec551d498f1fbc8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction or installation companies whose staff act as recognised airco-energy experts are bound by these usage requirements.",
+            "blind": true
+          },
+          "notes": "Art. 39/1 (single version from 1 January 2026) and art. 58/1 (from 1 July 2024) read in full; quotations correct."
+        },
+        {
+          "propositionId": "lk-cc9c7408-40f0-431c-a80c-49ac19bc691b",
+          "inputSha256": "ddd1c0f63800f64ef4bbb554e9bdcf8c69925967fff9cc3ad8703f8029d31064",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-8f738a2e8fa9d17bc400da3b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-092a2bc275e1c228fb9e8f81",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-880b45f9edff0c1fba40ae8a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-845b0f007a8dcbd78183f0e1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 53/6 version to 31 December 2026: no point 11"
+            }
+          ],
+          "unreadSources": [
+            "Amending decree inserting art. 53/6, 11\u00b0 (and any transitional rule or ministerial implementing rules): not archived, not read."
+          ],
+          "attestation": {
+            "propositionSha256": "ddd1c0f63800f64ef4bbb554e9bdcf8c69925967fff9cc3ad8703f8029d31064",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies recognised as drilling companies must fit their drilling equipment with GPS tracking from 1 January 2027.",
+            "blind": false
+          },
+          "notes": "Both art. 53/6 versions read; point 11\u00b0 appears only in the version from 1 January 2027 and no transitional provision was found in the archived VLAREL text. Equipment tracking, not employee location tracking."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.2
+        }
+      ]
+    }
+  },
+  "baseCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+  "createdAt": "2026-12-23T13:23:24Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
