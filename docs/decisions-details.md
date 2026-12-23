@@ -1926,3 +1926,13 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC34, BC3.
 
 **Owning detail** — [ADR 0081](adr/0081-billretainment-consultation.md).
+
+## D-f50c52e5-77e5-4261-84ed-246620e9dab1
+
+**Public works contracts: claims, payment and acceptance periods**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner accepted the ticket on 5 December 2026.
+
+**Decision and reason** — The server keeps the facts and the browser works out every period, so a corrected day corrects its deadlines. Administrators only in this slice. Days are calendar days and never moved, no interest is computed, and a passed deadline refuses nothing.
+
+**Owning detail** — [ADR 0082](adr/0082-public-works-contracts.md).

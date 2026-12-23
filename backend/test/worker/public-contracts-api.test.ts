@@ -1,0 +1,163 @@
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
+
+// BC25, ADR 0082: a project's public works contract and its claims, for administrators. The server
+// keeps the facts only; deadlines are the browser's.
+const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+const PATH = `/api/v1/projects/${PROJECT}/public-contract`;
+
+const terms = (over: Record<string, unknown> = {}) => ({
+  version: 0,
+  authority: ' Town of  Example (synthetic) ',
+  reference: 'SYNTH-2026-01',
+  guaranteeBasisPoints: 500,
+  warrantyMonths: 12,
+  processingDays: 30,
+  estimatedValueCents: 25_000_000,
+  orderedOn: '2026-01-15',
+  completedOn: null,
+  provisionalOn: null,
+  finalOn: null,
+  ...over,
+});
+const facts = (over: Record<string, unknown> = {}) => ({
+  projectId: PROJECT,
+  version: 0,
+  label: '1',
+  amountCents: 5_000_000,
+  receivedOn: '2026-03-02',
+  recordOn: null,
+  invoiceOn: null,
+  suspendedDays: 0,
+  paidOn: null,
+  ...over,
+});
+
+let admin = '';
+beforeEach(async () => {
+  await resetDatabase();
+  admin = await signIn(DEMO.admin);
+});
+
+const put = (path: string, body: unknown, cookie = admin) =>
+  call(path, { method: 'PUT', cookie, body });
+const claimPath = (id: string): string => `/api/v1/public-claims/${id}`;
+const read = async () =>
+  json<{ contract: Record<string, unknown> | null; claims: Record<string, unknown>[] }>(
+    await call(PATH, { cookie: admin }),
+  );
+const refusal = async (response: Response): Promise<unknown[]> => {
+  const { field, reason } = await json<{ field?: string; reason?: string }>(response);
+  return [response.status, field ?? null, reason];
+};
+
+describe('public contracts', () => {
+  it('marks a project, changes its terms against the version read and undoes the marking', async () => {
+    expect(await read()).toEqual({ contract: null, claims: [] });
+    expect((await put(PATH, terms())).status).toBe(200);
+    expect((await read()).contract).toEqual({
+      ...terms({ version: 1, authority: 'Town of Example (synthetic)' }),
+      projectId: PROJECT,
+    });
+    expect(await refusal(await put(PATH, terms()))).toEqual([409, null, 'stale-version']);
+    expect(await refusal(await put(PATH, terms({ version: 7 })))).toEqual([
+      409,
+      null,
+      'stale-version',
+    ]);
+    expect((await put(PATH, terms({ version: 1, provisionalOn: '2026-09-01' }))).status).toBe(200);
+    expect((await read()).contract).toMatchObject({ version: 2, provisionalOn: '2026-09-01' });
+    expect((await call(PATH, { method: 'DELETE', cookie: admin })).status).toBe(200);
+    expect((await call(PATH, { method: 'DELETE', cookie: admin })).status).toBe(404);
+    expect((await read()).contract).toBeNull();
+    // A change to a contract that is gone does not bring it back.
+    expect((await put(PATH, terms({ version: 2 }))).status).toBe(409);
+    expect((await read()).contract).toBeNull();
+  });
+
+  it('records a claim once, changes it, and keeps the contract while it has claims', async () => {
+    const id = crypto.randomUUID();
+    expect(await refusal(await put(claimPath(id), facts()))).toEqual([
+      409,
+      null,
+      'no-public-contract',
+    ]);
+    await put(PATH, terms());
+    expect((await put(claimPath(id), facts())).status).toBe(200);
+    expect((await put(claimPath(id), facts())).status).toBe(200);
+    expect(await refusal(await put(claimPath(id), facts({ label: '2' })))).toEqual([
+      409,
+      null,
+      'stale-version',
+    ]);
+    const changed = facts({ version: 1, recordOn: '2026-03-20', invoiceOn: '2026-03-27' });
+    expect((await put(claimPath(id), changed)).status).toBe(200);
+    expect((await read()).claims).toEqual([{ ...changed, id, version: 2 }]);
+    expect(await refusal(await call(PATH, { method: 'DELETE', cookie: admin }))).toEqual([
+      409,
+      null,
+      'has-claims',
+    ]);
+    expect((await call(claimPath(id), { method: 'DELETE', cookie: admin })).status).toBe(200);
+    expect((await call(claimPath(id), { method: 'DELETE', cookie: admin })).status).toBe(404);
+    const audit = await env.DB.prepare(
+      "SELECT action, metadata FROM audit_events WHERE action LIKE 'project.public-%' ORDER BY rowid",
+    ).all<{ action: string; metadata: string }>();
+    // One event per change that was made; none for a repeat or a refusal, and no content.
+    expect(
+      audit.results.map(({ action, metadata }) => [action, JSON.parse(metadata) as unknown]),
+    ).toEqual([
+      ['project.public-contract-saved', { version: 1 }],
+      ['project.public-claim-saved', { claimId: id, version: 1 }],
+      ['project.public-claim-saved', { claimId: id, version: 2 }],
+      ['project.public-claim-removed', { claimId: id }],
+    ]);
+  });
+
+  it('refuses values that are not facts of a contract or a claim', async () => {
+    for (const [over, field, reason] of [
+      [{ authority: ' ' }, 'authority', 'required'],
+      [{ guaranteeBasisPoints: 10_001 }, 'guaranteeBasisPoints', 'range'],
+      [{ warrantyMonths: 1.5 }, 'warrantyMonths', 'range'],
+      [{ processingDays: 45 }, 'processingDays', 'unknown'],
+      [{ orderedOn: '2026-02-30' }, 'orderedOn', 'date'],
+      [{ provisionalOn: '2026-09-02', finalOn: '2026-09-01' }, 'finalOn', 'order'],
+      [{ version: undefined }, 'version', 'required'],
+    ] as const)
+      expect(await refusal(await put(PATH, terms(over)))).toEqual([422, field, reason]);
+    await put(PATH, terms());
+    for (const [over, field, reason] of [
+      [{ label: '' }, 'label', 'required'],
+      [{ amountCents: 0 }, 'amountCents', 'range'],
+      [{ receivedOn: null }, 'receivedOn', 'required'],
+      [{ paidOn: '2026-03-01' }, 'paidOn', 'order'],
+      [{ suspendedDays: -1 }, 'suspendedDays', 'range'],
+    ] as const)
+      expect(await refusal(await put(claimPath(crypto.randomUUID()), facts(over)))).toEqual([
+        422,
+        field,
+        reason,
+      ]);
+  });
+
+  it('is for administrators only, on a project that exists', async () => {
+    await put(PATH, terms());
+    const id = crypto.randomUUID();
+    await put(claimPath(id), facts());
+    for (const who of [DEMO.supervisor, DEMO.employee]) {
+      const cookie = await signIn(who);
+      expect((await call(PATH, { cookie })).status).toBe(403);
+      expect((await put(PATH, terms({ version: 1 }), cookie)).status).toBe(403);
+      expect((await call(PATH, { method: 'DELETE', cookie })).status).toBe(403);
+      expect((await put(claimPath(id), facts({ version: 1 }), cookie)).status).toBe(403);
+      expect((await call(claimPath(id), { method: 'DELETE', cookie })).status).toBe(403);
+    }
+    expect((await call(PATH)).status).toBe(401);
+    const unknown = crypto.randomUUID();
+    expect(
+      (await call(`/api/v1/projects/${unknown}/public-contract`, { cookie: admin })).status,
+    ).toBe(404);
+    expect((await put(claimPath(id), facts({ projectId: unknown }))).status).toBe(404);
+  });
+});

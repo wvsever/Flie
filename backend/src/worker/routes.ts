@@ -46,6 +46,12 @@ export type RouteId =
   | 'project.certificates.list'
   | 'project.certificates.add'
   | 'projectCertificate.remove'
+  // A project's public works contract and its claims (BC25, ADR 0082).
+  | 'project.publicContract.get'
+  | 'project.publicContract.save'
+  | 'project.publicContract.remove'
+  | 'publicClaim.save'
+  | 'publicClaim.remove'
   | 'dossier.get'
   | 'dossierDocuments.create'
   | 'dossierDocument.update'
@@ -514,6 +520,18 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'project.certificates.list', POST: 'project.certificates.add' },
   },
   { path: '/project-certificates/:id', methods: { DELETE: 'projectCertificate.remove' } },
+  {
+    path: '/projects/:id/public-contract',
+    methods: {
+      GET: 'project.publicContract.get',
+      PUT: 'project.publicContract.save',
+      DELETE: 'project.publicContract.remove',
+    },
+  },
+  {
+    path: '/public-claims/:id',
+    methods: { PUT: 'publicClaim.save', DELETE: 'publicClaim.remove' },
+  },
   {
     path: '/projects/:id/visits',
     methods: { GET: 'project.visits.list', POST: 'project.visits.create' },

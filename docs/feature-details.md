@@ -764,7 +764,7 @@ For a private customer's quotation, show the ten-year liability insurance mentio
 
 **Public works claims, deadlines and acceptances**
 
-**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
+**Status** — Partly implemented, locally, 23 December 2026: administrators mark a project as a public works contract, type its claims and see the periods ([ADR 0082](adr/0082-public-works-contracts.md), accepted by the agent; evidence [EV-146c5ffe-f84f-45ee-821e-f639e8f95d57](test-and-release-evidence-details.md#ev-146c5ffe-f84f-45ee-821e-f639e8f95d57)). The claim document from approved quantities, the supervisor's view and the reference on the e-invoice are not built. Accepted by the project owner on 5 December 2026; nothing validated by a specialist.
 
 For a public contract, record the claim, the authority's record, the invoice and the payment with their days, and show the invoice and processing deadlines, days late with the interest rule cited, the acceptance windows, the end of the warranty and which half of the guarantee is due back (royal decree of 14 January 2013, arts. 69, 93 and 95; the invoice is asked within five days of the authority's record, art. 95, § 2, 2°). Flie files nothing on a government portal and moves no money.
 

@@ -50,3 +50,4 @@
 | [EV-f39a1703-5352-4abb-9585-7ed54dee8607](test-and-release-evidence-details.md#ev-f39a1703-5352-4abb-9585-7ed54dee8607) | Withheld amounts saved with a payment (BC34) |
 | [EV-57a833d5-461a-41f1-9569-fd033dfb90a6](test-and-release-evidence-details.md#ev-57a833d5-461a-41f1-9569-fd033dfb90a6) | Invoices received from suppliers (BC38) |
 | [EV-3ae2d9cf-b566-4194-9f7a-dce8819ba616](test-and-release-evidence-details.md#ev-3ae2d9cf-b566-4194-9f7a-dce8819ba616) | Asking RSZ's withholding service about one company (BC34) |
+| [EV-146c5ffe-f84f-45ee-821e-f639e8f95d57](test-and-release-evidence-details.md#ev-146c5ffe-f84f-45ee-821e-f639e8f95d57) | Public works contracts, claims and periods (BC25) |

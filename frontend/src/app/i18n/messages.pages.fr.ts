@@ -1151,6 +1151,84 @@ export const pagesFr: PageMessages = {
   'certificates.kind.demolition': 'Attestation de démolition',
   'certificates.kind.warranty': 'Garantie',
   'certificates.kind.other': 'Autre document',
+  'publicContract.title': 'Marché public de travaux',
+  'publicContract.intro':
+    'Pour un marché avec une autorité publique : Flie calcule les délais de paiement et de réception à partir des jours que vous enregistrez. Il n’introduit aucune déclaration de créance, ne calcule aucun intérêt et ne dit rien des autres contrats.',
+  'publicContract.mark': 'C’est un marché public de travaux',
+  'publicContract.unmark': 'Pas un marché public',
+  'publicContract.unmarked': 'Ce projet n’est plus indiqué comme marché public.',
+  'publicContract.terms': 'Conditions du marché',
+  'publicContract.changeTerms': 'Modifier les conditions',
+  'publicContract.claim': 'Déclaration de créance',
+  'publicContract.claimName': 'Déclaration de créance {label}',
+  'publicContract.addClaim': 'Ajouter une déclaration de créance',
+  'publicContract.noClaims': 'Aucune déclaration de créance enregistrée.',
+  'publicContract.change': 'Modifier',
+  'publicContract.changeOne': 'Modifier {name}',
+  'publicContract.remove': 'Supprimer',
+  'publicContract.removeOne': 'Supprimer {name}',
+  'publicContract.removed': '{name} supprimée.',
+  'publicContract.saved': 'Enregistré.',
+  'publicContract.badValue': 'Vérifiez les montants, le pourcentage et les nombres.',
+  'publicContract.badOrder':
+    'Un jour est trop tôt : rien dans une déclaration de créance ne peut précéder sa réception par l’autorité, et la réception définitive ne peut précéder la réception provisoire.',
+  'publicContract.late': 'En retard',
+  'publicContract.source':
+    'Arrêté royal du 14 janvier 2013, art. 25, 69, 92, 93 et 95, en vigueur depuis le 1er janvier 2025 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez si un délai qui se termine un week-end ou un jour férié est prolongé. Un marché plus ancien peut suivre des règles antérieures, et vos documents du marché peuvent prévoir autre chose.',
+  'publicContract.noGuarantee': 'Aucun cautionnement enregistré.',
+  'publicContract.guaranteeNoValue':
+    'Cautionnement de {percentage}. Indiquez la valeur du contrat dans l’étendue du projet pour voir les montants.',
+  'publicContract.guaranteeOf': 'Cautionnement de {percentage} de la valeur du contrat : {amount}.',
+  'publicContract.guaranteeBelow':
+    'Sous un montant d’attribution de 50 000 €, l’autorité ne peut pas exiger de cautionnement.',
+  'publicContract.dueFirst':
+    'Cautionnement à libérer après la réception provisoire : {first} ; après la réception définitive : {second}. Moins ce que vous devez éventuellement à l’autorité.',
+  'publicContract.dueAll':
+    'Cautionnement à libérer en totalité : {amount}, moins ce que vous devez éventuellement à l’autorité.',
+  'publicContract.provisionalBy':
+    'Procès-verbal de réception provisoire, ou de refus, au plus tard le {day}, dès que les résultats des essais sont connus.',
+  'publicContract.provisional': 'Réception provisoire le {day}.',
+  'publicContract.warrantyEnds':
+    'Le délai de garantie se termine le {day}. Le procès-verbal de réception définitive, ou de refus, est établi entre le {from} et ce jour.',
+  'publicContract.final': 'Réception définitive le {day}.',
+  'publicContract.eInvoice.expected':
+    'Une facture électronique selon la norme européenne (EN 16931) est attendue, avec la référence du marché.',
+  'publicContract.eInvoice.check': 'Facture électronique : vérifiez les documents du marché.',
+  'publicContract.eInvoice.unknown':
+    'Indiquez la valeur estimée et le jour du lancement ou de la commande pour voir si une facture électronique est attendue.',
+  'publicContract.received': 'Reçue par l’autorité le {day}.',
+  'publicContract.waitingRecord': 'Le procès-verbal de l’autorité n’est pas encore arrivé.',
+  'publicContract.invoiceDue':
+    'Envoyez la facture au plus tard le {day} : cinq jours après le procès-verbal de l’autorité.',
+  'publicContract.invoiced': 'Facture envoyée le {day}.',
+  'publicContract.invoiceLate':
+    'Facture en retard (jours) : {count}. Ces jours s’ajoutent au délai de paiement.',
+  'publicContract.payBy': 'À payer au plus tard le {day}.',
+  'publicContract.payBySuspended':
+    'À payer au plus tard le {day}, et un jour plus tard pour chaque jour où la facture manque encore.',
+  'publicContract.paid': 'Payée le {day}.',
+  'publicContract.lateBy':
+    'En retard (jours) : {count}. Si vous avez rempli vos propres obligations, un intérêt et 40 € sont dus sans mise en demeure (art. 69, §§ 1 et 2).',
+  'publicContract.processing.30': '30 jours',
+  'publicContract.processing.60': '60 jours, pour une autorité reconnue pour les soins de santé',
+  'publicContract.field.label': 'Numéro ou nom de la déclaration de créance',
+  'publicContract.field.amount': 'Montant hors TVA (€)',
+  'publicContract.field.receivedOn': 'Reçue par l’autorité, avec l’état détaillé',
+  'publicContract.field.recordOn': 'Procès-verbal de l’autorité reçu (facultatif)',
+  'publicContract.field.invoiceOn': 'Facture envoyée (facultatif)',
+  'publicContract.field.suspendedDays': 'Autres jours de suspension',
+  'publicContract.field.paidOn': 'Payée (facultatif)',
+  'publicContract.field.authority': 'Pouvoir adjudicateur',
+  'publicContract.field.reference': 'Référence du marché (facultatif)',
+  'publicContract.field.guarantee': 'Cautionnement (%)',
+  'publicContract.field.warrantyMonths': 'Délai de garantie en mois, 0 pour une seule réception',
+  'publicContract.field.processingDays': 'Délai de paiement',
+  'publicContract.field.estimatedValue': 'Valeur estimée du marché hors TVA (€, facultatif)',
+  'publicContract.field.orderedOn': 'Lancé ou commandé le (facultatif)',
+  'publicContract.field.completedOn':
+    'Travaux terminés, ou demande de réception reçue (facultatif)',
+  'publicContract.field.provisionalOn': 'Réception provisoire (facultatif)',
+  'publicContract.field.finalOn': 'Réception définitive (facultatif)',
   'chain.title': 'Chaîne d’entreprises ({count})',
   'chain.empty': 'Aucune entreprise enregistrée. Commencez par le maître d’ouvrage.',
   'chain.own': 'notre entreprise',

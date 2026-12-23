@@ -1457,6 +1457,46 @@ async function projectCertificates(): Promise<void> {
 }
 
 /**
+ * The school is built for a synthetic municipality (BC25, ADR 0082): one claim is paid, and the
+ * second waits for the invoice the municipality's record asked for.
+ */
+async function publicContract(): Promise<void> {
+  const project = projectIds.school;
+  await api('admin', 'PUT', `/projects/${project}/public-contract`, {
+    version: 0,
+    authority: 'Municipality of Example (demo)',
+    reference: 'SYNTH-PUB-2026-01',
+    guaranteeBasisPoints: 500,
+    warrantyMonths: 12,
+    processingDays: 30,
+    estimatedValueCents: 24_000_000,
+    orderedOn: addDays(today, -120),
+    completedOn: null,
+    provisionalOn: null,
+    finalOn: null,
+  });
+  const received = { projectId: project, version: 0, suspendedDays: 0 };
+  await api('admin', 'PUT', `/public-claims/${randomUUID()}`, {
+    ...received,
+    label: '1',
+    amountCents: 3_250_000,
+    receivedOn: addDays(today, -60),
+    recordOn: addDays(today, -48),
+    invoiceOn: addDays(today, -45),
+    paidOn: addDays(today, -33),
+  });
+  await api('admin', 'PUT', `/public-claims/${randomUUID()}`, {
+    ...received,
+    label: '2',
+    amountCents: 4_180_000,
+    receivedOn: addDays(today, -12),
+    recordOn: addDays(today, -2),
+    invoiceOn: null,
+    paidOn: null,
+  });
+}
+
+/**
  * Last week's travel of the same two (BC35, ADR 0077 amendment): the first drove the other in the
  * van on Monday and Tuesday, and on Wednesday the Gent worker came by train and bus.
  */
@@ -3851,6 +3891,14 @@ const NOT_IN_SNAPSHOT = new Set([
   'rate_limit_refusals',
 ]);
 const DATE_COLUMNS = new Set([
+  'ordered_on',
+  'completed_on',
+  'provisional_on',
+  'final_on',
+  'received_on',
+  'record_on',
+  'invoice_on',
+  'paid_on',
   'starts_on',
   'ends_on',
   'week_start',
@@ -4128,6 +4176,7 @@ async function main(): Promise<void> {
     const scoped = await regionsAndScope();
     const chained = await projectChain();
     await projectCertificates();
+    await publicContract();
     const lending = await lendingChain();
     const lent = await lendingNote();
     const quoted = await quotation();

@@ -1,0 +1,186 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import type { Project } from '../api/models';
+import { localToday, shiftDays } from '../shared/today';
+import { settle } from '../testing/settle';
+import { ProjectPublicContract } from './project-public-contract';
+import type { PublicClaim, PublicContract } from './public-contract-rules';
+
+// BC25, ADR 0082: a public works contract and its claims; synthetic data.
+const PROJECT: Project = {
+  id: 'p1',
+  label: 'School (synthetic)',
+  contractValueExclVatCents: 25_000_000,
+  contractRole: 'main-contractor',
+  subcontractingLevels: 0,
+  priorNotice: null,
+  state: 'active',
+  version: 1,
+};
+const PATH = '/api/v1/projects/p1/public-contract';
+const CONTRACT: PublicContract = {
+  projectId: 'p1',
+  authority: 'Town (synthetic)',
+  reference: 'SYNTH-1',
+  guaranteeBasisPoints: 500,
+  warrantyMonths: 12,
+  processingDays: 30,
+  estimatedValueCents: 25_000_000,
+  orderedOn: '2026-01-15',
+  completedOn: null,
+  provisionalOn: null,
+  finalOn: null,
+  version: 3,
+};
+const today = localToday('Europe/Brussels');
+const CLAIM: PublicClaim = {
+  id: 'c1',
+  projectId: 'p1',
+  label: '1',
+  amountCents: 5_000_000,
+  receivedOn: shiftDays(today, -33),
+  recordOn: shiftDays(today, -15),
+  invoiceOn: shiftDays(today, -8),
+  suspendedDays: 0,
+  paidOn: null,
+  version: 2,
+};
+
+describe('ProjectPublicContract (BC25)', () => {
+  let fixture: ComponentFixture<ProjectPublicContract>;
+  let http: HttpTestingController;
+  const root = (): HTMLElement => fixture.nativeElement as HTMLElement;
+  const text = (selector: string): string =>
+    root().querySelector(selector)?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+  const button = (label: string): HTMLButtonElement => {
+    const found = [...root().querySelectorAll('button')].find(
+      (b) => (b.getAttribute('aria-label') ?? b.textContent.trim()) === label,
+    );
+    if (found === undefined) throw new Error(`no button ${label}`);
+    return found;
+  };
+  const set = (name: string, value: string): void => {
+    const input = root().querySelector<HTMLInputElement>(`[name="${name}"]`);
+    if (input === null) throw new Error(`no ${name}`);
+    input.value = value;
+    input.dispatchEvent(new Event('input'));
+  };
+  const submit = async (): Promise<void> => {
+    root().querySelector('form')?.dispatchEvent(new Event('submit'));
+    await settle(fixture);
+  };
+  const answer = async (contract: PublicContract | null, claims: PublicClaim[]): Promise<void> => {
+    http.expectOne({ method: 'GET', url: PATH }).flush({ contract, claims });
+    await settle(fixture);
+  };
+  async function open(contract: PublicContract | null, claims: PublicClaim[] = []): Promise<void> {
+    http.expectNone(PATH);
+    const details = root().querySelector('details');
+    if (details === null) throw new Error('no details');
+    details.open = true;
+    details.dispatchEvent(new Event('toggle'));
+    await answer(contract, claims);
+  }
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(ProjectPublicContract);
+    fixture.componentRef.setInput('project', PROJECT);
+    fixture.detectChanges();
+  });
+  afterEach(() => {
+    http.verify();
+    fixture.destroy();
+  });
+
+  it('says nothing about a project that is not marked, and marks it with the usual terms', async () => {
+    await open(null);
+    expect(root().querySelector('[data-terms]')).toBeNull();
+    button('This is a public works contract').click();
+    await settle(fixture);
+    set('authority', 'Town (synthetic)');
+    set('guarantee', 'five');
+    await submit();
+    http.expectNone({ method: 'PUT', url: PATH });
+    expect(text('[role="alert"]')).toContain('Check the amounts');
+    set('guarantee', '5');
+    await submit();
+    const put = http.expectOne({ method: 'PUT', url: PATH });
+    expect(put.request.body).toEqual({
+      version: 0,
+      authority: 'Town (synthetic)',
+      reference: null,
+      guaranteeBasisPoints: 500,
+      warrantyMonths: 12,
+      processingDays: 30,
+      estimatedValueCents: null,
+      orderedOn: null,
+      completedOn: null,
+      provisionalOn: null,
+      finalOn: null,
+    });
+    put.flush({});
+    await settle(fixture);
+    await answer(CONTRACT, []);
+    expect(root().querySelector('form')).toBeNull();
+    expect(text('[data-terms]')).toContain('Guarantee of 5% of the contract value: €12,500.00.');
+    expect(text('[data-terms]')).toContain('An electronic invoice');
+  });
+
+  it('shows a late payment with its rule, and the days a late invoice added', async () => {
+    await open(CONTRACT, [CLAIM]);
+    const claim = text('[data-claim]');
+    // Received 33 days ago, and the invoice two days late: due a day ago.
+    expect(claim).toContain('Claim 1 · €50,000.00 Late');
+    expect(claim).toContain('Invoice late by (days): 2.');
+    expect(claim).toContain('Late by (days): 1. If you met your own obligations, interest and €40');
+    expect(text('details')).toContain('no specialist has checked this');
+  });
+
+  it('shows which half of the guarantee is due back after the provisional acceptance', async () => {
+    await open({ ...CONTRACT, provisionalOn: '2026-09-01' });
+    expect(text('[data-terms]')).toContain('after the provisional acceptance: €6,250.00');
+    expect(text('[data-terms]')).toContain('Warranty ends on 1 Sept 2027');
+  });
+
+  it('changes a claim against the version read, and shows what is stored after a refusal', async () => {
+    await open(CONTRACT, [CLAIM]);
+    button('Change Claim 1').click();
+    await settle(fixture);
+    set('paidOn', '2020-01-01');
+    await submit();
+    const put = http.expectOne({ method: 'PUT', url: '/api/v1/public-claims/c1' });
+    expect(put.request.body).toMatchObject({
+      projectId: 'p1',
+      version: 2,
+      amountCents: 5_000_000,
+      paidOn: '2020-01-01',
+    });
+    put.flush(
+      { status: 422, field: 'paidOn', reason: 'order' },
+      { status: 422, statusText: 'Unprocessable' },
+    );
+    await settle(fixture);
+    await answer(CONTRACT, [CLAIM]);
+    expect(text('[role="alert"]')).toContain('A day comes too early');
+    expect(root().querySelector('form')).not.toBeNull();
+  });
+
+  it('removes a claim, and undoes the marking only without claims', async () => {
+    await open(CONTRACT, [CLAIM]);
+    expect(() => button('Not a public contract')).toThrow();
+    button('Remove Claim 1').click();
+    http.expectOne({ method: 'DELETE', url: '/api/v1/public-claims/c1' }).flush({});
+    await settle(fixture);
+    await answer(CONTRACT, []);
+    button('Not a public contract').click();
+    http.expectOne({ method: 'DELETE', url: PATH }).flush({});
+    await settle(fixture);
+    await answer(null, []);
+    expect(text('[role="status"]')).toContain('no longer marked');
+  });
+});

@@ -187,6 +187,8 @@ import * as wageCategories from '../application/wage-categories';
 import { D1WageCategoryStore } from './adapters/d1-wage-category-store';
 import * as travelDays from '../application/travel-days';
 import * as projectCertificates from '../application/project-certificates';
+import * as publicContracts from '../application/public-contracts';
+import { D1PublicContractStore } from './adapters/d1-public-contract-store';
 import { D1ProjectCertificateStore } from './adapters/d1-project-certificate-store';
 import { D1TravelDayStore } from './adapters/d1-travel-day-store';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
@@ -1886,6 +1888,36 @@ const WAGE_CATEGORY_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** A project's public works contract and its claims (BC25, ADR 0082). */
+function publicContractDeps(c: Context): publicContracts.PublicContractDeps {
+  return {
+    contracts: new D1PublicContractStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+  };
+}
+
+const PUBLIC_CONTRACT_HANDLERS = {
+  'project.publicContract.get': siteRead(
+    (c) => publicContracts.getPublicContract(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.publicContract.save': siteMutation((c, b) =>
+    publicContracts.savePublicContract(publicContractDeps(c), c.actor, id(c), b),
+  ),
+  'project.publicContract.remove': siteRead(
+    (c) => publicContracts.removePublicContract(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'publicClaim.save': siteMutation((c, b) =>
+    publicContracts.savePublicClaim(publicContractDeps(c), c.actor, id(c), b),
+  ),
+  'publicClaim.remove': siteRead(
+    (c) => publicContracts.removePublicClaim(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** A project's certificate checklist (BC40, ADR 0079). */
 function projectCertificateDeps(c: Context): projectCertificates.ProjectCertificateDeps {
   return {
@@ -3058,6 +3090,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...WAGE_CATEGORY_HANDLERS,
   ...TRAVEL_DAY_HANDLERS,
   ...PROJECT_CERTIFICATE_HANDLERS,
+  ...PUBLIC_CONTRACT_HANDLERS,
   ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,

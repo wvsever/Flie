@@ -129,6 +129,15 @@ describe('retention of ended and archived records', () => {
     )
       .bind(crypto.randomUUID(), old.project, on(cutoff()))
       .run();
+    // So do its public contract and claims (BC25).
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO public_contracts (project_id, authority, guarantee_basis_points, warranty_months, processing_days, updated_at) VALUES (?, 'Town (synthetic)', 500, 12, 30, ?)",
+      ).bind(old.project, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO public_claims (id, project_id, label, amount_cents, received_on, updated_at) VALUES (?, ?, '1', 100, '2020-01-02', ?)",
+      ).bind(crypto.randomUUID(), old.project, on(cutoff())),
+    ]);
     await runMaintenance();
     expect(await exists('assignments', old.assignment)).toBe(false);
     expect(await exists('engagements', old.engagement)).toBe(false);

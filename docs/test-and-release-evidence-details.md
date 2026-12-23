@@ -2742,3 +2742,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screen:** `withholding-consult.spec.ts`: asks only when pressed, never offers a simulation answer, and says why there is none.
 - **Browser:** `tests/e2e/withholding-consult.spec.ts` on desktop and mobile, with Axe.
 - **Not covered:** RSZ's simulation, its access procedure and token endpoint; a specialist's or a native speaker's review.
+
+## EV-146c5ffe-f84f-45ee-821e-f639e8f95d57
+
+**Public works contracts, claims and periods (BC25)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0116. Hosted CI for the pull request is the authoritative result.
+
+- **Periods:** `frontend/src/app/pages/public-contract-rules.spec.ts`: the ticket's example (record on 20 March, invoice due 25 March, sent on 27 March, payment due 3 April, late by one day on 4 April), suspensions, the guarantee by halves, the warranty and the e-invoice advice.
+- **Server:** `backend/test/worker/public-contracts-api.test.ts`: roles, bounds, day order, versions, a replayed claim and undoing the marking; `retention-ended-api.test.ts`: deletion with the project.
+- **Screen:** `frontend/src/app/pages/project-public-contract.spec.ts`; `tests/e2e/public-contract.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review, and whether a period ending on a weekend or holiday runs on.

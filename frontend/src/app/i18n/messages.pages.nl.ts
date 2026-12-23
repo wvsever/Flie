@@ -1131,6 +1131,85 @@ export const pagesNl: PageMessages = {
   'certificates.kind.demolition': 'Sloopattest',
   'certificates.kind.warranty': 'Waarborg',
   'certificates.kind.other': 'Ander document',
+  'publicContract.title': 'Overheidsopdracht voor werken',
+  'publicContract.intro':
+    'Voor een opdracht van een overheid: Flie berekent de betalings- en opleveringstermijnen uit de dagen die je vastlegt. Het dient geen schuldvordering in, berekent geen intrest en zegt niets over andere contracten.',
+  'publicContract.mark': 'Dit is een overheidsopdracht voor werken',
+  'publicContract.unmark': 'Geen overheidsopdracht',
+  'publicContract.unmarked': 'Dit project is niet langer gemarkeerd als overheidsopdracht.',
+  'publicContract.terms': 'Voorwaarden van de opdracht',
+  'publicContract.changeTerms': 'Voorwaarden wijzigen',
+  'publicContract.claim': 'Schuldvordering',
+  'publicContract.claimName': 'Schuldvordering {label}',
+  'publicContract.addClaim': 'Schuldvordering toevoegen',
+  'publicContract.noClaims': 'Nog geen schuldvorderingen vastgelegd.',
+  'publicContract.change': 'Wijzigen',
+  'publicContract.changeOne': '{name} wijzigen',
+  'publicContract.remove': 'Verwijderen',
+  'publicContract.removeOne': '{name} verwijderen',
+  'publicContract.removed': '{name} verwijderd.',
+  'publicContract.saved': 'Opgeslagen.',
+  'publicContract.badValue': 'Kijk de bedragen, het percentage en de getallen na.',
+  'publicContract.badOrder':
+    'Een dag valt te vroeg: niets bij een schuldvordering kan vóór de ontvangst door de overheid vallen, en de definitieve oplevering niet vóór de voorlopige.',
+  'publicContract.late': 'Te laat',
+  'publicContract.source':
+    'Koninklijk besluit van 14 januari 2013, art. 25, 69, 92, 93 en 95, zoals van kracht sinds 1 januari 2025; geen specialist heeft dit nagekeken. Kalenderdagen: ga na of een termijn die op een weekend of feestdag eindigt, doorloopt. Een oudere opdracht kan vroegere regels volgen, en je opdrachtdocumenten kunnen iets anders bepalen.',
+  'publicContract.noGuarantee': 'Geen borgtocht vastgelegd.',
+  'publicContract.guaranteeNoValue':
+    'Borgtocht van {percentage}. Vul de contractwaarde in bij de omvang van het project om de bedragen te zien.',
+  'publicContract.guaranteeOf': 'Borgtocht van {percentage} van de contractwaarde: {amount}.',
+  'publicContract.guaranteeBelow':
+    'Onder een gunningsbedrag van € 50.000 mag de overheid geen borgtocht eisen.',
+  'publicContract.dueFirst':
+    'Vrij te geven borgtocht na de voorlopige oplevering: {first}; na de definitieve oplevering: {second}. Min wat je de overheid eventueel verschuldigd bent.',
+  'publicContract.dueAll':
+    'Volledig vrij te geven borgtocht: {amount}, min wat je de overheid eventueel verschuldigd bent.',
+  'publicContract.provisionalBy':
+    'Proces-verbaal van voorlopige oplevering, of van weigering, uiterlijk op {day}, zodra de proefresultaten gekend zijn.',
+  'publicContract.provisional': 'Voorlopige oplevering op {day}.',
+  'publicContract.warrantyEnds':
+    'De waarborgtermijn eindigt op {day}. Het proces-verbaal van definitieve oplevering, of van weigering, wordt opgesteld tussen {from} en die dag.',
+  'publicContract.final': 'Definitieve oplevering op {day}.',
+  'publicContract.eInvoice.expected':
+    'Een elektronische factuur volgens de Europese norm (EN 16931) wordt verwacht, met de referentie van de opdracht.',
+  'publicContract.eInvoice.check': 'Elektronische factuur: kijk de opdrachtdocumenten na.',
+  'publicContract.eInvoice.unknown':
+    'Vul de geraamde waarde en de dag van de aanbesteding of bestelling in om te zien of een elektronische factuur verwacht wordt.',
+  'publicContract.received': 'Door de overheid ontvangen op {day}.',
+  'publicContract.waitingRecord': 'Het proces-verbaal van de overheid is nog niet aangekomen.',
+  'publicContract.invoiceDue':
+    'Verstuur de factuur uiterlijk op {day}: vijf dagen na het proces-verbaal van de overheid.',
+  'publicContract.invoiced': 'Factuur verstuurd op {day}.',
+  'publicContract.invoiceLate':
+    'Factuur te laat (dagen): {count}. Die dagen komen bij de betalingstermijn.',
+  'publicContract.payBy': 'Te betalen uiterlijk op {day}.',
+  'publicContract.payBySuspended':
+    'Te betalen uiterlijk op {day}, en een dag later voor elke dag dat de factuur nog ontbreekt.',
+  'publicContract.paid': 'Betaald op {day}.',
+  'publicContract.lateBy':
+    'Te laat (dagen): {count}. Als je je eigen verplichtingen nakwam, zijn intrest en € 40 verschuldigd zonder ingebrekestelling (art. 69, §§ 1 en 2).',
+  'publicContract.processing.30': '30 dagen',
+  'publicContract.processing.60': '60 dagen, voor een overheid erkend voor gezondheidszorg',
+  'publicContract.field.label': 'Nummer of naam van de schuldvordering',
+  'publicContract.field.amount': 'Bedrag zonder btw (€)',
+  'publicContract.field.receivedOn': 'Ontvangen door de overheid, met de gedetailleerde staat',
+  'publicContract.field.recordOn': 'Proces-verbaal van de overheid ontvangen (optioneel)',
+  'publicContract.field.invoiceOn': 'Factuur verstuurd (optioneel)',
+  'publicContract.field.suspendedDays': 'Andere geschorste dagen',
+  'publicContract.field.paidOn': 'Betaald (optioneel)',
+  'publicContract.field.authority': 'Aanbestedende overheid',
+  'publicContract.field.reference': 'Referentie van de opdracht (optioneel)',
+  'publicContract.field.guarantee': 'Borgtocht (%)',
+  'publicContract.field.warrantyMonths': 'Waarborgtermijn in maanden, 0 voor één enkele oplevering',
+  'publicContract.field.processingDays': 'Betalingstermijn',
+  'publicContract.field.estimatedValue':
+    'Geraamde waarde van de opdracht zonder btw (€, optioneel)',
+  'publicContract.field.orderedOn': 'Aanbesteed of besteld op (optioneel)',
+  'publicContract.field.completedOn':
+    'Werken voltooid, of vraag tot oplevering ontvangen (optioneel)',
+  'publicContract.field.provisionalOn': 'Voorlopige oplevering (optioneel)',
+  'publicContract.field.finalOn': 'Definitieve oplevering (optioneel)',
   'chain.title': 'Keten van bedrijven ({count})',
   'chain.empty': 'Nog geen bedrijven vastgelegd. Begin met de opdrachtgever.',
   'chain.own': 'ons bedrijf',

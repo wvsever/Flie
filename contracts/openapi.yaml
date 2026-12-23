@@ -1142,6 +1142,100 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/public-contract:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getPublicContract
+      summary: A project's public works contract and its claims (administrators, BC25, ADR 0082).
+      description: The recorded facts only. The browser works out every period; no deadline is stored.
+      responses:
+        '200':
+          description: The contract, or null when the project is not marked, and its claims, latest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [contract, claims]
+                properties:
+                  contract:
+                    oneOf:
+                      - $ref: '#/components/schemas/PublicContract'
+                      - type: 'null'
+                  claims:
+                    type: array
+                    items: { $ref: '#/components/schemas/PublicClaim' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: savePublicContract
+      summary: Mark a project as a public works contract, or change its terms (administrators, BC25).
+      description: >-
+        version is the one read, 0 to mark the project; another stored version is 409
+        stale-version. A final acceptance before the provisional one is 422 order.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PublicContractFields' }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [contract]
+                properties:
+                  contract: { $ref: '#/components/schemas/PublicContract' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePublicContract
+      summary: Undo the marking; 409 has-claims while claims are recorded (administrators, BC25).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /public-claims/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: savePublicClaim
+      summary: Record a claim on a public works contract, or change it (administrators, BC25).
+      description: >-
+        The browser chooses the id. version is the one read, 0 for a new claim; a repeat of the same
+        save answers alike, another stored version is 409 stale-version. 409 no-public-contract when
+        the project is not marked; 409 too-many-claims at 200. A day before receivedOn is 422 order.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PublicClaimFields' }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [claim]
+                properties:
+                  claim: { $ref: '#/components/schemas/PublicClaim' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePublicClaim
+      summary: Remove a claim (administrators, BC25).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /project-certificates/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -10657,6 +10751,85 @@ components:
       description: >-
         PC 124 agreement of 12 June 2014 on worker categories, arts. 4 to 9; foreman is the meestergast of art.
         13. Null states no category from this date.
+    PublicContractFields:
+      type: object
+      required: [version, authority, guaranteeBasisPoints, warrantyMonths, processingDays]
+      properties:
+        version: { type: integer, minimum: 0 }
+        authority: { type: string, minLength: 1, maxLength: 120 }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        guaranteeBasisPoints: { type: integer, minimum: 0, maximum: 10000 }
+        warrantyMonths:
+          type: integer
+          minimum: 0
+          maximum: 240
+          description: 0 for a contract with a single acceptance.
+        processingDays:
+          type: integer
+          enum: [30, 60]
+          description: 60 for an authority recognised for health care.
+        estimatedValueCents: { type: [integer, 'null'], minimum: 0, maximum: 100000000000 }
+        orderedOn:
+          type: [string, 'null']
+          format: date
+          description: The day the contract was tendered or ordered.
+        completedOn:
+          type: [string, 'null']
+          format: date
+          description: The day of completion, or on which the authority received the request for acceptance.
+        provisionalOn: { type: [string, 'null'], format: date }
+        finalOn: { type: [string, 'null'], format: date }
+    PublicContract:
+      allOf:
+        - $ref: '#/components/schemas/PublicContractFields'
+        - type: object
+          required:
+            [
+              projectId,
+              reference,
+              estimatedValueCents,
+              orderedOn,
+              completedOn,
+              provisionalOn,
+              finalOn,
+            ]
+          properties:
+            projectId: { type: string, format: uuid }
+    PublicClaimFields:
+      type: object
+      required: [version, projectId, label, amountCents, receivedOn]
+      properties:
+        version: { type: integer, minimum: 0 }
+        projectId: { type: string, format: uuid }
+        label: { type: string, minLength: 1, maxLength: 40 }
+        amountCents:
+          type: integer
+          minimum: 1
+          maximum: 100000000000
+          description: Without VAT.
+        receivedOn:
+          type: string
+          format: date
+          description: The day the authority received the claim with its detailed statement.
+        recordOn:
+          type: [string, 'null']
+          format: date
+          description: The day the authority's record, asking for the invoice, arrived.
+        invoiceOn: { type: [string, 'null'], format: date }
+        suspendedDays:
+          type: integer
+          minimum: 0
+          maximum: 3650
+          default: 0
+          description: Days suspended for another reason than a late invoice.
+        paidOn: { type: [string, 'null'], format: date }
+    PublicClaim:
+      allOf:
+        - $ref: '#/components/schemas/PublicClaimFields'
+        - type: object
+          required: [id, recordOn, invoiceOn, suspendedDays, paidOn]
+          properties:
+            id: { type: string, format: uuid }
     CertificateKind:
       type: string
       enum:

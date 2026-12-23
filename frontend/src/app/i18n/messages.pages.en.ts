@@ -1117,6 +1117,83 @@ export const pagesEn = {
   'certificates.kind.demolition': 'Demolition certificate',
   'certificates.kind.warranty': 'Warranty',
   'certificates.kind.other': 'Other document',
+  'publicContract.title': 'Public works contract',
+  'publicContract.intro':
+    'For a contract with a public authority: Flie works out the payment and acceptance periods from the days you record. It files no claim, computes no interest and says nothing about other contracts.',
+  'publicContract.mark': 'This is a public works contract',
+  'publicContract.unmark': 'Not a public contract',
+  'publicContract.unmarked': 'This project is no longer marked as a public contract.',
+  'publicContract.terms': 'Contract terms',
+  'publicContract.changeTerms': 'Change the terms',
+  'publicContract.claim': 'Claim',
+  'publicContract.claimName': 'Claim {label}',
+  'publicContract.addClaim': 'Add a claim',
+  'publicContract.noClaims': 'No claims recorded yet.',
+  'publicContract.change': 'Change',
+  'publicContract.changeOne': 'Change {name}',
+  'publicContract.remove': 'Remove',
+  'publicContract.removeOne': 'Remove {name}',
+  'publicContract.removed': '{name} removed.',
+  'publicContract.saved': 'Saved.',
+  'publicContract.badValue': 'Check the amounts, the percentage and the numbers.',
+  'publicContract.badOrder':
+    'A day comes too early: nothing on a claim can be before the authority received it, and the final acceptance cannot be before the provisional one.',
+  'publicContract.late': 'Late',
+  'publicContract.source':
+    'Royal decree of 14 January 2013, arts. 25, 69, 92, 93 and 95, as in force since 1 January 2025; no specialist has checked this. Calendar days: check whether a period that ends on a weekend or public holiday runs on. An older contract can follow earlier rules, and your contract documents can set other terms.',
+  'publicContract.noGuarantee': 'No guarantee recorded.',
+  'publicContract.guaranteeNoValue':
+    'Guarantee of {percentage}. Fill in the contract value under the project’s scope to see the amounts.',
+  'publicContract.guaranteeOf': 'Guarantee of {percentage} of the contract value: {amount}.',
+  'publicContract.guaranteeBelow':
+    'Below an award amount of €50,000 the authority may not ask for a guarantee.',
+  'publicContract.dueFirst':
+    'Guarantee to be returned after the provisional acceptance: {first}; after the final acceptance: {second}. Less what you may owe the authority.',
+  'publicContract.dueAll':
+    'Guarantee to be returned in full: {amount}, less what you may owe the authority.',
+  'publicContract.provisionalBy':
+    'Record of provisional acceptance, or of its refusal, due by {day}, once the test results are known.',
+  'publicContract.provisional': 'Provisional acceptance on {day}.',
+  'publicContract.warrantyEnds':
+    'Warranty ends on {day}. The record of final acceptance, or of its refusal, is made between {from} and that day.',
+  'publicContract.final': 'Final acceptance on {day}.',
+  'publicContract.eInvoice.expected':
+    'An electronic invoice in the European standard (EN 16931) is expected, with the contract reference.',
+  'publicContract.eInvoice.check': 'Electronic invoice: check the contract documents.',
+  'publicContract.eInvoice.unknown':
+    'Fill in the estimated value and the day of tender or order to see whether an electronic invoice is expected.',
+  'publicContract.received': 'Received by the authority on {day}.',
+  'publicContract.waitingRecord': 'The authority’s record has not arrived yet.',
+  'publicContract.invoiceDue': 'Send the invoice by {day}: five days after the authority’s record.',
+  'publicContract.invoiced': 'Invoice sent on {day}.',
+  'publicContract.invoiceLate':
+    'Invoice late by (days): {count}. Those days are added to the payment period.',
+  'publicContract.payBy': 'Payment due by {day}.',
+  'publicContract.payBySuspended':
+    'Payment due by {day}, and a day later for each day the invoice is still missing.',
+  'publicContract.paid': 'Paid on {day}.',
+  'publicContract.lateBy':
+    'Late by (days): {count}. If you met your own obligations, interest and €40 are due without a reminder (art. 69, §§ 1 and 2).',
+  'publicContract.processing.30': '30 days',
+  'publicContract.processing.60': '60 days, for an authority recognised for health care',
+  'publicContract.field.label': 'Number or name of the claim',
+  'publicContract.field.amount': 'Amount without VAT (€)',
+  'publicContract.field.receivedOn': 'Received by the authority, with the detailed statement',
+  'publicContract.field.recordOn': 'Authority’s record received (optional)',
+  'publicContract.field.invoiceOn': 'Invoice sent (optional)',
+  'publicContract.field.suspendedDays': 'Other suspended days',
+  'publicContract.field.paidOn': 'Paid (optional)',
+  'publicContract.field.authority': 'Contracting authority',
+  'publicContract.field.reference': 'Contract reference (optional)',
+  'publicContract.field.guarantee': 'Guarantee (%)',
+  'publicContract.field.warrantyMonths': 'Warranty in months, 0 for a single acceptance',
+  'publicContract.field.processingDays': 'Payment period',
+  'publicContract.field.estimatedValue': 'Estimated contract value without VAT (€, optional)',
+  'publicContract.field.orderedOn': 'Tendered or ordered on (optional)',
+  'publicContract.field.completedOn':
+    'Works completed, or request for acceptance received (optional)',
+  'publicContract.field.provisionalOn': 'Provisional acceptance (optional)',
+  'publicContract.field.finalOn': 'Final acceptance (optional)',
   'chain.title': 'Chain of companies ({count})',
   'chain.empty': 'No companies recorded yet. Start with the client.',
   'chain.own': 'our company',
