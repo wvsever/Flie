@@ -477,6 +477,17 @@ export const pagesNl: PageMessages = {
   'workRules.none': 'Nog niets ingevuld.',
   'workRules.remove': 'Verwijderen',
   'workRules.removeOne': 'De uren vanaf {from} verwijderen',
+  'workRules.suggest.title': 'Vertrekken van je planning',
+  'workRules.suggest.hint':
+    'Flie kan tonen binnen welke dagen en uren je planning van de laatste 26 weken past, als vertrekpunt voor het formulier hieronder. Dat is wat gepland was, niet wat je arbeidsreglement zegt of mag zeggen.',
+  'workRules.suggest.look': 'De laatste 26 weken bekijken',
+  'workRules.suggest.none': 'In de laatste 26 weken was niets gepland.',
+  'workRules.suggest.days': 'Geplande shifts: {count}. Per dag: {days}.',
+  'workRules.suggest.hours':
+    'Van {start} tot {end}. Per persoon: {min} tot {max} u per dag, hoogstens {week} u per week, pauzes inbegrepen.',
+  'workRules.suggest.take': 'Het formulier invullen',
+  'workRules.suggest.taken':
+    'Hieronder ingevuld. Vergelijk het met je arbeidsreglement, verbeter het en sla op.',
   'workRules.addTitle': 'De uren vanaf een datum invullen',
   'workRules.from': 'Vanaf',
   'workRules.days': 'Dagen van de week',
@@ -510,6 +521,7 @@ export const pagesNl: PageMessages = {
   'planWorkRules.early': '{name}, {date} {time}: begint vóór {limit}',
   'planWorkRules.late': '{name}, {date} {time}: eindigt na {limit}',
   'planWorkRules.dailyMax': '{name}, {date}: {hours} u gepland, boven {limit} u',
+  'planWorkRules.dailyMin': '{name}, {date}: {hours} u gepland, onder {limit} u',
   'planWorkRules.weeklyMax': '{name}, deze week: {hours} u gepland, boven {limit} u',
   'planWorkRules.next':
     'Buiten de uren van je arbeidsreglement: een rooster daarbuiten vraagt een wijziging van het arbeidsreglement (Arbeidsreglementenwet art. 11 en 12) of een afwijking.',

@@ -109,4 +109,18 @@ describe('PlanWorkRules (BC41)', () => {
     );
     expect(root.querySelector('[data-work-rules]')).toBeNull();
   });
+
+  it('notes a day below the stated minimum, two shifts on one day counted together', async () => {
+    const root = await open(
+      [stated],
+      [
+        shift('2026-12-07', '07:00', '10:00'),
+        shift('2026-12-08', '07:00', '10:00'),
+        shift('2026-12-08', '12:00', '14:00'),
+      ],
+    );
+    const notes = [...root.querySelectorAll('[data-note]')];
+    expect(notes.map((li) => li.getAttribute('data-note'))).toEqual(['daily-min']);
+    expect(notes[0]?.textContent).toContain('3 h planned, below 4 h');
+  });
 });

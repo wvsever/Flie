@@ -470,6 +470,17 @@ export const pagesEn = {
   'workRules.none': 'Nothing entered yet.',
   'workRules.remove': 'Remove',
   'workRules.removeOne': 'Remove the hours from {from}',
+  'workRules.suggest.title': 'Start from your plan',
+  'workRules.suggest.hint':
+    'Flie can show the days and hours that your plan of the last 26 weeks fits, as a start for the form below. It shows what was planned, not what your work rules say or may say.',
+  'workRules.suggest.look': 'Look at the last 26 weeks',
+  'workRules.suggest.none': 'Nothing was planned in the last 26 weeks.',
+  'workRules.suggest.days': 'Shifts planned: {count}. Per day: {days}.',
+  'workRules.suggest.hours':
+    'From {start} to {end}. Per person: {min} to {max} h a day, at most {week} h a week, breaks included.',
+  'workRules.suggest.take': 'Fill in the form',
+  'workRules.suggest.taken':
+    'Filled in below. Compare it with your work rules, correct it and save.',
   'workRules.addTitle': 'Enter the hours from a date',
   'workRules.from': 'From',
   'workRules.days': 'Days of the week',
@@ -501,6 +512,7 @@ export const pagesEn = {
   'planWorkRules.early': '{name}, {date} {time}: starts before {limit}',
   'planWorkRules.late': '{name}, {date} {time}: ends after {limit}',
   'planWorkRules.dailyMax': '{name}, {date}: {hours} h planned, above {limit} h',
+  'planWorkRules.dailyMin': '{name}, {date}: {hours} h planned, below {limit} h',
   'planWorkRules.weeklyMax': '{name}, this week: {hours} h planned, above {limit} h',
   'planWorkRules.next':
     'Outside the hours in your work rules: a schedule outside them needs a work-rules change (Work Rules Act arts. 11 and 12) or a derogation.',

@@ -487,6 +487,17 @@ export const pagesFr: PageMessages = {
   'workRules.none': 'Rien n’est encore saisi.',
   'workRules.remove': 'Supprimer',
   'workRules.removeOne': 'Supprimer les horaires à partir du {from}',
+  'workRules.suggest.title': 'Partir de votre planning',
+  'workRules.suggest.hint':
+    'Flie peut montrer dans quels jours et heures entre votre planning des 26 dernières semaines, comme point de départ pour le formulaire ci-dessous. C’est ce qui était planifié, pas ce que dit ou peut dire votre règlement de travail.',
+  'workRules.suggest.look': 'Examiner les 26 dernières semaines',
+  'workRules.suggest.none': 'Rien n’était planifié ces 26 dernières semaines.',
+  'workRules.suggest.days': 'Postes planifiés : {count}. Par jour : {days}.',
+  'workRules.suggest.hours':
+    'De {start} à {end}. Par personne : {min} à {max} h par jour, au plus {week} h par semaine, pauses comprises.',
+  'workRules.suggest.take': 'Remplir le formulaire',
+  'workRules.suggest.taken':
+    'Rempli ci-dessous. Comparez avec votre règlement de travail, corrigez et enregistrez.',
   'workRules.addTitle': 'Saisir les horaires à partir d’une date',
   'workRules.from': 'À partir du',
   'workRules.days': 'Jours de la semaine',
@@ -521,6 +532,7 @@ export const pagesFr: PageMessages = {
   'planWorkRules.early': '{name}, {date} {time} : commence avant {limit}',
   'planWorkRules.late': '{name}, {date} {time} : finit après {limit}',
   'planWorkRules.dailyMax': '{name}, {date} : {hours} h planifiées, au-delà de {limit} h',
+  'planWorkRules.dailyMin': '{name}, {date} : {hours} h planifiées, en dessous de {limit} h',
   'planWorkRules.weeklyMax': '{name}, cette semaine : {hours} h planifiées, au-delà de {limit} h',
   'planWorkRules.next':
     'En dehors des horaires de votre règlement de travail : un horaire en dehors demande une modification du règlement de travail (loi sur les règlements de travail, art. 11 et 12) ou une dérogation.',

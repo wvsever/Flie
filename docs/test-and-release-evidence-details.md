@@ -2571,3 +2571,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screen:** `frontend/src/app/pages/dossier.spec.ts`: the form's own words and the law it names, and what it sends.
 - **Browser:** `tests/e2e/dossier.spec.ts`: a recognition recorded with its class, with Axe on the open form.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-f4885a1c-ed18-425f-a435-5578e19250ab
+
+**Work rules' hours from the plan, and the daily minimum (BC41)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/work-rules-suggestion-rules.spec.ts`: days, window, hours per person and week, rounding and the ranges read.
+- **Screens:** `work-rules-hours.spec.ts`: the form is filled in without names and without saving. `plan-work-rules.spec.ts`: a day below the minimum.
+- **Browser:** `tests/e2e/work-rules-hours.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
