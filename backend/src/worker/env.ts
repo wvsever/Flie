@@ -34,6 +34,11 @@ export interface Env {
   readonly AUTH_RATE_LIMIT?: RateLimit;
   readonly MUTATION_RATE_LIMIT?: RateLimit;
   readonly AGENT_RATE_LIMIT?: RateLimit;
+  /**
+   * More hosts whose assistants an administrator may connect by signing in (ADR 0076), separated
+   * by commas, beside claude.ai and chatgpt.com. The host publishes the assistant's description.
+   */
+  readonly AGENT_CLIENT_HOSTS?: string;
   /** "enabled" only in local development configuration; also requires a loopback host. */
   readonly DEV_SIGN_IN?: string;
   /**
