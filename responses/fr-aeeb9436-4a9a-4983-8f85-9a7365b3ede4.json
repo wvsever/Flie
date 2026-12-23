@@ -1,0 +1,78 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T23:47:04Z",
+  "executorCommit": "0427e0f3ba18044fcd77215c9537a8a3541df57a",
+  "requestCommit": "6842c2d938876c42b073ed8ba780b54eaa0403f6",
+  "resourceUsage": {
+   "processCpuNanoseconds": 24568729,
+   "processPeakRssBytes": 880848896,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 24568730,
+   "waitedChildCpuNanoseconds": 131611000,
+   "waitedChildPeakRssBytes": 880848896
+  },
+  "runAttempt": "1",
+  "runId": "51466319817",
+  "startedAt": "2026-12-23T23:47:04Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-aeeb9436-4a9a-4983-8f85-9a7365b3ede4",
+ "requestSha256": "015552d37c3905e35bccf4b140127ed420ae54c9ed6bbaa58082f07d001850e6",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 1056,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 1,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 0,
+     "COMPLETE": 706,
+     "IMPROVING": 0,
+     "QUEUED": 349,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 1173
+   },
+   "membersBlocked": 67,
+   "membersCompleted": 7274,
+   "revision": 2004,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 0,
+    "COMPLETE": 707,
+    "IMPROVING": 0,
+    "QUEUED": 465,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "opus-20261223-rc279c",
+ "status": "OK"
+}
