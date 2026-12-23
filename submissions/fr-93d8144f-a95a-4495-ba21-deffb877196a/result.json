@@ -1,0 +1,631 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3b2ee831042f107a263610ed",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+  "startedAt": "2026-12-23T09:34:56Z",
+  "completedAt": "2026-12-23T09:41:54Z",
+  "assigned": [
+    "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+    "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+    "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+    "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+    "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+    "lk-8cf2d647-9b84-4440-ae92-6f9cb5f57f86",
+    "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c",
+    "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+    "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+    "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+      "inputSha256": "bfecf1784db29eebeccf320813e940c67be8a8d76cb31a6468d41d0a7258f61d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "explanation": "The record joins independently amendable rules with different actors and triggers: the conditions and range of the fine (decree art. 16, § 1), the one-year limit and the form of notification (decree art. 16, § 2, second and third paragraphs), the agency staff's registered notice of default for each established breach (implementing art. 5, second paragraph), the amount criteria of the implementing decree (art. 5, third paragraph) and the payer's thirty-day payment term running from the final decision (art. 5, fourth paragraph). Decree and government-decree provisions are amended separately, and the payment term has its own trigger and actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into atomic successors: (1) art. 16, § 1: cumulative conditions, EUR 100-10,000 range and decree amount criteria; (2) art. 16, § 2, second and third paragraphs: fine only within one year of the sixth breach, notified by registered letter or letter against receipt stating amount, payment method and term and appeal route; (3) implementing art. 5, second paragraph: registered notice of default with a compliance period; (4) implementing art. 5, third and fourth paragraphs: amount criteria and thirty-day payment term (no appeal: from posting of the registered letter or the date of the letter against receipt; after a confirming appeal decision: thirty days from its receipt). Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The no-fine rule where the required permits allow an earlier start is cited only for implementing art. 3/1 (earthworks); the same rule is in implementing art. 3/4, second paragraph (works) and art. 3/6, second paragraph (events), and it is a derogation from the fine rather than a limitation note.",
+          "resolution": "OPEN",
+          "proposedCorrection": "In the successor on the fine conditions, add an exception citing implementing arts. 3/1, last paragraph, 3/4, second paragraph and 3/6, second paragraph."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa0ae0fafc468d2499bd6c48",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 15/1 GDPR restriction; no bearing on the fine regime."
+        },
+        {
+          "passageId": "p-06f83c8ee913496b1538646d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2b0b16fbbbc1179e8356b10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29a04919abea69b89f1778e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce8f9b9236a6225b330dcae6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Preamble (legal bases) of the implementing decree."
+        },
+        {
+          "passageId": "p-f7ea911ef6c876803c389bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ba41ae5ca58bcb867915458",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6 amends the recovery decree (Vlaamse Belastingdienst collects fines)."
+        },
+        {
+          "passageId": "p-220effd103562ed007ae41cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ecd975e8673189c934d48e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d887c9cd3ff24e849571945",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 2 concerns network-operator contributions, not fines for breaches."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the GIPOD decree amendments (including the decree of 3 July 2026) were not compared; the archived Codex Vlaanderen consolidation was relied on.",
+        "Amendments to the GIPOD decree or its implementing decree after the archive date: not available locally.",
+        "The appeal body and appeal period against a GIPOD fine decision (which art. 16, § 2 requires the notice to state) were not found in the archived texts."
+      ],
+      "attestation": {
+        "propositionSha256": "bfecf1784db29eebeccf320813e940c67be8a8d76cb31a6468d41d0a7258f61d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or commissions an occupation of a Flemish public road is an initiator under GIPOD decree art. 3, 7°, and is bound directly or as designee.",
+        "blind": true
+      },
+      "notes": "Text verified against archived art. 16 (version 2021-05-10, still current in an archive that holds 2026-07-23 versions) and implementing arts. 5 and 9. Substance is correct; the defect is atomicity. Administrative fine, so Criminal Code Book I art. 78 is not relevant."
+    },
+    {
+      "propositionId": "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+      "inputSha256": "d26f4d64427dc82a0e3c61faa1f7c72cc703d8724faf934eba4079ec5ea24c48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The limitative list of earthworks exempt from GIPOD entry (implementing art. 3: preparatory borings, piezometers and cone penetration tests, survey trenches and demolition-follow-up trenches only if they cause no art. 9/1 hindrance and need no signalisation permit, re-paving after a registered earthwork, street furniture) appears only in limitations, although it removes the entry duty and therefore the deadline.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception referring to implementing art. 3 (version 2022-11-13), with the hindrance and signalisation-permit condition for items 4° and 5°, or link a separate record on that list."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffbc8ce116323716dfd7c969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9124e3d03ffe1aaa5b927841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f45ac8d16b95d36e5603d47f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-637e88b80fe6509ef83608e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a0088b205c73ffa4369029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-775847e36d4e8cef08f5f9f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53d6113cb56f9f3b074c4b48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the GIPOD decree amendments (including the decree of 3 July 2026) were not compared; the archived Codex Vlaanderen consolidation was relied on.",
+        "Amendments to the GIPOD decree or its implementing decree after the archive date: not available locally."
+      ],
+      "attestation": {
+        "propositionSha256": "d26f4d64427dc82a0e3c61faa1f7c72cc703d8724faf934eba4079ec5ea24c48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or commissions an occupation of a Flemish public road is an initiator under GIPOD decree art. 3, 7°, and is bound directly or as designee.",
+        "blind": true
+      },
+      "notes": "Category thresholds, deadlines and the three exceptions match implementing art. 3/1 (version 2022-11-13) and decree art. 11, § 1 (2026-07-23). Urgent earthworks follow a separate regime (decree art. 9/2, implementing art. 3/7), consistent with grondwerk being a planned occupation. No duplicate found in propositions/."
+    },
+    {
+      "propositionId": "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+      "inputSha256": "fd58922c87ee9566d29b95512391a8bcfbdf40a76c1ff203cc647b56e4c1e79e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0d424b20f8ea420e5675c2cf",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 10 cooperation zone; no detour claim."
+        },
+        {
+          "passageId": "p-2a9564610d4a8904a9140f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e4dd71f316a1404c0b9fe1",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Annex cost-distribution table."
+        },
+        {
+          "passageId": "p-79e408298b51b6f511c1ecc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d21383a276a182f1536792c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83dd6c56ad4adf702ec6bb70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e98c04c1c63addbd576945fe",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 5/1 fines under the decree of 10 November 2017; not about detours."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the GIPOD decree amendments (including the decree of 3 July 2026) were not compared; the archived Codex Vlaanderen consolidation was relied on.",
+        "Amendments to the GIPOD decree or its implementing decree after the archive date: not available locally."
+      ],
+      "attestation": {
+        "propositionSha256": "fd58922c87ee9566d29b95512391a8bcfbdf40a76c1ff203cc647b56e4c1e79e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may be the person the municipality designates to enter a detour; the record states that the duty reaches a contractor only on designation.",
+        "blind": true
+      },
+      "notes": "Matches decree art. 12 (2022-01-01) and implementing art. 4 (2022-11-13; in force 1 June 2021 under implementing art. 9). The late-knowledge rule correctly replaces the three-week period. No duplicate found."
+    },
+    {
+      "propositionId": "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+      "inputSha256": "35759300a8dec1c5f32da562f2b1ad2e6a79f3d7e1c94829029e9b45953a0950",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76e0ae58501d3e2733aef2a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6121509de0c8de09fc835661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b6a6fbde827c082f9551d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e54a3660b3c021ee70e5cc25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-775847e36d4e8cef08f5f9f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53d6113cb56f9f3b074c4b48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the GIPOD decree amendments (including the decree of 3 July 2026) were not compared; the archived Codex Vlaanderen consolidation was relied on.",
+        "Amendments to the GIPOD decree or its implementing decree after the archive date: not available locally."
+      ],
+      "attestation": {
+        "propositionSha256": "35759300a8dec1c5f32da562f2b1ad2e6a79f3d7e1c94829029e9b45953a0950",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or commissions an occupation of a Flemish public road is an initiator under GIPOD decree art. 3, 7°, and is bound directly or as designee.",
+        "blind": true
+      },
+      "notes": "Matches decree art. 8, § 5 and art. 9, § 3 (2026-07-23), including the motorway exclusion; the record correctly confines the forwarding and automatic-registration sentences to art. 9, § 3. Minimum data and the two-working-day transfer are in implementing arts. 3/3 and 3/5. lk-e73145bd depends on this record and is not a duplicate."
+    },
+    {
+      "propositionId": "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+      "inputSha256": "91c14db9b22615dc5e2c21bd263ff427c4f763502d5f5098bffa71191a81d6f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-355488767dbf9b59078e6cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76e0ae58501d3e2733aef2a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the GIPOD decree amendments (including the decree of 3 July 2026) were not compared; the archived Codex Vlaanderen consolidation was relied on.",
+        "Amendments to the GIPOD decree or its implementing decree after the archive date: not available locally."
+      ],
+      "attestation": {
+        "propositionSha256": "91c14db9b22615dc5e2c21bd263ff427c4f763502d5f5098bffa71191a81d6f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or commissions an occupation of a Flemish public road is an initiator under GIPOD decree art. 3, 7°, and is bound directly or as designee.",
+        "blind": true
+      },
+      "notes": "Matches decree art. 8, § 4 (2026-07-23). Minimum data and the two-working-day e-desk transfer are in implementing art. 3/2 (2022-11-13), disclosed as outside the record. No duplicate found."
+    },
+    {
+      "propositionId": "lk-8cf2d647-9b84-4440-ae92-6f9cb5f57f86",
+      "inputSha256": "0f3b861fe2ae4322e607f0d0784602efc69f2afa5fa391a6aa930648b84db37a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d1588154ee4060d3068365af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9856e452169670efc4733eea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72c994614513dcb9b281b3f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0046b67956f7b92789e26e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dd1060a16d434ee26a4d8d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c200269f70319e1d1e85938",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts amending art. 32 were not compared; the archived Codex consolidation was relied on.",
+        "Amendments after the archive date, and the date on which the placeholder future versions of art. 32 (3000-01-01) take effect: unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "0f3b861fe2ae4322e607f0d0784602efc69f2afa5fa391a6aa930648b84db37a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company applying for an environmental permit in the ordinary procedure is the applicant whose application is deemed refused on silence.",
+        "blind": false
+      },
+      "notes": "Verified against art. 32 (version 1495836, from 2024-02-23), read in full including §§ 1-3 and 5-8, with art. 13 and the other deemed-refusal rules (arts. 46, 69, 390). The future versions 1513472 and 1513473 concern publication of EIA and safety-report decisions and do not restate § 4. Attested non-blind because the prepared response lists known review exposure for this record; the law was verified independently. Not a duplicate of lk-99f038de or lk-b11c33d8, which cite art. 32 only as context for chapter 10/1."
+    },
+    {
+      "propositionId": "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c",
+      "inputSha256": "2103ee3b9ce5a926dd62bbf79762344793d536be5186e20b9081665844e8507e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e5",
+            "e8"
+          ],
+          "explanation": "The record includes the operating ground of § 1, 4° but states only the first subparagraph of § 3 (unfinished part of a building project); § 3, second subparagraph limits a lapse that concerns only part of the operation of a classified installation or activity to that part.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 99, § 3, second subparagraph rule: \"Als de gevallen, vermeld in paragraaf 1 of 2, alleen betrekking hebben op een gedeelte van de exploitatie van de ingedeelde inrichting of activiteit, vervalt de omgevingsvergunning alleen voor dat gedeelte.\""
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68dc43fc54eb7879ec94127b",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 83 revision of operating permits; no lapse claim."
+        },
+        {
+          "passageId": "p-6f46bbba925346795895dd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf5ce0b2338df0fb7bf02f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2c06420749bd1db6615ee92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee5bdd5c2b1652da4e1b9e70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b4c22afa9172f5baf77c1bc",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Future (3000-01-01 placeholder) version of art. 2 definitions; not in force."
+        },
+        {
+          "passageId": "p-d91ce628abcbcabaf9203a23",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the amendment giving art. 99 its version of 20 August 2026 was not compared; the archived Codex consolidation was relied on.",
+        "Case law on when works count as started or a building as wind-tight: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "2103ee3b9ce5a926dd62bbf79762344793d536be5186e20b9081665844e8507e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company holding an environmental permit for urban-development acts is directly affected by the lapse periods.",
+        "blind": false
+      },
+      "notes": "Verified against art. 99 (version 1548810, 2026-08-20, read in full), art. 101 (1548811) and art. 393/1 (1548812). Extension and phases are in lk-b9f100f9, which is not a duplicate. Attested non-blind because the prepared response lists known review exposure for this record; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+      "inputSha256": "f481eb27ac14af93eb00355a24693caa0a02541dfe99a8f52cd2719d296ffaa7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e3"
+          ],
+          "explanation": "The exemption lists the parties to invite without the condition in art. 11, § 4, second paragraph that a party must be invited only if its cooperation zone overlaps the earthwork zone, and without saying that the initiator organises the meeting.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State: exempt if, at the latest six months before the planned start, a coordination meeting organised by the initiator took place, to which it invited at least the municipality, road managers, public-transport companies and cable and pipe managers whose cooperation zone overlaps the earthwork zone."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-508e044db9705bea92bc08aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45121a5109f35855d9d13502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e408298b51b6f511c1ecc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d21383a276a182f1536792c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the GIPOD decree amendments (including the decree of 3 July 2026) were not compared; the archived Codex Vlaanderen consolidation was relied on.",
+        "Amendments to the GIPOD decree or its implementing decree after the archive date: not available locally."
+      ],
+      "attestation": {
+        "propositionSha256": "f481eb27ac14af93eb00355a24693caa0a02541dfe99a8f52cd2719d296ffaa7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or commissions an occupation of a Flemish public road is an initiator under GIPOD decree art. 3, 7°, and is bound directly or as designee.",
+        "blind": true
+      },
+      "notes": "Matches decree art. 11, § 4 (2026-07-23) and implementing art. 3/8, which still correctly cites the seventh paragraph of § 4. Works over 50 m² have a separate project-request duty in art. 11/1 (lk-7a6c53e0, lk-bd9ab673); not a duplicate."
+    },
+    {
+      "propositionId": "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+      "inputSha256": "fec0646e656114c6fd73576ca07d1dd94305e504c00d5ce4cd2309339dcb7c4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/4/quote",
+          "evidenceIds": [
+            "e5"
+          ],
+          "explanation": "The quoted definition of signalisatievergunning stops before \"conform artikel 78.1.1 van het koninklijk besluit van 1 december 1975 ...\" and the sentence that the permit can also indicate the site or event zone; the omitted part ties the permit to the Road Code.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend quote e5 to the end of art. 3, 8°/3."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ff74b44b45e4c0915ce7a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the GIPOD decree amendments (including the decree of 3 July 2026) were not compared; the archived Codex Vlaanderen consolidation was relied on.",
+        "Amendments to the GIPOD decree or its implementing decree after the archive date: not available locally."
+      ],
+      "attestation": {
+        "propositionSha256": "fec0646e656114c6fd73576ca07d1dd94305e504c00d5ce4cd2309339dcb7c4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or commissions an occupation of a Flemish public road is an initiator under GIPOD decree art. 3, 7°, and is bound directly or as designee.",
+        "blind": true
+      },
+      "notes": "All quoted definitions match art. 3 (version 1546589, 2026-07-23). A grouped definition record is acceptable as a reference record because it joins no requirements. No duplicate found."
+    },
+    {
+      "propositionId": "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac",
+      "inputSha256": "dacd64abd2850d98d44508f579f993f1f14526556420e64f60bc0d483c51ebf4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record says the version date is not a verified effective period, but art. 17 of the decree sets entry into force on the first day of the 24th month after publication (Gazette 7 July 2014), i.e. 1 July 2016, with no exception for art. 13; art. 13 (version 1243460) is unchanged in an archive that already holds 2026-07-23 versions. The title gives no article reference.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that art. 13 applies since 1 July 2016 (art. 17) and is unamended in the archived consolidation; cite \"GIPOD decree of 4 April 2014, art. 13\" in the title; note that breaches of art. 13 count towards the art. 16 fine."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f3c8da72c4bc8b20e8464df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f665f22f236c0893616f7b7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db8fec3208386eec5d2b4907",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the GIPOD decree amendments (including the decree of 3 July 2026) were not compared; the archived Codex Vlaanderen consolidation was relied on.",
+        "Amendments to the GIPOD decree or its implementing decree after the archive date: not available locally."
+      ],
+      "attestation": {
+        "propositionSha256": "dacd64abd2850d98d44508f579f993f1f14526556420e64f60bc0d483c51ebf4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or commissions an occupation of a Flemish public road is an initiator under GIPOD decree art. 3, 7°, and is bound directly or as designee.",
+        "blind": true
+      },
+      "notes": "Quote and obligation match art. 13. The information of arts. 8 to 12 now includes arts. 9/1 to 9/3, 11 and 11/1. Working days are not defined in the decree. No duplicate found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 36.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.3
+    }
+  ],
+  "notes": "Blind for eight members; lk-8cf2d647 and lk-90cdd325 attested non-blind because of known review exposure. Read the full archived Codex JSON of the GIPOD decree and its implementing decree, the relevant permit-decree articles, and the archived amending decree of 30 January 2026 (changes only implementing art. 1, 1° and the KLIP fee decree). No duplicate among other propositions found."
+}
