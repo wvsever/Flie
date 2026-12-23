@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-8aa2aafe-a849-4757-988e-7333e58abe21",
+  "kind": "exception",
+  "title": "VLAREM II art. 3.1.1 § 5, third paragraph (version from 23 February 2017): siting rules for dangerous products or flammable liquids that become applicable or stricter solely through the entry into force of the provisions of VLAREM II relating to the adaptation to the CLP Regulation do not apply to existing storage of dangerous products and flammable liquids as referred to in art. 3.2.3.1, nor at renewal of the environmental permit for the operation of the classified installation or activity",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-78a75d56aafbb7ca60a2131d",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De inplantingsregels die voor gevaarlijke producten of brandbare vloeistoffen van toepassing of strenger worden louter door de inwerkingtreding van dit besluit die betrekking hebben op de aanpassing aan de CLP-verordening, zijn niet van toepassing op bestaande opslag van gevaarlijke producten en brandbare vloeistoffen, als vermeld in artikel 3.2.3.1."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-78a75d56aafbb7ca60a2131d",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Deze inplantingsregels zijn ook niet van toepassing bij hernieuwing van de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit."
+    }
+  ],
+  "actor": {
+    "text": "The operator of existing storage of dangerous products and flammable liquids (art. 3.2.3.1).",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Is not subject to siting rules that became applicable or stricter solely through the CLP adaptation, also at renewal of the environmental permit.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The siting rule became applicable or stricter for dangerous products or flammable liquids solely through the entry into force of the CLP-adaptation provisions.",
+      "evidenceIds": [
+        "e1"
+      ]
+    },
+    {
+      "text": "The storage is existing storage as referred to in art. 3.2.3.1.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: Codex Vlaanderen open-data consolidation of VLAREM II (decree of the Flemish Government of 1 June 1995), archived as plain text; the file mixes historical and current versions and the passages carry no version ID. The archived table of contents lists the version of art. 3.1.1 quoted here as applying from 23 February 2017 with no end date. Force (carried over from lk-4183d9ab): the Codex Vlaanderen consolidation, compared on 9 December 2026, shows that version as current, with no later or future version; the VLAREM II amending decrees of 1 October 2026 (industrial emissions; air quality) and of 12 September 2025 (chemical waste gas) saved in December 2026 do not amend art. 3.1.1. Force rests on the Codex consolidation.",
+    "The decree that added this paragraph on the CLP adaptation is not archived, so the paragraph rests on the Codex consolidation; the decree that adapted VLAREM II to the CLP Regulation was not read.",
+    "For Flie: the date a store was authorised matters for which siting rules apply; Flie can keep the permit date and reference the office enters, not decide which rule applies.",
+    "LR5 improvement 2026-12-23: split from the compound record lk-4183d9ab-3497-4013-acc8-fed04e61e406, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-a76c14ffca7f02398f6751be) found joined three siting exemptions of art. 3.1.1 § 5 with different triggers and amendment histories; this record states the third paragraph and binds the art. 3.2.3.1 definition with a DEPENDS_ON relationship. Quotations re-checked against the archived Codex text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-4183d9ab-3497-4013-acc8-fed04e61e406",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: art. 3.1.1 § 5, third paragraph (CLP-related siting rules and existing storage)."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-4adcb8ed-93fe-4789-bd92-420914f986b9",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "'Bestaande opslag ... als vermeld in artikel 3.2.3.1' is defined in the target."
+    }
+  ]
+}
