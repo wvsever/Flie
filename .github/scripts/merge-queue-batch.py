@@ -32,12 +32,12 @@ SOFT_FILES = 120
 PREPARE_MINUTES = 10
 # Batch recovery must fit inside the preparation timeout, unlike ordinary sync.
 SYNC_WAKE_GRACE_SECONDS = 120
-# Three durable bypasses per skipped PR, at most eight skipped PRs and 24 inspected per batch.
+# Three durable bypasses per skipped PR, at most twelve skipped PRs and 24 inspected per batch.
 # With one bypass, each application PR that had been skipped once stopped every later legal group until it merged.
 MAX_OVERTAKES = 3
 # Three skips ended the search at the fourth application PR and left later legal PRs to merge singly.
 LOOKAHEAD = 24
-MAX_DEFERRED = 8
+MAX_DEFERRED = 12
 DEFER_MARKER = "<!-- flie-merge-queue:batch-deferral:v1 -->"
 # Only this human-readable acquisition backlog has an explicitly supported line merge.
 SHARED_TEXT = {"docs/texts-to-download.md"}
@@ -322,7 +322,7 @@ def parse(pr):
     return data
 
 
-def eligibility_failures(q, pr, owner):
+def eligibility_failures(q, pr, owner, base=None):
     # GitHub's mergeable=null is asynchronous, especially immediately after
     # main advances. For a constituent (never merged directly by this module),
     # the complete raw diff, regular modes, unchanged base blobs, disjoint
@@ -342,7 +342,9 @@ def eligibility_failures(q, pr, owner):
     failures = [reason for reason, passed in checks.items() if not passed]
     if failures == ["SOURCE_CONFLICT"] and isinstance(getattr(q, "REPO", None), str):
         try:
-            navigation_conflict_changes(q, pr, pr["base"]["sha"], {})
+            # GitHub's base.sha stays at the main commit of the last push, so it cannot prove a conflict with main
+            # today. Every legal merge then left all other publications conflicting on the navigation index.
+            navigation_conflict_changes(q, pr, base or q.main_sha(), {})
         except (Ineligible, KeyError, urllib.error.HTTPError):
             pass
         else:
@@ -350,8 +352,8 @@ def eligibility_failures(q, pr, owner):
     return failures
 
 
-def eligible(q, pr, owner):
-    return not eligibility_failures(q, pr, owner)
+def eligible(q, pr, owner, base=None):
+    return not eligibility_failures(q, pr, owner, base)
 
 
 def tree_of(q, sha, cache):
@@ -559,9 +561,9 @@ def require_legal_when_inherited(cache, heads, paths):
 
 
 def member_changes(q, pr, owner, base, cache, preparing=False):
-    if not eligible(q, pr, owner):
+    if not eligible(q, pr, owner, base):
         batch_diagnostic(q, "eligibility", pr=pr["number"], head=pr["head"]["sha"],
-                         base=base, reasons=eligibility_failures(q, pr, owner),
+                         base=base, reasons=eligibility_failures(q, pr, owner, base),
                          mergeable=pr.get("mergeable"), mergeableState=pr.get("mergeable_state"))
         raise Ineligible("source PR is not eligible")
     number, head, ref = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
@@ -706,12 +708,12 @@ def merge_text(base, versions):
 def navigation_conflict_changes(q, pr, base, cache):
     """Prove an explicit conflict consists only of derived navigation overlap.
 
-    Require complete raw Git changes, exact base and regular file modes. No
+    Require complete raw Git changes against the trusted live main SHA in base and regular file modes. No
     overlapping authored record, code, registry edit, deletion or rename may
     use this exception. This proof never grants merge permission.
     """
     head = pr["head"]["sha"]
-    require(SHA.fullmatch(base) and SHA.fullmatch(head) and pr["base"]["sha"] == base,
+    require(SHA.fullmatch(base) and SHA.fullmatch(head) and pr["base"]["ref"] == "main",
             "navigation recovery requires exact head and base")
     require(local_store(q) is not None, "navigation recovery requires exact local Git")
     comparison = comparison_for(q, base, head)
@@ -748,7 +750,7 @@ def repair_navigation_conflict(q, pr, owner, base):
     fresh = q.api("GET", f"/pulls/{number}")
     ref = urllib.parse.quote("heads/" + branch, safe="/")
     require(q.main_sha() == base and q.candidates([fresh]) and q.same_repo(fresh)
-            and q.owner_authored(fresh, owner) and fresh["base"]["sha"] == base
+            and q.owner_authored(fresh, owner) and fresh["base"]["ref"] == "main"
             and fresh["head"]["sha"] == head and fresh["head"]["ref"] == branch
             and not q.unresolved_threads(number)
             and q.owner_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{number}/reviews")))
@@ -1718,13 +1720,15 @@ def prepare_candidates(q, listed, owner, base, size):
     return selected if len(selected) >= 2 else []
 
 
-def prepare_syncs(q, stale, base):
+def prepare_syncs(q, stale, base, ready=0, refused=None):
     """File independent exact-head/base requests, then wake the publication writer once.
 
-    Request IDs and the request files survive queue-worker restarts. A refusal or
-    timeout falls back to the existing single-PR path, never to an unfenced merge.
+    Request IDs and the request files survive queue-worker restarts. A timeout falls back to the existing
+    single-PR path, never to an unfenced merge. A refused publication is added to refused and leaves the cohort;
+    the others continue while at least two members, including the ready ones, remain.
     """
-    new, pending = [], []
+    new, pending, answered = [], [], 0
+    refused = [] if refused is None else refused
     for pr in stale:
         head = pr["head"]["sha"]
         publication = q.publication_id(pr["head"]["ref"])
@@ -1733,10 +1737,14 @@ def prepare_syncs(q, stale, base):
         path = f"factory-requests/{rid}.json"
         stored = q.read_file(f"responses/{rid}.json", q.FACTORY_RESPONSES)
         if stored is not None:
-            # This head is still behind even though its request has an answer.
-            # Do not reinterpret a refusal or a stale response as readiness.
-            q.notice(f"#{pr['number']}: batch sync answered but head still behind; use ordinary queue")
-            return "fallback"
+            # This head is still behind even though its request has an answer: refused, or merged but not yet
+            # visible on the PR. Never reinterpret either as readiness; the frozen reservation bounds the wait.
+            if q.factory_outcome(json.loads(stored))[0] == "queue:blocked":
+                q.notice(f"#{pr['number']}: Factory refused the batch sync; continue without it")
+                refused.append(pr)
+            else:
+                answered += 1
+            continue
         filed = q.read_file(path, q.FACTORY_BRANCH)
         if filed is not None:
             created_at = q.parse_time(json.loads(filed)["createdAt"])
@@ -1751,7 +1759,7 @@ def prepare_syncs(q, stale, base):
         request["parameters"].update(expectedHead=head, expectedBase=base)
         request["note"] = "Merge group preparation: exact publication head and main base."
         new.append((path, request))
-    if q.main_sha() != base:
+    if q.main_sha() != base or ready + len(stale) - len(refused) < 2:
         return "fallback"
     if new:
         try:
@@ -1796,7 +1804,7 @@ def prepare_syncs(q, stale, base):
         q.notice(f"Recovering pending batch Factory sync wake-up on {base[:12]}")
         q.api("POST", f"/actions/workflows/{q.FACTORY_WORKFLOW}/dispatches",
               {"ref": "main", "inputs": {"mode": "publication"}})
-    return "busy" if new or pending else "fallback"
+    return "busy" if new or pending or answered else "ready"
 
 
 # Skip at most two expensive re-admission scans while every prepared
@@ -1976,12 +1984,15 @@ def prepare(q, listed, owner, base, size):
     if not selected or q.main_sha() != base:
         q._batch_prepared_cohort = None
         return "fallback"
-    stale, current = [], []
+    stale, current, kept = [], [], []
     for pr in selected:
-        # Re-read membership and exact head before any write.
+        # Re-read membership and exact head before any write. One member that became ineligible does not end the
+        # preparation of the others.
         fresh = q.api("GET", f"/pulls/{pr['number']}")
-        if not eligible(q, fresh, owner):
-            return "fallback"
+        if not eligible(q, fresh, owner, base):
+            batch_diagnostic(q, "preparation_member_dropped", pr=pr["number"], head=fresh["head"]["sha"], base=base,
+                             reasons=eligibility_failures(q, fresh, owner, base))
+            continue
         if fresh["head"]["sha"] != pr["head"]["sha"]:
             # The requested sync of a publication can land between the scan and this read. Prepare the new head;
             # it still needs its own green CI and the complete final admission. Any other push ends preparation.
@@ -1992,7 +2003,10 @@ def prepare(q, listed, owner, base, size):
         head = fresh["head"]["sha"]
         comparison = comparison_for(q, base, head)
         (stale if comparison["behind_by"] and q.publication_id(fresh["head"]["ref"]) else current).append(fresh)
-    if q.main_sha() != base:
+        kept.append(pr)
+    selected = kept
+    if len(selected) < 2 or q.main_sha() != base:
+        q._batch_prepared_cohort = None
         return "fallback"
     q._batch_preparation_stale_count = len(stale)
     q._batch_prepared_cohort = (base, tuple(preparation_identity(pr) for pr in selected))
@@ -2022,14 +2036,24 @@ def prepare(q, listed, owner, base, size):
     finally:
         q._batch_pending_ci_capture = None
     if stale:
-        outcome = prepare_syncs(q, stale, base)
+        refused = []
+        outcome = prepare_syncs(q, stale, base, len(current), refused)
+        if refused:
+            gone = {pr["number"] for pr in refused}
+            stale = [pr for pr in stale if pr["number"] not in gone]
+            selected = [pr for pr in selected if pr["number"] not in gone]
+            q._batch_preparation_stale_count = len(stale)
+            q._batch_prepared_cohort = (base, tuple(preparation_identity(pr) for pr in selected))
+            batch_diagnostic(q, "preparation_sync_refused", base=base, refused=sorted(gone),
+                             remaining=[pr["number"] for pr in selected])
         # Mixed cohorts can also wait cheaply if every unfinished current
         # source has a visible exact pending CI attempt. Both halves must
         # remain pending; a change in either forces full re-admission.
-        if outcome == "busy" and (not current or (waiting and set(waiting) == set(pending))):
+        # Members that are already green have nothing to wait for.
+        if outcome == "busy" and set(waiting) == set(pending):
             try:
                 remember_pending_sync_poll(q, listed, base, stale, mixed=bool(current))
-                if current and q._batch_sync_poll_hint is not None:
+                if waiting and q._batch_sync_poll_hint is not None:
                     q._batch_ci_poll_hint = (base, preparation_queue_signature(q, listed),
                                              tuple(pending[number] for number in waiting), q.now(), 0)
             except Exception as error:  # noqa: BLE001 - optional hint
@@ -2037,7 +2061,8 @@ def prepare(q, listed, owner, base, size):
                 q._batch_ci_poll_hint = None
                 batch_diagnostic(q, "pending_sync_poll_fallback", base=base,
                                  reason=type(error).__name__)
-        return outcome
+        if outcome != "ready":
+            return outcome
     # Only genuinely pending runs qualify; approval, missing CI, dispatch
     # visibility and retries must take the ordinary path. The hint is never
     # allowed to renew the outer preparation reservation.
