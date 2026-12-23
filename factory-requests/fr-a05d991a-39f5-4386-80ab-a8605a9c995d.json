@@ -1,0 +1,582 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-a05d991a-39f5-4386-80ab-a8605a9c995d",
+  "sessionId": "claude-20261223-lr7g-fr-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 902,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-135215735c879e7a3e88ba67",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-lr7g-fr-a"
+      },
+      "baseCommit": "0066ddbac51553c1e61d91749abb6714a0dd1798",
+      "startedAt": "2026-12-23T13:39:06Z",
+      "completedAt": "2026-12-23T13:48:46Z",
+      "assigned": [
+        "lk-47f4364c-db3f-4846-b262-8988321a843c",
+        "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+        "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+        "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+        "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-47f4364c-db3f-4846-b262-8988321a843c",
+          "inputSha256": "5c7b793ca9de4b6044bb4e3cb9a6337751179e1381c9255c0dbf1f8e0ff0aa21",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The duty is recorded for each person who presents himself on a temporary or mobile construction site, and the only condition listed is the online-application rule. Welfare Act art. 31bis § 2 limits the whole section, so also art. 31sexies, to sites where works are carried out whose total amount excluding VAT 'gelijk is aan of hoger is dan 500.000 euro', and defines the site as a place where works of art. 30bis § 1, 1°, a) of the Act of 27 June 1969 are carried out. The threshold decides whether the duty exists, but no condition, quantity or evidence item states it; it appears only in a limitation. Read from its operative fields the record imposes the duty on smaller sites too.",
+              "proposedCorrection": "Add a condition and a quantity: EUR 500,000 excluding VAT, boundary included (art. 31bis § 2, passage p-d03fc06e3dd6188a0260f476), with an exact quotation, and preferably the site definition of art. 31bis § 2, second paragraph.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Art. 31sexies § 1 binds 'Elke persoon bedoeld in artikel 31bis, § 1, eerste lid, die zich aanbiedt'. The actor field says 'each person ... within the registration scheme' and does not name that closed list of eight categories; the cited quotations do not show it.",
+              "proposedCorrection": "Name the persons of art. 31bis § 1, first paragraph and cite art. 31sexies § 1 (p-8e9bd7ac6be1801242e271d9) and art. 31bis § 1 (p-d03fc06e3dd6188a0260f476).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The action describes the word changes but not the resulting duty: the person must register his presence 'onmiddellijk' (immediately) and 'op de bouwplaats' (on the site). Both elements of art. 31sexies § 1 stay in force beside the new 'bij elke aankomst en vertrek'.",
+              "proposedCorrection": "State the resulting duty: register presence on the site immediately, at each arrival and each departure; cite art. 31sexies § 1.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The record says the former content of § 3 is not in this source. It is archived: presence-registration-act-2013-12-08 art. 11 inserted § 3 'Indien de registratie gebeurt op een andere plaats dan de bouwplaats, is § 1 niet van toepassing.' The repeal therefore ends an exception to the personal duty of § 1, which the record does not say.",
+              "proposedCorrection": "Say that the repealed § 3 disapplied § 1 where registration took place elsewhere than on the site, and that this exception ends; cite passage p-91d278f8b0e1fb6715456796.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-28c919c227d4b4a905e3c395",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47597634d45b168bbc6e784a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-234af3c95525b1b18e73b4d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-adde38ff67dfbc2ddda3fed0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e9bd7ac6be1801242e271d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d03fc06e3dd6188a0260f476",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-91d278f8b0e1fb6715456796",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cc1ac5656cb7c8a297212a25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-976cc57040869f2d6e6edf55",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8fab7e6a3a2eb27b5c68cf8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47634b600e5998c07f35c260",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "No Belgian Official Gazette or Justel text later than the archived copies was read (welfare-act-1996 is updated to 1 June 2026; programme-act-2026-05-30-justel lists royal decree of 16 September 2026 as the commencing instrument); an amendment or postponement published after that could not be excluded. A web search on 23 December 2026 found only guidance giving 1 April 2027, attributed to an RSZ communication of 30 July 2026, and no legal instrument."
+          ],
+          "notes": "Start date checked: Programme Act art. 129 ('uiterlijk op 1 januari 2027') and royal decree of 16 September 2026 art. 8, 1° (chapter 1 of title 6, 1 January 2027), in Dutch and French. The RSZ date of 1 April 2027 is guidance only and the record presents it as such. No end date found. The own-means condition matches art. 127, 3°. Blindness: attested false because the Factory lists the record in knownReviewExposure (its limitations mention a correction after an earlier review); no earlier review result or conclusion on this digest was opened."
+        },
+        {
+          "propositionId": "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+          "inputSha256": "f1693af6e6f8d65643428561f24c5f6f9c7d47405d01a514eb5751e086f87352",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The threshold is right, but the same art. 31bis § 2 also defines the site: 'elke plaats waar de werken bedoeld in artikel 30bis, § 1, 1°, a) van de wet van 27 juni 1969 ... worden uitgevoerd'. The condition does not state it.",
+              "proposedCorrection": "Add the site definition of art. 31bis § 2, second paragraph.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "INFO",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The first-paragraph duty to have own data actually and correctly registered and forwarded has applied since 1 April 2014; only 'onmiddellijk worden' and the new third paragraph start on 1 January 2027. The timing refers to art. 126, so nothing is wrong, but a reader could take the whole first-paragraph duty as new.",
+              "proposedCorrection": "Optionally note that only the added words of the first paragraph are new.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4",
+                "e5"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Art. 31octies places the employer's attendance-registration obligations on the user for temporary agency workers. It is not mentioned.",
+              "proposedCorrection": "Optionally add a limitation referring to art. 31octies (p-47634b600e5998c07f35c260).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d8919dc1c0c81555db9cadb4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d03fc06e3dd6188a0260f476",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47597634d45b168bbc6e784a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-234af3c95525b1b18e73b4d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-adde38ff67dfbc2ddda3fed0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0eec6baacefd0a3f7f8bf0aa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47634b600e5998c07f35c260",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "No Belgian Official Gazette or Justel text later than the archived copies was read (welfare-act-1996 is updated to 1 June 2026; programme-act-2026-05-30-justel lists royal decree of 16 September 2026 as the commencing instrument); an amendment or postponement published after that could not be excluded. A web search on 23 December 2026 found only guidance giving 1 April 2027, attributed to an RSZ communication of 30 July 2026, and no legal instrument."
+          ],
+          "notes": "Start date checked: Programme Act art. 129 ('uiterlijk op 1 januari 2027') and royal decree of 16 September 2026 art. 8, 1° (chapter 1 of title 6, 1 January 2027), in Dutch and French. The RSZ date of 1 April 2027 is guidance only and the record presents it as such. No end date found. Blindness: attested false because the Factory lists the record in knownReviewExposure (its limitations mention a correction after an earlier review); no earlier review result or conclusion on this digest was opened.",
+          "attestation": {
+            "propositionSha256": "f1693af6e6f8d65643428561f24c5f6f9c7d47405d01a514eb5751e086f87352",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Welfare Act art. 31bis § 1 (contractors and subcontractors as employers or self-employed) and § 2 (works of art. 30bis § 1, 1°, a), EUR 500,000 excluding VAT or more), art. 31quinquies as amended by Programme Act art. 126; royal decree of 16 September 2026 art. 8.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+          "inputSha256": "cc566ade7077dd78bc71c48dc04251bb4ed435aae8b2cceb90478820bfbbad14",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The data list applies only within art. 31bis § 2 (works of EUR 500,000 excluding VAT or more). Neither the conditions nor the limitations of this record say so. The record describes an amendment to the data list and imposes no duty by itself, so the omission does not make the statement wrong.",
+              "proposedCorrection": "Add the scope of art. 31bis § 2 as a condition, with passage p-d03fc06e3dd6188a0260f476.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The statement that art. 124 amends art. 31ter, § 2, first paragraph of the Welfare Act is correct, but e1 and e2 do not quote it; it stands in the opening sentence of art. 124, in the cited passage.",
+              "proposedCorrection": "Quote the opening sentence of art. 124 ('In artikel 31ter, § 2, eerste lid, van de wet van 4 augustus 1996 ...').",
+              "rootCause": "EXTRACTION",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6393a50b6bff817441c78085",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-217a232c81a3b94c5be967dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47597634d45b168bbc6e784a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-234af3c95525b1b18e73b4d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-adde38ff67dfbc2ddda3fed0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fee3bfac3d569f2235fc79c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d03fc06e3dd6188a0260f476",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d36f5164f2d828f6e5a9bb2d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "No Belgian Official Gazette or Justel text later than the archived copies was read (welfare-act-1996 is updated to 1 June 2026; programme-act-2026-05-30-justel lists royal decree of 16 September 2026 as the commencing instrument); an amendment or postponement published after that could not be excluded. A web search on 23 December 2026 found only guidance giving 1 April 2027, attributed to an RSZ communication of 30 July 2026, and no legal instrument."
+          ],
+          "notes": "Start date checked: Programme Act art. 129 ('uiterlijk op 1 januari 2027') and royal decree of 16 September 2026 art. 8, 1° (chapter 1 of title 6, 1 January 2027), in Dutch and French. The RSZ date of 1 April 2027 is guidance only and the record presents it as such. No end date found. Items 5°, 6° and 7° match art. 124 and the consolidated art. 31ter § 2. Blindness: attested false because the Factory lists the record in knownReviewExposure (its limitations mention a correction after an earlier review); no earlier review result or conclusion on this digest was opened.",
+          "attestation": {
+            "propositionSha256": "cc566ade7077dd78bc71c48dc04251bb4ed435aae8b2cceb90478820bfbbad14",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Programme Act art. 124 amends Welfare Act art. 31ter § 2, first paragraph, within the section whose scope art. 31bis sets; in force under royal decree of 16 September 2026 art. 8.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+          "inputSha256": "7c3ebf92b91381617d99fb3c91628c82809b691314033ab26fe92dd12cb56cdb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The actor is only a cross-reference. Art. 31quater § 1 names the persons: the construction management in charge of execution ('bouwdirectie belast met de uitvoering'), each contractor it engages and every subcontractor in the chain. The limitation states this, so the record is not wrong, but the operative field does not say who is responsible.",
+              "proposedCorrection": "Name the persons in the actor field and cite art. 31quater § 1 (p-08e7192b9c52777d0f568d10).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The repeal of the second paragraph of § 2 is correct ('2° het tweede lid wordt opgeheven') but e1 quotes only the replacement text.",
+              "proposedCorrection": "Add the quotation of art. 125, 2°.",
+              "rootCause": "EXTRACTION",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The record does not say what changed. Before 2027 the duty was conditional: 'Indien de registratie gebeurt via een registratieapparaat op de bouwplaats, zijn de in paragraaf 1 bedoelde personen verantwoordelijk ...'; the repealed second paragraph covered registration elsewhere. The new text drops that condition, which bears on the open question in the limitations whether the duty applies where only the online application is used.",
+              "proposedCorrection": "Add the former wording from presence-registration-act-2013-12-08 art. 9 (p-bd136e3cdc14d2d1361e6f8d) as context to that limitation; keep the question open.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-53b2450c31c8663d5ce8efed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d03fc06e3dd6188a0260f476",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47597634d45b168bbc6e784a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-234af3c95525b1b18e73b4d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-adde38ff67dfbc2ddda3fed0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-08e7192b9c52777d0f568d10",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd136e3cdc14d2d1361e6f8d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-57fe24a02968b59a674e9171",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b44acee27e44d941da2e6c1a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a2801dc268be09cbf4422a3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "No Belgian Official Gazette or Justel text later than the archived copies was read (welfare-act-1996 is updated to 1 June 2026; programme-act-2026-05-30-justel lists royal decree of 16 September 2026 as the commencing instrument); an amendment or postponement published after that could not be excluded. A web search on 23 December 2026 found only guidance giving 1 April 2027, attributed to an RSZ communication of 30 July 2026, and no legal instrument."
+          ],
+          "notes": "Start date checked: Programme Act art. 129 ('uiterlijk op 1 januari 2027') and royal decree of 16 September 2026 art. 8, 1° (chapter 1 of title 6, 1 January 2027), in Dutch and French. The RSZ date of 1 April 2027 is guidance only and the record presents it as such. No end date found. Blindness: attested false because the Factory lists the record in knownReviewExposure (its limitations mention a correction after an earlier review); no earlier review result or conclusion on this digest was opened.",
+          "attestation": {
+            "propositionSha256": "7c3ebf92b91381617d99fb3c91628c82809b691314033ab26fe92dd12cb56cdb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Welfare Act art. 31quater § 1 (persons) and § 2 as replaced by Programme Act art. 125, art. 31bis § 2 (EUR 500,000 excluding VAT or more); royal decree of 16 September 2026 art. 8.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+          "inputSha256": "68ad84b471ad3d7e43aaea1b037a1157bddee7ed2dc200dce2da6feb1bf8507a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The summary of enacted duties leaves out art. 31sexies § 2, first and second paragraphs: the employer is responsible for delivering to its workers a registration means compatible with the device used on the site ('De werkgever is verantwoordelijk voor de aflevering van het registratiemiddel aan zijn werknemers'), and the engaging party does so for a self-employed person. Art. 127 derogates from this only where the online application is used. Next to the memorandum's statement that no smartphone need be supplied, the omission could suggest that the employer need supply no means at all.",
+              "proposedCorrection": "Add the delivery duty of art. 31sexies § 2 and its derogation, with passage p-8e9bd7ac6be1801242e271d9.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e12"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/conditions/0/text",
+              "explanation": "Advice 2.465 dates from 21 October 2025 and concerns the preliminary draft Act, not the bill or the enacted text. The record calls it preparatory but does not say so.",
+              "proposedCorrection": "State the date and that it concerns the preliminary draft.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e13",
+                "e14"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "LOGIC",
+              "severity": "INFO",
+              "path": "/conditions/0",
+              "explanation": "The Council's positions are readings, not a condition of a rule. Placement only; the text labels them as preparatory and not law.",
+              "proposedCorrection": "Move them to the action or a limitation if the schema allows.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e13"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-28c919c227d4b4a905e3c395",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47597634d45b168bbc6e784a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-234af3c95525b1b18e73b4d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-adde38ff67dfbc2ddda3fed0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc1ac5656cb7c8a297212a25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-976cc57040869f2d6e6edf55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e01b3160d1def5dbaedfc178",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-79e9124f888cb4daa6157adf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee8fc2c1e72eb88af9e1a09f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee04b3b8141936e8c30f75e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4285dc389eb540e669b39235",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0641e6d451465f0caf204963",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21f732a0a8e2cc773b8ef4da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e9bd7ac6be1801242e271d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8fab7e6a3a2eb27b5c68cf8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b279b0d240c651b857093dd1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06a50aa47a73d628a4081a40",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "No Belgian Official Gazette or Justel text later than the archived copies was read (welfare-act-1996 is updated to 1 June 2026; programme-act-2026-05-30-justel lists royal decree of 16 September 2026 as the commencing instrument); an amendment or postponement published after that could not be excluded. A web search on 23 December 2026 found only guidance giving 1 April 2027, attributed to an RSZ communication of 30 July 2026, and no legal instrument."
+          ],
+          "notes": "Start date checked: Programme Act art. 129 ('uiterlijk op 1 januari 2027') and royal decree of 16 September 2026 art. 8, 1° (chapter 1 of title 6, 1 January 2027), in Dutch and French. The RSZ date of 1 April 2027 is guidance only and the record presents it as such. No end date found. Each reading was checked against its full passage and is attributed to the right author; none is presented as law. The dependency lk-47f4364c was read at the bound digest; this session finds that record needs correction (missing threshold), which does not change what is stated here.",
+          "attestation": {
+            "propositionSha256": "68ad84b471ad3d7e43aaea1b037a1157bddee7ed2dc200dce2da6feb1bf8507a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Readings of Welfare Act arts. 31quinquies and 31sexies as amended by Programme Act arts. 126 and 127, in force under royal decree of 16 September 2026 art. 8.",
+            "blind": true
+          },
+          "dependencyDigests": {
+            "lk-47f4364c-db3f-4846-b262-8988321a843c": "5c7b793ca9de4b6044bb4e3cb9a6337751179e1381c9255c0dbf1f8e0ff0aa21"
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 95244c72abc0ef92e2067ad3052279227c409446",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 95244c72abc0ef92e2067ad3052279227c409446",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.6
+        }
+      ]
+    }
+  },
+  "baseCommit": "0066ddbac51553c1e61d91749abb6714a0dd1798",
+  "createdAt": "2026-12-23T13:48:48Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
