@@ -5821,12 +5821,25 @@ export const pagesFr: PageMessages = {
     'Une personne choisie n’était ni prévue, ni affectée, ni enregistrée sur ce chantier ce jour-là.',
   'weatherStop.error.beforeStop': 'Le travail reprend après l’arrêt. Vérifiez l’heure.',
   'weatherStop.error.noCrew': 'Personne n’était prévu ou enregistré sur ce chantier ce jour-là.',
+  'weatherStop.kind': 'Que s’est-il passé',
+  'weatherStop.kind.stopped': 'Le travail avait commencé et a été arrêté',
+  'weatherStop.kind.told-not-to-come': 'L’équipe a été prévenue de ne pas venir',
+  'weatherStop.kind.could-not-start': 'L’équipe est arrivée et n’a pas pu commencer',
+  'weatherStop.day.told-not-to-come': 'prévenu de ne pas venir',
+  'weatherStop.day.could-not-start': 'arrivé, n’a pas pu commencer',
+  'weatherStop.crewAbsent': 'Qui n’a pas travaillé',
+  'weatherStop.recordAbsent': 'Enregistrer la journée',
+  'weatherStop.absentWorked': 'du temps a été enregistré ce jour-là, à vérifier',
+  'weatherStop.absentHint':
+    'Un jour où quelqu’un a été prévenu de ne pas venir ou n’a pas pu commencer est enregistré comme journée entière, sans heures perdues. Flie ne décide pas si ce jour est payé ou relève du chômage temporaire, et n’envoie aucune communication à l’ONEM.',
+  'weatherStop.error.choiceOff':
+    'Votre entreprise n’enregistre plus ces jours (Paramètres, Choix de l’entreprise).',
   'weatherMonth.title': 'Heures perdues pour intempéries',
   'weatherMonth.intro': 'Par ouvrier et par mois, d’après les arrêts enregistrés sur chantier.',
   'weatherMonth.total': '{hours} heures perdues',
   'weatherMonth.none': 'Aucun arrêt pour intempéries enregistré ce mois-ci.',
   'weatherMonth.note':
-    'Ce sont des jours où le travail avait commencé puis a été arrêté. Les jours où personne n’a pu commencer ne sont pas dans cette liste. Flie n’envoie rien à l’ONEM ni au fonds de sécurité d’existence.',
+    'Les heures perdues concernent les jours où le travail avait commencé puis a été arrêté. Les jours où quelqu’un a été prévenu de ne pas venir ou n’a pas pu commencer sont indiqués sans heures, si votre entreprise les enregistre (Paramètres, Choix de l’entreprise). Flie n’envoie rien à l’ONEM ni au fonds de sécurité d’existence.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Factures',
   'invoices.hint':
@@ -6540,6 +6553,16 @@ export const pagesFr: PageMessages = {
     'Un jour où du travail est planifié sur un chantier flamand, les administrateurs voient chaque entreprise engagée directement sur ce projet dont le contrat couvre ce jour. Les documents ne sont cités que si une déclaration de travaux semble requise. Les chefs de chantier et les travailleurs ne le voient pas, et rien de nouveau n’est enregistré.',
   'choices.chainCheck.law':
     'En Flandre, celui qui engage un entrepreneur ou un sous-traitant a besoin de sa déclaration écrite qu’il n’occupe personne en séjour illégal et, pour les travaux de construction soumis à la déclaration de travaux, demande aussi des documents sur ses travailleurs de pays hors UE (loi du 30 avril 1999, art. 12/4 flamand, § 1 ; arrêté du Gouvernement flamand du 7 décembre 2018, art. 79/1 à 79/3). Retirer ce signalement n’y change rien. Non validé par un spécialiste.',
+  'choices.weatherAbsences.title':
+    'Intempéries : prévenu de ne pas venir ou impossible de commencer',
+  'choices.weatherAbsences.question':
+    'Voulez-vous enregistrer qui n’a pas travaillé une journée entière à cause des intempéries ?',
+  'choices.weatherAbsences.on': 'Oui : l’enregistrer sur la page intempéries du chantier',
+  'choices.weatherAbsences.off': 'Non : enregistrer seulement le travail commencé puis arrêté',
+  'choices.weatherAbsences.what':
+    'Par travailleur et par jour : le chantier, le type d’intempérie, les heures prévues, et si le travailleur a été prévenu de ne pas venir ou est arrivé sans pouvoir commencer. Jamais de raison sur la personne. Le chef du chantier et les administrateurs l’enregistrent et le voient, et les administrateurs le voient dans la liste du mois ; cela ne va pas dans le fichier de paie. Les jours figurent dans l’export des données du travailleur et sont supprimés avec le planning. Si vous choisissez Non plus tard, les jours sont masqués, pas supprimés.',
+  'choices.weatherAbsences.law':
+    'La différence peut compter pour le salaire de la journée et pour le chômage temporaire (loi du 3 juillet 1978, art. 27 et 50 ; arrêté royal du 16 décembre 1981, art. 1bis). Flie ne décide ni l’un ni l’autre et n’envoie rien à l’ONEM. Non validé par un spécialiste.',
   'choices.economic.title': 'Chômage économique : quels jours comptent pour l’avertissement',
   'choices.economic.question':
     'Quel calcul des quatre jours ouvrables votre entreprise applique-t-elle à l’avertissement d’une suspension complète ?',

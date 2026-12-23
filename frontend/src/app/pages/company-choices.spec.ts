@@ -27,6 +27,7 @@ const DEFAULTS: CompanyChoices = {
   weatherListActivity: null,
   limosaSeen: false,
   chainCheck: false,
+  weatherAbsences: false,
   changes: {
     subcontractorCounting: null,
     agencyAttendance: null,
@@ -42,6 +43,7 @@ const DEFAULTS: CompanyChoices = {
     weatherList: null,
     limosaSeen: null,
     chainCheck: null,
+    weatherAbsences: null,
   },
   version: 0,
 };
@@ -119,6 +121,7 @@ describe('CompanyChoicesPage', () => {
       'Weather stops: is your work on the 1981 list?',
       'Limosa receipt seen',
       'Flemish subcontractors: statement and documents',
+      'Weather: told not to come or could not start',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -260,6 +263,7 @@ describe('CompanyChoicesPage', () => {
       accidentYears: 10,
       weatherListActivity: null,
       limosaSeen: false,
+      weatherAbsences: false,
       regionalWalloonSoil: true,
       regionalBrusselsSoil: true,
       regionalFlemishSoil: true,
@@ -387,6 +391,22 @@ describe('CompanyChoicesPage', () => {
     request.flush({ ...DEFAULTS, chainCheck: true, version: 1 });
     await settle(fixture);
     expect(radio('chainCheck', 'true').checked).toBe(true);
+  });
+
+  it('leaves whole days not worked for the weather off until switched on', async () => {
+    await render();
+    expect(radio('weatherAbsences', 'false').checked).toBe(true);
+    expect(
+      root.querySelector('[aria-labelledby="choice-weather-absences"]')?.textContent,
+    ).toContain('Never a reason about the person.');
+    radio('weatherAbsences', 'true').click();
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    expect(request.request.body).toMatchObject({ weatherAbsences: true });
+    request.flush({ ...DEFAULTS, weatherAbsences: true, version: 1 });
+    await settle(fixture);
+    expect(radio('weatherAbsences', 'true').checked).toBe(true);
   });
 
   it('does not save a period outside 1 to 30 years', async () => {

@@ -5765,13 +5765,26 @@ export const pagesNl: PageMessages = {
     'Iemand die gekozen is, was die dag niet gepland, ingedeeld of geregistreerd op deze werf.',
   'weatherStop.error.beforeStop': 'Het werk hervat nadat het stilviel. Kijk het tijdstip na.',
   'weatherStop.error.noCrew': 'Niemand was die dag op deze werf gepland of geregistreerd.',
+  'weatherStop.kind': 'Wat is er gebeurd',
+  'weatherStop.kind.stopped': 'Het werk was begonnen en is stilgelegd',
+  'weatherStop.kind.told-not-to-come': 'De ploeg kreeg te horen niet te komen',
+  'weatherStop.kind.could-not-start': 'De ploeg kwam aan en kon niet beginnen',
+  'weatherStop.day.told-not-to-come': 'niet moeten komen',
+  'weatherStop.day.could-not-start': 'aangekomen, kon niet beginnen',
+  'weatherStop.crewAbsent': 'Wie werkte niet',
+  'weatherStop.recordAbsent': 'Dag registreren',
+  'weatherStop.absentWorked': 'er is die dag tijd geregistreerd, kijk dit na',
+  'weatherStop.absentHint':
+    'Een dag waarop iemand niet moest komen of niet kon beginnen, wordt als hele dag geregistreerd, zonder verloren uren. Flie beslist niet of die dag betaald wordt of tijdelijke werkloosheid is, en stuurt geen mededeling naar de RVA.',
+  'weatherStop.error.choiceOff':
+    'Uw bedrijf registreert deze dagen niet meer (Instellingen, Bedrijfskeuzes).',
   'weatherMonth.title': 'Uren verloren door weerstilstand',
   'weatherMonth.intro':
     'Per arbeider en maand, uit de stilstanden die op de werf geregistreerd zijn.',
   'weatherMonth.total': '{hours} uren verloren',
   'weatherMonth.none': 'Geen weerstilstand geregistreerd in deze maand.',
   'weatherMonth.note':
-    'Dit zijn dagen waarop het werk begonnen was en dan stilviel. Dagen waarop niemand kon beginnen, staan niet in deze lijst. Flie stuurt niets naar de RVA of het fonds voor bestaanszekerheid.',
+    'Verloren uren gaan over dagen waarop het werk begonnen was en dan stilviel. Dagen waarop iemand niet moest komen of niet kon beginnen, staan er zonder uren bij, als uw bedrijf ze registreert (Instellingen, Bedrijfskeuzes). Flie stuurt niets naar de RVA of het fonds voor bestaanszekerheid.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Facturen',
   'invoices.hint':
@@ -6485,6 +6498,15 @@ export const pagesNl: PageMessages = {
     'Op een dag met gepland werk op een Vlaamse werf zien beheerders elk bedrijf dat je rechtstreeks op dat project inschakelde en waarvan het contract die dag loopt. De documenten worden alleen genoemd als een aangifte van werken nodig lijkt. Werfleiders en werknemers zien dit niet, en er wordt niets nieuws geregistreerd.',
   'choices.chainCheck.law':
     'Wie in Vlaanderen een aannemer of onderaannemer inschakelt, heeft diens schriftelijke verklaring nodig dat die niemand tewerkstelt die illegaal verblijft, en vraagt bij bouwwerken onder de aangifte van werken ook documenten over werknemers van buiten de EU (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van de Vlaamse Regering van 7 december 2018, art. 79/1 tot 79/3). De melding weglaten verandert daar niets aan. Niet gevalideerd door een specialist.',
+  'choices.weatherAbsences.title': 'Weer: niet moeten komen of niet kunnen beginnen',
+  'choices.weatherAbsences.question':
+    'Wilt u registreren wie door het weer een hele dag niet werkte?',
+  'choices.weatherAbsences.on': 'Ja: registreer het op de weerpagina van de werf',
+  'choices.weatherAbsences.off': 'Nee: registreer alleen werk dat begonnen was en stilviel',
+  'choices.weatherAbsences.what':
+    'Per werknemer en dag: de werf, het soort weer, de geplande uren, en of de werknemer niet moest komen of aankwam en niet kon beginnen. Nooit een reden over de persoon. De werfleider van de werf en beheerders registreren en zien het, en beheerders zien het in de maandlijst; het gaat niet naar het loonbestand. De dagen staan in de gegevensexport van de werknemer en worden samen met de planning verwijderd. Kiest u later Nee, dan worden de dagen verborgen, niet verwijderd.',
+  'choices.weatherAbsences.law':
+    'Het verschil kan tellen voor het dagloon en voor tijdelijke werkloosheid (wet van 3 juli 1978, art. 27 en 50; koninklijk besluit van 16 december 1981, art. 1bis). Flie beslist over geen van beide en stuurt niets naar de RVA. Niet gevalideerd door een specialist.',
   'choices.economic.title': 'Economische werkloosheid: welke dagen tellen voor de kennisgeving',
   'choices.economic.question':
     'Welke telling van de vier werkdagen past je onderneming toe op de kennisgeving van een volledige schorsing?',
