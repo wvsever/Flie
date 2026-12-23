@@ -314,6 +314,13 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
         workers: [ownWorker('w1'), ownWorker('w2')],
         documents: [{ ...document({ workerId: 'w1', kind: 'a1', issuingCountry: 'BE' }) }],
         worksites: [worksite('s9', 'Breda works', { country: 'NL', region: null })],
+        abroad: {
+          from: '2025-01-01',
+          days: [
+            { workerId: 'w1', country: 'NL', date: '2025-03-10', source: 'worked' },
+            { workerId: 'w1', country: 'NL', date: TOMORROW, source: 'planned' },
+          ],
+        },
       }),
     );
     http
@@ -329,6 +336,60 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
     ]);
     expect(text()).toContain('Outside Belgium: Breda works.');
     expect(text()).not.toContain('declaration of works recorded');
+    // ADR 0048 amendment of 7 December 2026: the months abroad, against art. 12's 24 months.
+    expect(text()).toContain('Months on sites abroad');
+    expect(text()).toContain(
+      'Ana (synthetic) in Netherlands: months with a day planned or worked there since January 2025: 2 (still ahead: 0).',
+    );
+    expect(text()).toContain(
+      'Ben (synthetic) in Netherlands: months with a day planned or worked there since January 2025: 0 (still ahead: 0).',
+    );
+    expect(text()).toContain('no more than 24 months');
+    expect(text()).toContain('This is not the 24 months of a Limosa declaration');
+  });
+
+  // BC23, ADR 0046 amendment of 7 December 2026.
+  it('names a prior notice and a coordinator the site’s facts call for, with who appoints', async () => {
+    const { fixture, http, root, open } = await render();
+    await open();
+    http.expectOne(`/api/v1/ready-check?date=${TOMORROW}`).flush(
+      readyAnswer({
+        date: TOMORROW,
+        shifts: [shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane', TOMORROW)],
+        workers: [worker('w1', 'Ana (synthetic)', 'domestic')],
+        worksites: [worksite('s1', 'Harbour Lane')],
+        coordination: [
+          {
+            worksiteId: 's1',
+            startsOn: TOMORROW,
+            surface: '500-or-more',
+            annexV: false,
+            riskActivities: ['burial-sinking-falling'],
+            workingDays: 8,
+            peakWorkers: 4,
+            manDays: null,
+            contractors: 2,
+            noticeSentOn: null,
+            coordinatorAppointedOn: null,
+          },
+        ],
+      }),
+    );
+    http
+      .expectOne(`/api/v1/compliance?date=${TOMORROW}`)
+      .flush(compliance([site('s1', 'Harbour Lane', 'd1')]));
+    await settle(fixture);
+    const items = [...root.querySelectorAll('.items li')].map((item) =>
+      item.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(items).toHaveLength(2);
+    expect(items[0]).toContain(
+      'Gap Harbour Lane: the facts recorded for this site make a prior notice to the labour inspection appear to be needed (royal decree of 25 January 2001, art. 45)',
+    );
+    expect(items[1]).toContain(
+      'no appointment is recorded. Record the appointment on the site page. The principal appoints, from 500 m² or for annex V works (art. 15).',
+    );
+    expect(root.querySelector('.items a')?.getAttribute('href')).toBe('/sites/s1');
   });
 });
 
