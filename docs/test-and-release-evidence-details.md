@@ -2802,3 +2802,15 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules and server:** `backend/test/domain/site-diary.test.ts`, `backend/test/worker/site-diary-api.test.ts`: each day's own list, ticks kept when a page leaves them out, a replay, a wrong measure refused; `company-choices` tests for the choice.
 - **Screen:** `site-diary.spec.ts` (no list by default, no temperature shown), `company-choices.spec.ts`; `tests/e2e/site-diary.spec.ts` on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-c4a3427e-524a-4573-a4ef-bbf5078324d7
+
+**Handover dossier per project (BC40)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/handover-rules.spec.ts`: every part, what is not recorded, the file read back, another project's file refused, and the changes.
+- **Screen:** `project-handover.spec.ts`; `tests/e2e/project-certificates.spec.ts` downloads a dossier, changes a certificate and compares, on desktop and mobile, with Axe.
+- **Not covered:** a project at the server's list limits; a specialist's or a native speaker's review.

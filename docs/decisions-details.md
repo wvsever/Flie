@@ -1956,3 +1956,13 @@ This generalises how the Check in and out at work start date is already handled 
 **Decision and reason** — A reference and days per plan and for the external service, no copy and no person, because the plans can hold health and incident details. The page says "not recorded", never "missing".
 
 **Owning detail** — [ADR 0084](adr/0084-prevention-documents.md).
+
+## D-82809b75-fcc1-4fc0-82e4-bd8472cd7e3b
+
+**A handover dossier assembled per project**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner accepted the ticket on 5 December 2026.
+
+**Decision and reason** — The browser assembles the dossier from lists it may already read and compares it with an earlier file on the device, so Flie keeps no second record. What is not recorded is named, and the page never says a dossier is complete.
+
+**Owning detail** — [ADR 0085](adr/0085-handover-dossier.md).

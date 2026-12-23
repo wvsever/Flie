@@ -47,6 +47,7 @@
 | [EV-c264880e-6c51-44f6-b009-4540e7b62d52](test-and-release-evidence-details.md#ev-c264880e-6c51-44f6-b009-4540e7b62d52) | Wage categories in the payroll file (BC35) |
 | [EV-df8ce0a5-deea-48d9-ae93-8461ae808c0c](test-and-release-evidence-details.md#ev-df8ce0a5-deea-48d9-ae93-8461ae808c0c) | Daily travel per worker (BC35) |
 | [EV-728ff552-4b77-4fe6-a6ae-a09846faf25b](test-and-release-evidence-details.md#ev-728ff552-4b77-4fe6-a6ae-a09846faf25b) | Certificate checklist per project (BC40) |
+| [EV-c4a3427e-524a-4573-a4ef-bbf5078324d7](test-and-release-evidence-details.md#ev-c4a3427e-524a-4573-a4ef-bbf5078324d7) | Handover dossier per project (BC40) |
 | [EV-f39a1703-5352-4abb-9585-7ed54dee8607](test-and-release-evidence-details.md#ev-f39a1703-5352-4abb-9585-7ed54dee8607) | Withheld amounts saved with a payment (BC34) |
 | [EV-57a833d5-461a-41f1-9569-fd033dfb90a6](test-and-release-evidence-details.md#ev-57a833d5-461a-41f1-9569-fd033dfb90a6) | Invoices received from suppliers (BC38) |
 | [EV-3ae2d9cf-b566-4194-9f7a-dce8819ba616](test-and-release-evidence-details.md#ev-3ae2d9cf-b566-4194-9f7a-dce8819ba616) | Asking RSZ's withholding service about one company (BC34) |

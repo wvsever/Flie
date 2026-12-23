@@ -132,3 +132,4 @@
 | [D-f50c52e5-77e5-4261-84ed-246620e9dab1](decisions-details.md#d-f50c52e5-77e5-4261-84ed-246620e9dab1) | BC25, first slice: public works contracts, their claims and the periods the browser works out (ADR 0082) |
 | [D-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1](decisions-details.md#d-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1) | BC31, first slice: the company's recognitions against the class a public contract needs, and its chain (ADR 0083) |
 | [D-faa90762-5e83-4ffb-aeb1-3179daf410d7](decisions-details.md#d-faa90762-5e83-4ffb-aeb1-3179daf410d7) | BC37: the company's prevention plans and external service as references with dates (ADR 0084) |
+| [D-82809b75-fcc1-4fc0-82e4-bd8472cd7e3b](decisions-details.md#d-82809b75-fcc1-4fc0-82e4-bd8472cd7e3b) | BC40: a handover dossier assembled on the device, compared with an earlier file (ADR 0085) |

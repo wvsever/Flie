@@ -191,6 +191,9 @@ import { SitePermitReminder } from './site-permit-reminder';
                         (chainRead)="scope.useChain($event)"
                       />
                       <flie-project-certificates [project]="project" />
+                      <a class="small" [routerLink]="['/projects', project.id, 'handover']">{{
+                        i18n.t('handover.open')
+                      }}</a>
                       <flie-project-public-contract [project]="project" />
                     }
                   </div>

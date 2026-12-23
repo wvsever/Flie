@@ -14,7 +14,7 @@ import { I18n } from '../i18n/i18n.service';
 import { afterPaint, holdFocus } from '../shared/focus';
 
 /** Documents a project has at most once on the checklist, in the order the screen lists them. */
-const LISTED = [
+export const LISTED = [
   'electrical-inspection',
   'gas-installer',
   'gas-inspection',

@@ -54,6 +54,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
   },
+  // A project's handover dossier (BC40, ADR 0085), linked from Projects & sites.
+  {
+    path: 'projects/:id/handover',
+    loadComponent: () => import('./project-handover').then((m) => m.ProjectHandover),
+  },
   // References to the company's prevention documents (BC37, ADR 0084), linked from Settings.
   {
     path: 'settings/prevention',
