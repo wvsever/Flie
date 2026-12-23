@@ -1,0 +1,514 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-04502c0331bf22821b5402a6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "ca53a8cff1ce9a86c3a9b101c9dd173c8442dad2",
+  "startedAt": "2026-12-23T08:35:34Z",
+  "completedAt": "2026-12-23T08:43:16Z",
+  "assigned": [
+    "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+    "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+    "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+    "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+    "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+    "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+    "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+    "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+    "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+      "inputSha256": "e0d2ad74330dc3bb3affa78ec8243cc1d8944b25665b732eab7be5db12beedb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 159 chapter scope"
+        },
+        {
+          "passageId": "p-e3a53afd7249bb400305329b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e0d2ad74330dc3bb3affa78ec8243cc1d8944b25665b732eab7be5db12beedb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies excavate and move soil in Flanders, and VLAREBO art. 160 bars mixing batches of excavated soil to qualify for a use method.",
+        "blind": true
+      },
+      "notes": "Art. 160 (Codex version 1356531, from 2019-04-01) quoted exactly; no future Codex version of arts. 159-161 in the archive; the VLAREM II rubric 61 mixing ban is a different instrument and actor, not a duplicate."
+    },
+    {
+      "propositionId": "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+      "inputSha256": "4101ed5e10fb64068efc7e53e19ee010726e66b1abf0da284be7569890e3c5b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The exception names art. 173/1, § 1 but has no EXCEPTION_TO link to the active atomic § 1 records (lk-8a600daa-36c3-4f97-9be4-e180f6b4565d, lk-706711d3-e828-4e53-9730-a88642876483).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add EXCEPTION_TO relationships to the active art. 173/1, § 1 reporting records.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 1 routes the exemption derogates from"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4101ed5e10fb64068efc7e53e19ee010726e66b1abf0da284be7569890e3c5b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction works contractors transport excavated soil and use light vans below 3.5 tonnes.",
+        "blind": true
+      },
+      "notes": "Art. 173/1 § 2 (version 1356545, from 2019-04-01) quoted exactly; no future version archived. Other records quote § 2 only as an exception inside the § 1 obligations, so this standalone exception is not a duplicate."
+    },
+    {
+      "propositionId": "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+      "inputSha256": "118bcfd9a5b1f3504cea278061a8f7c97d672502fefa840a077c3d3a87b5c912",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5(5): until 12 March 2027 Art. 5(1) and (6) do not apply to operators of mobile equipment under Art. 5(3)(b) and (c), which includes non-road mobile machinery used for construction; the post-repair check therefore does not arise for them before that date. The condition captures this only implicitly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the Art. 5(5) transitional date as a limitation, with a quotation, and a DEPENDS_ON link to the Art. 5(1) leak-check trigger record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb099de30b055b5ccf975f9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-390bfea214050a4fa659cf79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5(1)-(3)"
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5(4)-(6)"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidated version of Regulation (EU) 2024/573 later than 02024R0573 NL 20.02.2024 (000.006): not archived, so later amendments or corrigenda remain unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "118bcfd9a5b1f3504cea278061a8f7c97d672502fefa840a077c3d3a87b5c912",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate stationary air-conditioning and heat pumps and construction machinery with F-gas air-conditioning subject to Art. 5(1) leak checks.",
+        "blind": true
+      },
+      "notes": "Art. 4(5) second subparagraph quoted exactly; 24 operating hours / one month and the Art. 5(3)(a)-(c) mobile exception match."
+    },
+    {
+      "propositionId": "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+      "inputSha256": "bc21646bb1ab519c6ffd7e8b97f25e1986a04a829257f738183625b3201c60e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception text states the user's duty to provide justifying evidence on request, but no evidence item quotes it (\"In dergelijke gevallen verstrekt de gebruiker de bevoegde autoriteit van de betrokken lidstaat of de Commissie op verzoek bewijsmateriaal ter rechtvaardiging van het gebruik.\").",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that sentence of Art. 13(7) as an evidence quotation for the exception.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidated version of Regulation (EU) 2024/573 later than 02024R0573 NL 20.02.2024 (000.006): not archived, so later amendments or corrigenda remain unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "bc21646bb1ab519c6ffd7e8b97f25e1986a04a829257f738183625b3201c60e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical contractors maintain and service SF6 switchgear on sites and installations.",
+        "blind": true
+      },
+      "notes": "Art. 13(7) quoted exactly: from 1 January 2035 only reclaimed or recycled SF6 for switchgear servicing, two exceptions, military excluded."
+    },
+    {
+      "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+      "inputSha256": "6383021af782890bc7e084f3dbc6b9dc37f1b8c9f20b45848d99dd585bb45e5e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record cites only the Annex IV point 9(b) list entry and its date; the binding prohibition is in Article 11(1) (\"Het in de handel brengen van de in bijlage IV vermelde producten, met inbegrip van onderdelen daarvan, en apparatuur, met een vrijstelling voor militaire apparatuur, is met ingang van de in die bijlage vastgestelde datum verboden\"), which is neither quoted nor stated, so the action only says the point 'lists' or 'restricts' equipment. As a result the record omits that parts are covered and omits the same-article exceptions: military equipment, repair/service parts for existing equipment (Art. 11(1) second subparagraph a-c) and the ecodesign life-cycle exemption (Art. 11(2)); 'assess other Article 11 derogations' does not state them.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Restate the action as the Article 11(1) prohibition: from 1 January 2027 placing on the market of the products and equipment of Annex IV point 9(b), including their parts, is prohibited, and add the Article 11(1) first-subparagraph quotation as evidence. Add as exceptions, each with a quotation: military equipment (Art. 11(1)); parts needed to repair or service existing Annex IV equipment provided the repair or service does not increase capacity, F-gas quantity or GWP (Art. 11(1) second subparagraph, a-c); equipment with lower life-cycle CO2-eq emissions under Directive 2009/125/EC ecodesign requirements (Art. 11(2)); and note the Commission's time-limited implementing-act exemptions (Art. 11(5)). Keep the on-site safety exception.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex IV footnote (1) to point 9 provides that, for the purposes of the Regulation, \"vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen\" are considered 'split' (category 9) and subject to the same requirements; the record does not mention this scope extension.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the footnote (1) scope note to point 9, with a quotation, to the conditions or limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 11(1)-(2): operative prohibition and exceptions not used by the record"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 11(3)-(6), including the Art. 11(5) Commission exemption"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex IV footnote (1)"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidated version of Regulation (EU) 2024/573 later than 02024R0573 NL 20.02.2024 (000.006): not archived, so later amendments or corrigenda remain unknown"
+      ],
+      "notes": "Annex IV 9(b) text and date 1 January 2027 correct; no other active record states 9(b)."
+    },
+    {
+      "propositionId": "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+      "inputSha256": "f5142a449ba41110b34b1b261d7b2f064376d084f6159793f119e3a80349e663",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record cites only the Annex IV point 9(d) list entry and its date; the binding prohibition is in Article 11(1) (\"Het in de handel brengen van de in bijlage IV vermelde producten, met inbegrip van onderdelen daarvan, en apparatuur, met een vrijstelling voor militaire apparatuur, is met ingang van de in die bijlage vastgestelde datum verboden\"), which is neither quoted nor stated, so the action only says the point 'lists' or 'restricts' equipment. As a result the record omits that parts are covered and omits the same-article exceptions: military equipment, repair/service parts for existing equipment (Art. 11(1) second subparagraph a-c) and the ecodesign life-cycle exemption (Art. 11(2)); 'assess other Article 11 derogations' does not state them.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Restate the action as the Article 11(1) prohibition: from 1 January 2035 placing on the market of the products and equipment of Annex IV point 9(d), including their parts, is prohibited, and add the Article 11(1) first-subparagraph quotation as evidence. Add as exceptions, each with a quotation: military equipment (Art. 11(1)); parts needed to repair or service existing Annex IV equipment provided the repair or service does not increase capacity, F-gas quantity or GWP (Art. 11(1) second subparagraph, a-c); equipment with lower life-cycle CO2-eq emissions under Directive 2009/125/EC ecodesign requirements (Art. 11(2)); and note the Commission's time-limited implementing-act exemptions (Art. 11(5)). Keep the on-site safety exception.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex IV footnote (1) to point 9 provides that, for the purposes of the Regulation, \"vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen\" are considered 'split' (category 9) and subject to the same requirements; the record does not mention this scope extension.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the footnote (1) scope note to point 9, with a quotation, to the conditions or limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 11(1)-(2): operative prohibition and exceptions not used by the record"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 11(3)-(6), including the Art. 11(5) Commission exemption"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex IV footnote (1)"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidated version of Regulation (EU) 2024/573 later than 02024R0573 NL 20.02.2024 (000.006): not archived, so later amendments or corrigenda remain unknown"
+      ],
+      "notes": "Annex IV 9(d) text and date 1 January 2035 correct; no other active record states 9(d)."
+    },
+    {
+      "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+      "inputSha256": "18680a78871f505fdcb86bdcea974b6257e60aa0f2b7994038be66895e836c6c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record cites only the Annex IV point 7(c) list entry and its date; the binding prohibition is in Article 11(1) (\"Het in de handel brengen van de in bijlage IV vermelde producten, met inbegrip van onderdelen daarvan, en apparatuur, met een vrijstelling voor militaire apparatuur, is met ingang van de in die bijlage vastgestelde datum verboden\"), which is neither quoted nor stated, so the action only says the point 'lists' or 'restricts' equipment. As a result the record omits that parts are covered and omits the same-article exceptions: military equipment, repair/service parts for existing equipment (Art. 11(1) second subparagraph a-c) and the ecodesign life-cycle exemption (Art. 11(2)); 'assess other Article 11 derogations' does not state them.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Restate the action as the Article 11(1) prohibition: from 1 January 2032 placing on the market of the products and equipment of Annex IV point 7(c), including their parts, is prohibited, and add the Article 11(1) first-subparagraph quotation as evidence. Add as exceptions, each with a quotation: military equipment (Art. 11(1)); parts needed to repair or service existing Annex IV equipment provided the repair or service does not increase capacity, F-gas quantity or GWP (Art. 11(1) second subparagraph, a-c); equipment with lower life-cycle CO2-eq emissions under Directive 2009/125/EC ecodesign requirements (Art. 11(2)); and note the Commission's time-limited implementing-act exemptions (Art. 11(5)). Keep the on-site safety exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "point 7 lead-in"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 11(1)-(2): operative prohibition and exceptions not used by the record"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 11(3)-(6), including the Art. 11(5) Commission exemption"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidated version of Regulation (EU) 2024/573 later than 02024R0573 NL 20.02.2024 (000.006): not archived, so later amendments or corrigenda remain unknown"
+      ],
+      "notes": "Annex IV 7(c) text and date 1 January 2032 correct; no other active record states 7(c)."
+    },
+    {
+      "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+      "inputSha256": "18d8dec33cb358202adb0f0fa9c1c9b572e26771b1bfc013c4aefa9ac9f67836",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Annex IV point 8 reads \"Autonoom opererende klimaatregelingsapparatuur en warmtepompen, met uitzondering van chillers:\", so 8(e) does not cover chillers, which point 7 governs separately (for chillers above 12 kW only GWP 750 or more is banned, from 2027, under 7(d)). The record neither quotes nor states the chiller exclusion, so it can wrongly prohibit chillers above 12 kW with F-gases of GWP 150 to 749 from 2030.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote the point 8 heading as evidence and state in the action and title that 8(e) covers self-contained air-conditioning equipment and heat pumps other than chillers and other than those in points 8(a)-(d).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The Commission's time-limited implementing-act exemption under Art. 11(5) is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Art. 11(5) as a limitation or exception with a quotation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidated version of Regulation (EU) 2024/573 later than 02024R0573 NL 20.02.2024 (000.006): not archived, so later amendments or corrigenda remain unknown"
+      ],
+      "notes": "Quotations, date 1 January 2030, safety GWP 750 limit, military, repair-parts and ecodesign exceptions are correct; no other active record states 8(e)."
+    },
+    {
+      "propositionId": "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005",
+      "inputSha256": "9bc621938ec9d5a50d53429eb3e0601c1d793f4606b81b3323e647d1ac5c4a33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 22(1) requires the licence 'op grond van artikel 20, leden 4 en 5'; under Art. 20(5) a valid F-gas portal registration at the time of import or export is that licence. The record does not say so and has no DEPENDS_ON link to the Art. 20(4) registration record lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Art. 20(5) as a quoted condition or limitation and a DEPENDS_ON link to lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2071a4eeb35607c0ab541495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0296d85f93483ea16f598fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 20(4)-(5)"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidated version of Regulation (EU) 2024/573 later than 02024R0573 NL 20.02.2024 (000.006): not archived, so later amendments or corrigenda remain unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "9bc621938ec9d5a50d53429eb3e0601c1d793f4606b81b3323e647d1ac5c4a33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that itself imports F-gas equipment or bottles from outside the EU is the importer at customs.",
+        "blind": true
+      },
+      "notes": "Art. 22(1) (C2 corrected wording) quoted exactly with the temporary-storage and personal-belongings exceptions; distinct from the Art. 20(4) registration and Art. 22(3) export records."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.4,
+      "detail": "run by the remote factory executor at ca53a8cff1ce9a86c3a9b101c9dd173c8442dad2"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run by the remote factory executor at ca53a8cff1ce9a86c3a9b101c9dd173c8442dad2"
+    }
+  ]
+}
