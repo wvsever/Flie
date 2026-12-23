@@ -349,7 +349,7 @@ class ScopeTests(unittest.TestCase):
     def test_full_fallback(self):
         for path in (".github/workflows/ci.yml", "scripts/legal-review.py",
                      "frontend/src/app/app.ts", "frontend/README.md",
-                     "docs/demo-guide.md", "package.json",
+                     "docs/demo-guide.md", "docs/demo-guide/worker.md", "package.json",
                      "docs/legal-knowledge/propositions/arbitrary.json",
                      "legal-sources/test.md", "docs/foo\nbar.md"):
             self.assertEqual(scope.classify(["README.md", path]), "full")

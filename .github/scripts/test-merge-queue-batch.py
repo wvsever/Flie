@@ -743,7 +743,7 @@ class BatchTests(unittest.TestCase):
     def test_application_groups_exclude_ci_dependencies_and_deployment(self):
         allowed = ["frontend/src/app/a.ts", "backend/test/worker/a.test.ts", "tests/e2e/a.spec.ts",
                    "contracts/openapi.yaml", "database/migrations/0120_a.sql", "database/seed/demo-company.sql",
-                   "docs/demo-guide.md", "scripts/demo-data.ts", "STATUS.md"]
+                   "docs/demo-guide.md", "docs/demo-guide/worker.md", "scripts/demo-data.ts", "STATUS.md"]
         self.assertTrue(batch.supported_paths(allowed))
         for path in ("package-lock.json", "backend/package.json", "backend/wrangler.jsonc", "scripts/check-docs.ts",
                      "infrastructure/wrangler.example.jsonc", ".github/workflows/ci.yml", "scripts/e2e-server.ts",
