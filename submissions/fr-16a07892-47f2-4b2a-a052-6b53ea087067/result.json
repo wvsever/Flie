@@ -1,0 +1,410 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2dd4ba23f24b8f6216151ce8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-imp947"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:26:11Z",
+  "completedAt": "2026-12-23T18:32:28Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-fgas-certification-implementing-regulation-2024-2215",
+      "sourceSha256": "0eede0e3909826714cc529ceee12944288d8142020b32a5bc4d92a9f6c6f2591"
+    },
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    }
+  ],
+  "assigned": [
+    "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+    "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+    "lk-aadae1ff-9227-46c7-9e8e-b62b49af13da"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+      "inputSha256": "67b2dd9be64a130f903e2bf6f91ba4947b37dd5f95703ecf65e757d5f5e3de31",
+      "outputSha256": "8b584e30a5c5b8ec671fb0aa8f3b884307035bef81a4d35fd0ebdf81571217d0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "explanation": "[claude-20261223-fr947 f1] Art. 6.8.2.1, third and fourth paragraphs, only say that 'het eerste lid' (the technician reservation) does not apply. The action of this record also contains the company recognition of the second paragraph, but exceptions 0 (trainee) and 1 (manufacturer's sites) do not say which requirement they lift, while the art. 57 exceptions next to them do say 'Technician recognition only'. Read as written, a trainee's company or a manufacturer would appear exempt from the company recognition too. The text does not lift that requirement. The title limits this for the manufacturer's sites, but not for the trainee.",
+          "proposedCorrection": "Start both exceptions with 'Technician requirement of the first paragraph only', and add that how the company recognition applies where an exempted person works is not stated in the article and is UNKNOWN.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both exceptions now start with 'Technician requirement of the first paragraph only', the title limits both, and a limitation keeps UNKNOWN how the company recognition applies where an exempted person works.",
+          "resolutionEvidence": [
+            "p-b9c4db29fbf26b73d8432dc2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e3"
+          ],
+          "explanation": "[claude-20261223-fr947 f2] The text requires recognition of the company where the technician works ('waar de technicus ... werkt'). 'Employed by' is narrower.",
+          "proposedCorrection": "Write 'working for a recognised fire-protection company'.",
+          "rootCause": "TRANSLATION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action now says 'the company where the technician works'.",
+          "resolutionEvidence": [
+            "p-b9c4db29fbf26b73d8432dc2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e10"
+          ],
+          "explanation": "[claude-20261223-fr947 f3] The technician reservation, the company recognition and the declaration of VLAREL art. 57, § 2, are joined without an explanation of the non-split.",
+          "proposedCorrection": "Explain the non-split or use linked records.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A limitation explains the non-split: cumulative conditions for the same work, and the declaration is a condition of an exemption from the first paragraph.",
+          "resolutionEvidence": [
+            "p-b9c4db29fbf26b73d8432dc2",
+            "p-80e28e756395ad9c5ef71178"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/6",
+          "explanation": "[claude-20261223-fr947 f4] The closing limitation still says 'Research proposition reviewed by Fable against the saved texts', while another limitation says this revision is not yet independently reviewed. The earlier pass does not cover this revision.",
+          "proposedCorrection": "Drop the statement about the earlier Fable review.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The statement about the earlier review was removed from the closing limitation; the second opinions keep the history.",
+          "resolutionEvidence": [
+            "p-b9c4db29fbf26b73d8432dc2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9c4db29fbf26b73d8432dc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814a94a09a6922dd4e00b772",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3167304c98d66eb7e1e69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e28e756395ad9c5ef71178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90dca65d0595dbe20a64e255",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments of the cited articles: not checked."
+      ],
+      "notes": "Each finding was checked again against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+      "inputSha256": "a9d7ef6b3dd5d7d3bd4ef80242fa25f29e07f6faf6ce6274a51691bcb725955f",
+      "outputSha256": "7c494e9ec85767851b6525003cd790dbb13a892b8087adf9220fcae0db9d4500",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "[claude-20261223-fr947 f1] The record joins rules with different triggers that can be amended separately: 1° reserves operations where refrigerant may escape to competent technicians; 2° requires precautions against nuisance and pollution, maintenance to EN 378 or an equivalent code with regular examinations and a register, and, when a leak is found, immediate repair with a new leak-tightness check; 3° gives the permitting authority a power. The recorded reason for not splitting covers points 2° and 3° (same examinations), but not point 1° or the leak-triggered repair duty. That art. 6.8.1.2 refers to the three points together does not make them one rule: it refers to §§ 4 to 8 in the same sentence, and those are separate records. The legal content itself follows the text.",
+          "proposedCorrection": "Split into: (a) competent technicians for operations where refrigerant may escape (1°); (b) precautions against escaping refrigerant (2°, first sentence); (c) maintenance, regular examination and register, with the permit power of 3° as a condition; (d) immediate repair and new leak-tightness check when a leak is found. Keep the scope, definition and non-classified extension in each successor.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-ebbd5fa3-d8d5-4f94-8d49-4c1e14a4137a (1°), lk-213879b6-8348-4722-913d-feef0068fe50 (2°, precautions), lk-07171c69-110c-40e4-ab0c-69b5fa1d6882 (2° and 3°, maintenance, examination, register and permit power) and lk-e1c76e6c-6418-4b95-a4e4-be8e5675d508 (2°, repair and new check when a leak is found). Each keeps the scope and the extension to non-classified installations.",
+          "resolutionEvidence": [
+            "p-96c670cf8f08b43a3ea7fe58"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "[claude-20261223-fr947 f2] The definition of 'bevoegde koeltechnicus' in art. 1.1.2 (p-4ca230b1b45025fe312cb2ee) itself adds that, for the work of art. 5.16.3.3, § 1bis, and art. 6.8.1.1 on installations with fluorinated greenhouse gases or ozone-depleting substances, the competent technician must hold the VLAREL recognition of art. 6, 2°, e), for the category. The limitation gives only the designation part of the definition and attributes the recognition to § 1bis alone. The definition is not cited as evidence.",
+          "proposedCorrection": "Cite the definition and state both parts of it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-ebbd5fa3-d8d5-4f94-8d49-4c1e14a4137a and lk-07171c69-110c-40e4-ab0c-69b5fa1d6882 quote the definition of art. 1.1.2 and state both parts of it.",
+          "resolutionEvidence": [
+            "p-4ca230b1b45025fe312cb2ee"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ],
+          "explanation": "[claude-20261223-fr947 f3] The condition says that art. 6.8.1.2 extends the rules to 'non-classified' installations. The cited quotations do not contain that limit; it comes from the heading of section 6.8.1 (p-51bbddf11ef40c0360f1cb2d), which is not cited.",
+          "proposedCorrection": "Add the section heading as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Every successor quotes the heading of section 6.8.1 for the non-classified scope.",
+          "resolutionEvidence": [
+            "p-51bbddf11ef40c0360f1cb2d"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e3"
+          ],
+          "explanation": "[claude-20261223-fr947 f4] The maintenance duty also covers accessories ('toebehoren') and has the stated aim of keeping leaks to the strict minimum. Both are left out.",
+          "proposedCorrection": "Add both in the successor on maintenance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-07171c69-110c-40e4-ab0c-69b5fa1d6882 includes accessories and the aim of keeping leaks to the strict minimum.",
+          "resolutionEvidence": [
+            "p-96c670cf8f08b43a3ea7fe58"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82e2324f091af20bf5896c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9250e64cd084b951f8e0775",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51bbddf11ef40c0360f1cb2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca230b1b45025fe312cb2ee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments of the cited articles: not checked.",
+        "Standard EN 378: not archived, not read."
+      ],
+      "notes": "Each finding was checked again against the archived text before the change.",
+      "successorIds": [
+        "lk-ebbd5fa3-d8d5-4f94-8d49-4c1e14a4137a",
+        "lk-213879b6-8348-4722-913d-feef0068fe50",
+        "lk-07171c69-110c-40e4-ab0c-69b5fa1d6882",
+        "lk-e1c76e6c-6418-4b95-a4e4-be8e5675d508"
+      ]
+    },
+    {
+      "propositionId": "lk-aadae1ff-9227-46c7-9e8e-b62b49af13da",
+      "inputSha256": "bc3161f9cced790c820054f8ec97bee109a3a6d5d8d9c8a5bade74b95ac91e86",
+      "outputSha256": "362431340986db31a1dd35921aa2eebaaec9b689f803b4dedea5c83f118cf357",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e5",
+            "e10"
+          ],
+          "explanation": "[claude-20261223-fr947 f1] The archived table drops empty cells only at the end of a row and keeps an empty cell in the middle (leak detector: I, II, blank, IV), so the category per item can be read from the archived text. The comparison with the Codex open data mentioned in the limitation is not archived and was not repeated here.",
+          "proposedCorrection": "None needed; archiving the HTML table would allow the check to be repeated.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "No change needed: the archived table shows the category per item. The limitation still says that the HTML copy used for comparison is not archived.",
+          "resolutionEvidence": [
+            "p-16e9d3ca9cba3292df37f583"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "[claude-20261223-au947 f1] VLAREL art. 33, § 2 (wording from 1 January 2011, no end date in the archive) says that the requirements on the use of equipment and material do not apply to service providers established in another EEA member state or in another Belgian region, if the good quality of the tasks is not compromised. Art. 53/7, 6°, with annex 21 is such a requirement: it is one of the special use requirements ('gebruikseisen') and it prescribes the equipment to be available during the work. Companies from another region or EEA state with a valid certificate are recognised by operation of law (art. 32, § 2, first subparagraph, 12°, b)), so they fall within the record's actor. The record states the duty for every recognised refrigeration company, has no exception, and its limitations do not mention art. 33, § 2. It therefore says too much for, for example, a company established in Brussels or Wallonia that works in Flanders.",
+          "proposedCorrection": "Add an exception quoting art. 33, § 2 from passage p-1f4fd8383f69e5caead85efd, including its quality proviso; make the title subject to it; and state that the text does not say who judges the proviso or how (UNKNOWN).",
+          "resolutionNote": "Art. 33, § 2, is quoted and added as an exception with its quality proviso; the title is subject to it, and who judges the proviso stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-1f4fd8383f69e5caead85efd"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "[claude-20261223-au947 f2] The limitation reads 'cat. I' to 'cat. IV' as the certificate categories of arts. 6, 2°, e), and 40/1, 1°. Art. 40/1, 1° defines them by reference to art. 3(2) of Implementing Regulation (EU) 2015/2067. Art. 11 of Implementing Regulation (EU) 2024/2215 repealed that regulation, and art. 10 provides for holders of the old categories to upgrade to certificates A1, A2, D and E. Annex 21 itself does not mention those certificates. The record does not say that the minimum equipment for a technician with only a new-type certificate is not stated in annex 21.",
+          "proposedCorrection": "Add to the limitation that annex 21 names only categories I to IV, that Implementing Regulation (EU) 2024/2215 (arts. 10 and 11) replaced the regulation that defines them, and that the equipment list for holders of only a new-type certificate is UNKNOWN.",
+          "resolutionNote": "A condition quotes art. 40/1, 1°, and arts. 10 and 11 of Implementing Regulation (EU) 2024/2215; the equipment for a technician with only a new-type certificate stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-c2e52a9041e9e6698f0693f9",
+            "p-fde56b28a1cff9f1f50d0f17",
+            "p-5d04eb0b383c6b31cff47666"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16e9d3ca9cba3292df37f583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee93d5869b05ba42c4aeac54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f4fd8383f69e5caead85efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2e52a9041e9e6698f0693f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d04eb0b383c6b31cff47666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fde56b28a1cff9f1f50d0f17",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments of the cited articles: not checked."
+      ],
+      "notes": "Each finding was checked again against the archived text before the change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-d9637c9b-16ca-4024-8196-bc2c188ec73f; 7 of 7 valid"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-d9637c9b-16ca-4024-8196-bc2c188ec73f; 7 of 7 valid"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-7bb36e89-790f-43e2-a19f-50a8033b6b8f; 7 of 7 valid"
+    }
+  ],
+  "notes": "Second correction round for issue #947. This session wrote these revisions and the four new records and may not review them."
+}
