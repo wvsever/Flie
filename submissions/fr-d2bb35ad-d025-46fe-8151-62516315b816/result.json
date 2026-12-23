@@ -1,0 +1,1636 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f9de4e080e26193762a1eaf8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-rv3b"
+  },
+  "baseCommit": "3e1cdcc14b2ea566a6dc81f6a6a054b3481ae2dd",
+  "startedAt": "2026-12-23T11:53:48Z",
+  "completedAt": "2026-12-23T12:05:03Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    },
+    {
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436"
+    }
+  ],
+  "assigned": [
+    "lk-045ec1f2-bf98-4581-94fb-775dc5cf2a08",
+    "lk-0c20e0ad-679e-442b-87b7-92691ccc6686",
+    "lk-12462556-0a51-4887-b581-7eab1a0afa72",
+    "lk-2575867d-1a19-478e-a4af-c872752342d7",
+    "lk-2ef9a49d-8e90-4a4c-8aa5-bd537ed67f57",
+    "lk-3297f3f8-6298-4292-b78b-fafb06697d4c",
+    "lk-337b7ef3-6e19-4f7c-a914-16b75634cf11",
+    "lk-36170f76-1f06-42d7-a462-b61e27887974",
+    "lk-3a1432ef-fecd-4933-b774-92312e5abaf8",
+    "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+    "lk-408360ec-33dc-4ca9-8f79-21bea130a36a",
+    "lk-5a3c3dec-2e8e-4137-96a2-5fe6a265caf6",
+    "lk-5c13ee01-b543-44a3-ac9a-d26f3b2ddb1f",
+    "lk-637f6531-3db2-4662-a090-058cef92fee8",
+    "lk-6cbe5857-93d6-42ca-bf0d-65b8c3243587",
+    "lk-773117be-ca88-4b57-ad4a-62d99e3176d3",
+    "lk-93d6699c-aee8-4ae7-842a-cbe73005e3b0",
+    "lk-9a597d82-8aad-46eb-8e73-fad85f8c2762",
+    "lk-aceedf00-b9d9-441a-a25b-38aadc8b127e",
+    "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+    "lk-b654bd6b-3a55-4f3d-b5df-b4513742f7fd",
+    "lk-bfc7f4a5-788b-45e7-a0f3-c6ba0fd4e612",
+    "lk-d0fb0067-3e49-43d3-acf2-8b65930b1b80"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-045ec1f2-bf98-4581-94fb-775dc5cf2a08",
+      "inputSha256": "88673cf8e649a3dceea7eb265ed8bcd8821be3188fb7bafdff5178b65a68a601",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The third paragraph of art. 9.2.3, § 1 holds two duties in two sentences. (1) The transferor (overdrager) shows a valid certificate to a candidate counterparty; the trigger is a simple request. (2) The owner or holder of a real right hands a valid certificate over to the acquirer; the trigger is the notarial transfer and no request is needed. Bearer, trigger, recipient and moment differ and each sentence can be amended on its own. The record puts both in one action and one actor text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into two records: showing on simple request (transferor, candidate counterparty) and handover at the notarial transfer (owner or holder of a real right, acquirer). Carry the shared scope, exceptions and validity into both.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 9.2.5/3 (version from 7 September 2023) adds a duty in exactly the cases of this paragraph: the owner of a building unit in an apartment building also gives the candidate buyer a copy of the EPC for the common parts. The record does not mention it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation or a linked record: in an apartment building the owner of a unit also hands over a copy of the EPC for the common parts (art. 9.2.5/3, passage p-f336fbbfbc91a41880442467).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b53d2f7144bbcfe25bae337",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78f15f2546ac59df51dfad05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b3b07ee10fd47e0df4cb899",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06bea0a8f66a814a1746ab89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78b5c92fc2a8af3d3a43746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f336fbbfbc91a41880442467",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-773117be-ca88-4b57-ad4a-62d99e3176d3": "5d0c6b64425d6edb83851b9b5cc06852e5c1a9574a72bcc059fa830ef5ca8e72"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says."
+      ],
+      "notes": "Every other element (object, exceptions, ten-year validity, the 2019 cut-off of art. 12.3.22) matches the text."
+    },
+    {
+      "propositionId": "lk-0c20e0ad-679e-442b-87b7-92691ccc6686",
+      "inputSha256": "ae6e7f1c11a61c408a924c6fd530a145d75e4041d5e1150b8249222cb0885c6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 74/3 of the ministerial decision also makes the certificate lapse when the listed collective installations or all solar panels and collectors are newly placed, not only replaced. The six-month condition speaks of replacement only; the related record lk-637f6531 has the full list.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Refer to the full list of works in the related record, or add \"or newly placed, as the ministerial decision provides\".",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b1fc6fddc2aa0530e597afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f9ecbc0403e1a34e309b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4bf76a57e81b9c240a924a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2461dca1437a821735bc9bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79abd2351bbf64c014721e92",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-637f6531-3db2-4662-a090-058cef92fee8": "5bf28477219081edfcec39620fbc038001755e2d6748ae56c39c99c637a7a1dd"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says."
+      ],
+      "notes": "One duty with three alternative starting points; not split.",
+      "attestation": {
+        "propositionSha256": "ae6e7f1c11a61c408a924c6fd530a145d75e4041d5e1150b8249222cb0885c6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 9.2.5/1, § 5 in the version from 8 January 2026 has no end date in the archive; the bearer is the owner or the association of co-owners."
+      }
+    },
+    {
+      "propositionId": "lk-12462556-0a51-4887-b581-7eab1a0afa72",
+      "inputSha256": "9ea0f5eb5baa6f8ac2437b13154e98a9c29d21f194dc0b021e32ef970e6119dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I, annex 1 (classification list) as in force on 31 May 2015: not archived; effect: notes and exceptions that footnote 4 makes applicable to this row stay UNKNOWN, as the record says."
+      ],
+      "notes": "Category letters read in the original HTML table of version 1356683 and equal to the row in the other archived annex version: 2.2.1 a) A.",
+      "attestation": {
+        "propositionSha256": "9ea0f5eb5baa6f8ac2437b13154e98a9c29d21f194dc0b021e32ef970e6119dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to installations whose operation began before 1 June 2015 (art. 21, first paragraph, 1°, version from 12 February 2024)."
+      }
+    },
+    {
+      "propositionId": "lk-2575867d-1a19-478e-a4af-c872752342d7",
+      "inputSha256": "a25fef4fcb1167313f2e41525e5677552e55d966b7b113bf9dabe5960866d045",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The third paragraph of art. 9.2.8, § 1 holds two duties in two sentences. (1) The transferor (overdrager) shows a valid certificate to a candidate counterparty; the trigger is a simple request. (2) The owner or holder of a real right hands a valid certificate over to the acquirer; the trigger is the notarial transfer and no request is needed. Bearer, trigger, recipient and moment differ and each sentence can be amended on its own. The record puts both in one action and one actor text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into two records: showing on simple request (transferor, candidate counterparty) and handover at the notarial transfer (owner or holder of a real right, acquirer). Carry the shared scope, exceptions and validity into both.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record says that a small non-residential unit may have the EPC for small non-residential buildings instead of the ordinary one, but gives only one validity: five years. That is the period of the ordinary certificate (art. 9.2.6, § 4). Art. 9.2.7/1, § 4 gives the certificate for small non-residential buildings ten years from the date it was drawn up. A reader would wrongly treat the certificate of a small unit as expired after five years.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State both periods: five years for the EPC for non-residential buildings (art. 9.2.6, § 4) and ten years for the EPC for small non-residential buildings (art. 9.2.7/1, § 4, passage p-6df54e1ef4e62e035f3994f9), and quote the second as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e4",
+            "e6"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 9.2.5/3 (version from 7 September 2023) adds a duty in exactly the cases of this paragraph: the owner of a building unit in an apartment building also gives the candidate buyer a copy of the EPC for the common parts. The record does not mention it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation or a linked record: in an apartment building the owner of a unit also hands over a copy of the EPC for the common parts (art. 9.2.5/3, passage p-f336fbbfbc91a41880442467).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f336fbbfbc91a41880442467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3ed6e565-9afb-42a1-b521-72f1701a990e": "8293ecb58a2d856783e535a16fd5fd66d382dd2d258a59b68bb1515a29c63c32"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says.",
+        "Ministerial decision setting the start dates under art. 9.2.10/1 of the Energiebesluit: not found in the archive; effect: the date from which the certificate must be available per building type stays UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-2ef9a49d-8e90-4a4c-8aa5-bd537ed67f57",
+      "inputSha256": "212804a63a8b93287f93a75dcc46af010091a6c79b041543f98e7e8cc06723c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84cef939c83387c85a360f5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I, annex 1 (classification list) as in force on 31 May 2015: not archived; effect: notes and exceptions that footnote 4 makes applicable to this row stay UNKNOWN, as the record says.",
+        "VLAREM I, annex 7 as in force on 31 May 2015: not archived; effect: which products fall in the listed classes stays UNKNOWN, as the record says."
+      ],
+      "notes": "Category letters read in the original HTML table of version 1356683 and equal to the row in the other archived annex version: 17.3.8 2° A, 3° B; no 1° in the table.",
+      "attestation": {
+        "propositionSha256": "212804a63a8b93287f93a75dcc46af010091a6c79b041543f98e7e8cc06723c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to installations whose operation began before 1 June 2015 (art. 21, first paragraph, 1°, version from 12 February 2024)."
+      }
+    },
+    {
+      "propositionId": "lk-3297f3f8-6298-4292-b78b-fafb06697d4c",
+      "inputSha256": "97e74fee6be5c296207f9b7aaba96985d37d6cfb08731925726645574608799c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c46ec4e4f05399fc1732b2a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I, annex 1 (classification list) as in force on 31 May 2015: not archived; effect: notes and exceptions that footnote 4 makes applicable to this row stay UNKNOWN, as the record says."
+      ],
+      "notes": "Category letters read in the original HTML table of version 1356683 and equal to the row in the other archived annex version: 2.2.1 c) 1° A, 2° B.",
+      "attestation": {
+        "propositionSha256": "97e74fee6be5c296207f9b7aaba96985d37d6cfb08731925726645574608799c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to installations whose operation began before 1 June 2015 (art. 21, first paragraph, 1°, version from 12 February 2024)."
+      }
+    },
+    {
+      "propositionId": "lk-337b7ef3-6e19-4f7c-a914-16b75634cf11",
+      "inputSha256": "3128ba931e40a86d2c0b055ff180a7dbc98bb65876df2ad639b105f44bac9acf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84cef939c83387c85a360f5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I, annex 1 (classification list) as in force on 31 May 2015: not archived; effect: notes and exceptions that footnote 4 makes applicable to this row stay UNKNOWN, as the record says.",
+        "VLAREM I, annex 7 as in force on 31 May 2015: not archived; effect: which products fall in the listed classes stays UNKNOWN, as the record says."
+      ],
+      "notes": "Category letters read in the original HTML table of version 1356683 and equal to the row in the other archived annex version: 17.3.9 3° B; no 1° or 2° in the table.",
+      "attestation": {
+        "propositionSha256": "3128ba931e40a86d2c0b055ff180a7dbc98bb65876df2ad639b105f44bac9acf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to installations whose operation began before 1 June 2015 (art. 21, first paragraph, 1°, version from 12 February 2024)."
+      }
+    },
+    {
+      "propositionId": "lk-36170f76-1f06-42d7-a462-b61e27887974",
+      "inputSha256": "3ec346b068929f0f5bedbee1472fe9b36d3f7befcb0a1ee78bbe7490e7861672",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4564493775c1c64a44f3c9fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e773deb8157133b692a88ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92e8ac2213e0959c6c71c97d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b53d295704c5ef91b0464",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052ed4e978a23e481a05aeee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bfc7f4a5-788b-45e7-a0f3-c6ba0fd4e612": "0d6d1cf9cdc7f855c83f325c35b99b08b0efd810afa37794d800b1d6f29f6d9b"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says."
+      ],
+      "notes": "Both lists compared item by item, including the \"not already counted\" condition of item d) only.",
+      "attestation": {
+        "propositionSha256": "3ec346b068929f0f5bedbee1472fe9b36d3f7befcb0a1ee78bbe7490e7861672",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 6.7.4, § 3 in the version from 8 January 2026 has no end date in the archive."
+      }
+    },
+    {
+      "propositionId": "lk-3a1432ef-fecd-4933-b774-92312e5abaf8",
+      "inputSha256": "36eaf9e2c885cd74867f27d44a2e2fbe416d703b8b400c4f45bc5d0e3b89eabc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The fifth paragraph of art. 6.4.1/1/1 applies to all premiums of the article. Paragraphs 2 to 4 grant separate premiums to owner-occupiers, residents and landlords in stated categories. The record names only the investor and does not say that the order rule also applies to those groups.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the order rule also applies to the premiums of the second to fourth paragraphs.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says that the ministerial rules on evidence were not read. They are archived: the technical ministerial decree for Mijn VerbouwPremie requires the application form, the contractor attestation and the invoices for the boiler to state together the date on which it was placed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Read art. 2, 2°, c) of that decree and state that the placement date is part of the file; keep the question of advance and final invoices open.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-813471889569088b03547deb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7424f9d654e83daf81ae52dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7789b74068464c27b073368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c12a49528e75f9a0859180ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-514fd96d6f0c7478d6b9fc0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-785750218a306469c975d309",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80ed97c6c1f8c42d98902548",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says."
+      ],
+      "notes": "The 2022 wording required only the order of placement; the current text also requires the order of the invoice dates, as the record says.",
+      "attestation": {
+        "propositionSha256": "36eaf9e2c885cd74867f27d44a2e2fbe416d703b8b400c4f45bc5d0e3b89eabc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 6.4.1/1/1 in the version from 1 January 2026 has no end date in the archive."
+      }
+    },
+    {
+      "propositionId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+      "inputSha256": "8293ecb58a2d856783e535a16fd5fd66d382dd2d258a59b68bb1515a29c63c32",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record says that a small non-residential unit may have the EPC for small non-residential buildings instead of the ordinary one, but gives only one validity: five years. That is the period of the ordinary certificate (art. 9.2.6, § 4). Art. 9.2.7/1, § 4 gives the certificate for small non-residential buildings ten years from the date it was drawn up. A reader would wrongly treat the certificate of a small unit as expired after five years.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State both periods: five years for the EPC for non-residential buildings (art. 9.2.6, § 4) and ten years for the EPC for small non-residential buildings (art. 9.2.7/1, § 4, passage p-6df54e1ef4e62e035f3994f9), and quote the second as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e6",
+            "e8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says.",
+        "Ministerial decision setting the start dates under art. 9.2.10/1 of the Energiebesluit: not found in the archive; effect: the date from which the certificate must be available per building type stays UNKNOWN."
+      ],
+      "notes": "Title, bearer, two availability moments, exceptions and the open ministerial date match the text."
+    },
+    {
+      "propositionId": "lk-408360ec-33dc-4ca9-8f79-21bea130a36a",
+      "inputSha256": "544e12714a8c156e629ffd7aa02b3c31cc4578b4896fc96ea252990e19234889",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f25c0c310ea490484d1ec0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d37e6331c3be775f7b67dab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d6aa2d8ec269ac464ec189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c26cbbf4b8071721c8ef43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I, annex 1 (classification list) as in force on 31 May 2015: not archived; effect: notes and exceptions that footnote 4 makes applicable to this row stay UNKNOWN, as the record says."
+      ],
+      "notes": "Category letters read in the original HTML table of version 1356683 and equal to the row in the other archived annex version: 29.5.7 1° a) 1) and 2) O; 1° b) 1) and 2) and c) B; 2° b) 1) and 2) and c) B; no 2° a) in the table.",
+      "attestation": {
+        "propositionSha256": "544e12714a8c156e629ffd7aa02b3c31cc4578b4896fc96ea252990e19234889",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to installations whose operation began before 1 June 2015 (art. 21, first paragraph, 1°, version from 12 February 2024)."
+      }
+    },
+    {
+      "propositionId": "lk-5a3c3dec-2e8e-4137-96a2-5fe6a265caf6",
+      "inputSha256": "8c1aed5d5945e26fb070feb71661beb20f6664df736c711cc19ac8316424685a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e7f5b10ad282798cba2110a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ce0cfb6ec839f869712e6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-844cba53dbdea133390f02c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f4a9f8c00bf95de2f8629b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says.",
+        "Regulation (EU) 2023/1804 on alternative fuels infrastructure and its delegated acts: not archived; effect: whether it replaces the connector requirements stays UNKNOWN, as the record says.",
+        "Standards EN 62196-2 and EN 62196-3: not archived; effect: connector details not verified."
+      ],
+      "notes": "Two numbered definitions that share one 22 kW boundary; keeping them together is justified. The doubtful scope of the type 2 words in 77/2° is rightly left open. Applicability not attested because of the EU regulation.",
+      "attestation": {
+        "propositionSha256": "8c1aed5d5945e26fb070feb71661beb20f6664df736c711cc19ac8316424685a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5c13ee01-b543-44a3-ac9a-d26f3b2ddb1f",
+      "inputSha256": "6baf72ac6bcb6f29e21e1060fe6a8c13e45d70299692e1daf77765beaa15b838",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c2cdcb4d7ca3ae3c2a7a52d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59417556b25cdc167823278c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7524295787e767f633acd72f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51d683d8f4c314a7dd6c2361",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-4f776419-81c0-4918-bfe4-8fea15da2a5e": "2c9ef09ae44e75348878aa8c37c007b50f15dc8d12e0f046ada3f0bd984d5631"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says."
+      ],
+      "notes": "The thirty-day decision of the authorised body is context for the timing of the extension, not a second main claim.",
+      "attestation": {
+        "propositionSha256": "6baf72ac6bcb6f29e21e1060fe6a8c13e45d70299692e1daf77765beaa15b838",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 8.5.1, § 7 in the version from 8 January 2026 has no end date in the archive; the scheme is voluntary under § 1."
+      }
+    },
+    {
+      "propositionId": "lk-637f6531-3db2-4662-a090-058cef92fee8",
+      "inputSha256": "5bf28477219081edfcec39620fbc038001755e2d6748ae56c39c99c637a7a1dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9b1fc6fddc2aa0530e597afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f9ecbc0403e1a34e309b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79abd2351bbf64c014721e92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2461dca1437a821735bc9bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says."
+      ],
+      "notes": "Negative case checked: replacing windows of private lots or lighting does not make the certificate lapse.",
+      "attestation": {
+        "propositionSha256": "5bf28477219081edfcec39620fbc038001755e2d6748ae56c39c99c637a7a1dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 9.2.5/1, § 5 and art. 74/3 of the ministerial decision have no end date in the archive."
+      }
+    },
+    {
+      "propositionId": "lk-6cbe5857-93d6-42ca-bf0d-65b8c3243587",
+      "inputSha256": "2cdcb5742368f97e4ab854272cb9abc155fcb23026fddd251fd1244317e21e1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a0a3b769c70f93de90eae32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edad1bc0abe1444ce5601f50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51a7f25739acf1e86d9de853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa7ad6633199bd06ae42b8c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-aceedf00-b9d9-441a-a25b-38aadc8b127e": "6f2eaa79759f631be086527bac0867b11b08468e6b63770e84080adecb0d4762"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says.",
+        "Technical rules of the minister and calculation rules of VEKA for art. 6.4.1/5/2, § 2: not found in the archive; effect: bounded in the record."
+      ],
+      "notes": "Boundary cases checked: IRR 13% gives 0%, IRR 10% gives 60%.",
+      "attestation": {
+        "propositionSha256": "2cdcb5742368f97e4ab854272cb9abc155fcb23026fddd251fd1244317e21e1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "In force to 31 December 2026; art. 66 of the decree of 29 May 2026 keeps the text for applications made before 1 January 2027."
+      }
+    },
+    {
+      "propositionId": "lk-773117be-ca88-4b57-ad4a-62d99e3176d3",
+      "inputSha256": "5d0c6b64425d6edb83851b9b5cc06852e5c1a9574a72bcc059fa830ef5ca8e72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8b53d2f7144bbcfe25bae337",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78f15f2546ac59df51dfad05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b3b07ee10fd47e0df4cb899",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6093259f681a8528336ec55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06bea0a8f66a814a1746ab89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78b5c92fc2a8af3d3a43746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f336fbbfbc91a41880442467",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says."
+      ],
+      "notes": "Negative case checked: declaratory deed or merger, no obligation (art. 9.2.5/0).",
+      "attestation": {
+        "propositionSha256": "5d0c6b64425d6edb83851b9b5cc06852e5c1a9574a72bcc059fa830ef5ca8e72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 9.2.3, § 1 in the version from 8 January 2026 has no end date in the archive; a construction company is bound when it is itself the transferor."
+      }
+    },
+    {
+      "propositionId": "lk-93d6699c-aee8-4ae7-842a-cbe73005e3b0",
+      "inputSha256": "6ce96a687cd7b8ac3bdea51400b3a6e909d5cd7aeb2017b83a493ea524a58087",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7b077a657b0a9a711f186c18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c738070ec088542e20539abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I, annex 1 (classification list) as in force on 31 May 2015: not archived; effect: notes and exceptions that footnote 4 makes applicable to this row stay UNKNOWN, as the record says.",
+        "VLAREM I, annex 7 as in force on 31 May 2015: not archived; effect: which products fall in the listed classes stays UNKNOWN, as the record says."
+      ],
+      "notes": "Category letters read in the original HTML table of version 1356683 and equal to the row in the other archived annex version: 17.3.3 2° a) A, 2° b) A, 3° B; no 1° in the table.",
+      "attestation": {
+        "propositionSha256": "6ce96a687cd7b8ac3bdea51400b3a6e909d5cd7aeb2017b83a493ea524a58087",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to installations whose operation began before 1 June 2015 (art. 21, first paragraph, 1°, version from 12 February 2024)."
+      }
+    },
+    {
+      "propositionId": "lk-9a597d82-8aad-46eb-8e73-fad85f8c2762",
+      "inputSha256": "79147bd31a30ce4e219a769f4d92eb72d52e43ecc075ace2745154dcf5230036",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Only a complete notification in time gives the deferral. The record quotes two of the ten required elements (a and i) and does not say that the others exist, such as the date of the appeal, the EAN code, the roof area and a declaration on honour.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention that the notification has the elements a) to j) of the second paragraph, 5°.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e10"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record leaves the appeal period open because art. 105, § 3 of the decree of 25 April 2014 was not read. That article is archived: the appeal is brought within a cut-off period of forty-five days, from the day after service of the decision or, for others, from the day after the first day of its posting, or it is inadmissible.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the forty-five days with art. 105, § 3 as evidence (flemish-permit-decree-2014, passage p-4df57e3bffd9beb68572e79a) and remove the limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ede52e90e3340a2fd650a4f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25a9cedfdbcd4a0f56a72efa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f804915527686c10fcfb393d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eead70fd32cd38618467da73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df57e3bffd9beb68572e79a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-deda41d559a8b5b6a7f0934b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24b2e2bc79c2d47c91312df3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd47b2d1a1ec044027e27134",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972": "dd56a19ed55724c062cc50323150fefcbee2241c5a2567252d9797683e55cfb0"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says."
+      ],
+      "notes": "The five-year maximum was checked in art. 7.7.3 of the Energy Decree, version from 21 March 2026.",
+      "attestation": {
+        "propositionSha256": "79147bd31a30ce4e219a769f4d92eb72d52e43ecc075ace2745154dcf5230036",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 6.7.5, § 2/3 in the version from 16 April 2026 has no end date in the archive."
+      }
+    },
+    {
+      "propositionId": "lk-aceedf00-b9d9-441a-a25b-38aadc8b127e",
+      "inputSha256": "6f2eaa79759f631be086527bac0867b11b08468e6b63770e84080adecb0d4762",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a0a3b769c70f93de90eae32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edad1bc0abe1444ce5601f50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa7ad6633199bd06ae42b8c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51a7f25739acf1e86d9de853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says.",
+        "Technical rules of the minister and calculation rules of VEKA for art. 6.4.1/5/2, § 2: not found in the archive; effect: bounded in the record."
+      ],
+      "attestation": {
+        "propositionSha256": "6f2eaa79759f631be086527bac0867b11b08468e6b63770e84080adecb0d4762",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "In force to 31 December 2026; art. 66 of the decree of 29 May 2026 keeps the text for applications made before 1 January 2027."
+      }
+    },
+    {
+      "propositionId": "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+      "inputSha256": "6919aa91b7cffcfe36fa4be53a27d44aa38a132ee2dcdd0e96f5dd52af649fbf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The related records state that for a small non-residential unit an EPC for small non-residential buildings can be drawn up instead (art. 9.2.7/1, § 1). This record does not say so, so a drafter of a deed for a small unit could write that no valid certificate exists.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the condition on small units from the related record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3ed6e565-9afb-42a1-b521-72f1701a990e": "8293ecb58a2d856783e535a16fd5fd66d382dd2d258a59b68bb1515a29c63c32"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says.",
+        "Ministerial decision setting the start dates under art. 9.2.10/1 of the Energiebesluit: not found in the archive; effect: the date from which the certificate must be available per building type stays UNKNOWN."
+      ],
+      "notes": "Applicability not attested because the ministerial start date per building type is not archived. The text of § 2, its bearer and the expropriation derogation of § 4 were checked.",
+      "attestation": {
+        "propositionSha256": "6919aa91b7cffcfe36fa4be53a27d44aa38a132ee2dcdd0e96f5dd52af649fbf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b654bd6b-3a55-4f3d-b5df-b4513742f7fd",
+      "inputSha256": "f1ef7aa3d9d1db0cf82dce122e64d2d1af328f04d72e4c92faca01c69243ef2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Within the two years a second limit applies: under art. 6.4.1/5/2, § 5 an invoice may be at most one year old when it is submitted. The related record lk-aceedf00 states it, but a reader of this record alone could think that two years are always enough.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that points to the one-year limit for invoices in the related record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a0a3b769c70f93de90eae32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51a7f25739acf1e86d9de853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edad1bc0abe1444ce5601f50",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-aceedf00-b9d9-441a-a25b-38aadc8b127e": "6f2eaa79759f631be086527bac0867b11b08468e6b63770e84080adecb0d4762"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says.",
+        "Technical rules of the minister and calculation rules of VEKA for art. 6.4.1/5/2, § 2: not found in the archive; effect: bounded in the record."
+      ],
+      "attestation": {
+        "propositionSha256": "f1ef7aa3d9d1db0cf82dce122e64d2d1af328f04d72e4c92faca01c69243ef2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "In force to 31 December 2026; art. 66 of the decree of 29 May 2026 keeps the text for applications made before 1 January 2027."
+      }
+    },
+    {
+      "propositionId": "lk-bfc7f4a5-788b-45e7-a0f3-c6ba0fd4e612",
+      "inputSha256": "0d6d1cf9cdc7f855c83f325c35b99b08b0efd810afa37794d800b1d6f29f6d9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 6.7.3, § 1, second paragraph gives a separate date when the roof area grows (new, newly connected or extended buildings): 1 January of the fourth year after the connection or extension. The limitation names only the two dates of the first paragraph.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the third date rule for an increased roof area.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The network study is made by the distribution system operator or the operator of the local transport network, and the calculation also takes account of injection capacity already used by existing production. The condition leaves both out.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add who makes the study and that capacity used by existing production is taken into account.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4564493775c1c64a44f3c9fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd47b2d1a1ec044027e27134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e8ac2213e0959c6c71c97d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-284b53d295704c5ef91b0464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052ed4e978a23e481a05aeee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972": "dd56a19ed55724c062cc50323150fefcbee2241c5a2567252d9797683e55cfb0"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says.",
+        "Ministerial rules under art. 6.7.1, first paragraph on which buildings count: not found; effect: bounded in the record."
+      ],
+      "notes": "Negative case checked: average use of the three earlier years more than 10% below 1 GWh, no obligation.",
+      "attestation": {
+        "propositionSha256": "0d6d1cf9cdc7f855c83f325c35b99b08b0efd810afa37794d800b1d6f29f6d9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 6.7.3, § 2 in the version from 16 April 2026 has no end date in the archive."
+      }
+    },
+    {
+      "propositionId": "lk-d0fb0067-3e49-43d3-acf2-8b65930b1b80",
+      "inputSha256": "cf5a22e47225908ac3bdcaabfda3361ef0689e57035248031d4aae78afd56b70",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The rule that a candidate who fails first follows the refresher training again is the sixteenth paragraph of § 7, not within the tenth to fifteenth. The record uses it as e8.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Change the title to \"tenth to sixteenth paragraphs\".",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c2cdcb4d7ca3ae3c2a7a52d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7524295787e767f633acd72f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51d683d8f4c314a7dd6c2361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5c13ee01-b543-44a3-ac9a-d26f3b2ddb1f": "6baf72ac6bcb6f29e21e1060fe6a8c13e45d70299692e1daf77765beaa15b838"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says."
+      ],
+      "notes": "Paragraphs counted in the archived text; the text itself calls the opening sentence the tenth paragraph.",
+      "attestation": {
+        "propositionSha256": "cf5a22e47225908ac3bdcaabfda3361ef0689e57035248031d4aae78afd56b70",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 8.5.1, § 7, tenth paragraph and following, version from 8 January 2026, no end date in the archive."
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3e1cdcc14b2ea566a6dc81f6a6a054b3481ae2dd",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3e1cdcc14b2ea566a6dc81f6a6a054b3481ae2dd",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.6
+    }
+  ]
+}
