@@ -7,23 +7,8 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import type { InvoiceDetail, InvoiceSettings } from '../api/models';
-import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
-import { formatMoney, formatQuantity, formatRate, totalsOf } from './invoice-rules';
-
-const MATERIAL_UNITS = new Set([
-  'piece',
-  'metre',
-  'square-metre',
-  'cubic-metre',
-  'kilogram',
-  'tonne',
-  'litre',
-  'bag',
-  'roll',
-  'box',
-  'pack',
-]);
+import { formatMoney, formatQuantity, formatRate, totalsOf, unitKey } from './invoice-rules';
 
 /**
  * The invoice as a document (B3, ADR 0068): what the page shows and what Print puts on paper or
@@ -331,9 +316,7 @@ export class InvoicePrint {
   }
 
   protected unit(unit: string): string {
-    if (MATERIAL_UNITS.has(unit)) return this.i18n.t(`materials.unit.${unit}` as MessageKey);
-    if (unit === 'hour' || unit === 'lump-sum')
-      return this.i18n.t(`invoices.unit.${unit}` as MessageKey);
-    return unit;
+    const key = unitKey(unit);
+    return key === null ? unit : this.i18n.t(key);
   }
 }

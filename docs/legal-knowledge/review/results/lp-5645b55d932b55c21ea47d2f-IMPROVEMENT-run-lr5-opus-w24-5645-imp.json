@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5645b55d932b55c21ea47d2f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-5645-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "67a116223ce9c1db867c080584f29c305a84545b",
+  "startedAt": "2026-12-17T01:27:19Z",
+  "completedAt": "2026-12-17T01:34:53Z",
+  "assigned": [
+    "lk-546f4fe4-b448-45c3-ada6-41668862b60f",
+    "lk-bd9ab673-f35a-4d9b-8c72-15862cc4ad9f",
+    "lk-d1fb5818-d502-4872-a729-d0bbbb8e375d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-546f4fe4-b448-45c3-ada6-41668862b60f",
+      "inputSha256": "087e96df1aa3dcea3b70f85337afc202063460a50428b9b1020e777d3cf67b56",
+      "outputSha256": "d887e0f114c34c0b5c276551bcc69cb5a7629de4fad2f1dc94b43ba15499ef60",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 9, § 1 (hindrance + more than one day + signalisation permit, in force since 1 June 2021) and art. 9, § 1/1 (any work on physical infrastructure under Regulation 2024/1309 art. 2(4) larger than 50 m², inserted by the decree of 3 July 2026 from 23 July 2026) are separate obligations with different triggers. Their exception and timing regimes also differ. The government exception list applies only to § 1/1. The four-week period of implementing art. 3/4, with its no-fine clause, applies only to § 1. Two conditions listed side by side can be read as cumulative, which misstates the Boolean logic (alternative triggers). The title's 'subject to a government list of exceptions' reads as if it covered § 1 too.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 9, § 1: works with listed hindrance, lasting more than one day and needing a signalisation permit, entered at the latest four weeks before the planned start (implementing art. 3/4, with its no-fine clause and local/sector reservation); and (b) art. 9, § 1/1 (from 23 July 2026): works on physical infrastructure (Reg. 2024/1309 art. 2(4)) larger than 50 m², subject to a limitative exception list the Government may set. State that no such list or period for § 1/1 appears in the archived implementing decree.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-98be2054-bad8-4872-bf02-761bb1aa7c0f (art. 9, § 1: three cumulative conditions, four-week period of implementing art. 3/4 with its no-fine clause and local/sector reservation) and lk-012551bf-c5ec-4065-ac2d-aa1fde844012 (art. 9, § 1/1 from 23 July 2026: works on physical infrastructure under Regulation (EU) 2024/1309 art. 2, 4) larger than 50 m², government exception list for § 1/1 only, no archived list or entry period). Text verified: art. 3/4 refers only to 'artikel 9, § 1, eerste lid'; the exception-list sentence follows § 1/1.",
+          "resolutionEvidence": [
+            "p-1dcd9118e5e22edf62c2ff7a",
+            "p-cb7df2ba234f5c50c9c3969c",
+            "p-bbd975ccceb24f468bf032a6",
+            "p-0990be28d82e3f58ccb8e727"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record joins two independent obligations of art. 9 with different triggers and regimes: § 1 (works causing listed hindrance AND lasting more than one day AND needing a signalisation permit; deadline set by the government; extension by government possible) and § 1/1 (any work on physical infrastructure under art. 2(4) of Regulation (EU) 2024/1309 larger than 50 m2; government list of exceptions). They are alternatives, but the conditions array lists them side by side so that they read as cumulative, and the exception list applies only to § 1/1. This misstates the Boolean logic and the scope of each obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 9, § 1 works with hindrance, more than one day and a signalisation permit, with the four-week deadline of implementing decree art. 3/4 (version from 13 November 2022: at the latest four weeks before the planned start; no fine if permits allow a faster start; local or sector rules unaffected), and (b) art. 9, § 1/1 works on physical infrastructure (Regulation (EU) 2024/1309, art. 2(4)) larger than 50 m2, with the possible government exception list and no deadline found in the archived implementing decree. Name the instrument as Regulation (EU) 2024/1309, not 'Gigabit Infrastructure Act'.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1; the Regulation is named as Regulation (EU) 2024/1309 in the successors, with its art. 2, 4) definition quoted from the archived OJ text.",
+          "resolutionEvidence": [
+            "p-1dcd9118e5e22edf62c2ff7a",
+            "p-cb7df2ba234f5c50c9c3969c",
+            "p-0990be28d82e3f58ccb8e727"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The timing says only that the government sets the periods, but implementing decree art. 3/4 (in force, version from 13 November 2022) already sets four weeks before the planned start for art. 9, § 1 works, with a no-fine clause where permits allow a faster start. Art. 3/4 refers only to art. 9, § 1, first subparagraph, so no deadline is set for § 1/1 in the archive.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "State the art. 3/4 deadline for the § 1 record and leave the § 1/1 deadline unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The § 1 successor states the four-week period of implementing art. 3/4 (version 1457855 from 13 November 2022, unchanged by the decree of 30 January 2026, which amends only art. 1); the § 1/1 successor leaves the entry period unknown.",
+          "resolutionEvidence": ["p-cb7df2ba234f5c50c9c3969c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6121509de0c8de09fc835661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb7df2ba234f5c50c9c3969c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220effd103562ed007ae41cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd975ccceb24f468bf032a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0990be28d82e3f58ccb8e727",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-98be2054-bad8-4872-bf02-761bb1aa7c0f",
+        "lk-012551bf-c5ec-4065-ac2d-aa1fde844012"
+      ],
+      "notes": "Original marked SPLIT and kept as history. Successors cite art. 9 version 1546592, implementing arts. 3/4 and 8, art. 13 of the decree of 3 July 2026 and Regulation (EU) 2024/1309 art. 2, 4). Decree of 17 December 2021 (which replaced art. 9) is not archived; stated as unknown. No other record has a typed edge to this record."
+    },
+    {
+      "propositionId": "lk-bd9ab673-f35a-4d9b-8c72-15862cc4ad9f",
+      "inputSha256": "3760f70a77e94e7d23e79e3e67a7376334bb4b32498b9cf79788e20ec699f958",
+      "outputSha256": "d2f5fc124550f4df8d8bfdce4f18331339dfd1b305850a153f39ea78a3dfcc0a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] True duplicate. ACTIVE lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336 states the same rule of art. 11/1, § 1, first and second subparagraphs (60-day project request for works larger than 50 m², coordination-meeting exemption, invitees), with identical wording from the inserting art. 16 of the decree of 3 July 2026 and its entry into force. ACTIVE lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40 states the same third to fifth subparagraphs (20/55-day terms, silence as a negative answer) plus § 2. This record adds nothing that those two do not cover. It also leaves open whether art. 11/1 is already mandatory, which the twin records settle: art. 11/1 has no deferral clause like art. 11, § 4, seventh subparagraph, and applies from 23 July 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Merge into lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336 (keep), with the answer and linking terms in lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40. Optionally add the consolidated-text evidence p-8c6e08ff955c74c8fffb07a2 to the kept record and retire this one with a successor edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified duplicate: art. 11/1, § 1 (version 1546595) matches the inserting art. 16 of the decree of 3 July 2026 quoted by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336 (first and second subparagraphs) and lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40 (third to fifth subparagraphs and § 2). Record marked MERGED into lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336 and kept as history; the survivor is unassigned, so its MERGED_FROM back-edge is left to the orchestrator.",
+          "resolutionEvidence": ["p-8c6e08ff955c74c8fffb07a2", "p-6c2e4700eeceb3fa60c78fe8"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] True duplicate: ACTIVE records lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336 (art. 11/1, § 1, first and second subparagraphs: project request at least sixty days before the start for works over 50 m2, coordination-meeting exemption and invitees) and lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40 (art. 11/1, § 1, third to fifth subparagraphs and § 2: 20- and 55-day periods, silence as refusal, critical-infrastructure exception) state the same rules of the same article, cite the inserting decree of 3 July 2026 and the Justel text, and are atomically split. This record adds nothing they lack.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Merge into lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336 (keep it, with lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40 for the response and linking periods) and retire this record with a successor edge.",
+          "resolutionNote": "Same as a/f1: MERGED into lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336 (with lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40 for the answer and linking terms).",
+          "resolutionEvidence": ["p-8c6e08ff955c74c8fffb07a2", "p-6c2e4700eeceb3fa60c78fe8"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The limitation that it is unverified whether art. 11/1 project requests need a government start date can be resolved from the text: art. 11/1 (version from 23 July 2026) contains no clause like art. 11, § 4, seventh subparagraph, so it applies from its version start.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "If retained in any form, replace the limitation by the statement that art. 11/1 contains no delegated start date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The merge limitation records that art. 11/1 contains no clause leaving its start to the government (unlike art. 11, § 4, seventh subparagraph) and applies from 23 July 2026.",
+          "resolutionEvidence": ["p-8c6e08ff955c74c8fffb07a2", "p-7d579b744db4614b87bbfe93"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6e08ff955c74c8fffb07a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13b9fe3b0d9c112a2507b9a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": ["lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336"],
+      "notes": "MERGED into lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336. The survivor lacks only the consolidated Codex evidence (art. 11/1 version 1546595, p-8c6e08ff955c74c8fffb07a2) and a MERGED_FROM back-edge to this record; graph reports LIFECYCLE_MISMATCH until the orchestrator adds that edge to the unassigned survivor."
+    },
+    {
+      "propositionId": "lk-d1fb5818-d502-4872-a729-d0bbbb8e375d",
+      "inputSha256": "082951a4779bbbe4b23fc4ac024d5219b66de679e96641774658b4546e11e338",
+      "outputSha256": "7d918cc0dd5ea815354f73fa2d2f94027c98d08f7df74e05b9b2b239255a25a3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] Art. 11, § 3, first subparagraph requires the trench-synergy request only where no relevant trench synergy 'of sleufsynergieaanvraag' (or trench-synergy request) exists yet in the zone. Both the record and the title drop the pending-request alternative, so they overstate when the initiator must file.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Condition: 'The initiator intends to carry out utility works in a common trench, and no relevant trench synergy or trench-synergy request exists yet in the zone.'",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Successor lk-3717e51f-c1d1-48f6-a6f4-fecb0b480db6 states the condition as 'no relevant trench synergy or trench-synergy request yet exists in the zone', quoting § 3, first subparagraph ('nog geen relevante sleufsynergie of sleufsynergieaanvraag bestaat').",
+          "resolutionEvidence": ["p-508e044db9705bea92bc08aa"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The record combines the initiator's filing duty with the recipients' separate duties: answer within 15 days, otherwise a negative answer, and link an earthwork within 45 days of receipt. These have a distinct actor and trigger, and the recipients' duties carry their own § 5 critical-infrastructure exemption. The § 1 category definition and the general § 2 duty are shared with lk-92ef3d3d (§ 4) and lk-45f735c6.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) initiator: § 3 trench-synergy request at the latest two months before the start, with the corrected condition and the exemption where the earthwork answers another request; and (b) recipients: answer within 15 days (silence counts as negative) and, if positive, link at least one earthwork within 45 days of receipt; no obligation to respond where the zone includes national or Flemish critical infrastructure (§ 5, from 23 July 2026).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Reviewers disagreed on the split (b: non-split acceptable). The text supports a split: the answer and linking duties bind 'de ontvangers van de sleufsynergieaanvraag', a different actor with its own trigger, and § 5 relieves only them. Split into lk-3717e51f-c1d1-48f6-a6f4-fecb0b480db6 (initiator, §§ 1-3 first and second subparagraphs) and lk-a2fe1b38-4801-4385-b1ab-464bfb2e58a8 (recipients, § 3 third to fifth subparagraphs and § 5, DEPENDS_ON the initiator record).",
+          "resolutionEvidence": [
+            "p-508e044db9705bea92bc08aa",
+            "p-88e9e00094e7dfd85d4a4eb2",
+            "p-e5cb1250b90df026b8b7c42e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] Art. 11, § 3, first subparagraph requires a trench-synergy request only where no relevant trench synergy 'or trench-synergy request' (sleufsynergieaanvraag) exists in the zone; the title and condition mention only an existing trench synergy, slightly overstating the obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Read: 'intention to lay utilities in a common trench and no relevant trench synergy or trench-synergy request yet exists in the zone'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same correction as a/f1 in lk-3717e51f-c1d1-48f6-a6f4-fecb0b480db6.",
+          "resolutionEvidence": ["p-508e044db9705bea92bc08aa"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-637e88b80fe6509ef83608e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a0088b205c73ffa4369029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-508e044db9705bea92bc08aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6e08ff955c74c8fffb07a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5cb1250b90df026b8b7c42e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79e408298b51b6f511c1ecc7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-3717e51f-c1d1-48f6-a6f4-fecb0b480db6",
+        "lk-a2fe1b38-4801-4385-b1ab-464bfb2e58a8"
+      ],
+      "notes": "Original marked SPLIT and kept as history. Art. 11 is archived only in version 1546594 (from 23 July 2026); § 5 inserted by art. 15 of the decree of 3 July 2026. No other record has a typed edge to this record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8506 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "FAIL",
+      "kind": "GRAPH",
+      "detail": "exit 0; 1 error: lk-bd9ab673 LIFECYCLE_MISMATCH, survivor lk-7a6c53e0 (unassigned) lacks the MERGED_FROM back-edge"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

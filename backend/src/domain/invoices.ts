@@ -23,14 +23,16 @@ export type LineKind = (typeof LINE_KINDS)[number];
 
 /**
  * What a line bills, so it is billed once. A whole source is billed on one line; a capped source
- * may be split over lines while their quantities stay within its cap. A later kind, such as an
- * accepted quotation line (B1), is added here and in the application without a table rebuild.
+ * may be split over lines while their quantities stay within its cap. An accepted quotation line
+ * has neither limit: its billed quantity is recorded and shown beside the quoted one, as advice
+ * (ADR 0068, amendment of 23 December 2026).
  */
 export const SOURCE_KINDS = [
   'approved-week',
   'material-booking',
   'work-order',
   'progress',
+  'quotation-line',
 ] as const;
 export type SourceKind = (typeof SOURCE_KINDS)[number];
 export const WHOLE_SOURCES: readonly SourceKind[] = ['material-booking', 'work-order'];
@@ -199,11 +201,6 @@ export function readUnit(raw: unknown): Read<string> {
 export function readDescription(raw: unknown): Read<string> {
   const read = readText(raw, 'description', 200, true);
   return read.ok ? good(read.value ?? '') : read;
-}
-
-/** A rate in hundredths of a percent, 0 to 100%. */
-export function readRate(raw: unknown): Read<number> {
-  return readInteger(raw, 'rateBasisPoints', 0, 10_000);
 }
 
 /** A share of a contract total in hundredths of a percent, more than 0 and at most 100%. */

@@ -23,6 +23,7 @@
  * {@link QuotationTotals}; keep these shapes stable.
  */
 import { MATERIAL_UNITS } from './materials';
+import { RATE_MAX_BASIS_POINTS, type TaxCode } from './tax-codes';
 
 export const LINE_KINDS = ['labour', 'material', 'machine', 'other'] as const;
 export type LineKind = (typeof LINE_KINDS)[number];
@@ -36,7 +37,6 @@ export type RevisionState = (typeof REVISION_STATES)[number];
 
 export const TITLE_MAX = 120;
 export const DESCRIPTION_MAX = 200;
-export const TAX_LABEL_MAX = 40;
 export const LINES_PER_REVISION = 200;
 export const REVISIONS_PER_QUOTATION = 50;
 export const QUOTATIONS_PER_PROJECT = 50;
@@ -46,20 +46,8 @@ export const QUANTITY_MAX_THOUSANDTHS = 1_000_000_000;
 export const UNIT_AMOUNT_MAX_CENTS = 1_000_000_000;
 /** €100,000,000 per line, so 200 lines stay far inside a safe integer. */
 export const LINE_AMOUNT_MAX_CENTS = 10_000_000_000;
-/** 100%, in hundredths of a percent. */
-export const RATE_MAX_BASIS_POINTS = 10_000;
 
-/** The company's own tax label and rate. Flie ships none; the rate never changes once made. */
-export interface TaxCode {
-  readonly id: string;
-  readonly label: string;
-  /** Hundredths of a percent: 2100 is 21%. */
-  readonly rateBasisPoints: number;
-  readonly archived: boolean;
-  readonly version: number;
-}
-
-/** One line of one version. The shape B3 links invoice lines to, by id. */
+/** One line of one version. An invoice line that bills it names it by id (ADR 0068). */
 export interface QuotationLine {
   readonly id: string;
   readonly revisionId: string;
@@ -222,18 +210,6 @@ const clean = (raw: unknown, max: number): string | null => {
 };
 const wholeIn = (raw: unknown, min: number, max: number): raw is number =>
   typeof raw === 'number' && Number.isSafeInteger(raw) && raw >= min && raw <= max;
-
-/** Reads a tax code's label and rate. */
-export function readTaxCode(
-  body: Readonly<Record<string, unknown>>,
-): { readonly label: string; readonly rateBasisPoints: number } | Problem {
-  const label = clean(body['label'], TAX_LABEL_MAX);
-  if (label === null) return { field: 'label', reason: 'required' };
-  const rate = body['rateBasisPoints'];
-  if (!wholeIn(rate, 0, RATE_MAX_BASIS_POINTS))
-    return { field: 'rateBasisPoints', reason: 'range' };
-  return { label, rateBasisPoints: rate };
-}
 
 /** Reads a version's title. */
 export function readTitle(raw: unknown): string | Problem {

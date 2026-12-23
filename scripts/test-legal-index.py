@@ -132,6 +132,48 @@ class LegalIndexTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, expected):
                     index.dependency_html_blocks(raw, self.source())
 
+    def test_canonical_html_promotion_is_digest_pinned_and_navigation_stable(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            (root / "legal-sources").mkdir()
+            (root / "docs/legal-knowledge/propositions").mkdir(parents=True)
+            raw = b'<meta charset="iso-8859-1"><p>Art. 7.</p><p>Texte caf\xe9.</p>'
+            path = root / "legal-sources/synthetic.html"
+            path.write_bytes(raw)
+            source = dict(self.source(file=path.name), sha256=index.sha(raw))
+            historical = index.html_blocks(raw.decode("utf-8", errors="replace"))
+            with patch.object(index, "CACHE", root / "cache"), \
+                    patch.object(index, "HTML_CANONICAL_MIGRATIONS", {}):
+                self.assertEqual(index.load_source(root, source)[0], historical)
+            with patch.object(index, "HTML_CANONICAL_MIGRATIONS", {"synthetic": index.sha(raw)}):
+                blocks, notes, state = index.load_source(root, source)
+                self.assertEqual(state, "EXTRACTED")
+                self.assertEqual(notes, [])
+                self.assertIn("café", blocks[-1].text)
+                self.assertEqual(index.passages(source, blocks), index.passages(source, historical))
+                pid = index.passages(source, blocks)[0]["id"]
+                with patch.object(index, "manifest", return_value=[source]):
+                    self.assertIn("café", index.render_passages(root, "synthetic", [pid])[pid])
+                    self.assertEqual(index.audit_html_encodings(root)["counts"],
+                                     {"UNCHANGED_NAVIGATION_CANDIDATE": 1})
+                    proposal = root / "docs/legal-knowledge/propositions/test.json"
+                    proposal.write_text(json.dumps({"evidence": [{
+                        "sourceId": "synthetic", "sourceSha256": source["sha256"],
+                        "passageId": pid, "quote": "caf\ufffd"}]}), encoding="utf-8")
+                    report = index.audit_html_encodings(root)
+                    self.assertEqual(report["counts"], {"EVIDENCE_REVIEW_REQUIRED": 1})
+                    self.assertEqual(report["rows"][0]["unmatchedCurrentEvidence"], 1)
+                    self.assertNotIn("caf", json.dumps(report))
+            self.assertEqual(path.read_bytes(), raw)
+
+    def test_canonical_html_promotion_refuses_changed_heading(self):
+        raw = b'<meta charset="latin1"><h1>Caf\xe9</h1><p>Text.</p>'
+        source = self.source()
+        # The heading's text changes even though its passage ID is stable.
+        self.assertTrue(index.dependency_html_blocks(raw, source))
+        with self.assertRaisesRegex(ValueError, "canonical navigation changed"):
+            index.canonical_html_blocks(raw, source)
+
     def test_multilingual_article_candidates(self):
         for text, expected in [("Article premier. Le texte", "Art. premier"),
                                ("Artikel 4.2.1. Tekst", "Art. 4.2.1"),

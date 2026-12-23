@@ -72,7 +72,7 @@ test('an administrator bills two progress claims and corrects one with a credit 
   await page.getByRole('button', { name: 'Save your details' }).click();
   await expect(page.getByLabel('Company name')).toHaveValue('Flie Demo Builders');
   await page.getByLabel('Label').fill('21% (demo)');
-  await page.getByLabel('Rate in %').fill('21');
+  await page.getByLabel('Rate (%)').fill('21');
   await page.getByRole('button', { name: 'Add tax code' }).click();
   await expect(page.getByText('21% (demo) ·')).toBeVisible();
   await expectNoAxeViolations(page);
@@ -164,6 +164,105 @@ test('an administrator bills two progress claims and corrects one with a credit 
   await expect(
     page.getByLabel('Worker and week').locator('option', { hasText: workerName }),
   ).toContainText('3:00 not billed');
+});
+
+test('an administrator bills an accepted quotation line, with advice above the quote', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  const tag = `${test.info().project.name} ${String(Date.now())}`;
+  // An accepted quotation: 40 m² of slabs under its own tax code. Its code is on both pages.
+  const invoiceId = await page.evaluate(
+    async ([project, name]) => {
+      const send = async (method: string, path: string, body: unknown): Promise<unknown> => {
+        const response = await fetch(`/api/v1${path}`, {
+          method,
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        if (!response.ok)
+          throw new Error(`${path}: ${String(response.status)} ${await response.text()}`);
+        return response.json();
+      };
+      const taxCodeId = crypto.randomUUID();
+      await send('POST', '/tax-codes', {
+        id: taxCodeId,
+        label: `Rate ${name}`,
+        rateBasisPoints: 600,
+      });
+      const quotationId = crypto.randomUUID();
+      const revisionId = crypto.randomUUID();
+      await send('POST', '/quotations', {
+        id: quotationId,
+        revisionId,
+        projectId: project,
+        title: `Terrace ${name}`,
+      });
+      await send('PUT', `/quotation-revisions/${revisionId}`, {
+        version: 1,
+        lines: [
+          {
+            id: crypto.randomUUID(),
+            kind: 'other',
+            description: `Lay slabs ${name}`,
+            quantityThousandths: 40_000,
+            unit: 'square-metre',
+            unitPriceCents: 6500,
+            unitCostCents: 4100,
+            taxCodeId,
+          },
+        ],
+      });
+      for (const [version, state] of [
+        [2, 'in-review'],
+        [3, 'accepted'],
+      ] as const)
+        await send('PUT', `/quotation-revisions/${revisionId}/state`, { version, state });
+      const id = crypto.randomUUID();
+      await send('POST', '/invoices', {
+        id,
+        projectId: project,
+        billToName: 'Example Client NV (demo)',
+        billToAddress: '2 Client Road',
+        paymentTermDays: 30,
+      });
+      return id;
+    },
+    [HARBOUR_PROJECT, tag] as const,
+  );
+
+  // One list of tax codes: the code used on the quotation is on the Invoices page too.
+  await page.goto('/invoices');
+  await expect(page.getByRole('region', { name: 'Tax codes' })).toContainText(`Rate ${tag} · 6%`);
+
+  await page.goto(`/invoices/${invoiceId}`);
+  await page.getByLabel('What to bill').selectOption('quotation');
+  await page
+    .getByLabel('Quotation line')
+    .selectOption({ label: `Lay slabs ${tag} · Terrace ${tag}` });
+  const status = page.locator('[data-quoted-status]');
+  await expect(status).toHaveText(
+    'Version 1: quoted 40 m² at €65.00 each; billed 0 m²; left 40 m².',
+  );
+  await expect(page.getByLabel('Tax', { exact: true }).locator('option:checked')).toContainText(
+    `Rate ${tag}`,
+  );
+  // The company's own cost stays on the quotation.
+  await expect(page.getByText('41.00')).toHaveCount(0);
+  await expectNoAxeViolations(page);
+  await page.getByLabel('Quantity').fill('25');
+  await page.getByRole('button', { name: 'Add line' }).click();
+  await expect(page.getByText('billed 25 m² of 40 m² quoted')).toBeVisible();
+  await expect(status).toContainText('left 15 m²');
+
+  // Above the quote: advice, and the line is recorded all the same.
+  await page.getByLabel('Quantity').fill('20');
+  await expect(page.getByText('This is 5 m² more than was quoted.')).toBeVisible();
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: 'Add line' }).click();
+  await expect(page.getByText('billed 45 m², more than the 40 m² quoted').first()).toBeVisible();
+  // 45 m² at €65 is €2,925.00; 6% on it is €175.50.
+  await expect(page.locator('.invoice-doc')).toContainText('Total including tax€3,100.50');
 });
 
 test('workers and supervisors have no invoices page or menu entry', async ({ page }) => {

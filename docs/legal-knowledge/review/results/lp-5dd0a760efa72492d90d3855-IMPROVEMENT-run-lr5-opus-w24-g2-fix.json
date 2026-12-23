@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5dd0a760efa72492d90d3855",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-g2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c0c81fd107634b375de4c2d68359b7205a819f65",
+  "startedAt": "2026-12-17T02:05:25Z",
+  "completedAt": "2026-12-17T02:09:53Z",
+  "assigned": ["lk-199728c2-ed72-4c38-b441-1fef7ff2ef4b"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8565 propositions; only pre-existing warnings on unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8565 records, 2490 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w24/stage-fix/run-lr5-opus-w24-g2-fix",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "1 valid result file, 0 invalid"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  },
+  "items": [
+    {
+      "propositionId": "lk-199728c2-ed72-4c38-b441-1fef7ff2ef4b",
+      "inputSha256": "697867f4d41518c7299395f9253af0f03fdc39917e05c3987827ec1b1f333c0a",
+      "outputSha256": "39368bb619a5feae1438467e69daa47496f10695d08b3dbca65f802636e3a8f6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] The record joins three provisions: two-part samples (annex 2, art. 12), on-site packing and sealing of every part not analysed on site (art. 13, § 1, which also covers the analysis part) and the counter-sample handover (art. 16). They form one counter-sample procedure, so this is not blocking, but the sealing rule is broader than the counter-sample.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e7", "e8"],
+          "proposedCorrection": "Either state in a limitation that the sealing rule of art. 13, § 1 covers every part not analysed on site, or split it into its own record at the next improvement.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-49c64236-ae95-4e90-b3ff-e7d1a721b29f (annex 2, art. 12, § 1: two-part sample and the air-pollution, fertiliser and dead-animal single-part exceptions), lk-93ea4eb6-8729-4e87-8697-adf1901daa87 (art. 13, § 1, second paragraph: packing and sealing on site of every part not analysed on site, with a limitation that the single-part exceptions do not limit it) and lk-33d8352b-6b75-4573-964f-ebd21a2ad8ff (art. 16: handover against receipt, ten working days from the day after sampling, notice). Verified against the archived consolidated annex 2 of 1 April 2026 (text lines 1672-1706); each successor cites art. 9, § 1 as scope and art. 25, 3° for entry into force; no transitional rule on sampling found. Followed the MAJOR reading of the other reviewer (split rather than limitation).",
+          "resolutionEvidence": [
+            "p-be79421e793b3cc04e4d659a",
+            "p-435b3901223b83abc1e1f40b",
+            "p-8ab6d8e36f3a552734cc7f83",
+            "p-1d3d0b442baafc410ee58c78",
+            "p-7a3b7d9c4ceabaf187d71e15"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] The record joins three independently amendable requirements with distinct triggers and scope: art. 12, § 1, that a sample has two identical parts (with three single-part exceptions); art. 13, § 1, that every part not analysed on site, including the analysis part and single-part samples, is packed and sealed on site; and art. 16, the on-site handover of the counter-analysis part against receipt, the ten-working-day availability and the notice. Because the exceptions array sits beside all three, the single-part exceptions appear to apply to the sealing duty as well, which they do not. Because art. 16 has its own recipients and deadline, its timing cannot be read separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "SPLIT into (a) annex 2, art. 12 (two-part sample and the air-pollution, fertiliser and dead-animal single-part exceptions); (b) art. 13 (packing, sealing and labelling of parts not analysed on site); (c) art. 16 (handover of the counter-analysis part against receipt, ten working days from the day after sampling, and the notice). Keep the current record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-49c64236-ae95-4e90-b3ff-e7d1a721b29f (annex 2, art. 12, § 1: two-part sample and the air-pollution, fertiliser and dead-animal single-part exceptions), lk-93ea4eb6-8729-4e87-8697-adf1901daa87 (art. 13, § 1, second paragraph: packing and sealing on site of every part not analysed on site, with a limitation that the single-part exceptions do not limit it) and lk-33d8352b-6b75-4573-964f-ebd21a2ad8ff (art. 16: handover against receipt, ten working days from the day after sampling, notice). Verified against the archived consolidated annex 2 of 1 April 2026 (text lines 1672-1706); each successor cites art. 9, § 1 as scope and art. 25, 3° for entry into force; no transitional rule on sampling found. The reviewers disagreed on severity; the text supports the MAJOR reading, since the single-part exceptions of art. 12, § 1 sit beside a sealing duty in art. 13, § 1 that applies to every part not analysed on site.",
+          "resolutionEvidence": [
+            "p-be79421e793b3cc04e4d659a",
+            "p-435b3901223b83abc1e1f40b",
+            "p-8ab6d8e36f3a552734cc7f83",
+            "p-1d3d0b442baafc410ee58c78",
+            "p-7a3b7d9c4ceabaf187d71e15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435b3901223b83abc1e1f40b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f84fe9513c688118879b18b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab6d8e36f3a552734cc7f83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be79421e793b3cc04e4d659a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe0e29b23293dcc16f12a2a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0742d1f64debd12f65494ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cffda78b85437176cf7d1e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91d6d360cfef761b39496894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-900dda3a57ed527dcefafaae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f50be2d78b8b14419833967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a0bc733404cb3bcdb975903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Omgevingshandhavingsbesluit and its amending decrees (only the Codex consolidation is archived)"
+      ],
+      "successorIds": [
+        "lk-49c64236-ae95-4e90-b3ff-e7d1a721b29f",
+        "lk-93ea4eb6-8729-4e87-8697-adf1901daa87",
+        "lk-33d8352b-6b75-4573-964f-ebd21a2ad8ff"
+      ],
+      "notes": "LR5 improvement 2026-12-17: split into 3 atomic successors with SPLIT_FROM edges (lk-33d8352b-6b75-4573-964f-ebd21a2ad8ff DEPENDS_ON lk-49c64236-ae95-4e90-b3ff-e7d1a721b29f; lk-49c64236-ae95-4e90-b3ff-e7d1a721b29f and lk-93ea4eb6-8729-4e87-8697-adf1901daa87 DEPENDS_ON lk-754a5c77-51e7-4028-87d3-5102248bdeaa). No other record has a typed relationship to the original; lk-0c3db813-8838-4c00-9feb-1e0416007b15, lk-2a5adb2f-2b4c-423d-8229-064de6323271, lk-754a5c77-51e7-4028-87d3-5102248bdeaa and lk-d3ea5ee2-cb43-4542-a744-443ace78867b name it in limitation text only."
+    }
+  ]
+}

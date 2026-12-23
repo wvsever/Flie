@@ -1,0 +1,407 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-18f1139a80cea46c120a1e91",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-18f1-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "67a116223ce9c1db867c080584f29c305a84545b",
+  "startedAt": "2026-12-17T01:27:13Z",
+  "completedAt": "2026-12-17T01:33:32Z",
+  "assigned": [
+    "lk-eed6af13-dd44-4343-9f89-0cfb637f06d0",
+    "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+    "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-eed6af13-dd44-4343-9f89-0cfb637f06d0",
+      "inputSha256": "ae540fe4a7445016288f2caa871e4978ab810479b6a8bda40a022fac07416df6",
+      "outputSha256": "f120a316e85e940084cfac3ac17d86b8d761435d53d54fcab94a618f53222825",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The demolition-and-rebuild premium is closed: art. 7.12.1 §2 first paragraph 6° (version from 2026-01-01) requires the permit to be granted by 31 December 2025 (or refused by then and granted on appeal), 3° requires the permit application from 1 October 2018, §4 requires registration within three months of the permit grant, and §1 limits it to natural persons and the available budget. The record states the payout term with no period or closure, so it reads as a live scheme.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the payout term applies only to registered dossiers whose permit was applied for from 1 October 2018 and granted by 31 December 2025 (or granted on appeal after a refusal by that date), registered within three months of the grant, within budget; no new applications.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Added conditions from the cited version 1535852: natural persons within budget (§ 1), permit application from 1 October 2018 (§ 2, 3°), permit granted by 31 December 2025 or refused by then and granted on appeal (§ 2, 6° and third paragraph), registration within three months of the grant (§ 4); a limitation now states the scheme is closed and the payment term only governs pending dossiers.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The cited version of art. 7.12.1 (version 1535852, from 1 January 2026) closes the demolition-and-reconstruction premium: § 2, 1st paragraph, 6° requires the planning permit to have been granted by 31 December 2025 (or refused by then and granted on appeal), § 2, 3° requires the permit application from 1 October 2018, § 1 limits it to natural persons within the available budget and § 4 requires registration within three months of the permit. The record states the VEKA payment period as an open rule without any of this, so it reads as a current premium.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions or limitations: premium only for natural persons, permit applied for from 1 October 2018 and granted by 31 December 2025 (or refused by then and granted on appeal), timely registration under § 4, budget limit; state that no new projects qualify and that the payment period only governs pending dossiers.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same fix as the other review: closure period, natural persons, budget and § 4 registration stated; no new projects qualify.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The record is of kind deadline but the three-month payment period and its trigger (applicant submits proof of end of demolition) are only in the action text; timing is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move \"within three months after the applicant submits proof of the end of the demolition works to VEKA\" into timing.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The three-month payment term and its trigger (proof of end of demolition submitted to VEKA) were moved into timing, with the ministerial power on accepted proof.",
+          "resolutionEvidence": ["e1", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial rules on accepted proof of the end of demolition (art. 7.12.1, § 5) - not archived."
+      ],
+      "notes": "Art. 7.12.1 (version 1535852) re-read in full; closure period, natural persons, budget and § 4 registration added as conditions, payment term moved to timing. Not amended by the decree of 29 May 2026."
+    },
+    {
+      "propositionId": "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+      "inputSha256": "2328f67c07de0da2585093fa4b3429f80c7e62217698c772920e738e9fb4717d",
+      "outputSha256": "576b5d22a03170e4af340f174f7e1cdf4a1d27addf98be15c13039a5614fd5ed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[GPT-6.2 p1014 f1] Article 9.1.17 §3 expressly limits the joint E-level target to the preceding case of major energy renovation with an extension exceeding 800 m³ and exactly one dwelling in total. The separately listed exception omits that predicate.",
+          "proposedCorrection": "Combine this statement with the preceding exception; quote the entire §3 and keep the applicable permit cohort explicit.",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The separate art. 9.1.17, § 3 exception was merged into the single-dwelling major-renovation exception, which now quotes both sentences of § 3 and ties the joint E-level target (§ 1, by notification or permit-application date) to that case only.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 p1014 f2] The cited provisions define calculation scope but do not designate the responsible party.",
+          "proposedCorrection": "Resolve the EPB reporter and declarant roles under Energiedecreet arts. 11.1.7–11.1.8; distinguish them from the contractor.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor recast as an impersonal calculation-scope rule, with the EPB declarant identified under Energy Decree art. 11.1.9, § 1 (holder of the permit or notifier) and a DEPENDS_ON edge to lk-f4973d45; the contractor is not named. The EPB reporter's role is not asserted because no archived text was bound for it.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f1] Art. 9.1.17 §3 second sentence is not an exception to art. 9.1.11 §6; it is the twin rule for the major-renovation case and sets the target the combined E-level must meet (art. 9.1.17 §1). Listing it as an exception is misleading in form.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move e3 to a limitation or a twin/related reference: in the single-dwelling major-renovation case the combined E-level must meet art. 9.1.17 §1.",
+          "rootCause": "OTHER",
+          "resolutionNote": "e3 is no longer a separate exception; it is part of the single-dwelling major-renovation exception.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] \"Party responsible for EPB calculation\" is vague. Art. 9.1.11 § 6 is a calculation-scope rule. The EPB duties rest on the aangifteplichtige (building owner), with the EPB-verslaggever making the calculation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name the aangifteplichtige (with the EPB reporter performing the calculation) or recast the record as a calculation-scope rule with no actor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor recast as an impersonal rule with the EPB declarant identified under Energy Decree art. 11.1.9, § 1.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f2] The art. 9.1.17 § 3 sentence is the twin of the art. 9.1.11 § 6 second paragraph and states which requirement the whole-dwelling E-level must meet; it is a consequence of the first exception, not a separate exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Merge the e3 text into the first exception (\"... the combined E-level must meet the art. 9.1.17 § 1 IER requirement for the applicable permit date\").",
+          "rootCause": "OTHER",
+          "resolutionNote": "e3 merged into the first exception as proposed.",
+          "resolutionEvidence": ["e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73851119b8901827a81f2cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55c8933a5bc2911c750ed602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier versions of Energiebesluit art. 9.1.17 (before 20 July 2026) - not archived."
+      ],
+      "notes": "Arts. 9.1.11, § 6 and 9.1.17, § 3 re-read; the two exceptions merged so the § 1 target binds only the single-dwelling major-renovation case; impersonal actor with EPB declarant (Energy Decree art. 11.1.9, § 1); art. 9.1.1 scope added."
+    },
+    {
+      "propositionId": "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+      "inputSha256": "c7d50f5bad74df60de8733397cf2ea0fae8525d24b93cfb8fe4d6290154a781b",
+      "outputSha256": "00d2a286c2ae9d8e8028d1254846eaf66d4156fefeda77bcb66289610df38f57",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 p1014 f1] Heritage exemptions in art. 9.1.23 first paragraph and 9.1.24 require notice to VEKA before work under art. 9.1.30 §1. Individual roof/floor derogations under art. 9.1.23 second paragraph require application before work and within nine months of permit grant or notification, subject to the authority decision; general ministerial derogations follow §4. The record lacks these operational conditions.",
+          "proposedCorrection": "Add linked evidence from art. 9.1.30 §§1–4 and distinguish notification, individual application and general derogation. Do not treat all heritage exemptions as unconditional.",
+          "evidenceIds": ["e5", "e6", "e7", "e8", "e9"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The art. 9.1.30, § 1 prior notification to VEKA was added to both heritage exemptions (arts. 9.1.23, first paragraph and 9.1.24); the roof/floor derogation of art. 9.1.23, second paragraph is now stated as an individual application before the works and within nine months (art. 9.1.30, § 2), decided by the VEKA administrator-general (§ 3), with the ministerial general derogation route (§ 4).",
+          "resolutionEvidence": ["e16", "e17", "e18", "e19"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 p1014 f2] Generic responsible party does not distinguish the declarant, EPB reporter and contractor; evidence expressly identifies the declarant for the motivated request.",
+          "proposedCorrection": "Identify statutory roles with additional evidence and avoid assigning all EPB filing obligations to the construction company.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor recast as an impersonal rule with the EPB declarant identified under Energy Decree art. 11.1.9, § 1; the motivated requests and individual applications are made by the EPB declarant (arts. 9.1.15 and 9.1.30, § 2); the contractor is not named as addressee.",
+          "resolutionEvidence": ["e3", "e11", "e17"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] 'Within EPB scope' is not spelled out: chapter 9.1 applies only where a planning permit is applied for or a notification is made (art. 9.1.1), and EPB requirements do not apply where no architect is required for a building under 3,000 m3 (art. 9.1.20), for temporary permits up to two years (art. 9.1.21) or for detached buildings under 50 m2 (art. 9.1.22).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name arts. 9.1.1, 9.1.20, 9.1.21 and 9.1.22 in the condition or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 9.1.1 chapter scope added as a condition; arts. 9.1.20, 9.1.21 and 9.1.22 added as exceptions, with the art. 68 transitional rule of the decree of 29 May 2026 for the repealed 9.1.20 second paragraph (unknown wording for earlier files) and the 9.1.22 care-home proviso.",
+          "resolutionEvidence": ["e12", "e13", "e20", "e21", "e22", "e23", "e24", "e25", "e26"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] The heritage exemptions of arts. 9.1.23 first paragraph and 9.1.24 must be reported to VEKA before works start (art. 9.1.30 §1); the major-renovation exception names only EPW units although art. 9.1.17 §2 and §2/1 also override art. 9.1.15 for offices, schools and EPN units.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e8", "e10"],
+          "proposedCorrection": "Add the art. 9.1.30 §1 notification and extend the major-renovation exception to art. 9.1.17 §§2 and 2/1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 9.1.30, § 1 notification added to both heritage exemptions; the art. 9.1.17 derogation now covers EPW units (§ 1), office and school buildings (§ 2) and EPN units (§ 2/1).",
+          "resolutionEvidence": ["e10", "e14", "e15", "e16"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The record lists selected heritage and IER derogations but omits readable, archived chapter-level exclusions that switch off the art. 9.1.15 U/R requirement in common renovation cases. Art. 9.1.20: no EPB requirements where no architect is required and the protected volume is under 3,000 m3. Art. 9.1.21: temporary permits of at most two years. Art. 9.1.22: stand-alone buildings under 50 m2 and small EPN units in unheated industrial or agricultural buildings. Art. 9.1.26 to 9.1.28: individual exemptions and derogations on request, within the art. 9.1.30 § 2 time limit. Art. 9.1.30 § 1 also requires the 9.1.23 first-paragraph and 9.1.24 exemptions to be notified to VEKA before works start, so they are not automatic as the record presents them. The IER derogation is given only for EPW units, although art. 9.1.17 §§ 2 and 2/1 also derogate for office/school buildings and EPN units.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e8", "e10"],
+          "proposedCorrection": "Add exceptions for arts. 9.1.20, 9.1.21 and 9.1.22, and a reference to the individual exemptions or derogations of arts. 9.1.26-9.1.28 (application under art. 9.1.30 § 2). Add the prior notification of art. 9.1.30 § 1 as a condition of the heritage exemptions, and extend the IER exception to EPN, office and school units (art. 9.1.17 §§ 2, 2/1). Note that the second paragraph of art. 9.1.20 was repealed by art. 36 of the decree of 29 May 2026 only for dossiers notified or applied for from 1 January 2027 (art. 68); the earlier text is not archived and stays unknown for older dossiers.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added exceptions for arts. 9.1.20, 9.1.21 and 9.1.22 (with art. 68 of the decree of 29 May 2026 for arts. 36 and 37), the individual exemptions and derogations of arts. 9.1.26 to 9.1.28 with the art. 9.1.30, §§ 2 to 4 procedure, the art. 9.1.30, § 1 notification for the heritage exemptions, and extended the IER exception to art. 9.1.17, §§ 2 and 2/1. Earlier wording of the 2026 article versions is stated as not archived.",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] \"Party responsible for building renovation\" is vague. The Energiebesluit addresses the aangifteplichtige (building owner) for EPB requirements, with the architect involved.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the aangifteplichtige (building owner) as the actor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor recast as an impersonal rule with the EPB declarant (aangifteplichtige) identified under Energy Decree art. 11.1.9, § 1.",
+          "resolutionEvidence": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-934b696d12b08179bd6f16da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08a8560d341315166bbe3d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dacdbcb13c083f40cd39c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9d81d8ca86855053b497fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a608cd1935b58eeecdf85ab5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c337a17ec2744acc2a870ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c0a48dea3c8b4e60ca5f684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier versions of Energiebesluit arts. 9.1.17, 9.1.20, 9.1.22-9.1.24 and 9.1.30 (before 20 July 2026), including the repealed second paragraph of art. 9.1.20 - not archived.",
+        "Energiebesluit Annex VII numeric tables - not checked."
+      ],
+      "notes": "Arts. 9.1.1, 9.1.15, 9.1.17, 9.1.20-9.1.24, 9.1.26-9.1.28, 9.1.30 and arts. 36, 37, 68 of the decree of 29 May 2026 read; chapter scope, chapter exclusions, individual exemption/derogation procedure and heritage notification added; IER exception extended to §§ 2 and 2/1; impersonal actor."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w24/stage-imp/run-lr5-opus-w24-18f1-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
