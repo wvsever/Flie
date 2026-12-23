@@ -51,3 +51,12 @@ Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decision
 - what a preparation leaves behind at RSZ when the payment does not follow.
 
 RSZ or a company's own simulation run can answer these. Until then the office takes the reference from the official service, as it does now.
+
+## Amendment, 23 December 2026: a qualification run
+
+Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). `npm run qualify:billretainment` lets a company test the search with its own access and writes a redacted evidence pack, as the CIaO run does ([runbook](../billretainment-qualification.md)). The two commands share their settings, table and redaction.
+
+- **Simulation and search only.** The address is fixed and `paymentPreparations` is never called.
+- **The company supplies RSZ's test numbers.** The repository does not copy them, and the pack names a row of RSZ's list, not a number.
+- **It answers three of the questions above:** the token endpoint, a number without its leading zero, and the problem codes for an invalid token and, if refused, that number.
+- **A pack is not RSZ's validation**, which production needs, and the adapter stays unqualified until a company records a run.
