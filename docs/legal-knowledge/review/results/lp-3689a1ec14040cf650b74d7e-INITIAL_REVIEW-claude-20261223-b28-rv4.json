@@ -1,0 +1,563 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3689a1ec14040cf650b74d7e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-rv4"
+  },
+  "baseCommit": "27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+  "startedAt": "2026-12-23T11:35:19Z",
+  "completedAt": "2026-12-23T11:39:45Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97"
+    }
+  ],
+  "assigned": [
+    "lk-17bd01f4-20bc-4d93-b1f4-82cfb2bb1f67",
+    "lk-616ff74b-2e96-4f16-b0ed-088e913be2ac",
+    "lk-823b9ef1-8766-4efb-961e-49ac7be8a031",
+    "lk-b907ce5f-45bc-4e31-b8ce-000000000003",
+    "lk-b907ce5f-45bc-4e31-b8ce-000000000004",
+    "lk-b907ce5f-45bc-4e31-b8ce-000000000006",
+    "lk-b907ce5f-45bc-4e31-b8ce-000000000011",
+    "lk-b907ce5f-45bc-4e31-b8ce-000000000012",
+    "lk-d85d324a-cd81-47df-b44c-3cca93bb528b",
+    "lk-e4426f80-5022-47a1-b895-15987bc028f6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17bd01f4-20bc-4d93-b1f4-82cfb2bb1f67",
+      "inputSha256": "b9af0d217b556414e66f14ae3be968d0ce0acb2e6b4c3bd9aec64785de091cab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The record treats 9 January 2036 as an issue date: only products based on ETAs issued after that date would be barred. The Dutch word order allows that reading, but it leaves the sentence almost without effect, because the underlying EADs are valid only until 9 January 2031. Recital (109) says the rule must clarify how long products placed on the market on the basis of such ETAs may be made available, which points to 2036 as the end date for placing products on the market on legacy ETAs. The record presents one reading, with no warning, on a date that decides whether a product may be sold.",
+          "proposedCorrection": "State both readings, cite recital (109), mark the point unresolved until other language versions of Article 95(4) are checked, and do not derive a rule from the issue-date reading.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The second sentence binds whoever places the product on the market, which includes an importer; a technical assessment body does not place products on the market.",
+          "proposedCorrection": "Name the person placing the product on the market (manufacturer or importer).",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The reference to replacement under Article 95(5) is correct but Article 95(5) is not quoted.",
+          "proposedCorrection": "Add a quote from Article 95(5).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-debbcf01fb15645f3f0a356c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cce3db6dd149c3db220fa211",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Other official language versions of Article 95(4) are not in the archive and EUR-Lex could not be reached from this session, so the position of the 9 January 2036 date was judged from the Dutch text only.",
+        "The Official Journal lists of harmonised standard and European assessment document references under Regulation (EU) No 305/2011 were not read; whether a given document was listed on 8 January 2026 is unverified."
+      ]
+    },
+    {
+      "propositionId": "lk-616ff74b-2e96-4f16-b0ed-088e913be2ac",
+      "inputSha256": "e0ca94ef34eab34913d0a943d19f59d184677f73b0190770d2e7c285f6b0606b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The paragraph names no actor. Recognition 'under the conditions of Article 62' concerns a notified body recognising another body's work (Article 62(1)); the record names the technical assessment body instead and does not mention notified bodies.",
+          "proposedCorrection": "Use the manufacturer for reliance on the documents and a notified body for recognition, citing Article 62.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The text requires that the requirements and assessment methods are valid in the light of the applicable harmonised technical specification or European assessment document, not merely that they 'match'. The two conditions (type correspondence and validity) are cumulative.",
+          "proposedCorrection": "Replace 'match' by the validity test and list both conditions separately.",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c3f5c07c3631fd46730dc3a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Official Journal lists of harmonised standard and European assessment document references under Regulation (EU) No 305/2011 were not read; whether a given document was listed on 8 January 2026 is unverified."
+      ],
+      "attestation": {
+        "propositionSha256": "e0ca94ef34eab34913d0a943d19f59d184677f73b0190770d2e7c285f6b0606b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-823b9ef1-8766-4efb-961e-49ac7be8a031",
+      "inputSha256": "0947c05f86f89be5d4117c26f3d043a63fe67e58e9c595c5880af436dd213b08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 95(10) tells the Commission to remove legacy references within one year after the new obligations start to apply to the family, and Article 95(8) ties the surviving provisions of Regulation 305/2011 to products under these standards. Neither is mentioned.",
+          "proposedCorrection": "Optionally refer to Article 95(8) and (10).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7525164ddf25a8189a7df9b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cce3db6dd149c3db220fa211",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Official Journal lists of harmonised standard and European assessment document references under Regulation (EU) No 305/2011 were not read; whether a given document was listed on 8 January 2026 is unverified."
+      ],
+      "notes": "Both cumulative conditions (listed under Article 17(5) and in force on 8 January 2026) appear in the record. Article 17(5) of Regulation 305/2011 read in the archived consolidation of 29 May 2026.",
+      "attestation": {
+        "propositionSha256": "0947c05f86f89be5d4117c26f3d043a63fe67e58e9c595c5880af436dd213b08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b907ce5f-45bc-4e31-b8ce-000000000003",
+      "inputSha256": "ffe3e79863b82acbaf8937b2402745681edfa53bc3eb0855e78c3653bac07098",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The recital number (26) is not given in the title or text, which makes the reference harder to check.",
+          "proposedCorrection": "Name recital (26).",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0140df791ec40b1a86119f5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cede7faa200c053241179e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4a80a74904e25d677d44aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "'Rather than displacing national building rules' is a fair reading of the sentence that competence over works stays with the Member States; recital (25) in the same passage says so expressly.",
+      "attestation": {
+        "propositionSha256": "ffe3e79863b82acbaf8937b2402745681edfa53bc3eb0855e78c3653bac07098",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b907ce5f-45bc-4e31-b8ce-000000000004",
+      "inputSha256": "7916414057ad1e7bc046e98260069dc3a70e4de9b1ef4b483c066de08f10ba05",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The quoted second sentence, that operators may still choose to apply the Regulation as if the used product were new when a specification excludes used products, is not reflected in the action.",
+          "proposedCorrection": "Add the voluntary option.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The recital number (35) is not given in the title or text, which makes the reference harder to check.",
+          "proposedCorrection": "Name recital (35).",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9189c470acefab4afefffb76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0140df791ec40b1a86119f5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4a80a74904e25d677d44aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Recital (34) adds that products reused directly in a construction work are not treated as placed on the market again. Article 11(1) applies specifications for new products to used products from third countries unless the specification has express rules.",
+      "attestation": {
+        "propositionSha256": "7916414057ad1e7bc046e98260069dc3a70e4de9b1ef4b483c066de08f10ba05",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b907ce5f-45bc-4e31-b8ce-000000000006",
+      "inputSha256": "98004c0ab5386687081a624aab977ef57b970750fe5a87b4f15b1f0333bb96fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The recital number (52) is not given in the title or text, which makes the reference harder to check.",
+          "proposedCorrection": "Name recital (52).",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb6bbd7503c443c8121135e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df839eb5890fd360c40cd595",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95fbf393b2ba41d0552d96a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Article 9(1) is also an operative provision for this information.",
+      "attestation": {
+        "propositionSha256": "98004c0ab5386687081a624aab977ef57b970750fe5a87b4f15b1f0333bb96fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b907ce5f-45bc-4e31-b8ce-000000000011",
+      "inputSha256": "3bc7bbf7844c2958f933d1b8406e3b81513cf00e9244f25723c610d8e01e65e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The recital counts twelve months from the entry into force of the specification; Articles 95(9) and 5(8) count one year from adoption of the implementing act. The record sends the reader to Article 95(9) but does not say that the starting points differ.",
+          "proposedCorrection": "State that the recital's starting point differs from Article 95(9) and that the article governs.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The recital number (110) is not given in the title or text, which makes the reference harder to check.",
+          "proposedCorrection": "Name recital (110).",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-debbcf01fb15645f3f0a356c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd76018dce66de853ca6dcf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cce3db6dd149c3db220fa211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-320a8505a42e5bb00e5bee08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3bc7bbf7844c2958f933d1b8406e3b81513cf00e9244f25723c610d8e01e65e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b907ce5f-45bc-4e31-b8ce-000000000012",
+      "inputSha256": "1d11690fa2c690c9fd2be8376ca827439f249ae2859dd8b2e712875457ea4dae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The recital number (113) is not given in the title or text, which makes the reference harder to check.",
+          "proposedCorrection": "Name recital (113).",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cce3db6dd149c3db220fa211",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-debbcf01fb15645f3f0a356c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42bb2c37ff3058672813cd75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45f6d318cd3215a1fb6ad379",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Consistent with the operative introduction of Annex I.",
+      "attestation": {
+        "propositionSha256": "1d11690fa2c690c9fd2be8376ca827439f249ae2859dd8b2e712875457ea4dae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d85d324a-cd81-47df-b44c-3cca93bb528b",
+      "inputSha256": "b949bc9b83619088fbf33b7255f4597c6abc1464d719d31011baad409eb1cf7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 95(8) limits the surviving provisions to products covered by legacy harmonised standards or legacy European assessment documents. The record refers to Article 95 in general only.",
+          "proposedCorrection": "Cite Article 95(8).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Dates and list checked; the archived consolidation of Regulation 305/2011 of 29 May 2026 keeps exactly the listed articles and Annexes III and V.",
+      "attestation": {
+        "propositionSha256": "b949bc9b83619088fbf33b7255f4597c6abc1464d719d31011baad409eb1cf7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e4426f80-5022-47a1-b895-15987bc028f6",
+      "inputSha256": "ce43f69f78d6b283f512ee36148b4782a988ec2fedb13453fd5f306592f5ee75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "evidenceIds": ["e1"],
+          "explanation": "For economic operators the 8 January 2026 date is not enough: Article 95(9) delays Chapters I to III for each product family. The limitations mention this only as something to verify.",
+          "proposedCorrection": "Optionally state the Article 95(9) effect in the conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "All three dates checked against Article 96.",
+      "attestation": {
+        "propositionSha256": "ce43f69f78d6b283f512ee36148b4782a988ec2fedb13453fd5f306592f5ee75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 29.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "notes": "Recitals (12) to (41), (52) to (71) and (92) to (115), Articles 5, 9, 11, 22, 62 and 94 to 96 of Regulation (EU) 2024/3110 and Article 17 of Regulation (EU) No 305/2011 (consolidation of 29 May 2026) were read. Recital records were judged as interpretive context, not as operative rules."
+}

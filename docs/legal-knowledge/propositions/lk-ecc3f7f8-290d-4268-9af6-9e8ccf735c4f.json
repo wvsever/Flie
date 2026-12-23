@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ecc3f7f8-290d-4268-9af6-9e8ccf735c4f",
   "kind": "deadline",
   "title": "AI Act accelerated serious incident reporting periods",
@@ -50,16 +50,16 @@
   "quantities": [],
   "limitations": [
     "Archived consolidated text of 27 July 2026; verify articles 2, 3, 6, 113, annexes, authentic amendments and role-specific applicability. No classification of Flie as a high-risk AI system is inferred.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty claim lists are not proof that no additional conditions or exceptions exist."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty claim lists are not proof that no additional conditions or exceptions exist.",
+    "LR5 improvement 2026-12-23: split into lk-617d7841-2697-495a-ba4d-e642b3b1e8e0 (Article 73(3), two days) and lk-eec69d00-0933-4633-a142-a1ddb95bf4ae (Article 73(4), ten days). Use the successors; they also state the limits of Article 73(9) and (10), the AI Office route of Article 75(1 bis), Article 73(5) and the application dates."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
-    "propositionSha256": "6f9d62ed5b68cd4e8e972ff7223e131d2a9220c4d2364f20d1dd72515e68914f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 73(1) to (8) of the AI Act was read and the two-day and ten-day limits of paragraphs 3 and 4 are stated correctly. They bind providers of high-risk systems, with the deployer's awareness counting where applicable, and matter only if a Flie function were ever classed high-risk."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The record joined two reporting deadlines with different triggers: two days for a widespread infringement or critical-infrastructure incident (Article 73(3)) and ten days in the event of death (Article 73(4)) (review claude-20261223-b26-rv1, ATOMICITY). The original claims and evidence are kept as history.",
+    "successorIds": [
+      "lk-617d7841-2697-495a-ba4d-e642b3b1e8e0",
+      "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae"
+    ]
   }
 }

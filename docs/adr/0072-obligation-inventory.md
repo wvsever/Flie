@@ -18,7 +18,7 @@ Flie's advice is spread over many pages, and what it does **not** do is written 
 
 ## Consequences
 
-Version 1 had 67 rows: 21 advice, 6 recorded by hand and 40 not covered. Version 2, of the same day, moves the ten-year insurance and the contractor recognition to *recorded by hand* ([BC36](../belgian-construction-plan.md#ticket-bc36)). Whoever adds an engine rule or a register entry must add a row, or the check fails. Whoever builds a ticket updates the row's coverage and raises the version.
+Version 1 had 67 rows: 21 advice, 6 recorded by hand and 40 not covered. Version 2, of the same day, moves the ten-year insurance and the contractor recognition to *recorded by hand* ([BC36](../belgian-construction-plan.md#ticket-bc36)). Version 3 adds the Flemish dust rules, as advice ([ADR 0075](0075-flemish-dust-rules.md)). Whoever adds an engine rule or a register entry must add a row, or the check fails. Whoever builds a ticket updates the row's coverage and raises the version.
 
 `frontend/package.json` now says `"type": "module"`, as the root and the backend do, so a script can load the data file directly. The page is a chunk of its own; the first download does not grow.
 

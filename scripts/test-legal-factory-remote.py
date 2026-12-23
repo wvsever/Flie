@@ -5686,6 +5686,57 @@ class SubmissionTest(Fixture):
         self.assertIn("unrelated.md", files)
         self.assertIn(f"{queue.RESULTS}/{review['result']['resultFile']}", files)
 
+    def test_live_objections(self):
+        digests = {pid(n): self.digest(n) for n in (1, 2, 3)}
+        major = {"severity": "MAJOR", "resolution": "OPEN"}
+        minor = {"severity": "MINOR", "resolution": "OPEN"}
+        def found(items, blocked=()):
+            return remote.live_objections({"items": items, "blocked": list(blocked)}, digests)
+        self.assertEqual(found([item(1, self.digest(1), findings=[minor])]), [])
+        self.assertEqual(found([item(1, self.digest(1), "CORRECT")]), [pid(1)])
+        self.assertEqual(found([item(1, self.digest(1), findings=[major])]), [pid(1)])
+        self.assertEqual(found([item(1, "f" * 64, "CORRECT", [major])]), [])  # an older version of the record
+        self.assertEqual(found([], [{"propositionId": pid(2), "reason": "x"}]), [pid(2)])
+        self.assertEqual(found([], [{"propositionId": pid(2), "inputSha256": "f" * 64, "reason": "x"}]), [])
+
+    def test_sync_withholds_only_reviews_with_a_changed_dependency(self):
+        ex = self.runner()
+        reviews = []
+        for n in (1, 2):
+            package, fence = self.claim(ex, [n])
+            reviews.append(self.review(ex, package, fence, n))
+            self.assertEqual(reviews[-1]["status"], "OK", reviews[-1]["errors"])
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [r["requestId"] for r in reviews]})
+        branch = published["result"]["branch"]
+        paths = [f"{queue.RESULTS}/{r['result']['resultFile']}" for r in reviews]
+        head = git(self.origin, "rev-parse", branch)
+        code = "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED"
+
+        def sync(stale, code=code):
+            def blockers(root, assessments, results=()):
+                return [{"code": code, "resultPath": path, "propositionId": pid(1)}
+                        for path in results if path in stale and (pathlib.Path(root) / path).is_file()]
+            with mock.patch("legalfactory.quality.fresh_publication_blockers", side_effect=blockers):
+                return self.send(self.runner(), self.request("publish.sync", {
+                    "publicationRequestId": published["requestId"]}))
+        # Another defect, or a publication without any valid review, is still refused as a whole.
+        for response in (sync(paths[:1], "SOURCE_SNAPSHOT_DIGEST_CHANGED"), sync(paths)):
+            self.assertEqual((response["status"], response["errors"][0]["code"]),
+                             ("STALE", "PUBLICATION_EVIDENCE_BINDING_INVALID"))
+            self.assertEqual(git(self.origin, "rev-parse", branch), head)
+        # Withholding must never remove an objection that readiness still has to see.
+        with mock.patch.object(remote, "live_objections", return_value=[pid(1)]):
+            self.assertEqual(sync(paths[:1])["status"], "STALE")
+        self.assertEqual(git(self.origin, "rev-parse", branch), head)
+        synced = sync(paths[:1])
+        self.assertEqual(synced["status"], "OK", synced["errors"])
+        self.assertTrue(synced["result"]["merged"])
+        self.assertEqual([w["resultPath"] for w in synced["result"]["withheld"]], paths[:1])
+        self.assertEqual(git(self.origin, "diff", "--name-only", "main", branch), paths[1])
+        self.assertEqual(git(self.origin, "merge-base", head, branch), head)
+        # The accepted submission itself stays staged as evidence.
+        self.assertIsNotNone(ex.store.read(f"submissions/{reviews[0]['requestId']}/result.json"))
+
     def test_batch_sync_binds_exact_main_and_publication_head(self):
         ex = self.runner()
         package, fence = self.claim(ex, [2])

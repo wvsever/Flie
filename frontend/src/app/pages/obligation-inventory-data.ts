@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 2, date: '2026-12-23' } as const;
+export const INVENTORY_VERSION = { number: 3, date: '2026-12-23' } as const;
 
 export interface Text {
   readonly en: string;
@@ -2341,6 +2341,41 @@ export const INVENTORY: readonly Obligation[] = [
     registers: ['REG-156e4988-c82a-4661-955d-4c6d0841d0a4'],
     tickets: [],
     adrs: [],
+  },
+  {
+    id: 'OBL-1deebf09-a639-4fb0-88d2-70e6e1ac655c',
+    title: text(
+      'Limit dust from building, demolition and infrastructure works',
+      'Stof van bouw-, sloop- en infrastructuurwerken beperken',
+      'Limiter la poussière des travaux de construction, de démolition et d’infrastructure',
+    ),
+    instruments: ['VLAREM II (Flemish government decree of 1 June 1995), arts. 6.12.1 to 6.12.8'],
+    from: '2017-01-01',
+    until: null,
+    region: 'flanders',
+    actors: ['contractor'],
+    trigger: text(
+      'Works in the open air carried out by a contractor.',
+      'Werken in openlucht die een aannemer uitvoert.',
+      'Travaux en plein air exécutés par un entrepreneur.',
+    ),
+    deadline: null,
+    evidence: text(
+      'Procedures and instructions for your own staff and that of others.',
+      'Procedures en instructies voor het eigen personeel en dat van derden.',
+      'Des procédures et instructions pour votre personnel et celui des tiers.',
+    ),
+    service: null,
+    coverage: 'advice',
+    note: text(
+      'Flie shows the measures on a site recorded in Flanders. It records nothing.',
+      'Flie toont de maatregelen op een werf die in Vlaanderen is vastgelegd. Het legt niets vast.',
+      'Flie montre les mesures sur un chantier enregistré en Flandre. Il n’enregistre rien.',
+    ),
+    rules: [],
+    registers: ['REG-21d350fa-36ce-433c-9ee8-9e67afa27362'],
+    tickets: ['BC39'],
+    adrs: ['0075'],
   },
   // Privacy
   {

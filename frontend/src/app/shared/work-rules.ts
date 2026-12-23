@@ -114,7 +114,8 @@ export type WorkRulesNote =
       readonly limit: string;
     }
   | {
-      readonly kind: 'daily-max';
+      /** Planned time on a day above the stated maximum, or below the stated minimum. */
+      readonly kind: 'daily-max' | 'daily-min';
       readonly workerId: string;
       readonly workerName: string;
       readonly date: string;
@@ -134,7 +135,7 @@ export type WorkRulesNote =
 /**
  * The notes on one plan week, from its Monday. Each shift is checked against the hours in force
  * on its day: a day the work rules leave out, a start before or an end after the daily window.
- * Each worker's planned time on a day is checked against the daily maximum, and the week's
+ * Each worker's planned time on a day is checked against the daily maximum and minimum, and the week's
  * against the weekly maximum in force on the Monday (or, if none, on the first planned day).
  * Planned time runs from a shift's start to its end: the plan holds no breaks. Notes come in
  * order of worker name, date and start.
@@ -184,10 +185,19 @@ export function planWeekNotes(
       notes.push({ kind: 'late', ...base, limit: hours.windowEnd });
   }
   for (const { shift, minutes } of perDay.values()) {
-    const limit = hoursOn(values, shift.date)?.maxDailyMinutes ?? null;
-    if (limit !== null && minutes > limit)
+    const hours = hoursOn(values, shift.date);
+    const above = hours?.maxDailyMinutes ?? null;
+    const below = hours?.minDailyMinutes ?? null;
+    const kind =
+      above !== null && minutes > above
+        ? 'daily-max'
+        : below !== null && minutes < below
+          ? 'daily-min'
+          : null;
+    const limit = kind === 'daily-max' ? above : below;
+    if (kind !== null && limit !== null)
       notes.push({
-        kind: 'daily-max',
+        kind,
         workerId: shift.workerId,
         workerName: shift.workerName,
         date: shift.date,
@@ -208,7 +218,14 @@ export function planWeekNotes(
         limitMinutes: limit,
       });
   }
-  const order = { day: 0, early: 1, late: 2, 'daily-max': 3, 'weekly-max': 4 } as const;
+  const order = {
+    day: 0,
+    early: 1,
+    late: 2,
+    'daily-max': 3,
+    'daily-min': 4,
+    'weekly-max': 5,
+  } as const;
   return notes.sort(
     (a, b) =>
       a.workerName.localeCompare(b.workerName) ||

@@ -20,6 +20,8 @@ import {
   type WorkRulesFramework,
   type WorkRulesHours,
 } from '../shared/work-rules';
+import { WorkRulesSuggestion } from './work-rules-suggestion';
+import type { SuggestedFramework } from './work-rules-suggestion-rules';
 
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 const MAX_REFERENCE = 160;
@@ -33,7 +35,7 @@ const MAX_REFERENCE = 160;
  */
 @Component({
   selector: 'flie-work-rules-hours',
-  imports: [RouterLink],
+  imports: [RouterLink, WorkRulesSuggestion],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     fieldset {
@@ -104,6 +106,7 @@ const MAX_REFERENCE = 160;
           }
         </ul>
       </section>
+      <flie-work-rules-suggestion (taken)="useSuggestion($event)" />
       <section class="card" [attr.aria-label]="i18n.t('workRules.addTitle')">
         <h2>{{ i18n.t('workRules.addTitle') }}</h2>
         <p class="muted small">{{ i18n.t('workRules.fixedHint') }}</p>
@@ -299,6 +302,17 @@ export class WorkRulesHoursPage implements OnInit {
   protected toggle(day: number, on: boolean): void {
     const rest = this.days().filter((d) => d !== day);
     this.days.set(on ? [...rest, day].sort((a, b) => a - b) : rest);
+  }
+
+  /** Into the form only; the plan does not say what a normal week is, so that field stays. */
+  protected useSuggestion(found: SuggestedFramework): void {
+    this.days.set(found.days.map(({ day }) => day));
+    this.windowStart.set(found.windowStart);
+    this.windowEnd.set(found.windowEnd);
+    this.minDaily.set(String(found.minDailyMinutes / 60));
+    this.maxDaily.set(String(found.maxDailyMinutes / 60));
+    this.maxWeekly.set(String(found.maxWeeklyMinutes / 60));
+    this.notice.set({ text: this.i18n.t('workRules.suggest.taken'), error: false });
   }
 
   /** "Monday, Tuesday … · 06:00–19:00 · at most 9 h a day · …" */
