@@ -1,0 +1,96 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T14:40:23Z",
+  "executorCommit": "ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+  "requestCommit": "a02ff65cdacb6050dc3c158334a14d6c88bcabfe",
+  "resourceUsage": {
+   "processCpuNanoseconds": 20035596,
+   "processPeakRssBytes": 49381376,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 20049506,
+   "waitedChildCpuNanoseconds": 131902000,
+   "waitedChildPeakRssBytes": 112766976
+  },
+  "runAttempt": "1",
+  "runId": "51358523249",
+  "startedAt": "2026-12-23T14:40:22Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-0eb44492-f82d-41eb-9862-02c43670ec5d",
+ "requestSha256": "81550296a9973baae78a99fcbf9407c99dafc885cc556aed2c0c3d950d5ea482",
+ "result": {
+  "ownClaims": [
+   {
+    "attempt": 1,
+    "expiresAt": "2026-12-23T18:35:27Z",
+    "fence": 908,
+    "packageId": "lp-3fdebf89e901bb9efc993f33",
+    "role": "REVIEWER",
+    "state": "CLAIMED"
+   }
+  ],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-23T18:35:27Z",
+     "fence": 908,
+     "packageId": "lp-3fdebf89e901bb9efc993f33",
+     "role": "REVIEWER",
+     "session": "claude-20261223-fr217-b",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 792,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 1,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 6,
+     "COMPLETE": 437,
+     "IMPROVING": 0,
+     "QUEUED": 348,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 909
+   },
+   "membersBlocked": 66,
+   "membersCompleted": 4154,
+   "revision": 1469,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 6,
+    "COMPLETE": 438,
+    "IMPROVING": 0,
+    "QUEUED": 464,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-fr217-b",
+ "status": "OK"
+}
