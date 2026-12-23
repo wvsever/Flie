@@ -724,6 +724,9 @@ def exact_blobs(q, shas, cache):
     return {sha: cache[("exact-blob", sha)] for sha in shas}
 
 
+RECONCILIATIONS = "docs/legal-knowledge/review/history-reconciliations/"
+
+
 def legal_write_ids(path):
     if _scope.PROPOSITION.fullmatch(path):
         return {Path(path).stem}
@@ -731,13 +734,14 @@ def legal_write_ids(path):
         if path.startswith("docs/legal-knowledge/review/results/"):
             return {path}
         if path.startswith(("docs/legal-knowledge/review/assessments/",
-                            "docs/legal-knowledge/review/temporal-attestations/")):
+                            "docs/legal-knowledge/review/temporal-attestations/",
+                            RECONCILIATIONS)):
             return {path, Path(path).stem}
     return set()
 
 
 def record_refs(value):
-    """Find explicit proposition, assessment, attestation and result identities."""
+    """Find explicit proposition, assessment, attestation, reconciliation and result identities."""
     refs, todo = set(), [value]
     while todo:
         item = todo.pop()
@@ -747,11 +751,12 @@ def record_refs(value):
         elif isinstance(item, list):
             todo.extend(item)
         elif isinstance(item, str) and (PROP_ID.fullmatch(item)
-                or re.fullmatch(r"(?:qa|ta)-[0-9a-f]{64}", item)
+                or re.fullmatch(r"(?:qa|ta|hr)-[0-9a-f]{64}", item)
                 or (_scope.LEGAL_RECORD.fullmatch(item)
                     and item.startswith(("docs/legal-knowledge/review/results/",
                                          "docs/legal-knowledge/review/assessments/",
-                                         "docs/legal-knowledge/review/temporal-attestations/")))):
+                                         "docs/legal-knowledge/review/temporal-attestations/",
+                                         RECONCILIATIONS)))):
             refs.add(item)
     return refs
 
@@ -765,12 +770,21 @@ def decode_record(raw):
         raise Ineligible("invalid legal record in batch") from error
 
 
+def reconciliation_target(record):
+    target = record.get("target")
+    pid = target.get("propositionId") if isinstance(target, dict) else None
+    require(isinstance(pid, str) and PROP_ID.fullmatch(pid), "invalid legal record in batch")
+    return pid
+
+
 def member_dependency_check(q, members, cache):
     """Fence explicit cross-member legal record dependencies before CI/sync.
 
     Independent reviews of unchanged records can batch. A reference to a
     proposition, assessment, attestation or result written by another member
     cannot establish independence merely by merging both trees together.
+    A history reconciliation pins every current review of its target, so any
+    record of another member about that same proposition also depends on it.
     """
     if len(members) < 2:
         return
@@ -780,11 +794,9 @@ def member_dependency_check(q, members, cache):
     relevant = [[c for c in member if _scope.PROPOSITION.fullmatch(c["path"])
                  or _scope.LEGAL_RECORD.fullmatch(c["path"])] for member in members]
     blobs = exact_blobs(q, {c["sha"] for member in relevant for c in member}, cache)
-    for i, member in enumerate(relevant):
-        other = set().union(*(ids for j, ids in enumerate(writes) if j != i))
-        if not other:
-            continue
-        refs = set()
+    member_refs, member_targets = [], []
+    for member in relevant:
+        refs, targets = set(), set()
         for change in member:
             key = ("legal-refs", change["sha"])
             if key not in cache:
@@ -795,6 +807,13 @@ def member_dependency_check(q, members, cache):
                 else:
                     cache[key] = record_refs(decode_record(raw))
             refs.update(cache[key])
+            if change["path"].startswith(RECONCILIATIONS):
+                targets.add(reconciliation_target(decode_record(blobs[change["sha"]])))
+        member_refs.append(refs)
+        member_targets.append(targets)
+    for i, refs in enumerate(member_refs):
+        other = set().union(*(ids | targets for j, (ids, targets) in enumerate(zip(writes, member_targets))
+                              if j != i))
         require(not refs & other, "cross-member legal proposition dependency")
 
 
