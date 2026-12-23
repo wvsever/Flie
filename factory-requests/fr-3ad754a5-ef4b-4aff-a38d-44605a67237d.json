@@ -1,0 +1,995 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3ad754a5-ef4b-4aff-a38d-44605a67237d",
+  "sessionId": "claude-20261223-b39-rv3",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 916,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-da7b883107c90efb7d1cbb63",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b39-rv3"
+      },
+      "baseCommit": "ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+      "startedAt": "2026-12-23T14:42:51Z",
+      "completedAt": "2026-12-23T14:45:58Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-reach-regulation-1907-2006",
+          "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+        },
+        {
+          "sourceId": "eu-clp-regulation-1272-2008",
+          "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+        }
+      ],
+      "assigned": [
+        "lk-bc51185e-f36e-4e79-845f-7704a932bf07",
+        "lk-bc51185e-f36e-4e79-845f-7704a932bf08",
+        "lk-bc51185e-f36e-4e79-845f-7704a932bf09",
+        "lk-f52c9128-6e8d-4c45-8847-1da915c0bb04",
+        "lk-f52c9128-6e8d-4c45-8847-1da915c0bb07",
+        "lk-f52c9128-6e8d-4c45-8847-1da915c0bb09",
+        "lk-f52c9128-6e8d-4c45-8847-1da915c0bb10"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-bc51185e-f36e-4e79-845f-7704a932bf07",
+          "inputSha256": "2262e66c235bba6768c30586983a5735f3271363cb78c71a74344a005cf8baef",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "\"Until the date given there\" suggests that every Appendix 11 use has an end date. Point 2(e) sets an end date only where column 2 gives one; the cumene row in Appendix 11 has none.",
+              "proposedCorrection": "Say: \"until the date given there, if a date is given\".",
+              "evidenceIds": [
+                "e11"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Two general exceptions sit outside entry 30 and are not mentioned: Article 67(1) (scientific research and development) and the opening words of Annex XVII (storage, handling and transfer for export of substances in entries 1 to 58, unless their manufacture is prohibited).",
+              "proposedCorrection": "Mention both in the limitations.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Appendix 12 (entry 72, clothing, other textiles and footwear) also covers lead compounds and chromium(VI) compounds listed in entries 28 to 30, Appendices 1 to 6. The record names other separate listings but not this one. It does not claim to be complete.",
+              "proposedCorrection": "Name Appendix 12 as a separate listing.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-46cfcccb7ea50f3bc41af7c1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d154d42372d77ea2bf98e940",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4e243767ab1c2ddd3d0631a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5dc5f00af0877233024459c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6e55acfb667698748a6dd6e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bed4ea6bff2eabf9d0d47c4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fcb72f4013916f2e350f5bdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-106710999fcf41d45aa88ed5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e9e0b7ecdd4cefffaad70803",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c36ff17f3850c8b3ed873315",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c7f2a5171df9677d542430ac",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bbb0aeb818db9a9f4486cd7f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f53a34bebd0cfca652bcf1d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c1bc423e37adaa2fec25507",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2399c27e59ca3d5809a82f23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94ac4500d1d9125217be0072",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f3207fa3663a32a40df6ee91",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-463268aa669e6ac0c4e4a3e6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-53ce676ace6b1fe593d99ef8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eff26f1e0ea0afd5dffcceea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-77162c2f852fa4276dc7b85b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-34dc636b313514263b5e8708",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06c92744c0f87913aca1e54a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3428d27d31383d3aec51d3bd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic amending instruments behind the consolidated REACH and CLP wording: not read"
+          ],
+          "notes": "The row was read in order (name, index, EC, CAS) with its neighbours, and the appendix heading confirms entry and category. CLP Annex VI part 3 classifies the substance as Repr. 1A and Carc. 1B, so the condition in the entry 30 heading is met. The second row in Appendix 2 and Annex XIV entry 10 were also read and match; the record keeps the three listings apart. Negative case: supply only to professional users is outside point 1. After my own reading I compared the earlier EVIDENCE finding: the row, the appendix heading and entry 30 are now bound to exact text, so it is resolved.",
+          "attestation": {
+            "propositionSha256": "2262e66c235bba6768c30586983a5735f3271363cb78c71a74344a005cf8baef",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-bc51185e-f36e-4e79-845f-7704a932bf08",
+          "inputSha256": "26fd3095f2204e927ca53160e472b7148b2c5e17b4bef1aa8fea5c7a71c87fd7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "\"Until the date given there\" suggests that every Appendix 11 use has an end date. Point 2(e) sets an end date only where column 2 gives one; the cumene row in Appendix 11 has none.",
+              "proposedCorrection": "Say: \"until the date given there, if a date is given\".",
+              "evidenceIds": [
+                "e11"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Two general exceptions sit outside entry 30 and are not mentioned: Article 67(1) (scientific research and development) and the opening words of Annex XVII (storage, handling and transfer for export of substances in entries 1 to 58, unless their manufacture is prohibited).",
+              "proposedCorrection": "Mention both in the limitations.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-04009c1cf4ef0871aeee10e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ffb5298da54bd2ad2f49d13",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-296f6f612b022b1d466e9773",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68851c6f5f02179dab635c7f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e7d14da5fac066a01f9ffd8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-317afd154fc75f242123dada",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bed4ea6bff2eabf9d0d47c4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fcb72f4013916f2e350f5bdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-106710999fcf41d45aa88ed5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d26c6510913d677eaebb3c6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-34dc636b313514263b5e8708",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06c92744c0f87913aca1e54a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-62c9fc3cd4f824bc6a22ad43",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic amending instruments behind the consolidated REACH and CLP wording: not read"
+          ],
+          "notes": "The row was read in order (name, index, EC, CAS) with its neighbours, and the appendix heading confirms entry and category. CLP Annex VI part 3 classifies the substance as Repr. 1B, so the condition in the entry 30 heading is met. Entry 20 point 5 was read: the limitation describes its scope, its tin-equivalent limit and its derogations correctly. The CAS number does not appear in Annex XIV. Negative case: supply only to professional users is outside point 1. After my own reading I compared the earlier EVIDENCE finding: the row, the appendix heading and entry 30 are now bound to exact text, so it is resolved.",
+          "attestation": {
+            "propositionSha256": "26fd3095f2204e927ca53160e472b7148b2c5e17b4bef1aa8fea5c7a71c87fd7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-bc51185e-f36e-4e79-845f-7704a932bf09",
+          "inputSha256": "b04320d1a45cb4ab93aa889493ba3797969a36d3a4e7af0ca60abc331c278b5e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "\"Until the date given there\" suggests that every Appendix 11 use has an end date. Point 2(e) sets an end date only where column 2 gives one; the cumene row in Appendix 11 has none.",
+              "proposedCorrection": "Say: \"until the date given there, if a date is given\".",
+              "evidenceIds": [
+                "e11"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Two general exceptions sit outside entry 30 and are not mentioned: Article 67(1) (scientific research and development) and the opening words of Annex XVII (storage, handling and transfer for export of substances in entries 1 to 58, unless their manufacture is prohibited).",
+              "proposedCorrection": "Mention both in the limitations.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f69ac8f52005ad40a4cff74b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b193644abcf0ae1281f4f67",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d6c39727bde430f1a69fc6c6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68851c6f5f02179dab635c7f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e7d14da5fac066a01f9ffd8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-317afd154fc75f242123dada",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bed4ea6bff2eabf9d0d47c4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fcb72f4013916f2e350f5bdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-106710999fcf41d45aa88ed5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2399c27e59ca3d5809a82f23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94ac4500d1d9125217be0072",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f3207fa3663a32a40df6ee91",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1eb473c750f066cd81c0381a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fada2ab2d2ffa6ff4dfe9464",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dedbea4136cf8ffc573ddd36",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d71e9d9c83ce5d61dc3c413d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06c92744c0f87913aca1e54a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3428d27d31383d3aec51d3bd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ba855cf14571c9387e12bf4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3595f3af248d9f1a3d473032",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2850dfdffa6af7a326a1b263",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b4224420f6ce9f66bd090de3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8f7c5027fe3de318d2941c2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ca5978705e2a22911784e130",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d43856e082c146aca1a7faaa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-34dc636b313514263b5e8708",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic amending instruments behind the consolidated REACH and CLP wording: not read"
+          ],
+          "notes": "The row was read in order (name, index, EC, CAS) with its neighbours, and the appendix heading confirms entry and category. CLP Annex VI part 3 classifies the substance as Repr. 1B, so the condition in the entry 30 heading is met. Annex XIV entry 37 and the Appendix 12 row (note the CAS number stands before the EC number there) were read and match. Negative case: supply only to professional users is outside point 1. After my own reading I compared the earlier EVIDENCE finding: the row, the appendix heading and entry 30 are now bound to exact text, so it is resolved.",
+          "attestation": {
+            "propositionSha256": "b04320d1a45cb4ab93aa889493ba3797969a36d3a4e7af0ca60abc331c278b5e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-f52c9128-6e8d-4c45-8847-1da915c0bb04",
+          "inputSha256": "a4f5f626218f323565295bcac08aa8339d3ea50d2e57bbf948ae445c0e08be20",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "\"Until the date given there\" suggests that every Appendix 11 use has an end date. Point 2(e) sets an end date only where column 2 gives one; the cumene row in Appendix 11 has none.",
+              "proposedCorrection": "Say: \"until the date given there, if a date is given\".",
+              "evidenceIds": [
+                "e11"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Two general exceptions sit outside entry 28 and are not mentioned: Article 67(1) (scientific research and development) and the opening words of Annex XVII (storage, handling and transfer for export of substances in entries 1 to 58, unless their manufacture is prohibited).",
+              "proposedCorrection": "Mention both in the limitations.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "Entry 19 of Annex XVII (arsenic compounds) is a separate restriction that is not named. Among other things it bans arsenic compounds for preserving wood, with limited derogations for certain treated structural timber. That is the arsenic rule most likely to matter in construction. The record does not say it is complete, so its claims stay correct.",
+              "proposedCorrection": "Add a limitation, as was done for dibutyltin and entry 20: entry 19 is a separate restriction with its own scope and derogations and is not covered here.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Appendix 12 (entry 72, clothing, other textiles and footwear) also covers arsenic compounds listed in entries 28 to 30, Appendices 1 to 6. The record names other separate listings but not this one. It does not claim to be complete.",
+              "proposedCorrection": "Name Appendix 12 as a separate listing.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f32a53269678cecaf5c0ecb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-caa92ddd72c29d14b84a7047",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-55a02e2e1febcf39b65a3824",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68ce7d4b9541d89bf537a728",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8cca7611dc25f0337878d39b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-060a4a4a72f8f00eeb732569",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bed4ea6bff2eabf9d0d47c4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fcb72f4013916f2e350f5bdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-106710999fcf41d45aa88ed5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2399c27e59ca3d5809a82f23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94ac4500d1d9125217be0072",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f3207fa3663a32a40df6ee91",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d69d2e9076448b9fdbbce4a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-463268aa669e6ac0c4e4a3e6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-53ce676ace6b1fe593d99ef8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0494d9ac4fd4a532938c27c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-34dc636b313514263b5e8708",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06c92744c0f87913aca1e54a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7ef7e4bc8a2a7ad4d2eb612c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3428d27d31383d3aec51d3bd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic amending instruments behind the consolidated REACH and CLP wording: not read"
+          ],
+          "notes": "The row was read in order (name, index, EC, CAS) with its neighbours, and the appendix heading confirms entry and category. CLP Annex VI part 3 classifies the substance as Carc. 1A, so the condition in the entry 28 heading is met. Annex XIV entry 8 was read and matches. Negative case: supply only to professional users is outside point 1. After my own reading I compared the earlier EVIDENCE finding: the row, the appendix heading and entry 28 are now bound to exact text, so it is resolved.",
+          "attestation": {
+            "propositionSha256": "a4f5f626218f323565295bcac08aa8339d3ea50d2e57bbf948ae445c0e08be20",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-f52c9128-6e8d-4c45-8847-1da915c0bb07",
+          "inputSha256": "31320fe422349d2302298d2c082e2b7136f4f2ed4660941e6dedaf23339d9cac",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "\"Until the date given there\" suggests that every Appendix 11 use has an end date. Point 2(e) sets an end date only where column 2 gives one; the cumene row in Appendix 11 has none.",
+              "proposedCorrection": "Say: \"until the date given there, if a date is given\".",
+              "evidenceIds": [
+                "e11"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Two general exceptions sit outside entry 28 and are not mentioned: Article 67(1) (scientific research and development) and the opening words of Annex XVII (storage, handling and transfer for export of substances in entries 1 to 58, unless their manufacture is prohibited).",
+              "proposedCorrection": "Mention both in the limitations.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f1967d9ff5385049f5cbd53a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-32d749ff62005a73ad427020",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f29fffdd246ff3ce5bafc743",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68ce7d4b9541d89bf537a728",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8cca7611dc25f0337878d39b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-060a4a4a72f8f00eeb732569",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bed4ea6bff2eabf9d0d47c4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fcb72f4013916f2e350f5bdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-106710999fcf41d45aa88ed5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6b345d7f106ce33e37a5aee6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-34dc636b313514263b5e8708",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06c92744c0f87913aca1e54a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic amending instruments behind the consolidated REACH and CLP wording: not read"
+          ],
+          "notes": "The row was read in order (name, index, EC, CAS) with its neighbours, and the appendix heading confirms entry and category. CLP Annex VI part 3 classifies the substance as Carc. 1A, so the condition in the entry 28 heading is met. Neither the REACH row nor the CLP row shows a note, so the warning against applying note L is right. Negative case: supply only to professional users is outside point 1. After my own reading I compared the earlier EVIDENCE finding: the row, the appendix heading and entry 28 are now bound to exact text, so it is resolved.",
+          "attestation": {
+            "propositionSha256": "31320fe422349d2302298d2c082e2b7136f4f2ed4660941e6dedaf23339d9cac",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-f52c9128-6e8d-4c45-8847-1da915c0bb09",
+          "inputSha256": "457f7da1a33a657b04bd39f23249134934571f6def054f8858218a2d2b6e8d93",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "\"Until the date given there\" suggests that every Appendix 11 use has an end date. Point 2(e) sets an end date only where column 2 gives one; the cumene row in Appendix 11 has none.",
+              "proposedCorrection": "Say: \"until the date given there, if a date is given\".",
+              "evidenceIds": [
+                "e11"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Two general exceptions sit outside entry 28 and are not mentioned: Article 67(1) (scientific research and development) and the opening words of Annex XVII (storage, handling and transfer for export of substances in entries 1 to 58, unless their manufacture is prohibited).",
+              "proposedCorrection": "Mention both in the limitations.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c36ff17f3850c8b3ed873315",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c7f2a5171df9677d542430ac",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-259d41c2948c8db7450f4aa7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e9e0b7ecdd4cefffaad70803",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bed4ea6bff2eabf9d0d47c4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fcb72f4013916f2e350f5bdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-106710999fcf41d45aa88ed5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b2b735174f813c9e7bef335",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-34dc636b313514263b5e8708",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06c92744c0f87913aca1e54a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic amending instruments behind the consolidated REACH and CLP wording: not read"
+          ],
+          "notes": "The row was read in order (name, index, EC, CAS) with its neighbours, and the appendix heading confirms entry and category. CLP Annex VI part 3 classifies the substance as Carc. 1B (H350i), so the condition in the entry 28 heading is met. The CAS number appears once in REACH; it is not in Annex XIV. Negative case: supply only to professional users is outside point 1. After my own reading I compared the earlier EVIDENCE finding: the row, the appendix heading and entry 28 are now bound to exact text, so it is resolved.",
+          "attestation": {
+            "propositionSha256": "457f7da1a33a657b04bd39f23249134934571f6def054f8858218a2d2b6e8d93",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-f52c9128-6e8d-4c45-8847-1da915c0bb10",
+          "inputSha256": "7b9c178ebda0b8d429e6e4740f2c0bd452b1ff3975b0815a1244a7bd55289d1e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "\"Until the date given there\" suggests that every Appendix 11 use has an end date. Point 2(e) sets an end date only where column 2 gives one; the cumene row in Appendix 11 has none.",
+              "proposedCorrection": "Say: \"until the date given there, if a date is given\".",
+              "evidenceIds": [
+                "e11"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Two general exceptions sit outside entry 28 and are not mentioned: Article 67(1) (scientific research and development) and the opening words of Annex XVII (storage, handling and transfer for export of substances in entries 1 to 58, unless their manufacture is prohibited).",
+              "proposedCorrection": "Mention both in the limitations.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Entry 47 of Annex XVII (chromium(VI) compounds, including the 2 mg/kg limit for soluble chromium(VI) in cement) is a separate restriction that is not named. Strontium chromate is a chromium(VI) compound.",
+              "proposedCorrection": "Name entry 47 as a separate restriction that is not covered.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Appendix 12 (entry 72, clothing, other textiles and footwear) also covers chromium(VI) compounds listed in entries 28 to 30, Appendices 1 to 6. The record names other separate listings but not this one. It does not claim to be complete.",
+              "proposedCorrection": "Name Appendix 12 as a separate listing.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-630908fe656cfc28f83af993",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-936677fa0105997b51203488",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4a5d4412d336e7df78357fbe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e9e0b7ecdd4cefffaad70803",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c36ff17f3850c8b3ed873315",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c7f2a5171df9677d542430ac",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bed4ea6bff2eabf9d0d47c4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0deba64ba7d009ad29073c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fcb72f4013916f2e350f5bdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-106710999fcf41d45aa88ed5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2399c27e59ca3d5809a82f23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94ac4500d1d9125217be0072",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f3207fa3663a32a40df6ee91",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dab95ad580a7c6765e4b71fd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bf7f32856e988350df6d8149",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c7992d1ccb61992838ce131f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b73a9d8954a2854fa1779546",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-34dc636b313514263b5e8708",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06c92744c0f87913aca1e54a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f2bc2a893a5cdad158f2fcfe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3428d27d31383d3aec51d3bd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic amending instruments behind the consolidated REACH and CLP wording: not read"
+          ],
+          "notes": "The row was read in order (name, index, EC, CAS) with its neighbours, and the appendix heading confirms entry and category. CLP Annex VI part 3 classifies the substance as Carc. 1B, so the condition in the entry 28 heading is met. Annex XIV entry 29 was read and matches. Negative case: supply only to professional users is outside point 1. After my own reading I compared the earlier EVIDENCE finding: the row, the appendix heading and entry 28 are now bound to exact text, so it is resolved.",
+          "attestation": {
+            "propositionSha256": "7b9c178ebda0b8d429e6e4740f2c0bd452b1ff3975b0815a1244a7bd55289d1e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 15.6
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.7
+        }
+      ]
+    }
+  },
+  "baseCommit": "375be8105b87f16bded7bff5e489c6a4b919f3df",
+  "createdAt": "2026-12-23T14:46:00Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
