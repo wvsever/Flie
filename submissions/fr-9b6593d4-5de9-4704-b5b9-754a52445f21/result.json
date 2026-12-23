@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c73ba5a09bfbefefbfb78f56",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-im1"
+  },
+  "baseCommit": "5ac7c4f1db20dd768d879ad1dd00b5507ac701bd",
+  "startedAt": "2026-12-23T12:09:15Z",
+  "completedAt": "2026-12-23T12:20:33Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+    },
+    {
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+    "lk-9171b990-599f-4633-b210-92e067e9ce47",
+    "lk-acc31cd1-b002-48c8-a606-c44544434ae8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+      "inputSha256": "2143af694a9406a5769cdc4dd47766a16703672e7f9717f5e863d2a657a15e4e",
+      "outputSha256": "901e42b07a95317c1d78ee3e0cf2a829278974760b361b96c777a8a4a3fe5683",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-20261223-rv17a f1] The record joins three rules of art. 17 with different triggers, consequences and holders of the right or duty: § 1, the custody report and its copy; § 2, safekeeping, return and the power to withhold return until costs are paid; § 3, the power to sell, transfer free of charge or destroy unclaimed goods, with the ninety-day and fourteen-day limits and the notice efforts. Each can be amended alone, and the actor field has to combine the authority and the right holder. The record itself says the split is open.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into three successors: (1) art. 17, § 1, report and copy; (2) art. 17, § 2, custody, return and suspension until execution and storage costs are paid, limited to storage costs where no right holder is a liable offender or an art. 71, § 2, second paragraph holder; (3) art. 17, § 3, sale first, then free transfer or destruction after ninety days, the disproportionate-cost exception, reasonable efforts and the fourteen-day bar except for hazardous or perishable substances.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e5"
+          ],
+          "resolutionNote": "Verified: the three paragraphs of art. 17 have different triggers and consequences. Split into lk-5e3f5dcc-4099-4c37-8889-7d5b8c3006de (§ 1, report and copy), lk-0ad29630-c1fb-4105-8ea9-d756e5b71460 (§ 2, custody, return, suspension) and lk-8c199137-4f83-46dc-9cc6-64e5c2247610 (§ 3, unclaimed goods; DEPENDS_ON the first for the fourteen-day bar).",
+          "resolutionEvidence": [
+            "p-50262597b9939577d1552427",
+            "p-a1cda132b27b724c7d918d11",
+            "p-76aea3365bdd8ad7183fccf9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50262597b9939577d1552427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cda132b27b724c7d918d11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76aea3365bdd8ad7183fccf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e25b2617549f239ff6b21ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14bfaff509c05d9c6c3201d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-5e3f5dcc-4099-4c37-8889-7d5b8c3006de",
+        "lk-0ad29630-c1fb-4105-8ea9-d756e5b71460",
+        "lk-8c199137-4f83-46dc-9cc6-64e5c2247610"
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata."
+      ]
+    },
+    {
+      "propositionId": "lk-9171b990-599f-4633-b210-92e067e9ce47",
+      "inputSha256": "11b4b09c52eb95a3d2a2c1703cb52abbd9e8886c9e5fe813f0b2a8e0e318c362",
+      "outputSha256": "2a09356acb420f376b6062c9cbfbcb04e580fcb8c470e72daa551100e4a4d70d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-20261223-rv17a f1] Art. 197 only changes how a soil management report is issued, so it applies only where that report is required. Art. 173, first paragraph exempts four cases from the technical report, the soil-moving permit and the soil management report, including less than 250 m3 excavated from non-suspect land (1°) and less than 250 m3 from suspect land used in the cadastral work zone under the code of good practice (2°), unless the soil comes from a composite batch of more than 250 m3 (second paragraph). The record never mentions art. 173. With the same 250 m3 limit, its statements that the option \"does not lift the soil management report\" and that compliance is checked by a technical report read as if small exempt volumes still need both documents.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a condition: \"A soil management report is required for the use (art. 173): none of the exemptions of art. 173, first paragraph applies, or the composite-batch rule of the second paragraph brings the report back. The 250 m3 of art. 173, 1° and 2° is the volume excavated, dredged or cleared; the 250 m3 of art. 197 is the quantity used.\" Quote art. 173 (p-48c01337e07fd6fc22e13b6d) and add DEPENDS_ON lk-3b97731e-7026-40a6-a1c5-6492fec690fe.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "resolutionNote": "Verified in art. 173. A condition states that a soil management report must be required, lists the four exemptions and the composite-batch rule, and a second condition separates the two 250 m3 volumes. DEPENDS_ON lk-3b97731e-7026-40a6-a1c5-6492fec690fe added; the statements on the report and the technical report are limited to cases where art. 173 requires them.",
+          "resolutionEvidence": [
+            "p-48c01337e07fd6fc22e13b6d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-20261223-rv17a f2] Art. 182, § 2, second paragraph makes the permit in this procedure depend on a declaration that the soil materials will be delivered to different destinations. The record holds this only in a limitation, although art. 199 also works from \"een lijst met verschillende bestemmingen\".",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move the art. 182, § 2 declaration into the conditions with a quotation from p-9e6b09493e23b8341d52c803.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e3"
+          ],
+          "resolutionNote": "The declaration of different destinations is now a quoted condition.",
+          "resolutionEvidence": [
+            "p-9e6b09493e23b8341d52c803"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e6b09493e23b8341d52c803",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata.",
+        "VLAREBO annexes V to VII (values behind arts. 161 and 168): not read; not needed for the finding."
+      ]
+    },
+    {
+      "propositionId": "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+      "inputSha256": "f1a9e474b012d7c0967f3dcc688e272877650572aafe1629aebbec40fa945037",
+      "outputSha256": "a33d939baeab003f97ae4061e90dbd7055366024f1f9117fc763e6b26fefa998",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-20261223-rv17a f1] The condition says restoration by financial equivalent applies only in so far as factual restoration is not possible (art. 48, § 1). Art. 48, § 2, second paragraph sets when the offender cannot be obliged to restore in fact: where it is not feasible, where it is manifestly disproportionate to the public losses established in the case, or where it causes manifestly disproportionate harm to the offender or third parties. § 3 then values the damage that \"feitelijk onhersteld zal blijven\". Without this, the record reads as if only impossibility opens the financial equivalent and hides the two proportionality grounds a builder would rely on.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Extend the condition with the three grounds of art. 48, § 2, second paragraph (p-3b5f1c28ee6c54ada61db43e) and state that the amount equals the valuation of the public damage that stays unrepaired in fact (§ 3), each with a quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e14",
+            "e13"
+          ],
+          "resolutionNote": "Verified in Kaderdecreet art. 48, § 2, second paragraph and § 3. The three grounds and the valuation of the damage that stays unrepaired are added with quotations.",
+          "resolutionEvidence": [
+            "p-3b5f1c28ee6c54ada61db43e",
+            "p-7476566b494b75eea4d0a9f3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-20261223-rv17a f2] The third zone column (\"andere\") is stated but not quoted; the cited passage contains the sentence \"In een zone met een bestemming van een andere aard ... zijn de reguliere forfaits van de kolom met het opschrift \"andere\" in de tabel van toepassing\".",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add that sentence as evidence from p-beae06e0b2c8840d32a6603b.",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e5",
+            "e16"
+          ],
+          "resolutionNote": "The sentence on the column for other zones is quoted.",
+          "resolutionEvidence": [
+            "p-beae06e0b2c8840d32a6603b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b5f1c28ee6c54ada61db43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7476566b494b75eea4d0a9f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beae06e0b2c8840d32a6603b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1de62c97b0c9aced89b8ee8f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata.",
+        "Annex 4 table with the flat amounts: an image that is not in the archived text. Effect: no amount can be checked or given."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-c5300360-0171-4122-9294-237f2f5c10f7",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "all 6 inline records valid (evidence check)"
+    },
+    {
+      "command": "validate.proposition fr-c5300360-0171-4122-9294-237f2f5c10f7",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "all 6 inline records valid (graph check)"
+    },
+    {
+      "command": "validate.proposition fr-c5300360-0171-4122-9294-237f2f5c10f7",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "all 6 inline records valid (schema check)"
+    },
+    {
+      "command": "validate.history fr-6071db5a-2b92-40aa-9389-f7de1dba8f3e",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "history rules answered OK for the inline records"
+    }
+  ],
+  "notes": "Corrects the findings of the INITIAL_REVIEW of package lp-0edf93135d7420a219d8c343 (session claude-20261223-rv17a); only the records needing a change were claimed."
+}
