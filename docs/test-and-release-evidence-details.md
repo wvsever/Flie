@@ -2323,6 +2323,12 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `CHECK_JOBS=2 CHECK_PORT_OFFSET=100 npm run check` on 7 December 2026, with three other agents' checks running on the same 4-core machine (load average 42 to 54): every step passed (backend 476 unit, 918 Worker and 21 node-host tests, frontend 854, demo walk 27, workload, rehearsals, smoke, bundle 299.07 kB of 300 kB) except the browser tests, where 41 tests timed out at 30 s, mostly on desktop, and 29 did not run. Run again alone with two workers the same afternoon, `npx playwright test --project=desktop-chromium` and `--project=mobile-chromium` passed 141 of 141 each. A first run with four jobs failed only on timeouts (node-host hooks after 10 s, demo walk sign-in after 20 s) under the same load.
 - **Merged on 23 December 2026:** the figures beside the typed ones, their rules file and tests, and the demo steps for them were left out, because main already counted the same figures on request (BC37). The gaps, the retention setting and their tests are in main; the setting's migration became 0106.
 
+**Results: annex II's data, 23 December 2026** ([ADR 0046 amendment](adr/0046-site-coordination.md#amendment-the-prior-notices-data-of-annex-ii-23-december-2026), accepted by the agent). No migration and no change to the API. Local only, synthetic data. Linux container, Node 22.
+
+- **Rules and screen:** `prior-notice-items.spec.ts`, 2 new tests (nothing recorded leaves all twelve items missing; facts, address and chain filled in, each company once, never the linked person's name); `site-coordination.spec.ts`, 1 new test (twelve lines, the missing ones marked, the chain read only when asked, the copied text).
+- **Browser:** `site-coordination.spec.ts` extended (the list without an axe violation; no button for a supervisor), 6 passed on both projects.
+- **Not proven:** the service through which a notice is filed today; whether the main contractor is the *bouwdirectie* meant; a specialist's reading; a deployed installation.
+
 ## EV-5435765f-5c05-426d-a68e-f9958474f0f4
 
 **Fable review of the rule check**

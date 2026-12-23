@@ -2827,6 +2827,33 @@ export const pagesNl: PageMessages = {
   'coordination.count.hint':
     'Dit telt alleen wat nu in Flie staat. Verhoog de cijfers voor werk en ploegen die nog niet gepland zijn.',
   'coordination.count.take': 'Deze cijfers invullen',
+  'coordination.annex.button': 'Toon de gegevens voor de voorafgaande kennisgeving',
+  'coordination.annex.title': 'Gegevens voor de voorafgaande kennisgeving (bijlage II)',
+  'coordination.annex.hint':
+    'De twaalf gegevens die bijlage II van het koninklijk besluit van 25 januari 2001 vraagt, met wat Flie weet uit deze kaart, de werf en de ketting van het project. Kijk elke regel na. Flie verstuurt geen kennisgeving en weet niet via welke dienst ze vandaag gebeurt; dit is niet door een specialist nagekeken.',
+  'coordination.annex.sentOn': 'Datum van de mededeling',
+  'coordination.annex.address': 'Volledig adres van de bouwplaats',
+  'coordination.annex.principal': 'Opdrachtgever(s): naam, adres, telefoon en fax',
+  'coordination.annex.nature': 'Aard van het bouwwerk',
+  'coordination.annex.management': 'Bouwdirectie(s): naam, adres, telefoon en fax',
+  'coordination.annex.designCoordinator':
+    'Coördinator(en) inzake veiligheid en gezondheid tijdens de uitwerkingsfase van het ontwerp: naam, adres, telefoon en fax',
+  'coordination.annex.coordinator':
+    'Coördinator(en) inzake veiligheid en gezondheid tijdens de verwezenlijkingsfase: naam, adres, telefoon en fax',
+  'coordination.annex.startsOn':
+    'Vermoedelijke datum van aanvang der werkzaamheden op de bouwplaats',
+  'coordination.annex.duration': 'Vermoedelijke duur van de werkzaamheden op de bouwplaats',
+  'coordination.annex.peakWorkers': 'Vermoedelijk maximumaantal werknemers op de bouwplaats',
+  'coordination.annex.companies': 'Gepland aantal ondernemingen en zelfstandigen op de bouwplaats',
+  'coordination.annex.selected': 'Identificatie van de reeds geselecteerde ondernemingen',
+  'coordination.annex.days': '{count} werkdagen',
+  'coordination.annex.missing': 'Niet bekend in Flie; vul dit zelf in.',
+  'coordination.annex.addContact': 'Vul de andere gegevens aan; Flie heeft alleen de naam.',
+  'coordination.annex.checkManagement':
+    'De hoofdaannemer in de ketting. Kijk na of dat de bedoelde bouwdirectie is, en vul de andere en de contactgegevens aan.',
+  'coordination.annex.copy': 'Kopieer als tekst',
+  'coordination.annex.copied': 'Gekopieerd.',
+  'coordination.annex.copyFailed': 'Kopiëren is geweigerd. Selecteer de lijst en kopieer ze zelf.',
   'coordination.count.taken': 'Hieronder ingevuld. Verbeter ze en sla op.',
   'coordination.save': 'Opslaan',
   'coordination.saved': 'Opgeslagen.',

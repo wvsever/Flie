@@ -2863,6 +2863,33 @@ export const pagesFr: PageMessages = {
   'coordination.count.hint':
     'Ceci ne compte que ce qui est déjà dans Flie. Augmentez les chiffres pour les travaux et équipes pas encore planifiés.',
   'coordination.count.take': 'Reprendre ces chiffres',
+  'coordination.annex.button': 'Afficher les données de l’avis préalable',
+  'coordination.annex.title': 'Données de l’avis préalable (annexe II)',
+  'coordination.annex.hint':
+    'Les douze données que demande l’annexe II de l’arrêté royal du 25 janvier 2001, avec ce que Flie sait par cette carte, le chantier et la chaîne du projet. Vérifiez chaque ligne. Flie n’envoie aucun avis et ne sait pas par quel service il se fait aujourd’hui ; ceci n’a pas été vérifié par un spécialiste.',
+  'coordination.annex.sentOn': 'Date de l’avis',
+  'coordination.annex.address': 'Adresse complète du chantier',
+  'coordination.annex.principal': 'Maître(s) d’ouvrage : nom, adresse, téléphone et fax',
+  'coordination.annex.nature': 'Nature de l’ouvrage',
+  'coordination.annex.management': 'Maître(s) d’œuvre : nom, adresse, téléphone et fax',
+  'coordination.annex.designCoordinator':
+    'Coordinateur(s) en matière de sécurité et de santé pendant l’élaboration du projet : nom, adresse, téléphone et fax',
+  'coordination.annex.coordinator':
+    'Coordinateur(s) en matière de sécurité et de santé pendant la réalisation : nom, adresse, téléphone et fax',
+  'coordination.annex.startsOn': 'Date présumée du début des travaux sur le chantier',
+  'coordination.annex.duration': 'Durée présumée des travaux sur le chantier',
+  'coordination.annex.peakWorkers': 'Nombre maximum présumé de travailleurs sur le chantier',
+  'coordination.annex.companies': 'Nombre prévu d’entreprises et d’indépendants sur le chantier',
+  'coordination.annex.selected': 'Identification des entreprises déjà sélectionnées',
+  'coordination.annex.days': '{count} jours ouvrables',
+  'coordination.annex.missing': 'Inconnu dans Flie ; à compléter.',
+  'coordination.annex.addContact': 'Complétez les autres données ; Flie n’a que le nom.',
+  'coordination.annex.checkManagement':
+    'L’entrepreneur principal dans la chaîne. Vérifiez s’il s’agit du maître d’œuvre visé, et ajoutez les autres et les coordonnées.',
+  'coordination.annex.copy': 'Copier comme texte',
+  'coordination.annex.copied': 'Copié.',
+  'coordination.annex.copyFailed':
+    'La copie a été refusée. Sélectionnez la liste et copiez-la vous-même.',
   'coordination.count.taken': 'Repris ci-dessous. Corrigez-les et enregistrez.',
   'coordination.save': 'Enregistrer',
   'coordination.saved': 'Enregistré.',
