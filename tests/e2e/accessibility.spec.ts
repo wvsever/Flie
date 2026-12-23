@@ -20,6 +20,7 @@ const SCREENS: Readonly<
       '/plan/economic-unemployment',
       '/obligations/inventory',
       '/settings/agreements',
+      '/settings/agreements/allowances',
       '/timesheets',
       '/sites',
       `/sites/${HARBOUR}`,

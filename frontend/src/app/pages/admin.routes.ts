@@ -117,6 +117,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/agreements',
     loadComponent: () => import('./agreement-sources').then((m) => m.AgreementSources),
   },
+  // What construction agreements add to the wage (BC35, ADR 0074), linked from the page above.
+  {
+    path: 'settings/agreements/allowances',
+    loadComponent: () => import('./sector-allowances').then((m) => m.SectorAllowances),
+  },
   // Permit expiry reminders by e-mail (BC16, ADR 0052), linked from the permit reminder card
   // on Settings.
   {

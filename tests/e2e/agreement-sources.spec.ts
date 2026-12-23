@@ -22,6 +22,18 @@ test('an administrator sees which agreement is behind a date and from when it bi
   await expect(page).toHaveURL(/\/plan\/calendar$/);
 });
 
+test('the office looks up the supplement for a kind of work', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/settings/agreements');
+  await page.getByRole('link', { name: 'Supplements, meal vouchers, tools' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Sector supplements and allowances' }),
+  ).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Search the kind of work' }).fill('sandblasting');
+  await expect(page.locator('[data-supplement]')).toHaveText(['+10%']);
+  await expectNoAxeViolations(page);
+});
+
 test('the list fits a narrow phone in French', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 320, height: 640 } });
   const page = await context.newPage();

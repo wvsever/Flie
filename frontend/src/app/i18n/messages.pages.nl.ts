@@ -5147,6 +5147,53 @@ export const pagesNl: PageMessages = {
   'agreements.law':
     'Zo berekent Flie de data: wet van 5 december 1968, art. 25, 26, 31 en 32. Een koninklijk besluit werkt terug tot het begin van de cao, hoogstens één jaar vóór de bekendmaking. Een bericht telt vanaf vijftien dagen erna.',
   'agreements.version': 'Lijst versie {number} van {date}.',
+  'allowances.title': 'Sectortoeslagen en -vergoedingen',
+  'allowances.link': 'Toeslagen, maaltijdcheques, gereedschap, en kost en huisvesting',
+  'allowances.intro':
+    'Wat de cao’s van de bouw (paritair comité 124) toevoegen aan het uurloon van arbeiders, met de cao achter elk cijfer.',
+  'allowances.never':
+    'Flie berekent geen loon en legt hiervan niets vast per arbeider. De lijst is niet volledig en geen specialist heeft ze nagekeken: vraag het uw sociaal secretariaat. Voor verplaatsing en mobiliteit geldt een eigen cao.',
+  'allowances.article': 'nr. {agreement}/CO/124, art. {articles}',
+  'allowances.supplements': 'Toeslagen op het uurloon',
+  'allowances.supplements.source':
+    'Cao van 12 juni 2014, van kracht sinds 1 juli 2014 en bindend voor elke werkgever van PC 124 door het koninklijk besluit van 10 april 2015. Gelezen op 23 december 2026.',
+  'allowances.rule.time':
+    'Een toeslag voor bijzonder werk is alleen verschuldigd voor de tijd waarin dat werk echt wordt uitgevoerd (art. 2 en 3).',
+  'allowances.rule.combine':
+    'Twee toeslagen uit hetzelfde artikel kunnen niet worden samengevoegd, en samen zijn toeslagen voor bijzonder werk nooit meer dan 50% van het normale loon (art. 4). De toelichting van de FOD Werkgelegenheid spreekt van dezelfde “rubriek”, wat meer combinaties zou toelaten: vraag het na voor u ongezond en lastig werk samenvoegt.',
+  'allowances.search': 'Zoek het soort werk',
+  'allowances.none':
+    'Geen toeslag in deze lijst komt overeen. Dat betekent niet dat er geen verschuldigd is.',
+  'allowances.hours': 'Ploegen, nacht en getij',
+  'allowances.danger': 'Bijzonder werk: hoogte en gevaar',
+  'allowances.unhealthy': 'Ongezond werk',
+  'allowances.heavy': 'Hinderlijk of lastig werk',
+  'allowances.meals': 'Maaltijdcheques',
+  'allowances.meals.count':
+    'Eén cheque per dag waarop de arbeider echt werkt. Een onderneming met verschillende arbeidsregelingen mag in de plaats uren tellen, volgens de regels van de sociale zekerheid.',
+  'allowances.meals.employer':
+    'Gaf de onderneming voor 1 april 2026 nog geen cheques: de werkgever betaalt vanaf die dag € 1,50 per cheque en vanaf 1 juli 2026 € 2,00; de arbeider minstens € 1,09.',
+  'allowances.meals.already':
+    'Gaf ze al cheques: het werkgeversdeel stijgt met dezelfde bedragen, tot het wettelijke maximum. Er zijn uitzonderingen voor ondernemingen die ze in 2026 invoerden of verhoogden of de ecocheques hadden vervangen.',
+  'allowances.meals.when':
+    'Elke maand gecrediteerd. Het aantal wordt rechtgezet uiterlijk de laatste dag van de maand na het kwartaal.',
+  'allowances.meals.note':
+    'Niet voor studenten of flexi-jobbers. Een koninklijk besluit dat deze twee cao’s voor iedereen bindend maakt, is hier niet bekend. Gelezen op 23 december 2026.',
+  'allowances.kit': 'Gereedschap, kledij, en kost en huisvesting',
+  'allowances.kit.tools':
+    'Eigen gereedschap, € 0,04 per gewerkt uur: marmerbewerkers en steenhouwers, schrijnwerkers, timmerlieden en trapmakers in een schrijnwerkerij, loodgieters-zinkbewerkers, timmerlieden en bekisters van ruwbouwondernemingen op de werf, en witsteenzagers, -houwers en beeldhouwers.',
+  'allowances.kit.toolsLess':
+    'Eigen gereedschap, € 0,035 per gewerkt uur: stukadoors, metselaars op de werf en bevloerders.',
+  'allowances.kit.when':
+    'Alleen voor een arbeider die elk werktuig van de sectorlijst voor dat beroep bezit. Betaald op 15 april en 15 oktober, of met de eindafrekening.',
+  'allowances.kit.provided':
+    'Ruwbouwondernemingen geven grondwerkers en ijzervlechters al het gereedschap dat ze nodig hebben.',
+  'allowances.kit.clothing':
+    'De werkgever stelt kledij tegen regen en koude ter beschikking van arbeiders die eraan zijn blootgesteld.',
+  'allowances.kit.lodging':
+    'Een arbeider die niet elke dag naar huis kan, krijgt kost en huisvesting, of per werkdag € 16,9503 voor huisvesting en € 35,4838 voor kost (bedragen vanaf 1 oktober 2026, elk kwartaal geïndexeerd).',
+  'allowances.kit.note':
+    'Cao van 12 juni 2014. De bedragen voor kost en huisvesting komen uit de loondatabank van de FOD Werkgelegenheid, zoals gewijzigd op 8 oktober 2026. De gereedschapslijsten van de sector en het koninklijk besluit voor deze cao zijn niet gelezen. Gelezen op 23 december 2026.',
   'inventory.title': 'Verplichtingen en wat Flie dekt',
   'inventory.hint':
     'De verplichtingen die een Belgisch bouwbedrijf kan tegenkomen, met wat Flie voor elk doet. Wat niet gedekt is, blijft uw eigen taak.',

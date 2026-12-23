@@ -6,7 +6,7 @@
 
 **Collective-agreement sources for rates and dates**
 
-**Status** — Partly: the list of agreements is built locally (23 December 2026, [ADR 0074](../adr/0074-collective-agreement-sources.md)); company entries and exported periods are planned. Proposed on 5 December 2026 from a second reading of the texts in `legal-sources/` and accepted by the project owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](../decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing validated by a specialist.
+**Status** — Partly: the list of agreements is built locally (23 December 2026, [ADR 0074](../adr/0074-collective-agreement-sources.md)), with a page of the sector's supplements and allowances (evidence [EV-724e4721-7b7f-4765-b0b8-b6c94108ea5b](../evidence/ev-724e4721-7b7f-4765-b0b8-b6c94108ea5b.md#ev-724e4721-7b7f-4765-b0b8-b6c94108ea5b)); company entries and exported periods are planned. Proposed on 5 December 2026 from a second reading of the texts in `legal-sources/` and accepted by the project owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](../decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing validated by a specialist.
 
 Keep one list of the collective agreements behind Flie's suggested amounts and dates, with registration number, dates, Gazette notice and any royal decree making it generally binding. Each rate or date table points to its agreement; the browser shows from when it binds (15 days after the Gazette notice: Act of 5 December 1968, arts. 25 and 26), flags ended agreements and lists exported periods a later decree or version covers, without changing kept suggestions. Flie computes no pay and fetches nothing.
 

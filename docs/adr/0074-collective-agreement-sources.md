@@ -29,3 +29,15 @@ Not in this slice: agreements a company adds itself; the list of exported payrol
 - **A table the company fills in.** Most of the facts are the same for every company; its own agreements can be added beside them later.
 - **Storing the "binds from" date.** Working it out keeps the rule in one tested place, and shows the one-year limit where it applies.
 - **Fetching agreements from FOD WASO.** The ticket rules it out, and the page would depend on another service.
+
+## Amendment, 23 December 2026: supplements and allowances
+
+Status: accepted by the agent on 23 December 2026 on the same terms, for [BC35](../belgian-construction-plan.md#ticket-bc35). Built locally; not legal advice, and not validated by a specialist.
+
+- **A page, Settings → Collective agreements → Supplements** (`/settings/agreements/allowances`), for administrators, lazily loaded: the 48 supplements of agreement 123049/CO/124 for shifts, night and tide work and for special, unhealthy and heavy work, which the office can search by kind of work; and the rules on meal vouchers (199088 and 200904), tools, clothing, and board and lodging (123026).
+- **A reference, not a calculation.** Flie computes no pay and records nothing per worker. Hours of special work or a worker's own tools would be new personal data, so they need the owner's decision first.
+- **Combining supplements.** The page follows the agreement ("the same article") and says that guidance words it otherwise ([open question 67](../open-questions-details.md)).
+- **The check** `npm run check:agreements` also looks up every one of these percentages in the saved text of the royal decree of 10 April 2015. The other amounts come from saved PDF files and the FOD WASO database page, which the check does not read; they were compared by hand.
+- **The list of agreements** is version 2, with 123049, 199088 and 200904 added. Agreement 123026 is named on the page only: the royal decree that makes it binding is not saved.
+
+Not covered: the fixed hourly supplement for work on petrochemical premises, whose agreement was not read; the ready-mixed concrete and seniority agreements; and the sector's tool lists of 1963.

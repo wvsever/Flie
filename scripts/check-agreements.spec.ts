@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Agreement } from '../frontend/src/app/pages/agreement-sources-data.ts';
 import { agreementProblems, pageText } from './agreement-checks.ts';
+import { supplementProblems } from './supplement-checks.ts';
 
 const agreement: Agreement = {
   number: '100001',
@@ -69,4 +70,16 @@ void test('a missing text, an unknown successor and a double entry are found', (
     '100001: gone is not saved',
   ]);
   assert.deepEqual(agreementProblems([agreement, agreement], read), ['100001: listed twice']);
+});
+
+void test('a supplement is looked up by the words before its percentage', () => {
+  const page = pageText('Dak A . . . . . 12,5 Dak B . . . . . 10 nacht betaald tegen 125 pct.');
+  const text = { en: 'Synthetic', nl: 'Synthetisch', fr: 'Synthétique' };
+  const found = (percents: number[], ...words: string[]): string[] =>
+    supplementProblems([{ id: 'one', group: 'heavy', percents, text }], { one: words }, page);
+  assert.deepEqual(found([12.5, 10], 'dak a', 'dak b'), []);
+  assert.deepEqual(found([25], 'nacht betaald tegen {t} pct.'), []);
+  assert.deepEqual(found([12], 'dak a'), ['one: 12% not in its text']);
+  assert.deepEqual(found([10, 20], 'dak b'), ['one: not every percentage has its words']);
+  assert.deepEqual(supplementProblems([], {}, null), ['the text of the supplements is not saved']);
 });

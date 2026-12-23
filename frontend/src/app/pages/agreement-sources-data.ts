@@ -8,7 +8,7 @@
  */
 
 /** Changes with every change to an entry, so a quoted list can be told apart. */
-export const AGREEMENTS_VERSION = { number: 1, date: '2026-12-23' } as const;
+export const AGREEMENTS_VERSION = { number: 2, date: '2026-12-23' } as const;
 
 export interface AgreementText {
   readonly en: string;
@@ -17,7 +17,7 @@ export interface AgreementText {
 }
 
 /** Where Flie works something out from an agreement. */
-export type AgreementUse = 'safety' | 'calendar' | 'economic';
+export type AgreementUse = 'safety' | 'calendar' | 'economic' | 'allowances';
 
 export interface Agreement {
   /** The registration number, without /CO/124. */
@@ -434,5 +434,53 @@ export const AGREEMENTS: readonly Agreement[] = [
     changes: '181689',
     successor: null,
     usedIn: [],
+  },
+  {
+    number: '123049',
+    title: { en: 'Wage supplements', nl: 'Loontoeslagen', fr: 'Suppléments de salaires' },
+    concluded: '2014-06-12',
+    start: '2014-07-01',
+    end: null,
+    notice: null,
+    decree: {
+      signed: '2015-04-10',
+      published: '2015-05-06',
+      source: 'pc124-wage-supplements-cao-2014-06-12-binding-2015-04-10',
+    },
+    changes: null,
+    successor: null,
+    usedIn: ['allowances'],
+  },
+  {
+    number: '199088',
+    title: {
+      en: 'Meal vouchers, and the end of the sector eco-vouchers',
+      nl: 'Maaltijdcheques, en het einde van de sectorale ecocheques',
+      fr: 'Chèques-repas, et la fin des écochèques sectoriels',
+    },
+    concluded: '2026-03-19',
+    start: '2026-04-01',
+    end: null,
+    notice: { published: '2026-04-23', source: 'cao-deposit-notice-2026-04-23' },
+    decree: null,
+    changes: '181687',
+    successor: null,
+    usedIn: ['allowances'],
+  },
+  {
+    number: '200904',
+    title: {
+      en: 'Meal vouchers: the higher employer share',
+      nl: 'Maaltijdcheques: de hogere werkgeversbijdrage',
+      fr: 'Chèques-repas : l’intervention patronale plus élevée',
+    },
+    concluded: '2026-07-02',
+    start: '2026-07-01',
+    end: null,
+    notice: { published: '2026-08-17', source: 'cao-deposit-notice-2026-08-17' },
+    decree: null,
+    changes: '199088',
+    successor: null,
+    usedIn: ['allowances'],
   },
 ];

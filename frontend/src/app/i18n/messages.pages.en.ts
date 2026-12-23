@@ -5053,6 +5053,52 @@ export const pagesEn = {
   'agreements.law':
     'How the dates are worked out: Act of 5 December 1968, arts. 25, 26, 31 and 32. A royal decree works back to the start of the agreement, at most one year before its publication. A notice counts from fifteen days after it.',
   'agreements.version': 'List version {number} of {date}.',
+  'allowances.title': 'Sector supplements and allowances',
+  'allowances.link': 'Supplements, meal vouchers, tools, and board and lodging',
+  'allowances.intro':
+    'What the construction agreements (joint committee 124) add to the hourly wage of manual workers, with the agreement behind each figure.',
+  'allowances.never':
+    'Flie calculates no pay and records none of this per worker. The list is not complete and no specialist has checked it: ask your social secretariat. For travel and mobility, see their own agreement.',
+  'allowances.article': 'no. {agreement}/CO/124, art. {articles}',
+  'allowances.supplements': 'Supplements on the hourly wage',
+  'allowances.supplements.source':
+    'Agreement of 12 June 2014, in force since 1 July 2014 and binding on every PC 124 employer by the royal decree of 10 April 2015. Read on 23 December 2026.',
+  'allowances.rule.time':
+    'A supplement for special work is due only for the time that work really takes (arts. 2 and 3).',
+  'allowances.rule.combine':
+    'Two supplements from the same article cannot be combined, and together supplements for special work never exceed 50% of the normal wage (art. 4). The federal labour service’s guidance speaks of the same “section”, which could allow more combinations: ask before you combine unhealthy with heavy work.',
+  'allowances.search': 'Search the kind of work',
+  'allowances.none': 'No supplement in this list matches. That does not mean none is due.',
+  'allowances.hours': 'Shifts, night and tide',
+  'allowances.danger': 'Special work: height and danger',
+  'allowances.unhealthy': 'Unhealthy work',
+  'allowances.heavy': 'Troublesome or heavy work',
+  'allowances.meals': 'Meal vouchers',
+  'allowances.meals.count':
+    'One voucher for each day the worker really works. A company with several working-time schedules may count hours instead, under the social security rules.',
+  'allowances.meals.employer':
+    'If the company gave no vouchers before 1 April 2026: the employer pays €1.50 per voucher from that day and €2.00 from 1 July 2026; the worker at least €1.09.',
+  'allowances.meals.already':
+    'If it already gave vouchers: the employer’s share rises by the same amounts, up to the legal maximum. Exceptions exist for companies that started or raised them during 2026 or that replaced the eco-vouchers.',
+  'allowances.meals.when':
+    'Credited every month. The number is corrected by the last day of the month after the quarter.',
+  'allowances.meals.note':
+    'Not for students or flexi-job workers. No royal decree making these two agreements binding on everyone is known here. Read on 23 December 2026.',
+  'allowances.kit': 'Tools, clothing, and board and lodging',
+  'allowances.kit.tools':
+    'Own tools, €0.04 per hour worked: marble workers and stonemasons, joiners, carpenters and stair makers in a joinery, plumbers and zinc workers, carpenters and formworkers of structural companies on site, and white-stone sawyers, carvers and sculptors.',
+  'allowances.kit.toolsLess':
+    'Own tools, €0.035 per hour worked: plasterers, bricklayers on site and floor layers.',
+  'allowances.kit.when':
+    'Only for a worker who owns every tool on the sector’s list for that trade. Paid on 15 April and 15 October, or with the final pay.',
+  'allowances.kit.provided':
+    'Structural companies give diggers and steel fixers all the tools they need.',
+  'allowances.kit.clothing':
+    'The employer provides clothing against rain and cold to workers exposed to it.',
+  'allowances.kit.lodging':
+    'A worker who cannot go home every day gets board and lodging, or per working day €16.9503 for lodging and €35.4838 for meals (amounts from 1 October 2026, indexed each quarter).',
+  'allowances.kit.note':
+    'Agreement of 12 June 2014. The amounts for board and lodging come from the federal labour service’s wage database, as changed on 8 October 2026. The sector’s tool lists and the royal decree for this agreement were not read. Read on 23 December 2026.',
   'inventory.title': 'Obligations and what Flie covers',
   'inventory.hint':
     'The obligations a Belgian construction company can meet, with what Flie does about each. What is not covered stays your own job.',

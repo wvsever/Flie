@@ -5193,6 +5193,53 @@ export const pagesFr: PageMessages = {
   'agreements.law':
     'Calcul des dates : loi du 5 décembre 1968, art. 25, 26, 31 et 32. Un arrêté royal rétroagit au début de la convention, au plus un an avant sa publication. Un avis compte quinze jours après sa publication.',
   'agreements.version': 'Liste version {number} du {date}.',
+  'allowances.title': 'Suppléments et indemnités du secteur',
+  'allowances.link': 'Suppléments, chèques-repas, outillage, et nourriture et logement',
+  'allowances.intro':
+    'Ce que les conventions de la construction (commission paritaire 124) ajoutent au salaire horaire des ouvriers, avec la convention derrière chaque chiffre.',
+  'allowances.never':
+    'Flie ne calcule aucun salaire et n’enregistre rien de ceci par ouvrier. La liste n’est pas complète et aucun spécialiste ne l’a vérifiée : demandez à votre secrétariat social. Les déplacements et la mobilité ont leur propre convention.',
+  'allowances.article': 'n° {agreement}/CO/124, art. {articles}',
+  'allowances.supplements': 'Suppléments sur le salaire horaire',
+  'allowances.supplements.source':
+    'Convention du 12 juin 2014, en vigueur depuis le 1er juillet 2014 et obligatoire pour tout employeur de la CP 124 par l’arrêté royal du 10 avril 2015. Lue le 23 décembre 2026.',
+  'allowances.rule.time':
+    'Un supplément pour travaux spéciaux n’est dû que pour le temps réellement consacré à ces travaux (art. 2 et 3).',
+  'allowances.rule.combine':
+    'Deux suppléments d’un même article ne peuvent être cumulés, et ensemble les suppléments pour travaux spéciaux ne dépassent jamais 50 % du salaire normal (art. 4). Dans d’autres langues, l’explication du SPF Emploi parle de la même « rubrique », ce qui permettrait plus de cumuls : renseignez-vous avant de cumuler travaux insalubres et pénibles.',
+  'allowances.search': 'Chercher le type de travail',
+  'allowances.none':
+    'Aucun supplément de cette liste ne correspond. Cela ne signifie pas qu’aucun n’est dû.',
+  'allowances.hours': 'Équipes, nuit et marée',
+  'allowances.danger': 'Travaux spéciaux : hauteur et danger',
+  'allowances.unhealthy': 'Travaux insalubres',
+  'allowances.heavy': 'Travaux incommodes ou pénibles',
+  'allowances.meals': 'Chèques-repas',
+  'allowances.meals.count':
+    'Un chèque par jour réellement travaillé. Une entreprise qui applique plusieurs régimes de travail peut compter les heures à la place, selon les règles de la sécurité sociale.',
+  'allowances.meals.employer':
+    'Si l’entreprise n’accordait pas de chèques avant le 1er avril 2026 : l’employeur paie 1,50 € par chèque dès ce jour et 2,00 € dès le 1er juillet 2026 ; l’ouvrier au moins 1,09 €.',
+  'allowances.meals.already':
+    'Si elle en accordait déjà : la part patronale augmente des mêmes montants, jusqu’au maximum légal. Il existe des exceptions pour les entreprises qui les ont instaurés ou augmentés en 2026 ou qui avaient remplacé les écochèques.',
+  'allowances.meals.when':
+    'Crédités chaque mois. Le nombre est corrigé au plus tard le dernier jour du mois qui suit le trimestre.',
+  'allowances.meals.note':
+    'Pas pour les étudiants ni les flexi-jobs. Aucun arrêté royal rendant ces deux conventions obligatoires pour tous n’est connu ici. Lu le 23 décembre 2026.',
+  'allowances.kit': 'Outillage, vêtements, et nourriture et logement',
+  'allowances.kit.tools':
+    'Outillage personnel, 0,04 € par heure travaillée : marbriers et tailleurs de pierres, menuisiers, charpentiers et escaliéteurs en menuiserie, plombiers-zingueurs, charpentiers et coffreurs d’entreprises de gros œuvre sur chantier, et scieurs et tailleurs de pierres blanches et sculpteurs.',
+  'allowances.kit.toolsLess':
+    'Outillage personnel, 0,035 € par heure travaillée : plafonneurs, maçons sur chantier et carreleurs.',
+  'allowances.kit.when':
+    'Seulement pour l’ouvrier qui possède tous les outils de la liste du secteur pour ce métier. Payée le 15 avril et le 15 octobre, ou avec le décompte final.',
+  'allowances.kit.provided':
+    'Les entreprises de gros œuvre fournissent aux terrassiers et aux ferrailleurs tous les outils nécessaires.',
+  'allowances.kit.clothing':
+    'L’employeur fournit des vêtements contre la pluie et le froid aux ouvriers qui y sont exposés.',
+  'allowances.kit.lodging':
+    'Un ouvrier qui ne peut pas rentrer chaque jour chez lui reçoit la nourriture et le logement, ou par jour de travail 16,9503 € pour le logement et 35,4838 € pour la nourriture (montants dès le 1er octobre 2026, indexés chaque trimestre).',
+  'allowances.kit.note':
+    'Convention du 12 juin 2014. Les montants pour la nourriture et le logement viennent de la base de données des salaires du SPF Emploi, modifiée le 8 octobre 2026. Les listes d’outils du secteur et l’arrêté royal de cette convention n’ont pas été lus. Lu le 23 décembre 2026.',
   'inventory.title': 'Les obligations et ce que Flie couvre',
   'inventory.hint':
     'Les obligations qu’une entreprise de construction belge peut rencontrer, avec ce que Flie fait pour chacune. Ce qui n’est pas couvert reste à votre charge.',
