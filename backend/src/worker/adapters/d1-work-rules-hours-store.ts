@@ -1,5 +1,10 @@
 import type { WorkRulesHoursStore } from '../../application/work-rules-hours';
-import { daysToMask, maskToDays, type WorkRulesHours } from '../../domain/work-rules-hours';
+import {
+  daysToMask,
+  maskToDays,
+  type DayWindow,
+  type WorkRulesHours,
+} from '../../domain/work-rules-hours';
 
 interface Row {
   id: string;
@@ -12,6 +17,7 @@ interface Row {
   normal_weekly_minutes: number | null;
   max_weekly_minutes: number | null;
   reference: string | null;
+  day_windows: string | null;
 }
 
 const toValue = (r: Row): WorkRulesHours => ({
@@ -24,6 +30,8 @@ const toValue = (r: Row): WorkRulesHours => ({
           days: maskToDays(r.days_mask),
           windowStart: r.window_start,
           windowEnd: r.window_end,
+          // Written by this store only, after the domain checked it.
+          dayWindows: r.day_windows === null ? [] : (JSON.parse(r.day_windows) as DayWindow[]),
           minDailyMinutes: r.min_daily_minutes,
           maxDailyMinutes: r.max_daily_minutes,
           normalWeeklyMinutes: r.normal_weekly_minutes,
@@ -81,8 +89,8 @@ export class D1WorkRulesHoursStore implements WorkRulesHoursStore {
           .prepare(
             `INSERT INTO work_rules_hours (id, starts_on, days_mask, window_start, window_end,
                min_daily_minutes, max_daily_minutes, normal_weekly_minutes, max_weekly_minutes,
-               reference, created_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+               reference, created_at, day_windows)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           )
           .bind(
             value.id,
@@ -96,6 +104,9 @@ export class D1WorkRulesHoursStore implements WorkRulesHoursStore {
             hours?.maxWeeklyMinutes ?? null,
             value.reference,
             at,
+            hours === null || hours.dayWindows.length === 0
+              ? null
+              : JSON.stringify(hours.dayWindows),
           ),
         this.audit('work-rules-hours.add', value.id, actorId, at),
       ]);

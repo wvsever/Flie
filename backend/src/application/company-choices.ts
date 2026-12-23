@@ -66,8 +66,23 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   workerTrips: view.workerTrips,
   workerMaterials: view.workerMaterials,
   workerSignature: view.workerSignature,
+  workerFirstAid: view.workerFirstAid,
+  workerDeliveries: view.workerDeliveries,
+  workerVehiclePapers: view.workerVehiclePapers,
   economicNoticeCount: view.economicNoticeCount,
   economicNoticeAdvice: view.economicNoticeAdvice,
+  diaryTemperature: view.diaryTemperature,
+  mobilityCount: view.mobilityCount,
+  regionalDust: view.regionalDust,
+  regionalDewatering: view.regionalDewatering,
+  groundPlansNote: view.groundPlansNote,
+  equipmentRegister: view.equipmentRegister,
+  accidentLog: view.accidentLog,
+  accidentYears: view.accidentYears,
+  weatherListActivity: view.weatherListActivity,
+  limosaSeen: view.limosaSeen,
+  regionalWalloonSoil: view.regionalWalloonSoil,
+  regionalBrusselsSoil: view.regionalBrusselsSoil,
 });
 
 export async function getCompanyChoices(

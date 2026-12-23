@@ -1,28 +1,37 @@
 import type { LocalDate } from '../domain/dates';
-import type { Installation, Situation } from '../domain/ground-works';
+import type { GroundWorksFields, Installation, Situation } from '../domain/ground-works';
 import type { PhotoType } from '../domain/photos';
 
 /** The office's ground-works record of one work order (BC27, ADR 0066). */
-export interface GroundWorks {
+export interface GroundWorks extends GroundWorksFields {
   readonly workOrderId: string;
-  readonly flagged: boolean;
-  readonly klipReference: string | null;
-  readonly requestedOn: LocalDate | null;
-  readonly plansReceivedOn: LocalDate | null;
   readonly version: number;
   readonly updatedByName: string;
   readonly updatedAt: string;
 }
 
-export interface GroundWorksWrite {
+export interface GroundWorksWrite extends GroundWorksFields {
   readonly workOrderId: string;
-  readonly flagged: boolean;
-  readonly klipReference: string | null;
-  readonly requestedOn: LocalDate | null;
-  readonly plansReceivedOn: LocalDate | null;
   readonly version: number;
   readonly updatedBy: string;
   readonly updatedAt: string;
+}
+
+/**
+ * A marked, not yet accepted order in the protected zone of a transport pipeline (ADR 0090): which
+ * steps have a day recorded, never the days themselves.
+ */
+export interface PipelineWorks {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  /** The site's country: the decree is Belgian. */
+  readonly country: string;
+  readonly plannedOn: LocalDate;
+  readonly answered: boolean;
+  readonly startConfirmed: boolean;
+  readonly findingsSigned: boolean;
 }
 
 /** A stored photo of a finding, as the page shows it; the object key stays on the server. */
@@ -96,6 +105,8 @@ export interface GroundWorksStore {
    * 'stale' when someone saved first.
    */
   save(record: GroundWorksWrite, expectedVersion: number): Promise<'saved' | 'stale'>;
+  /** Marked orders near a transport pipeline planned in the days given, not accepted (ADR 0090). */
+  pipelineWorks(from: LocalDate, to: LocalDate): Promise<PipelineWorks[]>;
 
   getFinding(id: string): Promise<GroundFinding | null>;
   /** A work order's findings, oldest first, at most 50. */

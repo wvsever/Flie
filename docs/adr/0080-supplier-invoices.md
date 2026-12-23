@@ -1,0 +1,33 @@
+# ADR 0080 — Invoices received from suppliers
+
+Status: accepted by the agent on 23 December 2026 for a slice of ticket [BC38](../belgian-construction-plan.md#ticket-bc38) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). The owner decided the step itself on 30 November 2026 ([D-3a9722da-0993-46f9-ab21-ba75ac04c46b](../decisions-details.md#d-3a9722da-0993-46f9-ab21-ba75ac04c46b), step 2) and asked for it again on 23 December 2026 with the work left open next to payments. Built locally with synthetic data; nothing is deployed. Register entry: [D-6d79312d-1fae-4e12-889b-41d46bdd405a](../decisions-details.md#d-6d79312d-1fae-4e12-889b-41d46bdd405a).
+
+## Context
+
+A contractor receives structured invoices over Peppol. BC34 wants the payment step to start from the supplier's invoice, and the owner's plan has received invoices allocated to project costs. Flie has no access point yet, and none is chosen.
+
+## Decision
+
+- **A file, read on the device.** On **Supplier invoices**, linked from **Withholding checks**, an administrator opens the XML file of an invoice or credit note (UBL 2.1, as Peppol BIS Billing 3.0 uses). The browser reads it and never sends it. Without a file the office types the same facts. A PDF is not read.
+- **What is stored:** kind, supplier's name and Belgian company number, number, date, due date, amount without VAT, VAT, and the project. Not the file, the lines, bank details or the customer. The page says that the company keeps the invoice itself; Flie is not its archive.
+- **Once.** The same supplier, kind, date and number is refused as already recorded, whatever the capitals.
+- **No project until a person links one.** Flie proposes none. The link can change; nothing else can: a mistake is removed and recorded again.
+- **Advice, from the file only.** The page names particulars of royal decree no. 1, art. 5, § 1, that the file does not show, totals that do not add up and an amount asked that is not the total, and shows whom the document is addressed to. None stops the office. No advice does not mean the invoice is valid: Flie does not check the file against the format's rules.
+- **To the payment.** **Before you pay** opens **Before a payment** for the supplier. Where a proposed withholding follows, it starts with the document's amounts as one full payment. They travel in the page's memory, once. A credit note gets no amount, as before. A supplier in no project's chain and never checked first gets a link to record a check.
+- **Personal data.** A sole trader's invoice is personal data. Administrators only. A record goes with its audit events in the nightly run after the company's own years for payments, counted from the invoice day, or when an administrator removes it. Payments and invoices are removed separately. The audit holds the kind of document, never the supplier, number or amount.
+
+## Consequences
+
+Migration `0115_supplier_invoices.sql`, four routes and one lazily loaded page.
+
+Not in this slice: receiving over Peppol, orders and deliveries (BC13), costs per project, which payment paid which document, foreign suppliers, currencies other than the euro, and evidence that an invoice was approved.
+
+Not known: whether the company's years for payments suit these records; no specialist has checked it. The legal period for keeping the invoice itself does not depend on Flie.
+
+Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
+
+## Alternatives considered
+
+- **Keeping the file in R2.** It would make Flie an archive with its own legal conditions, which are not established ([open questions](../open-questions-details.md)).
+- **Waiting for an access point.** The same facts and steps are needed after it; only the way the file arrives changes.
+- **Proposing a project from the chain.** A supplier can work on several; a wrong guess would be booked quietly.
