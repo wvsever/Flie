@@ -1,0 +1,613 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-43b172466d64fb6767d3e079",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+  "startedAt": "2026-12-23T08:59:39Z",
+  "completedAt": "2026-12-23T09:04:50Z",
+  "assigned": [
+    "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+    "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+    "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+    "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+    "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3",
+    "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+    "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+    "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+    "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+    "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+      "inputSha256": "1bb59d589e1a9000fbd2c30165d0465251572ac5c0a2dfe3b12e9bff163e2bd6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived Codex JSON shows art. 7 with a single version from 1 July 2016 and no end date, unchanged by the later amendments that rewrote arts. 3, 8, 9, 11 and 11/1 from 23 July 2026; the limitation asking to verify the current consolidated text and arts. 8-12 is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the first limitation with: art. 7 unchanged since 1 July 2016 in the archived consolidation; the information-entry deadlines themselves are set per category by arts. 8-12 and the implementing decree.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e3fd153c2108021d1ce7701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f3c8da72c4bc8b20e8464df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f665f22f236c0893616f7b7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1bb59d589e1a9000fbd2c30165d0465251572ac5c0a2dfe3b12e9bff163e2bd6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that enters earthworks or works in GIPOD as initiator or designee under arts. 8-12 must be registered at least five working days before the entry deadline.",
+        "blind": true
+      },
+      "notes": "Art. 7 GIPOD decree verified against the archived consolidated JSON (single version from 2016-07-01); quote, actor, condition and timing correct; designation of other persons is a separate sentence not restated. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+      "inputSha256": "400f28c55d765052463dab8a3e25dce38310434549f428af1ecaf12e728018f8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins at least three distinct rules of art. 17 with different actors and triggers: (1) § 1 duty of the bailiff/supervisor/restoration authority to record removed goods in a custody report and give a copy to the controller and known right holder; (2) § 2 duty to keep and return the goods with the power to suspend return until execution and storage costs are paid (storage costs only if no right holder is a liable offender or art. 71 § 2 rights holder); (3) § 3 power to sell, give away or destroy goods unclaimed after ninety days, with the disproportionate-cost exception, the reasonable-efforts duty and the fourteen-day floor.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e8",
+            "e9"
+          ],
+          "proposedCorrection": "Split into (a) custody report and copy (art. 17 § 1); (b) custody, return and suspension of return until costs are paid (art. 17 § 2); (c) disposal of unclaimed goods after ninety days with its exceptions and the fourteen-day floor (art. 17 § 3), keeping the 1 April 2026 commencement in each.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 17 § 3 allows free transfer or destruction only 'als verkoop niet mogelijk is'; the title and timing present sale, free transfer and destruction as equal options.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "State that free transfer or destruction is allowed only where sale is not possible.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f835b318c6f78e5c1cc394f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50262597b9939577d1552427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cda132b27b724c7d918d11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76aea3365bdd8ad7183fccf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12346bfad00a80e84e5d5947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "400f28c55d765052463dab8a3e25dce38310434549f428af1ecaf12e728018f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor whose equipment or materials are removed from a site during ex officio execution of a restoration or security measure is the controller or right holder of the goods.",
+        "blind": false
+      },
+      "notes": "Text verified against the archived consolidated Omgevingshandhavingsbesluit art. 17 (single version from 2026-04-01) and Kaderdecreet art. 71 § 1, second paragraph (version from 2026-09-08). Quotes accurate; no duplicate ACTIVE record. Not blind: member listed in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+      "inputSha256": "cb37965a1a19d99f260a31716eafe82aa7b05d79e21ee018e380f1b77e0328a4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action also states the commencement on 1 April 2026 of most chapters of the decree of 26 April 2024 (art. 25, 1°), a different instrument's commencement, while omitting art. 25, 2° (art. 57ter Natuurdecreet); commencement of this decree with its repeals is one temporal fact, but the 26 April 2024 decree is better left to its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "Limit the action to the commencement of this decree (art. 25, 3°) and the repeals of art. 20, or mention art. 25, 1° and 2° only as context in limitations.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9821ac0879adc3b2676e99bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76aea3365bdd8ad7183fccf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12346bfad00a80e84e5d5947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a64b06cce5c7f02009f9a9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb37965a1a19d99f260a31716eafe82aa7b05d79e21ee018e380f1b77e0328a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies are subject to environmental and spatial-planning enforcement, and the repeal of the earlier enforcement decrees from 1 April 2026 sets which implementing rules apply.",
+        "blind": false
+      },
+      "notes": "Arts. 20 and 25 verified against the archive; art. 18 from 29 July 2025 (publication 28 July 2025); transitional arts. 21-24 read and do not change the repeals. No duplicate ACTIVE record. Not blind: member listed in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+      "inputSha256": "0f2a838855251e83dbcc4758bc9eff4a827afe8571636555dd0c6b2226c8bac2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "Annex 4, art. 1 § 2, second paragraph also excludes from the calculation base 'het bouwfysische gedeelte van de constructie dat feitelijk hersteld wordt door bouw- of aanpassingswerken'; the record lists the three § 2 third-paragraph exclusions as if complete and omits this exclusion, which reduces the amount whenever part of the breach is physically restored.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception, quoting annex 4 art. 1 § 2 second paragraph: the part of the construction actually restored by building or adaptation works is not counted in the calculation base.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 'agrarisch' column also covers a 'landschappelijk waardevol agrarisch gebied'; and § 1 last paragraph values other works, acts or changes by comparison with the closest items in the table, and § 3 rounds indexed amounts up to the next unit; none is stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the landscape-valuable agricultural area to the agricultural column, the comparison rule for unlisted works and the rounding-up rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5086fa5552281050bb9fa48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d6bac7e968f55fcce40a0da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af43e2efc8e3cf33a0983372",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e97b177bb27d1bfd3d492c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beae06e0b2c8840d32a6603b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023c9b13a0e46aac34dd58ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a075ca19f779188ef35bd7cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b782b6f8c60eb00038a84ba7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Omgevingshandhavingsbesluit annex 4 table of flat amounts: rendered as an image in the Codex source and not present in the archived text; no amount can be verified."
+      ],
+      "attestation": {
+        "propositionSha256": "0f2a838855251e83dbcc4758bc9eff4a827afe8571636555dd0c6b2226c8bac2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that built or altered without or against a permit can be ordered to restore by financial equivalent valued under annex 4.",
+        "blind": true
+      },
+      "notes": "Art. 15 and annex 4 (version from 2026-04-01, only version archived) verified with Kaderdecreet art. 48 § 3. The table of flat amounts is not in the archived text, as the record says. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3",
+      "inputSha256": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "DABM art. 16.1.3 § 4 (version from 1 April 2026) provides 'In afwijking van artikel 16.6.6, §1' that breaches of the environmental rules of art. 16.1.1 § 1, first paragraph, 5°/2 (Act of 24 December 1970 on safety measures for gas-distribution installations) and 20° (Energy Decree art. 4.1.11/8) are equated with an infringement; the record presents annex 1 and the art. 16.6.6 § 1 limits as the whole scope of infringements without this derogation in the same decree.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception citing DABM art. 16.1.3 § 4: by derogation from art. 16.6.6 § 1, breaches of the rules in art. 16.1.1 § 1, first paragraph, 5°/2 and 20° are equated with an infringement (the Government may end this), and are fined in the same EUR 50-400,000 range.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The record joins art. 5 (the list is annex 1), art. 16.6.6 § 1 second paragraph (limits on what the Government may list, addressed to the Government) and § 2 (fine range); the listing limits are context rather than a rule for the company.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the sanction rule (listed breach is an infringement fined EUR 50-400,000) as the claim and move the listing limits to limitations, or give them their own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b814a6366796b4627e7fb4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85cf009726543395cffa4a18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a4d481b0eb47d8cf9f8d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd49334d5f470d2e608348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1992596fd3afdf4ef136c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operating classified installations or handling soil and waste are exposed to listed annex 1 infringements and the administrative fine.",
+        "blind": true
+      },
+      "notes": "Verified against Omgevingshandhavingsbesluit art. 5 and DABM arts. 16.6.6 and 16.1.3 (versions from 2026-04-01). The EUR 50-400,000 range is an administrative fine, not a criminal fine, so no Criminal Code surcharge or art. 78 multiplier applies. No duplicate ACTIVE record of the framework rule; annex rows cite it as context only."
+    },
+    {
+      "propositionId": "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+      "inputSha256": "0ce5de07666c9926b1943a5d3718fd59602696af876a542e3fcc4c636d36a025",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The omitted part ('(…)') of art. 98 of the environmental permit implementing decree of 27 November 2015 is archived (flemish-permit-government-decree-2015, version from 23 February 2017): it is only the authority's duty to update the permit decision; and the annex row also requires the addenda designated in the form (art. 98, third paragraph, 2°). The limitation saying these parts were not read is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the limitation: the omitted second paragraph only requires the authority to update the permit decision; add that the designated addenda from annex 2 must accompany the annex 20 form.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-207c26ea3e3e3718f4771a4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7609550279961aa2042ad3d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05e0f9ad7794dc95c4c05014",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0ce5de07666c9926b1943a5d3718fd59602696af876a542e3fcc4c636d36a025",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified installation or activity (for example a dewatering installation or mobile crusher) must report its definitive cessation or permit lapse within two months.",
+        "blind": false
+      },
+      "notes": "Annex 1 art. 25 has one archived version (from 2026-04-01); art. 98 of the 2015 decree is unchanged since 2017. Fine range per DABM 16.6.6 § 2 is administrative. No duplicate ACTIVE record. Not blind: member listed in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+      "inputSha256": "7b1b3b12da859b9ec9fac6f77490cdc0031c6fa9bd713e68ec649ddad843fae5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Under arts. 7.18.1 and 7.18.3 the applicant and beneficiary is a non-commercial institution (sector federation) concluding a sector federation agreement; 'Applicant under sector federation agreement support' does not name it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: a non-commercial institution (sector federation) receiving a sector federation agreement subsidy under art. 7.18.1-7.18.4 Energiebesluit.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a41a8213268cb83adc13ffbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df8cbde6c67b63fa63f0f8b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-842b7e7a3df3776c9e4b351b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7b1b3b12da859b9ec9fac6f77490cdc0031c6fa9bd713e68ec649ddad843fae5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The subsidy goes only to non-commercial institutions such as sector federations; a construction company can benefit only indirectly as a member.",
+        "blind": true
+      },
+      "notes": "Art. 7.18.2 § 2 (version 1454269 from 2022-09-10, no later version archived) verified; quantities correct. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+      "inputSha256": "aacfd262ba6101c62dbd5170b55dbad3d26e4be19ba6d82ff4ba5344ff6cd11d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 7.9.2/0 § 1 limits the Energielening+ to natural persons who became owners of non-energy-efficient homes or flats acquired in full ownership by inheritance or gift from 1 January 2021 to 31 December 2022; 'Borrower under the archived scheme' does not say so, and the loans run up to twenty years, so the exemption is not merely historical.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the borrower as a natural person holding an Energielening+ under art. 7.9.2/0 and note that the interest exemption depends on meeting the renovation result obligation of art. 7.9.2/0/1 within five years.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf445c85783899851a888001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9cec5b05ad8d6811aee022b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e9325c44f942e1f53ae711a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aacfd262ba6101c62dbd5170b55dbad3d26e4be19ba6d82ff4ba5344ff6cd11d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The loan is for natural persons who inherited or received a home; a construction company is at most the renovation contractor.",
+        "blind": true
+      },
+      "notes": "Art. 7.9.2/0 § 3 and art. 7.9.2/0/1 (archived versions from 2022) verified; no later version archived. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+      "inputSha256": "f97907ca59cc2a51964d107c393f06089f42c2d6a3a666f6860ab14265fbada1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text names a request type, not an actor; under art. 6.7.7 VEKA may request the data from public organisations that are sole owner, leaseholder or superficiary of the buildings or from electricity customers of those buildings on the same offtake point, who must answer within sixty days.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: VEKA (requesting) and the public organisation or electricity customer on the same offtake point (addressee); keep the 250 MWh (from 2021) / 100 MWh (from 2026) thresholds.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e8d67d7e72e0df5501297c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5457853cb10d734c92a84e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f97907ca59cc2a51964d107c393f06089f42c2d6a3a666f6860ab14265fbada1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The threshold concerns public organisations' buildings; a construction company is affected only as an electricity customer on such an offtake point.",
+        "blind": true
+      },
+      "notes": "Art. 6.7.7 (version 1508305 from 2024-07-05, only version archived) verified; consistent with Energiedecreet art. 7.7.3 § 1, third paragraph (100 MWh for public organisations from 1 January 2026). Not a duplicate of lk-9d3139a2 (statutory PV obligation thresholds)."
+    },
+    {
+      "propositionId": "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692",
+      "inputSha256": "d773cbb1b0d085f36f9e339f44c3b1a8a49566cdd85909d94d7b4ed77f0fe3cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-867211b9b699b7721d8e0776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0594c8c73e1e78cbcd78d7f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c984186de090aaf02f135bdb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d773cbb1b0d085f36f9e339f44c3b1a8a49566cdd85909d94d7b4ed77f0fe3cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The premium is for distribution-network users with decentralised production of at most 10 kVA and the window closed before 1 January 2023.",
+        "blind": true
+      },
+      "notes": "Art. 6.4.2 § 3 (version 1449251 from 2022-07-01, only version archived) verified: registration via the operator's web application before 1 January 2023 on pain of inadmissibility. No duplicate ACTIVE record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 32.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.8
+    }
+  ],
+  "effort": {
+    "toolCalls": 55
+  }
+}
