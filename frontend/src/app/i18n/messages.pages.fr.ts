@@ -3693,6 +3693,46 @@ export const pagesFr: PageMessages = {
     'Le permis peut fixer d’autres conditions, et certaines dates diffèrent pour un rabattement autorisé ou notifié avant le 1er juillet 2025.',
   'siteWater.source':
     'VLAREM II, annexe 1, rubrique 53 (version à partir du 3 novembre 2026) et art. 5.53.6.1.1 à 5.53.6.1.6 (à partir du 8 avril 2025), lus le 23 décembre 2026. Non validé par un spécialiste. Flie ne classe, n’enregistre et n’introduit rien.',
+  'siteCrusher.jump': 'Concasseur',
+  'siteCrusher.title': 'Concasseur sur chantier (Flandre)',
+  'siteCrusher.scope':
+    'Stocker et concasser les débris du chantier même ne demande qu’une notification (classe 3) si tout ceci est vrai :',
+  'siteCrusher.own':
+    'les déchets proviennent d’un seul chantier de construction ou de démolition, ou de travaux routiers bien déterminés',
+  'siteCrusher.half': 'au moins la moitié des matières y est réutilisée après traitement',
+  'siteCrusher.near':
+    'l’installation se trouve sur la parcelle ou une parcelle voisine, ou à 1.000 m au plus des travaux routiers',
+  'siteCrusher.year': 'elle fonctionne un an au plus',
+  'siteCrusher.other':
+    'Si l’une de ces conditions n’est pas remplie, une autre classe s’applique. Renseignez-vous avant l’arrivée du concasseur.',
+  'siteCrusher.then': 'Sous cette notification :',
+  'siteCrusher.hours':
+    'Pas d’apport, de traitement ni d’évacuation entre 19 h et 7 h en semaine, ni les samedis, dimanches et jours fériés.',
+  'siteCrusher.days':
+    'Traitez pendant soixante jours ouvrables au plus sur un an. Stockez débris et granulats un an au plus après la notification. Aucun de ces délais ne peut être prolongé.',
+  'siteCrusher.material':
+    'Uniquement des débris pierreux et de l’asphalte sans goudron. Rien qui contienne du goudron, de l’amiante ou d’autres déchets dangereux, et aucun autre déchet.',
+  'siteCrusher.fence':
+    'Une clôture empêche l’accès des véhicules pendant toute la période, et la voie d’accès peut être fermée.',
+  'siteCrusher.person':
+    'Une personne suffisamment compétente, qui connaît les conditions, est toujours présente pendant l’apport, l’évacuation et le concassage. L’autorité de surveillance reçoit son nom par écrit.',
+  'siteCrusher.dust':
+    'Évitez la poussière : arrosez si nécessaire les tas et le terrain poussiéreux, pendant le stockage et le concassage. Couvrez ou humidifiez les chargements.',
+  'siteCrusher.more': 'Avant le début, équipement et fin',
+  'siteCrusher.before':
+    'Avant le concassage, l’exploitant transmet à l’autorité qui a reçu la notification et à l’autorité de surveillance la date de début et la durée, les distances jusqu’aux travaux et jusqu’à l’habitation et l’institution sensible au bruit les plus proches, ainsi que l’identification, le certificat et la puissance acoustique du concasseur.',
+  'siteCrusher.board':
+    'Un panneau lisible depuis la voie publique mentionne l’exploitant avec son adresse et son téléphone, la nature de l’installation, les heures d’ouverture, les dates de début et de fin, l’autorité de surveillance et le numéro des pompiers, et l’accès interdit aux personnes non autorisées.',
+  'siteCrusher.register':
+    'Le registre des déchets indique aussi les quantités estimées de débris et de granulats stockés, ainsi que les jours et heures de concassage.',
+  'siteCrusher.equipment':
+    'Un sol plat et stabilisé, un empilage sûr, une installation de pesage étalonnée à enregistrement automatique, des machines placées de façon à éviter les vibrations, et un concasseur doté d’un système web relié au GPS, actif dès qu’il fonctionne.',
+  'siteCrusher.noise':
+    'Des normes de bruit s’appliquent. De jour, le concassage peut dépasser la valeur guide de 20 dB(A) au plus, mais pas près des institutions qui ont besoin de calme.',
+  'siteCrusher.end':
+    'Évacuez régulièrement ce qui n’y est pas réutilisé. Nettoyez entièrement le terrain dans les trente jours suivant la fin, et dans cette même année.',
+  'siteCrusher.source':
+    'VLAREM II, annexe 1, rubrique 2.2.2, h), et art. 5.2.2.4bis.1 à 5.2.2.4bis.10, lus le 23 décembre 2026. Le règlement unique sur les granulats recyclés et les règles locales sur le bruit n’ont pas été lus. Non validé par un spécialiste. Flie ne compte aucun jour, et ne notifie ni n’enregistre rien.',
   'siteSoil.jump': 'Terres excavées',
   'siteSoil.others':
     'Il existe d’autres exceptions, par exemple pour les routes, les chemins de fer et les terres issues d’un assainissement.',
@@ -4952,6 +4992,7 @@ export const pagesFr: PageMessages = {
   'choices.regional.walloonSoil': 'Wallonie : terres excavées',
   'choices.regional.brusselsSoil': 'Bruxelles : terres excavées',
   'choices.regional.flemishSoil': 'Flandre : terres excavées',
+  'choices.regional.flemishCrusher': 'Flandre : concasseur sur chantier',
   'choices.regional.note':
     'Les administrateurs et les responsables du chantier les voient sur un chantier actif dont la région est enregistrée. Ce sont des conseils : rien n’est enregistré ni bloqué.',
   'choices.diary.title': 'Journal de chantier : journées froides et chaudes',

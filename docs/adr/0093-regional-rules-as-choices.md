@@ -55,3 +55,13 @@ Read in VLAREBO (`flemish-vlarebo-2007`), title III, chapter XIII, arts. 158 to 
 - **Who does what.** The client has the report made and puts it in the tender or contract documents (arts. 174 and 175). The contractor and the carrier are registered with a recognised soil management organisation (art. 174/1). The contractor reports the start (art. 189), asks for the soil movement permit before the soil moves (art. 190), keeps the transport document five years (art. 183) and passes on the receipt and the soil management report (art. 192).
 - **Without a report** the contractor still reports the transport, except with vehicles below 3.5 tonnes, and holds the client's statement (arts. 173/1 and 200).
 - **What the card leaves open.** The codes of good practice for a cadastral work zone and for reuse on the spot are not saved and were not read, and the card says so. The limit values for use, dredged material and the shorter procedure for small quantities (arts. 197 to 199) are left out.
+
+## Amendment, 23 December 2026: a rubble crusher on a Flemish site
+
+Status: accepted by the agent on 23 December 2026 on the same terms: one more rule with its own choice, off until the administrator switches it on (migration 0133). Built locally with synthetic data; not legal advice, and not validated by a specialist.
+
+Read in VLAREM II, annex 1, rubric 2.2.2, h) (`flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03`), and arts. 5.2.2.4bis.1 to 5.2.2.4bis.10 (`flemish-vlarem-ii-1995-codex-2026-12-13`, in force since 31 March 2012):
+
+- **When a notification is enough** (class 3): waste of one specific site or road works, at least half reused there, on the plot, an adjacent one or within 1,000 m of the road works, for at most one year. The card says that otherwise another class applies and names none, because the class depends on the kind and amount of waste.
+- **What a crew meets each day** comes first: the hours, sixty working days within the year, the material allowed, the fence, the person in charge and dust. What the office arranges sits below, folded.
+- **What the card leaves open.** Flie counts no working days, although the site diary could hold them: the limit covers every day of processing by whoever runs the crusher. The unit regulation for recycled granulates and local noise rules were not read, and the card says so.

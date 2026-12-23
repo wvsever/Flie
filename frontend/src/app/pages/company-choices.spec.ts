@@ -155,6 +155,7 @@ describe('CompanyChoicesPage', () => {
       'regionalWalloonSoil',
       'regionalBrusselsSoil',
       'regionalFlemishSoil',
+      'regionalFlemishCrusher',
     ]);
     // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
     expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
@@ -175,6 +176,7 @@ describe('CompanyChoicesPage', () => {
       'Wallonia: excavated soil',
       'Brussels: excavated soil',
       'Flanders: excavated soil',
+      'Flanders: rubble crusher on site',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
@@ -198,6 +200,7 @@ describe('CompanyChoicesPage', () => {
       'regionalWalloonSoil',
       'regionalBrusselsSoil',
       'regionalFlemishSoil',
+      'regionalFlemishCrusher',
     ])
       root.querySelector<HTMLInputElement>(`input[type="checkbox"][name="${name}"]`)?.click();
     fixture.detectChanges();
@@ -242,6 +245,7 @@ describe('CompanyChoicesPage', () => {
       regionalWalloonSoil: true,
       regionalBrusselsSoil: true,
       regionalFlemishSoil: true,
+      regionalFlemishCrusher: true,
       version: 0,
     });
     request.flush({

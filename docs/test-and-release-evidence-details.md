@@ -82,6 +82,7 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-83c8b062-26fe-4d18-a746-d7673f54d42e"></a>[The withholding service's debts in the proposed withholding (BC34)](evidence/ev-83c8b062-26fe-4d18-a746-d7673f54d42e.md)
 - <a id="ev-5e2ec53e-d679-41a4-aacd-fffaa6c37aef"></a>[Subcontractors for a public site's supervisor, and the recognition reminder (BC31)](evidence/ev-5e2ec53e-d679-41a4-aacd-fffaa6c37aef.md)
 - <a id="ev-fc700b53-3696-43d4-981c-07ad6a985d21"></a>[Excavated soil in Flanders as a regional rule (BC39)](evidence/ev-fc700b53-3696-43d4-981c-07ad6a985d21.md)
+- <a id="ev-c5ba79d1-48e1-4e29-a37a-b42c17d182f0"></a>[A rubble crusher on a Flemish site as a regional rule (BC39)](evidence/ev-c5ba79d1-48e1-4e29-a37a-b42c17d182f0.md)
 - <a id="ev-a25e5867-0742-4cb4-8672-6d2813033d4c"></a>[Purchase requests, orders and deliveries (BC13)](evidence/ev-a25e5867-0742-4cb4-8672-6d2813033d4c.md)
 - <a id="ev-12622b48-a8cd-4b67-a1cd-3fb171fb511c"></a>[Flemish statement and documents per direct contract (BC36 with BC4)](evidence/ev-12622b48-a8cd-4b67-a1cd-3fb171fb511c.md)
 - <a id="ev-78c1a700-cb82-4e6a-92ca-92f779da7a26"></a>[The day a Limosa receipt was seen, as a company choice (BC36 with BC4)](evidence/ev-78c1a700-cb82-4e6a-92ca-92f779da7a26.md)

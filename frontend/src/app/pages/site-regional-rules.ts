@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { Api } from '../api/api';
 import type { Worksite } from '../api/models';
+import { SiteCrusherCard } from './site-crusher';
 import { SiteDewateringCard } from './site-dewatering';
 import { hasDustRules, SiteDustCard } from './site-dust';
 import { SiteSoilCard } from './site-soil';
@@ -21,7 +22,7 @@ import { SiteSoilCard } from './site-soil';
  */
 @Component({
   selector: 'flie-site-regional-rules',
-  imports: [SiteDustCard, SiteDewateringCard, SiteSoilCard],
+  imports: [SiteDustCard, SiteDewateringCard, SiteSoilCard, SiteCrusherCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (shown().includes('dust')) {
@@ -32,6 +33,9 @@ import { SiteSoilCard } from './site-soil';
     }
     @if (shown().includes('flemish-soil')) {
       <flie-site-soil region="flanders" />
+    }
+    @if (shown().includes('flemish-crusher')) {
+      <flie-site-crusher />
     }
     @if (shown().includes('walloon-soil')) {
       <flie-site-soil region="wallonia" />

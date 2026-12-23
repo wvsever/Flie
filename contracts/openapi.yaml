@@ -7382,7 +7382,15 @@ paths:
                       items:
                         {
                           type: string,
-                          enum: [dust, dewatering, walloon-soil, brussels-soil, flemish-soil],
+                          enum:
+                            [
+                              dust,
+                              dewatering,
+                              walloon-soil,
+                              brussels-soil,
+                              flemish-soil,
+                              flemish-crusher,
+                            ],
                         },
                     }
         '401': { $ref: '#/components/responses/Problem' }
@@ -8365,7 +8373,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -8424,6 +8432,7 @@ paths:
                 regionalWalloonSoil: { type: boolean }
                 regionalBrusselsSoil: { type: boolean }
                 regionalFlemishSoil: { type: boolean }
+                regionalFlemishCrusher: { type: boolean }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -12278,6 +12287,7 @@ components:
           regionalWalloonSoil,
           regionalBrusselsSoil,
           regionalFlemishSoil,
+          regionalFlemishCrusher,
           changes,
           version,
         ]
@@ -12395,6 +12405,9 @@ components:
         regionalFlemishSoil:
           type: boolean
           description: Whether sites in Flanders show the rules for excavated soil (BC39); off by default.
+        regionalFlemishCrusher:
+          type: boolean
+          description: Whether sites in Flanders show the rules for a rubble crusher on site (BC39); off by default.
         changes:
           type: object
           required:

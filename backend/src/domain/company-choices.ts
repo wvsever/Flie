@@ -124,6 +124,7 @@ export interface CompanyChoiceValues {
   readonly regionalWalloonSoil: boolean;
   readonly regionalBrusselsSoil: boolean;
   readonly regionalFlemishSoil: boolean;
+  readonly regionalFlemishCrusher: boolean;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -251,6 +252,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   regionalWalloonSoil: false,
   regionalBrusselsSoil: false,
   regionalFlemishSoil: false,
+  regionalFlemishCrusher: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -371,6 +373,8 @@ export function readChoiceValues(
   if (typeof brusselsSoil !== 'boolean') return { ok: false, field: 'regionalBrusselsSoil' };
   const flemishSoil = body['regionalFlemishSoil'] ?? current.regionalFlemishSoil;
   if (typeof flemishSoil !== 'boolean') return { ok: false, field: 'regionalFlemishSoil' };
+  const flemishCrusher = body['regionalFlemishCrusher'] ?? current.regionalFlemishCrusher;
+  if (typeof flemishCrusher !== 'boolean') return { ok: false, field: 'regionalFlemishCrusher' };
   return {
     ok: true,
     values: {
@@ -398,6 +402,7 @@ export function readChoiceValues(
       regionalWalloonSoil: walloonSoil,
       regionalBrusselsSoil: brusselsSoil,
       regionalFlemishSoil: flemishSoil,
+      regionalFlemishCrusher: flemishCrusher,
     },
   };
 }
@@ -500,7 +505,7 @@ export function issuedInvoiceArchiveUntilSql(
 
 /** The regional site rules Flie holds; each is shown only where its region and its choice allow. */
 export type RegionalRule =
-  'dust' | 'dewatering' | 'walloon-soil' | 'brussels-soil' | 'flemish-soil';
+  'dust' | 'dewatering' | 'walloon-soil' | 'brussels-soil' | 'flemish-soil' | 'flemish-crusher';
 
 export const REGIONAL_RULE_FIELDS = [
   'regionalDust',
@@ -508,6 +513,7 @@ export const REGIONAL_RULE_FIELDS = [
   'regionalWalloonSoil',
   'regionalBrusselsSoil',
   'regionalFlemishSoil',
+  'regionalFlemishCrusher',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 
 const REGIONAL_RULES: Readonly<
@@ -518,6 +524,7 @@ const REGIONAL_RULES: Readonly<
   regionalWalloonSoil: { rule: 'walloon-soil', region: 'wallonia' },
   regionalBrusselsSoil: { rule: 'brussels-soil', region: 'brussels' },
   regionalFlemishSoil: { rule: 'flemish-soil', region: 'flanders' },
+  regionalFlemishCrusher: { rule: 'flemish-crusher', region: 'flanders' },
 };
 
 /** The rules a site's page shows; none while the site's region is not recorded. */

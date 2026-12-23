@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 6, date: '2026-12-23' } as const;
+export const INVENTORY_VERSION = { number: 7, date: '2026-12-23' } as const;
 
 export interface Text {
   readonly en: string;
@@ -2384,6 +2384,45 @@ export const INVENTORY: readonly Obligation[] = [
     registers: ['REG-21d350fa-36ce-433c-9ee8-9e67afa27362'],
     tickets: ['BC39'],
     adrs: ['0075'],
+  },
+  {
+    id: 'OBL-3a43d7f2-0828-45fc-9ab7-799acb055ab2',
+    title: text(
+      'Notify a rubble crusher on site and keep to its conditions (Flanders)',
+      'Een puinbreker op de werf melden en de voorwaarden naleven (Vlaanderen)',
+      'Notifier un concasseur sur chantier et respecter ses conditions (Flandre)',
+    ),
+    instruments: ['VLAREM II, annex 1, rubric 2.2.2, h), and arts. 5.2.2.4bis.1 to 5.2.2.4bis.10'],
+    from: '2012-03-31',
+    until: null,
+    region: 'flanders',
+    actors: [],
+    trigger: text(
+      'Crushing one site’s own rubble there, with at least half of it reused on the spot.',
+      'Het eigen puin van één werf daar breken, waarvan minstens de helft ter plaatse wordt gebruikt.',
+      'Concasser sur place les débris d’un seul chantier, dont au moins la moitié y est réutilisée.',
+    ),
+    deadline: text(
+      'The crusher’s details before crushing starts; the ground cleaned within thirty days after the end.',
+      'De gegevens van de breker voor het breken start; het terrein schoon binnen dertig dagen na het einde.',
+      'Les données du concasseur avant le concassage ; le terrain nettoyé dans les trente jours suivant la fin.',
+    ),
+    evidence: text(
+      'The waste register, with the amounts stored and the days and hours of crushing.',
+      'Het afvalstoffenregister, met de opgeslagen hoeveelheden en de dagen en uren van het breken.',
+      'Le registre des déchets, avec les quantités stockées et les jours et heures de concassage.',
+    ),
+    service: null,
+    coverage: 'advice',
+    note: text(
+      'Once the company switches it on, Flie shows the conditions on a site recorded in Flanders. It counts no days and records nothing. The rules of Brussels and Wallonia have not been read.',
+      'Zodra het bedrijf het aanzet, toont Flie de voorwaarden op een werf die in Vlaanderen is vastgelegd. Het telt geen dagen en legt niets vast. De regels van Brussel en Wallonië zijn niet gelezen.',
+      'Une fois activé par l’entreprise, Flie montre les conditions sur un chantier enregistré en Flandre. Il ne compte aucun jour et n’enregistre rien. Les règles de Bruxelles et de Wallonie n’ont pas été lues.',
+    ),
+    rules: [],
+    registers: ['REG-21d350fa-36ce-433c-9ee8-9e67afa27362'],
+    tickets: ['BC39'],
+    adrs: ['0093'],
   },
   // Privacy
   {

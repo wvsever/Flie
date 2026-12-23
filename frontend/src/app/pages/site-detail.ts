@@ -314,6 +314,9 @@ export class SiteDetail implements OnInit {
       ...(this.regionalRules().some((rule) => rule.endsWith('-soil'))
         ? [{ id: 'site-soil-heading', label: 'siteSoil.jump' as const }]
         : []),
+      ...(this.regionalRules().includes('flemish-crusher')
+        ? [{ id: 'site-crusher-heading', label: 'siteCrusher.jump' as const }]
+        : []),
       { id: 'site-dossier-heading', label: 'siteDossier.title' },
       { id: 'site-wo-heading', label: 'workOrders.title' },
       { id: `snags-heading-${site.id}`, label: 'snags.title' },

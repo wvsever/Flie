@@ -32,6 +32,7 @@ describe('regional rules on a site', () => {
       regionalWalloonSoil = false,
       regionalBrusselsSoil = false,
       regionalFlemishSoil = false,
+      regionalFlemishCrusher = false,
     ) => {
       const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
       const saved = await call('/api/v1/company-choices', {
@@ -44,6 +45,7 @@ describe('regional rules on a site', () => {
           regionalWalloonSoil,
           regionalBrusselsSoil,
           regionalFlemishSoil,
+          regionalFlemishCrusher,
         },
       });
       expect(saved.status).toBe(200);
@@ -65,6 +67,8 @@ describe('regional rules on a site', () => {
     await set('region', 'flanders');
     await choose(true, false, true, true, true);
     expect(await rules()).toEqual(['dust', 'flemish-soil']);
+    await choose(false, false, true, true, false, true);
+    expect(await rules()).toEqual(['flemish-crusher']);
     await set('state', 'archived');
     expect(await rules()).toEqual([]);
   });

@@ -3657,6 +3657,47 @@ export const pagesNl: PageMessages = {
     'De vergunning kan andere voorwaarden opleggen, en voor een bemaling die vóór 1 juli 2025 is vergund of gemeld, gelden soms andere data.',
   'siteWater.source':
     'VLAREM II, bijlage 1, rubriek 53 (versie vanaf 3 november 2026) en art. 5.53.6.1.1 tot 5.53.6.1.6 (vanaf 8 april 2025), zoals gelezen op 23 december 2026. Niet gevalideerd door een specialist. Flie deelt niets in, legt niets vast en dient niets in.',
+  'siteCrusher.jump': 'Puinbreker',
+  'siteCrusher.title': 'Puinbreker op de werf (Vlaanderen)',
+  'siteCrusher.scope':
+    'Het eigen puin van de werf opslaan en breken vraagt enkel een melding (klasse 3) als dit allemaal klopt:',
+  'siteCrusher.own':
+    'het afval komt van één specifieke bouw- en sloopwerf of één specifiek wegenwerk',
+  'siteCrusher.half':
+    'minstens de helft van het materiaal wordt na behandeling daar nuttig gebruikt',
+  'siteCrusher.near':
+    'ze staat op het perceel of een aangrenzend perceel, of op maximaal 1.000 m van het wegenwerk',
+  'siteCrusher.year': 'ze is niet langer dan één jaar in gebruik',
+  'siteCrusher.other':
+    'Klopt één ervan niet, dan geldt een andere klasse. Vraag het na voor de breker komt.',
+  'siteCrusher.then': 'Onder die melding geldt:',
+  'siteCrusher.hours':
+    'Geen aanvoer, verwerking of afvoer op weekdagen tussen 19 uur en 7 uur, en niet op zaterdagen, zondagen en feestdagen.',
+  'siteCrusher.days':
+    'Verwerk op maximaal zestig werkdagen binnen één jaar. Bewaar puin en granulaten maximaal één jaar na de melding. Geen van beide termijnen kan worden verlengd.',
+  'siteCrusher.material':
+    'Enkel steenachtig puin en asfalt zonder teer. Niets met teer, asbest of ander gevaarlijk afval, en geen ander afval.',
+  'siteCrusher.fence':
+    'Een afsluiting houdt voertuigen de hele periode buiten, en de toegangsweg kan worden afgesloten.',
+  'siteCrusher.person':
+    'Tijdens aanvoer, afvoer en breken is altijd iemand aanwezig met voldoende vakbekwaamheid en kennis van de voorwaarden. De toezichthoudende overheid krijgt die naam schriftelijk.',
+  'siteCrusher.dust':
+    'Voorkom stof: besproei waar nodig de hopen en het stofgevoelige terrein, bij opslag en bij het breken. Dek ladingen af of maak ze vochtig.',
+  'siteCrusher.more': 'Voor de start, uitrusting en het einde',
+  'siteCrusher.before':
+    'Voor het breken start, bezorgt de exploitant aan de overheid waar de melding is ingediend en aan de toezichthoudende overheid de startdatum en duur, de afstand tot de werken en tot de dichtste woning en stiltebehoevende instelling, en de identificatie, het certificaat en de bronsterkte van de breker.',
+  'siteCrusher.board':
+    'Een bord dat vanaf de openbare weg leesbaar is, vermeldt de exploitant met adres en telefoonnummer, de aard van de inrichting, de openingsuren, de begin- en einddatum, de toezichthoudende overheid en het nummer van de brandweer, en dat de toegang verboden is voor onbevoegden.',
+  'siteCrusher.register':
+    'Het afvalstoffenregister bevat ook de geraamde hoeveelheid opgeslagen puin en granulaten, en de dagen en uren waarop wordt gebroken.',
+  'siteCrusher.equipment':
+    'Een vlakke verharde bodem, veilig stapelen, een geijkte weeginstallatie met automatische registratie, machines die geen trillingen naar de omgeving geven, en een breker met een webgebaseerd gps-systeem dat aanstaat zodra hij werkt.',
+  'siteCrusher.noise':
+    'Er gelden geluidsnormen. Overdag mag het breken tot 20 dB(A) boven de richtwaarde gaan, maar niet bij stiltebehoevende instellingen.',
+  'siteCrusher.end':
+    'Voer regelmatig af wat daar niet wordt gebruikt. Maak het terrein volledig schoon binnen dertig dagen na het einde, en binnen datzelfde jaar.',
+  'siteCrusher.source':
+    'VLAREM II, bijlage 1, rubriek 2.2.2, h), en art. 5.2.2.4bis.1 tot 5.2.2.4bis.10, zoals gelezen op 23 december 2026. Het eenheidsreglement voor gerecycleerde granulaten en plaatselijke geluidsregels zijn niet gelezen. Niet gevalideerd door een specialist. Flie telt geen dagen, en meldt en registreert niets.',
   'siteSoil.jump': 'Uitgegraven grond',
   'siteSoil.others':
     'Er zijn nog andere uitzonderingen, bijvoorbeeld voor wegen, spoorwegen en grond uit een sanering.',
@@ -4910,6 +4951,7 @@ export const pagesNl: PageMessages = {
   'choices.regional.walloonSoil': 'Wallonië: uitgegraven grond',
   'choices.regional.brusselsSoil': 'Brussel: uitgegraven grond',
   'choices.regional.flemishSoil': 'Vlaanderen: uitgegraven bodem',
+  'choices.regional.flemishCrusher': 'Vlaanderen: puinbreker op de werf',
   'choices.regional.note':
     'Beheerders en de werfleiders van de werf zien ze op een actieve werf waarvan het gewest is vastgelegd. Het is advies: er wordt niets vastgelegd of geblokkeerd.',
   'choices.diary.title': 'Werfdagboek: koude en warme dagen',

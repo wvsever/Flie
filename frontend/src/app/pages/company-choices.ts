@@ -135,6 +135,7 @@ export interface CompanyChoices {
   readonly regionalWalloonSoil?: boolean;
   readonly regionalBrusselsSoil?: boolean;
   readonly regionalFlemishSoil?: boolean;
+  readonly regionalFlemishCrusher?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -611,6 +612,15 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
                 />
                 <span>{{ i18n.t('choices.regional.flemishSoil') }}</span>
               </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalFlemishCrusher"
+                  [checked]="draftFlemishCrusher()"
+                  (change)="draftFlemishCrusher.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.flemishCrusher') }}</span>
+              </label>
             </fieldset>
             <p class="muted small">{{ i18n.t('choices.regional.note') }}</p>
             <p class="muted small" data-changed>{{ changed('regionalRules') }}</p>
@@ -933,6 +943,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftWalloonSoil = signal(false);
   protected readonly draftBrusselsSoil = signal(false);
   protected readonly draftFlemishSoil = signal(false);
+  protected readonly draftFlemishCrusher = signal(false);
   protected readonly draftNoticeCount = signal<EconomicNoticeCount | null>(null);
   protected readonly draftNoticeAdvice = signal<ChoiceAdvice | null>(null);
   protected readonly draftPlansNote = signal(true);
@@ -1069,6 +1080,7 @@ export class CompanyChoicesPage implements OnInit {
     this.draftWalloonSoil.set(choices.regionalWalloonSoil === true);
     this.draftBrusselsSoil.set(choices.regionalBrusselsSoil === true);
     this.draftFlemishSoil.set(choices.regionalFlemishSoil === true);
+    this.draftFlemishCrusher.set(choices.regionalFlemishCrusher === true);
     this.draftNoticeCount.set(choices.economicNoticeCount ?? null);
     this.draftNoticeAdvice.set(choices.economicNoticeAdvice ?? null);
     this.draftPlansNote.set(choices.groundPlansNote ?? true);
@@ -1122,6 +1134,7 @@ export class CompanyChoicesPage implements OnInit {
           regionalWalloonSoil: this.draftWalloonSoil(),
           regionalBrusselsSoil: this.draftBrusselsSoil(),
           regionalFlemishSoil: this.draftFlemishSoil(),
+          regionalFlemishCrusher: this.draftFlemishCrusher(),
           version: current.version,
         }),
       );

@@ -397,6 +397,8 @@ Built on 6 December 2026 ([ADR 0036](adr/0036-site-permits.md)): the "notice pos
 
 **Progress:** 23 December 2026, the Flemish dust rules. Read in `flemish-vlarem-ii-1995-codex-2026-12-13`: VLAREM II, chapter 6.12 (arts. 6.12.1 to 6.12.8) and annex 6.12, inserted by the Flemish government decree of 18 March 2016, art. 168, in force since 5 September 2016. Contractors must meet arts. 6.12.2 to 6.12.7 since 1 January 2017 (art. 6.12.8). The copy shows no first day for art. 6.12.5. The owner accepted showing them as advice on Flemish sites ([ADR 0075](adr/0075-flemish-dust-rules.md)). An AI reading of the saved copy, not legal advice and not validated by a specialist.
 
+**Progress:** 23 December 2026: VLAREM II arts. 5.2.2.4bis.1 to 5.2.2.4bis.10 and rubric 2.2.2, h), on crushing a site's own rubble there, were read by an AI and are shown as advice on a Flemish site when the company switches it on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-23-december-2026-a-rubble-crusher-on-a-flemish-site)). No engine rule, nothing recorded, not validated by a specialist.
+
 ## REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd
 
 **Privacy and retention**

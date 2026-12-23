@@ -81,6 +81,24 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
     expect(root().querySelector('input, button, form, select')).toBeNull();
   });
 
+  it('shows the Flemish crusher rules: when a notification is enough, and the working hours', async () => {
+    render('flanders');
+    http.expectOne(URL).flush({ rules: ['flemish-crusher'] });
+    await settle(fixture);
+    expect(headings()).toEqual(['Rubble crusher on site (Flanders)']);
+    for (const part of [
+      'at least half of the material',
+      'at most 1,000 m from the road works',
+      'between 19:00 and 7:00',
+      'sixty working days',
+      '(art. 5.2.2.4bis.6)',
+      'within thirty days',
+      'Not validated by a specialist',
+    ])
+      expect(root().textContent).toContain(part);
+    expect(root().querySelector('input, button, form, select')).toBeNull();
+  });
+
   it('shows no rule of another region when the answer cannot be read', async () => {
     render('wallonia');
     http.expectOne(URL).error(new ProgressEvent('offline'));

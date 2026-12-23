@@ -3600,6 +3600,45 @@ export const pagesEn = {
     'The permit can set other conditions, and some dates differ for a dewatering permitted or notified before 1 July 2025.',
   'siteWater.source':
     'VLAREM II, annex 1, rubric 53 (version from 3 November 2026) and arts. 5.53.6.1.1 to 5.53.6.1.6 (from 8 April 2025), as read on 23 December 2026. Not validated by a specialist. Flie classifies, records and files nothing.',
+  'siteCrusher.jump': 'Rubble crusher',
+  'siteCrusher.title': 'Rubble crusher on site (Flanders)',
+  'siteCrusher.scope':
+    'Storing and crushing the site’s own rubble needs a notification only (class 3) if all of this is true:',
+  'siteCrusher.own': 'the waste comes from one specific building or demolition site or road works',
+  'siteCrusher.half': 'at least half of the material is used again there after treatment',
+  'siteCrusher.near':
+    'it stands on the plot or an adjacent one, or at most 1,000 m from the road works',
+  'siteCrusher.year': 'it runs for at most one year',
+  'siteCrusher.other':
+    'If one of these is not true, another class applies. Ask before the crusher arrives.',
+  'siteCrusher.then': 'Under that notification:',
+  'siteCrusher.hours':
+    'No supply, processing or removal between 19:00 and 7:00 on weekdays, or on Saturdays, Sundays and public holidays.',
+  'siteCrusher.days':
+    'Process on at most sixty working days within one year. Store rubble and granulates for at most one year after the notification. Neither period can be extended.',
+  'siteCrusher.material':
+    'Only stony rubble and asphalt without tar. Nothing with tar, asbestos or other hazardous waste, and no other waste.',
+  'siteCrusher.fence':
+    'A fence keeps vehicles out for the whole period, and the access road can be closed.',
+  'siteCrusher.person':
+    'Someone with enough skill and knowledge of the conditions is always present during supply, removal and crushing. The supervising authority gets that person’s name in writing.',
+  'siteCrusher.dust':
+    'Prevent dust: where needed, spray the piles and dusty ground, during storage and crushing. Cover or wet loads.',
+  'siteCrusher.more': 'Before the start, equipment and the end',
+  'siteCrusher.before':
+    'Before crushing starts, the operator gives the authority that got the notification and the supervising authority the start date and duration, the distances to the works and the nearest home or noise-sensitive institution, and the crusher’s identification, certificate and sound power.',
+  'siteCrusher.board':
+    'A board readable from the public road names the operator with address and phone number, the kind of installation, the opening hours, the start and end dates, the supervising authority and the fire service’s number, and says that access is forbidden to unauthorised people.',
+  'siteCrusher.register':
+    'The waste register also shows the estimated amounts of rubble and granulates stored, and the days and hours of crushing.',
+  'siteCrusher.equipment':
+    'Flat, paved ground, safe stacking, a calibrated weighing installation that records automatically, machines placed to avoid vibration, and a crusher with a GPS-linked web system that is on whenever it runs.',
+  'siteCrusher.noise':
+    'Noise limits apply. By day, crushing may go up to 20 dB(A) above the guide value, but not near institutions that need quiet.',
+  'siteCrusher.end':
+    'Regularly remove what is not reused there. Clean the ground completely within thirty days after the work ends, and within that same year.',
+  'siteCrusher.source':
+    'VLAREM II, annex 1, rubric 2.2.2, h), and arts. 5.2.2.4bis.1 to 5.2.2.4bis.10, as read on 23 December 2026. The unit regulation for recycled granulates and local noise rules were not read. Not validated by a specialist. Flie counts no days, and notifies and records nothing.',
   'siteSoil.jump': 'Excavated soil',
   'siteSoil.others':
     'Other exceptions exist, for example for roads, railways and soil from a clean-up.',
@@ -4821,6 +4860,7 @@ export const pagesEn = {
   'choices.regional.walloonSoil': 'Wallonia: excavated soil',
   'choices.regional.brusselsSoil': 'Brussels: excavated soil',
   'choices.regional.flemishSoil': 'Flanders: excavated soil',
+  'choices.regional.flemishCrusher': 'Flanders: rubble crusher on site',
   'choices.regional.note':
     'Administrators and the site’s supervisors see them on an active site with that region recorded. They are advice: nothing is recorded or blocked.',
   'choices.diary.title': 'Site diary: cold and hot days',
