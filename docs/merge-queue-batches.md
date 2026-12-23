@@ -17,6 +17,9 @@ The queue may combine up to four existing ready, owner-authored source PRs (conf
   `docs/texts-to-download.md` against the exact current main blob. Competing edits or insertion boundaries
   are refused. No deletions of files, renames, executable files, symlinks, generated JSON, test source,
   workflow, dependency or Factory executor code.
+- History reconciliations (`hr-*.json`) are authored legal records. Two source PRs are refused when one reconciles
+  a proposition that another writes, reviews, assesses, attests or reconciles: the reconciliation pins every current
+  review of its target, so the other record would make it stale.
 - A source path must be unchanged in main since its merge base. Factory publications must include current main
   before final admission. The preparation phase below may synchronize several stale Factory publications together.
 
