@@ -25,7 +25,7 @@ test('a supervisor opens the site diary from the site page and writes the day’
 
   // What Flie did not record is said, never left blank.
   const work = sam.getByRole('region', { name: 'Work' });
-  await expect(work).toContainText('Quantities and deliveries: not recorded in Flie.');
+  await expect(work).toContainText('No deliveries recorded.');
   await expect(sam.getByRole('region', { name: 'Crew and hours' })).toBeVisible();
   await expectNoAxeViolations(sam);
 

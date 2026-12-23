@@ -604,7 +604,7 @@ An administrator loads the year's public holidays, the sector's collective rest 
 
 **Purchase requests and delivery notes**
 
-**Status** — Planned.
+**Status** — Partly done. Requests, orders, deliveries and differences per project are built ([ADR 0086](adr/0086-purchases-and-deliveries.md)); matching the supplier's invoice is not.
 
 A foreman requests materials for a site or work order from the phone. The office turns the request into an order to a supplier. On delivery the worker confirms quantities and photographs the delivery note. Flie matches request, order, delivery and, once received over Peppol, the supplier's invoice, and shows differences per project.
 

@@ -29,6 +29,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   CREW_MESSAGES,
+  PURCHASES,
   DIARY_NOTES,
   GROUND_WORKS,
   SNAG_LINK_LABEL,
@@ -1982,6 +1983,93 @@ async function expenseReceipts(): Promise<number> {
   return receipts;
 }
 
+/**
+ * Purchases (BC13, ADR 0086): ten boards asked and ordered at Mechelen of which eight arrived,
+ * a request there still to order, and pipes expected at Bruges for a worker to record. Without
+ * photos of delivery notes, since the public demo has no storage.
+ */
+async function purchases(): Promise<number> {
+  const words = PURCHASES[language];
+  let delivered = addDays(today, -1);
+  while (!isWorkday(delivered)) delivered = addDays(delivered, -1);
+  interface Line {
+    readonly item: string;
+    readonly quantityThousandths: number;
+    readonly unit: string;
+  }
+  const line = (item: string, quantity: number, unit: string): Line => ({
+    item,
+    quantityThousandths: quantity * 1000,
+    unit,
+  });
+  const ask = async (site: SiteKey, neededOn: string, lines: Line[]): Promise<string> => {
+    const id = randomUUID();
+    await api('sup1', 'POST', '/purchase-requests', {
+      id,
+      worksiteId: siteIds[site],
+      workOrderId: null,
+      neededOn,
+      note: words.needed,
+      lines,
+    });
+    return id;
+  };
+  const order = async (
+    requestId: string,
+    supplierName: string,
+    reference: string,
+    expectedOn: string,
+    lines: (Line & { readonly unitPriceCents: number })[],
+  ): Promise<string> => {
+    const id = randomUUID();
+    await api('admin', 'POST', '/purchase-orders', {
+      id,
+      requestId,
+      requestVersion: 1,
+      completesRequest: true,
+      supplierName,
+      supplierNumber: null,
+      reference,
+      orderedOn: addDays(delivered, -3),
+      expectedOn,
+      lines: lines.map((each, index) => ({ ...each, requestLine: index + 1 })),
+    });
+    return id;
+  };
+  const boards = line(words.boards, 10, 'piece');
+  const screws = line(words.screws, 2, 'piece');
+  const boardOrder = await order(
+    await ask('mechelen', today, [boards, screws]),
+    words.boardSupplier,
+    'BST-0117',
+    delivered,
+    [
+      { ...boards, unitPriceCents: 1_145 },
+      { ...screws, unitPriceCents: 890 },
+    ],
+  );
+  await api('sup1', 'POST', `/purchase-orders/${boardOrder}/deliveries`, {
+    id: randomUUID(),
+    deliveredOn: delivered,
+    noteNumber: 'LB-20418',
+    note: words.damaged,
+    lines: [
+      { orderLine: 1, quantityThousandths: 8_000 },
+      { orderLine: 2, quantityThousandths: 2_000 },
+    ],
+  });
+  const pipe = line(words.pipe, 12, 'metre');
+  await order(
+    await ask('bruges', addDays(today, 2), [pipe]),
+    words.pipeSupplier,
+    'BST-0118',
+    addDays(today, 1),
+    [{ ...pipe, unitPriceCents: 735 }],
+  );
+  await ask('mechelen', addDays(today, 7), [line(words.insulation, 24, 'square-metre')]);
+  return 3;
+}
+
 /** The first workday on or after a date. */
 function workdayFrom(date: string): string {
   let day = date;
@@ -2378,14 +2466,15 @@ async function companyChoices(): Promise<{
     // A worker's receipt form stays short: the office fills in supplier and invoice number.
     workerInvoiceFields: false,
     // The demo company lets its workers do everything the demo guide walks through on the
-    // phone: receipts, time off, snags, trips, material and the customer's signature. A new
-    // installation has all six off (decision of 6 December 2026).
+    // phone: receipts, time off, snags, trips, material, the customer's signature and deliveries.
+    // A new installation has all of them off (decision of 6 December 2026).
     workerExpenseReceipts: true,
     workerTimeOff: true,
     workerSnags: true,
     workerTrips: true,
     workerMaterials: true,
     workerSignature: true,
+    workerDeliveries: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     version: 0,
@@ -3761,6 +3850,11 @@ const DATE_COLUMNS = new Set([
   'trip_date',
   // Expense receipts (BC14): the day of the expense.
   'spent_on',
+  // Purchases (BC13): when material is needed, ordered, expected and delivered.
+  'needed_on',
+  'ordered_on',
+  'expected_on',
+  'delivered_on',
   'paid_on',
   'first_date',
   'last_date',
@@ -3887,6 +3981,11 @@ async function writeSnapshot(file: string): Promise<string> {
     if (table === 'expense_receipts' && records.some((r) => r['object_key'] !== null)) {
       throw new Error(
         'A demo snapshot must not contain receipt photos: the public demo has no storage.',
+      );
+    }
+    if (table === 'purchase_deliveries' && records.some((r) => r['object_key'] !== null)) {
+      throw new Error(
+        'A demo snapshot must not contain photos of delivery notes: the public demo has no storage.',
       );
     }
     if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {
@@ -4019,6 +4118,7 @@ async function main(): Promise<void> {
     const zones = await lowEmissionZone();
     const papers = await vehiclePapers();
     const receipts = await expenseReceipts();
+    const purchased = await purchases();
     const requests = await timeOffRequests();
     const mappings = await payrollMappings();
     const declared = await declarations();
@@ -4086,6 +4186,10 @@ async function main(): Promise<void> {
         }[];
       }>('admin', 'GET', `/expense-receipts?from=${addDays(today, -30)}&to=${today}`)
     ).receipts;
+    const purchaseList = await api<{
+      requests: { state: string }[];
+      orders: { deliveries: { lines: { quantityThousandths: number }[] }[] }[];
+    }>('admin', 'GET', `/purchases?from=${addDays(today, -30)}&to=${today}`);
     const houseVisits = (
       await api<{
         visits: {
@@ -4473,6 +4577,13 @@ async function main(): Promise<void> {
           receiptStates.some((r) => r.state === 'rejected' && r.decisionReason !== null) &&
           receiptStates.some((r) => r.state === 'submitted') &&
           receiptStates.some((r) => r.state === 'submitted' && r.rejections.length === 1),
+      ],
+      [
+        'purchases: ten boards ordered and eight delivered, pipes expected, and a request to order',
+        purchased === 3 &&
+          purchaseList.requests.filter((r) => r.state === 'open').length === 1 &&
+          purchaseList.orders.length === 2 &&
+          purchaseList.orders.some((o) => o.deliveries[0]?.lines[0]?.quantityThousandths === 8_000),
       ],
       [
         'customer visits: done, planned, and moved with a note and an open flag',

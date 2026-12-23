@@ -45,26 +45,16 @@ export const routes: Routes = [
         canActivateChild: [supervisorOrAdmin],
         loadChildren: () => import('./pages/supervisor.routes').then((m) => m.SUPERVISOR_ROUTES),
       },
+      // Pages any member opens from Today, loaded together on first use.
       {
-        path: 'trips',
-        loadComponent: () => import('./pages/trips').then((m) => m.Trips),
+        path: '',
+        loadChildren: () => import('./pages/member.routes').then((m) => m.MEMBER_ROUTES),
       },
       // Administrator pages, loaded together on first use so the first download stays small.
       {
         path: '',
         canActivateChild: [adminOnly],
         loadChildren: () => import('./pages/admin.routes').then((m) => m.ADMIN_ROUTES),
-      },
-      // Ground works and utility plans of one work order (BC27, ADR 0066): from the worker's
-      // ground-works order on Today and from the site page's work orders.
-      {
-        path: 'work-orders/:id/ground-works',
-        loadComponent: () => import('./pages/ground-works'),
-      },
-      // Expense receipts by photo (BC14, ADR 0037): from Today's card and the overview.
-      {
-        path: 'expense-receipts',
-        loadComponent: () => import('./pages/expense-receipts'),
       },
       { path: '**', loadComponent: () => import('./pages/not-found').then((m) => m.NotFound) },
     ],
