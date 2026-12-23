@@ -1,0 +1,50 @@
+{
+ "errors": [
+  {
+   "code": "RESULT_EVIDENCE_BINDING_INVALID",
+   "message": "asserted result bindings are not current"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-23T11:08:31Z",
+  "executorCommit": "ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+  "requestCommit": "4d3714cbe5f97497894ea9c8f8151c57d2c8585d",
+  "resourceUsage": {
+   "processCpuNanoseconds": 608784143,
+   "processPeakRssBytes": 456806400,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 608783823,
+   "waitedChildCpuNanoseconds": 96381000,
+   "waitedChildPeakRssBytes": 456806400
+  },
+  "runAttempt": "1",
+  "runId": "51316447051",
+  "startedAt": "2026-12-23T11:08:31Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "submit.result",
+ "requestId": "fr-864d9ad4-9eb9-4738-8ffd-cdcc16ecae05",
+ "requestSha256": "6236d548ca9a6267fe5357ba46748bf0cf2d3cebd0d0ad6390756b2b887c1523",
+ "result": {
+  "blockers": [
+   {
+    "actualDigest": "faadd40d3606390895a5b8486f92368a07bbb505475f0a8a69e38734502a0499",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-706711d3-e828-4e53-9730-a88642876483",
+    "expectedDigest": "d5cb6285cc0717fbcad35f6cebfdbcba8ce14ac004e5164fea1cf093f4c22c70",
+    "propositionId": "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a"
+   },
+   {
+    "actualDigest": "3d35efa3772ae134a27736399c18fa041a451a16c013ab83dda470e8948610b6",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+    "expectedDigest": "acc397d6a34efe554d88eda84192c27c4c8632ee3c8189b1dd88c46254080073",
+    "propositionId": "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-rev-a",
+ "status": "STALE"
+}
