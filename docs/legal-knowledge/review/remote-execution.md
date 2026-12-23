@@ -85,7 +85,7 @@ Remote sessions may read the view first for bulk discovery, validation or report
 | `checks.precheck` | none | The EVIDENCE and GRAPH check entries reviewers copy into results |
 | `checks.duplicates` / `checks.impact` / `checks.stale` | `threshold` / IDs, `sourceIds`, `drift` / `priorities` | Advisory duplicates / records to review again / stale reviews and changed sources |
 | `publish.prepare` | **`submissionRequestIds`**, `record`, `report`, `title` | Branch, commit, check outputs, compare URL and pull-request title and body |
-| `publish.sync` | **`publicationRequestId`**, `expectedHead` and `expectedBase` (optional pair) | Merge of the latest main, regenerated navigation index, checks; atomic response and fast-forward publication update |
+| `publish.sync` | **`publicationRequestId`**, `expectedHead` and `expectedBase` (optional pair) | Merge of the latest main, regenerated navigation index, checks; atomic response and fast-forward publication update. In a publication of only ordinary initial and final reviews, a result whose dependency changed on main is left out, unless it holds an objection to a current proposition (then the sync is refused as a whole), and listed in `withheld`; it stays staged, unpublished, and its propositions need a new review |
 | `metrics.report` | `asOf`, `coverage` | Summary; `metrics.json`, `metrics.md`, `coverage-report.json`, `coverage-report.md` |
 | `executor.report` | `hours` (1–168), `sampleLimit` (1–200) | Durable queue depth, response status/throughput and sampled latency; `executor-report.json` |
 | `quality.report` | **`asOf`**, `validateEvidence` (default true) | LR7-B summary; `quality-projection.json`, `quality-baseline.md` |

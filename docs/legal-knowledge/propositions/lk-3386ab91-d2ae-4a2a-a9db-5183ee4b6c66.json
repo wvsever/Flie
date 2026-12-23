@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-3386ab91-d2ae-4a2a-a9db-5183ee4b6c66",
   "kind": "obligation",
-  "title": "CPR Article 22(8): conditional spare-part availability",
+  "title": "CPR Article 22(8): where a delegated act so requires for a product family or category, the manufacturer must offer specific spare parts that are not generally available on the market",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"],
   "evidence": [
@@ -35,42 +35,78 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Fabrikanten op wie de in de eerste alinea vastgestelde verplichting van toepassing is, bieden de reserveonderdelen aan met een redelijk korte leveringsperiode, tegen een redelijke en niet-discriminerende prijs, en stellen het publiek daarvan in kennis."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+      "passageId": "p-03b40845f39c9fa6a288216c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verplichtingen van marktdeelnemers uit hoofde van dit hoofdstuk zijn alleen van toepassing op producten die onder een geharmoniseerde technische specificatie vallen of op producten die op basis van een Europese technische beoordeling een CE-markering hebben gekregen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+      "passageId": "p-a0e7fd422e46bd34110ee851",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in de hoofdstukken I tot en met III vastgestelde vereisten en verplichtingen voor marktdeelnemers zijn alleen van toepassing op een bepaalde productfamilie of een bepaalde productcategorie binnen een dergelijke familie vanaf één jaar na de datum van vaststelling van een in artikel 5, lid 8, bedoelde uitvoeringshandeling die een geharmoniseerde norm verplicht stelt of een in artikel 6, lid 1, bedoelde uitvoeringshandeling die betrekking heeft op die productfamilie of -categorie, tenzij in de uitvoeringshandeling een latere toepassingsdatum is vastgesteld."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+      "passageId": "p-a0e7fd422e46bd34110ee851",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Marktdeelnemers kunnen er niettemin voor kiezen die geharmoniseerde technische specificaties vanaf de inwerkingtreding ervan toe te passen door de procedure te volgen die tot een prestatie- en conformiteitsverklaring leidt."
     }
   ],
   "actor": {
-    "text": "Manufacturer",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Manufacturer on whom a delegated act under Article 22(8) imposes the obligation.",
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Offer specified unavailable spare parts where a delegated act imposes this requirement; provide reasonably short delivery, reasonable non-discriminatory pricing and public information.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Must offer on the market the specific spare parts, not generally available, for the products it places on the market; must offer them within a reasonably short delivery period and at a reasonable and non-discriminatory price; and must inform the public of this.",
+    "evidenceIds": ["e1", "e3"]
   },
   "conditions": [
     {
-      "text": "Only product families and categories covered by a relevant delegated act.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "A delegated act adopted by the Commission under Articles 22(8) and 89 imposes the obligation for the product family or category concerned. Article 22(8) empowers the Commission; without such an act it imposes no spare-part duty.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The spare parts are specific spare parts that are not generally available on the market. Parts that can be obtained only through limited channels are not excluded by this wording.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The product is covered by a harmonised technical specification, OR it has been CE-marked on the basis of a European technical assessment; either one is enough. The Chapter III duties of economic operators apply to no other products (Article 20(1)).",
+      "evidenceIds": ["e4"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Ten years after the last product of that type is placed on the market, unless the delegated act specifies a different period.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "For a period of ten years after the last product of the type concerned is placed on the market, unless the delegated act sets a different period.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Article 95(9): the requirements and obligations for economic operators in Chapters I to III apply to a product family, or to a product category within it, only from one year after the adoption of the implementing act under Article 5(8) (making a harmonised standard mandatory) or under Article 6(1) that covers that family or category, unless that act sets a later application date. Economic operators may choose to apply those harmonised technical specifications earlier, from their entry into force, by following the procedure that leads to a declaration of performance and conformity.",
+      "evidenceIds": ["e5", "e6"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Draft reading of archived CPR Dutch text as published; package rq-fe90abdb231098dfe13292eeb1992892. Verify authentic publication, amendments, referenced annexes and role-specific applicability.",
-    "Article 20 scope, Article 95 product-family transition and implementing acts, and Article 96 dates require separate verification. No verified product-specific effective period or executable rule. Empty arrays do not establish absence of conditions or exceptions."
+    "Read in the archived Dutch text of Regulation (EU) 2024/3110 as published in the Official Journal; package rq-fe90abdb231098dfe13292eeb1992892. Corrigenda and amending acts are not archived, so later changes are not excluded. The English wording is a translation.",
+    "UNKNOWN: whether any delegated act under Article 22(8) has been adopted, for which families or categories and for which parts. None is archived.",
+    "UNKNOWN: the start date for any particular product family or category. No implementing act under Article 5(8) or 6(1) is archived. The general application date in Article 96 (8 January 2026) does not by itself start these duties for a product family. Products still placed on the market under Regulation (EU) No 305/2011 are outside this record. Article 95(9) names only the acts under Articles 5(8) and 6(1); how it applies to a product CE-marked solely on the basis of a European technical assessment is UNKNOWN. A construction company that only buys or installs products is not automatically an economic operator; its actual role must be established.",
+    "No executable rule. Empty arrays do not establish absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b28-im2): \"unavailable\" was corrected to \"not generally available on the market\", the ten years are stated as a period, and the Article 20(1) scope and the Article 95(9) timing were added with evidence. Not yet independently reviewed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4",
-    "propositionSha256": "83dd825df6790467207b6c649a4828d4a325a69744f4727792e9ba12532e44c1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 22(8) of Regulation 2024/3110 was read with art. 22(2) and art. 89; the proposition correctly makes the spare-parts duty depend on a delegated act and states the ten-year period and terms. It binds the company only where it acts as manufacturer and such an act covers the product."
-  }
+  "review": null
 }
