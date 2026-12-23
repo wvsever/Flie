@@ -82,6 +82,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/agents',
     loadComponent: () => import('./agents').then((m) => m.Agents),
   },
+  // Where an administrator agrees to connect an assistant (ADR 0076); the Worker sends them here.
+  {
+    path: 'settings/agents/connect',
+    loadComponent: () => import('./agent-connect').then((m) => m.AgentConnect),
+  },
   // The yearly counts of royal decree no. 213, art. 7 for construction (BC22, ADR 0044), linked
   // from Hours and from the working-time arrangements.
   {

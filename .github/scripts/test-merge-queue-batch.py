@@ -164,7 +164,8 @@ class BatchTests(unittest.TestCase):
         scanned[0]["head"]["ref"] = live[1]["head"]["ref"] = "claude/other"
         self.assertEqual(batch.prepare(q, scanned, "owner", BASE, 4), "fallback")
         eligible.return_value = False
-        self.assertEqual(batch.prepare(q, scanned, "owner", BASE, 4), "fallback")
+        with patch.object(batch, "eligibility_failures", return_value=["QUEUE_BLOCKED"]):
+            self.assertEqual(batch.prepare(q, scanned, "owner", BASE, 4), "fallback")
 
     def inherited(self, **changes):
         """A publication head OLD: a merge of main BASE into the green head A."""
@@ -245,7 +246,7 @@ class BatchTests(unittest.TestCase):
         q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p, in_flight_first=lambda p: p,
                             notice=Mock(), pages=lambda path: [])
         q.api = lambda method, path: prs[int(path.split("/")[-1]) - 1]
-        incompatible = set(range(1, 9))
+        incompatible = set(range(1, 13))
         def changed(q, pr, owner, base, cache, **kw):
             if pr["number"] in incompatible:
                 raise batch.Ineligible("incompatible")
@@ -253,13 +254,13 @@ class BatchTests(unittest.TestCase):
         changes.side_effect = changed
         deferred = []
         data = batch.choose(q, prs, "owner", BASE, 8, deferred)
-        self.assertEqual([m[0] for m in data["members"]], list(range(9, 17)))
-        self.assertEqual([p["number"] for p in deferred], list(range(1, 9)))
-        incompatible.add(9)
+        self.assertEqual([m[0] for m in data["members"]], list(range(13, 21)))
+        self.assertEqual([p["number"] for p in deferred], list(range(1, 13)))
+        incompatible.add(13)
         self.assertIsNone(batch.choose(q, prs, "owner", OLD, 8))
         incompatible = {i for i in range(1, 30) if i % 4}
         changes.reset_mock()
-        self.assertEqual([m[0] for m in batch.choose(q, prs, "owner", BASE, 8)["members"]], [4, 8])
+        self.assertEqual([m[0] for m in batch.choose(q, prs, "owner", BASE, 8)["members"]], [4, 8, 12, 16])
         self.assertLessEqual(changes.call_count, batch.LOOKAHEAD)
 
     @patch.object(batch, "member_changes")
@@ -738,6 +739,28 @@ class BatchTests(unittest.TestCase):
             self.assertFalse(batch.supported_paths([path]), path)
         self.assertFalse(batch.supported_paths([".github/scripts/legal-acquisition-backlog.py", record]))
         self.assertFalse(batch.supported_paths([".github/scripts/legal-acquisition-backlog.py", "backend/src/a.ts"]))
+
+    def test_application_groups_exclude_ci_dependencies_and_deployment(self):
+        allowed = ["frontend/src/app/a.ts", "backend/test/worker/a.test.ts", "tests/e2e/a.spec.ts",
+                   "contracts/openapi.yaml", "database/migrations/0120_a.sql", "database/seed/demo-company.sql",
+                   "docs/demo-guide.md", "scripts/demo-data.ts", "STATUS.md"]
+        self.assertTrue(batch.supported_paths(allowed))
+        for path in ("package-lock.json", "backend/package.json", "backend/wrangler.jsonc", "scripts/check-docs.ts",
+                     "infrastructure/wrangler.example.jsonc", ".github/workflows/ci.yml", "scripts/e2e-server.ts",
+                     "frontend/proxy.conf.json", "database/migrations/../x.sql", "tests/e2e/a.sh"):
+            self.assertFalse(batch.supported_paths([path]), path)
+            self.assertFalse(batch.supported_paths(["frontend/src/app/a.ts", path]), path)
+        for path in ("docs/regulations.md", "docs/legal-knowledge/README.md",
+                     "docs/legal-knowledge/review/results/x.json"):
+            self.assertFalse(batch.application_merge_path(path), path)
+
+    def test_application_groups_are_small_and_ignore_runner_pressure(self):
+        def profile(number):
+            return batch.workload_profile(dict(source(number, format(number, "040x")), additions=3000, deletions=500),
+                                          [{"path": f"backend/src/m{number}/f{i}.ts"} for i in range(45)])
+        profiles = [profile(i) for i in range(1, 6)]
+        self.assertTrue(batch.workload_admits(profiles[:3], profiles[3], 50, 10000))
+        self.assertFalse(batch.workload_admits(profiles[:4], profiles[4], 100, 10000))
 
     def test_manifest_binds_order_base_and_heads(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
@@ -1291,6 +1314,7 @@ class BatchTests(unittest.TestCase):
             sync_request=lambda publication, rid, base, created: {
                 "requestId": rid, "baseCommit": base, "createdAt": created,
                 "parameters": {"publicationRequestId": publication}},
+            factory_outcome=lambda response: ("queue:waiting" if response["status"] == "OK" else "queue:blocked", ""),
             read_file=lambda path, ref: stored.get((path, ref)))
         def api(method, path, body=None):
             if method == "PUT":
@@ -1348,8 +1372,60 @@ class BatchTests(unittest.TestCase):
         q.api.assert_not_called()
         first_id = q.sync_request_id("batch:" + q.publication_id(prs[0]["head"]["ref"]), A, BASE)
         stored[(f"responses/{first_id}.json", q.FACTORY_RESPONSES)] = b'{"status":"STALE"}'
+        # One refused publication leaves the cohort. The other one waits only while a group of two remains.
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "fallback")
+        refused = []
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE, 1, refused), "busy")
+        self.assertEqual(refused, [prs[0]])
+        self.assertEqual(batch.prepare_syncs(q, prs[:1], BASE, 2), "ready")
+        self.assertEqual(batch.prepare_syncs(q, prs[:1], BASE, 1), "fallback")
+        # A completed sync that the PR does not show yet is waited for, never treated as a refusal or readiness.
+        second_id = q.sync_request_id("batch:" + q.publication_id(prs[1]["head"]["ref"]), B, BASE)
+        stored[(f"responses/{second_id}.json", q.FACTORY_RESPONSES)] = b'{"status":"OK"}'
+        self.assertEqual(batch.prepare_syncs(q, prs[1:], BASE, 1, refused := []), "busy")
+        self.assertEqual(refused, [])
         q.api.assert_not_called()
+
+    def test_navigation_conflict_is_judged_against_live_main_not_the_stale_api_base(self):
+        q = SimpleNamespace(candidates=lambda p: p, same_repo=lambda p: True, labels=lambda p: set(),
+                            queue_label_authorized=lambda p, owner: True, main_sha=lambda: OLD, REPO="o/r")
+        pr = dict(source(1, A, "legal-factory/publish/fr-a"), mergeable=False)
+        with patch.object(batch, "navigation_conflict_changes", return_value=[]) as proof:
+            self.assertEqual(batch.eligibility_failures(q, pr, "owner", B), [])
+            self.assertEqual(proof.call_args.args[2], B)
+            self.assertEqual(batch.eligibility_failures(q, pr, "owner"), [])
+            self.assertEqual(proof.call_args.args[2], OLD)
+            proof.side_effect = batch.Ineligible("main has independently changed this path")
+            self.assertEqual(batch.eligibility_failures(q, pr, "owner", B), ["SOURCE_CONFLICT"])
+
+    @patch.object(batch, "prepare_candidates")
+    def test_one_ineligible_or_refused_member_does_not_end_preparation(self, candidates):
+        prs = [source(i, format(i, "040x"), f"legal-factory/publish/fr-{i}") for i in range(1, 5)]
+        candidates.return_value = prs
+        behind = {p["head"]["sha"]: 1 for p in prs}
+        q = SimpleNamespace(main_sha=lambda: BASE, notice=Mock(), publication_id=lambda ref: ref,
+                            api=lambda method, path: prs[int(path.split("/")[-1]) - 1]
+                            if path.startswith("/pulls/") else {"behind_by": behind[path.split("...")[1][:40]]})
+        def syncs(q, stale, base, ready=0, refused=None):
+            refused.extend(p for p in stale if p["number"] == 2)
+            return outcome
+        with patch.object(batch, "eligible", side_effect=lambda q, pr, *args: pr["number"] != 1), \
+                patch.object(batch, "eligibility_failures", return_value=["SOURCE_CONFLICT"]), \
+                patch.object(batch, "inherited_ci", return_value=OLD), \
+                patch.object(batch, "remember_pending_sync_poll") as remember, \
+                patch.object(batch, "prepare_syncs", side_effect=syncs) as sync:
+            outcome = "busy"
+            self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "busy")
+            self.assertEqual([p["number"] for p in sync.call_args.args[1]], [2, 3, 4])
+            self.assertEqual([n for n, _ in q._batch_prepared_cohort[1]], [3, 4])
+            self.assertEqual([p["number"] for p in remember.call_args.args[3]], [3, 4])
+            # Both remaining members are synchronized: the refused one no longer holds the group.
+            behind.update({prs[2]["head"]["sha"]: 0, prs[3]["head"]["sha"]: 0})
+            outcome = "ready"
+            self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "ready")
+            candidates.return_value = prs[:2]
+            self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "fallback")
+            self.assertIsNone(q._batch_prepared_cohort)
 
     @patch.object(batch, "prepare_candidates")
     @patch.object(batch, "eligible", return_value=True)
@@ -1619,7 +1695,7 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(batch.workload_admits([small], dict(large, marginal=1000), 100, 10000))
         self.assertFalse(batch.workload_admits([small], large, 100, 1))
         self.assertEqual([batch.workload_budget(mode, 50) for mode in ("markdown", "legal", "legal-tooling", "full")],
-                         [480, 1100, 900, 1100])
+                         [480, 1100, 900, 2200])
 
     def test_source_mergeability_unknown_requires_exact_proof_not_metadata(self):
         q = SimpleNamespace(candidates=lambda p: p, same_repo=lambda p: True,
@@ -1693,6 +1769,23 @@ class LocalGitTests(unittest.TestCase):
         self.assertEqual(profile["operations"]["combined_tree"]["outcomes"]["failure"], 1)
         self.assertIn("command:fetch", profile["operations"])
         self.assertNotIn(self.base, str(profile))
+
+    def test_one_failed_commit_fetch_is_retried_once(self):
+        for failures, succeeds in ((1, True), (2, False)):
+            store = batch._git.GitStore(self.repo.as_uri(), max_files=2000)
+            self.addCleanup(store.close)
+            real, left = store.run, [failures]
+            def run(*args, **kwargs):
+                if args[0] == "fetch" and left[0]:
+                    left[0] -= 1
+                    raise batch._git.GitUnavailable("local Git operation failed: fetch")
+                return real(*args, **kwargs)
+            with patch.object(store, "run", side_effect=run):
+                if succeeds:
+                    store.ensure(self.base)
+                else:
+                    self.assertRaises(batch._git.GitUnavailable, store.ensure, self.base)
+            self.assertEqual(store.fetches, 2)
 
     def test_immutable_object_cache_is_bounded_and_isolated(self):
         cache = batch._git.ImmutableBytesCache(max_entries=2, max_bytes=5)
@@ -1884,6 +1977,8 @@ class LocalGitTests(unittest.TestCase):
             head = self.commit("source edits second")
             pr = {"number": 1, "head": {"sha": head, "ref": "research/source"},
                   "base": {"sha": base, "ref": "main"}, "changed_files": 2, "mergeable": False}
+            # GitHub keeps reporting the main commit of the last push as the PR's base.
+            pr["base"]["sha"] = common
             changes = batch.navigation_conflict_changes(q, pr, base, {})
             combined = batch.coalesce_changes(q, base, changes, {})
             expected = renderer.build(self.repo, {ids[0]: main_props[ids[0]], ids[1]: source_props[ids[1]]})
@@ -1900,6 +1995,55 @@ class LocalGitTests(unittest.TestCase):
             pr["changed_files"] = 3
             with self.assertRaisesRegex(batch.Ineligible, "independently changed"):
                 batch.navigation_conflict_changes(q, pr, base, {})
+
+    def test_application_members_merge_like_git_or_are_refused(self):
+        status, seed = self.repo / "STATUS.md", self.repo / "database/seed/demo.sql"
+        code = self.repo / "backend/src"
+        migrations = self.repo / "database/migrations"
+        for directory in (seed.parent, code, migrations):
+            directory.mkdir(parents=True)
+        lines = [f"line {i}\n" for i in range(30)]
+        status.write_text("".join(lines))
+        seed.write_text("seed\n")
+        (migrations / "0001_first.sql").write_text("1\n")
+        common = self.commit("common")
+        lines[0] = "main\n"
+        status.write_text("".join(lines))
+        base = self.commit("main moves on")
+
+        def member(name, line, text, migration=None):
+            self.git("checkout", "--detach", common)
+            edited = [f"line {i}\n" for i in range(30)]
+            edited[line] = text
+            status.write_text("".join(edited))
+            code.mkdir(parents=True, exist_ok=True)
+            (code / (name + ".ts")).write_text(name + "\n")
+            if migration:
+                (migrations / migration).write_text(name + "\n")
+            return self.commit(name)
+        first, second = member("a", 10, "a\n", "0002_a.sql"), member("b", 20, "b\n", "0003_b.sql")
+        same_line, same_number = member("c", 10, "c\n"), member("d", 25, "d\n", "0002_d.sql")
+        with_main, used = member("e", 0, "e\n"), member("f", 28, "f\n", "0001_f.sql")
+        q = SimpleNamespace(notice=Mock())
+        with patch.object(batch, "local_store", return_value=self.store):
+            def changes(head, application=True):
+                return batch.exact_member_inventory(q, base, head, self.store.compare(base, head), {}, False, 1,
+                                                    application=application)[0]
+            combined = batch.coalesce_changes(q, base, changes(first) + changes(second), {})
+            tree = self.store.combined_tree(self.store.tree(base), combined)
+            self.git("checkout", "--detach", base)
+            self.git("merge", "--no-edit", first)
+            self.git("merge", "--no-edit", second)
+            self.assertEqual(tree, self.git("rev-parse", "HEAD^{tree}"))
+            for group in ([first, same_line], [with_main]):
+                with self.assertRaisesRegex(batch.Ineligible, "application edits conflict"):
+                    batch.coalesce_changes(q, base, [c for head in group for c in changes(head)], {})
+            for group in ([first, same_number], [used]):
+                with self.assertRaisesRegex(batch.Ineligible, "migration number"):
+                    batch.coalesce_changes(q, base, [c for head in group for c in changes(head)], {})
+            # Without application code in the PR, a path that main changed is still refused.
+            with self.assertRaisesRegex(batch.Ineligible, "independently changed"):
+                changes(first, application=False)
 
     def test_exact_blob_read_from_filtered_store(self):
         (self.repo / "original.md").write_text("changed\n")

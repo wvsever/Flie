@@ -1,21 +1,25 @@
 /**
  * Access tokens for the Social Security REST APIs: the OAuth 2.0 client credentials grant with
  * a signed JWT client assertion (RFC 7521, RFC 7523), through `oauth4webapi`, an audited
- * library; Flie signs nothing itself (ADR 0018). The assertion's audience is the token
- * endpoint, as the REST developer guide requires. Tokens last 10 minutes and are renewed only
+ * library; Flie signs nothing itself (ADR 0018, shared with Catena by ADR 0043). The assertion's
+ * audience is the token endpoint, as the REST developer guide requires. Tokens last 10 minutes and are renewed only
  * with less than one minute left.
  */
 import * as oauth from 'oauth4webapi';
-import { CIAO_SCOPE, CIAO_TOKEN_ENDPOINT } from './ciao-contract';
 
-export type CiaoKeyAlgorithm = 'RS256' | 'ES384';
+/** OAuth always uses production, also for simulation calls (REST developer guide). */
+export const RSZ_TOKEN_ENDPOINT = 'https://services.socialsecurity.be/REST/oauth/v5/token';
 
-export interface CiaoTokenConfig {
+export type RszKeyAlgorithm = 'RS256' | 'ES384';
+
+export interface RszTokenConfig {
   /** The Chaman client id, e.g. `self_service_expeditor_X`. */
   readonly clientId: string;
   /** The certificate's private key, PKCS #8 in PEM, from a Worker secret. */
   readonly privateKeyPem: string;
-  readonly algorithm: CiaoKeyAlgorithm;
+  readonly algorithm: RszKeyAlgorithm;
+  /** The one scope the API behind the token asks for. */
+  readonly scope: string;
 }
 
 /** Renew a token once less than this is left (REST token page). */
@@ -23,7 +27,7 @@ export const TOKEN_RENEW_MS = 60_000;
 
 const AUTHORIZATION_SERVER: oauth.AuthorizationServer = {
   issuer: 'https://services.socialsecurity.be',
-  token_endpoint: CIAO_TOKEN_ENDPOINT,
+  token_endpoint: RSZ_TOKEN_ENDPOINT,
 };
 
 function pemToDer(pem: string): ArrayBuffer {
@@ -35,7 +39,7 @@ function pemToDer(pem: string): ArrayBuffer {
   return bytes.buffer;
 }
 
-export async function importCiaoKey(pem: string, algorithm: CiaoKeyAlgorithm): Promise<CryptoKey> {
+export async function importRszKey(pem: string, algorithm: RszKeyAlgorithm): Promise<CryptoKey> {
   return crypto.subtle.importKey(
     'pkcs8',
     pemToDer(pem),
@@ -47,12 +51,12 @@ export async function importCiaoKey(pem: string, algorithm: CiaoKeyAlgorithm): P
   );
 }
 
-export class CiaoTokens {
+export class RszTokens {
   private key: Promise<CryptoKey> | null = null;
   private cached: { readonly token: string; readonly expiresAt: number } | null = null;
 
   constructor(
-    private readonly config: CiaoTokenConfig,
+    private readonly config: RszTokenConfig,
     private readonly fetchImpl: typeof fetch,
     private readonly now: () => number = Date.now,
   ) {}
@@ -62,18 +66,18 @@ export class CiaoTokens {
     const now = this.now();
     if (this.cached !== null && this.cached.expiresAt - now > TOKEN_RENEW_MS)
       return this.cached.token;
-    this.key ??= importCiaoKey(this.config.privateKeyPem, this.config.algorithm);
+    this.key ??= importRszKey(this.config.privateKeyPem, this.config.algorithm);
     const client: oauth.Client = { client_id: this.config.clientId };
     const authentication = oauth.PrivateKeyJwt(await this.key, {
       [oauth.modifyAssertion]: (_header, payload) => {
-        payload['aud'] = CIAO_TOKEN_ENDPOINT;
+        payload['aud'] = RSZ_TOKEN_ENDPOINT;
       },
     });
     const response = await oauth.clientCredentialsGrantRequest(
       AUTHORIZATION_SERVER,
       client,
       authentication,
-      { scope: CIAO_SCOPE },
+      { scope: this.config.scope },
       { [oauth.customFetch]: this.fetchImpl, signal: AbortSignal.timeout(10_000) },
     );
     const result = await oauth.processClientCredentialsResponse(

@@ -5233,9 +5233,18 @@ class AssessmentTest(Fixture):
             conflicting = dict(rec, reviewerSession="claude-third", fence=fence+1,
                                outcome="UNRESOLVED", conclusion="Still disputed", blockers=["Scope uncertainty"])
             write_json(exact / hr.DIRECTORY / f"{hr.record_id(conflicting)}.json", conflicting)
-            report = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            # Two records, one pass over the passage files, and the same verdicts as reading them per record.
+            with mock.patch.object(quality, "index_passages", wraps=quality.index_passages) as reads:
+                report = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            self.assertEqual(reads.call_count, 1)
             self.assertEqual(report["counts"]["justifiedHistoryDifferences"], 0)
             self.assertEqual(report["counts"]["disputedHistoryReconciliations"], 1)
+            with mock.patch.object(hr, "passage_rows", return_value=None):
+                self.assertEqual(hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True), report)
+            shard = exact / passage_path.relative_to(self.seed)
+            shard.write_text(json.dumps(dict(row, article="2")) + "\n")
+            changed = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            self.assertEqual(changed["counts"]["authenticatedCurrentReconciliationRecords"], 0)
 
     def test_improvement_carries_no_assessment(self):
         ex = self.runner()
@@ -5686,6 +5695,57 @@ class SubmissionTest(Fixture):
         self.assertIn("unrelated.md", files)
         self.assertIn(f"{queue.RESULTS}/{review['result']['resultFile']}", files)
 
+    def test_live_objections(self):
+        digests = {pid(n): self.digest(n) for n in (1, 2, 3)}
+        major = {"severity": "MAJOR", "resolution": "OPEN"}
+        minor = {"severity": "MINOR", "resolution": "OPEN"}
+        def found(items, blocked=()):
+            return remote.live_objections({"items": items, "blocked": list(blocked)}, digests)
+        self.assertEqual(found([item(1, self.digest(1), findings=[minor])]), [])
+        self.assertEqual(found([item(1, self.digest(1), "CORRECT")]), [pid(1)])
+        self.assertEqual(found([item(1, self.digest(1), findings=[major])]), [pid(1)])
+        self.assertEqual(found([item(1, "f" * 64, "CORRECT", [major])]), [])  # an older version of the record
+        self.assertEqual(found([], [{"propositionId": pid(2), "reason": "x"}]), [pid(2)])
+        self.assertEqual(found([], [{"propositionId": pid(2), "inputSha256": "f" * 64, "reason": "x"}]), [])
+
+    def test_sync_withholds_only_reviews_with_a_changed_dependency(self):
+        ex = self.runner()
+        reviews = []
+        for n in (1, 2):
+            package, fence = self.claim(ex, [n])
+            reviews.append(self.review(ex, package, fence, n))
+            self.assertEqual(reviews[-1]["status"], "OK", reviews[-1]["errors"])
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [r["requestId"] for r in reviews]})
+        branch = published["result"]["branch"]
+        paths = [f"{queue.RESULTS}/{r['result']['resultFile']}" for r in reviews]
+        head = git(self.origin, "rev-parse", branch)
+        code = "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED"
+
+        def sync(stale, code=code):
+            def blockers(root, assessments, results=()):
+                return [{"code": code, "resultPath": path, "propositionId": pid(1)}
+                        for path in results if path in stale and (pathlib.Path(root) / path).is_file()]
+            with mock.patch("legalfactory.quality.fresh_publication_blockers", side_effect=blockers):
+                return self.send(self.runner(), self.request("publish.sync", {
+                    "publicationRequestId": published["requestId"]}))
+        # Another defect, or a publication without any valid review, is still refused as a whole.
+        for response in (sync(paths[:1], "SOURCE_SNAPSHOT_DIGEST_CHANGED"), sync(paths)):
+            self.assertEqual((response["status"], response["errors"][0]["code"]),
+                             ("STALE", "PUBLICATION_EVIDENCE_BINDING_INVALID"))
+            self.assertEqual(git(self.origin, "rev-parse", branch), head)
+        # Withholding must never remove an objection that readiness still has to see.
+        with mock.patch.object(remote, "live_objections", return_value=[pid(1)]):
+            self.assertEqual(sync(paths[:1])["status"], "STALE")
+        self.assertEqual(git(self.origin, "rev-parse", branch), head)
+        synced = sync(paths[:1])
+        self.assertEqual(synced["status"], "OK", synced["errors"])
+        self.assertTrue(synced["result"]["merged"])
+        self.assertEqual([w["resultPath"] for w in synced["result"]["withheld"]], paths[:1])
+        self.assertEqual(git(self.origin, "diff", "--name-only", "main", branch), paths[1])
+        self.assertEqual(git(self.origin, "merge-base", head, branch), head)
+        # The accepted submission itself stays staged as evidence.
+        self.assertIsNotNone(ex.store.read(f"submissions/{reviews[0]['requestId']}/result.json"))
+
     def test_batch_sync_binds_exact_main_and_publication_head(self):
         ex = self.runner()
         package, fence = self.claim(ex, [2])
@@ -5903,6 +5963,36 @@ class ReadOperationsTest(Fixture):
         missing = self.send(ex, self.request("packages.find", {"researchBatch": "p9-999"}))
         self.assertEqual(missing["status"], "NOT_FOUND")
 
+    def test_ordinary_find_response_can_be_claimed_from(self):
+        ex = self.runner()
+        found = self.ok(ex, "packages.find", {"propositionIds": [pid(2)]})
+        listed = [k["packageId"] for k in found["result"]["packages"]]
+        stored = ex.stored_json(found["requestId"], "queue.json")["packages"]
+        self.assertEqual([k["packageId"] for k in stored], listed)
+        self.assertFalse(any(k.get("exclusiveLR7C") for k in stored))
+        claimed = self.ok(ex, "claims.claim", {"packageId": listed[0], "role": "REVIEWER",
+                                               "queueRequestId": found["requestId"]})
+        self.assertTrue(claimed["result"]["leaseUsable"])
+
+    def test_find_in_an_exclusive_queue_keeps_its_claim_policy(self):
+        ex = self.runner()
+        built = self.ok(ex, "queue.build", {"scope": "all", "size": 1, "maxSize": 10, "includeRejected": True})
+        # An old immutable queue has no allocation marker on its packages; the claim derives it from the queue.
+        path = remote.response_file(built["requestId"], "queue.json")
+        old = json.loads(ex.store.read(path))
+        for package in old["packages"]:
+            del package["exclusiveLR7C"]
+        read = ex.store.read
+        with mock.patch.object(ex.store, "read", side_effect=lambda p, *a, **k: (
+                json.dumps(old).encode() if p == path else read(p, *a, **k))):
+            found = self.ok(ex, "packages.find", {"queueRequestId": built["requestId"], "propositionIds": [pid(1)]})
+        package = ex.stored_json(found["requestId"], "queue.json")["packages"][0]
+        self.assertIs(package["exclusiveLR7C"], True)
+        self.claim(ex, [1], session=SESSION_B)
+        refused = self.send(ex, self.request("claims.claim", {
+            "packageId": package["packageId"], "role": "REVIEWER", "queueRequestId": found["requestId"]}))
+        self.assertEqual(refused["status"], "CONFLICT")
+
     def test_bundles_and_sources_use_checked_arguments(self):
         ex = self.runner()
         self.ok(ex, "bundle.context", {"propositionIds": [pid(1)]})
@@ -6035,6 +6125,63 @@ class ReadOperationsTest(Fixture):
         replay = self.send(self.runner(), body)
         self.assertTrue(replay["result"]["replayed"])
         self.assertEqual(replay["result"]["state"], "COMPLETE")
+
+    def test_later_claim_defers_bulk_publication_only_while_its_lease_is_live(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        ex = self.runner()
+        package, fence = self.claim(ex, [3])
+        body = self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(3, self.digest(3))])})
+        self.assertEqual(self.send(ex, body)["status"], "OK")
+        self.ok(ex, "claims.complete", {"packageId": package["packageId"], "fence": fence,
+                                        "submissionRequestId": body["requestId"]})
+
+        def diagnostic():
+            return health.staged_diagnostic(
+                ex.store, body["requestId"], ex.ledger_factory().load()["claims"],
+                lambda *_: json.dumps(body).encode(),
+                lambda path: (ex.root / path).read_bytes() if (ex.root / path).is_file() else None,
+                [], True, ex.now())
+
+        def planned():
+            staged = {"sampleComplete": True, "preparationInventoryCompleteForRetainedTips": True,
+                      "rows": [diagnostic()]}
+            return health.review_publication_plan(staged, ex.now(), target=1)["submissionRequestIds"]
+
+        self.assertEqual(planned(), [body["requestId"]])
+        for end in ("complete", "release", "expire"):
+            with self.subTest(end=end):
+                again, later = self.claim(ex, [3], session=SESSION_B, ttl=60)
+                self.assertEqual(again["packageId"], package["packageId"])
+                self.assertEqual(diagnostic()["laterLiveClaimFences"], [later])
+                self.assertEqual(planned(), [])
+                if end == "expire":
+                    self.clock.advance(61)
+                else:
+                    self.ok(ex, f"claims.{end}", {"packageId": package["packageId"], "fence": later}, SESSION_B)
+                row = diagnostic()
+                self.assertIn(later, row["laterClaimFences"])
+                self.assertEqual(row["laterLiveClaimFences"], [])
+                self.assertEqual(planned(), [body["requestId"]])
+        # An unreadable expiry is never taken as proof that a lease ended.
+        self.assertIsNone(health.lease_live({"state": "CLAIMED"}, ex.now()))
+
+    def test_completion_after_a_correction_omits_the_submission_id(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], role="IMPROVER")
+        corrected = prop(1, "corrected claim")
+        edit = dict(item(1, self.digest(1)), outputSha256=DIGEST(corrected))
+        submitted = self.ok(ex, "submit.result", {
+            "fence": fence, "result": result(package["packageId"], "IMPROVEMENT", SESSION_A, [edit]),
+            "propositions": {pid(1): corrected}})
+        complete = {"packageId": package["packageId"], "fence": fence}
+        refused = self.send(ex, self.request("claims.complete", {
+            **complete, "submissionRequestId": submitted["requestId"]}))
+        self.assertEqual(refused["errors"][0]["code"], "COMPLETION_SUBMISSION_NOT_BOUND")
+        self.ok(ex, "claims.complete", complete)
 
     def test_completion_rejects_unaccepted_submission(self):
         ex = self.runner()

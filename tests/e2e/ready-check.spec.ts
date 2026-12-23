@@ -233,6 +233,12 @@ test('an administrator sees the A1 question for a site abroad, and recording the
   await expect(question).toHaveCount(1);
   await expect(question).toContainText('no A1 certificate issued by Belgium');
   await expect(section).toContainText('Outside Belgium:');
+  // Nobody left the site before Robin, so no replacement is asked; the official page is linked.
+  await expect(section).not.toContainText('Possible replacement of a posted worker');
+  await expect(section.getByRole('link', { name: /^RSZ: working abroad/ })).toHaveAttribute(
+    'href',
+    'https://www.socialsecurity.be/site_nl/employer/applics/gotot/index.htm',
+  );
   await expectNoAxeViolations(page);
 
   const recorded = await page.evaluate(async (worker) => {

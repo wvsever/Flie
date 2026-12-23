@@ -2631,7 +2631,9 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
  * so the ready-to-start check on the Plan page asks one question. Nothing is requested from any
  * service; the reference is synthetic. Both worked there the last two weeks, entered by the
  * office from a paper sheet and approved, so the check also counts their months abroad (ADR
- * 0048 amendment of 7 December 2026).
+ * 0048 amendment of 7 December 2026). The week before, the first of them was planned there with
+ * an earlier colleague, so the check asks whether the second replaces that colleague (amendment
+ * of 23 December 2026).
  */
 async function crewAbroad(): Promise<{
   readonly site: string;
@@ -2644,6 +2646,7 @@ async function crewAbroad(): Promise<{
     timezone: 'Europe/Amsterdam',
     country: 'NL',
   });
+  const weekBefore = addDays(twoWeeksAgo, -7);
   const workers: string[] = [];
   for (const displayName of text.abroad.workers) {
     const worker = await api<{ id: string }>('admin', 'POST', '/workers', {
@@ -2654,7 +2657,7 @@ async function crewAbroad(): Promise<{
     await api('admin', 'POST', `/worksites/${site.id}/assignments`, {
       workerId: worker.id,
       siteRole: 'crew',
-      startsOn: today,
+      startsOn: weekBefore,
     });
     workers.push(worker.id);
   }
@@ -2668,21 +2671,36 @@ async function crewAbroad(): Promise<{
     validUntil: addDays(today, 180),
     checkedOn: today,
   });
+  const earlier = await api<{ id: string }>('admin', 'POST', '/workers', {
+    displayName: text.abroad.earlier,
+    employerId: employerIds.own,
+    startsOn: setupDate,
+  });
+  await api('admin', 'POST', `/worksites/${site.id}/assignments`, {
+    workerId: earlier.id,
+    siteRole: 'crew',
+    startsOn: weekBefore,
+  });
+  const planned = [
+    { from: weekBefore, to: addDays(weekBefore, 7), workerIds: [workers[0], earlier.id] },
+    { from: today, to: addDays(thisMonday, 14), workerIds: workers },
+  ];
   let shifts = 0;
-  for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
-    if (!isWorkday(date)) continue;
-    for (const workerId of workers) {
-      await api('admin', 'POST', '/plan/shifts', {
-        id: randomUUID(),
-        workerId,
-        worksiteId: site.id,
-        date,
-        startsAt: '07:30',
-        endsAt: '16:00',
-      });
-      shifts += 1;
+  for (const { from, to, workerIds } of planned)
+    for (let date = from; date < to; date = addDays(date, 1)) {
+      if (!isWorkday(date)) continue;
+      for (const workerId of workerIds) {
+        await api('admin', 'POST', '/plan/shifts', {
+          id: randomUUID(),
+          workerId,
+          worksiteId: site.id,
+          date,
+          startsAt: '07:30',
+          endsAt: '16:00',
+        });
+        shifts += 1;
+      }
     }
-  }
   let approvedWeeks = 0;
   for (const week of [twoWeeksAgo, lastWeek]) {
     for (const workerId of workers) {

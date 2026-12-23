@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1.0",
   "id": "lk-938b197c-c68d-42b8-822b-144ee1d31549",
-  "kind": "definition",
-  "title": "CLP Annex IV: P305 plus P351 plus P338 eye contact statement",
+  "kind": "reference",
+  "title": "CLP Annex IV: P305 + P351 + P338 is the eye-contact response statement for skin corrosion category 1, 1A, 1B or 1C, serious eye damage category 1 and eye irritation category 2",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -15,32 +15,93 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "P305 + P351 + P338 | BIJ CONTACT MET DE OGEN: voorzichtig afspoelen met water gedurende een aantal minuten; contactlenzen verwijderen, indien mogelijk; blijven spoelen. | Huidcorrosie (afdeling 3.2) | 1, 1A, 1B, 1C"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-42af2978fd14645258f6be37",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "26. „leverancier”: een fabrikant, importeur, downstreamgebruiker of distributeur die een stof als zodanig, of in een mengsel, of een mengsel in de handel brengt;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4. Indien een stof of mengsel als gevaarlijk is ingedeeld, zorgen de leveranciers ervoor dat die stof of dat mengsel geëtiketteerd en verpakt wordt overeenkomstig de titels III en IV voordat zij het in de handel brengen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-b2b3ae4700b06d86d9453d8a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Ernstig oogletsel/oogirritatie (afdeling 3.3) | 1\nOogirritatie (afdeling 3.3) | 2"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-7a0d20632333fecef5936a43",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Veiligheidsaanbevelingen i.v.m. reactie | P305 + P351 + P338 P310 | P305 + P351 + P338 P337 + P313"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-fe7d606871564549a6b095a3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3. De veiligheidsaanbevelingen worden gekozen aan de hand van de criteria in bijlage IV, deel 1, met inachtneming van de gevarenaanduidingen en de beoogde of geïdentificeerde vormen van gebruik van de stof of het mengsel."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-d146310f1f6688d219cf0aa9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1. Indien de keuze van de veiligheidsaanbevelingen ertoe leidt dat bepaalde veiligheidsaanbevelingen duidelijk overbodig dan wel voor de stof, het mengsel of de verpakking in kwestie duidelijk onnodig zijn, worden die veiligheidsaanbevelingen niet op het etiket vermeld."
     }
   ],
   "actor": {
-    "text": "Manufacturer or supplier selecting precautionary statements",
-    "evidenceIds": ["e1"]
+    "text": "Supplier: the manufacturer, importer, downstream user or distributor that places the substance or mixture on the market (Art. 2(26)); it must have a hazardous product labelled before doing so (Art. 4(4)).",
+    "evidenceIds": ["e2", "e3"]
   },
   "action": {
-    "text": "Identify the combined eye-contact response statement for label selection; consult the listed classes and categories and the product-specific safety data sheet.",
-    "evidenceIds": ["e1"]
+    "text": "Annex IV part 1 lists the combined statement P305 + P351 + P338 (in case of eye contact: rinse cautiously with water for several minutes; remove contact lenses, if possible; continue rinsing) for the three class and category sets in the conditions. The supplier uses it on the label where the statement is selected for the product.",
+    "evidenceIds": ["e1", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The product is classified for skin corrosion (section 3.2) category 1, 1A, 1B or 1C, or for serious eye damage/eye irritation (section 3.3) category 1, or for eye irritation (section 3.3) category 2. Annex I table 3.3.5 also lists the statement for both categories of section 3.3.",
+      "evidenceIds": ["e1", "e4", "e5"]
+    },
+    {
+      "text": "The statement is chosen for the label with the Annex IV part 1 criteria, taking account of the hazard statements and the intended or identified uses (Art. 22(3)); a statement that is clearly redundant or clearly unnecessary for the product or packaging is left off the label (Art. 28(1)).",
+      "evidenceIds": ["e6", "e7"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Draft reading of archived CLP consolidated Dutch text of 1 July 2026; package rq-c5a7249c2798dea292e377bc81780f5d. Verify authentic publication, amendments, referenced annexes, table columns and applicable notes.",
-    "Annex IV and VI wording is not Article 62 despite inherited index labels. Label selection is not a standalone workplace instruction, site-specific risk assessment or automatic chemical classification. Check product-specific safety data sheets, Belgian requirements and supplier role. Empty arrays do not establish absence of conditions or exceptions."
+    "Read in the archived Dutch consolidated text of 1 July 2026 (source eu-clp-regulation-1272-2008; research package rq-c5a7249c2798dea292e377bc81780f5d). That copy states that it is for information only and not legally binding. The authentic Official Journal texts of the Regulation and of the acts amending Annex IV are not archived and were not read.",
+    "The archive labels Annex IV passages \"Art. 62\" by inheritance; the actual place is Annex IV. Not an automatic chemical classification, workplace safety instruction, risk assessment or executable rule; the product-specific label and safety data sheet decide which statements apply to a product. Empty arrays do not establish absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b28-im1): the two section 3.3 rows of the entry were added and the kind was changed from definition to reference, because the entry is a precautionary statement with selection criteria. Not yet independently reviewed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "1b45cba1372d32743e14b6f388889a4385b14ddb63f153947033188b91cf4622",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: The P305 + P351 + P338 row of CLP Annex IV was read with its three hazard classes; the wording is quoted correctly. It helps a company running Flie read first-aid instructions for eye contact on product labels."
-  }
+  "review": null
 }

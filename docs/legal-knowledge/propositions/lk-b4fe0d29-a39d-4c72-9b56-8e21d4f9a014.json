@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
   "kind": "obligation",
   "title": "Machinery conformity documentation",
@@ -96,16 +96,20 @@
   "quantities": [],
   "limitations": [
     "Check Belgian implementation and Regulation 2023/1230 transition (general application 20 January 2027, subject to exceptions); product design obligations are not automatically employer inspection duties. https://eur-lex.europa.eu/eli/reg/2023/1230/oj",
-    "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions."
+    "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-23: split into lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c (point (a)), lk-b667c243-da9f-400b-806b-92787bd0c5db (point (b)), lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf (point (c)), lk-265b2972-c840-4904-8b19-20c4f3e15792 (point (d)), lk-58454ee9-6088-44fb-be9a-3a2ee249375a (point (e)), lk-6ad58e63-c959-46b1-b29d-82b11158daa9 (point (f)), one record for each duty of Article 5(1) of Directive 2006/42/EC. This record keeps its original meaning and history and is no longer the record to cite."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "75e53459f187af55859296af80aae4ad261b22c3d77ceb424f3878733a4b3861",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Article 5(1) was read in full with Article 2 and supports each step before placing on the market or putting into service; it fits the register's scope on CE marking and declarations of conformity, including machinery the company builds for its own use."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the six separate duties of Article 5(1)(a) to (f) of Directive 2006/42/EC; review claude-20261223-b29-rv3 asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c",
+      "lk-b667c243-da9f-400b-806b-92787bd0c5db",
+      "lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf",
+      "lk-265b2972-c840-4904-8b19-20c4f3e15792",
+      "lk-58454ee9-6088-44fb-be9a-3a2ee249375a",
+      "lk-6ad58e63-c959-46b1-b29d-82b11158daa9"
+    ]
   }
 }

@@ -65,3 +65,13 @@ Status: accepted by the agent on 15 December 2026 under [D-5976a360-08f0-45f3-8a
 - **06:00–19:00 is not the sector's rule.** Record [`lk-acf396ee-61f0-4885-9c8e-2e95433f5aff`](../legal-knowledge/propositions/lk-acf396ee-61f0-4885-9c8e-2e95433f5aff.json): PC 124's working-time agreement of 22 December 2005, art. 55, set 06:00–19:00 "In afwijking op artikel 4 van de wet van 6 april 1960"; art. 4, 1° of that Act was repealed from 1 June 2026 (Act of 18 May 2026), and what art. 55 means since then is unknown. The 1997 agreement with the same limits expired on 31 August 1999 ([legal sources](../legal-sources.md#working-day-limits-agreement-of-18-september-1997-read-6-december-2026)). No screen text presents 06:00–19:00 as a rule: the settings form has no default window, and the window is whatever the company types from its own work rules. The ticket's acceptance example, the tests and the demo company (`scripts/demo-data.ts`, `workRulesHours`) keep "Mon–Fri, 06:00–19:00" as one synthetic company's own work rules, and the [demo guide](../demo-guide.md) says so.
 - **Tests.** `frontend/src/app/pages/plan-work-rules.spec.ts` checks the art. 14 line and the Saturday note beside a Saturday outside the work rules, and no Saturday note for an early start alone; `tests/e2e/work-rules-hours.spec.ts` checks both when the week's notes include them.
 
+
+## Amendment, 23 December 2026: a start from the plan, and the daily minimum
+
+Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). It builds two items this ADR left out. No table, route, migration or worker screen changes, nothing is stored and nothing is blocked. Built locally with synthetic data; not legal advice.
+
+- **Start from your plan.** On **Settings → Hours in the work rules**, on request, the browser reads the plan of the 26 whole weeks before this one (three requests) and shows the days with their number of shifts, the earliest start and latest end, and per person the shortest and longest day and the longest week. The hours are rounded outwards to a quarter. The office can put them in the form, correct and save them.
+- **What was planned, not what is allowed.** The card says so, and shows the number of shifts per weekday so that one exceptional Saturday stands out. It suggests no normal week, because the plan does not say which one applies. It names no worker.
+- **The daily minimum.** The Plan page notes a person's day below the minimum the work rules state, as it does above the maximum: planned time from start to end, all shifts of the day together.
+
+Still not built: fixed hours that differ per day.

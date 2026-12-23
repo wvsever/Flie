@@ -79,7 +79,9 @@ Archived HTML is decoded with its declared encoding. The index was first built b
 - A paragraph sign the first extraction lost still gives no paragraph label of its own; read the passage text.
 - A quotation recorded with `�` stays valid if it matches the first extraction exactly. Quote the corrected text in new evidence.
 - Research signals are still matched on the first extraction (`historicalText` in the structured export), so published assignments keep their packages. Their context snippets can show `�`; matching the corrected text would find other signals and needs a deliberate refresh of the research order.
-- `encodingReview` in `sources.jsonl`, and a note on the source page, mark archives that cannot be read with certainty: the copy itself already holds `�`, or the file declares no usable encoding. Their text keeps the first extraction and dependency scanning refuses them. Lost characters come back only with a new archived copy.
+- `encodingReview` in `sources.jsonl`, and a note on the source page, mark archives that cannot be read with certainty: the copy itself already holds `�`, the file declares no usable encoding, or its bytes contradict the declaration. Their text keeps the first extraction and dependency scanning refuses them. Lost characters come back only with a new archived copy.
+
+The label ISO-8859-1 is read as Windows-1252, as the [WHATWG Encoding Standard](https://encoding.spec.whatwg.org/#names-and-labels) requires of browsers, because Official Gazette pages can hold Windows-1252 bullets and quotes under that label; bytes that are undefined there or look like UTF-8 stay uncertain.
 
 `python3 scripts/legal-index.py --audit-html-encodings` lists the state of every HTML source without printing legal text.
 

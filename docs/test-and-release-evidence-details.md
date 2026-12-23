@@ -1944,6 +1944,12 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `CHECK_PORT_OFFSET=800 npm run check`, first run: every step passed (backend 438 unit tests, 855 in workerd and 21 on Node.js; Angular 778 in 113 files; workloads, build, bundle, smoke 14/14, backup rehearsal 18/18, bootstrap 10/10, Node.js host 15/15, demo browser tests 25) except one browser test of 258: `shell.spec.ts` *every screen fits the viewport* on mobile did not find the sign-in page's persona button within 5 seconds, a page this change does not touch; it passed on desktop in the same run and on both projects when `shell.spec.ts` was rerun alone (28 passed). Two more full runs after the commit, with the machine's load average between 37 and 73 on 4 cores: the second failed on 9 backend tests in unchanged files (5-second test and 10-second hook timeouts, one `cloudflare-pool` start timeout) and 4 demo-walk tests; the third, with `CHECK_JOBS=2`, passed every step except the browser tests, where 68 of 220 failed across 32 spec files, most at sign-in (*Hello* not found) or on timeouts. `withholding-checks.spec.ts` rerun alone right after passed 8 of 8. So no run of `npm run check` passed completely for this change.
 - **Not proven:** payments recorded in Flie (proposed to the owner), a deployed installation, physical phones.
 
+**Results: past payment days on Before a payment, 23 December 2026** — [ADR 0053 correction](adr/0053-advice-before-a-payment.md#correction-23-december-2026-past-payment-days). Local only, synthetic companies and checks; no migration and no API change.
+
+- **Screens:** `payment-advice.spec.ts`, 8 tests, 3 of them new: the earlier check that counted on a past day is found and the company's checks are read once; no advice when they cannot be read, until a retry; no advice when 200 checks came back and all are later than the day.
+- **Browser:** `tests/e2e/withholding-checks.spec.ts`, 10 passed on mobile and desktop; its past payment day now reads the company's checks from the server. No browser test has an earlier check on that day; the component test covers it.
+- **Not run:** the backend tests and the full frontend suite, because only this page and its texts changed.
+
 ## EV-18787110-b1a9-4b9c-a51b-b0c50902b5cd
 
 **Working-time advice**
@@ -2159,6 +2165,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **First download:** 299.07 of 300.00 kB (80.85 kB with Brotli); the count and the note load with the Plan and Obligations pages.
 - **Full check:** `CHECK_PORT_OFFSET=300 npm run check` passed every step but the browser tests in 1,373 s with 4 jobs: format, lint, type checks, repository checks, backend 476 unit tests, 918 in workerd and 21 on Node.js, Angular 844, workloads 2, build, bundle, smoke 14/14, backup rehearsal, bootstrap rehearsal, Node.js host rehearsal and demo browser tests 27. Browser tests: 268 passed, 10 failed and 4 did not run, all on mobile Chromium in absences, accessibility, calendar and customers specs, each waiting for a page heading or URL while the container's load average was 30 to 38 from parallel runs. Run again alone (`npx playwright test --project=mobile-chromium` on those four specs and `ready-check.spec.ts`, 2 workers): 29 passed.
 - **Not proven:** the replacement note and the link to the official A1 request (not built); whether calendar months touched match how an institution counts a posting's foreseen duration; a specialist's reading; a deployed installation.
+
+**Results: third slice, 23 December 2026** ([ADR 0048 amendment](adr/0048-crews-abroad.md#amendment-23-december-2026-a-possible-replacement-and-the-official-a1-request), accepted by the agent). No migration. Local only, synthetic data. Linux container, Node 22.
+
+- **API:** `ready-check-api.test.ts`, the months test extended (`stays` holds an own worker's first and last day at the site, not another employer's worker's; without the old shift, the first day worked in an approved week counts; a supervisor still gets no `abroad`).
+- **Rules and screen:** `ready-check-rules.spec.ts`, 1 new test (a newcomer after a colleague's last day at the same site is asked about, naming only who left last; colleagues side by side, at another site or absent from the answer raise nothing); `ready-check.spec.ts`, the BC28 test extended (the question and the official link).
+- **Browser:** `ready-check.spec.ts` on both projects, 10 passed (the link, no replacement question when nobody left, no axe violation); the demo walk, 27 passed (Bram and Wout at Breda, not Jens).
+- **Demo:** `npm run demo:snapshot` passed every self-check: 4,126 rows in 107 tables.
+- **First download:** 299.45 of 300.00 kB; the texts and the rule load with the Plan and Obligations pages.
+- **Suites:** backend in workerd 1,089, Angular 1,043; type checks, lint and repository checks passed. The full browser suite runs on the pull request.
+- **Not proven:** that a newcomer in the plan is a replacement in the sense of art. 12 (asked, not decided); the A1 service behind its sign-in; a specialist's reading; a deployed installation.
 
 ## EV-195b5a6c-691a-4727-9054-635d1ec264db
 
@@ -2569,6 +2585,25 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Size:** first download 299.29 kB of 300 kB, unchanged. The library is in neither the app nor the Worker bundle.
 - **Not covered:** an assistant's own MCP settings, other makes of agent, scans, PDF files or real mail, Windows and macOS, a deployed installation, a native speaker's review of the Dutch and French sentence, and the other browser tests (left to hosted CI).
 
+## EV-8e2d6b17-4c3a-4f59-b0e1-95a7d3c8f264
+
+**Company agents: connecting by web address and by signing in (ADR 0076)**
+
+**Gate** — [ADR 0076](adr/0076-remote-agent-connection.md).
+
+**Required evidence** — The tools do what the agent routes do; nothing but a working key or token is accepted; only an administrator connects an assistant, and only a known one; an ended connection stops at once; the processing time is measured on Cloudflare.
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Synthetic data. Migration 0109. Hosted CI has not run on this change.
+
+- **Routes:** `backend/test/worker/agent-remote-api.test.ts`, 18 tests, with the MCP client library for the tools: a paper proposed twice is one proposal; a missing, wrong, revoked or misplaced key, another origin, several messages and a body that is too large are refused; limits count; off on a demo. Signing in: discovery; what the administrator sees; other roles refused; tokens that work at the web address only and are not stored readably; six unknown assistants refused without a fetch, also at the token endpoint; another way back, missing PKCE and another resource refused; a code used once; renewal; the end by revoking, by losing the role and by date; connecting again; the return after signing in with the company's provider.
+- **Pages:** `agent-connect.spec.ts` and `agents.spec.ts`; `tests/e2e/agents.spec.ts` on mobile and desktop Chromium, with the accessibility check.
+- **Cloudflare:** a temporary Worker and D1 database, deleted afterwards. All migrations applied to an empty database. The whole sign-in worked with the descriptions ChatGPT, Claude and Claude Code publish. Processing time is in the ADR: 2 to 17 ms when running, about 50 to 210 ms when a copy starts.
+- **Suites:** after merging `main`, backend 581 unit, 1,107 in workerd and 29 on Node.js; Angular 1,049; type checks, lint, build and repository checks, licences included, passed.
+- **Size:** first download 299.45 kB of 300 kB, unchanged.
+- **Not covered:** a real assistant account of any make, how an assistant opens the sign-in window, the free plan over time, an external review of the OAuth library, a native speaker's review of the Dutch and French, and the other browser tests (left to hosted CI).
+
 ## EV-410b0852-6813-4c2c-a881-6e42a213f3a8
 
 **Proposed withholding on a payment (BC34)**
@@ -2632,3 +2667,42 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screen:** `frontend/src/app/pages/dossier.spec.ts`: the form's own words and the law it names, and what it sends.
 - **Browser:** `tests/e2e/dossier.spec.ts`: a recognition recorded with its class, with Axe on the open form.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-f4885a1c-ed18-425f-a435-5578e19250ab
+
+**Work rules' hours from the plan, and the daily minimum (BC41)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/work-rules-suggestion-rules.spec.ts`: days, window, hours per person and week, rounding and the ranges read.
+- **Screens:** `work-rules-hours.spec.ts`: the form is filled in without names and without saving. `plan-work-rules.spec.ts`: a day below the minimum.
+- **Browser:** `tests/e2e/work-rules-hours.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-d1937b1d-90b4-4aed-a0c2-7981ef2217c7
+
+**Dust rules on Flemish sites (BC39)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Screen:** `frontend/src/app/pages/site-dust.spec.ts`: the measures, limits and source on an active Flemish site; nothing for another region, no region or an archived site; nothing to fill in.
+- **Browser:** `tests/e2e/site-dust.spec.ts`: a supervisor reads the card on a Flemish site, with Axe; it is absent when the site is Walloon.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-ca2b2707-b677-463c-97bd-7ff3b85dff69
+
+**Reading Catena and comparing it with the chain (BC33)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, invented answers, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Adapter:** `backend/test/integrations/catena-reader.test.ts`: the three searches and their bodies, paging, a refusal, a lost, late or malformed answer, no token, no contact person passed on, and every missing setting.
+- **Server:** `backend/test/worker/chain-api.test.ts`: off by default, administrators only, the company's own number, and an unchanged chain after reading.
+- **Screen:** `frontend/src/app/pages/catena-compare.spec.ts` and `project-catena.spec.ts`: matching by number, the differences, incomplete answers and each failure.
+- **Browser:** `tests/e2e/project-catena.spec.ts`: comparing and taking over a reference through the local mock, with Axe.
+- **Not covered:** any call to RSZ, in simulation or production.

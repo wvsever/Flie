@@ -1829,6 +1829,22 @@ This generalises how the Check in and out at work start date is already handled 
 
 **Owning detail** — [ADR 0071](adr/0071-company-agents.md).
 
+## D-3b8a51d6-90f7-4c1e-a2d4-7be06c95f318
+
+**An agent may connect by web address, with its key or by signing in**
+
+**Status** — Accepted by the project owner on 23 December 2026 ("Accept ADR 0075", now numbered 0076), item 194 of the [owner's checklist](owner-decisions.md), with all three recommendations; extended the same day ("Also implement OAuth").
+
+**Decision and reason** — A small company should not have to build and install a program. (a) Flie offers the agent's five tools at a web address, with the existing key. (b) Worker papers may be shared this way too, off by default and with a warning. (c) A temporary Cloudflare installation with invented data measured it and was deleted. (d) An administrator can also connect an assistant by signing in to Flie, which ChatGPT requires. An agent still only proposes.
+
+**Alternatives considered** — The key only, with OAuth when a company asks for it (the original recommendation); company papers only at the web address; only the local program.
+
+**Conditions** — Only administrators connect an assistant, and the connection stops with their role. Only known assistants' hosts are accepted. The OAuth library is kept up to date. A pilot with a real company needs separate approval.
+
+**Affected tickets** — BC4 (the dossier).
+
+**Owning detail** — [ADR 0076](adr/0076-remote-agent-connection.md).
+
 ## D-b4fd9533-628f-4c26-9410-2bdeb2d332c3
 
 **BC34, first slice: a proposed withholding on a payment, not stored**
@@ -1856,3 +1872,17 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC30, BC35, BC5.
 
 **Owning detail** — [ADR 0074](adr/0074-collective-agreement-sources.md).
+
+## D-4a08e122-f78b-4614-8c07-c063a3cdf607
+
+**The owner accepts the Flemish dust rules as BC39's first regional rule**
+
+**Status** — Accepted by the project owner on 23 December 2026, choosing "Yes, office and supervisors" to the question "Show the Flemish dust rules on Flemish sites, as the first rule for BC39?".
+
+**Decision and reason** — A site recorded in Flanders shows a short card with the dust measures and speed limits of VLAREM II, chapter 6.12, to administrators and supervisors, marked as not validated by a specialist. Nothing is recorded or blocked. The text and its dates are saved, it needs no new data, and supervisors apply it on site. It meets the conditions of [D-9adaa761-e128-4acb-9d71-4ce982a5802a](#d-9adaa761-e128-4acb-9d71-4ce982a5802a).
+
+**Alternatives considered** — Showing it to administrators only; no regional rule for now.
+
+**Affected tickets** — BC39.
+
+**Owning detail** — [ADR 0075](adr/0075-flemish-dust-rules.md).
