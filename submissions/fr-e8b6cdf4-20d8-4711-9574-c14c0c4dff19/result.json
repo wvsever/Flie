@@ -1,0 +1,663 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3a591a8fa26d421bdc92f840",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr1299a"
+  },
+  "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+  "startedAt": "2026-12-23T16:55:35Z",
+  "completedAt": "2026-12-23T16:59:08Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6"
+    },
+    {
+      "sourceId": "programme-act-2026-05-30-justel",
+      "sourceSha256": "3e4502a6891edf56c6fe046e69185e075169e8dfa37a80f2ef561cb474b8244c"
+    },
+    {
+      "sourceId": "royal-decree-1974-04-18",
+      "sourceSha256": "98784cc59c8c49039e5fafa07a6aa667d15148b061b1d2cf15da4ecc732b4598"
+    },
+    {
+      "sourceId": "royal-decree-2014-02-11",
+      "sourceSha256": "316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c"
+    },
+    {
+      "sourceId": "royal-decree-213-1983",
+      "sourceSha256": "537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813"
+    },
+    {
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    },
+    {
+      "sourceId": "rsvz-withholding-press-release-2026-09-28",
+      "sourceSha256": "64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f"
+    },
+    {
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "sourceSha256": "0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "sunday-work-distribution-royal-decree-1987-12-03",
+      "sourceSha256": "94d0c6ba4c8f362b52b83bbacadbb1b86035ac954ed643f4114e1600bc133b50"
+    },
+    {
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a"
+    },
+    {
+      "sourceId": "work-rules-act-1965",
+      "sourceSha256": "0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b"
+    },
+    {
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "sourceSha256": "75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432"
+    }
+  ],
+  "assigned": [
+    "lk-24edc851-3593-404e-9177-f4367515f921",
+    "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+    "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
+    "lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b",
+    "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc",
+    "lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
+    "lk-83dfe980-c30e-483e-b95a-086a252d2f25",
+    "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99",
+    "lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea",
+    "lk-d089d470-fc13-4907-9a6c-dc29d9598565",
+    "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-24edc851-3593-404e-9177-f4367515f921",
+      "inputSha256": "7a67dd8435746fc4189272a6761d9cb4342bc135ca85d11bae6a50d17d44d3d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "evidenceIds": [
+            "e6",
+            "e7",
+            "e8",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "explanation": "The second exception carries the whole royal decree of 3 December 1987 (scope, listed shops, extra Sundays, worker conditions, notice). It is stated correctly, but it is a separate regime with its own conditions and could be its own record.",
+          "proposedCorrection": "Consider a separate record for the 1987 decree, linked to this one.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e47cfa2a861006a01cfa35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3fc185309b11d252f44ad5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec4166fdf5f1ab63c6d56b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585fae5eb234cf519fc00fac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6248f754dc1d1100fc7dcdc9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7a67dd8435746fc4189272a6761d9cb4342bc135ca85d11bae6a50d17d44d3d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+      "inputSha256": "13f64883b207ec6cf8e6628e84fbc72a9176292d8fd3c69a48cce6a7a302db7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-552098d552bba887c88bed4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58507b0d92d4972d5cb7cae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbe47cd5b70a99de4907cc79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa5a941b4d0181223921aff",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "13f64883b207ec6cf8e6628e84fbc72a9176292d8fd3c69a48cce6a7a302db7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
+      "inputSha256": "3acabc5713727a30dda855d87819863425df4e716815152b7e991a11d744250b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-05cd652aaa4b3a4292c36500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ab7cc90974acad637eb8c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-332ed8e7de355e7016f93c8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba2aad478cc481ede5624fe7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3acabc5713727a30dda855d87819863425df4e716815152b7e991a11d744250b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b",
+      "inputSha256": "3a4ee7d138206862f0ed4cba5890b14c9feae352f6bded9bb51f3bf319710137",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/7",
+          "evidenceIds": [
+            "e8"
+          ],
+          "explanation": "e8 still stops inside 'definiëring', at the place where a character was lost, so it does not show that the uniform definitions do not extend to these schemes.",
+          "proposedCorrection": "Quote 'De eenvormige definiëring strekt zich niet uit tot voormelde regelingen.'",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e5",
+            "e9"
+          ],
+          "explanation": "Art. 1, § 2 also treats as employer the third party that takes over declaration and payment, and treats as workers or employers those subject to the scheme without an employment contract (art. 1, § 1, second paragraph of the Act of 27 June 1969). The actor names only parties to an employment contract.",
+          "proposedCorrection": "Add both assimilations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f8c9cd6ff9171d075425776",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02c9c0178dd6473ace0dd9b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-847b83319552133cb977c80f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f3e7f1003edaec5652d066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5e68ef60a65925295f74e91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b994f21f1c9887cb802b504",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3a4ee7d138206862f0ed4cba5890b14c9feae352f6bded9bb51f3bf319710137",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc",
+      "inputSha256": "2c741f335791fb6f00c85d4b04d85c8c04a5abba70551ce95009b26e178e3374",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e12",
+            "e14",
+            "e20"
+          ],
+          "explanation": "e5 with e6, e12, e14 and e20 are still cut inside words, at the places where characters were lost. The full passages support the claims.",
+          "proposedCorrection": "Join or extend these quotes.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e13",
+            "e19"
+          ],
+          "explanation": "One limitation says art. 26 of the royal decree of 27 December 2007 sets the same thresholds; a later one says that is out of date. Keep only the later one.",
+          "proposedCorrection": "Remove the outdated sentence.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2c741f335791fb6f00c85d4b04d85c8c04a5abba70551ce95009b26e178e3374",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Arts. 12 and 30bis, §§ 3 and 3/1 read in the archived consolidation (updated to 2 July 2026); national rule, with the separate tests for PC 124 employers stated."
+      },
+      "dependencyDigests": {
+        "lk-9631fe56-5fad-4ded-a28e-4db3142ba139": "fabb8809f0727b0591e5db02ef1bcde926574905c696d38ed4879002562ff5b3"
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
+      "inputSha256": "74f4e42963aea9b0f37ffb28d9f437149433e48fac5b6bf6e073f488e40bdb94",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/2",
+          "evidenceIds": [
+            "e3"
+          ],
+          "explanation": "e3 stops at 'artikel 3, 3', before the degree sign that was lost in the older extraction.",
+          "proposedCorrection": "Extend e3 to 'artikel 3, 3° bedoelde middel'.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e8ae3f48a88e0b23afd6aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "74f4e42963aea9b0f37ffb28d9f437149433e48fac5b6bf6e073f488e40bdb94",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-83dfe980-c30e-483e-b95a-086a252d2f25",
+      "inputSha256": "e3611930428da025554c8a086115b8850ab40a82bb26093274afd909cd867909",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-78fab3dd20fbb2c9120fbab0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e51c226f33daf4fc40a64a83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13c143207afd57d27809decd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1cad0f7818ebb8c9a53a793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e3611930428da025554c8a086115b8850ab40a82bb26093274afd909cd867909",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99",
+      "inputSha256": "6ffac41d6b9cdbb81e3a7a4832652874aa18baf161bf07ddf4cd9bbf76253813",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e6",
+            "e8"
+          ],
+          "explanation": "The same art. 15/1, § 6 duty also stands in two live records on the consolidated text, one per payer: lk-9fc8bb3d-e7bf-4d77-a5b9-06c5d30eaf3a (principal) and lk-839a70e4-2edf-4bfe-9ec9-cdbceebc187c (contractor). This record says that no canonical record was chosen.",
+          "proposedCorrection": "Choose one set: keep this combined record and supersede the other two, or the reverse, and link them.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-79932ee0d71129741260fe12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4fe553620b0324611b8bafb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9821f76d7f3ab432c9559aba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6ffac41d6b9cdbb81e3a7a4832652874aa18baf161bf07ddf4cd9bbf76253813",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Art. 15/1, §§ 1, 4 and 6 to 8 of royal decree no. 38 read in the archived consolidation (note: in force 11 June 2026); national rule for principals and contractors. The start of listing and the account for payment stay open as stated."
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea",
+      "inputSha256": "a2101f67572d6883a1fdf26c1ea3f3fb43abd38122f38f3bf94a85351effb4bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-094699b71f8780533071e873",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4ef53d2a8c759701a341dd7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a2101f67572d6883a1fdf26c1ea3f3fb43abd38122f38f3bf94a85351effb4bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-d089d470-fc13-4907-9a6c-dc29d9598565",
+      "inputSha256": "e97bcfa694f03f0b155b11b4fa1f867b7c401e25bd8dcd695554f6be38e29f98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f60489d86e2dd052591fb51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-208acd46ffd21d473da3ab4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe9ac2239ddf70d6ee072771",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c914e5478faa290b77caf5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8143d1ede4506f37b66e30ed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e97bcfa694f03f0b155b11b4fa1f867b7c401e25bd8dcd695554f6be38e29f98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6",
+      "inputSha256": "b706f98fcb84d4580cbe8fe797ae0b0d47a1d1d1b3257b8e55d59041e5331449",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The limitation says some quotes were cut short because of wrongly decoded characters. The quotes are now complete, so the remark is out of date.",
+          "proposedCorrection": "Remove the remark.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b706f98fcb84d4580cbe8fe797ae0b0d47a1d1d1b3257b8e55d59041e5331449",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Arts. 13 and 14 read in the archived consolidation (updated to 1 June 2026); national rule for employers who must have work rules."
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2"
+    }
+  ],
+  "notes": "Independent final review after the quotation repair of PR #1299. This session wrote none of these records."
+}
