@@ -2,7 +2,8 @@ import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
 // BC39, ADR 0075: the office and the site's supervisor see the Flemish dust rules on a site
-// recorded in Flanders, and on no other site.
+// recorded in Flanders, and on no other site. ADR 0093: the groundwater rules join them once the
+// company switched them on.
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 
@@ -34,6 +35,24 @@ test('a supervisor reads the dust rules on a Flemish site only', async ({ browse
   await expect(card).toContainText('Not validated by a specialist');
   await card.getByText('Other dust rules').click();
   await expect(card.getByText('at most 20 km/h')).toBeVisible();
+  await expect(
+    supervisor.getByRole('heading', { name: 'Lowering groundwater (Flanders)' }),
+  ).toHaveCount(0);
+
+  // The choice is one row for the whole company, so the switched-on answer is a stub.
+  await supervisor.route('**/regional-rules', (route) =>
+    route.fulfill({ json: { rules: ['dust', 'dewatering'] } }),
+  );
+  await supervisor.reload();
+  const water = supervisor.getByRole('region', { name: 'Lowering groundwater (Flanders)' });
+  await expect(water).toContainText('less than 1,000 m³ pumped a day');
+  await water.getByText('Conditions for a dewatering in class 1, 2 or 3').click();
+  await expect(water.getByText('A recognised drilling company places the pump')).toBeVisible();
+  expect(
+    await supervisor.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
   await expectNoAxeViolations(supervisor);
   await context.close();
 });

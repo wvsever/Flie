@@ -6611,6 +6611,29 @@ paths:
                                   exempt: { type: boolean }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/regional-rules:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getWorksiteRegionalRules
+      summary: Which regional rules the site's page shows (BC39, ADR 0093).
+      description: >-
+        Administrators, or a supervisor of the site today; another site and an unknown id answer 404 and a worker
+        403. The rules of the site's recorded region that the company switched on; none for an archived site or an
+        unknown region. Advice only: the client holds the text.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [rules]
+                properties:
+                  rules: { type: array, items: { type: string, enum: [dust, dewatering] } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/dossier:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -7349,7 +7372,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
         and economicNoticeAdvice; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -7394,6 +7417,8 @@ paths:
                   }
                 diaryTemperature: { type: boolean }
                 mobilityCount: { type: boolean }
+                regionalDust: { type: boolean }
+                regionalDewatering: { type: boolean }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -10713,6 +10738,8 @@ components:
           economicNoticeAdvice,
           diaryTemperature,
           mobilityCount,
+          regionalDust,
+          regionalDewatering,
           changes,
           version,
         ]
@@ -10774,6 +10801,13 @@ components:
           description: >-
             Whether /payroll/travel-year adds up each worker's kilometres towards the PC 124 mobility day (BC35); off
             by default.
+        regionalDust:
+          type: boolean
+          description: Whether sites in Flanders show the dust rules of VLAREM II (BC39); on by default.
+        regionalDewatering:
+          type: boolean
+          description: >-
+            Whether sites in Flanders show the rules of VLAREM II for lowering groundwater (BC39); off by default.
         changes:
           type: object
           required:
@@ -10788,6 +10822,7 @@ components:
               economicNotice,
               diaryTemperature,
               mobilityCount,
+              regionalRules,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -10800,6 +10835,7 @@ components:
             economicNotice: { $ref: '#/components/schemas/CompanyChoiceChange' }
             diaryTemperature: { $ref: '#/components/schemas/CompanyChoiceChange' }
             mobilityCount: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            regionalRules: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object

@@ -28,7 +28,7 @@ import { SnagLinks } from './snag-links';
 import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
 import { SiteDossierCard } from './site-dossier';
-import { hasDustRules, SiteDustCard } from './site-dust';
+import { SiteRegionalRules } from './site-regional-rules';
 import { SitePublicContractCard } from './site-public-contract';
 import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
@@ -49,7 +49,7 @@ import { localToday } from '../shared/today';
     SnagLinks,
     SiteDeclarations,
     SiteDossierCard,
-    SiteDustCard,
+    SiteRegionalRules,
     SitePublicContractCard,
     SiteCrewMessages,
     SiteQr,
@@ -155,7 +155,7 @@ import { localToday } from '../shared/today';
 
           <flie-site-public-contract [siteId]="site.id" [projectId]="site.projectId" />
 
-          <flie-site-dust [site]="site" />
+          <flie-site-regional-rules [site]="site" (shownRules)="regionalRules.set($event)" />
 
           <flie-site-dossier [siteId]="site.id" />
 
@@ -275,6 +275,9 @@ export class SiteDetail implements OnInit {
 
   protected readonly admin = computed(() => this.session.isAdmin());
 
+  /** The regional rules shown, as their card reports them once the server answered. */
+  protected readonly regionalRules = signal<readonly string[]>([]);
+
   /** The cards of this page, in order, each by its heading's id; a card not shown is skipped. */
   protected readonly jumps = computed(() => {
     const site = this.site();
@@ -284,8 +287,11 @@ export class SiteDetail implements OnInit {
       { id: 'site-messages-heading', label: 'crewMessages.siteTitle' },
       { id: 'site-safety-heading', label: 'siteSafety.title' },
       { id: 'site-coordination-heading', label: 'coordination.title' },
-      ...(hasDustRules(site)
+      ...(this.regionalRules().includes('dust')
         ? [{ id: 'site-dust-heading', label: 'siteDust.title' as const }]
+        : []),
+      ...(this.regionalRules().includes('dewatering')
+        ? [{ id: 'site-water-heading', label: 'siteWater.title' as const }]
         : []),
       { id: 'site-dossier-heading', label: 'siteDossier.title' },
       { id: 'site-wo-heading', label: 'workOrders.title' },

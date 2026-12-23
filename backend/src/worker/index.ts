@@ -64,6 +64,7 @@ import { D1VisitStore } from './adapters/d1-visit-store';
 import * as crewMessages from '../application/crew-messages';
 import type { CrewMessageDeps } from '../application/crew-messages';
 import { D1CrewMessageStore } from './adapters/d1-crew-message-store';
+import { readRegionalRules } from '../application/regional-rules';
 import * as siteDiary from '../application/site-diary';
 import type { SiteDiaryDeps } from '../application/site-diary';
 import { D1SiteDiaryStore } from './adapters/d1-site-diary-store';
@@ -715,6 +716,10 @@ const SITE_HANDLERS = {
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
   'dossierDocument.update': siteMutation((c, b) => updateDocument(c.sites, c.actor, id(c), b)),
+  'worksite.regionalRules.get': siteRead(
+    (c) => readRegionalRules(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
   'worksite.dossier.get': siteRead(
     (c) => readSiteDossier(c.sites, c.actor, id(c)),
     (value) => value,

@@ -2560,6 +2560,8 @@ async function companyChoices(): Promise<{
     diaryTemperature: true,
     // The yearly kilometres on the daily travel page (BC35); off in a new installation.
     mobilityCount: true,
+    // The Flemish rules for lowering groundwater (BC39); off in a new installation.
+    regionalDewatering: true,
     version: 0,
   });
 }

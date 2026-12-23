@@ -33,6 +33,8 @@ describe('company choices', () => {
       economicNoticeAdvice: null,
       diaryTemperature: false,
       mobilityCount: false,
+      regionalDust: true,
+      regionalDewatering: false,
     });
   });
 

@@ -1,0 +1,79 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import type { SiteRegion, Worksite } from '../api/models';
+import { settle } from '../testing/settle';
+import { SiteRegionalRules } from './site-regional-rules';
+
+const URL = '/api/v1/worksites/s1/regional-rules';
+
+describe('SiteRegionalRules (BC39, ADR 0093)', () => {
+  let fixture: ComponentFixture<SiteRegionalRules>;
+  let http: HttpTestingController;
+  let reported: readonly string[] = [];
+  const root = (): HTMLElement => fixture.nativeElement as HTMLElement;
+  const headings = (): string[] =>
+    [...root().querySelectorAll('h2')].map((h) => h.textContent.trim());
+
+  function render(region: SiteRegion | null, state: Worksite['state'] = 'active'): void {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(SiteRegionalRules);
+    reported = [];
+    fixture.componentInstance.shownRules.subscribe((rules) => (reported = rules));
+    fixture.componentRef.setInput('site', { id: 's1', region, state });
+    fixture.detectChanges();
+  }
+
+  afterEach(() => {
+    http.verify();
+  });
+
+  it('shows the rules the company switched on, with the limits, classes and source', async () => {
+    render('flanders');
+    expect(headings()).toEqual([]);
+    http.expectOne(URL).flush({ rules: ['dust', 'dewatering'] });
+    await settle(fixture);
+    expect(headings()).toEqual(['Dust on site (Flanders)', 'Lowering groundwater (Flanders)']);
+    expect(reported).toEqual(['dust', 'dewatering']);
+    const text = root().querySelector('flie-site-dewatering')?.textContent ?? '';
+    for (const part of [
+      'less than 1,000 m³ pumped a day',
+      'less than 10,000 m³ pumped a year',
+      'at most 4 m below ground level',
+      'at most 14 days',
+      'more than 180,000 m³: class 1',
+      'Not validated by a specialist',
+    ])
+      expect(text).toContain(part);
+    // Advice: nothing to fill in, tick or send.
+    expect(root().querySelector('input, button, form, select')).toBeNull();
+  });
+
+  it('shows nothing the company switched off', async () => {
+    render('flanders');
+    http.expectOne(URL).flush({ rules: [] });
+    await settle(fixture);
+    expect(headings()).toEqual([]);
+  });
+
+  it('keeps the dust rules when the answer cannot be read', async () => {
+    render('flanders');
+    http.expectOne(URL).error(new ProgressEvent('offline'));
+    await settle(fixture);
+    expect(headings()).toEqual(['Dust on site (Flanders)']);
+  });
+
+  it.each<[SiteRegion | null, Worksite['state']]>([
+    ['brussels', 'active'],
+    ['wallonia', 'active'],
+    [null, 'active'],
+    ['flanders', 'archived'],
+  ])('asks and shows nothing for region %s, %s', (region, state) => {
+    render(region, state);
+    http.expectNone(URL);
+    expect(headings()).toEqual([]);
+  });
+});

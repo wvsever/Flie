@@ -3151,6 +3151,43 @@ export const pagesFr: PageMessages = {
   'siteDust.article': '(art. {articles})',
   'siteDust.source':
     'VLAREM II, chapitre 6.12, obligatoire pour les entrepreneurs depuis le 1er janvier 2017, tel que lu le 23 décembre 2026. Non validé par un spécialiste. Flie n’enregistre rien ici et ne bloque rien.',
+  'siteWater.title': 'Rabattement de nappe (Flandre)',
+  'siteWater.scope':
+    'Pour un rabattement techniquement nécessaire à l’exécution de travaux ou à la pose d’équipements d’utilité publique.',
+  'siteWater.free':
+    'Ni notification ni permis selon la rubrique 53 si les quatre limites sont respectées :',
+  'siteWater.day': 'moins de 1 000 m³ pompés par jour',
+  'siteWater.year': 'moins de 10 000 m³ pompés par an',
+  'siteWater.depth': 'nappe rabattue à 4 m au plus sous le niveau du sol',
+  'siteWater.duration': '14 jours au plus après le début du rabattement',
+  'siteWater.zone':
+    'Ceci ne vaut pas dans une zone de protection de type III autour d’un captage d’eau potable.',
+  'siteWater.classes': 'Sinon, le volume net pompé décide :',
+  'siteWater.class.small': 'jusqu’à 30 000 m³ : classe 3, une notification',
+  'siteWater.class.middle':
+    'plus de 30 000 et jusqu’à 180 000 m³ : classe 3 si la nappe reste à 4 m au plus sous le niveau du sol et si 1 000 m³ au plus sont pompés par jour, sinon classe 2, un permis',
+  'siteWater.class.large': 'plus de 180 000 m³ : classe 1, un permis',
+  'siteWater.more': 'Conditions pour un rabattement de classe 1, 2 ou 3',
+  'siteWater.pump':
+    'Une entreprise de forage agréée place la pompe et signale chaque débitmètre au plus tard le troisième jour ouvrable après la pose, puis de nouveau après l’enlèvement.',
+  'siteWater.meter':
+    'Notez le relevé de chaque débitmètre les cinq premiers jours ouvrables, puis chaque semaine.',
+  'siteWater.well':
+    'Placez au moins un piézomètre : un de plus par tranche supplémentaire de 150 m de périmètre d’une fouille, et un par 400 m pour un rabattement en ligne. Pas nécessaire si l’eau s’écoule par gravité vers un puits collecteur.',
+  'siteWater.control':
+    'Les pompes sont commandées automatiquement, pour que la nappe ne baisse pas plus que chaque phase ne l’exige.',
+  'siteWater.cascade':
+    'Dans cet ordre : pomper moins ou rendre l’eau au sol, l’utiliser, la rejeter dans une eau de surface ou une évacuation d’eau de pluie, et seulement ensuite à l’égout.',
+  'siteWater.sewer':
+    'Plus de 10 m³ par heure à l’égout public exige l’autorisation expresse de l’exploitant de la station d’épuration à laquelle il est raccordé.',
+  'siteWater.stop':
+    'Ne rabattez pas la nappe plus longtemps que la phase ne l’exige. Si le projet s’arrête plus de quatre semaines, adaptez le rabattement selon un plan approuvé par un expert.',
+  'siteWater.sample':
+    'À moins de 20 m d’une parcelle présentant un risque connu ou possible de pollution du sol, un laboratoire agréé prélève et analyse l’eau.',
+  'siteWater.permit':
+    'Le permis peut fixer d’autres conditions, et certaines dates diffèrent pour un rabattement autorisé ou notifié avant le 1er juillet 2025.',
+  'siteWater.source':
+    'VLAREM II, annexe 1, rubrique 53 (version à partir du 3 novembre 2026) et art. 5.53.6.1.1 à 5.53.6.1.6 (à partir du 8 avril 2025), lus le 23 décembre 2026. Non validé par un spécialiste. Flie ne classe, n’enregistre et n’introduit rien.',
   'siteDossier.title': 'Documents au dossier',
   'siteDossier.hint':
     'Le bureau tient le dossier. Les références et les copies ne sont pas affichées ici. Demandez au bureau d’enregistrer ou de corriger un document.',
@@ -3982,6 +4019,12 @@ export const pagesFr: PageMessages = {
     'Les kilomètres de chaque ouvrier sur l’année, pour le jour de mobilité',
   'choices.mobility.note':
     'Désactivé par défaut. Seuls les administrateurs voient le total. Il utilise les déplacements déjà enregistrés et ne conserve rien de plus ; le désactiver ne supprime rien.',
+  'choices.regional.title': 'Règles régionales sur la page d’un chantier',
+  'choices.regional.question': 'Quelles règles un chantier montre-t-il dans sa région ?',
+  'choices.regional.dust': 'Flandre : poussière des travaux en plein air',
+  'choices.regional.dewatering': 'Flandre : rabattement de nappe',
+  'choices.regional.note':
+    'Les administrateurs et les responsables du chantier les voient sur un chantier actif dont la région est enregistrée. Ce sont des conseils : rien n’est enregistré ni bloqué. Flie n’a pas encore ici de règles pour Bruxelles ou la Wallonie.',
   'choices.diary.title': 'Journal de chantier : journées froides et chaudes',
   'choices.diary.question': 'Que propose le journal de chantier ?',
   'choices.diary.temperature':

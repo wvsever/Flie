@@ -3113,6 +3113,43 @@ export const pagesNl: PageMessages = {
   'siteDust.article': '(art. {articles})',
   'siteDust.source':
     'VLAREM II, hoofdstuk 6.12, verplicht voor aannemers sinds 1 januari 2017, zoals gelezen op 23 december 2026. Niet gevalideerd door een specialist. Flie legt hier niets vast en blokkeert niets.',
+  'siteWater.title': 'Grondwater verlagen (Vlaanderen)',
+  'siteWater.scope':
+    'Voor een bemaling die technisch nodig is om werken uit te voeren of nutsvoorzieningen aan te leggen.',
+  'siteWater.free':
+    'Geen melding of vergunning volgens rubriek 53 als aan alle vier de grenzen is voldaan:',
+  'siteWater.day': 'minder dan 1.000 m³ opgepompt per dag',
+  'siteWater.year': 'minder dan 10.000 m³ opgepompt per jaar',
+  'siteWater.depth': 'grondwater verlaagd tot hoogstens 4 m onder het maaiveld',
+  'siteWater.duration': 'hoogstens 14 dagen na de opstart van de bemaling',
+  'siteWater.zone':
+    'Dit geldt niet binnen een beschermingszone type III rond een drinkwaterwinning.',
+  'siteWater.classes': 'Anders beslist het netto opgepompte volume:',
+  'siteWater.class.small': 'tot 30.000 m³: klasse 3, een melding',
+  'siteWater.class.middle':
+    'meer dan 30.000 en tot 180.000 m³: klasse 3 als het grondwater binnen 4 m onder het maaiveld blijft en er hoogstens 1.000 m³ per dag wordt opgepompt, anders klasse 2, een vergunning',
+  'siteWater.class.large': 'meer dan 180.000 m³: klasse 1, een vergunning',
+  'siteWater.more': 'Voorwaarden voor een bemaling in klasse 1, 2 of 3',
+  'siteWater.pump':
+    'Een erkend boorbedrijf plaatst de pomp en meldt elke debietmeter uiterlijk de derde werkdag na de plaatsing, en opnieuw na de ontmanteling.',
+  'siteWater.meter':
+    'Noteer de stand van elke debietmeter op de eerste vijf werkdagen en daarna elke week.',
+  'siteWater.well':
+    'Plaats minstens één peilput: één extra per bijkomende 150 m omtrek van een bouwput, en één per 400 m bij een lijnbemaling. Niet nodig als het water gravitair naar een verzamelput loopt.',
+  'siteWater.control':
+    'De pompen worden automatisch gestuurd, zodat het grondwater niet verder daalt dan elke bouwfase vraagt.',
+  'siteWater.cascade':
+    'In deze volgorde: minder oppompen of het water weer in de grond brengen, het nuttig gebruiken, lozen in oppervlaktewater of een regenwaterafvoer, en pas dan in de riolering.',
+  'siteWater.sewer':
+    'Meer dan 10 m³ per uur in de openbare riolering vraagt de uitdrukkelijke toelating van de exploitant van de zuiveringsinstallatie waarop die is aangesloten.',
+  'siteWater.stop':
+    'Verlaag het grondwater niet langer dan de fase vraagt. Ligt het project langer dan vier weken stil, pas de bemaling dan aan volgens een plan dat een deskundige goedkeurt.',
+  'siteWater.sample':
+    'Binnen 20 m van een perceel met een bekend of mogelijk risico op bodemverontreiniging neemt en analyseert een erkend laboratorium een staal van het water.',
+  'siteWater.permit':
+    'De vergunning kan andere voorwaarden opleggen, en voor een bemaling die vóór 1 juli 2025 is vergund of gemeld, gelden soms andere data.',
+  'siteWater.source':
+    'VLAREM II, bijlage 1, rubriek 53 (versie vanaf 3 november 2026) en art. 5.53.6.1.1 tot 5.53.6.1.6 (vanaf 8 april 2025), zoals gelezen op 23 december 2026. Niet gevalideerd door een specialist. Flie deelt niets in, legt niets vast en dient niets in.',
   'siteDossier.title': 'Papieren in het dossier',
   'siteDossier.hint':
     'Het kantoor houdt het dossier bij. Referenties en kopieën worden hier niet getoond. Vraag het kantoor om een document in te vullen of te verbeteren.',
@@ -3940,6 +3977,12 @@ export const pagesNl: PageMessages = {
   'choices.mobility.count': 'De kilometers van elke arbeider in het jaar, voor de mobiliteitsdag',
   'choices.mobility.note':
     'Standaard uit. Alleen beheerders zien de telling. Ze gebruikt de verplaatsingen die u al vastlegt en bewaart niets extra; uitschakelen verwijdert niets.',
+  'choices.regional.title': 'Regels per gewest op de werfpagina',
+  'choices.regional.question': 'Welke regels toont een werf in haar gewest?',
+  'choices.regional.dust': 'Vlaanderen: stof bij werken in openlucht',
+  'choices.regional.dewatering': 'Vlaanderen: grondwater verlagen',
+  'choices.regional.note':
+    'Beheerders en de werfleiders van de werf zien ze op een actieve werf waarvan het gewest is vastgelegd. Het is advies: er wordt niets vastgelegd of geblokkeerd. Flie heeft hier nog geen regels voor Brussel of Wallonië.',
   'choices.diary.title': 'Werfdagboek: koude en warme dagen',
   'choices.diary.question': 'Wat biedt het werfdagboek aan?',
   'choices.diary.temperature':

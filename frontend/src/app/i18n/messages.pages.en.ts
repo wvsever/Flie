@@ -3072,6 +3072,42 @@ export const pagesEn = {
   'siteDust.article': '(art. {articles})',
   'siteDust.source':
     'VLAREM II, chapter 6.12, binding on contractors since 1 January 2017, as read on 23 December 2026. Not validated by a specialist. Flie records nothing here and blocks nothing.',
+  'siteWater.title': 'Lowering groundwater (Flanders)',
+  'siteWater.scope':
+    'For a dewatering that is technically needed to carry out works or lay utilities.',
+  'siteWater.free': 'No notification or permit under rubric 53 when all four limits are met:',
+  'siteWater.day': 'less than 1,000 m³ pumped a day',
+  'siteWater.year': 'less than 10,000 m³ pumped a year',
+  'siteWater.depth': 'groundwater lowered to at most 4 m below ground level',
+  'siteWater.duration': 'at most 14 days after the dewatering starts',
+  'siteWater.zone':
+    'This does not hold inside a type III protection zone around a drinking-water source.',
+  'siteWater.classes': 'Otherwise the net volume pumped decides:',
+  'siteWater.class.small': 'up to 30,000 m³: class 3, a notification',
+  'siteWater.class.middle':
+    'more than 30,000 and up to 180,000 m³: class 3 when the groundwater stays within 4 m below ground level and at most 1,000 m³ a day is pumped, otherwise class 2, a permit',
+  'siteWater.class.large': 'more than 180,000 m³: class 1, a permit',
+  'siteWater.more': 'Conditions for a dewatering in class 1, 2 or 3',
+  'siteWater.pump':
+    'A recognised drilling company places the pump and reports each flow meter by the third working day after placing it, and again after removing it.',
+  'siteWater.meter':
+    'Write down each flow meter’s reading on the first five working days, then every week.',
+  'siteWater.well':
+    'Place at least one monitoring well: one more for each further 150 m of an excavation’s edge, and one per 400 m along a line. Not needed when the water flows by gravity to a collecting pit.',
+  'siteWater.control':
+    'The pumps are controlled automatically, so the groundwater drops no further than each building phase needs.',
+  'siteWater.cascade':
+    'In this order: pump less or return the water to the ground, use it, discharge it to surface water or a rainwater drain, and only then to the sewer.',
+  'siteWater.sewer':
+    'More than 10 m³ an hour to a public sewer needs the express consent of the operator of the treatment plant it leads to.',
+  'siteWater.stop':
+    'Lower the groundwater no longer than the phase needs. If the project stops for more than four weeks, adjust the dewatering to a plan approved by an expert.',
+  'siteWater.sample':
+    'Within 20 m of a plot with a known or possible soil pollution risk, a recognised laboratory samples and analyses the water.',
+  'siteWater.permit':
+    'The permit can set other conditions, and some dates differ for a dewatering permitted or notified before 1 July 2025.',
+  'siteWater.source':
+    'VLAREM II, annex 1, rubric 53 (version from 3 November 2026) and arts. 5.53.6.1.1 to 5.53.6.1.6 (from 8 April 2025), as read on 23 December 2026. Not validated by a specialist. Flie classifies, records and files nothing.',
   'siteDossier.title': 'Papers on file',
   'siteDossier.hint':
     'The office keeps the dossier. References and copies are not shown here. Ask the office to record or correct a paper.',
@@ -3875,6 +3911,12 @@ export const pagesEn = {
   'choices.mobility.count': 'Each worker’s kilometres of the year, towards the mobility day',
   'choices.mobility.note':
     'Off by default. Only administrators see the count. It uses the travel you already record and stores nothing more; switching it off deletes nothing.',
+  'choices.regional.title': 'Regional rules on a site’s page',
+  'choices.regional.question': 'Which rules does a site show in its region?',
+  'choices.regional.dust': 'Flanders: dust from works in the open air',
+  'choices.regional.dewatering': 'Flanders: lowering groundwater',
+  'choices.regional.note':
+    'Administrators and the site’s supervisors see them on an active site with that region recorded. They are advice: nothing is recorded or blocked. Flie has no rules for Brussels or Wallonia here yet.',
   'choices.diary.title': 'Site diary: cold and hot days',
   'choices.diary.question': 'What does the site diary offer?',
   'choices.diary.temperature': 'A tick list of measures for a day marked as cold or hot',

@@ -2839,3 +2839,15 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Count and access:** `backend/test/worker/travel-days-api.test.ts`: nothing added up while the choice is off; the 10 km a day, driving staff, the bicycle and both ends of the year; earlier years refused; supervisors, workers and visitors refused. `company-choices-api.test.ts` covers the choice itself.
 - **Screen:** `travel-days.spec.ts` and `company-choices.spec.ts`; `tests/e2e/travel-days.spec.ts` on desktop and mobile with Axe, with the switched-on answer as a stub because the choice is one row for the whole company.
 - **Not covered:** a real year of travel; a specialist's or a native speaker's review.
+
+## EV-cfedf0da-7c66-46d7-8e0a-109933d8b063
+
+**Regional rules as company choices, and groundwater in Flanders (BC39)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0128. Hosted CI for the pull request is the authoritative result.
+
+- **Choice, region and access:** `backend/test/worker/regional-rules-api.test.ts` and `company-choices-api.test.ts`: each rule on its own, no rule for another or unknown region or an archived site, another site and a worker refused.
+- **Screen:** `site-regional-rules.spec.ts` (the limits and classes, a rule switched off, no answer) and `company-choices.spec.ts`; `tests/e2e/site-dust.spec.ts` as the site's supervisor, on desktop and mobile with Axe, with the switched-on answer as a stub.
+- **Not covered:** a specialist's or a native speaker's review.

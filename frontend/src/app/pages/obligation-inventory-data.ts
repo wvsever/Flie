@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 3, date: '2026-12-23' } as const;
+export const INVENTORY_VERSION = { number: 4, date: '2026-12-23' } as const;
 
 export interface Text {
   readonly en: string;
@@ -754,16 +754,16 @@ export const INVENTORY: readonly Obligation[] = [
       'Les trajets approuvés avec le mode, la distance et le rôle.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'by-hand',
     note: text(
-      'Agreements of 2023 and 2026 changed the amounts; no royal decree making them binding is recorded.',
-      'Akkoorden van 2023 en 2026 wijzigden de bedragen; er is geen koninklijk besluit geregistreerd dat ze bindend maakt.',
-      'Des conventions de 2023 et 2026 ont modifié les montants ; aucun arrêté royal les rendant obligatoires n’est enregistré.',
+      'The office records each day’s role and kilometres; Flie works out no allowance. Agreements of 2023 and 2026 changed the amounts; no royal decree making them binding is recorded.',
+      'Het kantoor legt per dag de rol en de kilometers vast; Flie berekent geen vergoeding. Akkoorden van 2023 en 2026 wijzigden de bedragen; er is geen koninklijk besluit geregistreerd dat ze bindend maakt.',
+      'Le bureau enregistre chaque jour le rôle et les kilomètres ; Flie ne calcule aucune indemnité. Des conventions de 2023 et 2026 ont modifié les montants ; aucun arrêté royal les rendant obligatoires n’est enregistré.',
     ),
     rules: [],
     registers: ['REG-f8914123-76ae-408a-ad42-755998d8c635'],
     tickets: ['BC5', 'BC35'],
-    adrs: [],
+    adrs: ['0077'],
   },
   {
     id: 'OBL-5e15c0b9-26e8-452f-aae2-45e64c25afe8',
@@ -1885,7 +1885,7 @@ export const INVENTORY: readonly Obligation[] = [
       'Een bemaling melden of laten vergunnen (Vlaanderen)',
       'Notifier un rabattement de nappe ou obtenir un permis (Flandre)',
     ),
-    instruments: ['VLAREM II, annex 1, rubric 53, and art. 5.53.6.1.2'],
+    instruments: ['VLAREM II, annex 1, rubric 53, and arts. 5.53.6.1.1 to 5.53.6.1.6'],
     from: null,
     until: null,
     region: 'flanders',
@@ -1902,16 +1902,16 @@ export const INVENTORY: readonly Obligation[] = [
     ),
     evidence: null,
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
     note: text(
-      'A recognised drilling company places and reports the pump. The rules of Brussels and Wallonia have not been read.',
-      'Een erkend boorbedrijf plaatst en meldt de pomp. De regels van Brussel en Wallonië zijn niet gelezen.',
-      'Une entreprise de forage agréée pose et signale la pompe. Les règles de Bruxelles et de Wallonie n’ont pas été lues.',
+      'Once the company switches it on, Flie shows the limits, classes and conditions on a site recorded in Flanders. It records nothing. The rules of Brussels and Wallonia have not been read.',
+      'Zodra het bedrijf het aanzet, toont Flie de grenzen, klassen en voorwaarden op een werf die in Vlaanderen is vastgelegd. Het legt niets vast. De regels van Brussel en Wallonië zijn niet gelezen.',
+      'Une fois activé par l’entreprise, Flie montre les limites, classes et conditions sur un chantier enregistré en Flandre. Il n’enregistre rien. Les règles de Bruxelles et de Wallonie n’ont pas été lues.',
     ),
     rules: [],
     registers: ['REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c'],
     tickets: ['BC39'],
-    adrs: [],
+    adrs: ['0093'],
   },
   {
     id: 'OBL-efdc5b4a-33ad-479d-8680-a1801304ce9e',
