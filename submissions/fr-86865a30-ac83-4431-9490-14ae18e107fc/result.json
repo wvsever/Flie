@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d770aa91020a1828bbc3584",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-im1"
+  },
+  "baseCommit": "5ac7c4f1db20dd768d879ad1dd00b5507ac701bd",
+  "startedAt": "2026-12-23T12:09:15Z",
+  "completedAt": "2026-12-23T12:20:33Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-045ec1f2-bf98-4581-94fb-775dc5cf2a08",
+    "lk-2575867d-1a19-478e-a4af-c872752342d7",
+    "lk-3ed6e565-9afb-42a1-b521-72f1701a990e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-045ec1f2-bf98-4581-94fb-775dc5cf2a08",
+      "inputSha256": "88673cf8e649a3dceea7eb265ed8bcd8821be3188fb7bafdff5178b65a68a601",
+      "outputSha256": "2ddb40faba4013397b25586f7545f1a01e3841c943e6814d3b313cf8ead30f73",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-20261223-rv3b f1] The third paragraph of art. 9.2.3, § 1 holds two duties in two sentences. (1) The transferor (overdrager) shows a valid certificate to a candidate counterparty; the trigger is a simple request. (2) The owner or holder of a real right hands a valid certificate over to the acquirer; the trigger is the notarial transfer and no request is needed. Bearer, trigger, recipient and moment differ and each sentence can be amended on its own. The record puts both in one action and one actor text.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into two records: showing on simple request (transferor, candidate counterparty) and handover at the notarial transfer (owner or holder of a real right, acquirer). Carry the shared scope, exceptions and validity into both.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": [
+            "e2"
+          ],
+          "resolutionNote": "Verified: two sentences with different bearer, trigger and recipient. Split into lk-938448a3-7569-437f-8176-978c5f75921c (showing on simple request) and lk-6eb08350-9a3c-4916-89a8-b18550982152 (handover at the notarial transfer), each with the shared scope, exceptions and validity.",
+          "resolutionEvidence": [
+            "p-8b53d2f7144bbcfe25bae337"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-20261223-rv3b f2] Art. 9.2.5/3 (version from 7 September 2023) adds a duty in exactly the cases of this paragraph: the owner of a building unit in an apartment building also gives the candidate buyer a copy of the EPC for the common parts. The record does not mention it.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Add a limitation or a linked record: in an apartment building the owner of a unit also hands over a copy of the EPC for the common parts (art. 9.2.5/3, passage p-f336fbbfbc91a41880442467).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 9.2.5/3. It is a separate duty of the owner of a unit; both successors name it in a limitation with the passage. No proposition records it yet; none was found in the corpus.",
+          "resolutionEvidence": [
+            "p-f336fbbfbc91a41880442467"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b53d2f7144bbcfe25bae337",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f336fbbfbc91a41880442467",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-938448a3-7569-437f-8176-978c5f75921c",
+        "lk-6eb08350-9a3c-4916-89a8-b18550982152"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says."
+      ]
+    },
+    {
+      "propositionId": "lk-2575867d-1a19-478e-a4af-c872752342d7",
+      "inputSha256": "a25fef4fcb1167313f2e41525e5677552e55d966b7b113bf9dabe5960866d045",
+      "outputSha256": "30ddfde990d1cce605d89ee65a34ccadbb4aa96a4a54c2804c3f3e0bfea7943c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-20261223-rv3b f1] The third paragraph of art. 9.2.8, § 1 holds two duties in two sentences. (1) The transferor (overdrager) shows a valid certificate to a candidate counterparty; the trigger is a simple request. (2) The owner or holder of a real right hands a valid certificate over to the acquirer; the trigger is the notarial transfer and no request is needed. Bearer, trigger, recipient and moment differ and each sentence can be amended on its own. The record puts both in one action and one actor text.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into two records: showing on simple request (transferor, candidate counterparty) and handover at the notarial transfer (owner or holder of a real right, acquirer). Carry the shared scope, exceptions and validity into both.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": [
+            "e2"
+          ],
+          "resolutionNote": "Verified: two sentences with different bearer, trigger and recipient. Split into lk-4ea6d8d6-7221-4074-913b-e624d37c6f14 (showing on simple request) and lk-ee0fc065-f7c6-4374-b213-3473425c2152 (handover at the notarial transfer), each with the shared scope, exceptions and validity.",
+          "resolutionEvidence": [
+            "p-9029adc7906211d792be0e1e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus claude-20261223-rv3b f2] The record says that a small non-residential unit may have the EPC for small non-residential buildings instead of the ordinary one, but gives only one validity: five years. That is the period of the ordinary certificate (art. 9.2.6, § 4). Art. 9.2.7/1, § 4 gives the certificate for small non-residential buildings ten years from the date it was drawn up. A reader would wrongly treat the certificate of a small unit as expired after five years.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State both periods: five years for the EPC for non-residential buildings (art. 9.2.6, § 4) and ten years for the EPC for small non-residential buildings (art. 9.2.7/1, § 4, passage p-6df54e1ef4e62e035f3994f9), and quote the second as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e4",
+            "e6"
+          ],
+          "resolutionNote": "Verified: art. 9.2.6, § 4 gives five years, art. 9.2.7/1, § 4 gives ten years. Both periods are now stated and quoted. The statement stands in both successors; this record is kept unchanged as history.",
+          "resolutionEvidence": [
+            "p-974cd1eed331f1ce55f05175",
+            "p-6df54e1ef4e62e035f3994f9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-20261223-rv3b f3] Art. 9.2.5/3 (version from 7 September 2023) adds a duty in exactly the cases of this paragraph: the owner of a building unit in an apartment building also gives the candidate buyer a copy of the EPC for the common parts. The record does not mention it.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Add a limitation or a linked record: in an apartment building the owner of a unit also hands over a copy of the EPC for the common parts (art. 9.2.5/3, passage p-f336fbbfbc91a41880442467).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 9.2.5/3. It is a separate duty of the owner of a unit; both successors name it in a limitation with the passage. No proposition records it yet; none was found in the corpus.",
+          "resolutionEvidence": [
+            "p-f336fbbfbc91a41880442467"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f336fbbfbc91a41880442467",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+        "lk-ee0fc065-f7c6-4374-b213-3473425c2152"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says.",
+        "Ministerial decision setting the start dates under art. 9.2.10/1 of the Energiebesluit: not found in the archive; effect: the date from which the certificate must be available per building type stays UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+      "inputSha256": "8293ecb58a2d856783e535a16fd5fd66d382dd2d258a59b68bb1515a29c63c32",
+      "outputSha256": "23b41c3dd391d0144b53712e5213288e99123f1fd5370a1e498ca0285132aba9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus claude-20261223-rv3b f1] The record says that a small non-residential unit may have the EPC for small non-residential buildings instead of the ordinary one, but gives only one validity: five years. That is the period of the ordinary certificate (art. 9.2.6, § 4). Art. 9.2.7/1, § 4 gives the certificate for small non-residential buildings ten years from the date it was drawn up. A reader would wrongly treat the certificate of a small unit as expired after five years.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State both periods: five years for the EPC for non-residential buildings (art. 9.2.6, § 4) and ten years for the EPC for small non-residential buildings (art. 9.2.7/1, § 4, passage p-6df54e1ef4e62e035f3994f9), and quote the second as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e6",
+            "e8"
+          ],
+          "resolutionNote": "Verified: art. 9.2.6, § 4 gives five years, art. 9.2.7/1, § 4 gives ten years. Both periods are now stated and quoted.",
+          "resolutionEvidence": [
+            "p-974cd1eed331f1ce55f05175",
+            "p-6df54e1ef4e62e035f3994f9",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says.",
+        "Ministerial decision setting the start dates under art. 9.2.10/1 of the Energiebesluit: not found in the archive; effect: the date from which the certificate must be available per building type stays UNKNOWN."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-19942e00-cac6-41ca-b70b-ef00717d68f7",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "all 7 inline records valid (evidence check)"
+    },
+    {
+      "command": "validate.proposition fr-19942e00-cac6-41ca-b70b-ef00717d68f7",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "all 7 inline records valid (graph check)"
+    },
+    {
+      "command": "validate.proposition fr-19942e00-cac6-41ca-b70b-ef00717d68f7",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "all 7 inline records valid (schema check)"
+    },
+    {
+      "command": "validate.history fr-a96a247b-b3f3-4e0e-84cb-202c7d5fdca1",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "history rules answered OK for the inline records"
+    }
+  ],
+  "notes": "Corrects the findings of the INITIAL_REVIEW of package lp-f9de4e080e26193762a1eaf8 (session claude-20261223-rv3b); only the records needing a change were claimed."
+}
