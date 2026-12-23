@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-665d775a-17cd-46af-8a23-a553b05a875a",
   "kind": "obligation",
   "title": "VLAREL art. 53/6, 7°, 8°, 9°, 12° and 13° (wording from 8 April 2025 to 31 December 2026; repeated from 1 January 2027): a recognised drilling company works on classified installations only when the permit or acknowledged notification is available, notifies the start of all drilling and backfilling works in advance through the Databank Ondergrond Vlaanderen web application to the competent authority and the department, keeps for the supervisors an inventory of all works of the last five years (unique DOV code, drilling report, permit date or a statement that the installation is not classified), sends at least every two months an inventory of works with the drilling reports in DOV format, sends the dewatering flow-meter data of VLAREM II art. 5.53.6.1.2, § 2 within the set terms and sends the report of VLAREM II art. 5.53.6.6.1 within two months",
@@ -106,6 +106,7 @@
     "What the art. 5.53.6.6.1 report is (fourth subparagraph) was not read here.",
     "Archived Codex Vlaanderen consolidation of VLAREL (decree of the Flemish Government of 19 November 2010, source flemish-vlarel-2010, SHA-256 a93b4ad3…), plain text without version IDs; the article heading in the passage gives the start (and, where shown, end) date of the cited wording. Later amendments and the authentic text in the Belgian Official Gazette were not checked.",
     "Successor wording (checked 10 December 2026 in the same saved Codex copy): points 7° to 10°, 12° and 13° keep the same wording in the art. 53/6 version from 1 January 2027 (passage p-092a2bc275e1c228fb9e8f81), whose only change is a new point 11° (GPS tracking of drilling equipment, lk-cc9c7408-40f0-431c-a80c-49ac19bc691b). No successor proposition is needed because the quoted wording does not change.",
+    "LR5 improvement 2026-12-23: split into lk-a7efa27e-7c78-4477-b590-80aabb1616fc (7°, with its clause on the applicable environmental conditions), lk-45f7f24c-4bdf-4846-b338-e05e5fddc21b (8°), lk-8e3b9b81-9844-4d02-99c1-3e04bd50fd71 (9°), lk-9bec2a04-1cf7-4f3c-aa98-f9dbea41a722 (12°, with the terms and transitional exclusion of VLAREM II art. 5.53.6.1.2, § 2, and DEPENDS_ON lk-8a43afdf-d5d4-459a-b13d-1fb56916d123) and lk-b3e938dd-5f03-4367-b5a5-b7955d6f06b8 (13°, with VLAREM II art. 5.53.6.6.1, fourth subparagraph).",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, worker or installation is covered, that anyone holds a valid recognition, or that anyone complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "secondOpinions": [
@@ -116,14 +117,16 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "2fd4a442e7e5d9e92b67f65374bc0e4f6ed2f0cc718fec4d3aa5bafcf0b64aba",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: VLAREL art. 53/6 was read in full in the version quoted (ending 31 December 2026) and in the version from 1 January 2027, where points 7° to 9°, 12° and 13° are word for word the same; the permit condition, the prior notice through the DOV web application, the five-year inventory, the two-monthly inventory and the two-month report are as quoted. Fable added quote e6, the opening words naming the recognised drilling company as the actor. It bears on a company holding a drilling recognition."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining five use requirements of art. 53/6 (7°, 8°, 9°, 12°, 13°) with different triggers and deadlines; two blind Opus initial reviews of package lp-76ebe38e3b498343bdcee9c0 (claude-w25-rev-a and claude-w25-rev-b) and the overlapping package lp-6a98f951f92a63f3366e6dcf asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-a7efa27e-7c78-4477-b590-80aabb1616fc",
+      "lk-45f7f24c-4bdf-4846-b338-e05e5fddc21b",
+      "lk-8e3b9b81-9844-4d02-99c1-3e04bd50fd71",
+      "lk-9bec2a04-1cf7-4f3c-aa98-f9dbea41a722",
+      "lk-b3e938dd-5f03-4367-b5a5-b7955d6f06b8"
+    ]
   }
 }

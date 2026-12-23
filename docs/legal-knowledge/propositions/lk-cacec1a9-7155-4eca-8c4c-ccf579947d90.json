@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-cacec1a9-7155-4eca-8c4c-ccf579947d90",
+  "kind": "deadline",
+  "title": "GIPOD implementing decree of 9 December 2016, art. 5, fourth paragraph (in force 1 January 2017): an administrative fine imposed under GIPOD decree art. 16 must be paid within thirty days after the decision has become final; where the person does not appeal, the text refers to the period of thirty days from the posting of the registered letter or from the date of the letter against receipt notifying the decision, and after a confirming decision of the appeal body the person pays within thirty days after receiving that decision",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "sourceSha256": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+      "passageId": "p-f7ea911ef6c876803c389bd2",
+      "versionId": "1305666",
+      "versionStart": "2017-01-01",
+      "versionEnd": "",
+      "quote": "De administratieve geldboete moet worden betaald binnen dertig dagen nadat de beslissing definitief is geworden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "sourceSha256": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+      "passageId": "p-f7ea911ef6c876803c389bd2",
+      "versionId": "1305666",
+      "versionStart": "2017-01-01",
+      "versionEnd": "",
+      "quote": "Als de betrokkene niet in beroep gaat, is dat binnen de termijn van dertig dagen vanaf de datum van de afgifte op de post van de aangetekende brief of vanaf de datum van de brief tegen ontvangstbewijs, vermeld in artikel 16, § 2, derde lid. In geval van een bevestigende beslissing door de beroepsinstantie moet de betrokkene de administratieve geldboete betalen binnen dertig dagen na ontvangst van de beslissing van de beroepsinstantie."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "sourceSha256": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+      "passageId": "p-9ecd975e8673189c934d48e0",
+      "versionId": "1367567",
+      "versionStart": "2019-03-24",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op 1 januari 2017 met uitzondering van artikel 1, 2 en 4, die in werking treden op 1 juni 2021."
+    }
+  ],
+  "actor": {
+    "text": "The natural or legal person on whom the administrative fine was imposed.",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Pays the administrative fine within thirty days after the decision has become final.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "An administrative fine was imposed under GIPOD decree art. 16 and the decision has become final.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Without appeal: thirty days from the date the registered letter was posted or from the date of the letter against receipt by which the decision was notified (art. 16, § 2, third paragraph). The record reads this elliptic sentence as the payment period where no appeal is lodged; see the limitations.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "After a confirming decision of the appeal body: within thirty days after receipt of that decision.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Implementing art. 5 in force since 1 January 2017 (implementing art. 9).",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Thirty days.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen open-data consolidation of the GIPOD implementing decree of 9 December 2016 (SHA-256 4c24587d…). Art. 5 version 1305666 (from 1 January 2017) is the only version of that article in the archive. Amendments after the archive date were not checked.",
+    "The second sentence of the paragraph reads 'Als de betrokkene niet in beroep gaat, is dat binnen de termijn van dertig dagen vanaf de datum van de afgifte op de post van de aangetekende brief of vanaf de datum van de brief tegen ontvangstbewijs, vermeld in artikel 16, § 2, derde lid.' It is elliptic: this record reads it as fixing the payment period when no appeal is lodged; it could also be read as saying when the decision becomes final. Which reading is correct is not established here.",
+    "The fine rule itself, with the notice of the decision that states how and within what period to pay and to appeal, is in lk-d2b4122e-4a56-47cb-88d0-902e90da5bdb. The appeal route and its period are not set in art. 5 and were not researched. Art. 5, fifth paragraph charges officials of the Vlaamse Belastingdienst with issuing the writ of execution under decree art. 16, § 3, second paragraph, and collecting the fine; not restated as a claim.",
+    "Flie does not connect to GIPOD; a company could record the date of a fine decision and its payment date as its own office data, never as a computed legal deadline.",
+    "LR5 improvement 2026-12-23: split from the compound record lk-37ec7331-aac5-499d-ab99-462f926bdc99, which blind Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-8b87a5b6375810d5dfcfca4e) found joined three rules with different actors and triggers; this record states the payment term of implementing art. 5, fourth paragraph, and marks the reading of its second sentence as an interpretation (claude-w25-rev-b). Quotations re-checked against the archived Codex text. The original keeps its text and history.",
+    "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound GIPOD fine record: the payment term (implementing art. 5, fourth paragraph)."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-d2b4122e-4a56-47cb-88d0-902e90da5bdb",
+      "evidenceIds": ["e1"],
+      "note": "The payment term applies to an administrative fine imposed under GIPOD decree art. 16."
+    }
+  ],
+  "review": null
+}

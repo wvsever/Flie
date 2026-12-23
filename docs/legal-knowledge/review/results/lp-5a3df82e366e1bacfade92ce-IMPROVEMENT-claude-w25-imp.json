@@ -1,0 +1,363 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5a3df82e366e1bacfade92ce",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:33:22Z",
+  "completedAt": "2026-12-23T18:45:45Z",
+  "assigned": [
+    "lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3",
+    "lk-9a679cc0-65bd-4581-98f5-96e2351f7695",
+    "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+    "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e",
+    "lk-d00297ce-8b00-49bd-b636-0989a40a2161",
+    "lk-f25f2a8b-9b57-4754-989c-35c95b09a9ad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3",
+      "inputSha256": "742bda1e485521e649afee296eff90d20655e89c480051bf5a3fd8540f340d58",
+      "outputSha256": "c360ebf99377f739f49d0b9f28624ac49a0416a61a15e759387e35b2c9d37df5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus a f1] The fourth condition refers to the royal-decree power of art. 4 of the 1939 Act; in Flanders the architect exemptions are set by the Flemish Government decree of 23 May 2003 (stated in lk-0b854c15-4ac4-4ebc-976f-31588df5be0b, art. 1/1: interior conversions and outer-surface works that do not change the stability are exempt). Not read here in the source, so only a cross-reference is suggested; the record's conclusion does not depend on it because permit-free acts need no prior permit and so fall outside the art. 4 duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e13"],
+          "proposedCorrection": "Add a cross-reference to lk-0b854c15-4ac4-4ebc-976f-31588df5be0b (Flemish architect-exemption decree of 23 May 2003) next to the royal-decree power.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 1/1, 1°, of the Flemish architect-exemption decree of 23 May 2003 (version from 17 July 2021, Codex 1428823) is quoted as e14 and the fourth condition now cross-refers to lk-0b854c15-4ac4-4ebc-976f-31588df5be0b for points 1° and 2° (interior and outer-surface works only where they neither solve a construction problem nor change stability); how that decree relates to the royal-decree power of art. 4 is left unexamined (limitation).",
+          "resolutionEvidence": ["e14", "p-f048d38230661e950fb4317b"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus b f1] The temporal account overlaps the timing entries of lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2 (art. 2.1) and lk-fb7f3634-2929-4dc1-a733-20ca35877d34 (arts. 3.1 and 3.2), which also state that the architect condition was added by the decree of 10 July 2026; this record is the dedicated amendment/transition record, so it is not a true duplicate, but the relationship is only named in a limitation.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Optionally add explicit relationship edges to the two current-text records.",
+          "resolutionNote": "Limitation 5 already names lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2 and lk-fb7f3634-2929-4dc1-a733-20ca35877d34 as the current-text records; no typed edge was added because none of DEPENDS_ON, EXCEPTION_TO, DEFINES, AMENDS or IMPLEMENTS is supported between this transition record and those records by the quoted texts.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "p-6ec7e2272857d66f9ddc5c96",
+            "p-d54638ea71939790ebb0e894"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f048d38230661e950fb4317b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "architect-exemption decree art. 1/1, version 1428823"
+        },
+        {
+          "passageId": "p-be6b9043b17948e01a76cc64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Architect Act art. 4"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Cross-reference to the Flemish architect-exemption decree added with a quotation; the conclusion of the record is unchanged."
+    },
+    {
+      "propositionId": "lk-9a679cc0-65bd-4581-98f5-96e2351f7695",
+      "inputSha256": "696d31b4de4bd2a95b0948d4d8e3f67678a649fdda91d545c7f629bc9d61518d",
+      "outputSha256": "9e7c1dff3ff8e04ae3ab2d9a26cfb22a4f5960665646d815317d75e536b16f7d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1] The action says the text does not say who delivers the acknowledged archaeology note and that the applicant's role is only a consequence, not a stated duty, and the limitations present Immovable Heritage Decree art. 5.4.4 on this point only as a future version (lk-f82ea037). The version of art. 5.4.4 in force from 1 April 2019 (Codex version 1349469, third paragraph, p-807c5b5f940d34543805490c) states the same limit for applications under arts. 5.4.1 and 5.4.2 with a notified archaeology note and expressly cross-refers to arts. 32, §§ 1 to 3, 46, § 1, and 66, §§ 1, 2, 2/1 and 3: the authority may decide within those periods only if 'de aktename van de gemelde archeologienota bezorgd is door de vergunningsaanvrager voorafgaand aan het verlenen van de vergunning'. The linked instrument in force thus names the permit applicant as the one who delivers the acknowledgement before the permit is granted; the record misses this and misstates the coverage of art. 5.4.4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add Immovable Heritage Decree art. 5.4.4, third paragraph (version 1349469 from 1 April 2019, p-807c5b5f940d34543805490c) as evidence; state that the acknowledgement of the notified archaeology note is delivered by the permit applicant before the permit is granted (the applicant, typically the client, is the actor who must deliver it); remove the statement that no text says who delivers it; and correct the limitation so that the current art. 5.4.4 version is named alongside the future placeholder version stated in lk-f82ea037.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Immovable Heritage Decree art. 5.4.4, third paragraph, version 1349469 from 1 April 2019 (p-807c5b5f940d34543805490c), is quoted in full as e10 and added as a condition: the permit applicant delivers the acknowledgement of the notified archaeology note before the permit is granted, and the authority may decide within the periods of arts. 32, §§ 1-3, 46, § 1, and 66, §§ 1, 2, 2/1 and 3 only then. The action no longer says that no text names who delivers it (the passive wording is now limited to arts. 32, 46 and 66), the title names the applicant, and limitation 3 names the current art. 5.4.4 version alongside the future version 1513606 stated in lk-f82ea037.",
+          "resolutionEvidence": ["e10", "p-807c5b5f940d34543805490c"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus b f1] The record says the text does not say who delivers the acknowledged archaeology note and that the applicant's role is only a consequence, and its limitations point only to a future version of Immovable Heritage Decree art. 5.4.4 (lk-f82ea037). But the version of art. 5.4.4 in force now (Codex version 1349469, from 1 April 2019, passage p-807c5b5f940d34543805490c), third paragraph, states the same limit on deciding (citing arts. 32, §§ 1-3, 46, § 1, and 66, §§ 1, 2, 2/1 and 3 of the Environmental Permit Decree) and names the applicant: 'als de aktename van de gemelde archeologienota bezorgd is door de vergunningsaanvrager voorafgaand aan het verlenen van de vergunning'. The linked binding instrument therefore does say who delivers the acknowledgement and requires delivery before the permit is granted; the record's actor/action reading and its limitation are materially incomplete for the applicant (typically the construction client or the company).",
+          "resolution": "RESOLVED",
+          "missingSource": "flemish-heritage-decree-2013 art. 5.4.4, third paragraph, version 1349469 (from 2019-04-01) not cited",
+          "proposedCorrection": "Cite Heritage Decree art. 5.4.4, third paragraph (version from 1 April 2019), as the parallel binding rule; state that under it the acknowledgement of the notified archaeology note is delivered by the permit applicant before the permit is granted; remove the claim that the texts do not say who delivers it (limit that remark to the wording of arts. 32, 46 and 66), and correct the limitation that refers only to the future version of art. 5.4.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1: art. 5.4.4, third paragraph (version 1349469 from 1 April 2019), quoted as e10 and stated as a condition; the claim that the texts do not say who delivers the note is limited to the wording of arts. 32, 46 and 66; the limitation now names the current and the future art. 5.4.4 versions. The actor of this record stays the authority, whose limit on deciding is the rule recorded.",
+          "resolutionEvidence": ["e10", "e1", "p-807c5b5f940d34543805490c"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f2] The limitation still says whether the versions are in force on 9 December 2026 was not verified; the archived Codex consolidation shows versions 1495836, 1495837 and 1495840 with only placeholder end dates (2999-12-31) and future versions with the unset 3000-01-01 start, so the 23 February 2024 versions are the archived current versions.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the archived consolidation shows no later version in force; keep the general caveat on the snapshot date.",
+          "resolutionNote": "Limitation 0 now states that arts. 32, 46 and 66 are shown with the publisher's end date 2999-12-31 (end condition DateToBeDeterminedByFlemishGovernment) and that the only later archived versions are the 3000-01-01 placeholders, so the 23 February 2024 versions are the archived current versions; amendments after the archive snapshot remain unverified.",
+          "resolutionEvidence": ["e1", "e3", "e4", "p-72c994614513dcb9b281b3f4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72c994614513dcb9b281b3f4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 32"
+        },
+        {
+          "passageId": "p-807c5b5f940d34543805490c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Heritage Decree art. 5.4.4, version 1349469"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Applicant's delivery duty from the linked Heritage Decree art. 5.4.4 added with a quotation; currency limitation corrected."
+    },
+    {
+      "propositionId": "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+      "inputSha256": "faa2e594a82ebc1fd9d5646747be6f7dfe8a362aeeacee322a93880d47d554b9",
+      "outputSha256": "5027120d2385523ef5b3ccf7a11ef5fef348cce7a0650faf5900a40fc66bcd2f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "[Opus a f1] The fifth subparagraph (per-phase counting of the two-, three- and five-year lapse periods) is a separate rule that also governs the lapse grounds of lk-90cdd325; it is now clearly marked as a separate rule, which is acceptable, but it could sit in its own record or in the lapse-ground record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Optionally move the per-phase rule to its own record or to lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c and keep a cross-reference here.",
+          "resolutionNote": "The per-phase counting rule now has its own successor record lk-1dfe4d18-8eed-411b-9edc-86d4393d72e7; the extension stays in lk-53ac5bda-c125-4904-aa32-7f38eac2e830.",
+          "resolutionEvidence": ["e5", "p-6f46bbba925346795895dd90"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/2",
+          "evidenceIds": ["e5"],
+          "explanation": "[Opus b f1] The record joins the extension procedure of art. 99, § 1, second to fourth subparagraphs (request by the holder, external cause, secured mail three months before expiry, limited refusal grounds, deemed approval, extension of points 3° to 6°) with the per-phase counting rule of the fifth subparagraph. The record itself calls the latter a 'separate rule ..., not a condition of the extension'. It has a different trigger (the permit expressly mentions phases) and a different consequence (all two-, three- and five-year lapse periods of the first subparagraph are counted per phase, whether or not any extension is requested), and it is independently amendable. No other ACTIVE record states the per-phase rule (lk-90cdd325 only points to it), so it needs its own record rather than deletion.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split: keep this record for the extension of the two-year start period (second to fourth subparagraphs) and create a successor record for art. 99, § 1, fifth subparagraph (version from 20 August 2026), the per-phase counting of the lapse periods; remove the phase rule from the title and timing here and link the two records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-53ac5bda-c125-4904-aa32-7f38eac2e830 holds the extension of the two-year start period (request, external cause, secured mail three months before expiry, two refusal grounds, deemed approval, extension of points 3° to 6°); lk-1dfe4d18-8eed-411b-9edc-86d4393d72e7 holds the per-phase counting of the two-, three- and five-year lapse periods with the later phases counted from their start date. Both carry SPLIT_FROM and DEPENDS_ON lk-90cdd325; this record is SPLIT with both successors. In the archived Codex layout these are the second and third subparagraphs and the last (fourth) subparagraph of § 1, which the successors state.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "p-6f46bbba925346795895dd90"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f46bbba925346795895dd90",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 99, § 1, version 1548810"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Split into two atomic successors; original kept as history with lifecycle SPLIT and review null.",
+      "successorIds": [
+        "lk-53ac5bda-c125-4904-aa32-7f38eac2e830",
+        "lk-1dfe4d18-8eed-411b-9edc-86d4393d72e7"
+      ]
+    },
+    {
+      "propositionId": "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e",
+      "inputSha256": "7ac71cc125bd883dc731433568bd6366912dd29c6f3f2ce41278f37ce2893132",
+      "outputSha256": "ba869acb89ff69f909719bc73d6b5352296b35c4dd25a8e349c59e7d4ca179f8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title states the rule of art. 153/1 of the Government decree as an operative part of this record although lk-5af706ec-9856-4523-a1bf-4cf1ef270479 states it; as a derogation from the second paragraph in a linked instrument its mention is justified, but it should read as a cross-referenced qualification rather than a second operative rule. The sixth paragraph of art. 14/1 (outages of municipal, provincial or regional internal case systems) is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Phrase art. 153/1 in the title as 'notifications are digital in all cases under art. 153/1 (lk-5af706ec)'; optionally add the sixth-paragraph enabling power for internal-system outages to the outage condition.",
+          "resolutionNote": "In successor lk-97f0e961-a06a-4460-ac0a-540746bf9270 art. 153/1 is no longer part of the action; the title states it in parentheses as the rule stated in lk-5af706ec, and a condition labels it a cross-referenced qualification from a linked instrument. The sixth-paragraph power for outages of internal case systems of a municipality, province or the Flemish Region is quoted (e5) and added to the powers condition.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-0ac10a81ee6d0f7df915f403",
+            "p-b033d1d21b53676655cc739a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e3"],
+          "explanation": "[Opus b f1] Art. 14/1, fourth paragraph, is a distinct obligation: where the authority finds that documents of an application, request, notification or administrative appeal filed on paper were drafted digitally, it may ask the filer to provide them digitally and the filer complies without delay. Its trigger (an authority request after a paper filing), its actors (including the appellant, who is outside the second-paragraph list) and its consequence differ from the digital-filing duty of the second paragraph and its French-language derogation; it is independently amendable.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split the fourth paragraph (request to provide digitally drafted documents, compliance without delay) into a successor record and keep this record for the second-paragraph digital-filing list with the third-paragraph French-language derogation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-a1fbafc9-3953-440c-b206-0a6cd14e95d0 holds the fourth paragraph (the authority may ask a paper filer, including an appellant, to provide digitally drafted documents digitally; they comply without delay); lk-97f0e961-a06a-4460-ac0a-540746bf9270 keeps the second-paragraph list, the third-paragraph French-language derogation and the fifth- and sixth-paragraph powers. Both carry SPLIT_FROM; this record is SPLIT with both successors.",
+          "resolutionEvidence": ["e3", "p-0ac10a81ee6d0f7df915f403"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e4"],
+          "explanation": "[Opus b f2] The action and title also state as this record's own rule that all notifications are filed digitally under art. 153/1 of the Government decree of 27 November 2015, which is the main rule of lk-5af706ec-9856-4523-a1bf-4cf1ef270479. Mentioning it as a linked derogation is useful, but stating it as part of this record's action duplicates that record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep art. 153/1 as a cross-referenced derogation (relationship to lk-5af706ec) and drop it from the action/title as a rule of this record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Art. 153/1 is dropped from the action of lk-97f0e961-a06a-4460-ac0a-540746bf9270 and kept only as a cross-referenced qualification naming lk-5af706ec-9856-4523-a1bf-4cf1ef270479; no reverse edge is added because lk-5af706ec already holds a DEPENDS_ON edge towards art. 14/1.",
+          "resolutionEvidence": ["e4", "p-b033d1d21b53676655cc739a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 14/1, version 1479317"
+        },
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Government decree art. 153/1"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Split into two atomic successors; original kept as history with lifecycle SPLIT and review null. lk-5af706ec-9856-4523-a1bf-4cf1ef270479 (not assigned) holds a DEPENDS_ON edge to this record and now shows DEPENDENCY_ON_INACTIVE; it should be retargeted to lk-97f0e961-a06a-4460-ac0a-540746bf9270.",
+      "successorIds": [
+        "lk-97f0e961-a06a-4460-ac0a-540746bf9270",
+        "lk-a1fbafc9-3953-440c-b206-0a6cd14e95d0"
+      ]
+    },
+    {
+      "propositionId": "lk-d00297ce-8b00-49bd-b636-0989a40a2161",
+      "inputSha256": "2a7914bf3ce09927e33b109f35dd2c50854d035be5aecb5b6ef3c8dbc1d97b90",
+      "outputSha256": "76e500aac517dfe7dc1b67f19509958e9b64cec04032c59c374b9aa3858b1f45",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "evidenceIds": ["e6"],
+          "explanation": "[Opus b f1] The record joins the art. 111 decision period with the deemed acknowledgement and the art. 112 start rule. That chain is a justified composite (it fixes the moment from which a notified project may start). The analogous application of the lapse rules of arts. 99 and 101 to the acknowledgement (art. 112, second paragraph) is a separate consequence, but it is stated only as a pointer and the record says its effects were not researched.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally move the art. 112, second paragraph, lapse analogy to its own record or a relationship to the art. 99/101 records.",
+          "resolutionNote": "The art. 112, second paragraph, analogy stays a pointer in this record (it adds no separate content) and now names lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c (art. 99 lapse grounds) and lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7 (art. 101 suspension) with DEPENDS_ON relationships bound to e6.",
+          "resolutionEvidence": ["e6", "p-6013a581d810fb30d3308212"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6013a581d810fb30d3308212",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 112"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "DEPENDS_ON edges to the art. 99 and art. 101 records added for the art. 112 lapse analogy."
+    },
+    {
+      "propositionId": "lk-f25f2a8b-9b57-4754-989c-35c95b09a9ad",
+      "inputSha256": "fc9a4c32c0060ba1d8fe84586062ae6aeacc08bbf7ab4183c845153f5312e361",
+      "outputSha256": "27927879b39ac371d271b06b6ca0889bd6f5f50f792ab43502305e1723af6fa4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] The Codex future placeholder version 1513497 shows only the reworded first paragraph ('Het administratieve beroep schorst ...'); Codex placeholders can show only the amended part (arts. 46 and 66 are shown as '...'), so saying the future text 'no longer lists the three non-suspensive cases' is an inference, not established by the text read.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say that the future placeholder shows only a reworded first paragraph and that whether the three derogations remain was not established.",
+          "resolutionNote": "Limitation 1 now says only that the future placeholder version 1513497 shows the reworded sentence ('Het administratieve beroep schorst ...') without the three derogations, that Codex placeholders may show only an amended part (arts. 46 and 66 shown as '...'), and that whether the derogations would remain was not established.",
+          "resolutionEvidence": ["e1", "p-9965ad24242daa1ac3ff8bf9", "p-92f27ffe13330e23ce4e32be"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e94f33cee78e11eff55837ee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 55, version 1254580"
+        },
+        {
+          "passageId": "p-9965ad24242daa1ac3ff8bf9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 55, future version 1513497"
+        },
+        {
+          "passageId": "p-92f27ffe13330e23ce4e32be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 46, future version 1513488"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Limitation on the future placeholder version narrowed to what it shows."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 in a worktree of cd757a12c779; 8781 propositions, no error"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 8781 records, 2791 edges, 0 errors, 0 dependency cycles; lk-5af706ec DEPENDENCY_ON_INACTIVE warning towards split lk-c4bc925b"
+    },
+    {
+      "command": "Factory validate.proposition",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-79d90000-cff8-4d91-980e-cc2dbf371f6e (schema, evidence, graph): 10 of 10 valid, allValid true, no warning or error diagnostics"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-e83f891c-9bc8-4d59-8429-64f0ebdbe6b6: allValid true; IMPROVEMENT_CHAIN_REQUIRED warnings name the input and output digests used in the items"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results <staging folder>",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-5a3df82e366e1bacfade92ce, fence 1039 (scope improvement:lp-f7dd546be9bd8cf63aa70de7). Findings handled: the FINAL_REVIEW results of claude-w25-rev-a and claude-w25-rev-b. New successors lk-53ac5bda-c125-4904-aa32-7f38eac2e830, lk-1dfe4d18-8eed-411b-9edc-86d4393d72e7, lk-97f0e961-a06a-4460-ac0a-540746bf9270, lk-a1fbafc9-3953-440c-b206-0a6cd14e95d0 are delivered in propositions and named in successorIds; they are not package members, so they are not items. lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c (not assigned) still cites lk-b9f100f9 as 'second to fifth subparagraphs' in a limitation (no typed edge)."
+}

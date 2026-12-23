@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
   "kind": "deadline",
   "title": "Environmental Permit Decree art. 99, § 1, second to fifth subparagraphs (version from 20 August 2026): at the holder's request the two-year start period can be extended by two years if the holder shows that non-execution results from an external cause not attributable to him; the request must be sent by secured mail at least three months before the original two-year period ends, on pain of lapse; the authority refuses only for lack of such a cause or conflict with since-changed planning or subdivision rules, and a missing decision by the end of the original period counts as approval; an approved extension also extends the periods of the first subparagraph, points 3° to 6° (the five-year periods), by two years, but the text does not list the three-year interruption period of point 2°; where the permit expressly mentions phases, the two-, three- and five-year periods are counted per phase, those of the second and later phases from the start date of the phase concerned",
@@ -113,6 +113,7 @@
     "No extension follows from delay alone: the holder must request it in time and show an external cause not attributable to him. Whether the suspension grounds of art. 101 affect the calculation was not researched.",
     "For Flie: an office reminder could be derived from the final permit date (two years minus three months), shown as the company's own planning aid; Flie must not file the request or claim that an extension was granted or deemed granted.",
     "LR5 improvement 2026-12-23: after a GPT-6.2 initial review (gpt62-lr7c-20261220-1724-6f9c) and two blind Opus initial reviews (claude-w25-rev-a and -b), the extension consequence is bound to points 3° to 6° (not the interruption period of 2°), and the per-phase counting rule is moved from the conditions to a separate timing entry with the first and later phases distinguished.",
+    "LR5 improvement 2026-12-23: split into lk-53ac5bda-c125-4904-aa32-7f38eac2e830 (extension) and lk-1dfe4d18-8eed-411b-9edc-86d4393d72e7 (per-phase counting) after an Opus final review (claude-w25-rev-b); this record is kept as history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -129,5 +130,13 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the extension of the two-year start period (art. 99, § 1, second and third subparagraphs) with the separate per-phase counting rule of the last subparagraph of § 1; an Opus final review (claude-w25-rev-b, 23 December 2026) found these to be separate rules with different triggers and consequences. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-53ac5bda-c125-4904-aa32-7f38eac2e830",
+      "lk-1dfe4d18-8eed-411b-9edc-86d4393d72e7"
+    ]
+  }
 }
