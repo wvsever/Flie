@@ -41,6 +41,7 @@
     "rehearse:backup": "node scripts/backup-rehearsal.ts",
     "rehearse:bootstrap": "node scripts/bootstrap-rehearsal.ts",
     "rehearse:node-host": "node scripts/node-host-rehearsal.ts",
+    "qualify:ciao": "npm run -s build:qualify-ciao -w backend && node backend/dist/qualify-ciao.mjs",
     "bootstrap:admin": "node scripts/bootstrap-admin.ts",
     "demo": "npm run build -w frontend && node scripts/demo-data.ts --reset && npm run dev -w backend",
     "demo:reviewer": "npm run build -w frontend && node scripts/demo-data.ts --reset && npm run dev -w backend -- src/worker/demo-entry.ts --var DEMO_MODE:authenticated-demo",
