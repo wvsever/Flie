@@ -32,6 +32,9 @@ const party = (over: Partial<ChainParty>): ChainParty => ({
   declarationReference: null,
   declaredOn: null,
   declarationNote: null,
+  instructionsClause: false,
+  instructionsClauseOn: null,
+  instructionsClauseReference: null,
   version: 1,
   ...over,
 });
@@ -210,5 +213,81 @@ describe('ProjectChain', () => {
       );
     await settle(fixture);
     expect(text()).toContain('13 digits or letters, without I or O');
+  });
+
+  // BC26, ADR 0047 amendment of 7 December 2026: the art. 31 instructions clause per contract.
+  it('records the instructions clause on a contract with a day and reference, never the client', async () => {
+    const { fixture, http, root, text, button } = await render([
+      party({}),
+      party({
+        id: 'm',
+        parentId: 'c',
+        role: 'main-contractor',
+        name: 'Synthetic Builders',
+        ownCompany: true,
+        declarationStatus: 'not-declared',
+      }),
+      party({
+        id: 'p',
+        parentId: 'm',
+        role: 'subcontractor',
+        name: 'Plastering',
+        declarationStatus: 'not-declared',
+        version: 4,
+      }),
+    ]);
+    expect(root.querySelector('[data-testid=chain-clause-c]')).toBeNull();
+    expect(root.querySelector('[data-testid=chain-clause-p]')?.textContent).toContain(
+      'Instructions clause: not recorded.',
+    );
+    expect(text()).toContain('art. 31');
+    const record = [...root.querySelectorAll('button')].find(
+      (b) => b.getAttribute('aria-label') === 'Record the instructions clause for Plastering',
+    );
+    record?.click();
+    await settle(fixture);
+    const box = root.querySelector<HTMLInputElement>('input[name=instructionsClause]');
+    if (box === null) throw new Error('no clause box');
+    box.checked = true;
+    box.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    const day = root.querySelector<HTMLInputElement>('input[name=instructionsClauseOn]');
+    const reference = root.querySelector<HTMLInputElement>(
+      'input[name=instructionsClauseReference]',
+    );
+    if (day === null || reference === null) throw new Error('no clause details');
+    day.value = '2026-11-20';
+    day.dispatchEvent(new Event('input'));
+    reference.value = 'Contract SYN-7';
+    reference.dispatchEvent(new Event('input'));
+    button('Save')?.click();
+    await settle(fixture);
+    const patch = http.expectOne('/api/v1/chain-parties/p');
+    expect(patch.request.method).toBe('PATCH');
+    expect(patch.request.body).toEqual({
+      version: 4,
+      instructionsClause: true,
+      instructionsClauseOn: '2026-11-20',
+      instructionsClauseReference: 'Contract SYN-7',
+    });
+    patch.flush({});
+    await settle(fixture);
+    http.expectOne('/api/v1/projects/p1/chain').flush({
+      parties: [
+        party({}),
+        party({
+          id: 'p',
+          parentId: 'c',
+          role: 'main-contractor',
+          name: 'Plastering',
+          declarationStatus: 'not-declared',
+          instructionsClause: true,
+          instructionsClauseOn: '2026-11-20',
+          instructionsClauseReference: 'Contract SYN-7',
+        }),
+      ],
+    });
+    await settle(fixture);
+    expect(text()).toContain('Instructions clause: recorded (20 Nov 2026 · Contract SYN-7).');
   });
 });
