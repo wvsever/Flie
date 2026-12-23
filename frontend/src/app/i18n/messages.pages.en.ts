@@ -4135,6 +4135,34 @@ export const pagesEn = {
   'choices.workerScreens.trips': 'Drivers record trips on the phone',
   'choices.workerScreens.materials': 'Workers book material on work orders',
   'choices.workerScreens.signature': 'Customer signs on the worker’s phone',
+  'choices.workerScreens.firstAid': 'Workers see a first-aid card',
+  'choices.workerScreens.firstAidLink': 'What the first-aid card says',
+  'firstAid.title': 'First aid',
+  'firstAid.people': 'Who gives first aid',
+  'firstAid.reach': 'How to reach them',
+  'firstAid.boxPlace': 'Where the first-aid box is',
+  'firstAid.prevention': 'Prevention advisers',
+  'firstAid.workRulesPlace': 'Where to read the work rules',
+  'firstAidSettings.title': 'First-aid card',
+  'firstAidSettings.back': 'Company choices',
+  'firstAidSettings.intro':
+    'What workers read on their phone, also without a connection once Today has loaded. A line you leave empty is not shown.',
+  'firstAidSettings.on':
+    'The card is on: everyone with a worker record sees it on Today once you fill in a line.',
+  'firstAidSettings.off':
+    'The card is off: nobody sees it yet. You can prepare it here and switch it on under Company choices.',
+  'firstAidSettings.peopleHint':
+    'Everyone who sees the card sees these names. Someone who is deactivated or erased leaves the card by themselves.',
+  'firstAidSettings.tooMany': 'Choose at most 20 people.',
+  'firstAidSettings.reachHint':
+    'For example a company number, or where they usually are on the site. Do not type a private number without the person’s agreement.',
+  'firstAidSettings.boxPlaceHint': 'For example: in every van, behind the driver’s seat.',
+  'firstAidSettings.preventionHint':
+    'The internal adviser and the external service, with their company phone number or e-mail address.',
+  'firstAidSettings.workRulesPlaceHint': 'For example: at the office and in the site hut.',
+  'firstAidSettings.law':
+    'The work rules state where the person who gives first aid can be reached and where the first-aid box is (Work Rules Act, art. 6, § 1, 8° and 9°), and a notice posted in a visible place says where the work rules can be read (art. 15). This card replaces neither. A specialist has not reviewed this text.',
+  'firstAidSettings.saved': 'Saved. Phones show it the next time they load Today.',
   'choices.workerScreens.note':
     'Each is off by default. Switching one off hides it on the phone and refuses nothing: a receipt, trip, request or snag a phone already holds is still accepted, and a worker’s receipts waiting for a decision or rejected and their recent time-off requests stay visible. Supervisors and administrators keep every card.',
   'crewPermits.until': 'until {date}',

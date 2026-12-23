@@ -27,6 +27,7 @@ const ALL_OFF = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  workerFirstAid: false,
 };
 const ALL_ON = Object.fromEntries(Object.keys(ALL_OFF).map((key) => [key, true]));
 

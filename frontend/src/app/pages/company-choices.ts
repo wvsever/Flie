@@ -43,7 +43,7 @@ export type EconomicNoticeCount = 'rva-e21' | 'weekdays';
 export type ChoiceAdvice = 'social-secretariat' | 'accountant' | 'lawyer' | 'other';
 const ADVICES: readonly ChoiceAdvice[] = ['social-secretariat', 'accountant', 'lawyer', 'other'];
 
-/** The six choices of what a worker's phone shows, in page order; each off by default. */
+/** The seven choices of what a worker's phone shows, in page order; each off by default. */
 export const WORKER_SCREEN_FIELDS = [
   'workerExpenseReceipts',
   'workerTimeOff',
@@ -51,6 +51,7 @@ export const WORKER_SCREEN_FIELDS = [
   'workerTrips',
   'workerMaterials',
   'workerSignature',
+  'workerFirstAid',
 ] as const;
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 type WorkerScreenValues = Readonly<Record<WorkerScreenField, boolean>>;
@@ -61,6 +62,7 @@ const SCREEN_LABELS: Readonly<Record<WorkerScreenField, MessageKey>> = {
   workerTrips: 'choices.workerScreens.trips',
   workerMaterials: 'choices.workerScreens.materials',
   workerSignature: 'choices.workerScreens.signature',
+  workerFirstAid: 'choices.workerScreens.firstAid',
 };
 const NO_SCREENS: WorkerScreenValues = {
   workerExpenseReceipts: false,
@@ -69,6 +71,7 @@ const NO_SCREENS: WorkerScreenValues = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  workerFirstAid: false,
 };
 
 export interface ChoiceChange {
@@ -94,6 +97,7 @@ export interface CompanyChoices {
   readonly workerTrips?: boolean;
   readonly workerMaterials?: boolean;
   readonly workerSignature?: boolean;
+  readonly workerFirstAid?: boolean;
   /** The company's own notice count, or null (unknown); absent from an older server. */
   readonly economicNoticeCount?: EconomicNoticeCount | null;
   readonly economicNoticeAdvice?: ChoiceAdvice | null;
@@ -472,6 +476,11 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
               }
             </fieldset>
             <p class="muted small">{{ i18n.t('choices.workerScreens.note') }}</p>
+            <p>
+              <a routerLink="/settings/first-aid-card">{{
+                i18n.t('choices.workerScreens.firstAidLink')
+              }}</a>
+            </p>
             <p class="muted small" data-changed>{{ changed('workerScreens') }}</p>
           </section>
 

@@ -4253,6 +4253,36 @@ export const pagesFr: PageMessages = {
   'choices.workerScreens.trips': 'Les conducteurs notent leurs trajets sur le téléphone',
   'choices.workerScreens.materials': 'Les travailleurs notent le matériel sur les bons de travail',
   'choices.workerScreens.signature': 'Le client signe sur le téléphone du travailleur',
+  'choices.workerScreens.firstAid': 'Les travailleurs voient une carte de premiers secours',
+  'choices.workerScreens.firstAidLink': 'Ce que dit la carte de premiers secours',
+  'firstAid.title': 'Premiers secours',
+  'firstAid.people': 'Qui donne les premiers secours',
+  'firstAid.reach': 'Comment les joindre',
+  'firstAid.boxPlace': 'Où se trouve la boîte de secours',
+  'firstAid.prevention': 'Conseillers en prévention',
+  'firstAid.workRulesPlace': 'Où lire le règlement de travail',
+  'firstAidSettings.title': 'Carte de premiers secours',
+  'firstAidSettings.back': 'Choix de l’entreprise',
+  'firstAidSettings.intro':
+    'Ce que les travailleurs lisent sur leur téléphone, aussi sans connexion une fois Aujourd’hui chargé. Une ligne laissée vide n’est pas affichée.',
+  'firstAidSettings.on':
+    'La carte est activée : toute personne ayant une fiche de travailleur la voit sur Aujourd’hui dès que vous remplissez une ligne.',
+  'firstAidSettings.off':
+    'La carte est désactivée : personne ne la voit encore. Vous pouvez la préparer ici et l’activer dans Choix de l’entreprise.',
+  'firstAidSettings.peopleHint':
+    'Toute personne qui voit la carte voit ces noms. Une personne désactivée ou effacée quitte la carte d’elle-même.',
+  'firstAidSettings.tooMany': 'Choisissez au plus 20 personnes.',
+  'firstAidSettings.reachHint':
+    'Par exemple un numéro de l’entreprise, ou l’endroit où elles se trouvent d’habitude sur le chantier. N’indiquez pas un numéro privé sans l’accord de la personne.',
+  'firstAidSettings.boxPlaceHint':
+    'Par exemple : dans chaque camionnette, derrière le siège du conducteur.',
+  'firstAidSettings.preventionHint':
+    'Le conseiller interne et le service externe, avec leur numéro de téléphone ou adresse e-mail professionnels.',
+  'firstAidSettings.workRulesPlaceHint': 'Par exemple : au bureau et dans la baraque de chantier.',
+  'firstAidSettings.law':
+    'Le règlement de travail indique où joindre la personne qui donne les premiers secours et où se trouve la boîte de secours (loi sur les règlements de travail, art. 6, § 1er, 8° et 9°), et un avis affiché à un endroit visible dit où consulter le règlement de travail (art. 15). Cette carte ne remplace ni l’un ni l’autre. Un spécialiste n’a pas relu ce texte.',
+  'firstAidSettings.saved':
+    'Enregistré. Les téléphones l’affichent au prochain chargement d’Aujourd’hui.',
   'choices.workerScreens.note':
     'Chaque choix est désactivé par défaut. Le désactiver le masque sur le téléphone et ne refuse rien : un ticket, trajet, demande ou réserve déjà sur un téléphone est toujours accepté, et les tickets d’un travailleur en attente de décision ou refusés ainsi que ses demandes de congé récentes restent visibles. Les superviseurs et administrateurs gardent toutes les cartes.',
   'crewPermits.until': 'jusqu’au {date}',

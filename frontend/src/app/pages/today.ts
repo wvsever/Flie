@@ -18,6 +18,7 @@ import { SignInMethodsService } from '../session/sign-in-methods.service';
 import { AdminCard } from './admin-card';
 import { CrewMessagesCard } from './crew-messages-card';
 import { CrewPermits } from './crew-permits';
+import { FirstAidCard } from './first-aid-card';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
 import { MySafety } from './my-safety';
@@ -44,6 +45,7 @@ import { MyWorkOrders } from './work-orders';
     AdminCard,
     CrewMessagesCard,
     CrewPermits,
+    FirstAidCard,
     HealthStatus,
     MyAbsences,
     MySafety,
@@ -232,6 +234,10 @@ import { MyWorkOrders } from './work-orders';
                 <flie-crew-messages />
                 <!-- The permits of today's sites, as the office recorded them (BC16). -->
                 <flie-crew-permits [day]="day()" />
+                <!-- The company's first-aid card (BC44), only where the company switched it on. -->
+                @if (day()?.firstAidCard; as card) {
+                  <flie-first-aid-card [card]="card" />
+                }
               }
             </div>
           }

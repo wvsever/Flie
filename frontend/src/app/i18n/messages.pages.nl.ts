@@ -4212,6 +4212,34 @@ export const pagesNl: PageMessages = {
   'choices.workerScreens.trips': 'Bestuurders noteren ritten op de telefoon',
   'choices.workerScreens.materials': 'Werknemers boeken materiaal op werkbonnen',
   'choices.workerScreens.signature': 'De klant tekent op de telefoon van de werknemer',
+  'choices.workerScreens.firstAid': 'Werknemers zien een kaart eerste hulp',
+  'choices.workerScreens.firstAidLink': 'Wat op de kaart eerste hulp staat',
+  'firstAid.title': 'Eerste hulp',
+  'firstAid.people': 'Wie eerste hulp geeft',
+  'firstAid.reach': 'Hoe je hen bereikt',
+  'firstAid.boxPlace': 'Waar de verbanddoos is',
+  'firstAid.prevention': 'Preventieadviseurs',
+  'firstAid.workRulesPlace': 'Waar je het arbeidsreglement kunt lezen',
+  'firstAidSettings.title': 'Kaart eerste hulp',
+  'firstAidSettings.back': 'Keuzes van het bedrijf',
+  'firstAidSettings.intro':
+    'Wat werknemers op hun telefoon lezen, ook zonder verbinding zodra Vandaag geladen is. Een regel die u leeg laat, wordt niet getoond.',
+  'firstAidSettings.on':
+    'De kaart staat aan: iedereen met een werknemersfiche ziet ze op Vandaag zodra u een regel invult.',
+  'firstAidSettings.off':
+    'De kaart staat uit: niemand ziet ze al. U kunt ze hier voorbereiden en aanzetten bij Keuzes van het bedrijf.',
+  'firstAidSettings.peopleHint':
+    'Iedereen die de kaart ziet, ziet deze namen. Wie gedeactiveerd of gewist wordt, verdwijnt vanzelf van de kaart.',
+  'firstAidSettings.tooMany': 'Kies hoogstens 20 personen.',
+  'firstAidSettings.reachHint':
+    'Bijvoorbeeld een nummer van het bedrijf, of waar ze meestal zijn op de werf. Typ geen privénummer zonder akkoord van de persoon.',
+  'firstAidSettings.boxPlaceHint': 'Bijvoorbeeld: in elke bestelwagen, achter de bestuurdersstoel.',
+  'firstAidSettings.preventionHint':
+    'De interne adviseur en de externe dienst, met hun telefoonnummer of e-mailadres van het werk.',
+  'firstAidSettings.workRulesPlaceHint': 'Bijvoorbeeld: op kantoor en in de werfkeet.',
+  'firstAidSettings.law':
+    'Het arbeidsreglement vermeldt waar de persoon die eerste hulp geeft te bereiken is en waar de verbandkist zich bevindt (Arbeidsreglementenwet, art. 6, § 1, 8° en 9°), en een bericht op een zichtbare plaats zegt waar het arbeidsreglement kan worden geraadpleegd (art. 15). Deze kaart vervangt geen van beide. Een specialist heeft deze tekst niet nagekeken.',
+  'firstAidSettings.saved': 'Bewaard. Telefoons tonen het de volgende keer dat ze Vandaag laden.',
   'choices.workerScreens.note':
     'Elke keuze staat standaard uit. Uitzetten verbergt ze op de telefoon en weigert niets: een bonnetje, rit, aanvraag of opleverpunt dat al op een telefoon staat, wordt nog aanvaard, en de bonnetjes van een werknemer die op een beslissing wachten of geweigerd zijn en zijn recente verlofaanvragen blijven zichtbaar. Ploegbazen en beheerders houden alle kaarten.',
   'crewPermits.until': 'tot {date}',

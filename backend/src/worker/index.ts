@@ -165,6 +165,12 @@ import * as welcome from '../application/welcome';
 import { D1WelcomeStore } from './adapters/d1-welcome-store';
 import * as contractChecks from '../application/contract-checks';
 import { D1ContractCheckStore } from './adapters/d1-contract-check-store';
+import {
+  getFirstAidCard,
+  updateFirstAidCard,
+  type FirstAidCardDeps,
+} from '../application/first-aid-card';
+import { D1FirstAidCardStore } from './adapters/d1-first-aid-card-store';
 import * as quotations from '../application/quotations';
 import { D1QuotationStore } from './adapters/d1-quotation-store';
 import * as taxCodes from '../application/tax-codes';
@@ -816,7 +822,13 @@ const SITE_HANDLERS = {
   ),
   'assignment.end': siteMutation((c, b) => sites.endAssignment(c.sites, c.actor, id(c), b)),
   'me.day': siteRead(
-    (c) => myDayWithScreens(c.sites, c.actor, new D1CompanyChoicesStore(c.env.DB)),
+    (c) =>
+      myDayWithScreens(
+        c.sites,
+        c.actor,
+        new D1CompanyChoicesStore(c.env.DB),
+        new D1FirstAidCardStore(c.env.DB),
+      ),
     (day) => day,
   ),
   'siteLabels.list': siteRead(
@@ -1578,11 +1590,20 @@ const SITE_PERMIT_HANDLERS = {
 } satisfies Partial<Record<RouteId, Handler>>;
 
 /** A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0065). */
+function firstAidDeps(c: Context): FirstAidCardDeps {
+  return { card: new D1FirstAidCardStore(c.env.DB), clock: c.sites.clock };
+}
+
 function welcomeDeps(c: Context): welcome.WelcomeDeps {
   return { ...c.sites, welcome: new D1WelcomeStore(c.env.DB) };
 }
 
 const WELCOME_HANDLERS = {
+  'firstAidCard.get': siteRead(
+    (c) => getFirstAidCard(firstAidDeps(c), c.actor),
+    (card) => card,
+  ),
+  'firstAidCard.update': siteMutation((c, b) => updateFirstAidCard(firstAidDeps(c), c.actor, b)),
   'engagement.welcome.get': siteRead(
     (c) => welcome.readEngagementWelcome(welcomeDeps(c), c.actor, id(c)),
     (value) => value,

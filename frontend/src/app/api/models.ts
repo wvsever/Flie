@@ -396,6 +396,17 @@ export interface MyDay {
   readonly receiptsToFollow?: number;
   /** Open snags of today's sites, sent only while the snags choice is on. */
   readonly openSnags?: readonly { readonly worksiteId: string; readonly count: number }[];
+  /** The company's first-aid card (BC44), sent only while its choice is on and it says something. */
+  readonly firstAidCard?: FirstAidCardContent | null;
+}
+
+/** What the first-aid card says; an empty text was not filled in. */
+export interface FirstAidCardContent {
+  readonly people: readonly string[];
+  readonly reach: string;
+  readonly boxPlace: string;
+  readonly prevention: string;
+  readonly workRulesPlace: string;
 }
 
 /** The company's choices for a worker's screens, as GET /me/day sends them. */

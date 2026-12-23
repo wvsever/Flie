@@ -7416,6 +7416,7 @@ paths:
                 workerTrips: { type: boolean }
                 workerMaterials: { type: boolean }
                 workerSignature: { type: boolean }
+                workerFirstAid: { type: boolean }
                 economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
                 economicNoticeAdvice:
                   {
@@ -7434,6 +7435,53 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/CompanyChoices' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /first-aid-card:
+    get:
+      operationId: getFirstAidCard
+      summary: What the first-aid card on the worker's phone says (administrators only, ADR 0065).
+      responses:
+        '200':
+          description: The card; empty texts and version 0 before the first save.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FirstAidCard' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: updateFirstAidCard
+      summary: Saves the card against the version read (administrators only, ADR 0065).
+      description: >-
+        Allowed while the choice workerFirstAid is off, so the card can be prepared. Sending what is already stored
+        changes nothing. Audited with the version only.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reach, boxPlace, prevention, workRulesPlace, workerIds, version]
+              properties:
+                reach: { type: string, maxLength: 300 }
+                boxPlace: { type: string, maxLength: 300 }
+                prevention: { type: string, maxLength: 300 }
+                workRulesPlace: { type: string, maxLength: 300 }
+                workerIds:
+                  type: array
+                  maxItems: 20
+                  uniqueItems: true
+                  description: Active workers who give first aid, in the order shown.
+                  items: { type: string, format: uuid }
+                version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: Saved, or already stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FirstAidCard' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
@@ -9799,8 +9847,23 @@ components:
         endsOn: { $ref: '#/components/schemas/LocalDate' }
     MyDay:
       type: object
-      required: [date, worker, assignments, workerScreens, receiptsToFollow, openSnags]
+      required:
+        [date, worker, assignments, workerScreens, receiptsToFollow, openSnags, firstAidCard]
       properties:
+        firstAidCard:
+          description: >-
+            The company's first-aid card (ADR 0065 amendment of 23 December 2026), for a member with a worker record.
+            Null while the choice workerFirstAid is off or the card says nothing.
+          oneOf:
+            - type: object
+              required: [people, reach, boxPlace, prevention, workRulesPlace]
+              properties:
+                people: { type: array, items: { type: string } }
+                reach: { type: string }
+                boxPlace: { type: string }
+                prevention: { type: string }
+                workRulesPlace: { type: string }
+            - { type: 'null' }
         workerScreens:
           description: >-
             Which extra cards a worker's Today shows, from the company choices (ADR 0045 amendment of 6 December 2026),
@@ -10883,6 +10946,7 @@ components:
           workerTrips,
           workerMaterials,
           workerSignature,
+          workerFirstAid,
           economicNoticeCount,
           economicNoticeAdvice,
           diaryTemperature,
@@ -10924,13 +10988,14 @@ components:
         workerExpenseReceipts:
           type: boolean
           description: >-
-            Workers hand in expense receipts. This and the five choices after it decide which extra cards a worker's
+            Workers hand in expense receipts. This and the six choices after it decide which extra cards a worker's
             phone shows, all off by default; they are UI only and no route refuses work because one is off.
         workerTimeOff: { type: boolean, description: Workers ask for time off in Flie. }
         workerSnags: { type: boolean, description: Workers see and record snags. }
         workerTrips: { type: boolean, description: Drivers record trips on the phone. }
         workerMaterials: { type: boolean, description: Workers book material on work orders. }
         workerSignature: { type: boolean, description: The customer signs on the worker's phone. }
+        workerFirstAid: { type: boolean, description: Today shows the company's first-aid card. }
         economicNoticeCount:
           type: [string, 'null']
           enum: [rva-e21, weekdays, null]
@@ -10993,6 +11058,24 @@ components:
             mobilityCount: { $ref: '#/components/schemas/CompanyChoiceChange' }
             regionalRules: { $ref: '#/components/schemas/CompanyChoiceChange' }
             groundPlansNote: { $ref: '#/components/schemas/CompanyChoiceChange' }
+        version: { type: integer, minimum: 0 }
+    FirstAidCard:
+      type: object
+      required: [reach, boxPlace, prevention, workRulesPlace, people, version]
+      properties:
+        reach: { type: string }
+        boxPlace: { type: string }
+        prevention: { type: string }
+        workRulesPlace: { type: string }
+        people:
+          type: array
+          description: Active workers who give first aid, named as now.
+          items:
+            type: object
+            required: [id, name]
+            properties:
+              id: { type: string, format: uuid }
+              name: { type: string }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object

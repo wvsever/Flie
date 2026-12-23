@@ -115,6 +115,8 @@ Supervisors and administrators keep every card on their own Today. Migration 007
 
 **Demo data.** The demo company switches all six on, so the public demo shows them in use; the demo guide says a new installation has them off.
 
+*Added on 23 December 2026:* a seventh choice on this card, **Workers see a first-aid card** (`workerFirstAid`, migration 0110), off by default. Unlike the six, supervisors and administrators see that card only while the choice is on ([ADR 0065 amendment](0065-welcome-record.md#amendment-23-december-2026-the-first-aid-card)).
+
 ## Amendment: the notice count of economic unemployment (16 December 2026)
 
 Accepted by the agent on 16 December 2026 with [ADR 0064's amendment](0064-economic-unemployment-pc124.md#amendment-part-a-as-built-and-the-notice-count-16-december-2026). A seventh card asks which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment suspension in PC 124: no legal instrument defines the working day, so its default is *unknown* (not a careful reading, unlike the other cards), and the RVA's leaflet E21 (Monday to Saturday) and the Monday-to-Friday reading are offered as the company's own value ([D-047877e9-2593-41f5-8123-bc55b8264a28](../decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28), [Q-815241d0-7ca9-43fa-af7e-952bc450058d](../open-questions-details.md#q-815241d0-7ca9-43fa-af7e-952bc450058d)). The card also records, optionally, on whose advice, as a kind of adviser and never a person's name. Migration 0098 adds `economic_notice_count`, `economic_notice_advice` and the card's change stamp; the save is audited like the others, and a body without the two fields keeps the stored values. The value changes the economic-unemployment page's advice only.

@@ -72,6 +72,8 @@ export async function resetDatabase(): Promise<void> {
       'quotations',
       'quotation_tax_codes',
       'lending_notes',
+      'first_aid_card_workers',
+      'first_aid_card',
       'welcome_records',
       'workstation_sheets',
       'vehicle_trip_corrections',
