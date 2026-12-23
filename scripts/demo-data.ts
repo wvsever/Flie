@@ -2507,7 +2507,8 @@ const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
  * company's reference and contract (ADR 0030 amendment of 4 December 2026). The electrician's
  * contract records the art. 31 instructions clause (BC26, ADR 0047 amendment of 7 December
  * 2026), so a crew message in Mechelen or Gent shows no note, while one in Brugge, whose project
- * has no chain, does. Synthetic company numbers and references only; nothing is sent anywhere.
+ * has no chain, does. The roofer's Flemish statement and documents are recorded as received, the
+ * electrician's not yet (ADR 0031 amendment of 23 December 2026). Synthetic company numbers and references only; nothing is sent anywhere.
  */
 async function projectChain(): Promise<number> {
   const path = `/projects/${projectIds.flats}/chain`;
@@ -2536,6 +2537,11 @@ async function projectChain(): Promise<number> {
     declarationStatus: 'declared',
     declarationReference: 'SYNTH30B00001',
     declaredOn: weeks[0],
+    // Flanders: statement and documents received (ADR 0031 amendment of 23 December 2026).
+    startsOn: weeks[0],
+    statementReceivedOn: weeks[0],
+    evidenceAskedOn: weeks[0],
+    evidenceCompleteOn: weeks[1],
   });
   await add({
     role: 'subcontractor',
@@ -2773,6 +2779,8 @@ async function companyChoices(): Promise<{
     // Also on here only (ADR 0112).
     accidentLog: true,
     weatherListActivity: 'yes',
+    // The dossier offers one tap for the posted roofer, whose Limosa question stays open.
+    limosaSeen: true,
     version: 0,
   });
 }
@@ -3562,6 +3570,9 @@ async function sitePermits(): Promise<{ recorded: number; container: string }> {
       validFrom: addDays(thisMonday, -7),
       validUntil: addDays(thisMonday, 20),
       conditions: signallingConditions,
+      // Entered in GIPOD five weeks before the works (ADR 0036 amendment of 23 December 2026).
+      gipodReference: 'SYNTH-GIPOD-0001',
+      gipodEnteredOn: addDays(thisMonday, -42),
     },
     // A planning permit recorded as another kind, with the office's follow-up dates (ADR 0036
     // amendment of 5 December 2026); its crew reads it on Today with the note on keeping one.
@@ -4436,6 +4447,11 @@ const DATE_COLUMNS = new Set([
   'declared_on',
   // The day a contract's art. 31 instructions clause was signed (BC26).
   'instructions_clause_on',
+  'statement_received_on',
+  'limosa_seen_on',
+  'evidence_asked_on',
+  'evidence_complete_on',
+  'evidence_reported_on',
   // Crew messages (BC20).
   'message_date',
   // A new worker's welcome and an agency worker's workstation sheet (BC44).
@@ -4477,6 +4493,8 @@ const DATE_COLUMNS = new Set([
   'notice_posted_on',
   'start_letter_sent_on',
   'must_start_by',
+  'gipod_requested_on',
+  'gipod_entered_on',
   // Prior notice and coordination per site (BC23, ADR 0046).
   'notice_sent_on',
   'coordinator_appointed_on',

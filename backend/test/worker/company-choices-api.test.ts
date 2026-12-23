@@ -35,6 +35,7 @@ const DEFAULTS = {
   accidentLog: false,
   accidentYears: 10,
   weatherListActivity: null,
+  limosaSeen: false,
 };
 
 let admin = '';
@@ -73,6 +74,7 @@ describe('company choices (ADR 0045)', () => {
         equipmentRegister: null,
         accidentLog: null,
         weatherList: null,
+        limosaSeen: null,
       },
       version: 0,
     });
@@ -193,6 +195,7 @@ describe('company choices (ADR 0045)', () => {
         accidentLog: 0,
         accidentYears: 10,
         weatherListActivity: null,
+        limosaSeen: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -222,6 +225,7 @@ describe('company choices (ADR 0045)', () => {
         accidentLog: 0,
         accidentYears: 10,
         weatherListActivity: null,
+        limosaSeen: 0,
       },
     ]);
   });

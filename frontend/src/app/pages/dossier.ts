@@ -55,6 +55,8 @@ interface WorkerLine {
   readonly startsLater: boolean;
   readonly documents: readonly DossierDocument[];
   readonly questions: readonly DossierKind[];
+  /** The day the Limosa receipt was seen; null when none, or the company's choice is off. */
+  readonly limosaSeenOn: string | null;
   /** Safety qualifications (BC8, ADR 0039). */
   readonly safety: readonly SafetyQualification[];
   /** Whether the company marked the worker as a PC 124 blue-collar worker, if it did. */
@@ -220,6 +222,39 @@ interface WithholdingLine {
                   </button>
                 }
               </form>
+              @if (limosaChoice() && line.engagement.postingStatus === 'posted') {
+                <form
+                  novalidate
+                  (submit)="saveLimosa($event, line.engagement)"
+                  [attr.aria-label]="i18n.t('dossier.limosaOf', { name: line.worker.displayName })"
+                >
+                  <label class="small">
+                    <span>{{ i18n.t('dossier.limosaSeen') }}</span>
+                    <input
+                      type="date"
+                      name="limosaSeenOn"
+                      [max]="today()"
+                      [value]="limosaDay(line)"
+                      (input)="draftLimosa(line.engagement.id, $event)"
+                    />
+                  </label>
+                  @if (limosaDay(line) !== (line.limosaSeenOn ?? '')) {
+                    <button type="submit" class="btn btn-primary" [disabled]="busy()">
+                      {{ i18n.t('dossier.save') }}
+                    </button>
+                  } @else if (line.limosaSeenOn === null) {
+                    <button
+                      type="button"
+                      class="btn"
+                      [disabled]="busy()"
+                      (click)="putLimosa(line.engagement, today())"
+                    >
+                      {{ i18n.t('dossier.limosaToday') }}
+                    </button>
+                  }
+                </form>
+                <p class="small muted">{{ i18n.t('dossier.limosaHint') }}</p>
+              }
               @if (line.questions.length > 0) {
                 <p class="notice small" role="note">
                   {{ i18n.t('dossier.askAdviser', { kinds: kindList(line.questions) }) }}
@@ -294,13 +329,18 @@ export class Dossier implements OnInit {
     Readonly<Record<string, { status: PostingStatus; note: string }>>
   >({});
 
+  /** Limosa days typed but not yet saved, by engagement. */
+  private readonly limosaDrafts = signal<Readonly<Record<string, string>>>({});
+  /** Whether the company records the day it saw a Limosa receipt (ADR 0031 amendment). */
+  protected readonly limosaChoice = computed(() => (this.dossier().limosaSeen ?? null) !== null);
+
   protected readonly counts = computed(() =>
     reminderCounts(this.dossier().documents, this.today()),
   );
 
   protected readonly sections = computed<EmployerSection[]>(() => {
     const today = this.today();
-    const { documents, onwardSubcontracting } = this.dossier();
+    const { documents, onwardSubcontracting, limosaSeen } = this.dossier();
     const active = this.employers().filter((employer) => employer.state === 'active');
     // Subcontractors first; the company's own workers last.
     active.sort((a, b) => Number(a.ownCompany) - Number(b.ownCompany));
@@ -319,17 +359,21 @@ export class Dossier implements OnInit {
         if (listed?.engagement.employerId !== employer.id) return [];
         const { engagement, startsLater } = listed;
         const own = documents.filter((document) => document.workerId === worker.id);
+        const limosaSeenOn =
+          limosaSeen?.find((row) => row.engagementId === engagement.id)?.seenOn ?? null;
         return [
           {
             worker,
             engagement,
             startsLater,
             documents: own,
+            limosaSeenOn,
             // For work not started yet, what will hold on its first day.
             questions: adviserQuestions(
               engagement.postingStatus,
               own,
               startsLater ? engagement.startsOn : today,
+              limosaSeenOn,
             ),
             safety: this.safety().qualifications.filter((record) => record.workerId === worker.id),
             profile:
@@ -509,11 +553,44 @@ export class Dossier implements OnInit {
     }
   }
 
+  protected limosaDay(line: WorkerLine): string {
+    return this.limosaDrafts()[line.engagement.id] ?? line.limosaSeenOn ?? '';
+  }
+
+  protected draftLimosa(id: string, event: Event): void {
+    const day = (event.target as HTMLInputElement).value;
+    this.limosaDrafts.update((drafts) => ({ ...drafts, [id]: day }));
+  }
+
+  protected async saveLimosa(event: Event, engagement: Engagement): Promise<void> {
+    event.preventDefault();
+    const day = this.limosaDrafts()[engagement.id];
+    if (day !== undefined) await this.putLimosa(engagement, day === '' ? null : day);
+  }
+
+  protected async putLimosa(engagement: Engagement, seenOn: string | null): Promise<void> {
+    this.busy.set(true);
+    try {
+      await this.api.send('PUT', `/engagements/${engagement.id}/limosa-seen`, {
+        version: engagement.version,
+        seenOn,
+      });
+      this.limosaDrafts.update((drafts) =>
+        Object.fromEntries(Object.entries(drafts).filter(([id]) => id !== engagement.id)),
+      );
+      await this.reload();
+    } catch (error: unknown) {
+      this.fail(error);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
   private fail(error: unknown): void {
     const reason = error instanceof ApiError ? error.reason : null;
     this.error.set(
-      reason === 'stale-version'
-        ? this.i18n.t('dossier.refused.stale-version')
+      reason === 'stale-version' || reason === 'choice-off' || reason === 'future'
+        ? this.i18n.t(`dossier.refused.${reason}`)
         : this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
     );
   }

@@ -1659,6 +1659,31 @@ export const pagesNl: PageMessages = {
     'Instructies geven aan werknemers van een andere werkgever mag alleen als een schriftelijke overeenkomst tussen beide ondernemingen ze uitdrukkelijk en gedetailleerd bepaalt; de verplichtingen inzake welzijn op het werk, zoals veiligheidsinstructies, vallen erbuiten (wet van 24 juli 1987, art. 31). Vink de clausule aan op een overeenkomst waarbij uw onderneming partij is, en een ploegbericht aan de werknemers van die onderneming toont de opmerking niet meer. Flie leest geen overeenkomst en beslist niets; dit is niet door een specialist nagekeken.',
   'chain.clauseCouncil':
     'Uw onderneming geeft volgens deze overeenkomst de instructies en brengt haar ondernemingsraad dus onverwijld op de hoogte van de overeenkomst. Zonder ondernemingsraad is dat het comité voor preventie en bescherming op het werk, en zonder comité de leden van de vakbondsafvaardiging. Een lid van de ondernemingsraad dat erom vraagt, krijgt een afschrift van het deel met de instructies; weigert uw onderneming dat, dan wordt de overeenkomst geacht niet te bestaan (wet van 24 juli 1987, art. 31, § 1). Flie licht niemand in en legt niet vast dat dit gebeurd is.',
+  'chain.statement.title': 'Verklaring en documenten (Vlaanderen)',
+  'chain.statement.none': 'Verklaring en documenten (Vlaanderen): niets vastgelegd.',
+  'chain.statement.statementReceivedOn': 'Verklaring ontvangen',
+  'chain.statement.evidenceAskedOn': 'Documenten gevraagd',
+  'chain.statement.evidenceCompleteOn': 'Documenten volledig',
+  'chain.statement.evidenceReportedOn': 'Ontbrekende documenten gemeld',
+  'chain.statement.today': '{step}: vandaag',
+  'chain.statement.todayFor': '{step}: vandaag, voor {name}',
+  'chain.statement.edit': 'Dagen wijzigen',
+  'chain.statement.editFor': 'Dagen wijzigen voor {name}',
+  'chain.statement.hint':
+    'Vlaanderen: een onderneming die een aannemer inschakelt, heeft zijn schriftelijke verklaring nodig dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt. Vallen de werken van die aannemer onder de aangifte van werken, dan vraagt de onderneming ook documenten op en meldt ze ontbrekende documenten aan de Vlaamse Sociale Inspectie (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van 7 december 2018, art. 79/1 tot 79/3). Leg alleen de dagen vast: Flie bewaart geen document, naam of nationaliteit, meldt niets en beslist niet wat van toepassing is. De Vlaamse overheid raadt aan de documenten vijf jaar te bewaren; de wet staat hoogstens tien jaar toe. Niet nagekeken door een specialist.',
+  'chain.request.open': 'Brief om ze op te vragen',
+  'chain.request.openFor': 'Brief om de verklaring en documenten op te vragen bij {name}',
+  'chain.request.language': 'Taal van de brief',
+  'chain.request.nl': 'Nederlands',
+  'chain.request.fr': 'Frans',
+  'chain.request.en': 'Engels',
+  'chain.request.documents': 'Vraag ook de documenten op (werken onder de aangifte van werken)',
+  'chain.request.hint':
+    'Flie verstuurt niets. Druk de brief af of bewaar hem als pdf en verstuur hem zelf. De tekst is niet nagekeken door een specialist.',
+  'chain.request.print': 'Afdrukken of bewaren als pdf',
+  'chain.refused.future': 'Die dag moet nog komen. Leg vast wat al gebeurd is.',
+  'chain.refused.before-asked':
+    'Ontbrekende documenten kunnen niet gemeld zijn vóór de dag waarop ze gevraagd werden.',
   'chain.recordDeclaration': 'Aangifte vastleggen',
   'chain.add': 'Bedrijf toevoegen',
   'chain.role': 'Rol',
@@ -3189,6 +3214,11 @@ export const pagesNl: PageMessages = {
   'dossier.cancel': 'Annuleren',
   'dossier.askAdviser':
     'Gedetacheerd naar België, zonder geldige {kinds} ingevuld. Een Limosa-melding moet gebeuren vóór een gedetacheerde werknemer start, tenzij een vrijstelling geldt, en je bedrijf moet melden wie het ontvangstbewijs (het formulier L-1) niet kan tonen. Vraag voor een A1 je adviseur.',
+  'dossier.limosaSeen': 'Limosa-ontvangstbewijs gezien op',
+  'dossier.limosaToday': 'Vandaag gezien',
+  'dossier.limosaOf': 'Limosa-ontvangstbewijs van {name}',
+  'dossier.limosaHint':
+    'Alleen de dag wordt bewaard, niet het ontvangstbewijs. Loopt de melding af en gaat het werk door, vraag dan het nieuwe ontvangstbewijs.',
   'dossier.noWorkers':
     'Vandaag werkt niemand voor dit bedrijf en binnen 30 dagen begint er niemand.',
   'dossier.noRule':
@@ -3239,6 +3269,9 @@ export const pagesNl: PageMessages = {
   'dossier.refused.too-many-documents':
     'Hoogstens 20 documenten per werknemer of bedrijf. Trek er eerst een in.',
   'dossier.refused.stale-version': 'Iemand heeft dit intussen gewijzigd; het is opnieuw ingelezen.',
+  'dossier.refused.future': 'Die dag moet nog komen.',
+  'dossier.refused.choice-off':
+    'De keuze van je bedrijf om dit te registreren staat uit onder Instellingen, Keuzes van het bedrijf.',
   'dossier.refused.withdrawn': 'Dit document is ingetrokken.',
   'dossier.refused.label': 'Geef het document een naam.',
   'dossier.refused.validFrom': 'Vul de eerste geldige dag in.',
@@ -3866,6 +3899,18 @@ export const pagesNl: PageMessages = {
   'sitePermits.noticePostedShown': 'aanplakking op {date}',
   'sitePermits.startLetterShown': 'startbrief verstuurd op {date}',
   'sitePermits.mustStartShown': 'starten uiterlijk op {date}',
+  'sitePermits.gipodReference': 'GIPOD-referentie',
+  'sitePermits.gipodReferenceHint':
+    'Vlaanderen: het nummer dat GIPOD aan de werken of de inname gaf. Flie vraagt niets op bij GIPOD.',
+  'sitePermits.gipodRequestedOn': 'Projectaanvraag in GIPOD ingegeven op',
+  'sitePermits.gipodRequestedHint':
+    'Vlaanderen, sinds 23 juli 2026: voor werken groter dan 50 m², uiterlijk zestig dagen voor de geplande start, tenzij uiterlijk zes maanden voor de start een coördinatievergadering plaatsvond (GIPOD-decreet van 4 april 2014, art. 11/1).',
+  'sitePermits.gipodEnteredOn': 'In GIPOD ingegeven op',
+  'sitePermits.gipodEnteredHint':
+    'Vlaanderen: werken van meer dan een dag waarvoor een signalisatievergunning nodig is en die een rijstrook innemen, eenrichtingsverkeer wijzigen, een straat afsluiten of een omleiding instellen, uiterlijk vier weken voor de geplande start. Grondwerken op de openbare weg: vier weken vooraf als meer dan 3 m² of 10 meter wordt opengebroken of geboord, de werkdag vooraf voor kleinere, twee of zes maanden vooraf voor de grootste (categorie 1), en uiterlijk de eerste werkdag na de start als ze dringend zijn (besluit van 9 december 2016, art. 3/1, 3/4 en 3/7). Sinds 23 juli 2026 worden ook werken aan fysieke infrastructuur groter dan 50 m² ingegeven (GIPOD-decreet, art. 9, § 1/1). Wie de werken laat uitvoeren, geeft ze in, of iemand die daarvoor is aangewezen.',
+  'sitePermits.gipodReferenceShown': 'GIPOD {reference}',
+  'sitePermits.gipodRequestedShown': 'projectaanvraag in GIPOD ingegeven op {date}',
+  'sitePermits.gipodEnteredShown': 'in GIPOD ingegeven op {date}',
   'sitePermits.editDates': 'Opvolgdata',
   'sitePermits.editDatesOne': 'Opvolgdata van “{name}”',
   'sitePermits.saveDates': 'Data opslaan',
@@ -3883,6 +3928,10 @@ export const pagesNl: PageMessages = {
   'sitePermits.signalling.about':
     'Een AI-lezing van de gewestelijke teksten, geen juridisch advies. Dit gegeven is niet de toelating zelf.',
   'crewPermits.title': 'Vergunningen voor deze werf',
+  'crewPermits.signs':
+    'Signalisatie, tot 31 mei 2027: bewaar de toelating bij de werken en toon ze als een overheid erom vraagt. Het werk start pas als de borden staan, en ze gaan weg zodra het klaar is (ministerieel besluit van 7 mei 1999, art. 1.2.1, 1.2.2 en 1.5.1; wegcode, art. 78). Niet gevalideerd door een specialist.',
+  'crewPermits.container':
+    'Container op de openbare weg: rode en witte strepen vooraan en achteraan, een bord D1 met een oranjegeel knipperlicht aan de kant waar het verkeer passeert, en de naam en het telefoonnummer van de verantwoordelijke voor de signalisatie (zelfde besluit, art. 8).',
   'crewPermits.notThePermit':
     'Overgenomen door het kantoor zodat je de voorwaarden kent. Dit scherm is niet de vergunning, het dossier of een gewaarmerkt afschrift; vraag de vergunning zelf aan het kantoor.',
   'crewPermits.note':
@@ -5790,6 +5839,16 @@ export const pagesNl: PageMessages = {
   'choices.groundPlans.off': 'Nee: laat het weg uit de controle',
   'choices.groundPlans.law':
     'In Vlaanderen mogen grondwerken pas starten nadat de KLIP-plannen ontvangen zijn (KLIP-decreet, art. 11, § 2). De melding weglaten verandert niets aan die plicht. Niet gevalideerd door een specialist.',
+  'choices.limosaSeen.title': 'Limosa-ontvangstbewijs gezien',
+  'choices.limosaSeen.question':
+    'Wil je voor elke werknemer die naar België gedetacheerd is de dag registreren waarop je het Limosa-ontvangstbewijs zag?',
+  'choices.limosaSeen.on': 'Ja: registreer de dag in het dossier',
+  'choices.limosaSeen.off': 'Nee: registreer niets',
+  'choices.limosaSeen.recorded': 'Wat er geregistreerd wordt',
+  'choices.limosaSeen.what':
+    'Eén dag per gedetacheerde werknemer, nooit het ontvangstbewijs of het nummer ervan. Beheerders vullen die in het dossier in. Een ingevulde dag haalt de Limosa-vraag weg uit het dossier, de controle vóór de start en de papieren van de werf, ook voor de werfleider van die werf. De dag staat in de gegevensexport van de werknemer. Kies je later Nee, dan worden de dagen verborgen, niet verwijderd.',
+  'choices.limosaSeen.law':
+    'Een werknemer die naar België gedetacheerd is, moet het Limosa-ontvangstbewijs tonen vóór de start; kan dat niet, dan meldt het bedrijf waarvoor die werkt zelf de identiteitsgegevens (programmawet (I) van 27 december 2006, art. 141). De dag registreren verandert niets aan die plicht en Flie stuurt niets naar een overheid. Niet gevalideerd door een specialist.',
   'choices.economic.title': 'Economische werkloosheid: welke dagen tellen voor de kennisgeving',
   'choices.economic.question':
     'Welke telling van de vier werkdagen past je onderneming toe op de kennisgeving van een volledige schorsing?',

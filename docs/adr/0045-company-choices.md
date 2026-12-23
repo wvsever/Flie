@@ -146,3 +146,8 @@ Accepted by the agent on 23 December 2026 with [ADR 0111](0111-equipment-inspect
 ## Amendment: the log of accidents and first aid (23 December 2026)
 
 With [ADR 0112](0112-accident-log.md). One more card, off by default, decides whether the company keeps its log of accidents and first aid in Flie (`accident_log`) and for how many years (`accident_years`, 1 to 30, 10 by default; migration 0145). It is health data, so the card says who sees it and asks to consult an adviser first. The server refuses a new or changed line while it is off.
+
+
+## Amendment: the Limosa receipt seen (23 December 2026)
+
+Decided by the project owner on 23 December 2026 as a setting of the company's administrator (D-4a2d0403-edbe-44a6-8e69-02d820db58e1). A ninth card asks whether administrators record, per worker posted to Belgium, the day they saw the Limosa receipt ([ADR 0031 amendment](0031-subcontractor-dossier.md#amendment-23-december-2026-the-day-the-limosa-receipt-was-seen-as-a-company-choice)). It is off by default. Unlike the earlier cards, it decides whether personal data is recorded at all, so the card also says what is recorded and who is affected, and the server refuses a new day while it is off. Migration 0146 adds `limosa_seen` and its change stamp; a body without the field keeps the stored value.

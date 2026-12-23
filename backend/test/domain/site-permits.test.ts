@@ -34,6 +34,9 @@ describe('reading a site permit', () => {
         noticePostedOn: null,
         startLetterSentOn: null,
         mustStartBy: null,
+        gipodReference: null,
+        gipodRequestedOn: null,
+        gipodEnteredOn: null,
       },
     });
   });
@@ -150,6 +153,35 @@ describe("the office's own dates (ADR 0036 amendment of 5 December 2026)", () =>
   });
 });
 
+describe('the GIPOD reference and days (ADR 0036 amendment of 23 December 2026)', () => {
+  it('reads them, keeps the ones a change leaves out and refuses a bad day or a long reference', () => {
+    const read = readSitePermit({
+      ...container,
+      gipodReference: '  SYNTH-GIPOD  0001 ',
+      gipodRequestedOn: '2026-09-01',
+      gipodEnteredOn: '2026-11-01',
+    });
+    if (!read.ok) throw new Error('fixture');
+    expect(read.fields).toMatchObject({
+      gipodReference: 'SYNTH-GIPOD 0001',
+      gipodRequestedOn: '2026-09-01',
+      gipodEnteredOn: '2026-11-01',
+    });
+    expect(readSitePermit({ gipodRequestedOn: null }, read.fields)).toMatchObject({
+      fields: { gipodReference: 'SYNTH-GIPOD 0001', gipodRequestedOn: null },
+    });
+    expect(readSitePermit({ ...container, gipodReference: 'x'.repeat(41) })).toMatchObject({
+      field: 'gipodReference',
+      reason: 'length',
+    });
+    for (const field of ['gipodRequestedOn', 'gipodEnteredOn'])
+      expect(readSitePermit({ ...container, [field]: '2026-02-30' })).toMatchObject({
+        field,
+        reason: 'date',
+      });
+  });
+});
+
 describe("the crew's view", () => {
   const stored = (over: Partial<SitePermit>): SitePermit => ({
     id: 'p',
@@ -164,6 +196,9 @@ describe("the crew's view", () => {
     noticePostedOn: '2026-11-20',
     startLetterSentOn: '2026-11-21',
     mustStartBy: '2028-11-15',
+    gipodReference: 'SYNTH-GIPOD-1',
+    gipodRequestedOn: '2026-10-01',
+    gipodEnteredOn: '2026-10-30',
     version: 3,
     ...over,
   });

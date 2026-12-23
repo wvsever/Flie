@@ -2093,3 +2093,18 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC13, BC38, BC7.
 
 **Owning detail** — [ADR 0086](adr/0086-purchases-and-deliveries.md).
+
+
+## D-4ee3c467-462d-4681-9ef7-06ae1665eaee
+
+**BC36 with BC4: the Flemish statement and documents, per direct contract**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), within what the owner accepted in [D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776).
+
+**Decision and reason** — Four optional days per direct contract show that the company asked for and received what Flemish art. 12/4 names, without keeping a document about a person. A letter in three languages saves writing the request. Whether a contract needs the documents is left to the office, because working it out is a regional rule that needs an ADR the owner accepts.
+
+**Alternatives considered** — Storing the documents; a record per worker; deriving "chain check advised" now.
+
+**Affected tickets** — BC36, BC4.
+
+**Owning detail** — [ADR 0031 amendment](adr/0031-subcontractor-dossier.md#amendment-23-december-2026-the-flemish-statement-and-documents-per-direct-contract).

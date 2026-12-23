@@ -19,6 +19,7 @@ import type {
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { AGENCY_SUBCONTRACTOR_SOURCE, formatCompanyNumber, treeOrder } from './chain';
+import { ChainStatement, type StatementDays } from './chain-statement';
 import { ProjectCatena } from './project-catena';
 import { readEuro } from './project-scope';
 
@@ -35,7 +36,7 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
  */
 @Component({
   selector: 'flie-project-chain',
-  imports: [ProjectCatena, RouterLink],
+  imports: [ChainStatement, ProjectCatena, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -237,6 +238,15 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
                 </button>
               }
             }
+            @if (hiredOnFlemishSite(line.party)) {
+              <flie-chain-statement
+                [party]="line.party"
+                [project]="project().label"
+                [sites]="flemishSites()"
+                [busy]="busy()"
+                (changed)="saveStatement($event, line.party)"
+              />
+            }
           </li>
         } @empty {
           <li class="small muted">{{ i18n.t('chain.empty') }}</li>
@@ -315,6 +325,9 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
         }}</a>
       </p>
       <p class="small muted">{{ i18n.t('chain.clauseHint') }}</p>
+      @if (flemishSites().length > 0) {
+        <p class="small muted">{{ i18n.t('chain.statement.hint') }}</p>
+      }
       <!-- Guidance, not a rule (ADR 0038, amendment of 3 December 2026). -->
       <p class="small muted">
         {{ i18n.t('chain.agencyGuidance') }}
@@ -329,6 +342,8 @@ export class ProjectChain {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   readonly project = input.required<Project>();
+  /** The names of the project's active sites recorded as in Flanders. */
+  readonly flemishSites = input<readonly string[]>([]);
   /** The chain each time it is read, so the project's scope shows what it says (ADR 0042). */
   readonly chainRead = output<readonly ChainParty[]>();
 
@@ -458,6 +473,21 @@ export class ProjectChain {
     return this.parties().some((other) => other.ownCompany && other.id === party.parentId);
   }
 
+  /** Whether the company itself hired this party, on a project with a site in Flanders. */
+  protected hiredOnFlemishSite(party: ChainParty): boolean {
+    if (this.flemishSites().length === 0 || party.parentId === null) return false;
+    return this.parties().some((other) => other.ownCompany && other.id === party.parentId);
+  }
+
+  protected async saveStatement(days: StatementDays, party: ChainParty): Promise<void> {
+    await this.send(async () => {
+      await this.api.send('PATCH', `/chain-parties/${party.id}`, {
+        version: party.version,
+        ...days,
+      });
+    });
+  }
+
   protected editClause(party: ChainParty): void {
     this.clauseEditing.set(party.id);
     this.clause.set(party.instructionsClause);
@@ -567,6 +597,8 @@ export class ProjectChain {
       'own-company-exists',
       'company-number',
       'stale-version',
+      'future',
+      'before-asked',
     ];
     const key =
       reason !== null && known.includes(reason)

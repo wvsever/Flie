@@ -114,6 +114,11 @@ export interface CompanyChoiceValues {
    * changes wording; 'no' also keeps hours lost to a weather stop out of the payroll file.
    */
   readonly weatherListActivity: WeatherListActivity | null;
+  /**
+   * Whether administrators record, per posted worker, the day they saw the Limosa receipt (ADR
+   * 0031 amendment of 23 December 2026). Off by default: nothing is recorded or shown.
+   */
+  readonly limosaSeen: boolean;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -171,7 +176,8 @@ export type ChoiceCard =
   | 'groundPlansNote'
   | 'equipmentRegister'
   | 'accidentLog'
-  | 'weatherList';
+  | 'weatherList'
+  | 'limosaSeen';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -188,6 +194,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'equipmentRegister',
   'accidentLog',
   'weatherList',
+  'limosaSeen',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -231,6 +238,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   accidentLog: false,
   accidentYears: 10,
   weatherListActivity: null,
+  limosaSeen: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -251,6 +259,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     equipmentRegister: null,
     accidentLog: null,
     weatherList: null,
+    limosaSeen: null,
   },
   version: 0,
 };
@@ -260,10 +269,9 @@ type Field = keyof CompanyChoiceValues;
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
- * `mobilityCount`, a regional rule, `groundPlansNote`, the equipment register, the accident log or
- * its years or the weather-list answer, from a page saved before that choice existed, keeps the
- * current value; null clears the count to
- * unknown.
+ * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, the equipment register, the
+ * accident log or its years or the weather-list answer, from a page saved before that choice existed,
+ * keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
   body: Readonly<Record<string, unknown>>,
@@ -343,6 +351,8 @@ export function readChoiceValues(
     !(WEATHER_LIST_ACTIVITIES as readonly unknown[]).includes(weatherList)
   )
     return { ok: false, field: 'weatherListActivity' };
+  const limosaSeen = body['limosaSeen'] ?? current.limosaSeen;
+  if (typeof limosaSeen !== 'boolean') return { ok: false, field: 'limosaSeen' };
   return {
     ok: true,
     values: {
@@ -366,6 +376,7 @@ export function readChoiceValues(
       accidentLog,
       accidentYears,
       weatherListActivity: weatherList as WeatherListActivity | null,
+      limosaSeen,
     },
   };
 }
@@ -406,6 +417,7 @@ export function changedCards(
   if (before.accidentLog !== after.accidentLog || before.accidentYears !== after.accidentYears)
     changed.push('accidentLog');
   if (before.weatherListActivity !== after.weatherListActivity) changed.push('weatherList');
+  if (before.limosaSeen !== after.limosaSeen) changed.push('limosaSeen');
   return changed;
 }
 

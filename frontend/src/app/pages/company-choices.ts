@@ -37,7 +37,8 @@ export type ChoiceCard =
   | 'groundPlansNote'
   | 'equipmentRegister'
   | 'accidentLog'
-  | 'weatherList';
+  | 'weatherList'
+  | 'limosaSeen';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -125,6 +126,8 @@ export interface CompanyChoices {
   readonly accidentYears?: number;
   /** Is the work on the 1981 weather decree's list (BC6, ADR 0091)? Null while not known. */
   readonly weatherListActivity?: WeatherListActivity | null;
+  /** Whether the day a Limosa receipt was seen is recorded; off by default. */
+  readonly limosaSeen?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -174,6 +177,10 @@ const WEATHER_LIST: readonly Option<WeatherListActivity | null>[] = [
   { value: null, label: 'choices.weather.unknown', isDefault: true },
   { value: 'yes', label: 'choices.weather.yes', isDefault: false },
   { value: 'no', label: 'choices.weather.no', isDefault: false },
+];
+const LIMOSA_SEEN: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.limosaSeen.off', isDefault: true },
+  { value: true, label: 'choices.limosaSeen.on', isDefault: false },
 ];
 const WORKER_FIELDS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.workerFields.off', isDefault: true },
@@ -773,6 +780,37 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('weatherList') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-limosa-seen">
+            <h2 id="choice-limosa-seen">{{ i18n.t('choices.limosaSeen.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.limosaSeen.question') }}</legend>
+              @for (option of limosaSeen; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="limosaSeen"
+                    [value]="option.value"
+                    [checked]="draftLimosaSeen() === option.value"
+                    (change)="draftLimosaSeen.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
+              <dd>{{ i18n.t('choices.limosaSeen.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.limosaSeen.law') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('limosaSeen') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -843,6 +881,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly advices = ADVICES;
   protected readonly plansNote = PLANS_NOTE;
   protected readonly weatherList = WEATHER_LIST;
+  protected readonly limosaSeen = LIMOSA_SEEN;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
   protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
@@ -864,6 +903,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftAccidents = signal(false);
   protected readonly draftAccidentYears = signal(10);
   protected readonly draftWeatherList = signal<WeatherListActivity | null>(null);
+  protected readonly draftLimosaSeen = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -996,6 +1036,7 @@ export class CompanyChoicesPage implements OnInit {
     this.draftAccidents.set(choices.accidentLog ?? false);
     this.draftAccidentYears.set(choices.accidentYears ?? 10);
     this.draftWeatherList.set(choices.weatherListActivity ?? null);
+    this.draftLimosaSeen.set(choices.limosaSeen ?? false);
   }
 
   private text(error: unknown): string {
@@ -1037,6 +1078,7 @@ export class CompanyChoicesPage implements OnInit {
           accidentLog: this.draftAccidents(),
           accidentYears: this.draftAccidentYears(),
           weatherListActivity: this.draftWeatherList(),
+          limosaSeen: this.draftLimosaSeen(),
           version: current.version,
         }),
       );

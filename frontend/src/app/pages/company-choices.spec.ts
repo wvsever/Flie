@@ -24,6 +24,7 @@ const DEFAULTS: CompanyChoices = {
   economicNoticeAdvice: null,
   groundPlansNote: true,
   weatherListActivity: null,
+  limosaSeen: false,
   changes: {
     subcontractorCounting: null,
     agencyAttendance: null,
@@ -37,6 +38,7 @@ const DEFAULTS: CompanyChoices = {
     equipmentRegister: null,
     accidentLog: null,
     weatherList: null,
+    limosaSeen: null,
   },
   version: 0,
 };
@@ -112,6 +114,7 @@ describe('CompanyChoicesPage', () => {
       'Equipment inspections',
       'Accidents and first aid',
       'Weather stops: is your work on the 1981 list?',
+      'Limosa receipt seen',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -141,12 +144,12 @@ describe('CompanyChoicesPage', () => {
       'workerTrips',
       'workerMaterials',
       'workerSignature',
+      'workerFirstAid',
+      'workerDeliveries',
       'diaryTemperature',
       'mobilityCount',
       'regionalDust',
       'regionalDewatering',
-      'workerFirstAid',
-      'workerDeliveries',
     ]);
     // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
     expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
@@ -222,6 +225,7 @@ describe('CompanyChoicesPage', () => {
       accidentLog: true,
       accidentYears: 10,
       weatherListActivity: null,
+      limosaSeen: false,
       version: 0,
     });
     request.flush({
@@ -307,6 +311,22 @@ describe('CompanyChoicesPage', () => {
     request.flush({ ...DEFAULTS, weatherListActivity: 'no', version: 1 });
     await settle(fixture);
     expect(radio('weatherListActivity', 'no').checked).toBe(true);
+  });
+
+  it('leaves the Limosa receipt off until switched on, and says what is recorded', async () => {
+    await render();
+    expect(radio('limosaSeen', 'false').checked).toBe(true);
+    expect(root.querySelector('[aria-labelledby="choice-limosa-seen"]')?.textContent).toContain(
+      'One day per posted worker, never the receipt or its number.',
+    );
+    radio('limosaSeen', 'true').click();
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    expect(request.request.body).toMatchObject({ limosaSeen: true });
+    request.flush({ ...DEFAULTS, limosaSeen: true, version: 1 });
+    await settle(fixture);
+    expect(radio('limosaSeen', 'true').checked).toBe(true);
   });
 
   it('does not save a period outside 1 to 30 years', async () => {

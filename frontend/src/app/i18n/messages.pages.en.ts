@@ -1633,6 +1633,31 @@ export const pagesEn = {
     'Giving another employer’s workers instructions is allowed only where a written contract between the two companies lists them expressly and in detail; the duties of well-being at work, such as safety instructions, are excepted (Act of 24 July 1987, art. 31). Tick the clause on a contract your company is party to, and a crew message to that company’s workers no longer shows the note. Flie reads no contract and decides nothing; this has not been checked by a specialist.',
   'chain.clauseCouncil':
     'Your company gives the instructions under this contract, so it tells its works council about the contract without delay. Without a works council, that is the committee for prevention and protection at work, and without one, the members of the union delegation. A works council member who asks gets a copy of the part that lists the instructions; if your company refuses, the law treats the contract as not existing (Act of 24 July 1987, art. 31, § 1). Flie informs nobody and does not record that this was done.',
+  'chain.statement.title': 'Statement and documents (Flanders)',
+  'chain.statement.none': 'Statement and documents (Flanders): nothing recorded.',
+  'chain.statement.statementReceivedOn': 'Statement received',
+  'chain.statement.evidenceAskedOn': 'Documents asked for',
+  'chain.statement.evidenceCompleteOn': 'Documents complete',
+  'chain.statement.evidenceReportedOn': 'Missing documents reported',
+  'chain.statement.today': '{step}: today',
+  'chain.statement.todayFor': '{step}: today, for {name}',
+  'chain.statement.edit': 'Change the days',
+  'chain.statement.editFor': 'Change the days for {name}',
+  'chain.statement.hint':
+    'Flanders: a company that hires a contractor needs its written statement that it employs no illegally staying third-country nationals. If that contractor’s works fall under the declaration of works, the company also asks for documents and reports missing ones to the Flemish Social Inspection (Act of 30 April 1999, Flemish art. 12/4, § 1; decree of 7 December 2018, arts. 79/1 to 79/3). Record only the days: Flie keeps no document, name or nationality, reports nothing and does not decide what applies. The Flemish government advises keeping the documents for five years; the Act allows at most ten. Not validated by a specialist.',
+  'chain.request.open': 'Letter to ask for them',
+  'chain.request.openFor': 'Letter to ask {name} for the statement and documents',
+  'chain.request.language': 'Language of the letter',
+  'chain.request.nl': 'Dutch',
+  'chain.request.fr': 'French',
+  'chain.request.en': 'English',
+  'chain.request.documents': 'Also ask for the documents (works under the declaration of works)',
+  'chain.request.hint':
+    'Flie sends nothing. Print the letter or save it as a PDF and send it yourself. The text has not been validated by a specialist.',
+  'chain.request.print': 'Print or save as PDF',
+  'chain.refused.future': 'That day is still to come. Record what has happened.',
+  'chain.refused.before-asked':
+    'Missing documents cannot be reported before the day they were asked for.',
   'chain.recordDeclaration': 'Record the declaration',
   'chain.add': 'Add a company',
   'chain.role': 'Role',
@@ -3140,6 +3165,11 @@ export const pagesEn = {
   'dossier.cancel': 'Cancel',
   'dossier.askAdviser':
     'Posted to Belgium, with no current {kinds} recorded. A Limosa declaration is due before a posted worker starts unless an exemption applies, and your company must report a worker who cannot show the receipt (the L-1 form). For an A1, ask your adviser.',
+  'dossier.limosaSeen': 'Limosa receipt seen on',
+  'dossier.limosaToday': 'Seen today',
+  'dossier.limosaOf': 'Limosa receipt of {name}',
+  'dossier.limosaHint':
+    'Only the day is kept, not the receipt. If the declaration ends and work goes on, ask for the new receipt.',
   'dossier.noWorkers': 'No one works for this company today or starts within 30 days.',
   'dossier.noRule':
     'Recorded by hand. Flie sends nothing and checks no reference with a government service.',
@@ -3189,6 +3219,9 @@ export const pagesEn = {
   'dossier.refused.too-many-documents':
     'At most 20 documents per worker or company. Withdraw one first.',
   'dossier.refused.stale-version': 'Someone changed this meanwhile; it was read again.',
+  'dossier.refused.future': 'That day is still to come.',
+  'dossier.refused.choice-off':
+    'Your company’s choice to record this is switched off under Settings, Company choices.',
   'dossier.refused.withdrawn': 'This document was withdrawn.',
   'dossier.refused.label': 'Give the document a name.',
   'dossier.refused.validFrom': 'Enter the first day it is valid.',
@@ -3800,6 +3833,18 @@ export const pagesEn = {
   'sitePermits.noticePostedShown': 'notice posted on {date}',
   'sitePermits.startLetterShown': 'start letter sent on {date}',
   'sitePermits.mustStartShown': 'must start by {date}',
+  'sitePermits.gipodReference': 'GIPOD reference',
+  'sitePermits.gipodReferenceHint':
+    'Flanders: the number GIPOD gave the works or the occupation of the road. Flie asks GIPOD nothing.',
+  'sitePermits.gipodRequestedOn': 'Project request entered in GIPOD on',
+  'sitePermits.gipodRequestedHint':
+    'Flanders, since 23 July 2026: for works larger than 50 m², at the latest sixty days before the planned start, unless a coordination meeting took place at the latest six months before the start (GIPOD decree of 4 April 2014, art. 11/1).',
+  'sitePermits.gipodEnteredOn': 'Entered in GIPOD on',
+  'sitePermits.gipodEnteredHint':
+    'Flanders: works lasting more than a day that need a signalling permit and take up a lane, change one-way traffic, close a street or set up a diversion, at the latest four weeks before the planned start. Ground works on the road: four weeks before when more than 3 m² or 10 metres is opened up or drilled, the working day before for smaller ones, two or six months before for the largest (category 1), and by the first working day after the start when urgent (government decree of 9 December 2016, arts. 3/1, 3/4 and 3/7). Since 23 July 2026, works on physical infrastructure larger than 50 m² are entered too (GIPOD decree, art. 9, § 1/1). Whoever has the works carried out enters them, or a person they appoint.',
+  'sitePermits.gipodReferenceShown': 'GIPOD {reference}',
+  'sitePermits.gipodRequestedShown': 'project request entered in GIPOD on {date}',
+  'sitePermits.gipodEnteredShown': 'entered in GIPOD on {date}',
   'sitePermits.editDates': 'Follow-up dates',
   'sitePermits.editDatesOne': 'Follow-up dates of “{name}”',
   'sitePermits.saveDates': 'Save the dates',
@@ -3817,6 +3862,10 @@ export const pagesEn = {
   'sitePermits.signalling.about':
     'An AI reading of the regional texts, not legal advice. This record is not the authorisation itself.',
   'crewPermits.title': 'Permits for this site',
+  'crewPermits.signs':
+    'Signs, until 31 May 2027: keep the authorisation at the works and show it when an authority asks. Work starts only once the signs are up, and they come down as soon as it ends (ministerial decree of 7 May 1999, arts. 1.2.1, 1.2.2 and 1.5.1; Road Code, art. 78). Not validated by a specialist.',
+  'crewPermits.container':
+    'Container on the road: red and white stripes on the front and back, a D1 sign with an amber flashing light on the side where traffic passes, and the name and phone number of the person responsible for the signs (same decree, art. 8).',
   'crewPermits.notThePermit':
     'Copied by the office so you know the conditions. This screen is not the permit, its file or a certified copy; ask the office for the permit itself.',
   'crewPermits.note':
@@ -5687,6 +5736,16 @@ export const pagesEn = {
   'choices.groundPlans.off': 'No: leave it out of the check',
   'choices.groundPlans.law':
     'In Flanders, ground works may start only after the KLIP plans are received (KLIP decree, art. 11, § 2). Leaving the note out does not change that duty. Not validated by a specialist.',
+  'choices.limosaSeen.title': 'Limosa receipt seen',
+  'choices.limosaSeen.question':
+    'Do you want to record, for each worker posted to Belgium, the day you saw the Limosa receipt?',
+  'choices.limosaSeen.on': 'Yes: record the day in the dossier',
+  'choices.limosaSeen.off': 'No: record nothing',
+  'choices.limosaSeen.recorded': 'What is recorded',
+  'choices.limosaSeen.what':
+    'One day per posted worker, never the receipt or its number. Administrators record it in the dossier. A recorded day takes the Limosa question off the dossier, the ready-to-start check and the site’s papers, also for that site’s supervisor. The day is in the worker’s data export. If you choose No later, recorded days are hidden, not deleted.',
+  'choices.limosaSeen.law':
+    'A worker posted to Belgium must show the Limosa receipt before starting; if they cannot, the company they work for reports their identity data itself (Programme Act (I) of 27 December 2006, art. 141). Recording the day changes nothing about that duty, and Flie sends nothing to an authority. Not validated by a specialist.',
   'choices.economic.title': 'Economic unemployment: which days count for the notice',
   'choices.economic.question':
     'Which count of the four working days does your company apply to the notice of a full suspension?',

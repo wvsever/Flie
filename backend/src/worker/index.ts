@@ -138,6 +138,7 @@ import {
   addDocument,
   readDossier,
   readSiteDossier,
+  setLimosaSeen,
   setPosting,
   updateDocument,
   type DossierDeps,
@@ -760,6 +761,7 @@ const SITE_HANDLERS = {
     (value) => value,
   ),
   'engagement.posting.set': siteMutation((c, b) => setPosting(c.sites, c.actor, id(c), b)),
+  'engagement.limosaSeen.set': siteMutation((c, b) => setLimosaSeen(c.sites, c.actor, id(c), b)),
   'agencyInvoices.get': siteRead(
     (c) => readAgencyWeek(c.sites, c.actor, c.url.searchParams.get('week')),
     (value) => value,

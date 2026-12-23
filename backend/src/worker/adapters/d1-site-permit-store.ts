@@ -20,6 +20,9 @@ interface Row {
   notice_posted_on: string | null;
   start_letter_sent_on: string | null;
   must_start_by: string | null;
+  gipod_reference: string | null;
+  gipod_requested_on: string | null;
+  gipod_entered_on: string | null;
   version: number;
 }
 
@@ -68,6 +71,9 @@ const toPermit = (r: Row): SitePermit => ({
   noticePostedOn: r.notice_posted_on,
   startLetterSentOn: r.start_letter_sent_on,
   mustStartBy: r.must_start_by,
+  gipodReference: r.gipod_reference,
+  gipodRequestedOn: r.gipod_requested_on,
+  gipodEnteredOn: r.gipod_entered_on,
   version: r.version,
 });
 
@@ -82,6 +88,9 @@ const COLUMNS = [
   'notice_posted_on',
   'start_letter_sent_on',
   'must_start_by',
+  'gipod_reference',
+  'gipod_requested_on',
+  'gipod_entered_on',
 ];
 const values = (p: SitePermit): unknown[] => [
   p.kind,
@@ -94,6 +103,9 @@ const values = (p: SitePermit): unknown[] => [
   p.noticePostedOn,
   p.startLetterSentOn,
   p.mustStartBy,
+  p.gipodReference,
+  p.gipodRequestedOn,
+  p.gipodEnteredOn,
 ];
 /** A site's id list is bounded by the sites one supervisor sees; D1 allows 100 bound values. */
 const MAX_IDS = 90;

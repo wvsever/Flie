@@ -29,6 +29,9 @@ function permit(id: string, validUntil = '2026-12-09'): SitePermit {
     noticePostedOn: null,
     startLetterSentOn: null,
     mustStartBy: null,
+    gipodReference: null,
+    gipodRequestedOn: null,
+    gipodEnteredOn: null,
     version: 1,
   };
 }

@@ -106,6 +106,7 @@ export function siteDossierLines(dossier: SiteDossier): {
         posting,
         documents,
         startsLater ? engagement.startsOn : dossier.date,
+        engagement?.limosaSeenOn,
       ),
     };
   });

@@ -69,3 +69,6 @@
 | [EV-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140](test-and-release-evidence-details.md#ev-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140) | Weather stops and the hours lost (BC6) |
 | [EV-cafc07b1-e0f5-4dea-ac37-82df686bfcca](test-and-release-evidence-details.md#ev-cafc07b1-e0f5-4dea-ac37-82df686bfcca) | Weekend-work letters and notes from the plan (BC22) |
 | [EV-a25e5867-0742-4cb4-8672-6d2813033d4c](test-and-release-evidence-details.md#ev-a25e5867-0742-4cb4-8672-6d2813033d4c) | Purchase requests, orders and deliveries (BC13) |
+| [EV-12622b48-a8cd-4b67-a1cd-3fb171fb511c](test-and-release-evidence-details.md#ev-12622b48-a8cd-4b67-a1cd-3fb171fb511c) | Flemish statement and documents per direct contract (BC36 with BC4) |
+| [EV-78c1a700-cb82-4e6a-92ca-92f779da7a26](test-and-release-evidence-details.md#ev-78c1a700-cb82-4e6a-92ca-92f779da7a26) | The day a Limosa receipt was seen, as a company choice (BC36 with BC4) |
+| [EV-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c](test-and-release-evidence-details.md#ev-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c) | GIPOD on Flemish permits and the lines on signs for the crew (BC16) |

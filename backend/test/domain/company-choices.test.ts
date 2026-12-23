@@ -43,6 +43,7 @@ describe('company choices', () => {
       accidentLog: false,
       accidentYears: 10,
       weatherListActivity: null,
+      limosaSeen: false,
     });
   });
 
