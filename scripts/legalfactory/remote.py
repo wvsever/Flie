@@ -1455,13 +1455,16 @@ def op_packages_find(ex, request, given):
         if data is None:
             raise Refusal("NOT_FOUND", "QUEUE_NOT_FOUND", f"no queue file in response {p['queueRequestId']}")
         packages = data["packages"]
+        if lr7c_queue(data):  # the claim policy of the original queue follows its packages into this response
+            packages = [dict(k, exclusiveLR7C=True) for k in packages]
     else:
         packages = queue.build_queue(snap, "all", 20, 25, protocol.CURRENT_PROTOCOL_VERSION)["packages"]
-    matches, placed = [], set()
+    matches, matched, placed = [], [], set()
     for pack in packages:
         hit = sorted({m["id"] for m in pack["members"]} & wanted)
         if hit:
             placed.update(hit)
+            matched.append(pack)
             matches.append({"packageId": pack["packageId"], "priority": pack["priority"], "size": pack["size"],
                             "matchingMembers": hit, "openFindings": sum(len(findings.get(i, [])) for i in hit)})
     limit = p.get("limit", 50)
@@ -1472,7 +1475,8 @@ def op_packages_find(ex, request, given):
     return {"matchedPropositions": len(wanted), "packages": matches[:limit], "packagesTruncated": len(matches) > limit,
             "notQueued": unqueued[:limit], "notQueuedTotal": len(unqueued),
             "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made "
-                    "with packages.define"}, {}
+                    "with packages.define; claim a listed package with this response as queueRequestId"}, {
+                        "queue.json": dumps({"packages": matched[:limit]})}
 
 
 # ---- operations: claims -------------------------------------------------------------------------------------------
