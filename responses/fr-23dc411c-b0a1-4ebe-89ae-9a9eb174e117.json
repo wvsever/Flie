@@ -1,0 +1,278 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T17:51:15Z",
+  "executorCommit": "98fb66c5563993b4f28f65c13d29b124afebd745",
+  "requestCommit": "de633a84f4bc07212b198c54de46b72f9f788409",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9239116372,
+   "processPeakRssBytes": 733126656,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9239115801,
+   "waitedChildCpuNanoseconds": 1691418000,
+   "waitedChildPeakRssBytes": 733126656
+  },
+  "runAttempt": "1",
+  "runId": "51398802188",
+  "startedAt": "2026-12-23T17:51:03Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 7360,
+   "path": "responses/fr-23dc411c-b0a1-4ebe-89ae-9a9eb174e117/plan.json",
+   "sha256": "5c3206ce0e61338947dbe0dffa11a79c823c55fee26cffe0c0a61b6e4306f0a5"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-23dc411c-b0a1-4ebe-89ae-9a9eb174e117",
+ "requestSha256": "95921ead6d7f63cc191c7c24c9b9c4a1420f0da6ea5eff91fd416fd282f99c76",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 4,
+   "NO_EDIT": 0,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "currentDigest": "2bc9410c8c121db9ce7ffcd001b566a6447979a05cde068ee0e67e295f288a04",
+    "id": "lk-12a93317-035f-45da-97e2-b21706992adc",
+    "pinnedDigest": "2bc9410c8c121db9ce7ffcd001b566a6447979a05cde068ee0e67e295f288a04",
+    "readinessReasons": [
+     "GPT-6.2 gpt62-pesticide-federal10-20261214: INCOMPLETE",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: SPLIT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1731-b8d7: CORRECT with 3 open material finding(s)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-0229344c7e4500d7f335f1e8-FINAL_REVIEW-gpt62-pesticide-federal10-20261214.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-2534a951b901fef178ea24c9-FINAL_REVIEW-run-lr5-opus-w1-finC-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-2534a951b901fef178ea24c9-FINAL_REVIEW-run-lr5-opus-w1-finC-b.json"
+     },
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-55b8dcedc75a76209b2e2c57-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+    "id": "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+    "pinnedDigest": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: SPLIT with 1 open material finding(s)",
+     "GPT-6.2 gpt62-finding-20261219-2042: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1731-b8d7: CORRECT with 3 open material finding(s)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-44776aecf185df18008ed7de-INITIAL_REVIEW-run-lr5-opus-r90-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-44776aecf185df18008ed7de-INITIAL_REVIEW-run-lr5-opus-r90-b.json"
+     },
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-55b8dcedc75a76209b2e2c57-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-a469cd559dcb2a9ad04e5038-FINAL_REVIEW-gpt62-finding-20261219-2042.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-dfe4663dc702360c092a165a-FINAL_REVIEW-run-lr5-opus-spot-44776aec-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-dfe4663dc702360c092a165a-FINAL_REVIEW-run-lr5-opus-spot-44776aec-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "00d2b203dd8ed3ffe684480436bf0f68af27075a4029b3a6be24b4dec041a0c4",
+    "id": "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+    "pinnedDigest": "00d2b203dd8ed3ffe684480436bf0f68af27075a4029b3a6be24b4dec041a0c4",
+    "readinessReasons": [
+     "GPT-6.2 gpt62-pesticide-federal10-20261214: INCOMPLETE",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1731-b8d7: CORRECT with 3 open material finding(s)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-0229344c7e4500d7f335f1e8-FINAL_REVIEW-gpt62-pesticide-federal10-20261214.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-2534a951b901fef178ea24c9-FINAL_REVIEW-run-lr5-opus-w1-finC-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-2534a951b901fef178ea24c9-FINAL_REVIEW-run-lr5-opus-w1-finC-b.json"
+     },
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-55b8dcedc75a76209b2e2c57-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86",
+    "id": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+    "pinnedDigest": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86",
+    "readinessReasons": [
+     "GPT-6.2 gpt62-pesticide-federal10-20261214: INCOMPLETE",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: CONFLICT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1731-b8d7: INCOMPLETE with 2 open material finding(s)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-0229344c7e4500d7f335f1e8-FINAL_REVIEW-gpt62-pesticide-federal10-20261214.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-2534a951b901fef178ea24c9-FINAL_REVIEW-run-lr5-opus-w1-finC-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-2534a951b901fef178ea24c9-FINAL_REVIEW-run-lr5-opus-w1-finC-b.json"
+     },
+     {
+      "disposition": "CONFLICT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-55b8dcedc75a76209b2e2c57-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json"
+     },
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "2bc9410c8c121db9ce7ffcd001b566a6447979a05cde068ee0e67e295f288a04",
+      "id": "lk-12a93317-035f-45da-97e2-b21706992adc"
+     },
+     {
+      "digest": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+      "id": "lk-3286fe95-48b3-4249-875d-1d57c923554d"
+     },
+     {
+      "digest": "00d2b203dd8ed3ffe684480436bf0f68af27075a4029b3a6be24b4dec041a0c4",
+      "id": "lk-95436492-a47d-419d-b285-34ff51bfdea3"
+     },
+     {
+      "digest": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86",
+      "id": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a"
+     }
+    ],
+    "packageId": "lp-5bd2588ca3a3f0bee9ba458b",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-6f65f7bb817327f5618d2d90"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
