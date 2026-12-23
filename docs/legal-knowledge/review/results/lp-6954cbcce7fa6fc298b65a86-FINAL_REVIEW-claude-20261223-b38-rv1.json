@@ -1,0 +1,577 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6954cbcce7fa6fc298b65a86",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b38-rv1"
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "startedAt": "2026-12-23T11:00:35Z",
+  "completedAt": "2026-12-23T11:09:24Z",
+  "assigned": [
+    "lk-02184638-04e6-420b-9169-c16ce20bef39",
+    "lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c",
+    "lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d",
+    "lk-5686ab17-d190-4e42-a335-0be939870caf",
+    "lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc",
+    "lk-8c5759b1-38da-4ea6-81af-7102d452b20e",
+    "lk-9f4f2de0-3c5d-4fc6-873c-ce41b580a430",
+    "lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9",
+    "lk-c1fc9b76-17f2-4979-b969-6c134df986a0",
+    "lk-d2809d90-b58f-4ba2-93de-0c2875f7a850"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-02184638-04e6-420b-9169-c16ce20bef39",
+      "inputSha256": "c77b2a15556ae2fdfddda8055118ac21bdd441522a7853441b7f60408465c44d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Article 67(1) exempts manufacture, placing on the market and use for scientific research and development from every Annex XVII restriction. The record does not name this general exemption.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention Article 67(1) (passage p-4b433aad6f1dd344db8bc976) in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1caf7eecb6d46ad9688eff62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7fea338050d01d6074f7c96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-593c7573af2755d518f22e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "c77b2a15556ae2fdfddda8055118ac21bdd441522a7853441b7f60408465c44d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c",
+      "inputSha256": "dd1d2dffb0d366cab579c416b2ed5c0d9843e96ce05b11280c32c0c85aa6fe09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The source is a conditional prohibition: manufacture or use at 0.3% or more is not allowed unless the measures are in place. The record states only the measures as a duty and does not say that manufacture or use is prohibited without them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that manufacture or use is prohibited where the measures and conditions are not in place.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Article 67(1) exempts manufacture, placing on the market and use for scientific research and development from every Annex XVII restriction. The record does not name this general exemption.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention Article 67(1) (passage p-4b433aad6f1dd344db8bc976) in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8f7c5027fe3de318d2941c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4224420f6ce9f66bd090de3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca5978705e2a22911784e130",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "dd1d2dffb0d366cab579c416b2ed5c0d9843e96ce05b11280c32c0c85aa6fe09",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d",
+      "inputSha256": "314a5f91878d652a44f2e88b24cf7aade6eac843c5ea9bcdc4fa28987549a9eb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "Point 11(c) defines unused stocks as foam not yet used to fight fires, and point 3 counts the point 2 substances in the sum of all PFAS. Both affect the trigger and are not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both points to the limitations.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b196152b124e0262551535e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4427e67485e037aa0792851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "314a5f91878d652a44f2e88b24cf7aade6eac843c5ea9bcdc4fa28987549a9eb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-5686ab17-d190-4e42-a335-0be939870caf",
+      "inputSha256": "4f7a5c63e189b9f19c60c8873738e85ddaa245c0d9ada5b42aa2f9450433188f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "One record holds three separately amendable rules: the general ban on placing on the market and use from 23 October 2030 (point 1), the placing-on-the-market derogations for portable extinguishers (point 5(a) and (b)) and the use derogation for portable extinguishers (point 6(b)). They have different triggers, activities and end dates. The action does not state a rule; it tells the reader to \"apply the general prohibition ... distinguishing\" the transitions. The limitation itself says that this is not one atomic obligation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (1) the point 1 prohibition with its threshold and point 2 exclusions, (2) the point 5(a) and (b) marketing derogations with their dates and (3) the point 6(b) use derogation, linked to (1) by EXCEPTION_TO.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The marketing derogations end on 23 October 2026 and 23 April 2027, before the point 1 ban starts on 23 October 2030. The text read does not say in terms what applies to placing portable extinguishers on the market between those end dates and 23 October 2030. The record lists the dates as exceptions and warns against inferring permission from the general date, but does not state that this effect is unresolved.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State explicitly that the legal effect of the earlier end dates before 23 October 2030 is unresolved on the archived text, and check the recitals and authentic text of Regulation (EU) 2025/1988.",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Regulation (EU) 2025/1988, authentic Official Journal text with recitals (not in the archive)",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4427e67485e037aa0792851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b196152b124e0262551535e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f7cef38ac2831358a42b610",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2025/1988, authentic text and recitals: not in the archive.",
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ]
+    },
+    {
+      "propositionId": "lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc",
+      "inputSha256": "fcee207df94f3138f99f1630d98772f6c1d1677f623e635d5f8db5ad3234bb4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Renewal at least every five years is a duty of its own but appears only as timing, while the action covers documentation only. The limitation explains why the two are kept together.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add renewal to the action, or give it a separate record.",
+          "evidenceIds": ["e2"],
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Point 6 requires the training to meet the requirements of the Member State where the user works and lets Member States keep their own rules. The record mentions Belgian provisions only in general terms.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name point 6 in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c7a6b0b5a2585121cf54f8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca5978705e2a22911784e130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b24307b2de743611584f52ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47766ef72cf4b5a7667e94d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8f7c5027fe3de318d2941c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cdce40254c4a95eda91574f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e3d1db20-1294-4f85-87fb-b8797cb21f32": "5689defb913cc0f1d07be8a3c753318b034e20a2e1c88e82ca22ae10bdb3b15f",
+        "lk-f7738340-e560-4d7a-9232-113c839d0115": "398eaffd88f939f6c991fe7382f15bb94140a56933a7789891aec1566618fa35"
+      },
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "fcee207df94f3138f99f1630d98772f6c1d1677f623e635d5f8db5ad3234bb4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8c5759b1-38da-4ea6-81af-7102d452b20e",
+      "inputSha256": "34bce75b196c66640f3b49540200857df004e1bde7ef026e8b657af27feefb62",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The restrictions in points 1 and 2 that this exclusion switches off are named only by number. No REACH record titled for those points was found in the titles listed, so there is no link target.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Summarise points 1 and 2 (dates, concentration limits, products), or link to a record when one exists.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e4b6e673b317d4aebb66fb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ef2485901c509918e177bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f7cef38ac2831358a42b610",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "34bce75b196c66640f3b49540200857df004e1bde7ef026e8b657af27feefb62",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9f4f2de0-3c5d-4fc6-873c-ce41b580a430",
+      "inputSha256": "e90230e4d97931c68d996b1e1886484ac8b89d3139fcae0f76af406c52a5198f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The Annex XVII preamble says the restrictions in entries 1 to 58 do not apply to storage, keeping, treatment, filling into containers or transfer between containers for export, unless manufacture is prohibited. Article 67(1) exempts scientific research and development. Neither is named, although the action says \"unless a point 4 exception applies\".",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both to the exceptions or limitations (passages p-34dc636b313514263b5e8708 and p-4b433aad6f1dd344db8bc976).",
+          "evidenceIds": ["e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0bbf8f74fd1c0b2606ad83a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccac7937966882ee11c6cfd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d42c3879418cbfc643f090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34dc636b313514263b5e8708",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "e90230e4d97931c68d996b1e1886484ac8b89d3139fcae0f76af406c52a5198f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9",
+      "inputSha256": "d64316a59b9fd48e34a4d4ab595a6c7d40c8b95e8c7be99de8783489029c01d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The source is a conditional prohibition: manufacture or use at 0.3% or more is not allowed unless the measures are in place. The record states only the measures as a duty and does not say that manufacture or use is prohibited without them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that manufacture or use is prohibited where the measures and conditions are not in place.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Article 67(1) exempts manufacture, placing on the market and use for scientific research and development from every Annex XVII restriction. The record does not name this general exemption.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention Article 67(1) (passage p-4b433aad6f1dd344db8bc976) in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f7cef38ac2831358a42b610",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e4b6e673b317d4aebb66fb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4427e67485e037aa0792851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "d64316a59b9fd48e34a4d4ab595a6c7d40c8b95e8c7be99de8783489029c01d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c1fc9b76-17f2-4979-b969-6c134df986a0",
+      "inputSha256": "26c18a67d151351b4705c8784db738ba4636c167ea8a966a172af6ad5b303804",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separate collection and treatment under point 7(c) apply \"voor zover dat technisch en praktisch mogelijk is\", and point 7(d) lists the plan contents as a minimum (\"onder meer\"). The action drops both qualifiers, although they are in the quotations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add \"as far as technically and practically possible\" and \"at least\".",
+          "evidenceIds": ["e2", "e10"],
+          "rootCause": "OTHER",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b196152b124e0262551535e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4427e67485e037aa0792851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "26c18a67d151351b4705c8784db738ba4636c167ea8a966a172af6ad5b303804",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d2809d90-b58f-4ba2-93de-0c2875f7a850",
+      "inputSha256": "25eaeb29313ec164a676bc3ac72935f4e40019e2ec553c75f8e043cf5fcca578",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Article 67(1) exempts manufacture, placing on the market and use for scientific research and development from every Annex XVII restriction. The record does not name this general exemption.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention Article 67(1) (passage p-4b433aad6f1dd344db8bc976) in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1caf7eecb6d46ad9688eff62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7fea338050d01d6074f7c96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-593c7573af2755d518f22e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "CEN/TS 16516: technical specification, not in the archive.",
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "25eaeb29313ec164a676bc3ac72935f4e40019e2ec553c75f8e043cf5fcca578",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.5
+    }
+  ],
+  "notes": "Each record was read against the archived Dutch consolidation 02006R1907 of 22 June 2026 before the earlier findings of chatgpt-p1-008-20261212-b were opened. Those findings were then compared with the revised records. Applicability was not checked."
+}

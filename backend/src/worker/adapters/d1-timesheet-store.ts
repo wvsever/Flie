@@ -86,6 +86,33 @@ export class D1TimesheetStore implements TimesheetStore {
     return rows.results.map(toRecord);
   }
 
+  async approvedWeeks(
+    workerIds: readonly string[],
+    fromWeek: string,
+    toWeek: string,
+  ): Promise<{ readonly workerId: string; readonly weekStart: string }[]> {
+    if (workerIds.length === 0) return [];
+    const statements: D1PreparedStatement[] = [];
+    for (let offset = 0; offset < workerIds.length; offset += 90) {
+      const ids = workerIds.slice(offset, offset + 90);
+      statements.push(
+        this.db
+          .prepare(
+            `SELECT worker_id, week_start FROM timesheets WHERE state = 'approved' AND week_start >= ? AND week_start <= ? AND worker_id IN (${ids.map(() => '?').join(', ')})`,
+          )
+          .bind(fromWeek, toWeek, ...ids),
+      );
+    }
+    type Week = { readonly worker_id: string; readonly week_start: string };
+    const results =
+      statements.length === 1
+        ? [await (statements[0] as D1PreparedStatement).all<Week>()]
+        : await this.db.batch<Week>(statements);
+    return results.flatMap((result) =>
+      result.results.map((row) => ({ workerId: row.worker_id, weekStart: row.week_start })),
+    );
+  }
+
   async save(
     r: TimesheetRecord,
     expectedVersion: number | null,

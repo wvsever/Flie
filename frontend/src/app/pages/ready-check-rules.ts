@@ -22,6 +22,12 @@ import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
 import { firstSiteDayOf, isAdvice, lacking, requiredKinds, type SafetyLack } from './safety-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
 import { shiftDays } from '../shared/today';
+import {
+  coordinatorAdvice,
+  noticeAdvice,
+  type CoordinatorAdvice,
+  type SiteCoordination,
+} from './site-coordination-rules';
 
 /** A planned shift as `GET /plan` returns it. */
 export interface PlannedShift {
@@ -61,7 +67,11 @@ export type ReadyCode =
   // BC27, ADR 0069: a work order marked as mechanical ground works planned that day on a Flemish
   // site with no day recorded for the plans received; on a site with no region, an unknown.
   | 'ground-plans-missing'
-  | 'ground-region-unknown';
+  | 'ground-region-unknown'
+  // The site's recorded facts say a prior notice or a coordinator appears to be needed and none
+  // is recorded (BC23, ADR 0046 amendment of 7 December 2026).
+  | 'prior-notice-missing'
+  | 'coordinator-missing';
 
 export interface ReadyItem {
   readonly kind: 'gap' | 'unknown';
@@ -85,7 +95,34 @@ export interface ReadyItem {
   readonly ownCompany?: boolean;
   /** For a1-abroad: the ISO code of the country of the site (BC28, ADR 0048). */
   readonly country?: string;
+  /** For coordinator-missing: who appoints, as the site's advice reads it (BC23). */
+  readonly appointer?: CoordinatorAdvice['appointer'];
 }
+
+/**
+ * Per own worker and country (BC28, ADR 0048 amendment of 7 December 2026): the calendar months
+ * with at least one day planned, or worked in a week approved now, on a site in that country,
+ * from `from` on. Never the Limosa declaration's 24 months: those are for work done in Belgium.
+ */
+export interface AbroadMonths {
+  readonly workerId: string;
+  readonly name: string;
+  readonly country: string;
+  /** The first day of the first month counted. */
+  readonly from: string;
+  /** 'YYYY-MM', in order. */
+  readonly months: readonly string[];
+  /** Of those, the months after the checked day's month: planned only. */
+  readonly ahead: number;
+}
+
+/**
+ * The months of art. 12, § 1, of Regulation (EC) No 883/2004 (saved as `regulation-883-2004`,
+ * consolidated to 31 July 2019): a posted worker stays under the sending state's legislation if
+ * the foreseen duration of the work is no more than 24 months. Null would mean the text is not
+ * saved, and the page then says the limit is unknown.
+ */
+export const A1_POSTING_MONTHS: number | null = 24;
 
 export interface ReadyCheck {
   readonly date: string;
@@ -98,6 +135,8 @@ export interface ReadyCheck {
    * in Belgium, so the check shows none of its items for them and says so once.
    */
   readonly abroadSites?: readonly string[];
+  /** For administrators only, where the answer carries the days (ADR 0048 amendment). */
+  readonly abroadMonths?: readonly AbroadMonths[];
 }
 
 /** A planned worker as the check reads them: whether active, and the engagement on the day. */
@@ -189,7 +228,40 @@ export interface ReadyCheckAnswer {
   readonly welcome?: readonly ReadyWelcome[];
   /** The day's work orders marked as mechanical ground works (BC27, ADR 0069). */
   readonly groundWorks?: readonly ReadyGroundWorks[];
+  /** The planned sites' coordination facts (BC23); never the reference, company or person. */
+  readonly coordination?: readonly ReadyCoordination[];
+  /** Administrators only (BC28, ADR 0048 amendment): days planned or worked abroad. */
+  readonly abroad?: AbroadAnswer;
 }
+
+/** A day an own worker was planned, or worked in an approved week, on a site outside Belgium. */
+export interface AbroadDay {
+  readonly workerId: string;
+  readonly country: string;
+  readonly date: string;
+  readonly source: 'planned' | 'worked';
+}
+
+export interface AbroadAnswer {
+  readonly from: string;
+  readonly days: readonly AbroadDay[];
+}
+
+/** A planned site's prior notice and coordination facts, as the check reads them (BC23). */
+export type ReadyCoordination = Pick<
+  SiteCoordination,
+  | 'worksiteId'
+  | 'startsOn'
+  | 'surface'
+  | 'annexV'
+  | 'riskActivities'
+  | 'workingDays'
+  | 'peakWorkers'
+  | 'manDays'
+  | 'contractors'
+  | 'noticeSentOn'
+  | 'coordinatorAppointedOn'
+>;
 
 /** What the safety gaps read (BC8, ADR 0039): never an issuer, reference or reason. */
 export interface ReadySafety {
@@ -217,6 +289,10 @@ export interface ReadyInputs {
   readonly welcome?: readonly ReadyWelcome[];
   /** The day's marked ground-works orders (BC27, ADR 0069); none read, none checked. */
   readonly groundWorks?: readonly ReadyGroundWorks[];
+  /** The planned sites' coordination facts (BC23); a site without any gives no item. */
+  readonly coordination?: readonly ReadyCoordination[];
+  /** Days abroad (BC28, ADR 0048 amendment); absent for a supervisor. */
+  readonly abroad?: AbroadAnswer;
 }
 
 const current = (document: ReadyDocument, date: string): boolean => {
@@ -224,7 +300,17 @@ const current = (document: ReadyDocument, date: string): boolean => {
   return state === 'valid' || state === 'ending';
 };
 
-function workerItems(workerId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
+/** The country of a planned site, Belgium where the answer does not say. */
+function countryOf(inputs: ReadyInputs, worksiteId: string): string {
+  return inputs.worksites.find((site) => site.id === worksiteId)?.country ?? BELGIUM;
+}
+
+function workerItems(
+  workerId: string,
+  name: string,
+  shifts: readonly PlannedShift[],
+  inputs: ReadyInputs,
+): ReadyItem[] {
   const { date } = inputs;
   const base = { subject: 'worker', id: workerId, name } as const;
   const worker = inputs.workers.find((candidate) => candidate.id === workerId);
@@ -249,6 +335,12 @@ function workerItems(workerId: string, name: string, inputs: ReadyInputs): Ready
       label: document.label ?? '',
       endedOn: document.validUntil ?? '',
     });
+  // ADR 0048 amendment of 7 December 2026: the posting, Limosa and A1-to-Belgium questions are
+  // about work done in Belgium. A worker planned that day only on sites abroad raises none.
+  const inBelgium = shifts.some(
+    (shift) => shift.workerId === workerId && countryOf(inputs, shift.worksiteId) === BELGIUM,
+  );
+  if (!inBelgium) return items;
   if (engagement.postingStatus === 'unknown' && engagement.ownCompany !== true)
     items.push({ ...base, kind: 'unknown', code: 'posting-unknown' });
   // Each missing document is its own question: an A1 certificate never clears the Limosa one.
@@ -317,6 +409,37 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
     });
   }
   items.push(...permitItems(worksiteId, name, inputs));
+  items.push(...coordinationItems(worksiteId, name, inputs));
+  return items;
+}
+
+/**
+ * BC23, ADR 0046 amendment of 7 December 2026: a site planned that day, whose recorded first
+ * working day is that day or earlier (or not recorded), and whose recorded facts make the site
+ * page's advice say that a prior notice or an execution coordinator appears to be needed, with
+ * none recorded, is a gap. The same advice as on the site page, from the typed facts; an unknown
+ * there gives nothing here, since the site page already lists what is missing. A site whose
+ * recorded start is later gives nothing yet: its page shows the days still ahead.
+ */
+function coordinationItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
+  const recorded = inputs.coordination?.find((entry) => entry.worksiteId === worksiteId);
+  if (recorded === undefined) return [];
+  if (recorded.startsOn !== null && recorded.startsOn > inputs.date) return [];
+  const facts: SiteCoordination = {
+    ...recorded,
+    noticeReference: null,
+    coordinatorCompany: null,
+    coordinatorWorkerId: null,
+    coordinatorMemberId: null,
+    coordinatorName: null,
+    version: 0,
+  };
+  const base = { subject: 'site', id: worksiteId, name, kind: 'gap' } as const;
+  const items: ReadyItem[] = [];
+  if (noticeAdvice(facts).state === 'likely') items.push({ ...base, code: 'prior-notice-missing' });
+  const coordinator = coordinatorAdvice(facts);
+  if (coordinator.state === 'needed')
+    items.push({ ...base, code: 'coordinator-missing', appointer: coordinator.appointer });
   return items;
 }
 
@@ -477,7 +600,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const readySites: string[] = [];
   for (const [id, name] of workers) {
     const found = [
-      ...workerItems(id, name, inputs),
+      ...workerItems(id, name, shifts, inputs),
       ...safetyItems(id, name, shifts, inputs),
       ...abroadItems(id, name, shifts, inputs),
       ...welcomeItems(id, name, inputs),
@@ -505,7 +628,64 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
       return country !== undefined && country !== BELGIUM;
     })
     .map(([, name]) => name);
-  return { date: inputs.date, items, readyWorkers, readySites, abroadSites };
+  const abroadMonths = monthsAbroad(workers, shifts, inputs);
+  return {
+    date: inputs.date,
+    items,
+    readyWorkers,
+    readySites,
+    abroadSites,
+    ...(abroadMonths === null ? {} : { abroadMonths }),
+  };
+}
+
+/**
+ * The months abroad of each own worker planned that day on a site outside Belgium, for the
+ * countries of that day's sites (ADR 0048 amendment of 7 December 2026). A month counts once it
+ * holds one day planned or worked there; Flie does not know where one posting starts or ends.
+ */
+function monthsAbroad(
+  workers: ReadonlyMap<string, string>,
+  shifts: readonly PlannedShift[],
+  inputs: ReadyInputs,
+): AbroadMonths[] | null {
+  const abroad = inputs.abroad;
+  if (abroad === undefined) return null;
+  const current = inputs.date.slice(0, 7);
+  const result: AbroadMonths[] = [];
+  for (const [workerId, name] of workers) {
+    const worker = inputs.workers.find((candidate) => candidate.id === workerId);
+    const engagement =
+      worker?.active === true ? currentEngagement(worker.engagements, inputs.date) : null;
+    if (engagement?.ownCompany !== true) continue;
+    const countries = new Set(
+      shifts
+        .filter((shift) => shift.workerId === workerId)
+        .map((shift) => countryOf(inputs, shift.worksiteId))
+        .filter((country) => country !== BELGIUM),
+    );
+    for (const country of countries) {
+      const months = [
+        ...new Set(
+          abroad.days
+            .filter(
+              (day) =>
+                day.workerId === workerId && day.country === country && day.date >= abroad.from,
+            )
+            .map((day) => day.date.slice(0, 7)),
+        ),
+      ].sort();
+      result.push({
+        workerId,
+        name,
+        country,
+        from: abroad.from,
+        months,
+        ahead: months.filter((month) => month > current).length,
+      });
+    }
+  }
+  return result;
 }
 
 /** How many gaps and open questions a check found. */
