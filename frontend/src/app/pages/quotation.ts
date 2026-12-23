@@ -84,6 +84,10 @@ type Parsed = TotalsLine & {
     .quote-line .field {
       margin: 0;
     }
+    .table-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+    }
     .quote-table {
       width: 100%;
       border-collapse: collapse;
@@ -124,6 +128,9 @@ type Parsed = TotalsLine & {
         border: 0;
         color: #000;
         background: #fff;
+      }
+      body.printing-quotation .quote-copy .table-scroll {
+        overflow: visible;
       }
       body.printing-quotation .quote-copy .no-print {
         display: none;
@@ -335,7 +342,13 @@ type Parsed = TotalsLine & {
         } @else {
           <section class="card" [attr.aria-label]="i18n.t('quotes.linesTitle')">
             <h2>{{ i18n.t('quotes.linesTitle') }}</h2>
-            <div class="table-scroll">
+            <!-- A wide table scrolls inside its box, never the page. -->
+            <div
+              class="table-scroll"
+              tabindex="0"
+              role="group"
+              [attr.aria-label]="i18n.t('quotes.linesTitle')"
+            >
               <table class="quote-table" data-quote-lines>
                 <thead>
                   <tr>
@@ -448,7 +461,13 @@ type Parsed = TotalsLine & {
               }
             </p>
             <p class="small">{{ versionLabel(shown) }}</p>
-            <div class="table-scroll">
+            <!-- A wide table scrolls inside its box, never the page. -->
+            <div
+              class="table-scroll"
+              tabindex="0"
+              role="group"
+              [attr.aria-label]="i18n.t('quotes.linesTitle')"
+            >
               <table class="quote-table" data-customer-copy>
                 <thead>
                   <tr>

@@ -81,6 +81,13 @@ test('an administrator checks a private customer contract on the quotation', asy
   const copy = page.getByRole('article', { name: 'Quotation' });
   await expect(copy).toContainText('policy number TEN-0001');
   await expect(copy).toContainText('Modelformulier voor herroeping');
+  // The tables of a sent version scroll in their own box; the page stays as wide as the screen.
+  expect(
+    await page.evaluate(() => {
+      const right = document.querySelector('nav.tabbar, main')?.getBoundingClientRect().right ?? 0;
+      return Math.max(right, document.documentElement.scrollWidth);
+    }),
+  ).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
 
   await checks.getByLabel('New building or substantial conversion').selectOption('yes');
   await expect(checks).toContainText('No withdrawal text');
