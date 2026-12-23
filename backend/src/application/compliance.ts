@@ -38,7 +38,7 @@ import {
 import { DEFAULT_CHOICES, type SubcontractorCounting } from '../domain/company-choices';
 import { declarationOn, type SiteDeclaration } from '../domain/declarations';
 import { hasPermission } from '../domain/roles';
-import type { Project, SiteRole, Worksite } from '../domain/sites';
+import { HOME_COUNTRY, type Project, type SiteRole, type Worksite } from '../domain/sites';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Actor, Clock } from './identity-ports';
 import { fail, ok, type Result } from './result';
@@ -161,6 +161,12 @@ export interface PersonOnSite {
 export interface SiteCompliance {
   readonly worksiteId: string;
   readonly worksiteLabel: string;
+  /**
+   * The site's country (BC28, ADR 0048 amendment of 7 December 2026). The catalogue's rules are
+   * written for sites in Belgium: a site elsewhere gets no evaluation, for the company or for the
+   * people on it, and the page says so once.
+   */
+  readonly country: string;
   readonly projectId: string | null;
   readonly projectLabel: string | null;
   readonly inputs: ComplianceInputs;
@@ -344,19 +350,21 @@ export async function complianceOverview(
     const project = projectOf(site);
     const chain = project === null ? [] : (chains.get(project.id) ?? []);
     const { facts, inputs } = siteFacts(deps, declarations, site, project, chain, date, counting);
-    const evaluations = evaluateAll(rules, facts, 'company');
+    const belgian = site.country === HOME_COUNTRY;
+    const evaluations = belgian ? evaluateAll(rules, facts, 'company') : [];
     const people = assignments
       .filter((assignment) => assignment.worksiteId === site.id)
       .map((assignment) => ({
         workerId: assignment.workerId,
         workerName: assignment.workerName,
         siteRole: assignment.siteRole,
-        evaluations: evaluateAll(rules, facts, 'person-on-site'),
+        evaluations: belgian ? evaluateAll(rules, facts, 'person-on-site') : [],
       }));
     const current = new Map(evaluations.map((evaluation) => [evaluation.obligation, evaluation]));
     return {
       worksiteId: site.id,
       worksiteLabel: site.label,
+      country: site.country,
       projectId: site.projectId,
       projectLabel: project?.label ?? null,
       inputs: shown(inputs),
@@ -453,7 +461,8 @@ export async function myDuties(
       worksiteId: site.id,
       worksiteLabel: site.label,
       siteRole: assignment.siteRole,
-      evaluations: evaluateAll(rules, facts, 'person-on-site'),
+      // BC28, ADR 0048 amendment: the catalogue's rules are for sites in Belgium.
+      evaluations: site.country === HOME_COUNTRY ? evaluateAll(rules, facts, 'person-on-site') : [],
     });
   }
   return ok({ date, evaluatedAt: now.toISOString(), rules: deciding, sites });
@@ -501,6 +510,9 @@ export async function keepEvaluation(
     return fail({ kind: 'invalid', field: 'date', reason: 'future' });
   const [site] = await deps.store.listWorksites([worksiteId]);
   if (site === undefined) return fail({ kind: 'not-found' });
+  // BC28, ADR 0048 amendment: no Belgian rule is evaluated for a site abroad, so none is kept.
+  if (site.country !== HOME_COUNTRY)
+    return fail({ kind: 'invalid', field: 'worksiteId', reason: 'outside-belgium' });
 
   const project = site.projectId === null ? null : await deps.store.getProject(site.projectId);
   const { facts, inputs } = siteFacts(

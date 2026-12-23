@@ -67,7 +67,7 @@ jobs:
           # Opt in only if measurements show the Factory usually executes after the preceding merge.
           SPECULATIVE_SYNC: ${{ vars.FLIE_MERGE_QUEUE_SPECULATIVE_SYNC }}
           # 1 disables integration batches; 2–8 bounds source PRs per protected merge.
-          BATCH_SIZE: ${{ vars.FLIE_MERGE_QUEUE_BATCH_SIZE || '6' }}
+          BATCH_SIZE: ${{ vars.FLIE_MERGE_QUEUE_BATCH_SIZE || '8' }}
           # Optional preparation must yield to ordinary merges when its reservation expires.
           BATCH_PREPARE_RESERVATION_SECONDS: ${{ vars.FLIE_MERGE_QUEUE_BATCH_PREPARE_RESERVATION_SECONDS }}
           # Local Git resource bounds; the existing soft admission budget is unchanged.
