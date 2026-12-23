@@ -1,0 +1,2303 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f89b1ae37a5d55d0d3a425bf",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-im4"
+  },
+  "baseCommit": "2145c5788e23e1841a3a419af86e560b89a6e557",
+  "startedAt": "2026-12-23T12:09:28Z",
+  "completedAt": "2026-12-23T12:22:29Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-21-29-2026-11-03",
+      "sourceSha256": "d42301b3c4702e97d334e02dda9a44e05a7eb50ee02c5f85af7544f52b7e534b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000017",
+    "lk-7016b71a-2f4a-42a2-af92-000000000019",
+    "lk-7016b71a-2f4a-42a2-af92-000000000020",
+    "lk-7016b71a-2f4a-42a2-af92-000000000021",
+    "lk-7016b71a-2f4a-42a2-af92-000000000022",
+    "lk-7016b71a-2f4a-42a2-af92-000000000023",
+    "lk-7016b71a-2f4a-42a2-af92-000000000024",
+    "lk-7016b71a-2f4a-42a2-af92-000000000025",
+    "lk-7016b71a-2f4a-42a2-af92-000000000033",
+    "lk-7016b71a-2f4a-42a2-af92-000000000037",
+    "lk-7016b71a-2f4a-42a2-af92-000000000054",
+    "lk-7016b71a-2f4a-42a2-af92-000000000059",
+    "lk-7016b71a-2f4a-42a2-af92-000000000061",
+    "lk-7016b71a-2f4a-42a2-af92-000000000065",
+    "lk-7016b71a-2f4a-42a2-af92-000000000071",
+    "lk-7016b71a-2f4a-42a2-af92-000000000072",
+    "lk-7016b71a-2f4a-42a2-af92-000000000073"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000017",
+      "inputSha256": "2ceadfe2ded4a006d57eb7a0f1342bcf1bbbfa4ff54dd9e3e15ba6c5fae84878",
+      "outputSha256": "8986c4f666a28ebe582c547799ee03c6e4947b23511aa59be753ff216487ea22",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Chapter 5.9 applies only to installations in subrubrics 9.1 to 9.9 of the classification list and to manure stores of subrubric 28.2 attached to them (art. 5.9.1.1, version from 26 November 2022). The record gives no such condition and binds any 'party responsible for stable floors', including stables that are not classified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Actor: operator of a classified animal installation. Add the condition: subrubrics 9.1 to 9.9, and attached manure stores of subrubric 28.2 (art. 5.9.1.1, p-e441ea997c66d07e30e989d8). Note that § 3 itself names no addressee.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Actor and condition limited to chapter 5.9 (subrubrics 9.1 to 9.9 and attached manure stores of 28.2).",
+          "resolutionEvidence": [
+            "p-e441ea997c66d07e30e989d8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.9.2.1 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date. Art. 5.9.10.1 names § 3 among the rules that existing stables had to meet within one year of entry into force, so existing stables are not exempt.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.9.2.1 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Title and version note corrected; transition for existing stables added.",
+          "resolutionEvidence": [
+            "p-d728504d920e414c530ce438",
+            "p-177ef3b38459a606f3451472"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-p1-018-20261213 f1] The prohibition is in chapter 5.9, not a universal drainage prohibition. It covers specified stable floors, manure channels and cellars and four specified destinations.",
+          "proposedCorrection": "Bind art. 5.9.1.1 scope, preserve all four destinations and distinguish operator responsibility from installation works.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as the rv18a scope finding; the four destinations are named.",
+          "resolutionEvidence": [
+            "p-e441ea997c66d07e30e989d8",
+            "p-d728504d920e414c530ce438"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-p1-018-20261213 f2] Art. 5.9.10.1 expressly brings existing stables and manure storage within the §3 requirement within one year from the entry into force of the decree, without prejudice to permit conditions. The proposition omits that transition.",
+          "proposedCorrection": "Bind the transition and verify the original commencement date; do not calculate the one-year period from the 2017 consolidation version date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.9.10.1 added to the timing.",
+          "resolutionEvidence": [
+            "p-177ef3b38459a606f3451472"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d728504d920e414c530ce438",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d72c7e08c0708f8aa9ff89c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177ef3b38459a606f3451472",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000019",
+      "inputSha256": "b6487354f1649271fcc446024e984da959482ecc4bf56e851bb70ffa1b8419e2",
+      "outputSha256": "29a70dbd323636b5ed1278a7a200543d57de5af16d60dadfc730fa40ab0dc19d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action, 'Apply the scope of the section subject to the exclusion', does not say which section or what it governs. Art. 5.16.4.1.1 sets the scope of section 5.16.4 of VLAREM II, non-domestic filling of movable containers and supply of motor vehicles with LPG. Subrubric 16.4 covers exactly those two activities and excludes installations of rubric 16.9 (natural gas); domestic filling is outside it. Without this the title 'gas filling section scope' suggests every gas filling installation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State: section 5.16.4 of VLAREM II (art. 5.16.4.1.1) applies to installations of subrubric 16.4, that is non-domestic filling of movable containers and supply of motor vehicles, except those of rubric 16.9; it does not apply to loading and unloading tank trucks, tank wagons and tank containers. Cite the section heading and annex 1, rubric 16.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Section 5.16.4, the two activities of subrubric 16.4, the rubric 16.9 exception and the domestic-filling limit are stated.",
+          "resolutionEvidence": [
+            "p-f3480a381e2960978446f584",
+            "p-1da3ef29fe149a95025b832b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "'Laadketels' is translated 'loading tanks'; in this list it means transportable tanks (tank containers).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Write 'tank containers (laadketels)'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted. Written as tank containers (laadketels).",
+          "resolutionEvidence": [
+            "p-f3480a381e2960978446f584"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.16.4.1.1 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.16.4.1.1 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-f3480a381e2960978446f584",
+            "p-b9250e64cd084b951f8e0775"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-p1-018-20261213 f1] The operative scope is phrased tautologically as applying the section without identifying section 5.16.4. It is not a standalone action or a general exemption from other regulations.",
+          "proposedCorrection": "Identify section 5.16.4 explicitly as the applicable provisions, bind the operative classification rubric 16.4 and preserve the exclusion for loading/unloading tank trucks, tank wagons and loading tanks as specific to that section. Distinguish storage/use from filling.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Section, activities and exclusion are stated; it is a scope rule, not an exemption from other rules.",
+          "resolutionEvidence": [
+            "p-f3480a381e2960978446f584",
+            "p-1da3ef29fe149a95025b832b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9250e64cd084b951f8e0775",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000020",
+      "inputSha256": "e4c109b1fe8979ed81d00386da2ad9be5ac523f1596352552e2a798cce90a36c",
+      "outputSha256": "8582527fec832285e1243bbac509b51655c2338c430dc6702361ccb6863c1649",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The record binds any 'party filling' receptacles. Art. 5.16.4.2.1 belongs to section 5.16.4, which applies to installations of subrubric 16.4 (non-domestic filling) and not to loading and unloading tank trucks, tank wagons and tank containers (art. 5.16.4.1.1). In addition art. 5.17.3.2.11 (from 1 June 2015) applies the subsection to movable containers present or stored in stores of dangerous gases in movable containers. Neither the limit nor the extension is stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Actor: operator of a subrubric 16.4 installation. Add the scope and the tank exclusion from art. 5.16.4.1.1 (p-f3480a381e2960978446f584) and the extension by art. 5.17.3.2.11 (p-2baa2427b24a0171c9ae06fb), and link lk-322ffdd6-2134-44c2-9349-c4c4fe18e1cc.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Both successors carry the scope and exclusion of art. 5.16.4.1.1 and the extension of art. 5.17.3.2.11, linked to lk-322ffdd6.",
+          "resolutionEvidence": [
+            "p-f3480a381e2960978446f584",
+            "p-1da3ef29fe149a95025b832b",
+            "p-2baa2427b24a0171c9ae06fb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.16.4.2.1 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.16.4.2.1 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-a376648d0ab0d76ba372635d",
+            "p-b9250e64cd084b951f8e0775"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-p1-018-20261213 f1] The two prohibitions are in section 5.16.4, subject to art. 5.16.4.1.1 and its excluded loading/unloading operations. The record omits that applicability and could be applied to cylinder users rather than fillers.",
+          "proposedCorrection": "Bind the scope, distinguish filling and using/storage, retain applicable product requirements as a dependency not a guessed technical limit, and check the separate vehicle LPG refuelling provisions, notably 5.16.4.4.7 §2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Scope and exclusion added to both successors; the actor is the operator that fills.",
+          "resolutionEvidence": [
+            "p-f3480a381e2960978446f584"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-p1-018-20261213 f2] Overfilling and filling nonconforming receptacles are independently testable prohibitions.",
+          "proposedCorrection": "Preserve both independent prohibitions, splitting if required by the atomicity policy.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Split into the two prohibitions.",
+          "resolutionEvidence": [
+            "p-a376648d0ab0d76ba372635d"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-177d9586-5d5a-4e4d-bdc3-be58c912f44c",
+        "lk-da2cbc9e-60de-49ef-b66a-17b4884915a1"
+      ],
+      "passages": [
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2baa2427b24a0171c9ae06fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9250e64cd084b951f8e0775",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-322ffdd6-2134-44c2-9349-c4c4fe18e1cc": "831706f3f7a8b99a198061e9c557567a7d45b38bec2c960b69b53e0545486d56"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher.",
+        "Rules that set the permitted load and the product requirements of gas containers: not read."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000021",
+      "inputSha256": "f8792e4066acb381f07e03e3462f25645b9b893fceb7dd378ba259c3675192fc",
+      "outputSha256": "69b216da17954d55a6b87e6d01b1f25cafd6b8542e14b0cb6bbea3a47c88d237",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The article (art. 5.16.4.3.1 § 7) sits in subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (p-522dacacc5141a0894b839f1), in section 5.16.4, which applies to installations of subrubric 16.4 and not to loading and unloading tank trucks, tank wagons and tank containers (art. 5.16.4.1.1). The record states none of this and speaks of a 'gas filling station'. 'Vulpost' is the filling post, the space within less than 3 m of the ends of the filling pipes or hoses (art. 5.16.4.3.1 § 1), not the whole filling centre, and LPG stations for motor vehicles have their own subsection 5.16.4.4. As written the rule covers the wrong installations and the wrong space.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Actor: operator of a filling centre for movable LPG containers (subsection 5.16.4.3, subrubric 16.4). Translate 'vulpost' as filling post, defined by art. 5.16.4.3.1 §§ 1-3, add the exclusion for tank trucks, tank wagons and tank containers, and state that LPG vehicle stations fall under subsection 5.16.4.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the section heading, art. 5.16.4.1.1 and art. 5.16.4.3.1 §§ 1 to 5. Operator of a filling centre for movable LPG containers named, 'vulpost' translated as filling post and defined, tank exclusion and the separate subsection 5.16.4.4 stated.",
+          "resolutionEvidence": [
+            "p-f3480a381e2960978446f584",
+            "p-1da3ef29fe149a95025b832b",
+            "p-522dacacc5141a0894b839f1",
+            "p-bff240903245902c40108b56",
+            "p-1bf5e024841236a2a25747f7",
+            "p-454f1418c0b7bd43c8494a72"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The text requires, where ventilation is natural, openings at ground level that discharge into the open air. The record omits this and only says 'effective ventilation'. For a gas heavier than air this is the operative requirement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add: with natural ventilation, openings are made at floor level, opening into the open air.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted. Floor-level openings into the open air are in the first successor.",
+          "resolutionEvidence": [
+            "p-34e0627868d6a6683164dae7"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Two separately amendable duties with different triggers are bundled: the first paragraph governs how the room is ventilated (with the natural ventilation openings), the second prohibits filling unless the mechanical ventilation is running.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Split into (1) the ventilation of the room, including the ground-level openings, and (2) the prohibition of filling while forced ventilation is not in operation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Split into ventilation of the room and the prohibition of filling without running forced ventilation.",
+          "resolutionEvidence": [
+            "p-34e0627868d6a6683164dae7"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.16.4.3.1 §§ 4 and 5 subject degassing places and places for other work that can release gas (with a 3 m safety zone), and places with pumps, compressors and devices, to the same conditions as the filling posts. The record does not mention this extension.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a condition citing art. 5.16.4.3.1 §§ 4 and 5 (p-ea26e5b91cc1b5abae5f619b, p-10aaa2c61c4bdef3aaa03ef6).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Condition added to the ventilation successor; for the filling prohibition the reach of §§ 4 and 5 is recorded as unsettled, because that paragraph speaks only of filling operations.",
+          "resolutionEvidence": [
+            "p-ea26e5b91cc1b5abae5f619b",
+            "p-10aaa2c61c4bdef3aaa03ef6"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.16.4.3.1 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.16.4.3.1 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-34e0627868d6a6683164dae7",
+            "p-12b7640fec58a742f7080d15"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-p1-018-20261213 f1] Subsection 5.16.4.3 applies to LPG filling centres for movable receptacles, not all indoor filling stations. §§1–5 define the filling post, a canopy treated as outdoors and extended covered areas.",
+          "proposedCorrection": "Bind section/subsection scope and the filling-post definition, including indoor/outdoor treatment and other spaces to which the conditions extend; avoid applying to ordinary gas storage or motor-vehicle refuelling automatically.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Subsection scope, filling-post definition, the canopy rule and §§ 4 and 5 added.",
+          "resolutionEvidence": [
+            "p-522dacacc5141a0894b839f1",
+            "p-1bf5e024841236a2a25747f7",
+            "p-454f1418c0b7bd43c8494a72",
+            "p-e2901c5de158e68d05139612",
+            "p-ea26e5b91cc1b5abae5f619b",
+            "p-10aaa2c61c4bdef3aaa03ef6"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-p1-018-20261213 f2] Natural ventilation has an express requirement for low-level openings discharging into open air, omitted from the paraphrase. Mechanical ventilation must operate during filling.",
+          "proposedCorrection": "Preserve natural and mechanical ventilation alternatives as stated; bind the original clause and avoid inventing engineering design values.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both ventilation rules are stated, one per successor.",
+          "resolutionEvidence": [
+            "p-34e0627868d6a6683164dae7"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-e0d0614d-fb08-4ee8-8581-971931b7ee3b",
+        "lk-276fa364-6fcc-48a3-a368-3c26e0304f33"
+      ],
+      "passages": [
+        {
+          "passageId": "p-34e0627868d6a6683164dae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff240903245902c40108b56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bf5e024841236a2a25747f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-454f1418c0b7bd43c8494a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea26e5b91cc1b5abae5f619b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2901c5de158e68d05139612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b7640fec58a742f7080d15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7016b71a-2f4a-42a2-af92-000000000071": "0e4b9747d21234a8b72a7be73ec548805db875baadcd53d0ae784e17a31afa16"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000022",
+      "inputSha256": "b4097ae56e058782d619bd2d82d5d3ff317526ce2f829b67dbd52999b7d76700",
+      "outputSha256": "6d175822fe633b75639fb01148cad4237064ae096aa83e6e58c2be4397300371",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The article (art. 5.16.4.3.1 § 9) sits in subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (p-522dacacc5141a0894b839f1), in section 5.16.4, which applies to installations of subrubric 16.4 and not to loading and unloading tank trucks, tank wagons and tank containers (art. 5.16.4.1.1). The record states none of this and speaks of a 'gas filling station'. 'Vulpost' is the filling post, the space within less than 3 m of the ends of the filling pipes or hoses (art. 5.16.4.3.1 § 1), not the whole filling centre, and LPG stations for motor vehicles have their own subsection 5.16.4.4. As written the rule covers the wrong installations and the wrong space.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Actor: operator of a filling centre for movable LPG containers (subsection 5.16.4.3, subrubric 16.4). Translate 'vulpost' as filling post, defined by art. 5.16.4.3.1 §§ 1-3, add the exclusion for tank trucks, tank wagons and tank containers, and state that LPG vehicle stations fall under subsection 5.16.4.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the section heading, art. 5.16.4.1.1 and art. 5.16.4.3.1 §§ 1 to 5. Operator of a filling centre for movable LPG containers named, 'vulpost' translated as filling post and defined, tank exclusion and the separate subsection 5.16.4.4 stated.",
+          "resolutionEvidence": [
+            "p-f3480a381e2960978446f584",
+            "p-1da3ef29fe149a95025b832b",
+            "p-522dacacc5141a0894b839f1",
+            "p-bff240903245902c40108b56",
+            "p-1bf5e024841236a2a25747f7",
+            "p-454f1418c0b7bd43c8494a72"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.16.4.3.1 §§ 4 and 5 subject degassing places and places for other work that can release gas (with a 3 m safety zone), and places with pumps, compressors and devices, to the same conditions as the filling posts. The record does not mention this extension.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a condition citing art. 5.16.4.3.1 §§ 4 and 5 (p-ea26e5b91cc1b5abae5f619b, p-10aaa2c61c4bdef3aaa03ef6).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Condition added for the places of §§ 4 and 5, with the whole-room rule and the 1.50 m zone in the open air.",
+          "resolutionEvidence": [
+            "p-ea26e5b91cc1b5abae5f619b",
+            "p-10aaa2c61c4bdef3aaa03ef6"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.16.4.3.4 § 2 is the companion rule: only the feed containers needed for filling may remain on the filling floor. It helps to delimit 'permanent' storage and is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Mention art. 5.16.4.3.4 § 2 (p-9c4ae9cc0c7da38292741a63) as a related rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Related rules of art. 5.16.4.3.4 § 2 and of § 8 added.",
+          "resolutionEvidence": [
+            "p-9c4ae9cc0c7da38292741a63",
+            "p-e0bc58555fbbb6bf7b895d74"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.16.4.3.1 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.16.4.3.1 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-506b6afcc26ecaaf844190b4",
+            "p-12b7640fec58a742f7080d15"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-p1-018-20261213 f1] Permanent storage is prohibited in the defined filling post in the LPG movable-receptacle filling-centre subsection, rather than all storage at any filling facility. §8 limits use to indispensable operations, and §§1–5 define the spatial scope.",
+          "proposedCorrection": "Bind the LPG subsection and precise filling-post scope; preserve permanent storage as the prohibition and do not infer that transient storage is unrestricted or that the whole site is prohibited.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Subsection scope, definition and § 8 added.",
+          "resolutionEvidence": [
+            "p-522dacacc5141a0894b839f1",
+            "p-1bf5e024841236a2a25747f7",
+            "p-454f1418c0b7bd43c8494a72",
+            "p-e0bc58555fbbb6bf7b895d74",
+            "p-ea26e5b91cc1b5abae5f619b",
+            "p-10aaa2c61c4bdef3aaa03ef6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-506b6afcc26ecaaf844190b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff240903245902c40108b56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bf5e024841236a2a25747f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-454f1418c0b7bd43c8494a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea26e5b91cc1b5abae5f619b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0bc58555fbbb6bf7b895d74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c4ae9cc0c7da38292741a63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b7640fec58a742f7080d15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7016b71a-2f4a-42a2-af92-000000000071": "0e4b9747d21234a8b72a7be73ec548805db875baadcd53d0ae784e17a31afa16"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000023",
+      "inputSha256": "9d29e945ee680fb0c86379b0d451fa00dfc8172db4e6f4f92610a25fb5478fe8",
+      "outputSha256": "2a000e9f070422d0db9f50aea363b080f0bf94cb89e01f9bfda1053457cc645f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The article (art. 5.16.4.3.2 § 2) sits in subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (p-522dacacc5141a0894b839f1), in section 5.16.4, which applies to installations of subrubric 16.4 and not to loading and unloading tank trucks, tank wagons and tank containers (art. 5.16.4.1.1). The record states none of this and speaks of a 'gas filling station'. 'Vulpost' is the filling post, the space within less than 3 m of the ends of the filling pipes or hoses (art. 5.16.4.3.1 § 1), not the whole filling centre, and LPG stations for motor vehicles have their own subsection 5.16.4.4. As written the rule covers the wrong installations and the wrong space.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Actor: operator of a filling centre for movable LPG containers (subsection 5.16.4.3, subrubric 16.4). Translate 'vulpost' as filling post, defined by art. 5.16.4.3.1 §§ 1-3, add the exclusion for tank trucks, tank wagons and tank containers, and state that LPG vehicle stations fall under subsection 5.16.4.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the section heading, art. 5.16.4.1.1 and art. 5.16.4.3.1 §§ 1 to 5. Operator of a filling centre for movable LPG containers named, 'vulpost' translated as filling post and defined, tank exclusion and the separate subsection 5.16.4.4 stated.",
+          "resolutionEvidence": [
+            "p-f3480a381e2960978446f584",
+            "p-1da3ef29fe149a95025b832b",
+            "p-522dacacc5141a0894b839f1",
+            "p-bff240903245902c40108b56",
+            "p-1bf5e024841236a2a25747f7",
+            "p-454f1418c0b7bd43c8494a72"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "'Or designer' has no basis in the text, which names no addressee.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Keep the operator, marked as inferred from the nature of VLAREM II operating conditions.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. 'Designer' removed; the operator is marked as inferred.",
+          "resolutionEvidence": [
+            "p-f0fa412639a6518aa9b7725f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 3.2.1.1 disapplies siting rules ('inplantingsregels') for existing installations where they would prevent the acquired right to operate. Whether this distance rule is such a siting rule is not settled by the archived text, and the record does not raise it.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a limitation naming art. 3.2.1.1 (p-c838b76466f43dc529bb350a) as an open point for existing installations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Kept as an explicit open point: the archive does not settle whether this distance is a siting rule under art. 3.2.1.1.",
+          "resolutionEvidence": [
+            "p-c838b76466f43dc529bb350a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.16.4.3.1 §§ 4 and 5 subject degassing places and places for other work that can release gas (with a 3 m safety zone), and places with pumps, compressors and devices, to the same conditions as the filling posts. The record does not mention this extension.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a condition citing art. 5.16.4.3.1 §§ 4 and 5 (p-ea26e5b91cc1b5abae5f619b, p-10aaa2c61c4bdef3aaa03ef6).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Condition added for the places of §§ 4 and 5, with the whole-room rule and the 1.50 m zone in the open air.",
+          "resolutionEvidence": [
+            "p-ea26e5b91cc1b5abae5f619b",
+            "p-10aaa2c61c4bdef3aaa03ef6"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.16.4.3.2 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.16.4.3.2 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-f0fa412639a6518aa9b7725f",
+            "p-12b7640fec58a742f7080d15"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-p1-018-20261213 f1] The threshold concerns the defined filling post under the LPG movable-receptacle filling-centre subsection. The operator or designer wording does not distinguish the installation duty from the contractual designer role.",
+          "proposedCorrection": "Bind section scope and the definition in 5.16.4.3.1; distinguish technical specification from environmental duty holder, and distinguish §1 and §3 as separate requirements.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Subsection scope and definition added; designer removed.",
+          "resolutionEvidence": [
+            "p-522dacacc5141a0894b839f1",
+            "p-1bf5e024841236a2a25747f7",
+            "p-454f1418c0b7bd43c8494a72"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-p1-018-20261213 f2] The numbers match the statute, but horizontal-projection measurement is omitted from both the ordinary separation and the reduced-distance path around the wall. The wall is between the post and the relevant road or neighbouring property.",
+          "proposedCorrection": "Specify minimum rather than nominal distances, horizontal projection for both measurements and all cumulative wall conditions; do not treat the reduction as unconditional.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Horizontal projection stated for every distance, and the position of the wall.",
+          "resolutionEvidence": [
+            "p-f0fa412639a6518aa9b7725f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0fa412639a6518aa9b7725f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff240903245902c40108b56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bf5e024841236a2a25747f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-454f1418c0b7bd43c8494a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea26e5b91cc1b5abae5f619b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b7640fec58a742f7080d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c838b76466f43dc529bb350a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7016b71a-2f4a-42a2-af92-000000000071": "0e4b9747d21234a8b72a7be73ec548805db875baadcd53d0ae784e17a31afa16"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000024",
+      "inputSha256": "a79a551f3f9c8ad29037f5e3da724623aa1dcfc458d98025f4eafbaeef1b66a9",
+      "outputSha256": "d2786f0c7a4a3c5fae4efd17d3611dad585eb725e8b9d5a3d94a698518063e4c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "§ 2 of the same article provides that the prohibitions of § 1 do not apply to existing installations or parts of them. The record has no exception. Art. 1.1.2 defines existing classified installations, in the main by permit or operation on 1 January 1993. The passage was next to the quoted one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the § 2 exception (p-89c82018280a6de0ff658e82) and refer to the definition of existing classified installation in art. 1.1.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. § 2 exception and the art. 1.1.2 definition of existing classified installation added to both successors.",
+          "resolutionEvidence": [
+            "p-89c82018280a6de0ff658e82"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action says 'the prohibited locations' without naming them, while the text lists residential area, water extraction area and protection zones I, II and III, and covers installations located there wholly or partly. The record cannot be applied without the quotation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name the locations: wholly or partly in a residential area, a water extraction area or groundwater protection zone I, II or III.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. Residential area, water extraction area and protection zones I to III, wholly or partly, are named and the zones defined.",
+          "resolutionEvidence": [
+            "p-490c1a0244a3d3f030797452"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Points 1° (location of the installation) and 2° (100 m between business buildings or storage and a residential area) are separate prohibitions. Art. 5.30.1.2 shows this: for ceramic products it applies only the distance rule of point 2° and lets the permit deviate from it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Split into a location prohibition (1°) and a distance prohibition (2°); in the second, add that for the ceramic installations of section 5.30.1 the permit may provide otherwise (p-6dceb3596d9425eb3e4682ad).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Split into location (1°) and distance (2°); the permit deviation of art. 5.30.1.2 is in the second.",
+          "resolutionEvidence": [
+            "p-490c1a0244a3d3f030797452",
+            "p-6dceb3596d9425eb3e4682ad"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.30.0.1 § 2 excludes from the whole chapter unclassified mechanical treatment of mineral products and unclassified stone working tied to actual building, demolition or road works, and concrete and mortar mixers. For construction companies this is the main limit of the rule, and it is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the exclusions of art. 5.30.0.1 § 2 (p-ffc6fab444f0ddab28846390) and link lk-3856ef2e-f0c2-4ceb-b10f-0e85766febc1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Exclusions of art. 5.30.0.1 § 2 added to both successors and linked to lk-3856ef2e.",
+          "resolutionEvidence": [
+            "p-ffc6fab444f0ddab28846390"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "In the archived annex 1 of 3 November 2026 subrubric 30.7 has only classes 2 and 3, so the class 1 condition can no longer be met for it. The article still lists it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Note that 30.7 has no class 1 entry in the version of 3 November 2026.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. Limitation added: 30.7 has only classes 2 and 3 in the version of 3 November 2026.",
+          "resolutionEvidence": [
+            "p-a50a5af3cf235ae95b9a869f"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.30.0.2 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.30.0.2 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-490c1a0244a3d3f030797452",
+            "p-cbc7c775456b8f2dc64fc11f"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-a6750baf-7438-4b82-93de-b90df731c9ab",
+        "lk-2459b341-61ec-4221-8c61-a9434a0eebd4"
+      ],
+      "passages": [
+        {
+          "passageId": "p-490c1a0244a3d3f030797452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dc654b5a70d1805a3779db4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89c82018280a6de0ff658e82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cc7bd580decffd86f33ddef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffc6fab444f0ddab28846390",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbc7c775456b8f2dc64fc11f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-440a23799222a08235b5ab85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dceb3596d9425eb3e4682ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a50a5af3cf235ae95b9a869f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3856ef2e-f0c2-4ceb-b10f-0e85766febc1": "c08cd1d0005666a8b157e17812ad46447b5e8136685ee2b8fe77e6a75ff3f5d7"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000025",
+      "inputSha256": "5ed0fc535dd0a3c106fa80e02960b05b14dae918ebc079c58b1d9d63522b3339",
+      "outputSha256": "e2de8e2449743c9096720a08060a326fbc84ac18bb644a86c108e35427b55909",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title limits the duty to a 'rubber storage installation' and the actor is only 'operator of covered installation'. Chapter 5.36 applies to every installation of rubric 36 (art. 5.36.0.1), which also covers making synthetic rubber, tyre factories and making or treating elastomer products, not only storage (36.4). § 2 speaks of the electrical installations of the installation as a whole; only § 1 is about storage rooms.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Title and actor: operator of a classified rubber installation (rubric 36). Cite art. 5.36.0.1 (p-03bb45cd283eda9c97502b53).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted. Title and actor now cover all installations of rubric 36.",
+          "resolutionEvidence": [
+            "p-03bb45cd283eda9c97502b53",
+            "p-1d36e56dc9d1e611c8d8e99e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Two separable duties are bundled: regular inspection by a competent expert, and keeping the inspection certificates available to the supervising official.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Split into the inspection duty and the duty to keep the certificates available.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Split into inspection and availability of the certificates.",
+          "resolutionEvidence": [
+            "p-f4c6e7add427974e0a8752f5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The duty applies 'without prejudice to' the General Regulations on Electrical Installations; the record omits this. The article sets no interval for 'regularly'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the reservation and state that the article gives no interval.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Reservation and the missing interval added to the inspection successor.",
+          "resolutionEvidence": [
+            "p-f4c6e7add427974e0a8752f5"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.36.0.2 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.36.0.2 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-f4c6e7add427974e0a8752f5",
+            "p-945987c178061e6f5023bffc"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-5e15ae5c-27fd-4b32-bf04-beae1d834248",
+        "lk-8e8f155e-d451-4942-ad8e-1d1913385c4b"
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4c6e7add427974e0a8752f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03bb45cd283eda9c97502b53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d36e56dc9d1e611c8d8e99e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-945987c178061e6f5023bffc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5e15ae5c-27fd-4b32-bf04-beae1d834248": "3c2e561a11649e020723ebb6d9db13568249ca442d252e5fd50e785099fc8c99"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher.",
+        "General Regulations on Electrical Installations: not read; their inspection intervals may apply."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000033",
+      "inputSha256": "01ba3205f973b4177e41f91761ef82983932585e966e9d128ddb657da2ab3f30",
+      "outputSha256": "01ba3205f973b4177e41f91761ef82983932585e966e9d128ddb657da2ab3f30",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The third sentence of the article makes it mandatory to place clay plugs at the level of the separating layers or to cement the space between the inserted pipes and the borehole wall. The record leaves this duty out, although it is in the quotation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add: clay plugs at the separating layers, or cementing of the annular space, are mandatory (alternatives).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted. The third successor states the clay plugs or cementing as mandatory alternatives.",
+          "resolutionEvidence": [
+            "p-28087a67bb3a6c2f77d3d958"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Chapter 5.53 applies only to installations of rubric 53, groundwater extraction (art. 5.53.1.1 § 1). 'Party responsible for covered borehole' does not say so; other borings are the subject of chapter 5.55 (rubric 55).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the condition: groundwater extraction of rubric 53 (p-c72543cbe603ddb9a990141e). Actor: the operator; under art. 5.53.1.2 the drilling itself may only be done by a recognised drilling company, except for activities outside that recognition (lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Rubric 53 scope and its unclassified cases added; the operator and drilling company are marked as inferred and lk-afa2ca0f is named.",
+          "resolutionEvidence": [
+            "p-c72543cbe603ddb9a990141e",
+            "p-616080d736b9a0de54f47319"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The article has three separately amendable requirements: sealing the top of the borehole, the prohibition on connecting aquifers (through several filters in one borehole or through the annular space), and the mandatory clay plugs or cementing. The record bundles two under one obligation and omits the third.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Split into three records, the second as a prohibition with both routes named.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Split into three records, the second a prohibition naming both routes.",
+          "resolutionEvidence": [
+            "p-28087a67bb3a6c2f77d3d958"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The quoted annotation dates the text: inserted by the decree of 19 January 1999, art. 240, in force 1 May 1999. The record gives no timing. Art. 3.2.1.2 § 3 has transition dates for existing installations, for the rules added by that decree.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add 1 May 1999 as the start date per the Codex annotation and refer to art. 3.2.1.2 § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Start on 1 May 1999 and the transition for rules added by the 1999 decree are in the timing of each successor.",
+          "resolutionEvidence": [
+            "p-28087a67bb3a6c2f77d3d958",
+            "p-5b539a484b5d330c5db0b562"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.53.2.1 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.53.2.1 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-28087a67bb3a6c2f77d3d958",
+            "p-e1549afe69e01a3c7a3eb9b9"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-df018c77-af11-41cb-8d6b-fc47c68560c7",
+        "lk-f55b626d-3033-44ed-8e1b-583cfce84d88",
+        "lk-0e36440c-21fd-4a27-816b-95aec6f18c8e"
+      ],
+      "passages": [
+        {
+          "passageId": "p-28087a67bb3a6c2f77d3d958",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-add271578a63200e28dfba34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-464746ec4d83dd7210468eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b539a484b5d330c5db0b562",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II annex 5.53.1 (code of good practice for boreholes), archived as Gazette scans of 27 January 2009: not read. It may add technical requirements for sealing; the findings rest on the article itself.",
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ],
+      "notes": "The parent keeps its text, digest and formal review; only lifecycle and schemaVersion changed. The three successors carry the correction."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000037",
+      "inputSha256": "ee3d4ad9380eda670e60374054477aea228e0bbfeae67991f7eef003dbb6e2d0",
+      "outputSha256": "786e9008aa7fd895ed6a64bbcaf320fa18d6e3f12700f33b6ed547d83bd5c565",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 6.3.0.1 is in part 6, 'Milieuvoorwaarden voor niet-ingedeelde inrichtingen'. The record does not say so; for the operator of a classified installation the parallel rule is art. 4.6.0.1. 'Party responsible for light nuisance' also changes the addressee: the text says 'moet men', a general duty to prevent light nuisance, not a duty of someone who already causes it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Actor: anyone, for non-classified installations and activities (part 6, art. 6.1.0.1: general application unless otherwise provided). Add a condition for part 6 and refer to art. 4.6.0.1 (p-8e7db7d80a931fd073fa265d) for classified installations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Limited to part 6, impersonal general duty, art. 4.6.0.1 named for classified installations.",
+          "resolutionEvidence": [
+            "p-b91530af477835aa355d543a",
+            "p-9976044fa3d49ebaa757daec",
+            "p-8e7db7d80a931fd073fa265d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Arts. 6.3.0.2 to 6.3.0.4 give the concrete rules: outdoor lighting limited to what operation and safety need, accent lighting, illuminated advertising. The record does not refer to them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Mention arts. 6.3.0.2 to 6.3.0.4 as the specific rules.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Arts. 6.3.0.2 to 6.3.0.4 summarised as the specific rules.",
+          "resolutionEvidence": [
+            "p-dfc476515043af462dff1c4d",
+            "p-50d7528f52e22247907f8b98",
+            "p-c4eaf6b6066627e45dce59af"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 6.3.0.1 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 6.3.0.1 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-7625a488441068746ec78ef7",
+            "p-eea46bf04b44354e0f864731"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7625a488441068746ec78ef7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50d7528f52e22247907f8b98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4eaf6b6066627e45dce59af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e7db7d80a931fd073fa265d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea46bf04b44354e0f864731",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000054",
+      "inputSha256": "0bc5c44f1fc92cd9ba3710ed828dd43725c73788d5c4e14113be27f8de3eae6d",
+      "outputSha256": "5e079c95b9854c49020b527fb8f3019621334e06e3b1a2974a5dade2e19d1d77",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.29.0.2 is in chapter 5.29 'Metalen', which applies only to installations of subrubric 20.2 and rubric 29 (art. 5.29.0.1 § 1). The record presents it as a duty of every 'party handling dust-forming substances', so it would wrongly cover, for example, wood dust in a joinery.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Actor: operator of a classified metal installation (subrubric 20.2 or rubric 29). Add art. 5.29.0.1 § 1 (p-6f775a7b1c80c98cd68b276e) as a condition and name metals in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Actor, title and condition limited to subrubric 20.2 and rubric 29; the rubric 29 exclusion for building and demolition works added.",
+          "resolutionEvidence": [
+            "p-6f775a7b1c80c98cd68b276e",
+            "p-e124f6fbafc4cc1bfc6c1c48"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The text requires that the necessary provisions are taken to prevent explosions or limit their effects, and to stop them spreading. The record states an absolute result.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Write: take the necessary provisions to prevent dust explosions or limit any effects to the site boundary, and to prevent them spreading to other parts of the installation.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted. Action now says to take the necessary provisions.",
+          "resolutionEvidence": [
+            "p-c05e259734733020e3ca5643"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.29.0.2 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.29.0.2 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-c05e259734733020e3ca5643",
+            "p-c85ce9b974f873c84cb0892e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c05e259734733020e3ca5643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f775a7b1c80c98cd68b276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e951a97be96ae4f7da723a6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e124f6fbafc4cc1bfc6c1c48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c85ce9b974f873c84cb0892e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000059",
+      "inputSha256": "75448bd8d784fe6d3ae94594f2a1e83b7441ccbe4e1d8669e4849d3f1988f61a",
+      "outputSha256": "24df374226d8f226521a9663b067e7b99bf9b48f49bc6846dcb82a8eb73a471c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 4.4.1.2 is in part 4, 'Algemene milieuvoorwaarden voor ingedeelde inrichtingen'. The record binds any 'heating fuel user' in the zones and does not state that the rule stands among the general conditions for classified installations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Actor: operator of a classified installation in a protection zone or special protection zone that uses fuel for heating buildings. Cite the part 4 heading (p-e6602274ca4bd4c996879389).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Actor limited to operators of classified installations, with the part 4 heading as evidence.",
+          "resolutionEvidence": [
+            "p-e6602274ca4bd4c996879389"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The limits are not in the record: at most 1 % sulphur by weight for liquid fuels, and at most 1 % volatile sulphur by weight for solid fuels. The banned fuels (peat, lignite, coal agglomerates that are not smokeless) are not named either; the action only refers to 'stated' restrictions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add both 1 % by weight limits (inclusive maximum) and name the three banned fuels.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. The three banned fuels and both 1 % limits are stated.",
+          "resolutionEvidence": [
+            "p-da61c8f00bf927f7bcbc6c11"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Points a), b) and c) are separately amendable: a ban on burning named solid fuels, replaced on its own by the decree of 19 January 1999, and two content limits for different fuels.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Split into the ban (a) and the two sulphur limits (b and c).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Split into the ban and the two sulphur limits.",
+          "resolutionEvidence": [
+            "p-da61c8f00bf927f7bcbc6c11"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The rule applies without prejudice to VLAREM II rules for the whole territory. General product rules on fuel sulphur content may be stricter; they are not cited or marked as unread.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State that fuel product rules were not read and may set stricter limits.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Unread product rules named; the practical effect of the limits stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-da61c8f00bf927f7bcbc6c11"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 4.4.1.2 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date. Only point a) carries a date: replaced by the decree of 19 January 1999, art. 43, in force 1 May 1999.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 4.4.1.2 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-da61c8f00bf927f7bcbc6c11",
+            "p-ce52cfd9497f351fdaef3518"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-b4b61ee8-c736-4b84-8c86-c4371dfd74b5",
+        "lk-15694e69-38aa-4299-8663-5f19ae70dda4",
+        "lk-a27dba35-1cf4-4a2c-8c6b-a10a379ccf33"
+      ],
+      "passages": [
+        {
+          "passageId": "p-da61c8f00bf927f7bcbc6c11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce52cfd9497f351fdaef3518",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-19e8ad1c-ca99-4be5-b4b4-65aed6aae8da": "bfed834030b294ad4b5634351230babe7f13d466922938d6a559b78ac10980ad"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher.",
+        "Product rules on the sulphur content of heating fuels: a keyword search of the archive found none; they may set stricter limits, so the practical effect of points b) and c) stays UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000061",
+      "inputSha256": "10da4ed943245e9abeb2673718a0da4f6c52b6fb4ad1c142f1c1f2197125ccda",
+      "outputSha256": "d44829e7f60173c7d3613240de7ffb0722ef6aef525ec1071990a8652f3eab58",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The article is in chapter 4.7 'Beheersing van asbest' and refers only to the best available techniques requirement of art. 4.7.0.1 § 1, which concerns the use of asbestos. The record presents the four factors as general best available techniques factors for any existing installation and never mentions asbestos.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Title: factors for applying the best available techniques requirement on asbestos (art. 4.7.0.1 § 1) to existing installations. Add asbestos and existing classified installations as conditions and cite p-ba284db22b1bb861fb42f38d.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Limited to asbestos and existing installations; the art. 1.1.2 definition of 'use of asbestos' (more than 100 kg of raw asbestos a year) added, because it narrows the rule further.",
+          "resolutionEvidence": [
+            "p-ba284db22b1bb861fb42f38d",
+            "p-6e2ce7b76bd8a461dacf1ea1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The text is passive and names no addressee. 'Authority assessing an existing installation' is an inference that is not marked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Mark the actor as inferred.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. Actor marked as inferred.",
+          "resolutionEvidence": [
+            "p-df29bf29e25eeb6d12211992"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 4.7.0.2 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 4.7.0.2 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-df29bf29e25eeb6d12211992",
+            "p-4d38640b17427e9fd6422636"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df29bf29e25eeb6d12211992",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba284db22b1bb861fb42f38d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8617d1a3faa56c4edddc22ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e2ce7b76bd8a461dacf1ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d38640b17427e9fd6422636",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ba284db2-2b1b-4861-ab42-f38da7c49b13": "2d18630c545416fbf02d498cd29e3d0334f8163abf21bc68ecc6971dd6f9a07e"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000065",
+      "inputSha256": "cde229474ccec4cd03052960abefdacdbddba0db753ec0a5b3149056a535a2e6",
+      "outputSha256": "d251a35b7e9cdcafb81d2049581b8e4254eb8f554483b29a9f4eb13aa921134a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record does not say what the exception is an exception to. Art. 5.4.1.1 excludes the drying equipment from chapter 5.4 (coatings, dyes and pigments; rubrics 4 and 21). The action only says 'apply the stated exception', so a reader cannot tell which rules fall away, nor that only the drying equipment is excluded and not the spray booth.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State: chapter 5.4 of VLAREM II does not apply to drying equipment that is an integral part of the spray booth, serves only to activate drying, and keeps the object temperature at or below 100 °C; the booth stays covered.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. Chapter 5.4 named; only the drying equipment is excluded.",
+          "resolutionEvidence": [
+            "p-6b41eed069b5a47e27bb2daf"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The limit is missing: the object temperature may not exceed 100 °C. The record says 'the specified limit'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add: object temperature at most 100 °C (inclusive).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. Limit of 100 °C added (inclusive).",
+          "resolutionEvidence": [
+            "p-6b41eed069b5a47e27bb2daf"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The three cumulative conditions (integral part of the booth, sole purpose of activating drying, at most 100 °C) are only in the action text; conditions is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "List the three cumulative conditions separately.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. Three cumulative conditions listed.",
+          "resolutionEvidence": [
+            "p-6b41eed069b5a47e27bb2daf"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.4.1.1 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.4.1.1 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-6b41eed069b5a47e27bb2daf",
+            "p-77c33c10ba9f06c961dc6a53"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b41eed069b5a47e27bb2daf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77c33c10ba9f06c961dc6a53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000071",
+      "inputSha256": "4c71695973eeff119991d4c8e1d8a68cd513513bd3ba1478c36133a9c93035d6",
+      "outputSha256": "0e4b9747d21234a8b72a7be73ec548805db875baadcd53d0ae784e17a31afa16",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The article (art. 5.16.4.3.1 § 1) sits in subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (p-522dacacc5141a0894b839f1), in section 5.16.4, which applies to installations of subrubric 16.4 and not to loading and unloading tank trucks, tank wagons and tank containers (art. 5.16.4.1.1). The record states none of this and speaks of a 'gas filling station'. 'Vulpost' is the filling post, the space within less than 3 m of the ends of the filling pipes or hoses (art. 5.16.4.3.1 § 1), not the whole filling centre, and LPG stations for motor vehicles have their own subsection 5.16.4.4. As written the rule covers the wrong installations and the wrong space.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Actor: operator of a filling centre for movable LPG containers (subsection 5.16.4.3, subrubric 16.4). Translate 'vulpost' as filling post, defined by art. 5.16.4.3.1 §§ 1-3, add the exclusion for tank trucks, tank wagons and tank containers, and state that LPG vehicle stations fall under subsection 5.16.4.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the section heading, art. 5.16.4.1.1 and art. 5.16.4.3.1 §§ 1 to 5. Operator of a filling centre for movable LPG containers named, 'vulpost' translated as filling post and defined, tank exclusion and the separate subsection 5.16.4.4 stated.",
+          "resolutionEvidence": [
+            "p-f3480a381e2960978446f584",
+            "p-1da3ef29fe149a95025b832b",
+            "p-522dacacc5141a0894b839f1",
+            "p-bff240903245902c40108b56",
+            "p-1bf5e024841236a2a25747f7",
+            "p-454f1418c0b7bd43c8494a72"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "§ 2 of the article removes from the filling post the part of the space that is separated from the rest, containing the filling installations, by a full wall 2.50 m high. The record gives the boundary without this carve-out, so it is wrong wherever such a wall stands.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the § 2 exception (p-454f1418c0b7bd43c8494a72).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. § 2 exception added.",
+          "resolutionEvidence": [
+            "p-454f1418c0b7bd43c8494a72"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The distance is not stated: all points at less than 3 m from the end of the filling pipes or hoses in all their possible positions. The record says 'the stated distance'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add: less than 3 m (strict).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. Less than 3 m (strict) stated.",
+          "resolutionEvidence": [
+            "p-1bf5e024841236a2a25747f7"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.16.4.3.1 §§ 4 and 5 subject degassing places and places for other work that can release gas (with a 3 m safety zone), and places with pumps, compressors and devices, to the same conditions as the filling posts. The record does not mention this extension.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a condition citing art. 5.16.4.3.1 §§ 4 and 5 (p-ea26e5b91cc1b5abae5f619b, p-10aaa2c61c4bdef3aaa03ef6).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Condition added for the places of §§ 4 and 5, with the whole-room rule and the 1.50 m zone in the open air.",
+          "resolutionEvidence": [
+            "p-ea26e5b91cc1b5abae5f619b",
+            "p-10aaa2c61c4bdef3aaa03ef6"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.16.4.3.1 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.16.4.3.1 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-1bf5e024841236a2a25747f7",
+            "p-12b7640fec58a742f7080d15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1bf5e024841236a2a25747f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff240903245902c40108b56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea26e5b91cc1b5abae5f619b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2901c5de158e68d05139612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-454f1418c0b7bd43c8494a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b7640fec58a742f7080d15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000072",
+      "inputSha256": "bdc0bcd4afbebf9a5396a2451f6d94048fd7a924496354ffabdb1a3bce78fd68",
+      "outputSha256": "3796c1c801107a93ab70a5489e69dd015b5b60e781afa243e22926dc4f3d98ac",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The article (art. 5.16.4.3.2 § 3) sits in subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (p-522dacacc5141a0894b839f1), in section 5.16.4, which applies to installations of subrubric 16.4 and not to loading and unloading tank trucks, tank wagons and tank containers (art. 5.16.4.1.1). The record states none of this and speaks of a 'gas filling station'. 'Vulpost' is the filling post, the space within less than 3 m of the ends of the filling pipes or hoses (art. 5.16.4.3.1 § 1), not the whole filling centre, and LPG stations for motor vehicles have their own subsection 5.16.4.4. As written the rule covers the wrong installations and the wrong space.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Actor: operator of a filling centre for movable LPG containers (subsection 5.16.4.3, subrubric 16.4). Translate 'vulpost' as filling post, defined by art. 5.16.4.3.1 §§ 1-3, add the exclusion for tank trucks, tank wagons and tank containers, and state that LPG vehicle stations fall under subsection 5.16.4.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the section heading, art. 5.16.4.1.1 and art. 5.16.4.3.1 §§ 1 to 5. Operator of a filling centre for movable LPG containers named, 'vulpost' translated as filling post and defined, tank exclusion and the separate subsection 5.16.4.4 stated.",
+          "resolutionEvidence": [
+            "p-f3480a381e2960978446f584",
+            "p-1da3ef29fe149a95025b832b",
+            "p-522dacacc5141a0894b839f1",
+            "p-bff240903245902c40108b56",
+            "p-1bf5e024841236a2a25747f7",
+            "p-454f1418c0b7bd43c8494a72"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The distance is not stated: at least 3 m from every place that is not subject to the ban on open fire. The record says 'the specified minimum separation'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add: at least 3 m (inclusive).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. At least 3 m (inclusive) stated.",
+          "resolutionEvidence": [
+            "p-341271ee897eb3b3c7221689"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The areas under the open-fire ban are set by art. 5.16.4.3.3 § 1 (the enclosed zone) and art. 5.16.4.3.7 § 6 (within 5 m of the filling installation). The record does not refer to them, nor to the word 'daarenboven': this distance comes on top of § 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Refer to both articles and state that the distance applies in addition to art. 5.16.4.3.2 § 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Both articles and the additional character added; their link to the 'open vuurverbod' is marked as an inference.",
+          "resolutionEvidence": [
+            "p-1ed03c5cc9766e97797175b3",
+            "p-d29f503520e3f72ef8464995"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.16.4.3.1 §§ 4 and 5 subject degassing places and places for other work that can release gas (with a 3 m safety zone), and places with pumps, compressors and devices, to the same conditions as the filling posts. The record does not mention this extension.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a condition citing art. 5.16.4.3.1 §§ 4 and 5 (p-ea26e5b91cc1b5abae5f619b, p-10aaa2c61c4bdef3aaa03ef6).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Condition added for the places of §§ 4 and 5, with the whole-room rule and the 1.50 m zone in the open air.",
+          "resolutionEvidence": [
+            "p-ea26e5b91cc1b5abae5f619b",
+            "p-10aaa2c61c4bdef3aaa03ef6"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the text 'archived' and names no article. The archived Codex texts of VLAREM II, the latest covering versions in force on 13 December 2026, list art. 5.16.4.3.2 once, as '(... - ...)', and its text there is identical to the quote, so it is the only and still listed version, without a recorded start date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 5.16.4.3.2 of VLAREM II in the title, drop 'archived', and state in the timing that it is a single undated version still listed on 13 December 2026, not compared with the Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Both archived texts were compared: identical, one version, '(... - ...)'. Title names the article, 'archived' dropped, timing and source limitation say that the start date is unknown and the Gazette was not compared.",
+          "resolutionEvidence": [
+            "p-341271ee897eb3b3c7221689",
+            "p-12b7640fec58a742f7080d15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-341271ee897eb3b3c7221689",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff240903245902c40108b56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bf5e024841236a2a25747f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-454f1418c0b7bd43c8494a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea26e5b91cc1b5abae5f619b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ed03c5cc9766e97797175b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d29f503520e3f72ef8464995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b7640fec58a742f7080d15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7016b71a-2f4a-42a2-af92-000000000071": "0e4b9747d21234a8b72a7be73ec548805db875baadcd53d0ae784e17a31afa16"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000073",
+      "inputSha256": "c98af56170efc777e67b372772450111235958391d34ab41a6c4defc8f380294",
+      "outputSha256": "687235f2c66db43af8b5275771fe87df57a1a3091075deeaea4c5ed74dfaedd9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The first sentence is a construction duty (a sturdy non-combustible enclosure at least 2.50 m high). The second is a set of behavioural prohibitions inside the enclosed zone. They are separately amendable and differ in modality. The record admits that these are 'two separable requirements kept in one record' and gives no reason.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Split into an obligation (enclosure) and a prohibition (smoking, entering with glowing objects, making fire, leaving combustible material). Keep the scope conditions in both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Split into the enclosure duty and the prohibitions in the zone, scope kept in both.",
+          "resolutionEvidence": [
+            "p-1ed03c5cc9766e97797175b3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "Art. 5.16.4.3.1 §§ 4 and 5 also bring in the whole room when the works or devices are indoors and, for devices in the open air, the space within 1.50 m of them and of any point where gas may escape. The condition omits this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ],
+          "proposedCorrection": "Add the indoor rule and the 1.50 m zone.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Whole-room rule and 1.50 m zone added.",
+          "resolutionEvidence": [
+            "p-ea26e5b91cc1b5abae5f619b",
+            "p-10aaa2c61c4bdef3aaa03ef6"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says rubric 16.4 and the transitional rules were not read. Both are archived: annex 1 of 3 November 2026 (16.4: non-domestic filling of movable containers and supply of motor vehicles, except rubric 16.9) and arts. 3.2.1.1 and 3.2.1.2 for existing installations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Replace the limitation with the content of rubric 16.4 and refer to arts. 3.2.1.1 and 3.2.1.2.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Rubric 16.4 is quoted and arts. 3.2.1.1 and 3.2.1.2 are named.",
+          "resolutionEvidence": [
+            "p-1da3ef29fe149a95025b832b",
+            "p-c838b76466f43dc529bb350a",
+            "p-5b539a484b5d330c5db0b562"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-b409baf7-dc52-459d-92e5-d08604d27107",
+        "lk-2b4ff33b-0431-4ecf-b502-cbcb7579e34a"
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ed03c5cc9766e97797175b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff240903245902c40108b56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bf5e024841236a2a25747f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-454f1418c0b7bd43c8494a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea26e5b91cc1b5abae5f619b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b7640fec58a742f7080d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c838b76466f43dc529bb350a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b539a484b5d330c5db0b562",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7016b71a-2f4a-42a2-af92-000000000071": "0e4b9747d21234a8b72a7be73ec548805db875baadcd53d0ae784e17a31afa16",
+        "lk-b409baf7-dc52-459d-92e5-d08604d27107": "b6f6fdb0df7c457b1db946e5da4ed63b2e4fae40bf77ebc2397d34dcbc6b5714"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the quoted provision: not archived for comparison; the Codex text was used, so wording and start date rest on the publisher."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "private copy of main with the 33 changed and new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors; private copy of main with the 33 changed and new records"
+    },
+    {
+      "command": "remote validate.proposition and validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-d847c66c, fr-aefa004c, fr-e1f4e722 and fr-74391a25: all valid on the version before the last wording changes in 6 records (017, 019, 054 and the three successors of 059)"
+    }
+  ],
+  "notes": "Findings of the independent review claude-20261223-rv18a (submission fr-2ec69c16-660c-49b0-8814-9d7a47a39e01) and of chatgpt-p1-018-20261213 on the same digests were checked against the archived texts; all were accepted. Art. texts compared between the two archived copies."
+}
