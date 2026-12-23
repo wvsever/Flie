@@ -1114,6 +1114,8 @@ export const pagesNl: PageMessages = {
   'chain.recordClauseFor': 'Instructieclausule vastleggen voor {name}',
   'chain.clauseHint':
     'Instructies geven aan werknemers van een andere werkgever mag alleen als een schriftelijke overeenkomst tussen beide ondernemingen ze uitdrukkelijk en gedetailleerd bepaalt; de verplichtingen inzake welzijn op het werk, zoals veiligheidsinstructies, vallen erbuiten (wet van 24 juli 1987, art. 31). Vink de clausule aan op een overeenkomst waarbij uw onderneming partij is, en een ploegbericht aan de werknemers van die onderneming toont de opmerking niet meer. Flie leest geen overeenkomst en beslist niets; dit is niet door een specialist nagekeken.',
+  'chain.clauseCouncil':
+    'Uw onderneming geeft volgens deze overeenkomst de instructies en brengt haar ondernemingsraad dus onverwijld op de hoogte van de overeenkomst. Zonder ondernemingsraad is dat het comité voor preventie en bescherming op het werk, en zonder comité de leden van de vakbondsafvaardiging. Een lid van de ondernemingsraad dat erom vraagt, krijgt een afschrift van het deel met de instructies; weigert uw onderneming dat, dan wordt de overeenkomst geacht niet te bestaan (wet van 24 juli 1987, art. 31, § 1). Flie licht niemand in en legt niet vast dat dit gebeurd is.',
   'chain.recordDeclaration': 'Aangifte vastleggen',
   'chain.add': 'Bedrijf toevoegen',
   'chain.role': 'Rol',
@@ -2929,6 +2931,10 @@ export const pagesNl: PageMessages = {
   'planLending.noteHint':
     'Een notitie over terbeschikkingstelling bewaart de gebruiker, de eerste en laatste dag en, als u ze hebt, de referentie van de voorafgaande toestemming van de ambtenaar of van de verwittiging door de gebruiker (art. 32, § 1). Ze beantwoordt deze vraag voor de dagen die ze dekt. Flie controleert geen toestemming en bewaart geen kopie van het geschrift dat art. 32, § 2 vraagt. Alleen beheerders zien deze notities; de werknemer vindt ze in de export van zijn persoonsgegevens.',
   'planLending.openChain': 'Open de ketens van de projecten bij Werven',
+  'planInstructions.title': 'Werknemers van een andere onderneming in deze planning',
+  'planInstructions.item': '{site}: {employer}, geplande werknemers: {count}, van {from} tot {to}.',
+  'planInstructions.rule':
+    'Geen overeenkomst in de projectkettingen van deze werven waarbij uw onderneming partij is, vermeldt dat ze de instructies bepaalt die u deze werknemers mag geven. Een planning kan zo’n instructie zijn. Instructies aan werknemers van een andere werkgever mogen alleen als een schriftelijke overeenkomst tussen beide ondernemingen ze uitdrukkelijk en gedetailleerd bepaalt; de verplichtingen inzake welzijn op het werk, zoals veiligheidsinstructies, vallen erbuiten (wet van 24 juli 1987, art. 31). U kunt de clausule vastleggen in de ketting van het project. U kunt de planning toch publiceren; Flie beslist niets, en dit is niet door een specialist nagekeken.',
   'mySafety.title': 'Mijn veiligheidskwalificaties',
   'mySafety.hint':
     'Zoals je bedrijf ze invulde. Vraag het kantoor als er iets niet klopt of ontbreekt.',

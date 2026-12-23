@@ -110,14 +110,18 @@ describe('PlanLending', () => {
   let http: HttpTestingController;
   let root: HTMLElement;
 
-  async function render(parties: ChainParty[], notes: LendingNote[] = []): Promise<void> {
+  async function render(
+    parties: ChainParty[],
+    notes: LendingNote[] = [],
+    workers = WORKERS,
+  ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(PlanLending);
     fixture.componentRef.setInput('shifts', SHIFTS);
-    fixture.componentRef.setInput('workers', WORKERS);
+    fixture.componentRef.setInput('workers', workers);
     fixture.componentRef.setInput('sites', SITES);
     fixture.detectChanges();
     await settle(fixture);
@@ -144,6 +148,31 @@ describe('PlanLending', () => {
     // Advice only: the one button records a lending note; nothing files or blocks anything.
     const buttons = [...root.querySelectorAll('button')].map((b) => b.textContent.trim());
     expect(buttons).toEqual(['Record a lending note']);
+  });
+
+  // ADR 0047 amendment of 23 December 2026: art. 31, for another company's workers.
+  it('names another company’s workers on the plan until the chain records the clause', async () => {
+    const others = WORKERS.map((worker) => ({
+      ...worker,
+      engagements: [engagement('robin', 'partner')],
+    }));
+    const chain = (instructionsClause: boolean) => [
+      party('client', false),
+      { ...party('builder', true), instructionsClause },
+    ];
+    await render(chain(false), [], others);
+    expect(root.textContent).toContain('Another company’s workers on this plan');
+    expect(root.textContent).toContain(
+      'Mill Road 3 (demo): Partner Builders (demo), workers planned: 1, from',
+    );
+    expect(root.textContent).toContain('such as safety instructions, are excepted');
+    expect(root.textContent).toContain('You can still publish the plan');
+    expect(root.textContent).not.toContain('lent to another company?');
+    expect(root.querySelector('button')).toBeNull();
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    await render(chain(true), [], others);
+    expect(root.querySelector('section')).toBeNull();
   });
 
   it('records a lending note for the planned days with the borrower chosen', async () => {

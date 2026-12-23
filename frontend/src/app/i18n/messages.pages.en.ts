@@ -1100,6 +1100,8 @@ export const pagesEn = {
   'chain.recordClauseFor': 'Record the instructions clause for {name}',
   'chain.clauseHint':
     'Giving another employer’s workers instructions is allowed only where a written contract between the two companies lists them expressly and in detail; the duties of well-being at work, such as safety instructions, are excepted (Act of 24 July 1987, art. 31). Tick the clause on a contract your company is party to, and a crew message to that company’s workers no longer shows the note. Flie reads no contract and decides nothing; this has not been checked by a specialist.',
+  'chain.clauseCouncil':
+    'Your company gives the instructions under this contract, so it tells its works council about the contract without delay. Without a works council, that is the committee for prevention and protection at work, and without one, the members of the union delegation. A works council member who asks gets a copy of the part that lists the instructions; if your company refuses, the law treats the contract as not existing (Act of 24 July 1987, art. 31, § 1). Flie informs nobody and does not record that this was done.',
   'chain.recordDeclaration': 'Record the declaration',
   'chain.add': 'Add a company',
   'chain.role': 'Role',
@@ -2887,6 +2889,10 @@ export const pagesEn = {
   'planLending.noteHint':
     "A lending note records the borrowing company, the first and last day and, when you have it, the reference of the official's prior permission or of the user company's notice (art. 32, § 1). It answers this question for the days it covers. Flie checks no permission and keeps no copy of the writing art. 32, § 2 asks for. Only administrators see lending notes; the worker finds them in their personal data export.",
   'planLending.openChain': 'Open the project chains on Sites',
+  'planInstructions.title': 'Another company’s workers on this plan',
+  'planInstructions.item': '{site}: {employer}, workers planned: {count}, from {from} to {to}.',
+  'planInstructions.rule':
+    'No contract your company is party to in these sites’ project chains records that it lists the instructions you may give these workers. A plan can be such an instruction. Instructions to another employer’s workers are allowed only where a written contract between the two companies lists them expressly and in detail; the duties of well-being at work, such as safety instructions, are excepted (Act of 24 July 1987, art. 31). You can record the clause on the project’s chain. You can still publish the plan; Flie decides nothing, and this has not been checked by a specialist.',
   'mySafety.title': 'My safety qualifications',
   'mySafety.hint':
     'As your company recorded them. Ask the office if something is wrong or missing.',
