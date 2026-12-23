@@ -1,0 +1,801 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-703a49e8-174c-411f-b726-15156a42e91e",
+  "sessionId": "claude-20261223-b38-rv2",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 906,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-9460b89bcb549451017a41cf",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b38-rv2"
+      },
+      "baseCommit": "b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+      "startedAt": "2026-12-23T14:35:19Z",
+      "completedAt": "2026-12-23T14:41:14Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-construction-products-regulation-2024-3110",
+          "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+        },
+        {
+          "sourceId": "eu-reach-regulation-1907-2006",
+          "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+        }
+      ],
+      "assigned": [
+        "lk-0987a06b-f5bc-4e19-9b48-d8c19774aa94",
+        "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+        "lk-340d6feb-27b4-4cee-8b60-813c207649ad",
+        "lk-442912f8-44e1-429a-9dc0-af77221fec81",
+        "lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840",
+        "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872",
+        "lk-ba2598b6-b294-4b12-9abc-4eb3898f0998",
+        "lk-d37908bd-6a41-47d8-a8bc-1290f2f47b2b",
+        "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0987a06b-f5bc-4e19-9b48-d8c19774aa94",
+          "inputSha256": "1a85357f694516b5f0a05d2743e12fdde54d7ba1d3bd9aa1e03cb977aef709bb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "INFO",
+              "path": "/limitations/0",
+              "explanation": "The denominator for complex products stays open. The archive search finds no copy of judgment C-106/14, so the record cannot quote it; keeping the point as an explicit unknown, with a warning against total-product weight, is honest bounding of the earlier MAJOR finding.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Acquire the judgment and replace the limitation by a quoted rule."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cb2becad2c0a1f877a0eb532",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d551cd1f36c9232f749b1a78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-db1344ddf3a428cd05580779",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78d4d2b4df4ebddfb46e03bc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d95b8eb8cf9320e142e1339",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-757e5bb6dc1bc47834d23ac2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7aa36d398496eabfc51cc42e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4f617aa86353f6ff4884692a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4a30529ddeccbbec885d2272",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6f06b49443e3e56821b12955",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-676667944185de7107e5e85a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Judgment of the Court of Justice C-106/14 of 10 September 2015: not found in the archive.",
+            "Current Candidate List of the Agency: not archived, not read."
+          ],
+          "notes": "Own reading made first; the earlier MAJOR finding was then checked: identification under Article 59(1), definitions and strict threshold resolved, denominator bounded.",
+          "attestation": {
+            "propositionSha256": "1a85357f694516b5f0a05d2743e12fdde54d7ba1d3bd9aa1e03cb977aef709bb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+          "inputSha256": "8ed67eab1207b6cd1378e3675af9d1578ed8beffd699f41dcd3e902f4450cfc6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Article 3(13) limits downstream users to persons established in the Community, other than the manufacturer or importer, who use the substance in industrial or professional activities; distributors and consumers are not downstream users. The definition is not stated or linked, which matters for deciding whether a contractor is addressed.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Quote or link the Article 3(13) definition."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3ab8c8c096a20fac97f8fd66",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e571e655b5e613a0a76d0342",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-687c240e00982f442c81be8f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f4a2eef3daa1605daeeef493",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-190658e8f7d7a0c97aad37f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-773fac9bd20bf4bbeb911b74",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5eba2ac8f73340b35fe4a69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a07f77b8a62028b95d18ec41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a7ea385996f766e3e8ff88ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21c708815638de2519f21b00",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b1dde55bfca38f7c8047a24c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7aa36d398496eabfc51cc42e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4a30529ddeccbbec885d2272",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Own reading made first; earlier MAJOR timing finding resolved: Articles 38(1) and 39(2) are both stated and their interplay after six months is honestly left open. The linked record lk-08079669 was read.",
+          "attestation": {
+            "propositionSha256": "8ed67eab1207b6cd1378e3675af9d1578ed8beffd699f41dcd3e902f4450cfc6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {
+            "lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234": "da7ce5079815c3bfd35acb65c4fa47f9cf45cc990cea1d9581cdf98053753aa2"
+          }
+        },
+        {
+          "propositionId": "lk-340d6feb-27b4-4cee-8b60-813c207649ad",
+          "inputSha256": "257e9536cd7ddcc97d3b9e99c80b4cbae509338dedae362422940570160cd92a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The limitation asks to verify Article 95 and 96 dates, but the archived text is readable: Article 96 makes Article 16 applicable from 8 January 2026 (Article 16(3) earlier), and Article 95(9) applies the economic-operator duties of Chapters I to III to a product family only from one year after the implementing act concerned, unless that act sets a later date. Article 16 is in Chapter II, so the duty is not yet general for every product. The record does not claim otherwise, so this is not blocking.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State the Article 95(9) family-by-family start and the Article 96 date with quotations instead of a generic note."
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title says \"each Member State\"; Article 16(4) covers only the Member States where the manufacturer intends to make the product available. The action and condition 2 state the correct limit.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e10"
+              ],
+              "proposedCorrection": "\"... in the languages required by the Member States where it intends to make the product available\"."
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/exceptions/0",
+              "explanation": "The passport alternative depends on the Article 75 system, whose delegated act was not read; Article 91(2) also gives an end user a free paper copy on request at purchase. Neither is linked.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7f6ff00a4480a3f58230b268",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8901699a91abd21595c31ecf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2bbadfcf835818d2d10f8eb1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06b0e81a3f5c756883303ca1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-218c780402d675e28306fef8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d27db463c9c43826ba194f26",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03b40845f39c9fa6a288216c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ca0b2b5c209728695bbf2364",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any delegated act under Article 75(1) and implementing acts under Articles 5(8) and 6(1) of Regulation (EU) 2024/3110: not read, so product-family start dates are unknown."
+          ],
+          "notes": "Own reading made first; both earlier MAJOR findings resolved: points (a) to (f) and Article 16(4) are each quoted.",
+          "attestation": {
+            "propositionSha256": "257e9536cd7ddcc97d3b9e99c80b4cbae509338dedae362422940570160cd92a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-442912f8-44e1-429a-9dc0-af77221fec81",
+          "inputSha256": "6d735e89bea5742400f390dc5ee11a3da94212e1f5ed0527b8f3bb36694e590e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "INFO",
+              "path": "/limitations/0",
+              "explanation": "The denominator for complex products stays open. The archive search finds no copy of judgment C-106/14, so the record cannot quote it; keeping the point as an explicit unknown, with a warning against total-product weight, is honest bounding of the earlier MAJOR finding.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Acquire the judgment and replace the limitation by a quoted rule."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cb2becad2c0a1f877a0eb532",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d551cd1f36c9232f749b1a78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-db1344ddf3a428cd05580779",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78d4d2b4df4ebddfb46e03bc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d95b8eb8cf9320e142e1339",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-757e5bb6dc1bc47834d23ac2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7aa36d398496eabfc51cc42e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4f617aa86353f6ff4884692a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4a30529ddeccbbec885d2272",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6f06b49443e3e56821b12955",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-676667944185de7107e5e85a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Judgment of the Court of Justice C-106/14 of 10 September 2015: not found in the archive.",
+            "Current Candidate List of the Agency: not archived, not read."
+          ],
+          "notes": "Own reading made first; earlier MAJOR finding: Article 59(1) condition resolved, denominator bounded.",
+          "attestation": {
+            "propositionSha256": "6d735e89bea5742400f390dc5ee11a3da94212e1f5ed0527b8f3bb36694e590e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840",
+          "inputSha256": "eb795a7a0d0ba5415b51ae09e216e5304149cf1e860b0267e77a9e8524ba51e1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/3",
+              "explanation": "Article 2(3) lets Member States exempt certain substances from the Regulation in specific cases in the interests of defence. It is not among the listed general exclusions. It needs a Member State decision and has no effect on ordinary construction use.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e7"
+              ],
+              "proposedCorrection": "Add Article 2(3) as a possible exemption."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-65f2623ec3dc20d2a28e8910",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c36173b0c84fdfb4754a2c3a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f70fd7dd5ed4571056025155",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6f06b49443e3e56821b12955",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f7d0ff5a24ec10770444ee74",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a07f77b8a62028b95d18ec41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a7ea385996f766e3e8ff88ef",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex XVII entries: not read for this general rule; the record sends the reader to the entry concerned."
+          ],
+          "notes": "Own reading made first; earlier MAJOR finding on research boundaries and Article 67(2) resolved.",
+          "attestation": {
+            "propositionSha256": "eb795a7a0d0ba5415b51ae09e216e5304149cf1e860b0267e77a9e8524ba51e1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872",
+          "inputSha256": "4a394de345f5a03b67acd7ab28c80e377bd27a3ad0d226a8f7a5879ed2e97407",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "explanation": "Article 31(8) requires the sheet free of charge, on paper or electronically, no later than the date of first supply, and Article 31(5) sets the language. Separate records exist for both (lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c and lk-e3ea6334-05be-4c8f-aad9-3c11a99cb930), but this record neither links them nor says that timing is recorded elsewhere.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name or link the Article 31(5) and 31(8) records in the limitations."
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The recipient is not defined. Under Article 3(34) it is a downstream user or distributor to whom the substance or mixture is supplied; a consumer is not a recipient.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "proposedCorrection": "Add the Article 3(34) definition as a condition, as lk-ea7b0dc8 does."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-24609967f83c1cfcca4b56ac",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c07e7517fbd8b506c025bb2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a3c7d6537782822f2fabb8b0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e5d0a9e4b11877d83c9fb178",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a07f77b8a62028b95d18ec41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a7ea385996f766e3e8ff88ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21c708815638de2519f21b00",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b1dde55bfca38f7c8047a24c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c104dc3a25c3c7fa91c1b676",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3322fd2f0a6771672b0a6645",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Own reading made first; earlier MAJOR finding on Article 2(6) resolved.",
+          "attestation": {
+            "propositionSha256": "4a394de345f5a03b67acd7ab28c80e377bd27a3ad0d226a8f7a5879ed2e97407",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-ba2598b6-b294-4b12-9abc-4eb3898f0998",
+          "inputSha256": "46478b3a080ae00a0b87fd6d2c1775c05e5dd3e117ee734f0f714af0f300631e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "One record holds three rules of Article 91(2): the general option to inform electronically, the passport route once Article 22(7) is established, and the free paper copy on request. Each is stated correctly with its own trigger and evidence, and all three regulate the form of the same information duties, so the composite does not mislead; a reason for keeping them together is not given.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "Explain the non-split, or split the paper-copy duty when record growth is allowed again."
+            },
+            {
+              "id": "f2",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The paper-copy sentence is passive in the archived text (\"worden kosteloos op papier verstrekt\") and does not name who supplies the paper. Reading it as a duty of the economic operator that owes the information is reasonable but is an inference.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Mark the responsible operator as an inference."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b51110300108b88e191cda95",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1167034017daba6ff7f9da2e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-382b163229d5d7197d89d29b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7b6fac3248b1310607b1d59e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1124c7816862a4b1c03d93b1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-418f9e14c191e83b8c4fbe7b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a45c6a694aaa9c18704fec33",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9f2e520caaf4f4752866a3d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03b40845f39c9fa6a288216c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ca0b2b5c209728695bbf2364",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any delegated act under Article 75(1) and implementing acts under Articles 5(8) and 6(1) of Regulation (EU) 2024/3110: not read, so product-family start dates are unknown."
+          ],
+          "notes": "Own reading made first; earlier MAJOR finding resolved: the middle sentence on the passport is quoted and its unknown start is explicit.",
+          "attestation": {
+            "propositionSha256": "46478b3a080ae00a0b87fd6d2c1775c05e5dd3e117ee734f0f714af0f300631e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-d37908bd-6a41-47d8-a8bc-1290f2f47b2b",
+          "inputSha256": "d28af52f920f9444841847bbe1a597ff9d76c461adb1c58cbebb371694eaf0ad",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/limitations/2",
+              "explanation": "The record names lk-f8a39f8e-9f2d-4836-b58a-0052140d573c (Article 61(2)) in prose only; there is no structured relationship. The named record exists and matches the description.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e7"
+              ],
+              "proposedCorrection": "Consider a structured relationship when the record is next edited."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4676111a529899e1412e58ea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72d6e65c487b00ab20cc3034",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9c3f5c07c3631fd46730dc3a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-218c780402d675e28306fef8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d27db463c9c43826ba194f26",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7f6ff00a4480a3f58230b268",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03b40845f39c9fa6a288216c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any delegated act under Article 75(1) and implementing acts under Articles 5(8) and 6(1) of Regulation (EU) 2024/3110: not read, so product-family start dates are unknown."
+          ],
+          "notes": "Own reading made first; earlier MAJOR finding resolved: Article 14(a) conditions, Article 22(3) documentation and Article 61(2) are all stated.",
+          "attestation": {
+            "propositionSha256": "d28af52f920f9444841847bbe1a597ff9d76c461adb1c58cbebb371694eaf0ad",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32",
+          "inputSha256": "23fcd6d1800883908799f0d18fabf873d884354f68711fce05274dadccf499e5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3322fd2f0a6771672b0a6645",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-87a45f3b3b6510e099eb0a9e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb2becad2c0a1f877a0eb532",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a07f77b8a62028b95d18ec41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a7ea385996f766e3e8ff88ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21c708815638de2519f21b00",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b1dde55bfca38f7c8047a24c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6f06b49443e3e56821b12955",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-676667944185de7107e5e85a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Own reading made first; earlier MAJOR finding on Article 2(6) and the recipient resolved. Points (a) and (b) and the update duty are correctly kept outside.",
+          "attestation": {
+            "propositionSha256": "23fcd6d1800883908799f0d18fabf873d884354f68711fce05274dadccf499e5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.5
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.5
+        }
+      ]
+    }
+  },
+  "baseCommit": "ce29bdb9cd11a2a745613fac34d7a5d2a1d1378c",
+  "createdAt": "2026-12-23T14:41:16Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
