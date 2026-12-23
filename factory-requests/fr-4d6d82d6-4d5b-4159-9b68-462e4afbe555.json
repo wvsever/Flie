@@ -1,0 +1,688 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-4d6d82d6-4d5b-4159-9b68-462e4afbe555",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 723,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-43b172466d64fb6767d3e079",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+      "startedAt": "2026-12-23T08:59:45Z",
+      "completedAt": "2026-12-23T09:07:00Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+          "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        {
+          "sourceId": "flemish-permit-government-decree-2015",
+          "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+        },
+        {
+          "sourceId": "flemish-dabm-decree-1995",
+          "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        }
+      ],
+      "assigned": [
+        "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+        "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+        "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+        "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3",
+        "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+        "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+        "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+        "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+        "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+          "inputSha256": "1bb59d589e1a9000fbd2c30165d0465251572ac5c0a2dfe3b12e9bff163e2bd6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-8e3fd153c2108021d1ce7701",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4f3c8da72c4bc8b20e8464df",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f665f22f236c0893616f7b7c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and later corrections of the cited instrument (only the archived Codex consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "1bb59d589e1a9000fbd2c30165d0465251572ac5c0a2dfe3b12e9bff163e2bd6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A contractor that carries out or is designated to enter ground works or works on the Flemish public road uses GIPOD under arts. 8-12 and must register in time.",
+            "blind": true
+          },
+          "notes": "Art. 7 GIPOD decree (version 1243454, from 1 July 2016) is unchanged in the archive; arts. 2-4, 8, 9, 9/2, 11 and 11/1 were replaced from 23 July 2026 but art. 7 and its cross-reference to arts. 8-12 still stand. Five working days before the entry deadline is stated correctly. No other ACTIVE record states this rule. GIPOD government decree 2016 read for entry rules; it does not alter the registration duty."
+        },
+        {
+          "propositionId": "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+          "inputSha256": "400f28c55d765052463dab8a3e25dce38310434549f428af1ecaf12e728018f8",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins three independently amendable rules of art. 17 with different triggers and consequences: \u00a7 1 the duty of the bailiff, supervisor or restoration authority to record removed goods in a custody report and give a copy; \u00a7 2 the custody and return duty with the power to suspend return until execution and storage costs are paid (storage costs only where no right holder is a liable offender or right holder under art. 71 \u00a7 2); \u00a7 3 the right to sell, transfer free of charge or destroy goods unclaimed after ninety days, the disproportionate-cost shortcut, the reasonable-efforts notice and the fourteen-day bar.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e8",
+                "e9"
+              ],
+              "proposedCorrection": "Keep this record as SPLIT history and create successors: (a) art. 17 \u00a7 1 custody report and copy; (b) art. 17 \u00a7 2 custody, return and suspension of return pending costs; (c) art. 17 \u00a7 3 disposal after ninety days with its exceptions, notice efforts and fourteen-day bar.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "Art. 71 \u00a7 1, second paragraph of the Kaderdecreet, on which art. 17 rests, was amended from 8 September 2026 (decree on the second general implementation of the Kaderdecreet, art. 79: 'kan de nadere regels bepalen' and adds transfer free of charge or destruction). Art. 17 itself is unchanged, but the limitation should note the amended legal basis.",
+              "resolution": "OPEN",
+              "missingSource": "none; archived as flemish-enforcement-second-implementation-decree-2026 and flemish-enforcement-framework-decree-2023-codex",
+              "proposedCorrection": "Mention the 8 September 2026 version of art. 71 \u00a7 1, second paragraph in the limitations of the successors."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3f835b318c6f78e5c1cc394f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-50262597b9939577d1552427",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a1cda132b27b724c7d918d11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-76aea3365bdd8ad7183fccf9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12346bfad00a80e84e5d5947",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e25b2617549f239ff6b21ecf",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Kaderdecreet art. 71 \u00a7 1 (version from 8 September 2026), legal basis of art. 17."
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and later corrections of the cited instrument (only the archived Codex consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "400f28c55d765052463dab8a3e25dce38310434549f428af1ecaf12e728018f8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction contractor whose equipment or materials are removed from a site during ex officio execution is the person who controlled them or the right holder.",
+            "blind": false
+          },
+          "notes": "Quotations match art. 17 (from 1 April 2026) exactly; content is correct but compound. No other ACTIVE record states art. 17 (lk-0b160003 concerns heritage restoration, a different instrument). Not attested blind: the Factory lists this member under knownReviewExposure (its limitations carry earlier reviewer commentary); no other review result was opened."
+        },
+        {
+          "propositionId": "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+          "inputSha256": "cb37965a1a19d99f260a31716eafe82aa7b05d79e21ee018e380f1b77e0328a4",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record combines independently amendable provisions: art. 25, 3\u00b0 (entry into force of the decree on 1 April 2026, art. 18 on the day after publication), art. 25, 1\u00b0 (entry into force of chapters of the decree of 26 April 2024) and art. 20 (repeal of the 2000 stop-order fine decree, the 2008 Milieuhandhavingsbesluit and the 2018 Handhavingsbesluit Ruimtelijke Ordening). Commencement and repeal have different consequences; many other records cite art. 25 only as timing evidence.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "proposedCorrection": "Keep as SPLIT history; create (a) a commencement record for art. 25 (1\u00b0, 2\u00b0 and 3\u00b0, with the art. 18 exception) and (b) a repeal record for art. 20 (1\u00b0, 2\u00b0, 4\u00b0 and, if relevant, 3\u00b0, 5\u00b0, 6\u00b0) that cites art. 25, 3\u00b0 for its 1 April 2026 effective date.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Art. 25, 2\u00b0 also brings art. 57ter of the Nature Conservation Decree of 21 October 1997 into force on 1 April 2026; the record is silent on it.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3"
+              ],
+              "proposedCorrection": "Mention art. 25, 2\u00b0 in the commencement successor or state why it is left out."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9821ac0879adc3b2676e99bd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76aea3365bdd8ad7183fccf9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12346bfad00a80e84e5d5947",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a64b06cce5c7f02009f9a9b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and later corrections of the cited instrument (only the archived Codex consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "cb37965a1a19d99f260a31716eafe82aa7b05d79e21ee018e380f1b77e0328a4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies were subject to the repealed environmental and spatial-planning enforcement decrees, including fines for breaching a stop order on a site.",
+            "blind": false
+          },
+          "notes": "Dates and repealed instruments match arts. 20 and 25 as archived; Gazette 28 July 2025 gives 29 July 2025 for art. 18, as the Codex heading shows. No other ACTIVE record states this commencement or repeal. Not attested blind: the Factory lists this member under knownReviewExposure (its limitations carry earlier reviewer commentary); no other review result was opened."
+        },
+        {
+          "propositionId": "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+          "inputSha256": "0f2a838855251e83dbcc4758bc9eff4a827afe8571636555dd0c6b2226c8bac2",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/1",
+              "explanation": "Annex 4, art. 1 \u00a7 2, second paragraph excludes from the calculation basis the structural part of the construction that is actually restored by building or adaptation works ('Het bouwfysische gedeelte van de constructie dat feitelijk hersteld wordt door bouw-of aanpassingswerken, wordt niet meegenomen in de berekeningsbasis'). The record lists the three excluded cases of the third paragraph but omits this exclusion, so the stated calculation basis is too wide. The three exclusions also apply 'met behoud van de toepassing van artikel 48, \u00a73' of the Kaderdecreet.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e6",
+                "e7",
+                "e11",
+                "e12"
+              ],
+              "proposedCorrection": "Add the second-paragraph exclusion with an exact quotation from p-023c9b13a0e46aac34dd58ef and state that the exclusions apply without prejudice to art. 48 \u00a7 3 Kaderdecreet.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "QUANTITY",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "explanation": "Indexed amounts are rounded up to the next unit (annex 4, art. 1 \u00a7 3, second paragraph), and works not in the table are valued by comparison with comparable table items (\u00a7 1, sixth paragraph); neither is stated.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the upward rounding and the comparable-works rule."
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title's 'parts lawfully built, placed or used are excluded' generalises the three specific cases (unaltered parts in conversion or extension cases, parts within the permitted siting, lawfully used parts).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Reword the title to the three specific cases."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c5086fa5552281050bb9fa48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9d6bac7e968f55fcce40a0da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af43e2efc8e3cf33a0983372",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e97b177bb27d1bfd3d492c44",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-beae06e0b2c8840d32a6603b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-023c9b13a0e46aac34dd58ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a075ca19f779188ef35bd7cd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b782b6f8c60eb00038a84ba7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and later corrections of the cited instrument (only the archived Codex consolidation was read)",
+            "Annex 4 table of flat amounts: an image in the archived Codex text ('[image]'), not extracted; no amount can be verified."
+          ],
+          "attestation": {
+            "propositionSha256": "0f2a838855251e83dbcc4758bc9eff4a827afe8571636555dd0c6b2226c8bac2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that built or altered without or against a permit can be offered restoration by financial equivalent valued under annex 4.",
+            "blind": true
+          },
+          "notes": "Art. 15 and annex 4 (version from 1 April 2026) read in both archived copies; text identical. Indexation formula oddity ('gezondheidsindex december 2026') confirmed in the archive and correctly flagged. Kaderdecreet art. 48 \u00a7 3 read. No other ACTIVE record states this valuation rule."
+        },
+        {
+          "propositionId": "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3",
+          "inputSha256": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "DABM art. 16.1.3 \u00a7 4 (from 1 April 2026) provides that, in derogation from art. 16.6.6 \u00a7 1, breaches of the rules in art. 16.1.1 \u00a7 1, first paragraph, 5\u00b0/2 (gas distribution safety law of 24 December 1970) and 20\u00b0 (Energiedecreet art. 4.1.11/8) are deemed infringements; so not every infringement comes from the annex 1 list or meets the listing conditions. Not material for most construction activity.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation citing art. 16.1.3 \u00a7 4 DABM (p-e741039a1f63c29dcdcc0749)."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9b814a6366796b4627e7fb4f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03288790f59fac47d915894f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-85cf009726543395cffa4a18",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-61aac7361927a334ecbfbb49",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e928c9f19b3a897496966bce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-77dfa1b9752c21bcd7357a64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e4a4d481b0eb47d8cf9f8d15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fbd49334d5f470d2e608348d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ebe74952adfbc4561d38629c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c1992596fd3afdf4ef136c4a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e741039a1f63c29dcdcc0749",
+              "outcome": "CONTEXT_ONLY",
+              "note": "DABM art. 16.1.3 \u00a7 4 derogation."
+            },
+            {
+              "passageId": "p-f970faef251ef533097bc7bd",
+              "outcome": "CONTEXT_ONLY",
+              "note": "DABM art. 16.1.3 \u00a7 1 restoration authorities."
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and later corrections of the cited instrument (only the archived Codex consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Annex 1 lists breaches of VLAREM, VLAREMA, the Soil Decree and other rules that construction companies and their sites are subject to.",
+            "blind": true
+          },
+          "notes": "Art. 5 of the decree and art. 16.6.6 DABM (from 1 April 2026, no future version archived) match the quotations; art. 16.6.1 \u00a7 1, second paragraph confirms listed infringements are not criminal offences. Annex 1 art. 12 is current in the version from 3 November 2026. The DABM amendment decree of 10 July 2026 does not touch title XVI chapter VI. lk-97ada61c, which also stated the infringement regime, records itself as replaced by successors and points to this record; no other ACTIVE duplicate found. The new Criminal Code penalty levels do not affect this administrative fine range."
+        },
+        {
+          "propositionId": "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+          "inputSha256": "0ce5de07666c9926b1943a5d3718fd59602696af876a542e3fcc4c636d36a025",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The limitation says the omitted parts of art. 98 ('(\u2026)') were not read, but the Omgevingsvergunningsbesluit is archived (flemish-permit-government-decree-2015, art. 98 version 1283714 from 23 February 2017). The omitted part is the second paragraph (the competent authority updates the permit decision after the report); the third paragraph also requires the designated addenda (2\u00b0). Neither changes the infringement.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite p-2b75e34e9fdddcae613b458d, mention the addenda requirement and drop the 'not read' statement."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-207c26ea3e3e3718f4771a4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7609550279961aa2042ad3d8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-05e0f9ad7794dc95c4c05014",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2b75e34e9fdddcae613b458d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Omgevingsvergunningsbesluit art. 98 full text."
+            },
+            {
+              "passageId": "p-e928c9f19b3a897496966bce",
+              "outcome": "CONTEXT_ONLY",
+              "note": "DABM art. 16.6.6 \u00a7 1 listing conditions; a reporting failure is listable."
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and later corrections of the cited instrument (only the archived Codex consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "0ce5de07666c9926b1943a5d3718fd59602696af876a542e3fcc4c636d36a025",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that operates a classified installation or activity (for example a site installation under an environmental permit) is the operator who must report cessation.",
+            "blind": false
+          },
+          "notes": "Annex 1 art. 25 row (version from 1 April 2026, the current version per the archived table of contents; both archived copies identical) quoted exactly; two months, secured dispatch and annex 20 form correct. No other ACTIVE record states this rule. Not attested blind: the Factory lists this member under knownReviewExposure (its limitations carry earlier reviewer commentary); no other review result was opened."
+        },
+        {
+          "propositionId": "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+          "inputSha256": "7b1b3b12da859b9ec9fac6f77490cdc0031c6fa9bd713e68ec649ddad843fae5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Under art. 7.18.1 and 7.18.3 the beneficiary and applicant is a non-commercial institution (sector federation) concluding a sector federation agreement; 'Applicant under sector federation agreement support' does not say so.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name the non-commercial institution (sector federation) as the actor."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a41a8213268cb83adc13ffbd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-df8cbde6c67b63fa63f0f8b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-842b7e7a3df3776c9e4b351b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and later corrections of the cited instrument (only the archived Codex consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "7b1b3b12da859b9ec9fac6f77490cdc0031c6fa9bd713e68ec649ddad843fae5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The subsidy goes to non-commercial institutions such as sector federations, not to a construction company; members benefit only indirectly.",
+            "blind": true
+          },
+          "notes": "Art. 7.18.2 \u00a7 2 (version 1454269, from 10 September 2022, no later or future version archived) matches the record: two FTE, 100% personnel costs, 15% flat rate. Sibling lk-a41a8213 covers the \u00a7 1 ceiling, not a duplicate."
+        },
+        {
+          "propositionId": "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+          "inputSha256": "aacfd262ba6101c62dbd5170b55dbad3d26e4be19ba6d82ff4ba5344ff6cd11d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The borrower is a natural person who became owner, by inheritance or gift between 1 January 2021 and 31 December 2022, of a non-energy-efficient dwelling and took an energielening+ (art. 7.9.2/0 \u00a7 1, third paragraph); the actor text does not say so.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State the borrower category in the actor."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cf445c85783899851a888001",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9cec5b05ad8d6811aee022b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0e9325c44f942e1f53ae711a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and later corrections of the cited instrument (only the archived Codex consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "aacfd262ba6101c62dbd5170b55dbad3d26e4be19ba6d82ff4ba5344ff6cd11d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The interest exemption concerns natural-person borrowers of a closed historical loan, not a construction company.",
+            "blind": true
+          },
+          "notes": "Art. 7.9.2/0 \u00a7 3 (version 1454622, from 1 September 2022) matches; art. 7.9.2/0/1 conditions read (renovation to label C/B/A within five years). Related lk-bc7d68d9 states the loan itself, not this exemption."
+        },
+        {
+          "propositionId": "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+          "inputSha256": "f97907ca59cc2a51964d107c393f06089f42c2d6a3a666f6860ab14265fbada1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The actor text names the request, not the parties: VEKA may request data from public organisations that are sole owner, leaseholder or superficiary of buildings, or the electricity customers of those buildings, who must answer within sixty days (art. 6.7.7, second paragraph, a separate duty not covered here).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name VEKA and the public organisations or customers as actors; note the sixty-day reply duty as a separate rule."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-50e8d67d7e72e0df5501297c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b5457853cb10d734c92a84e6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and later corrections of the cited instrument (only the archived Codex consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "f97907ca59cc2a51964d107c393f06089f42c2d6a3a666f6860ab14265fbada1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The threshold concerns public organisations owning buildings, not a construction company.",
+            "blind": true
+          },
+          "notes": "Art. 6.7.7 (version 1508305, from 5 July 2024, no future version archived) matches: more than 250 MWh from 2021, at least 100 MWh from 2026. The 1 GWh rule of art. 6.7.2 for other owners is a different rule."
+        },
+        {
+          "propositionId": "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692",
+          "inputSha256": "d773cbb1b0d085f36f9e339f44c3b1a8a49566cdd85909d94d7b4ed77f0fe3cb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-867211b9b699b7721d8e0776",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0594c8c73e1e78cbcd78d7f9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c984186de090aaf02f135bdb",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and later corrections of the cited instrument (only the archived Codex consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "d773cbb1b0d085f36f9e339f44c3b1a8a49566cdd85909d94d7b4ed77f0fe3cb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "Historical premium for network users with small decentralised production; the application window closed before 1 January 2023.",
+            "blind": true
+          },
+          "notes": "Art. 6.4.2 \u00a7 3 (version 1449251, from 1 July 2022) matches; registration before 1 January 2023 on pain of inadmissibility. Correctly framed as historical."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 36.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.3
+        }
+      ],
+      "effort": {
+        "toolCalls": 82
+      },
+      "notes": "Blind for seven members; the three members in knownReviewExposure are attested non-blind. No other review results, second opinions or run logs were read."
+    }
+  },
+  "baseCommit": "034064f1983847db7ece09c2888ff615f4d4fe6f",
+  "createdAt": "2026-12-23T09:07:00Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
