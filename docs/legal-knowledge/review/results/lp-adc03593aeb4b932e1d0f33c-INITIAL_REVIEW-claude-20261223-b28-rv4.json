@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-adc03593aeb4b932e1d0f33c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-rv4"
+  },
+  "baseCommit": "3a6d87cce5b1e75de37cf7f04702ef0f1a07565b",
+  "startedAt": "2026-12-23T11:42:48Z",
+  "completedAt": "2026-12-23T11:46:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    }
+  ],
+  "assigned": ["lk-b907ce5f-45bc-4e31-b8ce-000000000002"],
+  "items": [
+    {
+      "propositionId": "lk-b907ce5f-45bc-4e31-b8ce-000000000002",
+      "inputSha256": "2938e5b8b9764c44a603cb31af28d88c6b0f376d93264ad2903606ddf137fd16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The recital number (15) is not given in the title or text, which makes the reference harder to check.",
+          "proposedCorrection": "Name recital (15).",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The operative rule is Article 11(1), last subparagraph: harmonised technical specifications for new products apply to used products from third countries unless the specification expressly provides rules for used products. The record names Article 11 without the paragraph or a quote.",
+          "proposedCorrection": "Cite Article 11(1), last subparagraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cede7faa200c053241179e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9574f1b9f2b42ba3f8ed1708",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0140df791ec40b1a86119f5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4a80a74904e25d677d44aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7b42960d84f0e265c4c0031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d280928a2a8c580ab0ff56da",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "The recital's condition (no specific rules for used products) is kept. Excluded scenario: a used product de-installed within the Union is not covered by this recital.",
+      "attestation": {
+        "propositionSha256": "2938e5b8b9764c44a603cb31af28d88c6b0f376d93264ad2903606ddf137fd16",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3a6d87cce5b1e75de37cf7f04702ef0f1a07565b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3a6d87cce5b1e75de37cf7f04702ef0f1a07565b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.7
+    }
+  ],
+  "notes": "Recital (15) read with recitals (2) to (31), Article 2, Article 3(1) to (8) and Article 11 of Regulation (EU) 2024/3110. Judged as interpretive context, not as an operative rule."
+}

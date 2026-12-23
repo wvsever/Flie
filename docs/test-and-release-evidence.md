@@ -39,3 +39,5 @@
 | [EV-410b0852-6813-4c2c-a881-6e42a213f3a8](test-and-release-evidence-details.md#ev-410b0852-6813-4c2c-a881-6e42a213f3a8) | Proposed withholding on a payment (BC34) |
 | [EV-876e9a05-6d1d-492e-a81c-3d44c42eda49](test-and-release-evidence-details.md#ev-876e9a05-6d1d-492e-a81c-3d44c42eda49) | Collective agreements behind Flie's figures (BC30) |
 | [EV-7a8a8845-fc88-4412-8bed-65cafbf5d03a](test-and-release-evidence-details.md#ev-7a8a8845-fc88-4412-8bed-65cafbf5d03a) | A site's days, crew and contractors counted from the plan (BC37) |
+| [EV-79d10605-3a1e-4def-93d1-18f79265b83a](test-and-release-evidence-details.md#ev-79d10605-3a1e-4def-93d1-18f79265b83a) | What an invoice must state (BC38) |
+| [EV-d02f4257-51e8-49d7-8dca-2c06d89a39a5](test-and-release-evidence-details.md#ev-d02f4257-51e8-49d7-8dca-2c06d89a39a5) | Ten-year insurance and contractor recognition in the dossier (BC36) |
