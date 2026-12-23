@@ -1,0 +1,628 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0b5eb69c822616997997253a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr1299b"
+  },
+  "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+  "startedAt": "2026-12-23T16:50:24Z",
+  "completedAt": "2026-12-23T17:05:07Z",
+  "assigned": [
+    "lk-2b8c7c4c-8983-426f-b094-423c93dd9a61",
+    "lk-2c646927-3d97-4588-bb72-4c4d832e8508",
+    "lk-346b55f3-7e10-4449-9834-6ef55c25bb11",
+    "lk-4715eb9e-85de-4b88-b8b4-b65a408a056c",
+    "lk-54ab6d69-f281-4ab9-8331-72315fd5a5f4",
+    "lk-54c4cbd5-6d6e-4f8f-96f2-c5cbed3e26c9",
+    "lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f",
+    "lk-5e79b77f-b0c8-4b2a-9e26-6427841de80f",
+    "lk-5faa884e-44fa-46be-b28c-98c3108fdf51",
+    "lk-689dbf5e-1db4-4953-bec8-ad4d5f257c41"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2b8c7c4c-8983-426f-b094-423c93dd9a61",
+      "inputSha256": "5e503378e2b720ff004f9acab9be217ef8171ea7b92ca6d2e75f93c96369cce2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record joins the forms of a security measure (art. 65) with form, hearing and ratification of the decision (art. 67). They concern one decision, but can change separately.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider separate records."
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/quantities/0",
+          "explanation": "If there are no individually identified addressees, the costs are recovered from the persons to whom the need for coercion is attributable (art. 65 § 5). The record states only the first case.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e9"
+          ],
+          "proposedCorrection": "Add the second case."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bca34df6a96a785e34e38c10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85fe6779ec4eab71a7ce8efb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72e2441a98688c01e8876e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da1192dab0d81ad56152db10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec75f05636b43eee48a97838",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5e503378e2b720ff004f9acab9be217ef8171ea7b92ca6d2e75f93c96369cce2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2c646927-3d97-4588-bb72-4c4d832e8508",
+      "inputSha256": "d6044ea681cd357cd726fd61d40b79808968488ddf790e2b3eab3e4a29870eb5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "Art. 28 has a separate rule for facts that carry only a criminal fine: half the maximum (point 1°), and half the minimum where only a fine is set or can be imposed (point 2°), plus surcharges. The record leaves this out and says that the maximum is never below the criminal maximum fine. For a fine-only offence that gives twice the correct maximum.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the fine-only rule for both the maximum and the minimum with quotations and correct the title.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6c5e12176069f9491049034",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-346b55f3-7e10-4449-9834-6ef55c25bb11",
+      "inputSha256": "0d3482d7d93e985b27fbef1e1b98de7c1b58232c07b87d88482b291549b10839",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins three rules with different actors, triggers and penalties: obstructing supervision (art. 104, first paragraph), breaching confidentiality (art. 103) and disregarding a general security decision (art. 104, third paragraph), each in two versions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into one record per offence.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 103 punishes only a deliberate breach ('bewust wordt genegeerd') and lets fining authorities share information with the public prosecutor, the minister and other fining authorities. Neither the intent nor this exception is stated.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Add the intent requirement and the exception.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/1/text",
+          "explanation": "The date for art. 103 rests on art. 85 of the decree of 5 June 2026 (footnote in p-bec001bd), but e7 quotes the footnote on art. 86, which concerns art. 104.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e7"
+          ],
+          "proposedCorrection": "Quote the art. 85 footnote."
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-125400aaff108ac588310d42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bec001bd0351034ff2d3ed40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa7723ef1ea9db8565432c76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1417ddfc7bfa27768abb48a8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4715eb9e-85de-4b88-b8b4-b65a408a056c",
+      "inputSha256": "f35429e72d9f27f3f7accb95f6b9fa93540a62e29461937c4e8a6ce75ccb1dd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record calls the text of the decree of 5 June 2026 a future version. That version has been in force since 8 September 2026 according to the archived footnote.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Describe it as the current version.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 8 also lets the Flemish Government exclude powers for categories of supervisors or attach extra conditions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add it."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32192f1329247c675410b099",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc6d2cac015e49d8c66f8916",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aa3e015af35e1dcbe51ce26",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f35429e72d9f27f3f7accb95f6b9fa93540a62e29461937c4e8a6ce75ccb1dd0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-54ab6d69-f281-4ab9-8331-72315fd5a5f4",
+      "inputSha256": "519d4c08822ce4f4c8f22d2b1084294501092d5c6b180b198c6a97ca164d86df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The record calls the text of the decree of 5 June 2026 a future version. That version has been in force since 8 September 2026 according to the archived footnote.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Describe it as the current version.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ac3cf3c3723131a2eda1e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f79939bab7d166ff71186b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61c3090acf82c22be62c1dc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c936193bfd5283d4f28352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32f067781d4f04504195b81b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "519d4c08822ce4f4c8f22d2b1084294501092d5c6b180b198c6a97ca164d86df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-54c4cbd5-6d6e-4f8f-96f2-c5cbed3e26c9",
+      "inputSha256": "09727540e2f8f6dccc8025743c781b52e8594578db7eb3ab762061e390bad026",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins three separately amendable rules: lifting or changing an administrative restoration measure (art. 51), the bar on a second measure for the same damage (art. 59 § 2) and the court's duty to set compatible measures for private damage (art. 59 § 1). They have different actors and triggers.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into three records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "Art. 59 § 1 adds that a return to the reference state is always deemed compatible with public restoration. The record leaves this out.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add it."
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cdbf79913782c39f7e1094a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a16c32852eed0d0c7bb4d2af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d75e7f12248c0f907b02a19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c9967f12bc5cbefc9dedc0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f",
+      "inputSha256": "0c020cc0c193b6d5245c3cf91709e93be6d2b99c07d66016ab46de28a31fa5cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The third ground (manifestly disproportionate harm to the offender or third parties, art. 48 § 2, 3°) is correct but not quoted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote 3°."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26598eca525caf61f413d5d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7432cb134f24354c686c4277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7476566b494b75eea4d0a9f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf6e9af1e8ed514dacfd30c8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0c020cc0c193b6d5245c3cf91709e93be6d2b99c07d66016ab46de28a31fa5cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5e79b77f-b0c8-4b2a-9e26-6427841de80f",
+      "inputSha256": "56d10c7227cc623994fa152a90363f38f47c5da200dc429012857b513bf8fd72",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins the transcription duty for summonses, notifications and settlements (art. 85 § 1) with the notary's duty to record final measures in a separate deed on a transfer (art. 85 § 4). Actor, trigger and consequence differ.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into two records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The exception for documents in the measures register covers only the transcription. The notary's separate deed stays compulsory until the certificate of cancellation is in the register (art. 85 § 5).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "Say so."
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4afd6041582b60248bdea64e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f744e31c03d8860b622c3226",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5faa884e-44fa-46be-b28c-98c3108fdf51",
+      "inputSha256": "b0bed0426a5504feeb1d130356a035bc7224581623347cc537f4f1bc18647e35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "Delivery against receipt (c) and service by a bailiff (d) are correct but not quoted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote points c and d."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c476aae80dcb85c88572f2ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3fa625b5adaa7e367f7bc7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-511e1011c504d3e4dd3375f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c936193bfd5283d4f28352",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b0bed0426a5504feeb1d130356a035bc7224581623347cc537f4f1bc18647e35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-689dbf5e-1db4-4953-bec8-ad4d5f257c41",
+      "inputSha256": "1fceed3d23f8058394727b46070e14d14c286677bafef639aebf76da6a82d9db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "explanation": "The 50% limit on premiums concerns support to parties other than offenders that is not reclaimed from the offenders (art. 61, 3°). The record does not name whom it concerns.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the beneficiaries."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa2b8a9d6214ac207c3e5925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf61e08737ea5f6689dd2cbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02aec9e7e2ea257c2fdd7422",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebb9373f791752ee191b1ecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19273ba75e908ab8f13d4061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2becedc61ed08890bfcf6186",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a408ffa0ab2c7b1f8309b3e0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1fceed3d23f8058394727b46070e14d14c286677bafef639aebf76da6a82d9db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.7
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+    },
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+    }
+  ],
+  "notes": "Second independent final review of the revisions published by PR #1299. The reviewer did not see any conclusion of another session on these digests. Limitations inside some records mention findings of reviews of earlier digests; those were visible while reading the records."
+}
