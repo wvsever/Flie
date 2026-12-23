@@ -1,0 +1,430 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T18:27:59Z",
+  "executorCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "requestCommit": "003c20bd8b8b8b9f27b7d3dede663cb41be285e7",
+  "resourceUsage": {
+   "processCpuNanoseconds": 273948165,
+   "processPeakRssBytes": 768864256,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 273947983,
+   "waitedChildCpuNanoseconds": 112255000,
+   "waitedChildPeakRssBytes": 768864256
+  },
+  "runAttempt": "1",
+  "runId": "51406526589",
+  "startedAt": "2026-12-23T18:27:59Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 15359,
+   "path": "responses/fr-a4bf0e8f-785e-4d58-8b50-c5bed0ea5748/plan.json",
+   "sha256": "c3fe6c68250cf21fca3e242a205291dceb8e821139edf431ef47dd84bed3e085"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-a4bf0e8f-785e-4d58-8b50-c5bed0ea5748",
+ "requestSha256": "201e10aabd6bd60f3b4a3fe18749bfa9fa9e18bc4411bbdb050c690721703704",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 9,
+   "NO_EDIT": 0,
+   "RECHECK": 1
+  },
+  "items": [
+   {
+    "currentDigest": "cad3d0b48ce68e5bb09e85def3bf92f9fb312f785ab028b1cdd42fc8e8da3dba",
+    "id": "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5",
+    "pinnedDigest": "cad3d0b48ce68e5bb09e85def3bf92f9fb312f785ab028b1cdd42fc8e8da3dba",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "7bc8f22fbe98dacf811ae2385f1d7d32a894a78fa3916f9fbd495ff58aeca940",
+    "id": "lk-a5176ac4-fb20-40f9-8fa1-0bc281a6495d",
+    "pinnedDigest": "7bc8f22fbe98dacf811ae2385f1d7d32a894a78fa3916f9fbd495ff58aeca940",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "d23d0d6c1381cbc5c35f6d61a5fe2a0ca9b41fa66f66b9e9fadd5456a3c865ff",
+    "id": "lk-a540a991-9766-44b2-b878-8815f76c6342",
+    "pinnedDigest": "d23d0d6c1381cbc5c35f6d61a5fe2a0ca9b41fa66f66b9e9fadd5456a3c865ff",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: SPLIT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261221-context-1016: blocked (LEGISLATIVE_CONTEXT_INCOMPLETE: Annex 5.53.1, chapter 2 of the 2009 Gazette scan: authenticated current closure/filling methodology and recognized operator conditions have not been transcribed or read in full; scope under rubric 55 and any later amendments not resolved.)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "blockedReason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Annex 5.53.1, chapter 2 of the 2009 Gazette scan: authenticated current closure/filling methodology and recognized operator conditions have not been transcribed or read in full; scope under rubric 55 and any later amendments not resolved.",
+      "disposition": "BLOCKED",
+      "findingIds": [],
+      "result": "lp-f588de9e97c9cbd6a6c1c90b-INITIAL_REVIEW-chatgpt-20261221-context-1016.json",
+      "supersededBy": [
+       "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+      ]
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "4f89f582e3f9e551fb398790e1a24eb0ffdf2820894f271860f090756638da1d",
+    "id": "lk-a8c8df04-c544-4536-b622-fb73530bb751",
+    "pinnedDigest": "4f89f582e3f9e551fb398790e1a24eb0ffdf2820894f271860f090756638da1d",
+    "readinessReasons": [
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261221-context-1016: INCOMPLETE with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent audit PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-f588de9e97c9cbd6a6c1c90b-INITIAL_REVIEW-chatgpt-20261221-context-1016.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "3598b5b6a258827766b0a13efa5ad37d3180dde147a6a42bfb7b6c2c5e56ec51",
+    "id": "lk-ad1da95c-d086-4492-958d-51de25b03c55",
+    "pinnedDigest": "3598b5b6a258827766b0a13efa5ad37d3180dde147a6a42bfb7b6c2c5e56ec51",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261221-context-1016: blocked (LEGISLATIVE_CONTEXT_INCOMPLETE: The archived chapter 5bis.19.8 standard woodworking conditions contain ellipses; the authentic 2019 amendment/repeal provisions and interaction with chapter 5.19 remain unread, so the sectoral scope cannot safely be finalized.)"
+    ],
+    "reason": "review recorded a blocker; resolve or escalate",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "blockedReason": "LEGISLATIVE_CONTEXT_INCOMPLETE: The archived chapter 5bis.19.8 standard woodworking conditions contain ellipses; the authentic 2019 amendment/repeal provisions and interaction with chapter 5.19 remain unread, so the sectoral scope cannot safely be finalized.",
+      "disposition": "BLOCKED",
+      "findingIds": [],
+      "result": "lp-f588de9e97c9cbd6a6c1c90b-INITIAL_REVIEW-chatgpt-20261221-context-1016.json",
+      "supersededBy": []
+     }
+    ],
+    "route": "RECHECK"
+   },
+   {
+    "currentDigest": "d725c01ca42de0a8458dfa4875d320db991b330c954a29aa4c6c9ba939b190a1",
+    "id": "lk-ad3e1b94-394b-447d-a5f3-f3181d59fe07",
+    "pinnedDigest": "d725c01ca42de0a8458dfa4875d320db991b330c954a29aa4c6c9ba939b190a1",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261221-context-1016: INCOMPLETE with 1 open material finding(s)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-f588de9e97c9cbd6a6c1c90b-INITIAL_REVIEW-chatgpt-20261221-context-1016.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "8ede022937546ef7e8416d2ee465028805ad1c2efa5d59a5c3870d2b07815643",
+    "id": "lk-ae89e478-1dbf-4499-b4d4-f90ece8e8bc7",
+    "pinnedDigest": "8ede022937546ef7e8416d2ee465028805ad1c2efa5d59a5c3870d2b07815643",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: SPLIT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: SPLIT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261221-context-1016: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-f588de9e97c9cbd6a6c1c90b-INITIAL_REVIEW-chatgpt-20261221-context-1016.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "3e5c0e84a6162519899ea1cc74394df1c0377e2540266448c39c480ecb92a715",
+    "id": "lk-aeb558b1-6d36-415d-b6ad-b5f35307fd64",
+    "pinnedDigest": "3e5c0e84a6162519899ea1cc74394df1c0377e2540266448c39c480ecb92a715",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261221-context-1016: CONFLICT with 1 open material finding(s)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "CONFLICT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-f588de9e97c9cbd6a6c1c90b-INITIAL_REVIEW-chatgpt-20261221-context-1016.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "4b0bb68fe75f911499567283a10cdd09cfb77cdef209889ceadb4e0559c38944",
+    "id": "lk-aebea175-fa1f-46ee-bc35-5f41808efd92",
+    "pinnedDigest": "4b0bb68fe75f911499567283a10cdd09cfb77cdef209889ceadb4e0559c38944",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261221-context-1016: blocked (LEGISLATIVE_CONTEXT_INCOMPLETE: Article 5.28.2.1 excludes stores attached to subrubrics 9.3-9.8; the current operative article 5.9.2.3(2) reference to annex 5.9, its 2019 repeal and any replacement with annex 5.28 chapter II need authentic amendment/transition evidence.)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "blockedReason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Article 5.28.2.1 excludes stores attached to subrubrics 9.3-9.8; the current operative article 5.9.2.3(2) reference to annex 5.9, its 2019 repeal and any replacement with annex 5.28 chapter II need authentic amendment/transition evidence.",
+      "disposition": "BLOCKED",
+      "findingIds": [],
+      "result": "lp-f588de9e97c9cbd6a6c1c90b-INITIAL_REVIEW-chatgpt-20261221-context-1016.json",
+      "supersededBy": [
+       "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+      ]
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "a93c924caae30f35a96eb205822a808890001c943e08be2f6e7bd576d55cc490",
+    "id": "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23",
+    "pinnedDigest": "a93c924caae30f35a96eb205822a808890001c943e08be2f6e7bd576d55cc490",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: SPLIT with 2 open material finding(s)",
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261221-context-1016: blocked (LEGISLATIVE_CONTEXT_INCOMPLETE: Article 5.28.2.1 excludes stores attached to subrubrics 9.3-9.8; the current operative article 5.9.2.3(2) reference to repealed annex 5.9 and any replacement with annex 5.28 chapter I require the authentic 2019 amendment chain and transitional applicability.)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "blockedReason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Article 5.28.2.1 excludes stores attached to subrubrics 9.3-9.8; the current operative article 5.9.2.3(2) reference to repealed annex 5.9 and any replacement with annex 5.28 chapter I require the authentic 2019 amendment chain and transitional applicability.",
+      "disposition": "BLOCKED",
+      "findingIds": [],
+      "result": "lp-f588de9e97c9cbd6a6c1c90b-INITIAL_REVIEW-chatgpt-20261221-context-1016.json",
+      "supersededBy": [
+       "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-a.json",
+       "lp-5467706a367950af24fe0448-INITIAL_REVIEW-claude-w25-rev-b.json"
+      ]
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "cad3d0b48ce68e5bb09e85def3bf92f9fb312f785ab028b1cdd42fc8e8da3dba",
+      "id": "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5"
+     },
+     {
+      "digest": "7bc8f22fbe98dacf811ae2385f1d7d32a894a78fa3916f9fbd495ff58aeca940",
+      "id": "lk-a5176ac4-fb20-40f9-8fa1-0bc281a6495d"
+     },
+     {
+      "digest": "d23d0d6c1381cbc5c35f6d61a5fe2a0ca9b41fa66f66b9e9fadd5456a3c865ff",
+      "id": "lk-a540a991-9766-44b2-b878-8815f76c6342"
+     },
+     {
+      "digest": "4f89f582e3f9e551fb398790e1a24eb0ffdf2820894f271860f090756638da1d",
+      "id": "lk-a8c8df04-c544-4536-b622-fb73530bb751"
+     },
+     {
+      "digest": "d725c01ca42de0a8458dfa4875d320db991b330c954a29aa4c6c9ba939b190a1",
+      "id": "lk-ad3e1b94-394b-447d-a5f3-f3181d59fe07"
+     },
+     {
+      "digest": "8ede022937546ef7e8416d2ee465028805ad1c2efa5d59a5c3870d2b07815643",
+      "id": "lk-ae89e478-1dbf-4499-b4d4-f90ece8e8bc7"
+     },
+     {
+      "digest": "3e5c0e84a6162519899ea1cc74394df1c0377e2540266448c39c480ecb92a715",
+      "id": "lk-aeb558b1-6d36-415d-b6ad-b5f35307fd64"
+     },
+     {
+      "digest": "4b0bb68fe75f911499567283a10cdd09cfb77cdef209889ceadb4e0559c38944",
+      "id": "lk-aebea175-fa1f-46ee-bc35-5f41808efd92"
+     },
+     {
+      "digest": "a93c924caae30f35a96eb205822a808890001c943e08be2f6e7bd576d55cc490",
+      "id": "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23"
+     }
+    ],
+    "packageId": "lp-f82ab8e9dcbf0d1627854db7",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-5467706a367950af24fe0448"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
