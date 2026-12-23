@@ -61,7 +61,7 @@ test('the office records the facts, sees the notice days and the coordinator, an
   await card.getByLabel('Expected working days').fill('8');
   await card.getByLabel('Most workers at the same time').fill('4');
   await card.getByRole('button', { name: 'Save' }).click();
-  await expect(card.getByRole('status')).toContainText('Saved.');
+  await expect(card.getByText('Saved.')).toBeVisible();
   await expect(card).toContainText('Send it by 5 Jan 2027');
   await expect(card).toContainText('post a copy on site by 10 Jan 2027');
   await expect(card).toContainText('so before 20 Jan 2027');
@@ -106,4 +106,48 @@ test('the supervisor reads the facts and the advice without a form; a worker see
     ),
   ).toBe(403);
   await context.close();
+});
+
+test('the office counts the days, crew and contractors from the plan and fills them in without saving', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/sites/${HARBOUR}`);
+  const card = page.getByRole('region', { name: 'Prior notice and safety coordination' });
+  // The count covers 36 weeks from the recorded first working day; plan one shift within them.
+  const planned = await page.evaluate(async (site) => {
+    const { workers } = (await (await fetch('/api/v1/workers')).json()) as {
+      workers: { id: string }[];
+    };
+    const id = crypto.randomUUID();
+    const response = await fetch('/api/v1/plan/shifts', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        id,
+        workerId: workers[0]?.id,
+        worksiteId: site,
+        date: '2027-06-15',
+        startsAt: '07:00',
+        endsAt: '15:00',
+      }),
+    });
+    return { id, status: response.status, body: await response.text() };
+  }, HARBOUR);
+  expect(planned.status, planned.body).toBeLessThan(300);
+  await page.reload();
+  await card.getByRole('button', { name: 'Count from the plan and the chain' }).click();
+  await expect(card).toContainText('Planned here from');
+  await expectNoAxeViolations(page);
+  await card.getByRole('button', { name: 'Fill in these figures' }).click();
+  await expect(card).toContainText('Filled in below. Correct them and save.');
+  await expect(card.getByLabel('Expected man-days')).toHaveValue(/^[1-9]\d*$/);
+  await expect(card.getByLabel('Expected first working day')).toHaveValue('2027-01-20');
+  await page.reload();
+  await expect(card.getByLabel('Expected working days')).toHaveValue('8');
+  await expect(card.getByLabel('Expected man-days')).toHaveValue('');
+  await page.evaluate(
+    async (id) => fetch(`/api/v1/plan/shifts/${id}`, { method: 'DELETE' }),
+    planned.id,
+  );
 });

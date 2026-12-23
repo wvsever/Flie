@@ -16,6 +16,9 @@ interface Row {
   declaration_reference: string | null;
   declared_on: string | null;
   declaration_note: string | null;
+  instructions_clause: number;
+  instructions_clause_on: string | null;
+  instructions_clause_reference: string | null;
   version: number;
 }
 
@@ -34,6 +37,9 @@ const toParty = (r: Row): ChainParty => ({
   declarationReference: r.declaration_reference,
   declaredOn: r.declared_on,
   declarationNote: r.declaration_note,
+  instructionsClause: r.instructions_clause === 1,
+  instructionsClauseOn: r.instructions_clause_on,
+  instructionsClauseReference: r.instructions_clause_reference,
   version: r.version,
 });
 
@@ -50,6 +56,9 @@ const COLUMNS = [
   'declaration_reference',
   'declared_on',
   'declaration_note',
+  'instructions_clause',
+  'instructions_clause_on',
+  'instructions_clause_reference',
 ];
 const values = (p: ChainParty): unknown[] => [
   p.parentId,
@@ -64,6 +73,9 @@ const values = (p: ChainParty): unknown[] => [
   p.declarationReference,
   p.declaredOn,
   p.declarationNote,
+  p.instructionsClause ? 1 : 0,
+  p.instructionsClauseOn,
+  p.instructionsClauseReference,
 ];
 
 /** The chain of companies on a project (BC2, ADR 0030); every change writes an audit event. */
@@ -97,11 +109,13 @@ export class D1ChainStore implements ChainStore {
     party: ChainParty,
     now: string,
   ): D1PreparedStatement {
-    // No names or numbers in the audit trail: the role, the status and the version.
+    // No names or numbers in the audit trail: the role, the status, whether the instructions
+    // clause is ticked, and the version.
     return this.db
       .prepare(
         `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
-         SELECT ?, ?, ?, 'project', ?, ?, json_object('partyId', ?, 'role', ?, 'declarationStatus', ?, 'version', ?)
+         SELECT ?, ?, ?, 'project', ?, ?, json_object('partyId', ?, 'role', ?, 'declarationStatus', ?,
+           'instructionsClause', json(?), 'version', ?)
          WHERE changes() = 1`,
       )
       .bind(
@@ -113,6 +127,7 @@ export class D1ChainStore implements ChainStore {
         party.id,
         party.role,
         party.declarationStatus,
+        party.instructionsClause ? 'true' : 'false',
         party.version,
       );
   }

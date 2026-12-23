@@ -1,0 +1,1000 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9f95cced270b9fd3e6e084fd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "4fc102f3a62d925f399624b6fa1d2f41724c9afe",
+  "startedAt": "2026-12-23T10:13:46Z",
+  "completedAt": "2026-12-23T10:30:55Z",
+  "assigned": [
+    "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+    "lk-35b1e930-5f1d-48d5-9bd7-472391689055",
+    "lk-37918b28-150f-45ba-89e1-b637527bc4bf",
+    "lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3",
+    "lk-9a679cc0-65bd-4581-98f5-96e2351f7695",
+    "lk-b6ffdd19-469d-4501-bd5e-ad3b4c505c15",
+    "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+    "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e",
+    "lk-d00297ce-8b00-49bd-b636-0989a40a2161",
+    "lk-f25f2a8b-9b57-4754-989c-35c95b09a9ad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+      "inputSha256": "2f63b2599ad270d3497edc523af7bdb47af24271afb5b83870e8629c462a2be4",
+      "outputSha256": "08980f0f6bf06b7f7a59a4c31174e291b2d48a6c7bb4cd828bfe4304b2dd39bc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1724-6f9c f1] Articles 4.1, 4.2 and 4.3 set three independent exemptions with different conditions and limits, each subject to art. 4.4. The out-of-port 30 m, 10 m and area figures are supported in their respective branches, but art. 4.1 explicitly excludes park areas from the spatially vulnerable-area setback; the structured construction condition omits that qualification. The 100% limit in art. 4.3 is ground area (grondoppervlakte), not unrestricted total floor area, and permitted or deemed-permitted building status matters. Emergency access is a condition for constructions and buildings, not stated separately for pavements. The title must not be used as a single permit-free test.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ],
+          "proposedCorrection": "Split constructions, pavements and buildings with their own cumulative predicates and common art. 4.4 dependency; use ground area and preserve park exception, radius anchor and distinct port/non-port branches. Resolve general exclusions and actual project zone before any rule use.",
+          "resolutionNote": "Partly addressed: the art. 4.1 setback now excepts park areas (e21) and the 100 % limits of arts. 4.2 and 4.3 now concern ground area (grondoppervlakte), as the archived text says; emergency access stays limited to constructions and buildings, which matches arts. 4.1, 7°, and 4.3, 8°. The split itself is not made because the three atomic records already exist. Left OPEN: verified that lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb are ACTIVE and state arts. 4.1, 4.2 and 4.3 with art. 4.4. A MERGE would need MERGED_FROM back-edges on those records, which are outside this package and may not be edited here; a split would only create further duplicates. The record now names them as the records to use, and the merge is reported to the orchestrator.",
+          "resolutionEvidence": [
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: the three exemptions combined here (art. 4.1 constructions, art. 4.2 pavements, art. 4.3 buildings, each with art. 4.4) are already stated by the active atomic records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), which cover the same Justel text, add the delimited seaport-area values and the arts. 1.2 to 1.6 exclusions. The rules stated here match the archived arts. 4.1 to 4.4 (verified: 30 m radius, 10 m height, 200 m2 per project zone, 30/5 m and 10/3 m distances, 100 % caps, 100 m2 and one storey for buildings, 350 MJ/m2, art. 4.4 1 to 6), so the content is correct but redundant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8", "e12"],
+          "proposedCorrection": "Merge into the existing atomic records and keep lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb; retire this composite with successor edges to them.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Left OPEN: verified that lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb are ACTIVE and state arts. 4.1, 4.2 and 4.3 with art. 4.4. A MERGE would need MERGED_FROM back-edges on those records, which are outside this package and may not be edited here; a split would only create further duplicates. The record now names them as the records to use, and the merge is reported to the orchestrator.",
+          "resolutionEvidence": [
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-8480e827bb4a07e1d8e9a372"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f2] Three independently amendable exemptions with different objects (constructions, pavements, buildings) and different conditions (plan requirement only for 4.2 and 4.3; emergency access not for 4.2; fire load only for 4.3) are compounded in one record; arts. 4.2 4 and 4.3 5 were each separately replaced on 1 March 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8"],
+          "proposedCorrection": "Do not keep a composite; rely on the three atomic records named in f1.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Left OPEN: verified that lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb are ACTIVE and state arts. 4.1, 4.2 and 4.3 with art. 4.4. A MERGE would need MERGED_FROM back-edges on those records, which are outside this package and may not be edited here; a split would only create further duplicates. The record now names them as the records to use, and the merge is reported to the orchestrator.",
+          "resolutionEvidence": [
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f3] The title gives the pavement distance as '10 m from residential areas' only, while art. 4.2 5 a) also requires 10 m from spatially vulnerable areas other than park areas (the condition text states it correctly).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "If kept, add 'and spatially vulnerable areas other than park areas' to the pavement distance in the title.",
+          "resolutionNote": "Title now gives 10 m from residential areas and from spatially vulnerable areas other than park areas for pavements (art. 4.2, 5°, a)).",
+          "resolutionEvidence": ["e7", "p-f9d51ed3810aca06b209473a"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3) each state the same permit exemption in industrial areas with the common art. 4.4 conditions (and also cover the delimited seaport values this record leaves out). Two active records for the same rule risk diverging answers.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Retire this record by MERGE into the three atomic records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb, which are kept; carry over nothing that they do not already state.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Left OPEN: verified that lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb are ACTIVE and state arts. 4.1, 4.2 and 4.3 with art. 4.4. A MERGE would need MERGED_FROM back-edges on those records, which are outside this package and may not be edited here; a split would only create further duplicates. The record now names them as the records to use, and the merge is reported to the orchestrator.",
+          "resolutionEvidence": [
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-8480e827bb4a07e1d8e9a372"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] Arts. 4.1 (constructions), 4.2 (pavements) and 4.3 (buildings) are three distinct, independently amendable exemptions with different conditions (4.2 and 4.3 require a BPA/RUP, 4.3 adds fire load and compartmentation); each was amended separately (BVR 6 February 2026 arts. 6, 7 and 8). One record joins three rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8"],
+          "proposedCorrection": "Resolved by the MERGE into the three existing atomic records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Left OPEN: verified that lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb are ACTIVE and state arts. 4.1, 4.2 and 4.3 with art. 4.4. A MERGE would need MERGED_FROM back-edges on those records, which are outside this package and may not be edited here; a split would only create further duplicates. The record now names them as the records to use, and the merge is reported to the orchestrator.",
+          "resolutionEvidence": [
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f3] The title states the 30 m distance for constructions from 'residential and spatially vulnerable areas' without 'other than park areas', and for pavements only '10 m from residential areas', omitting spatially vulnerable areas (art. 4.2, 5°, a); the conditions array is correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e7"],
+          "proposedCorrection": "Align the title with art. 4.1, 6°, a) and art. 4.2, 5°, a).",
+          "resolutionNote": "Title aligned with art. 4.1, 6°, a), and art. 4.2, 5°, a): setbacks from residential areas and from spatially vulnerable areas other than park areas.",
+          "resolutionEvidence": [
+            "e21",
+            "e7",
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f4] The archived Codex consolidation shows arts. 4.1 to 4.3 in versions from 1 March 2026 and art. 4.4 from 24 August 2024 with the same wording and no later or future version, so currency on 9 December 2026 can be stated rather than left unverified.",
+          "resolution": "OPEN",
+          "resolutionNote": "Not changed: the Codex consolidation was not compared for this duplicate record; the atomic records named in the limitation are the ones to maintain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-236bb62c07b42eac8ea5d508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9d51ed3810aca06b209473a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e586142a503bf3c9bab36661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8480e827bb4a07e1d8e9a372",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Duplicate of three ACTIVE atomic records outside this package; corrected (ground area, park-area exception) and cross-referenced, merge left open."
+    },
+    {
+      "propositionId": "lk-35b1e930-5f1d-48d5-9bd7-472391689055",
+      "inputSha256": "7e8dc3d0c841267e3b9ae2e6b2954701fa844c8681f13d80ccad0b60f1813a6f",
+      "outputSha256": "159aadcb553fd5b7afe874b1202cacc5c14d1ba2c1676fab8f2ca403af2f6ec1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1724-6f9c f1] Article 2.1 8°/1, 14° and 15° establish distinct exemptions for above-ground heat pump/air conditioning parts, customary technical structures and charging posts. The two-metre or existing separation-wall condition and three metres above ridge are supported. Article 2.2 §1's enumeration says 8° through 9°; inclusion of inserted 8°/1 is a plausible reading, not an independently verified construction. It also separately lists art. 2.1 8° (not expressly 8°/1) in vulnerable-area restriction point 5°, so the broad category must not be silently extended. No 30 m radius for item 15° follows from that enumeration. General exemption limits and any noise/operation rules remain independent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split the three installations, bind the exact wording of art. 2.2 and resolve inserted-number scope rather than assume it, distinguish customary technical construction and excluded equipment, keep separate planning/heritage/noise obligations.",
+          "resolutionNote": "Split into lk-e489ebb4 (8°/1), lk-9cd1b785 (14°) and lk-d491b912 (15°). Art. 2.2, 1°, is quoted in full; its range '8° tot en met 9°' is stated as not settling 8°/1, and art. 2.2, 5°, naming 8° but not 8°/1 is stated as unresolved rather than extended. 15° is stated as outside the radius list. Item 14° keeps its exclusion of solar equipment, heat pumps and air conditioners; noise and other regimes stay outside.",
+          "resolutionEvidence": [
+            "p-db62df27f549c3d1595f9a97",
+            "p-198352833445d4dccfdc8429",
+            "p-2c42d51a7592efffe0efb834"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Three items of art. 2.1 (8°/1, 14°, 15°) are grouped; they share the dwelling scope and art. 2.2 conditions, so the grouping is tolerable, but 15° (charging points) is outside the 30 m radius of art. 2.2 1° while the others are inside, which the record handles only in a condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Optionally split charging points (15°) into its own record.",
+          "resolutionNote": "Charging points (15°) now have their own record lk-d491b912, which states that the radius list does not name 15°.",
+          "resolutionEvidence": ["p-198352833445d4dccfdc8429", "p-2c42d51a7592efffe0efb834"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 2.2 5° (no exemption in spatially vulnerable areas other than park areas) names 8° but not 8°/1; the record does not say whether that bar reaches heat-pump parts. This is an open numbering question like the 30 m radius reading already flagged.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation that whether art. 2.2 5° (bar in spatially vulnerable areas for item 8°) covers item 8°/1 is not settled by the text.",
+          "resolutionNote": "The 8°/1 successor lk-e489ebb4 states that art. 2.2, 5°, names 8° but not 8°/1, so whether the bar reaches heat-pump parts is not settled.",
+          "resolutionEvidence": ["p-2c42d51a7592efffe0efb834"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins three independently amendable exemptions of art. 2.1: 8°/1 (above-ground heat-pump and air-conditioning parts, at least 2 m from the boundary; inserted 24 August 2024 and amended 1 March 2026), 14° (customary technical constructions up to 3 m above the ridge) and 15° (electric charging points). They concern different objects and have different conditions: 15° is outside the 30 m radius list of art. 2.2, 1°, while 8°/1 and 14° are inside it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Split into one record per item (8°/1, 14°, 15°), each with the art. 2.2 conditions that apply to it; keep the 14° carve-out of heat pumps and solar equipment as an exception in the 14° record and the 8° carve-out as context in the 8°/1 record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one record per item (8°/1, 14°, 15°) with the applicable art. 2.2 conditions; the 14° carve-out is an exception in lk-9cd1b785 and the 8° carve-out an exception in lk-e489ebb4.",
+          "resolutionEvidence": [
+            "p-db62df27f549c3d1595f9a97",
+            "p-198352833445d4dccfdc8429",
+            "p-2c42d51a7592efffe0efb834"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The archived Codex consolidation shows art. 2.1 in its version from 5 September 2026 and art. 2.2 from 1 March 2026 with the same wording for 8°/1, 14°, 15° and the radius list, and no future version; currency can be stated.",
+          "resolution": "OPEN",
+          "resolutionNote": "Not changed: the successors keep the Justel source and state currency on 23 December 2026 as unverified; the Codex consolidation was not compared."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into items 8°/1, 14° and 15°, each with its art. 2.2 conditions.",
+      "successorIds": [
+        "lk-e489ebb4-2828-40d3-a12a-55dbeb88015f",
+        "lk-9cd1b785-5be6-4ed6-afdf-52a53bd8a46e",
+        "lk-d491b912-9082-4c32-a582-e86456ffb3f9"
+      ]
+    },
+    {
+      "propositionId": "lk-37918b28-150f-45ba-89e1-b637527bc4bf",
+      "inputSha256": "d82707338f7d9f9890c27b3a43477605e0ad7fdab62f7473b0d5c9d907cbaff0",
+      "outputSha256": "a82a366e0a0b0362b0ae8eeb591da0bd74c772753db1513f18103741c1373799",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1723 f1] Article 11.1 first paragraph exempts government-placed or government-commissioned small technical infrastructure with the particular purpose of collecting or publishing health, environmental or safety data. Second paragraph separately exempts technical constructions of general interest with 5 m height and 30/60 m³ above-ground volume conditions by domain. The private-domain clause uses 'en wanneer' in the heritage/distance exclusion; interpretation of that conjunction needs authoritative confirmation rather than silently changing the logical operator. Article 11.9 is an additional EIA annex exclusion applying to all Articles 11.1–11.8. The distinct eligibility mechanisms should not be combined.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Separate the public-authority data infrastructure exemption from technical constructions of general interest. Preserve precise domain, volume/height and heritage conditions and Article 11.9 exclusion; resolve the private-domain wording against authentic source and official interpretation.",
+          "resolutionNote": "Split into lk-a2369e6b (first subparagraph, government data infrastructure) and lk-a2b25caf (second subparagraph, technical constructions of general interest, inserted from 1 March 2026). The heritage sentence of point 2°, a) is quoted in full with 'en wanneer' and stated as not settled, instead of being read as 'or' limited to the private domain; art. 11.9 is a condition in both.",
+          "resolutionEvidence": ["p-5b36c2d9b6f1ccd35642071a", "p-b3a030b9950e11441a623c65"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] In art. 11.1, second subparagraph, the sentence 'De vrijstelling geldt niet in gebieden ... werelderfgoed ... en wanneer de constructie zich op minder dan 30 meter bevindt ...' stands inside point 2° a) (private domain) but speaks of 'the exemption' generally; the record presents the restriction as applying only to the 30 m3 private-domain case without flagging that the wider reading (whole exemption) is textually possible.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add a limitation that the placement in point a) supports the private-domain reading but the text says 'de vrijstelling' and could be read as covering the whole second-subparagraph exemption.",
+          "resolutionNote": "lk-a2b25caf states that the placement in point 2°, a) supports the private-domain reading but that 'de vrijstelling' could cover the whole second-subparagraph exemption.",
+          "resolutionEvidence": ["p-5b36c2d9b6f1ccd35642071a"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The two subparagraphs of art. 11.1 are distinct exemptions (government-placed data infrastructure without limits; technical constructions of general interest with size limits, inserted 1 March 2026); grouping them is tolerable as one article but they are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally split the second subparagraph into its own record.",
+          "resolutionNote": "The second subparagraph now has its own record lk-a2b25caf.",
+          "resolutionEvidence": ["p-5b36c2d9b6f1ccd35642071a"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 11.1 holds two distinct exemptions: the first subparagraph (small-scale technical infrastructure placed by or for the government to collect or publish health, environment or safety data; no further conditions, text since 2017) and the second subparagraph (technical constructions of general interest, inserted from 1 March 2026, with height, volume and heritage limits). They have different actors and conditions and were amended separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "proposedCorrection": "Split into one record for art. 11.1, first subparagraph, and one for art. 11.1, second subparagraph; keep the art. 11.9 EIA-annex limit as a condition in both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one record per subparagraph, with art. 11.9 as a condition in both.",
+          "resolutionEvidence": ["p-5b36c2d9b6f1ccd35642071a", "p-b3a030b9950e11441a623c65"]
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The World Heritage and 30 m inventory exclusions are written inside point 2°, a) (private domain) as 'De vrijstelling geldt niet ...'. Reading them as limited to the 30 m³ private-domain case is plausible, but the sentence can also be read as excluding the whole second-subparagraph exemption; the record states one reading as settled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "State the placement in point 2°, a) and note that whether the exclusions also reach the 60 m³ public-domain case is a reading of the text.",
+          "resolutionNote": "lk-a2b25caf states the placement in point 2°, a) and that its reach to the 60 m³ public-domain case is a reading of the text.",
+          "resolutionEvidence": ["p-5b36c2d9b6f1ccd35642071a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into the two subparagraphs of art. 11.1, each with art. 11.9.",
+      "successorIds": [
+        "lk-a2369e6b-9d01-4427-9ec1-55d158c03fc2",
+        "lk-a2b25caf-1c17-476f-ae31-63c92a21fe03"
+      ]
+    },
+    {
+      "propositionId": "lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3",
+      "inputSha256": "6b2050ae602f2bf9f6ffd1069f333a367d60177a07025cf2cff8c9fa48f3d9da",
+      "outputSha256": "742bda1e485521e649afee296eff90d20655e89c480051bf5a3fd8540f340d58",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1724-6f9c f1] The 6 February 2026 amendment arts. 2 and 4 and its art. 27 establish replacement text and 1 March commencement; the text does not include an architect condition in those points. The 10 July decree arts. 14 and 15 add the stability-work design and supervision architect condition; art. 19's retroactivity list does not include them. Archived version starts 5 September 2026 support the stated reading, but the authentic publication and statutory ordinary commencement basis and current outcome of the reported annulment proceedings were not independently verified. The 1939 Act art. 4 includes governor derogations and a royal-decree exemption power; absence of the condition in the earlier two exemption clauses is not an unlimited statement that architect duties were absent. Explanatory reports are not operative law.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ],
+          "proposedCorrection": "Keep the distinct historical and amended text, verify authentic publication/commencement and litigation status, general exemption scope, separate architect-law duties and exceptions. Avoid inferring permit-free status for stability works without all other criteria.",
+          "resolutionNote": "Verified: arts. 14 and 15 of the decree of 10 July 2026 add the architect sentence, art. 19 gives earlier effect only to arts. 1, 11, 12, 13 and 16, 2°, and the Codex versions of arts. 14 and 15 start 5 September 2026. The authentic Gazette publication, the default commencement rule and the outcome of the annulment proceedings are not archived; the record now says that 5 September 2026 rests on publisher dating and attributes the pending actions to the Codex note in the title. Art. 4 of the 1939 Act (governor derogations, royal-decree exemption) is added as e13, and the explanatory reports stay labelled non-operative.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e13", "p-be6b9043b17948e01a76cc64"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The title states as fact that annulment actions against arts. 14 and 15 are pending; this comes from the Codex Vlaanderen publisher commentary (Document.Commentaar), not from a legal text. The limitation says so, but the title does not.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say in the title 'according to the Codex Vlaanderen note, actions for annulment ... are pending'.",
+          "resolutionNote": "Title now says the pending annulment actions are reported by a Codex Vlaanderen publisher note, not binding text.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The decree of 10 July 2026 has no own entry-into-force rule for arts. 14 and 15; 5 September 2026 is consistent with the default tenth day after publication in the Belgian Official Gazette of 26 August 2026, which could be named as the basis instead of only the publisher dates.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally note that 5 September 2026 equals the tenth day after the 26 August 2026 publication (default entry into force), without stating it as verified law unless the governing provision is archived.",
+          "resolutionNote": "Limitation added: 5 September 2026 is the tenth day after the 26 August 2026 publication counted in calendar days, without stating a default-commencement rule that is not archived.",
+          "resolutionEvidence": ["e5", "e6"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The title states that actions for annulment of arts. 14 and 15 are pending as a fact; the only source is the Codex Vlaanderen document commentary (publisher note), not binding text. The limitation attributes it correctly.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Write 'Codex Vlaanderen notes that actions for annulment ... are pending' in the title.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Title now attributes the pending annulment actions to the Codex Vlaanderen note.",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ec7e2272857d66f9ddc5c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54638ea71939790ebb0e894",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71edb344e542537ab763445b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be6b9043b17948e01a76cc64",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication of the decree of 10 July 2026 (authentic text)",
+        "Council of State proceedings G/A 249.568/X-19.424 and G/A 249.573/X-19.423"
+      ],
+      "notes": "Annulment note attributed to the publisher, commencement basis stated, 1939 Act art. 4 derogations added."
+    },
+    {
+      "propositionId": "lk-9a679cc0-65bd-4581-98f5-96e2351f7695",
+      "inputSha256": "d96e0cf7bb14eba1a6d63c99972ef2bef82468d4dced1a544bfd0282d3034c1c",
+      "outputSha256": "696d31b4de4bd2a95b0948d4d8e3f67678a649fdda91d545c7f629bc9d61518d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1724-6f9c f1] The three cited clauses use substantively identical language requiring delivery of the acknowledged archaeology note before the decision period expires, otherwise refusal. They refer to different procedural periods: arts. 32 and 66 §§1–3, and art. 46 §1. The structured proposition does not resolve any of these periods or the actual application conditions of Immovable Heritage Decree arts. 5.4.1 and 5.4.2. The express operative subject is the competent authority's limitation on deciding; an applicant's workflow must not be generalized into an unqualified statutory deadline for every construction project. The narrow reading is supported; complete current applicability is not.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Bind each procedural track's decision period, scope and acknowledged-note condition to the heritage decree; keep refusal consequence separate from company workflow and verify operative dates.",
+          "resolutionNote": "The record now names the competent authority as actor, keeps the refusal consequence as the authority's duty and says the text does not name who delivers the note. Each procedure's period is bound: art. 32, §§ 1 to 3 (e5, e6), art. 46, § 1 (e7) and art. 66, §§ 1 to 3 (e8, e9). Scope under arts. 5.4.1 and 5.4.2 of the Immovable Heritage Decree is cross-referenced to lk-d29c1a7d. The versions run from 23 February 2024 with the publisher's 2999-12-31 end; currency on 23 December 2026 stays unverified and future placeholder versions are named.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "e9", "p-1d887400c37a314050e1a07d"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Arts. 32 5, 46 3 and 66 5 address the competent authority and use the passive 'is bezorgd'; they do not say who delivers the acknowledged archaeology note. Framing the applicant as the actor who 'delivers' the note is an inference (the title correctly frames the authority).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the text does not name who delivers the note; the applicant's interest in it being delivered is the practical consequence.",
+          "resolutionNote": "Action now states the authority's limit and refusal duty; the passive 'is bezorgd' is noted and the applicant's interest is a consequence, not a duty.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The archive holds future versions of arts. 46 (1513488) and 66 (1513499) with the publisher placeholder start 3000-01-01 whose text reads only '...'; the record does not mention them. The current versions remain the ones in force until a commencement is set.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation naming the future placeholder versions of arts. 46 and 66 (commencement unknown, not covered).",
+          "resolutionNote": "Limitation names the future placeholder versions of arts. 32, 46 and 66 (Codex 1513472, 1513473, 1513488, 1513499)."
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Arts. 32, § 5, 46, § 3, and 66, § 5, address the competent authority (it may decide only once the acknowledged note is delivered and must refuse otherwise); they do not say who delivers the note. Stating as the applicant's action that it 'delivers' the note is an inference about who bears the consequence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Phrase the action as the authority's limit and refusal duty, and state the applicant's interest in delivering the acknowledged note in time as a consequence, not a statutory duty.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Action rephrased as the authority's limit and refusal duty.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The archive holds future versions (start 3000-01-01, publisher placeholder) of art. 32 (fragments) and of arts. 46 and 66 shown only as '...', and the corpus holds a future Immovable Heritage Decree art. 5.4.4 rule on the same subject (lk-f82ea037-9697-4344-ae9c-89892ed720d8). The current versions run from 23 February 2024 with end 2999-12-31. The record does not mention the pending future texts.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add that future versions with an unset date exist and are not covered.",
+          "resolutionNote": "Limitation names the future versions of arts. 32, 46 and 66 and the future art. 5.4.4 record lk-f82ea037."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72c994614513dcb9b281b3f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a77a479231826045aa2c6cc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa12f6fa730a830228e15f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dd1060a16d434ee26a4d8d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c200269f70319e1d1e85938",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9274dbbcf961708418b994e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2390d1505751b65120a93aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa6f21db0e855a01bb7fcdb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e262affa7c0a5adcb7319a23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Actor is now the authority; decision periods bound per procedure; future placeholder versions named."
+    },
+    {
+      "propositionId": "lk-b6ffdd19-469d-4501-bd5e-ad3b4c505c15",
+      "inputSha256": "a8c877f210c87c692eab5cce40e75930a244a1ae5c38275d74e508008ab9f29f",
+      "outputSha256": "e3b0b3102d7c0a69dd392c0aeda60be06c1e150f963b2ab6c837560f2b582a4b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1724-6f9c f1] The 2017 amending provision art. 297 replaces VCRO art. 4.2.2; its original §1 minimal discretion criterion and potential extension to exempt works are not the 2026 rule. The 2026 VCRO §1 limits notification replacement to permit-bound temporary acts with park exception, and §2 expressly attaches equivalence to the meldingsakte, not a notification submission. The 2017 text and successor current-version candidate are different temporal legal predicates; the common architect equivalence exception for exclusively unbuilt acts must be applied to the correct triggering event. Separate specific statutory notification regimes must not be inferred excluded from the general rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Separate the historical amending text and 2026 consolidated provisions; bind the 2026 amendment, commencement and acknowledgment event, resolve specific notification regimes and architect-law scope before current application.",
+          "resolutionNote": "Split into lk-d693286c (§ 1: Government power, temporary-character limit, park-area exception) and lk-3b5cec43 (§ 2: effect of the meldingsakte), both on VCRO version 1510517 from 1 March 2026; the 2017 art. 297 wording is kept only as historical context and its minimal-discretion and exempt-works sentences are not stated as current law. § 2 now ties the effect to the acknowledgement. The architect-law consequence and specific notification regimes are stated as not researched.",
+          "resolutionEvidence": [
+            "p-746cd607c17cbc81827eb641",
+            "p-11d49a63d4fdb15149236381",
+            "p-43343d23affdb9b797fbb430",
+            "p-466b5661d4f240a22e99577d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record compares the 2017 amending text with VCRO art. 4.2.2 as consolidated from 1 March 2026 but does not name the amending act behind the 2026 version (the 6 February 2026 decrees refer to art. 72 of the decree of 17 May 2024 entering into force on 1 March 2026).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the amending provision of the 1 March 2026 version if it is archived, or say it was not identified.",
+          "resolutionNote": "Both successors state that the amending provision behind the 1 March 2026 version was not identified in the archived texts.",
+          "resolutionEvidence": ["p-746cd607c17cbc81827eb641"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-a f2] The record joins the Government's delegated power and its limits (1) with the legal effects of a notification (2), which have different actors; acceptable for an amendment record of one replacing article, but the current effect rule would be clearer in its own VCRO-based record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally split the 2 effect (meldingsakte as permit for other policy fields and for Architect Act art. 4) into a current-law record.",
+          "resolutionNote": "The § 2 effect now has its own current-law record lk-3b5cec43.",
+          "resolutionEvidence": ["p-11d49a63d4fdb15149236381"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins (a) the Flemish Government's power to designate notifiable acts and its limits (VCRO art. 4.2.2, § 1) and (b) the legal effect of a notification or acknowledgement for other policy fields and the Architect Act (§ 2). These have different actors (the Government against the notifier) and different consequences. The record also mixes the 2017 amending text of art. 297, which is no longer the operative wording, with the consolidated version from 1 March 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e6"],
+          "proposedCorrection": "Split into a record on VCRO art. 4.2.2, § 1, and a record on § 2 (both on Codex version 1510517, from 1 March 2026), each stating the current wording, with the 2017 art. 297 wording kept only as historical context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into a § 1 and a § 2 record, both on Codex version 1510517, with the 2017 wording only as historical context.",
+          "resolutionEvidence": [
+            "p-746cd607c17cbc81827eb641",
+            "p-11d49a63d4fdb15149236381",
+            "p-43343d23affdb9b797fbb430",
+            "p-466b5661d4f240a22e99577d"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The record is anchored on an amending provision (kind 'amendment', art. 297) while the operative current rule is VCRO art. 4.2.2 in its version from 1 March 2026 (the only version archived); § 3 on regularising notifications is mentioned but not covered.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Anchor the successors on the consolidated VCRO article.",
+          "resolutionNote": "Successors are anchored on the consolidated VCRO art. 4.2.2; § 3 is stated as not covered.",
+          "resolutionEvidence": ["p-746cd607c17cbc81827eb641"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-746cd607c17cbc81827eb641",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11d49a63d4fdb15149236381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43343d23affdb9b797fbb430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-466b5661d4f240a22e99577d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into VCRO art. 4.2.2, § 1 and § 2 (version from 1 March 2026), 2017 text as history.",
+      "successorIds": [
+        "lk-d693286c-20be-4ac9-8075-12d1a990b289",
+        "lk-3b5cec43-c050-4ad6-8a2c-227ff9b0941c"
+      ]
+    },
+    {
+      "propositionId": "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+      "inputSha256": "03317430dd28b905301fb0ae95c591bc2dc703eeddc299655f932cccf3831ac8",
+      "outputSha256": "faa2e594a82ebc1fd9d5646747be6f7dfe8a362aeeacee322a93880d47d554b9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1724-6f9c f1] Article 99 §1 supports extension of the two-year start period upon timely secured request and external non-attributable cause, refusal only on specified grounds, decision by original expiry and deemed approval in absence of decision. Approved extension also extends precisely first-lid 3°, 4°, 5° and 6° by two years, not the interruption limit. The phased-project sentence expressly starts later-phase periods at each subsequent phase start; the first phase is not automatically dated by a later phase start. The title's shorthand 'five-year periods' should be tied to the exact subparagraphs and phases; no extension can be inferred from mere delay. Independent current force and any statutory suspension remain unverified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Bind extension consequences to exact points 3°–6°, distinguish interruption and first/subsequent phases, verify the art. 101 dependency and current application before calculating any deadlines.",
+          "resolutionNote": "Title and quantities now bind the extension consequence to the first subparagraph, points 3° to 6°, and note that point 2° (interruption) is not listed (e6). The per-phase rule now says the periods of the second and later phases run from that phase's start and that the text says nothing more on the first phase. A limitation says no extension follows from delay alone; art. 101 and current force stay unverified.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The per-phase counting rule (fifth subparagraph) is not a condition of the extension but a separate rule on all lapse periods; it is listed as a condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the per-phase counting rule to its own record or to the companion art. 99 1 first-subparagraph record, or mark it as a separate rule.",
+          "resolutionNote": "The per-phase counting rule moved from the conditions to a separate timing entry marked as a separate rule of the fifth subparagraph.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The phase rule (art. 99, § 1, fifth subparagraph) counts all the two-, three- and five-year lapse periods per phase. It is not a condition of the extension, and the companion record on the lapse grounds (lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c) does not state it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the phase rule to the lapse-grounds record or to its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The phase rule is now a separate timing entry, not a condition of the extension; the companion record lk-90cdd325 is outside this package and was not edited.",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f46bbba925346795895dd90",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Extension bound to points 3° to 6°; per-phase rule moved to timing with first and later phases distinguished."
+    },
+    {
+      "propositionId": "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e",
+      "inputSha256": "77268faab9614964cf601af93316769ab8f5ddd064ce1c0b552af65d9b4db5d0",
+      "outputSha256": "7ac71cc125bd883dc731433568bd6366912dd29c6f3f2ce41278f37ce2893132",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1724-6f9c f1] Article 14/1 lists six categories of digital filing and a language-law derogation permitting analog or digital filing. Its analog-dossier response clause also expressly covers the person who filed an administrative appeal and a request by competent authority for digitally drafted documents. The structured actor and action omit the appellant and the expressly mentioned ex officio initiatives. The Government can amend the list and provide detailed system-outage rules, including suspending or extending procedure periods during technical malfunction, but the provision is enabling rather than automatic. The dossier type and language-law eligibility must be kept distinct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Include precise actor and filing categories, the conditional digitally drafted document response including appellants, and link any actual implementing technical-outage rules without asserting automatic extension.",
+          "resolutionNote": "Actor and action now include ex officio initiatives and the appellant (beroepsindiener) of the fourth paragraph; the Government's power to change the list and to suspend or extend periods during outages is stated as enabling, not automatic (e5); the French-language eligibility stays a separate exception.",
+          "resolutionEvidence": ["e1", "e3", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The archive holds a future version of art. 14/1 (Codex 1513320, placeholder start 3000-01-01) under which all applications and notifications regulated by the decree are filed digitally; the record does not mention it. The current version stays in force until a commencement is set.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation naming the future placeholder version of art. 14/1 (all filings digital, commencement unknown).",
+          "resolutionNote": "Limitation names the future placeholder version 1513320 of art. 14/1 (all filings digital, date unset)."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Under art. 14/1, fifth paragraph, and by way of derogation from its second paragraph, art. 153/1 of the Flemish Environmental Permit Government Decree of 27 November 2015 (version from 3 November 2020) requires all notifications (meldingen) to be filed digitally. The record presents notifications as digital only for the listed categories, does not mention this binding extension already in force, and does not link the ACTIVE record lk-5af706ec-9856-4523-a1bf-4cf1ef270479. For construction companies, notifications are a main use of the rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add that art. 153/1 OVB extends digital filing to all notifications from 3 November 2020, with a relationship to lk-5af706ec-9856-4523-a1bf-4cf1ef270479. State as not settled whether the French-language paper option of the third paragraph still applies to notifications.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 153/1 of the Government decree of 27 November 2015 (version 1406315 from 3 November 2020): notifications are filed digitally, applying art. 14/1, fifth paragraph, and derogating from its second paragraph. Added as e4 with a condition, title text and a cross-reference to lk-5af706ec; whether the French-language paper option still applies to notifications is stated as not settled.",
+          "resolutionEvidence": ["e4", "p-b033d1d21b53676655cc739a"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The archive holds a future version of art. 14/1 (Codex 1513320, start 3000-01-01 placeholder) under which all applications and notifications are filed digitally; the record does not mention it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention the pending future version with its unset date.",
+          "resolutionNote": "Limitation names the future placeholder version with its unset date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f2bf2bea24efdafd7c281f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Appellant and ex officio initiatives added; art. 153/1 OVB (all notifications digital) bound; enabling powers stated; future version named."
+    },
+    {
+      "propositionId": "lk-d00297ce-8b00-49bd-b636-0989a40a2161",
+      "inputSha256": "57f508f8ff598c99064108ef4c46ccbaf8d95ed6f28ffbc8935f59d95a22f53b",
+      "outputSha256": "2a7914bf3ce09927e33b109f35dd2c50854d035be5aecb5b6ef3c8dbc1d97b90",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1724-6f9c f1] Articles 111 and 112 support authority check, 20-day class-3-only or 30-day other notification decision and notification period from the following day, deemed acknowledgment when no decision is taken and notified in time, and execution from day after service or day after period expiry. Article 110's exceptional six months starts on the day AFTER the effective date of the classification-list addition/change, a material trigger absent from the structured exception. Article 112 incorporates articles 99 and 101 by analogy; those cannot be reduced to the two-year start period alone. The authority's text uses 'meldingsplichtig zijn of niet verboden zijn'; operational interpretation must be tied to the full legal regime, not assumed from the proposition alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Specify art. 110's effective-date trigger and competent authority; preserve exact decision/service/deemed acknowledgment branches and resolve lapse/suspension and the current notification-scope cross-references.",
+          "resolutionNote": "The art. 110 exception now states the six months counted from the day after entry into force of the addition or change of the classification list and the authority of art. 107; the check of art. 111 quotes 'meldingsplichtig zijn of niet verboden zijn'; the duty to inform within the same period is added (e8); the art. 112 analogy is stated for the whole lapse regime of arts. 99 and 101, not only the two-year start period.",
+          "resolutionEvidence": ["e1", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f1] The future placeholder version of art. 111 (Codex 1513574, start 3000-01-01) was read: it sets a single thirty-day period and drops the twenty-day period for third-class operations; the future version of art. 110 lets operation continue until the notification is acknowledged instead of an unqualified derogation. The record says the future text was not compared; it could state this difference.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the future placeholder versions (commencement unknown) of arts. 110 and 111 would remove the twenty-day period and change the art. 110 derogation.",
+          "resolutionNote": "Limitation now states the main differences of the future placeholder versions of arts. 110 and 111."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f1] The future version of art. 111 (Codex 1513574, start 3000-01-01 placeholder) sets a single 30-day decision period and drops the 20-day period for third-class operations. The future art. 110 (1513573) allows continued operation only until the acknowledgement. The record says only that the future version was not compared.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the main differences of the future texts and their unset date.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation now states the single thirty-day period of the future art. 111 and the continued operation until acknowledgement of the future art. 110."
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 112, second paragraph (the lapse rules of arts. 99 and 101 apply by analogy to the acknowledgement) is a separately amendable rule beside the decision period and start-of-works rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Consider a separate record for the analogous application of the lapse rules.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split: art. 112, second paragraph, stays a timing entry of this record; a separate record can follow in a later package."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aaf7a43a8c67347255d1795a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6013a581d810fb30d3308212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61b929ef99b3b85b3066adb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77519a1a4f765ed7a903e10c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12e22d65830105fce1e76970",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 110 trigger and authority added; check keeps the text's \"or\"; art. 112 analogy no longer reduced; future texts compared."
+    },
+    {
+      "propositionId": "lk-f25f2a8b-9b57-4754-989c-35c95b09a9ad",
+      "inputSha256": "1a94265880c5aab353bdfb5df4bc17eb9de9926493aacc41e74d792d3c4a32e9",
+      "outputSha256": "fc9a4c32c0060ba1d8fe84586062ae6aeacc08bbf7ab4183c845153f5312e361",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1724-6f9c f1] Archived art. 55 version 1254580 supports suspension of execution until the day after service of the last administrative instance decision and three non-suspensive operation-permit exceptions. The statement is narrowly about execution of the contested decision, not a blanket ban on unrelated works. The trial-period exception references art. 69 and the continued-operation exception depends on filing at least twelve months before end of the earlier permit. Appeal scope, effective filing and service, other legal constraints and any future or amended text are not independently established. The placeholder year 3000 in metadata cannot be treated as an operative date.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep the narrow suspension rule and all three exceptions; bind art. 69 and the organized administrative appeal scope and effective notice, current authentic version and transition, before any project-start decision.",
+          "resolutionNote": "The narrow suspension rule and all three exceptions are kept; art. 69, § 1 (trial permit of six months to two years) is bound as e3; a limitation says the rule concerns only execution of the contested decision and that appeal scope, period, effective filing and service and other constraints were not established; placeholder dates are stated as non-operative and the future text is described.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The future placeholder version of art. 55 (Codex 1513497, start 3000-01-01) was read: it keeps only the suspension sentence ('Het administratieve beroep schorst ...') and no longer lists the three non-suspensive cases. The record says it was not compared; it could state this.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the future placeholder version (commencement unknown) of art. 55 omits the three derogations.",
+          "resolutionNote": "Limitation now states that the future placeholder version 1513497 keeps only the suspension sentence and drops the three non-suspensive cases."
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 55 states a suspensive effect of the appeal; recasting it as a prohibition addressed to the permit holder is a reasonable inference but not the text's own wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Phrase the action as 'the contested decision cannot be executed while suspended' and keep the holder framing as inference.",
+          "resolutionNote": "Action now states that the contested decision cannot be executed while suspended, with the holder framing marked as a consequence.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The future version of art. 55 (Codex 1513497, start 3000-01-01 placeholder) keeps the suspensive effect of the administrative appeal but drops all three non-suspension cases. The record says only that the future version was not compared.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the future text without the exceptions exists and that its date has not been set.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation states the future text without the exceptions and its unset date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e94f33cee78e11eff55837ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07e8b00b06f43ccf494c63df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9965ad24242daa1ac3ff8bf9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Narrow suspensive effect kept with the three exceptions; art. 69 bound; future text and placeholder dates stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8587 propositions (worktree at main 4fc102f3a62d with the corrections)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8587 records, 2526 edges, 0 errors, 0 dependency cycles, 19 warnings (unresolved references elsewhere)"
+    },
+    {
+      "command": "validate.proposition fr-308f577a-3951-4b64-9341-5b8da754919a and validate.history fr-e20904fe-2670-4025-a044-74a6d9c941aa",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 17 records at main 4fc102f3a62d; history requires an IMPROVEMENT chain from the starting digests; 7 new successor records"
+    }
+  ],
+  "effort": {
+    "toolCalls": 95
+  }
+}

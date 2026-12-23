@@ -7,6 +7,7 @@
  * reads on the paper. Pure functions, no I/O.
  */
 import { isLocalDate, type LocalDate } from './dates';
+import { addDays } from './timesheets';
 
 export const VEHICLE_PAPER_KINDS = ['inspection-certificate', 'exceptional-transport'] as const;
 export type VehiclePaperKind = (typeof VEHICLE_PAPER_KINDS)[number];
@@ -90,4 +91,35 @@ export function paperChangeAction(
   after: VehiclePaperFields,
 ): 'vehicle-paper.extended' | 'vehicle-paper.changed' {
   return after.validUntil > before.validUntil ? 'vehicle-paper.extended' : 'vehicle-paper.changed';
+}
+
+/**
+ * Papers whose last day is today or within `reminderDays`, soonest first, leaving out those a
+ * later paper of the same kind (and, for an authorisation, the same category) on the same
+ * vehicle already continues. `vehicleIds` keeps only those vehicles' papers (the active ones).
+ * The same rule as the Overview's reminder in the browser; the nightly e-mail reads it here
+ * (ADR 0049 amendment of 7 December 2026).
+ */
+export function papersDue(
+  papers: readonly VehiclePaper[],
+  today: LocalDate,
+  reminderDays: number,
+  vehicleIds: ReadonlySet<string>,
+): VehiclePaper[] {
+  const horizon = addDays(today, reminderDays);
+  return papers
+    .filter((paper) => vehicleIds.has(paper.vehicleId))
+    .filter((paper) => paper.validUntil >= today && paper.validUntil <= horizon)
+    .filter(
+      (paper) =>
+        !papers.some(
+          (other) =>
+            other.id !== paper.id &&
+            other.vehicleId === paper.vehicleId &&
+            other.kind === paper.kind &&
+            other.category === paper.category &&
+            other.validUntil > paper.validUntil,
+        ),
+    )
+    .sort((a, b) => a.validUntil.localeCompare(b.validUntil) || a.id.localeCompare(b.id));
 }

@@ -14,8 +14,11 @@ import {
   readVehiclePaper,
   type VehiclePaper,
 } from '../domain/vehicle-papers';
+import type { LocalDate } from '../domain/dates';
 import type { Vehicle } from '../domain/vehicles';
 import type { Actor, Clock } from './identity-ports';
+import type { MailFailure } from './mail-ports';
+import type { ReminderMailLog, ReminderMailState } from './reminder-mail';
 import { fail, ok, type Result } from './result';
 
 export interface VehiclePaperStore {
@@ -42,8 +45,40 @@ export interface VehiclePaperStore {
   ): Promise<boolean>;
 }
 
+/**
+ * One paper's e-mailed reminder for one last day (ADR 0049 amendment of 7 December 2026): no
+ * address, reference, category or text.
+ */
+export interface VehiclePaperReminderRecord {
+  readonly id: string;
+  readonly paperId: string;
+  readonly vehicleId: string;
+  readonly kind: VehiclePaper['kind'];
+  readonly validUntil: LocalDate;
+  /** The send's id, given to the provider as its idempotency key. */
+  readonly sendKey: string;
+  readonly state: ReminderMailState;
+  readonly failure: MailFailure | null;
+  readonly provider: string | null;
+  readonly providerMessageId: string | null;
+  readonly attempts: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** The log the nightly run writes, and administrators read, of papers' e-mailed reminders. */
+export interface VehiclePaperReminderStore extends ReminderMailLog<
+  VehiclePaper,
+  VehiclePaperReminderRecord
+> {
+  /** The reminders of papers that still exist, newest first. */
+  list(limit: number): Promise<VehiclePaperReminderRecord[]>;
+}
+
 export interface VehiclePaperDeps {
   readonly papers: VehiclePaperStore;
+  /** The e-mailed reminders' log (ADR 0049 amendment of 7 December 2026). */
+  readonly reminders?: VehiclePaperReminderStore;
   readonly vehicles: { getVehicle(id: string): Promise<Vehicle | null> };
   /** The company's reminder period for site permits (ADR 0036), which papers share. */
   readonly reminderDays: () => Promise<number | null>;
@@ -157,4 +192,17 @@ export async function removeVehiclePaper(
   if (!(await deps.papers.remove(allowed.value.userId, current, version, deps.clock.now())))
     return fail({ kind: 'conflict', reason: 'stale-version' });
   return ok({ removed: true });
+}
+
+/** The newest e-mailed reminders, for administrators, as for permits (ADR 0052). */
+export const PAPER_REMINDERS_LISTED = 100;
+
+/** The papers' e-mailed reminders; administrators only. */
+export async function listVehiclePaperReminders(
+  deps: VehiclePaperDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly reminders: VehiclePaperReminderRecord[] }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  return ok({ reminders: (await deps.reminders?.list(PAPER_REMINDERS_LISTED)) ?? [] });
 }

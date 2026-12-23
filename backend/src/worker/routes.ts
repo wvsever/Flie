@@ -206,6 +206,7 @@ export type RouteId =
   | 'visitFlag.resolve'
   | 'worksite.crewMessages.list'
   | 'worksite.crewMessages.create'
+  | 'worksite.crewMessages.crew'
   | 'worksite.diary.get'
   | 'worksite.diary.write'
   | 'me.crewMessages'
@@ -289,12 +290,18 @@ export type RouteId =
   | 'vehiclePapers.create'
   | 'vehiclePaper.update'
   | 'vehiclePaper.remove'
+  | 'vehiclePaperReminders.list'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
   | 'withholdingCheckRetention.preview'
   | 'withholdingCheckSettings.get'
   | 'withholdingCheckSettings.update'
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
+  | 'counterpartyPayments.list'
+  | 'counterpartyPayments.record'
+  | 'counterpartyPayments.deleteCompany'
+  | 'counterpartyPaymentRetention.preview'
   // Expense receipts by photo (BC14, ADR 0037).
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
@@ -498,6 +505,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/worksites/:id/crew-messages',
     methods: { GET: 'worksite.crewMessages.list', POST: 'worksite.crewMessages.create' },
   },
+  // The crew a message would reach, with employers, for the art. 31 note (ADR 0047 amendment).
+  { path: '/worksites/:id/crew-messages/crew', methods: { GET: 'worksite.crewMessages.crew' } },
   // The site diary (BC7 first slice, ADR 0051): one entry per site and day.
   {
     path: '/worksites/:id/diary',
@@ -601,6 +610,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/vehicle-papers/:id',
     methods: { PATCH: 'vehiclePaper.update', DELETE: 'vehiclePaper.remove' },
   },
+  // Their e-mailed reminders (ADR 0049 amendment of 7 December 2026); administrators only.
+  { path: '/vehicle-paper-reminders', methods: { GET: 'vehiclePaperReminders.list' } },
   { path: '/me/trips', methods: { POST: 'me.trips.create' } },
   { path: '/trips', methods: { GET: 'trips.list', POST: 'trips.create' } },
   { path: '/trips/:id', methods: { GET: 'trip.get' } },
@@ -756,6 +767,20 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/withholding-check-settings',
     methods: { GET: 'withholdingCheckSettings.get', PUT: 'withholdingCheckSettings.update' },
+  },
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment). Entries are never
+  // changed; a deletion covers every payment to one company, whose number stays out of the URL.
+  {
+    path: '/counterparty-payments',
+    methods: { GET: 'counterpartyPayments.list', POST: 'counterpartyPayments.record' },
+  },
+  {
+    path: '/counterparty-payment-deletions',
+    methods: { POST: 'counterpartyPayments.deleteCompany' },
+  },
+  {
+    path: '/counterparty-payment-retention',
+    methods: { GET: 'counterpartyPaymentRetention.preview' },
   },
   // Expense receipts by photo (BC14, ADR 0037).
   {

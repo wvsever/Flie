@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872",
   "kind": "obligation",
-  "title": "REACH Article 31(1)(a) — safety data sheet for hazardous substances and mixtures",
+  "title": "REACH Article 31(1)(a): the supplier provides a safety data sheet for a hazardous substance or mixture",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -35,6 +35,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het veiligheidsinformatieblad dient niet te worden verstrekt voor aan het grote publiek aangeboden of verkochte gevaarlijke stoffen of mengsels die vergezeld gaan van voldoende informatie om gebruikers in staat te stellen de nodige maatregelen op het gebied van de bescherming van de gezondheid, de veiligheid en het milieu te nemen, tenzij een downstreamgebruiker of distributeur daarom vraagt."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-a7ea385996f766e3e8ff88ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het bepaalde in titel IV is niet van toepassing op de volgende voor de eindgebruiker bestemde ►M3 mengsels ◄ in afgewerkte vorm:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-a7ea385996f766e3e8ff88ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "geneesmiddelen voor menselijk en diergeneeskundig gebruik die binnen het toepassingsgebied van Verordening (EG) nr. 726/2004 en Richtlijn 2001/82/EG vallen en die gedefinieerd zijn in Richtlijn 2001/83/EG;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-21c708815638de2519f21b00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "cosmetische producten, als gedefinieerd in Richtlijn 76/768/EEG;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-21c708815638de2519f21b00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "medische hulpmiddelen die binnendringend zijn of in direct contact komen met het lichaam, voor zover er communautaire voorschriften voor de indeling en kenmerking van gevaarlijke stoffen en ►M3 mengsels ◄ voorhanden zijn die eenzelfde niveau van informatie en bescherming verzekeren als Richtlijn 1999/45/EG;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-21c708815638de2519f21b00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in levensmiddelen of veevoeder overeenkomstig Verordening (EG) nr. 178/2002, mede bij gebruik:"
     }
   ],
   "actor": {
@@ -42,7 +92,7 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Provide the recipient with a safety data sheet prepared in accordance with Annex II.",
+    "text": "Must provide the recipient of the substance or mixture with a safety data sheet compiled in accordance with Annex II.",
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
@@ -53,6 +103,10 @@
   ],
   "exceptions": [
     {
+      "text": "Article 2(6): Title IV, which contains Articles 31 to 36, does not apply to the following mixtures in the finished state intended for the final user: medicinal products for human or veterinary use; cosmetic products; medical devices that are invasive or used in direct contact with the body, in so far as Community rules on classification and labelling ensure the same level of information and protection; and food or feedingstuffs, each within the legislation named there.",
+      "evidenceIds": ["e4", "e5", "e6", "e7", "e8"]
+    },
+    {
       "text": "Article 31(4): no SDS need be supplied for hazardous substances or mixtures offered or sold to the general public when sufficient accompanying information enables necessary protection of health, safety and the environment, unless a downstream user or distributor requests the SDS.",
       "evidenceIds": ["e3"]
     }
@@ -60,7 +114,7 @@
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Do not infer that a construction company must receive an SDS automatically when a qualifying public-sale exception applies; a request by a downstream user or distributor defeats that exception. Check CLP classification and other Article 31 triggers separately.",
+    "Do not infer that a construction company must receive an SDS automatically when the public-sale exception applies; a request by a downstream user or distributor defeats that exception. CLP classification must be checked. Article 31(1)(b) and (c) and the request-based Article 31(3) are separate triggers with their own records and are not limited by this record. The Article 2(6) list covers finished mixtures for the final user only, not substances on their own.",
     "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
   "review": null

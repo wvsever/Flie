@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7016b71a-2f4a-42a2-af92-000000000065",
   "kind": "exception",
-  "title": "VLAREM archived Integral spray booth drying equipment",
+  "title": "VLAREM II art. 5.4.1.1: chapter 5.4 (coatings, dyes and pigments; rubrics 4 and 21) does not apply to drying equipment that is an integral part of the spray booth, serves only to activate drying and keeps the object at or below 100 °C",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,23 +15,65 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in de rubrieken 4 en 21 van de indelingslijst, zoals nader gepreciseerd in de hierna volgende afdelingen. De bepalingen van dit hoofdstuk zijn niet van toepassing op de drooginstallaties die een integrerend deel uitmaken van de spuitcabine met als enig doel het drogingsproces te activeren en waarvan de objecttemperatuur de 100°C niet overschrijdt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+      "passageId": "p-77c33c10ba9f06c961dc6a53",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "5.4.1.1. (... - ...)"
     }
   ],
   "actor": {
-    "text": "Operator of a spray booth under the specified rubrics",
+    "text": "Operator of an installation of rubric 4 or 21 with a spray booth. The article names no addressee; the operator is inferred.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Apply the stated exception for integral equipment used solely to activate drying where object temperature does not exceed the specified limit.",
+    "text": "The provisions of chapter 5.4 of VLAREM II do not apply to the drying equipment that meets all three conditions. The exception covers only that drying equipment.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [],
-  "timing": [],
-  "quantities": [],
-  "limitations": [
-    "Archived VLAREM II plain-text provision only; source includes historical versions with missing effective dates. Verify current consolidated provision, applicable classification, exemptions, permit conditions and authentic publication before use.",
-    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
+  "conditions": [
+    {
+      "text": "The drying equipment is an integral part of the spray booth.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Its only purpose is to activate the drying process.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The object temperature does not exceed 100 °C.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The three conditions are cumulative. Without the exception, chapter 5.4 applies to installations of rubrics 4 and 21 of the classification list, as specified in its sections.",
+      "evidenceIds": ["e1"]
+    }
   ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The archived Codex lists art. 5.4.1.1 as one version without a recorded start or end date ('(... - ...)'), still listed in the copy with the versions in force on 13 December 2026. The start date is unknown.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Object temperature: at most 100 °C (inclusive maximum).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Source: archived Codex Vlaanderen consolidation of VLAREM II (Flemish government decree of 1 June 1995). The text of art. 5.4.1.1 is identical in the archived copy with the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13). The Belgian Official Gazette text was not archived and not compared, so wording and dates rest on the publisher.",
+    "The spray booth itself is not named in the exception, so it stays under chapter 5.4 if it is part of an installation of rubric 4 or 21. Other parts of VLAREM II are not switched off for the drying equipment.",
+    "'Object temperature' is not defined in the article; it is read as the temperature of the object being dried.",
+    "LR5 improvement 2026-12-23 (after the independent review claude-20261223-rv18a): chapter, excluded equipment, three cumulative conditions and the 100 °C limit stated; title and version note corrected.",
+    "The register link (water management and groundwater extraction) is inherited from the original research and does not describe this subject; no better register entry was chosen.",
+    "Research proposition only; empty arrays do not establish the absence of conditions. Whether an installation is classified, its permit conditions and later changes must be checked before use. Not legal advice and no executable rule."
+  ],
+  "authorityType": "LEGISLATION",
   "review": null
 }

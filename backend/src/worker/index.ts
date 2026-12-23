@@ -154,7 +154,9 @@ import { D1InvoiceStore } from './adapters/d1-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
+import { REMINDERS_PER_NIGHT } from '../application/reminder-mail';
 import { sendPermitReminders } from '../application/site-permit-reminders';
+import { sendVehiclePaperReminders } from '../application/vehicle-paper-reminders';
 import * as lendingNotes from '../application/lending-notes';
 import * as welcome from '../application/welcome';
 import { D1WelcomeStore } from './adapters/d1-welcome-store';
@@ -164,11 +166,16 @@ import * as taxCodes from '../application/tax-codes';
 import { D1TaxCodeStore } from './adapters/d1-tax-code-store';
 import { D1LendingNoteStore } from './adapters/d1-lending-note-store';
 import * as vehiclePapers from '../application/vehicle-papers';
-import { D1VehiclePaperStore } from './adapters/d1-vehicle-paper-store';
+import {
+  D1VehiclePaperReminderStore,
+  D1VehiclePaperStore,
+} from './adapters/d1-vehicle-paper-store';
 import * as siteCoordination from '../application/site-coordination';
 import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
+import * as counterpartyPayments from '../application/counterparty-payments';
+import { D1CounterpartyPaymentStore } from './adapters/d1-counterparty-payment-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
 import * as workRulesHours from '../application/work-rules-hours';
@@ -912,6 +919,10 @@ const SITE_HANDLERS = {
         result.ok && result.value.replayed ? 200 : 201,
       );
     }),
+  'worksite.crewMessages.crew': siteRead(
+    (c) => crewMessages.readCrewEmployers(c.sites, c.actor, id(c), c.url.searchParams.get('date')),
+    (value) => value,
+  ),
   'me.crewMessages': siteRead(
     (c) => crewMessages.myMessages(c.sites, c.actor),
     (messages) => ({ messages }),
@@ -1526,6 +1537,7 @@ const SITE_PERMIT_HANDLERS = {
           ...c.sites,
           permits: new D1SitePermitStore(c.env.DB),
           welcome: new D1WelcomeStore(c.env.DB),
+          coordination: new D1SiteCoordinationStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -1632,6 +1644,7 @@ function vehiclePaperDeps(c: Context): vehiclePapers.VehiclePaperDeps {
   const permits = new D1SitePermitStore(c.env.DB);
   return {
     papers: new D1VehiclePaperStore(c.env.DB),
+    reminders: new D1VehiclePaperReminderStore(c.env.DB),
     vehicles: new D1VehicleStore(c.env.DB),
     reminderDays: async () => (await permits.settings())?.reminderDays ?? null,
     clock: c.sites.clock,
@@ -1653,6 +1666,10 @@ const VEHICLE_PAPER_HANDLERS = {
   ),
   'vehiclePaper.remove': siteMutation((c, b) =>
     vehiclePapers.removeVehiclePaper(vehiclePaperDeps(c), c.actor, id(c), b),
+  ),
+  'vehiclePaperReminders.list': siteRead(
+    (c) => vehiclePapers.listVehiclePaperReminders(vehiclePaperDeps(c), c.actor),
+    (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -1711,6 +1728,44 @@ const WITHHOLDING_CHECK_HANDLERS = {
   ),
   'withholdingCheckSettings.update': siteMutation((c, b) =>
     withholdingChecks.updateWithholdingCheckSettings(withholdingCheckDeps(c), c.actor, b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Payments to counterparties recorded by hand (BC3, ADR 0053 amendment). */
+function counterpartyPaymentDeps(c: Context): counterpartyPayments.CounterpartyPaymentDeps {
+  return {
+    payments: new D1CounterpartyPaymentStore(c.env.DB),
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+    years: new D1RetentionStore(c.env.DB),
+  };
+}
+
+const COUNTERPARTY_PAYMENT_HANDLERS = {
+  'counterpartyPayments.list': siteRead(
+    (c) =>
+      counterpartyPayments.listCounterpartyPayments(
+        counterpartyPaymentDeps(c),
+        c.actor,
+        c.url.searchParams.get('companyNumber'),
+      ),
+    (value) => value,
+  ),
+  'counterpartyPayments.record': (c) =>
+    withJson(c, async (body) => {
+      const result = await counterpartyPayments.recordCounterpartyPayment(
+        counterpartyPaymentDeps(c),
+        c.actor,
+        body,
+      );
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'counterpartyPayments.deleteCompany': siteMutation((c, b) =>
+    counterpartyPayments.deleteCompanyPayments(counterpartyPaymentDeps(c), c.actor, b),
+  ),
+  'counterpartyPaymentRetention.preview': siteRead(
+    (c) => counterpartyPayments.previewPaymentRetention(counterpartyPaymentDeps(c), c.actor),
+    (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -2852,6 +2907,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...QUOTATION_HANDLERS,
   ...SITE_COORDINATION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
+  ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
   ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
@@ -3163,6 +3219,24 @@ export default {
       company: () => deps.store.getCompany(),
     });
     console.log(JSON.stringify({ level: 'info', message: 'permit reminders', ...permitReminders }));
+    // Vehicle paper reminders by e-mail (BC45, ADR 0049 amendment of 7 December 2026), through
+    // the same mailer, with what the permits left of the nightly number. Counts only.
+    const permitMails =
+      permitReminders.run === 'done' ? permitReminders.sent + permitReminders.failed : 0;
+    const paperReminders = await sendVehiclePaperReminders({
+      papers: new D1VehiclePaperStore(env.DB),
+      reminders: new D1VehiclePaperReminderStore(env.DB),
+      vehicles: new D1VehicleStore(env.DB),
+      settings: () => new D1SitePermitStore(env.DB).settings(),
+      clock: deps.clock,
+      random: webRandom,
+      mail: nightlySites.mail,
+      company: () => deps.store.getCompany(),
+      limit: Math.max(0, REMINDERS_PER_NIGHT - permitMails),
+    });
+    console.log(
+      JSON.stringify({ level: 'info', message: 'vehicle paper reminders', ...paperReminders }),
+    );
     const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
     console.log(
       JSON.stringify({

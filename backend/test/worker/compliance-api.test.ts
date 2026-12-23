@@ -152,6 +152,40 @@ describe('compliance overview', () => {
     expect(await json(invalid)).toMatchObject({ field: 'date' });
   });
 
+  it('evaluates no Belgian rule for a site abroad, for the company or its people (BC28, ADR 0048 amendment)', async () => {
+    const site = await json<{ version: number }>(
+      await call(`/api/v1/worksites/${HARBOUR}`, { cookie: admin }),
+    );
+    const moved = await call(`/api/v1/worksites/${HARBOUR}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { version: site.version, country: 'NL' },
+    });
+    expect(moved.status, await moved.clone().text()).toBe(200);
+    type Abroad = Site & { country: string; people: { evaluations: unknown[] }[] };
+    const body = await json<Overview>(await overview(admin, '?date=2026-12-01'));
+    const harbour = body.sites.find((s) => s.worksiteId === HARBOUR) as Abroad | undefined;
+    expect(harbour).toMatchObject({ country: 'NL', evaluations: [] });
+    for (const person of harbour?.people ?? []) expect(person.evaluations).toEqual([]);
+    // The Belgian sites are evaluated as before.
+    expect(body.sites.find((s) => s.worksiteId === YARD)).toMatchObject({ country: 'BE' });
+    expect(find(body, YARD, 'attendance-ciaw')).toBeDefined();
+    // Nothing to keep for a site abroad.
+    const kept = await call('/api/v1/compliance/evidence', {
+      method: 'POST',
+      cookie: admin,
+      env: START,
+      body: {
+        id: crypto.randomUUID(),
+        worksiteId: HARBOUR,
+        date: '2026-11-29',
+        obligation: 'attendance-ciaw',
+      },
+    });
+    expect(kept.status).toBe(422);
+    expect(await json(kept)).toMatchObject({ field: 'worksiteId', reason: 'outside-belgium' });
+  });
+
   it('reads nothing from the request but the day', async () => {
     const response = await call('/api/v1/compliance?date=2026-12-01&activity=construction', {
       cookie: admin,

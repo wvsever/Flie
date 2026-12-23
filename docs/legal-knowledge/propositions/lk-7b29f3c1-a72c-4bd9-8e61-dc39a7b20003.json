@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7b29f3c1-a72c-4bd9-8e61-dc39a7b20003",
   "kind": "exception",
-  "title": "CRA open-source software steward fine exception",
+  "title": "CRA: the administrative fines of Article 64 do not apply to infringements by open-source software stewards",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-08eb28ef-900f-4ffa-bde0-51784be06bad"],
   "evidence": [
@@ -15,32 +15,99 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "inbreuken op deze verordening door opensourcesoftwarestewards."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-b6516009617b218514f78b9a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "“opensourcesoftwaresteward”: een rechtspersoon die geen fabrikant is en die als oogmerk of doelstelling heeft om systematisch en duurzaam ondersteuning te verlenen voor de ontwikkeling van specifieke producten met digitale elementen die als vrije en opensourcesoftware kunnen worden aangemerkt en voor handelsactiviteiten bestemd zijn, en die de levensvatbaarheid van die producten waarborgt;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-25173600543e4876112cfcfc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van de leden 2 tot en met 9 zijn de in die leden bedoelde administratieve geldboeten niet van toepassing op:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-a64c4fd7451e46c5aa055a30",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Opensourcesoftwarestewards voeren een cyberbeveiligingsbeleid in en documenteren dat op een verifieerbare manier"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-a64c4fd7451e46c5aa055a30",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verplichtingen van artikel 14, lid 1, zijn van toepassing op opensourcesoftwarestewards voor zover zij betrokken zijn bij de ontwikkeling van de producten met digitale elementen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening is van toepassing met ingang van 11 december 2027."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 14 is evenwel van toepassing met ingang van 11 september 2026, en hoofdstuk IV (de artikelen 35 tot en met 51) is van toepassing met ingang van 11 juni 2026."
     }
   ],
   "actor": {
-    "text": "Open-source software steward",
-    "evidenceIds": ["e1"]
+    "text": "Open-source software steward: a legal person, other than a manufacturer, whose purpose or objective is to provide systematic and sustained support for the development of specific products with digital elements that qualify as free and open-source software and are intended for commercial activities, and that ensures the viability of those products.",
+    "evidenceIds": ["e2"]
   },
   "action": {
-    "text": "Article 64(2)–(9) administrative fines do not apply to infringements by open-source software stewards; this is not a general exemption from substantive obligations.",
-    "evidenceIds": ["e1"]
+    "text": "The administrative fines of Article 64(2) to (9) do not apply to its infringements of the Regulation.",
+    "evidenceIds": ["e3", "e1"]
   },
-  "conditions": [],
-  "exceptions": [],
-  "timing": [],
+  "conditions": [
+    {
+      "text": "Every element of the definition is met. A natural person or a manufacturer is not a steward, and publishing under an open-source licence does not by itself make someone a steward.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Only the administrative fines fall away. Stewards keep their own duties, such as a documented cybersecurity policy and, to the extent that they are involved in developing the products, the reporting duty of Article 14(1).",
+      "evidenceIds": ["e3", "e4", "e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Applies from 11 December 2027, the general application date. Only Article 14 (11 September 2026) and Chapter IV (11 June 2026) apply earlier.",
+      "evidenceIds": ["e6", "e7"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Verify product scope, operator role, Article 71 application dates, Article 64 exceptions and national enforcement; not a prediction of fines.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Read in the archived Dutch consolidated text dated 20 November 2024, which is for information only and lists two corrigenda (OJ L 90555, 2.7.2025; OJ L 90828, 17.10.2025). The authentic Official Journal text, delegated and implementing acts and any later amendment are not in the archive, so the dates are those of the archived text.",
+    "Other corrective or restrictive measures and national law are not assessed. Whether the reporting duty of stewards under Article 24(3) starts with Article 14 on 11 September 2026 or with Article 24 on 11 December 2027 is not settled here. Whether any person is the steward of Flie is not decided.",
+    "Research proposition, not validated and not an executable rule. Empty claim lists do not establish that no other condition or exception exists."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-08eb28ef-900f-4ffa-bde0-51784be06bad",
-    "propositionSha256": "f196e0886cccf31997130caf2b55d9161395cba10737916b1c9c75c1f335969b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 64(10) of the Cyber Resilience Act was read with art. 24 and point (b) is stated correctly as an exception to fines only, not to the steward's duties. It bears on the register's assessment of the project's open-source role."
-  }
+  "review": null
 }

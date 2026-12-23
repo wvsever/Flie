@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7c49be52-b2ac-41c1-a4ea-802e398bcdc5",
   "kind": "exception",
-  "title": "Permit-free acts decree arts. 13.1 and 13.2 (Justel text updated to 26 November 2026): no urban-development permit is needed for demolishing installations or constructions that are themselves exempt under the decree, nor for the complete demolition of free-standing structures or constructions, unless they are small elements of value for the living environment or local identity (fountains, wayside chapels, enclosure walls, bake houses, ice cellars and the like), buildings or constructions in the inventory of architectural heritage or in areas of cultural, historical or aesthetic value on the regional plans, non-residential buildings over 1,000 m³ or mainly residential buildings over 5,000 m³ (single-family houses excepted), or demolition for infrastructure works of more than 250 m³; the complete or partial demolition of pavements not in the heritage inventory is also permit-free",
+  "title": "Permit-free acts decree arts. 13.1 and 13.2 (Justel text updated to 26 November 2026): no urban-development permit is needed for demolishing installations or constructions that are themselves exempt under the decree, nor for the complete demolition of free-standing structures or constructions, unless they are small elements of value for the living environment or local identity (fountains, wayside chapels, enclosure walls, bake houses, ice cellars and the like), buildings or constructions in the inventory of architectural heritage or in areas designated on the regional plans or in comparable urban-development prescriptions as of cultural, historical or aesthetic value, non-residential buildings with a total building volume greater than 1,000 m³ or mainly residential buildings greater than 5,000 m³ (single-family houses excepted from this volume limit only), or demolition in the context of infrastructure works with a volume greater than 250 m³; under a separate sentence of art. 13.2 with its own condition, the complete or partial demolition of pavements not in the heritage inventory is also permit-free",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -78,6 +78,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(4)<BVR 2022-11-25/07, art. 22, 018; Inwerkingtreding : 01-01-2023>\n(5)<BVR 2024-06-07/26, art. 21, 021; Inwerkingtreding : 24-08-2024>"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[4 Een omgevingsvergunning voor stedenbouwkundige handelingen is niet nodig voor de volledige of gedeeltelijke afbraak van verhardingen op voorwaarde dat de verhardingen niet zijn opgenomen in de inventaris van het bouwkundig erfgoed, vastgesteld met toepassing van artikel 4.1.1 van het decreet van 12 juli 2013 betreffende het onroerend erfgoed.]4"
     }
   ],
   "actor": {
@@ -90,8 +100,8 @@
   },
   "conditions": [
     {
-      "text": "Complete demolition of a free-standing structure or construction (partial demolition of buildings is not covered by this item).",
-      "evidenceIds": ["e2"]
+      "text": "Complete demolition of a free-standing structure or construction (partial demolition of buildings is not covered by this item); the four requirements of art. 13.2, first paragraph (the exceptions below on small elements, heritage, volumes and infrastructure works), apply to this exemption only. Art. 13.1 (demolition or removal of installations or constructions that fall under the provisions of the decree) sets no condition of its own, and the pavement sentence of art. 13.2 sets only its own heritage-inventory condition.",
+      "evidenceIds": ["e1", "e2", "e8"]
     }
   ],
   "exceptions": [
@@ -104,12 +114,12 @@
       "evidenceIds": ["e4"]
     },
     {
-      "text": "Not for non-residential buildings over 1,000 m³ or mainly residential buildings over 5,000 m³ (single-family houses excepted), nor for demolition in infrastructure works over 250 m³.",
+      "text": "Not for demolition of non-residential buildings with a total building volume greater than 1,000 m³ or of mainly residential buildings greater than 5,000 m³ (the 5,000 m³ limit does not apply to single-family houses; the other requirements still do), nor for demolition in the context of infrastructure works with a volume greater than 250 m³.",
       "evidenceIds": ["e5"]
     },
     {
-      "text": "Pavements in the heritage inventory are not covered by the pavement-demolition exemption.",
-      "evidenceIds": ["e6"]
+      "text": "Pavements in the inventory of architectural heritage established under art. 4.1.1 of the Immovable Heritage Decree are not covered by the pavement-demolition exemption.",
+      "evidenceIds": ["e6", "e8"]
     }
   ],
   "timing": [
@@ -120,7 +130,7 @@
   ],
   "quantities": [
     {
-      "text": "1,000 m³ for non-residential buildings; 5,000 m³ for mainly residential buildings other than single-family houses; 250 m³ for demolition in infrastructure works.",
+      "text": "Greater than 1,000 m³ for non-residential buildings; greater than 5,000 m³ for mainly residential buildings other than single-family houses; greater than 250 m³ for demolition in infrastructure works (the text excludes only volumes greater than these values).",
       "evidenceIds": ["e5"]
     }
   ],
@@ -129,7 +139,8 @@
     "Art. 13.1 (p-efc534bfca2b33939fbe954b) is outside this batch's assigned passages and is cited as context. A demolition can still require other steps not researched here: asbestos inventory and removal rules, a demolition-waste management plan or tracking (Materials Decree, VLAREMA), a notification of works to the social-security services, archaeology and road-occupation permits. Whether a building is 'free-standing' (vrijstaand) was not researched.",
     "The general limits of arts. 1.2 to 1.6 apply to every exemption in this decree (other legislation such as heritage and archaeology, conflicting permit conditions, plans and recent subdivision permits, acts needing an EIA, appropriate assessment or mobility study, watercourse strips); see the companion proposition on those articles.",
     "For Flie: whether a job is permit-free depends on facts Flie cannot verify (zoning, whether the building is mainly permitted or deemed permitted, heritage status, distances, plans). Flie may at most record the company's own assessment for a site as unvalidated office data; it must not decide that no permit is needed.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-23: after a GPT-6.2 review (gpt62-lr7c-20261220-1723), verified against arts. 13.1 to 13.3: the title and the exceptions now name comparable urban-development prescriptions beside the regional plans, state the volume limits as 'greater than' with the single-family exception limited to the residential volume limit, and say which requirements belong to which of the three exemptions (art. 13.1, art. 13.2 first paragraph, pavement sentence). Art. 13.3 (pylons and masts) is a separate exemption not stated here. These exemptions from the urban-development permit are not a permission under heritage, waste or asbestos rules. The split into three records that the review proposed is prepared but not made in this improvement (see the improvement result)."
   ],
   "secondOpinions": [
     {
@@ -145,14 +156,5 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "da1b1bd76095436418ab52c9da7107760fabf3c26b5b400219917ec2297f2db9",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 13.1 to 13.3 were read in full with their amendment notes, and the exemption for complete demolition, its four exclusions with their volume limits and the pavement rule each have a quote that says it; one quote was completed on 10 December 2026. It applies directly to a demolition contractor."
-  }
+  "review": null
 }

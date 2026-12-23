@@ -163,6 +163,13 @@ import { WithholdingProposal } from './withholding-proposal';
               >{{ i18n.t('paymentAdvice.record', { name: chosenLabel() }) }}</a
             >
           </p>
+          <p class="small">
+            <a
+              routerLink="/withholding-checks/payments"
+              [queryParams]="{ number: chosen()?.companyNumber }"
+              >{{ i18n.t('payments.recordFor', { name: chosenLabel() }) }}</a
+            >
+          </p>
           <p class="small muted">
             {{ i18n.t('paymentAdvice.staleSetting', { days: listing()?.staleAfterDays ?? 1 }) }}
           </p>
@@ -214,7 +221,7 @@ export class PaymentAdvicePage implements OnInit {
       .sort((a, b) => a.label.localeCompare(b.label));
   });
   protected readonly dayValid = computed(() => isDay(this.paymentDay()));
-  private readonly chosen = computed(
+  protected readonly chosen = computed(
     () => this.options().find((option) => option.companyNumber === this.companyNumber()) ?? null,
   );
   protected readonly advice = computed(() => {

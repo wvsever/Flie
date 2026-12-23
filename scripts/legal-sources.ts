@@ -152,6 +152,11 @@ interface LegalSource {
    * cleared, made with `scripts/legal-docx-clean.py`.
    */
   readonly excerptOf?: { readonly originalSha256: string; readonly pages: string };
+  /**
+   * The id of an archived copy of the same page whose characters were lost when it was saved.
+   * That copy stays, because records quote it by its hash; new evidence quotes this one.
+   */
+  readonly recopyOf?: string;
 }
 
 const SOURCES: readonly LegalSource[] = [
@@ -16583,6 +16588,14 @@ function verify(): number {
     if (seen.has(source.id)) problems.push(`${source.id}: listed twice`);
     seen.add(source.id);
     for (const problem of fieldProblems(source, day)) problems.push(`${source.id}: ${problem}`);
+  }
+  for (const source of SOURCES) {
+    if (source.recopyOf === undefined) continue;
+    const original = SOURCES.find((s) => s.id === source.recopyOf);
+    if (original === undefined || original.url !== source.url || original.recopyOf !== undefined)
+      problems.push(`${source.id}: recopyOf must name an original copy of the same address`);
+    if (SOURCES.filter((s) => s.recopyOf === source.recopyOf).length > 1)
+      problems.push(`${source.id}: ${source.recopyOf} has more than one new copy`);
   }
   const rows = docRows(problems);
   for (const source of SOURCES) {

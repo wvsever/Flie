@@ -363,6 +363,8 @@ describe('what an agent reads', () => {
   });
 
   it('shows only subcontractors and their papers for company papers', async () => {
+    // Kinds added after ADR 0071 was accepted stay with people (BC36).
+    await add({ employerId: EMPLOYER.roofing, kind: 'recognition', reference: 'RECOGNITION-1' });
     const { key } = await made();
     const seen = await papers(key);
     expect(seen.companies.map((c) => c.id)).toContain(EMPLOYER.roofing);

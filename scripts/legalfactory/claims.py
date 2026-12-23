@@ -456,6 +456,8 @@ class Ledger:
                 claim["exclusiveLR7C"] = True
             if "preparedPool" in package:
                 claim["preparedPool"] = package["preparedPool"]
+                if "poolRefillSuggested" in package:
+                    claim["poolRefillSuggested"] = package["poolRefillSuggested"]
             if exclusive_reconciliation:
                 claim["reconciliationTargetDigests"] = package["reconciliationTargetDigests"]
             if exclusive_recheck:

@@ -25,6 +25,17 @@ python3 scripts/legal-index.py --check
 
 Submit the reviewed manifest and archive/index changes through normal PR validation. After merge and indexing, use existing Factory remediation.discover for targeted source reassessment. No import operation verifies legal force, clears legal findings, invokes Factory operations automatically or replaces existing sources. Raw PDF and HTML remain subject to the existing repository security checks.
 
+## New copies of damaged pages
+
+An archived page that holds U+FFFD lost characters when it was saved. Records quote it by its hash, so it is never overwritten. A fresh copy is archived beside it under its own ID, for example `<old id>-recopy-2026-12`.
+
+1. The dated acquisition manifest and the review source both carry `recopyOf` with the old copy's `sourceId` and `sha256`. The address must be the same, and only one new copy per old copy is accepted.
+2. The acquisition job repeats the wrong decoding on the fresh bytes and compares the result with the old copy. `recopyComparison` in the acquisition report and in the Factory receipt is `IDENTICAL_EXCEPT_LOST_CHARACTERS`, `SAME_EXTRACTED_TEXT`, `TEXT_CHANGED` (with the changed, added and removed article labels), `NEW_COPY_UNREADABLE` or `ORIGINAL_UNAVAILABLE`.
+3. The independent review records that status as `recopyStatus`. The preparation job repeats the comparison and refuses a different result, an unreadable copy or an unbound original.
+4. The registry entry gets `recopyOf`, and both source pages link to each other. Packages of a new copy are left out of new research assignments, because the old copy's packages already cover them. After `TEXT_CHANGED`, assign the changed articles deliberately.
+
+The comparison is mechanical. It is not an archive approval, and it moves no evidence: a record that quotes the new copy is a new revision and needs its own independent review.
+
 ## Hosted preparation of reviewed imports
 
 The [Reviewed legal source import preparation workflow](../.github/workflows/legal-source-reviewed-import.yml) runs after reviewed manifest merges on main, daily, or by manual dispatch with an optional exact source ID. Pull requests run synthetic regressions only. The preparation job has read-only GitHub permissions and uses a disposable checkout of main. It does not create review decisions, fetch publisher URLs, write remote branches, open pull requests or merge changes.

@@ -651,8 +651,19 @@ test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom
     /De laatste controle meldde een inhoudingsplicht\. Na een recente controle/,
   ]);
 
+  // Payments recorded by hand (ADR 0053 amendment), each with the check behind it.
+  await page.getByRole('link', { name: /^Betalingen aan Gevelwerken Voorbeeld/ }).click();
+  const facades = page.getByRole('region', { name: /^Betalingen aan Gevelwerken Voorbeeld/ });
+  await expect(facades.locator('[data-finding="obligation"]')).toContainText('Kijk dit na');
+  await page.getByLabel('Bedrijf dat je betaalde').selectOption('0876543270');
+  const roof = page.getByRole('region', { name: /^Betalingen aan Dakwerken Voorbeeld/ });
+  await expect(roof.locator('[data-payment]')).toHaveCount(2);
+  await expect(roof.locator('[data-earlier]')).toHaveCount(1);
+
   const tom = await browser.newPage();
   await signInAs(tom, 'Tom Wouters');
+  await tom.goto('/withholding-checks/payments');
+  await expect(tom.getByRole('heading', { name: 'Betalingen aan bedrijven' })).toHaveCount(0);
   await tom.goto('/withholding-checks/before-payment');
   await expect(tom.getByRole('heading', { name: 'Vóór een betaling' })).toHaveCount(0);
   await tom.goto('/withholding-checks');

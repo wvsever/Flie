@@ -532,6 +532,26 @@ def main(argv=None):
     s.add_argument("--full", action="store_true", help="print full rows")
     s.add_argument("--skip-evidence-validation", action="store_true",
                    help="faster, but then no record is factory-ready, so nothing is ACTIONABLE or HISTORICAL")
+
+    def cmd_scenario_audit(args):
+        from legalfactory import retrieval, scenario_audit
+        meta, rows = retrieval.build(ROOT, args.as_of)
+        if args.sample:
+            print(retrieval.dumps(scenario_audit.sample(rows, args.priority, args.seed, args.sample)).decode(), end="")
+            return 0
+        folder = ROOT / "docs/legal-knowledge/review/lr7-g"
+        audit = json.loads((folder / (args.audit or "audit-2026-12-23.json")).read_bytes())
+        scenarios = json.loads((folder / "scenarios.json").read_bytes())
+        found = scenario_audit.report(meta, rows, audit, scenarios)
+        print(retrieval.dumps(found).decode(), end="")
+        return 0 if found["safe"] else 1
+
+    s = add("scenario-audit", cmd_scenario_audit, help="LR7-G audit sample, defect rates and retrieval scenarios")
+    s.add_argument("--as-of", required=True, help="explicit ISO date of the corpus projection")
+    s.add_argument("--sample", type=int, help="draw a new sample of this size instead of reporting")
+    s.add_argument("--priority", default="P0", choices=("P0", "P1", "P2", "P3", "UNKNOWN"))
+    s.add_argument("--seed", default="lr7-g", help="text that fixes the sample")
+    s.add_argument("--audit", help="audit file name in docs/legal-knowledge/review/lr7-g/")
     s = add("queue", cmd_queue, help="build deterministic review packages")
     s.add_argument("--scope", default="all")
     s.add_argument("--size", type=int, default=20)

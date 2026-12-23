@@ -226,6 +226,36 @@ describe('Dossier', () => {
     http.verify();
   });
 
+  it('adds a ten-year insurance for a company, with its insurer and policy (BC36)', async () => {
+    const { fixture, http, root } = await render({ documents: [], onwardSubcontracting: [] });
+    const form = root.querySelector<HTMLFormElement>('form[aria-label="Add a document"]');
+    if (form === null) throw new Error('no form');
+    const kind = form.querySelector<HTMLSelectElement>('select[name=kind]');
+    if (kind === null) throw new Error('no kind');
+    expect(form.querySelector('input[name=label]')).toBeNull();
+    kind.value = 'ten-year-insurance';
+    kind.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    expect(form.textContent).toContain('Act of 31 May 2017, art. 12');
+    expect(form.textContent).toContain('Insurer and its company number (optional)');
+    expect(form.textContent).toContain('Policy number (optional)');
+    const label = form.querySelector<HTMLInputElement>('input[name=label]');
+    if (label === null) throw new Error('no label');
+    label.value = 'Synthetic Insurer';
+    label.dispatchEvent(new Event('input'));
+    form.querySelector<HTMLButtonElement>('button[type=submit]')?.click();
+    await settle(fixture);
+    const sent = http.expectOne('/api/v1/dossier-documents');
+    expect(sent.request.body).toMatchObject({
+      kind: 'ten-year-insurance',
+      label: 'Synthetic Insurer',
+      issuingCountry: null,
+    });
+    sent.flush({ reason: 'too-many-documents' }, { status: 409, statusText: 'Conflict' });
+    await settle(fixture);
+    http.verify();
+  });
+
   it('adds an exemption from basic safety training, with its reason and no reference (BC8)', async () => {
     const { fixture, http, root } = await render({ documents: [], onwardSubcontracting: [] });
     const form = root.querySelector<HTMLFormElement>(

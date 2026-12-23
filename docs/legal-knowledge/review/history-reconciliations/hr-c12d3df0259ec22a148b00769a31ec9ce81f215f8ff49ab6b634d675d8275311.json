@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-c04a9a8c77decb205b955f3b5f3fbde52bcd4fd6fa4f90f3442d93e9298e3c01",
+        "assessmentSha256": "c04a9a8c77decb205b955f3b5f3fbde52bcd4fd6fa4f90f3442d93e9298e3c01",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-c9a67a1119d201bcbe247c3d85a7813b1cfadd4a33683366bd748a1027b768fb",
+        "assessmentSha256": "c9a67a1119d201bcbe247c3d85a7813b1cfadd4a33683366bd748a1027b768fb",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6daf9dccdddfdc9010bca87b-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "8b8e0e4d6ce8c546cac648e471af46b6842c73498cefe22af83104cd4abb478f",
+    "propositionId": "lk-9bb4c712-ddd2-48c6-a69d-636bd18a58e0",
+    "results": [
+      {
+        "completedAt": "2026-12-17T16:27:19Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "ec5f329ed558da760e5e6eff19eed326867263a36e0d2ae796788800fd171488",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-6daf9dccdddfdc9010bca87b-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "f0b82e4f7cb9bc57da3e17f96661bb2a688a4fcf6fe63262b1e4536db29df5c9",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-14T19:32:34.196Z",
+        "disposition": "REJECT",
+        "itemSha256": "53dd2af0e7f8b07432ae81b6a233e09cde737a698693d20c507dc94bc2df4ce4",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-93dff139f42242841c395621",
+  "fence": 788,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "UNRESOLVED",
+  "differenceDimensions": ["ACTOR", "SCOPE", "MATERIALITY", "EVIDENCE_AVAILABILITY"],
+  "scope": "Energiedecreet art. 11.2.3 § 3: access to the EPC database, archived Codex version 1504701 (from 2024-06-13).",
+  "conclusion": "The reviews agree on the law: the energy expert and the owner see only their own files, and other access rights are separate. The ground for rejection is less certain. The formal rejection treats the record as of no use to a company, while the later rejecting review itself says that a construction business can be the expert or the owner. The paragraph contains no exclusion of companies. Whether the record is relevant is therefore not settled by these reviews. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-6daf9dccdddfdc9010bca87b-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Finds the narrow rule supported, excludes any right for private construction software, and withholds a pass only for present force.",
+    "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Confirms the own-files rule but keeps the rejection, while finding that a construction business may be the expert or owner. That finding weighs against its own disposition."
+  },
+  "evidence": [
+    {
+      "passageId": "p-198001c87f135bd004c5b58f",
+      "passageSha256": "16713c2c66ecdb1097641afcc7006b1aed15cf6c5f2bd80785d47374e8cf0410",
+      "provision": "Energiedecreet art. 11.2.3 § 3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1504701"
+    }
+  ],
+  "blockers": [
+    "A fresh relevance decision is needed on whether a company that owns a certified building, or acts as energy expert, brings this record within scope.",
+    "The authentic amendment and commencement chain of Energiedecreet art. 11.2.3 § 3 is not archived."
+  ]
+}

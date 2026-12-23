@@ -827,7 +827,8 @@ describe('invoice lines for accepted quotation lines', () => {
     const text = await (
       await call(`/api/v1/projects/${HARBOUR_PROJECT}/billable`, { cookie: admin })
     ).text();
-    expect(text).not.toContain('3210');
+    // Without the random ids, whose digits may happen to contain the cost.
+    expect(text.replace(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/g, '')).not.toContain('3210');
     expect(await offered()).toEqual([
       expect.objectContaining({
         id: quote.id,

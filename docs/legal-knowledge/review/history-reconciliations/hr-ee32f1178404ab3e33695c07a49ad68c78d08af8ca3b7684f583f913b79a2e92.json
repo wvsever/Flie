@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-1da9a24caabdc221f02eed97bf0e7986124efbec3e40200c1101905f25424ea0",
+        "assessmentSha256": "1da9a24caabdc221f02eed97bf0e7986124efbec3e40200c1101905f25424ea0",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-85fae546fe320085a96abaada19eb047ffbdda89d268d9643cdbbc4305406187",
+        "assessmentSha256": "85fae546fe320085a96abaada19eb047ffbdda89d268d9643cdbbc4305406187",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "0a82d2c9ac3bc3900d3be795a2f066fd65f9f4bbe802053a60ad08dc128b8ee1",
+    "propositionId": "lk-e6e9eb9e-04fc-41eb-96ba-79548482bd24",
+    "results": [
+      {
+        "completedAt": "2026-12-17T20:10:33Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "459f186fdcb6a42df8b2e72a70fdc0f66bdb237618f789782315bb0c5d6aa15d",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "21e5cd5ca60365d5ea77c9eab7b3860738f4aecaf1f1cf4213c078e00b3b45fe",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-14T19:32:34.196Z",
+        "disposition": "REJECT",
+        "itemSha256": "61ac51d57d3910a04499878525f4b4ee49874af0663b6408b28f041ab1961445",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-dab9f56c3c01ca69251a663a",
+  "fence": 789,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["ACTOR", "SCOPE", "EVIDENCE_AVAILABILITY", "REMEDIATION_STRATEGY"],
+  "scope": "Energiedecreet art. 12.7.1 § 2: personal data in the energy data platform, archived Codex version 1443382 (from 2022-03-21).",
+  "conclusion": "The paragraph names VEKA as responsible and lists the contractor and installer among the persons whose data are processed. Being a data subject gives no access right here, because the Government sets the access conditions. The reviews agree on this and differ in relevance and proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Reads the same roles, denies contractor access, and withholds a pass for present force.",
+    "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and separates categories, controller, data subjects and delegated rules. The paragraph indeed contains these as separate statements."
+  },
+  "evidence": [
+    {
+      "passageId": "p-fff24569c72a9cdd62ed5752",
+      "passageSha256": "6dab79429e46b81a3f92da89faf6711dff64b865d1924567c3ec1014eaa59a78",
+      "provision": "Energiedecreet art. 12.7.1 § 2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1443382"
+    }
+  ],
+  "blockers": []
+}

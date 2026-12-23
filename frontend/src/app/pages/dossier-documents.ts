@@ -11,7 +11,13 @@ import { Api, ApiError } from '../api/api';
 import type { DossierDocument, DossierKind } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
-import { A1_COUNTRIES, validity, type Validity } from './dossier-rules';
+import {
+  A1_COUNTRIES,
+  ownWords,
+  validity,
+  type OwnWordsKind,
+  type Validity,
+} from './dossier-rules';
 
 const BADGE: Readonly<Record<Validity, string>> = {
   valid: 'active',
@@ -144,9 +150,12 @@ const BADGE: Readonly<Record<Validity, string>> = {
             }
           </select>
         </label>
-        @if (kind() === 'qualification' || kind() === 'other') {
+        @if (own(); as own) {
+          <p class="small muted">{{ i18n.t(hintKey(own)) }}</p>
+        }
+        @if (hasLabel()) {
           <label class="small">
-            <span>{{ i18n.t('dossier.label') }}</span>
+            <span>{{ i18n.t(labelKey()) }}</span>
             <input
               name="label"
               maxlength="60"
@@ -156,7 +165,7 @@ const BADGE: Readonly<Record<Validity, string>> = {
           </label>
         }
         <label class="small">
-          <span>{{ i18n.t('dossier.reference') }}</span>
+          <span>{{ i18n.t(referenceKey()) }}</span>
           <input
             name="reference"
             maxlength="40"
@@ -236,6 +245,18 @@ export class DossierDocuments {
 
   protected readonly chosenKind = signal<DossierKind | null>(null);
   protected readonly kind = computed(() => this.chosenKind() ?? this.kinds()[0] ?? 'other');
+  protected readonly own = computed(() => ownWords(this.kind()));
+  protected readonly hasLabel = computed(
+    () => this.own() !== null || this.kind() === 'qualification' || this.kind() === 'other',
+  );
+  protected readonly labelKey = computed<MessageKey>(() => {
+    const own = this.own();
+    return own === null ? 'dossier.label' : `dossier.label.${own}`;
+  });
+  protected readonly referenceKey = computed<MessageKey>(() => {
+    const own = this.own();
+    return own === null ? 'dossier.reference' : `dossier.reference.${own}`;
+  });
   protected readonly label = signal('');
   protected readonly newReference = signal('');
   protected readonly country = signal('');
@@ -257,6 +278,10 @@ export class DossierDocuments {
     const known = this.kinds().find((kind) => kind === value);
     this.chosenKind.set(known ?? null);
     return this.kind();
+  }
+
+  protected hintKey(kind: OwnWordsKind): MessageKey {
+    return `dossier.hint.${kind}`;
   }
 
   protected kindKey(kind: DossierKind): MessageKey {
@@ -346,7 +371,7 @@ export class DossierDocuments {
           ? { employerId: this.employerId() }
           : { workerId: this.workerId() }),
         kind,
-        label: kind === 'qualification' || kind === 'other' ? this.label() : null,
+        label: this.hasLabel() ? this.label() : null,
         reference: this.newReference(),
         issuingCountry: kind === 'a1' && this.country() !== '' ? this.country() : null,
         validFrom: this.validFrom(),

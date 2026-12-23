@@ -58,7 +58,12 @@ jobs:
       - name: Prepare and retain bounded unclaimed packages
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
-        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only pool-refill --if-low
+          # Only a consumer's demand wake refills without recent LR7-C reviewer demand.
+          DEMAND_WAKE: ${{ github.event_name == 'workflow_dispatch' && inputs.reason != 'main-advanced' }}
+        run: |
+          gate=--require-demand
+          if [ "$DEMAND_WAKE" = true ]; then gate=; fi
+          python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only pool-refill --if-low $gate
 
   refresh-request-workflows:
     name: Refresh active Factory request workflows

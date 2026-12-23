@@ -17,8 +17,10 @@ import {
   type MessageLanguage,
   type MessageVersion,
 } from '../domain/crew-messages';
+import { instructionsClauseRecorded } from '../domain/chain';
 import type { LocalDate } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
+import type { ChainStore } from './chain';
 import type { CrewMessage, CrewMessageStore, MessageRecipient } from './crew-message-ports';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
@@ -200,6 +202,63 @@ export async function sendCrewMessage(
       : fail({ kind: 'conflict', reason: 'mutation-reused' });
   }
   return ok({ message: sentJson(stored), replayed: false });
+}
+
+/** What the sender's form reads before sending, for the art. 31 note (ADR 0047 amendment). */
+export interface CrewEmployers {
+  readonly date: LocalDate;
+  /**
+   * One entry per recipient a message sent now would have: their employer that day, not who they
+   * are. The sender sees the recipients' names once the message is sent, as before.
+   */
+  readonly crew: readonly {
+    readonly employerId: string;
+    readonly employerName: string;
+    readonly ownCompany: boolean;
+    readonly temporaryAgency: boolean;
+  }[];
+  /**
+   * Whether the site's project chain records the instructions clause on a contract the company
+   * itself is party to. False without a project, a chain or the company in it. Only this answer
+   * leaves the chain: a supervisor reads no chain.
+   */
+  readonly instructionsClauseRecorded: boolean;
+}
+
+/**
+ * The crew a message to a site on today or tomorrow would reach, with each member's employer
+ * that day, and whether the site's chain records the art. 31 instructions clause (BC26, ADR 0047
+ * amendment of 7 December 2026). The same senders as the messages: an administrator for every
+ * site, a supervisor for a site they supervise today, 404 otherwise; workers 403. The browser
+ * decides whether to show the note; nothing here blocks a message.
+ */
+export async function readCrewEmployers(
+  deps: CrewMessageDeps & { readonly chain: ChainStore },
+  actor: Actor | null,
+  worksiteId: string,
+  rawDate: string | null,
+): Promise<Result<CrewEmployers>> {
+  const scope = await senderScope(deps, actor, worksiteId);
+  if (!scope.ok) return scope;
+  if (!isMessageDay(rawDate, scope.value.date))
+    return fail({ kind: 'invalid', field: 'date', reason: 'today-or-tomorrow' });
+  const date = rawDate;
+  const site = await deps.store.getWorksite(worksiteId);
+  if (site === null) return fail({ kind: 'not-found' });
+  const crew = (await deps.crewMessages.crewEmployersOn(worksiteId, date)).filter(
+    (member) => member.userId !== scope.value.actor.userId,
+  );
+  const parties = site.projectId === null ? [] : await deps.chain.list(site.projectId);
+  return ok({
+    date,
+    crew: crew.map(({ employerId, employerName, ownCompany, temporaryAgency }) => ({
+      employerId,
+      employerName,
+      ownCompany,
+      temporaryAgency,
+    })),
+    instructionsClauseRecorded: instructionsClauseRecorded(parties),
+  });
 }
 
 /** The signed-in member's worker record, if any. */

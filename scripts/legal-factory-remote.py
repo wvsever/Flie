@@ -1636,6 +1636,15 @@ def cmd_pool_refill(args):
     admission = {"targetPackages": target, "availablePackages": available,
                  "baseCommit": main, "lowWaterPackages": low_water,
                  "recentReviewers": reviewers, "hourlyAcquisitions": acquisitions}
+    # Main advances and scheduled recovery re-prepare the whole inventory, which
+    # competes with review requests for the repository's hosted runners. Without
+    # any live or trailing-hour LR7-C reviewer there is nobody to consume it; a
+    # first consumer receives POOL_EMPTY, whose demand wake runs without this gate.
+    if args.require_demand and reviewers == 0 and acquisitions == 0:
+        step_summary("Prepared review pool", dict(admission, trigger="NO_RECENT_DEMAND"))
+        print("Factory prepared pool admission v1: " + json.dumps(
+            dict(admission, trigger="NO_RECENT_DEMAND"), sort_keys=True), flush=True)
+        return 0
     # Recheck after queued wake-ups: avoid repeated preparation on a healthy
     # inventory. A current, fully evaluated empty corpus also needs no busy loop.
     if args.if_low and manifest and manifest["baseCommit"] == main:
@@ -1761,6 +1770,8 @@ def main(argv=None):
     s.set_defaults(fn=cmd_bulk_plan)
     s = sub.add_parser("pool-refill")
     s.add_argument("--if-low", action="store_true", help="skip a healthy current pool on demand wake-up")
+    s.add_argument("--require-demand", action="store_true",
+                   help="skip refill without live or trailing-hour LR7-C reviewer demand (main advance, schedule)")
     s.set_defaults(fn=cmd_pool_refill)
     s = sub.add_parser("new-request")
     s.add_argument("--session", required=True)

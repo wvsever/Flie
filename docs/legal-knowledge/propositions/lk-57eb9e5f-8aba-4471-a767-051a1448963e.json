@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
   "kind": "amendment",
   "title": "Registered data on construction sites: time of each arrival and departure, enterprise number of self-employed and helpers, declaration-of-works number (Programme Act 2026, art. 124)",
@@ -15,8 +15,8 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "Section 1 enters into force on a date set by the King and at the latest on 1 January 2027.",
-      "evidenceIds": ["e5"]
+      "text": "Art. 124 applies from 1 January 2027: the royal decree of 16 September 2026, art. 8, puts chapter 1 of title 6 of the Programme Act into force on that date, within the Act's limit (art. 129) of a date set by the King and at the latest 1 January 2027. RSZ guidance (not law) says the registration obligation takes effect only on 1 April 2027.",
+      "evidenceIds": ["e6", "e7", "e5", "e8"]
     }
   ],
   "quantities": [],
@@ -94,6 +94,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze afdeling treedt in werking op de door de Koning te bepalen datum en uiterlijk op 1 januari 2027."
+    },
+    {
+      "id": "e6",
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Treden in werking op 1 januari 2027:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-ciao-employer-page",
+      "sourceSha256": "d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283",
+      "passageId": "p-adde38ff67dfbc2ddda3fed0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Om een volledig functionele toepassing te garanderen en u de tijd te geven om u voldoende voor te bereiden, zal de registratieverplichting pas in werking treden op 1 april 2027."
     }
   ],
   "secondOpinions": [
@@ -110,14 +140,18 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "7be5dbd86717ed76c3ede90b3c00bde8f5b1a26b027155f9a2fb19a931c8803f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 124 and 129 of the Programme Act of 30 May 2026 and art. 31bis of the saved Welfare Act; they support the new data items 5° to 7° of art. 31ter, § 2, and commencement at the latest on 1 January 2027. The new line on Chamber documents 028, 037 and 042 matches those documents, which are not law and change no rule; it applies to the official site registrations of a construction company's people."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e6", "e7", "e5", "e8"],
+      "note": "Default under D-047877e9-2593-41f5-8123-bc55b8264a28: 1 January 2027, the date the royal decree of 16 September 2026, art. 8 sets for chapter 1 of title 6 of the Programme Act of 30 May 2026, within the Act's own limit (art. 129) of a date set by the King and at the latest 1 January 2027. RSZ and other guidance give 1 April 2027 (Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d, conflict 1; D-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc); the company's administrator sets the date it applies, recorded as the company's own unvalidated value."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived Programme Act or royal decree; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-23"
   }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-4fbf01be-8364-4297-993d-3db84b8afbc5",
   "kind": "financial",
-  "title": "Heritage project subsidy eligible cost percentage",
+  "title": "Heritage call project subsidy (article 10.3.2): the call sets the rate, between 60% and 90% of the acceptable project costs",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-7fa5f48d-be81-400a-8c53-247abdcbb326"],
   "evidence": [
@@ -35,23 +35,97 @@
       "versionStart": "2026-04-15",
       "versionEnd": "",
       "quote": "De projectsubsidie kan alleen toegekend worden voor het deel van de projectkosten dat niet gefinancierd wordt of zal worden door een andere Vlaamse overheidsinstantie dan het agentschap of door een andere nationale of internationale publiekrechtelijke rechtspersoon. De projectsubsidie wordt in voorkomend geval verminderd tot de gezamenlijke overheidsbijdrage gelijk is aan 100% van de totale en aangetoonde projectkosten."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-36d769862251ffbb050f7b50",
+      "versionId": "1542446",
+      "versionStart": "2026-04-15",
+      "versionEnd": "",
+      "quote": "2° het subsidiepercentage;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-36d769862251ffbb050f7b50",
+      "versionId": "1542446",
+      "versionStart": "2026-04-15",
+      "versionEnd": "",
+      "quote": "3° het maximumbedrag van de subsidie;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-36d769862251ffbb050f7b50",
+      "versionId": "1542446",
+      "versionStart": "2026-04-15",
+      "versionEnd": "",
+      "quote": "4° de subsidiabele en niet-subsidiabele projectkosten;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c",
+      "passageId": "p-7dd6385670316275e32659bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Op projectoproepen voor een projectsubsidie als vermeld in artikel 10.3.6 van het Onroerenderfgoedbesluit van 16 mei 2014, die gelanceerd zijn vóór de datum van inwerkingtreding van dit besluit, zijn de regels die golden voorafgaand aan die datum van toepassing."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c",
+      "passageId": "p-d371d3dc3db90efbb37f2f9c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op 15 april 2026."
     }
   ],
   "actor": {
-    "text": "Applicant under article 10.3.2 project call",
+    "text": "Applicant for a project subsidy under a project call (article 10.3.2)",
     "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
-    "text": "Only directly and exclusively related project costs qualify; subsidy is 60–90% of accepted costs, restricted to costs not financed by other specified public bodies and subject to aggregate public funding cap.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Can receive a project subsidy at the percentage that the project call fixes. The call must fix it at no less than 60% and no more than 90% of the total acceptable project costs. The call also fixes the maximum amount of the subsidy and which project costs are eligible and not eligible.",
+    "evidenceIds": ["e1", "e2", "e4", "e5", "e6"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The project call was launched on or after 15 April 2026. A call launched before that date follows the rules that applied before it.",
+      "evidenceIds": ["e7", "e8"]
+    },
+    {
+      "text": "Only costs directly and exclusively linked to the project are eligible.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The subsidy covers only the part of the project costs that is not and will not be financed by a Flemish public body other than the agency, or by another national or international legal person governed by public law.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Percentage: fixed in the call, at least 60% and at most 90% of the total acceptable project costs.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Cap on all public contributions together: 100% of the total and proven project costs. The subsidy is reduced to that level where necessary.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "limitations": [
     "Draft reading of archived Article 10.3.4. (Codex version 1542444; publisher start 2026-04-15T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
-    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required."
+    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+    "60% and 90% are only the limits for the call. The rate and the maximum amount for a given project are UNKNOWN without the call itself; no call is archived. The text of article 10.3.4 in force before 15 April 2026 is not archived, so the rate for older calls is UNKNOWN. Negative scenario: a project outside a call falls under the separate scheme of article 10.3.19, with its own rate.",
+    "LR5 improvement 2026-12-23: after the Opus review claude-20261223-rv2c, the rate is stated as a figure that the call fixes within the two limits (articles 10.3.4 and 10.3.6), and the transitional rule of articles 30 and 32 of the decree of 3 April 2026 was added as a condition. Not split: cost basis, rate and public-funding cap are steps of one calculation."
   ],
   "review": null
 }

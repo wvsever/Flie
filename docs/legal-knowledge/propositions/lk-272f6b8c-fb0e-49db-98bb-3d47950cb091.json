@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-272f6b8c-fb0e-49db-98bb-3d47950cb091",
   "kind": "threshold",
-  "title": "REACH Annex XVII entry 47: soluble chromium VI in cement",
+  "title": "REACH Annex XVII entry 47(1): cement and cement-containing mixtures may not be placed on the market or used with more than 2 mg/kg soluble chromium VI",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -25,6 +25,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De punten 1 en 2 gelden niet voor het in de handel brengen en het gebruik in gecontroleerde, gesloten en volledig geautomatiseerde processen waarin cement en cementhoudende mengsels alleen door machines worden behandeld en er geen kans op huidcontact bestaat."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-f2bc2a893a5cdad158f2fcfe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4. De door het Europees Comité voor Normalisatie goedgekeurde norm voor het testen van het wateroplosbaar chroom (VI)-gehalte van cement en cementhoudende mengsels wordt gebruikt als de testmethode om aan te tonen dat aan het bepaalde in punt 1 wordt voldaan."
     }
   ],
   "actor": {
@@ -32,13 +42,17 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Do not market or use covered cement above the soluble chromium VI limit.",
+    "text": "May not place cement or cement-containing mixtures on the market, or use them, when the soluble chromium VI content is above the limit.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
     {
-      "text": "Measure in hydrated cement or mixture relative to total dry cement weight.",
+      "text": "The content is taken in the hydrated cement or mixture and related to the total dry weight of the cement.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Point 4: the standard adopted by the European Committee for Standardization (CEN) for testing the water-soluble chromium VI content of cement and cement-containing mixtures must be used as the test method to show compliance with point 1.",
+      "evidenceIds": ["e3"]
     }
   ],
   "exceptions": [
@@ -55,17 +69,10 @@
     }
   ],
   "limitations": [
-    "Entry 47 points 1 and 3. Point 4 specifies the CEN testing method. This is a material restriction, not a worker exposure limit.",
-    "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
+    "Entry 47 points 1, 3 and 4. The entry does not give the number of the CEN standard; the standard is not archived and was not read. Nothing here shows that any product complies. This is a material restriction, not a worker exposure limit. The packaging information of point 2 is set out in record lk-8613ef7f-5e55-465e-9675-d79d41c2aacf.",
+    "Article 67(1) separately exempts scientific research and development (record lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840).",
+    "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule.",
+    "Correction of 23 December 2026: read in the archived Dutch consolidation of 22 June 2026 (version 069.002), which states that it has no legal force. The authentic Official Journal texts of the regulation and its amendments were not read."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "93f8e6d5806ba7ec6fac80560086ad206034b8c977471bd6ddf13586619f5e4e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex XVII entry 47 was read in full and points 1 and 3 are quoted correctly. The limit binds use as well as sale of cement, so it applies to a company that mixes or lays cement on its sites, and fits its product list."
-  }
+  "review": null
 }

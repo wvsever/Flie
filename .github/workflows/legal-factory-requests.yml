@@ -122,6 +122,12 @@ jobs:
           CLASSIFIED_COMMIT: ${{ steps.pending.outputs.request_commit }}
           PREFLIGHT_OUTCOME: ${{ steps.pending.outcome }}
         run: |
+          # Install the PDF extractor from the runner's package lists while the corpus downloads (.github/scripts is not
+          # checked out yet); the next step verifies it and falls back to apt-install.sh.
+          apt_pid=
+          if [ "$PREFLIGHT_OUTCOME" != success ] || [ "$NEEDS_EVIDENCE" != 0 ]; then
+            { command -v pdftotext > /dev/null || { sudo rm -f /var/lib/man-db/auto-update; sudo apt-get install -y --no-install-recommends poppler-utils > /dev/null 2>&1; }; } & apt_pid=$!
+          fi
           before=$(git rev-parse HEAD)
           if [ "$PREFLIGHT_OUTCOME" = success ] && [ "$NEEDS_EVIDENCE" = 0 ] && [ -n "$CLASSIFIED_COMMIT" ]; then
             git sparse-checkout set scripts docs/legal-knowledge/propositions
@@ -136,6 +142,7 @@ jobs:
             echo "Factory read setup: full corpus"
           fi
           test "$before" = "$(git rev-parse HEAD)"
+          if [ -n "$apt_pid" ]; then wait "$apt_pid" || echo "Background PDF extractor install failed; retried next"; fi
 
       - name: Ensure PDF text extractor is available
         if: steps.pending.outcome != 'success' || (steps.pending.outputs.read_only != '0' && steps.pending.outputs.read_only_needs_evidence != '0')
@@ -315,9 +322,13 @@ jobs:
       - name: Materialize the pinned corpus for state-changing work
         if: steps.full_setup.outputs.required == '1'
         run: |
+          # Install the PDF extractor from the runner's package lists while the corpus downloads (.github/scripts is not
+          # checked out yet); the next step verifies it and falls back to apt-install.sh.
+          { command -v pdftotext > /dev/null || { sudo rm -f /var/lib/man-db/auto-update; sudo apt-get install -y --no-install-recommends poppler-utils > /dev/null 2>&1; }; } & apt_pid=$!
           before=$(git rev-parse HEAD)
           git sparse-checkout disable
           test "$before" = "$(git rev-parse HEAD)"
+          wait "$apt_pid" || echo "Background PDF extractor install failed; retried next"
 
       - name: Ensure PDF text extractor is available
         if: steps.full_setup.outputs.required == '1'
@@ -522,7 +533,8 @@ jobs:
       - name: Prepare and retain bounded unclaimed packages
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
-        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only pool-refill
+        # Scheduled recovery still answers a pending refill; it prepares a new inventory only for recent demand.
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only pool-refill --require-demand
 
   recover-read-only:
     name: Recover unanswered read-only legal factory requests

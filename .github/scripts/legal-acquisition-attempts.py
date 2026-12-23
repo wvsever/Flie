@@ -7,6 +7,9 @@ import hashlib
 import pathlib
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import legal_source_recopy
+
 previous, batch, report, output = map(pathlib.Path, sys.argv[1:])
 state = json.loads(previous.read_text()) if previous.exists() else {}
 planned = {r["id"]: r for r in json.loads(batch.read_text())["sources"]}
@@ -48,6 +51,9 @@ for result in json.loads(report.read_text())["results"]:
                     "runId": run_id or None, "artifactName": "legal-source-candidates",
                     "expectedExpiryDay": (today + dt.timedelta(days=7)).isoformat(),
                     "validation": "TRANSPORT_ONLY_UNREVIEWED"}
+        comparison = legal_source_recopy.compact(result.get("recopyComparison"))
+        if comparison:
+            artifact["recopyComparison"] = comparison
     permanent = not candidate and not retryable
     delay = 7 if candidate else min(30, max(7 if access_blocked else 1, 2 ** min(count, 5)))
     failed = set(old.get("failedLocations", []))

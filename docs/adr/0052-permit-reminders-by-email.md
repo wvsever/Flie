@@ -31,3 +31,7 @@ Migration `0085_site_permit_email_reminders.sql` adds `site_permit_settings.emai
 Cost stays within free tiers: no new cron, one read of the active sites' permits a night, a few writes per reminder, and at most 20 e-mails a night, a fraction of Resend's free 100 a day.
 
 Not in this slice: e-mail to named members or other addresses, a digest of several permits in one e-mail, push notifications, reminders of the office's own dates (notice posted, start letter, must start by), and any rule on when a permit is needed (BC9).
+
+## Update, 7 December 2026: vehicle papers through the same mailer
+
+The [ADR 0049 amendment of 7 December 2026](0049-vehicle-papers.md#amendment-7-december-2026-reminders-by-e-mail-and-the-walloon-on-board-line) sends vehicle paper reminders through this mechanism, to the same mailbox, with its own switch on the same page (now **Settings → Reminders by e-mail**). The nightly limit of 20 is shared: permits first, then vehicle papers. Nothing else here changes.

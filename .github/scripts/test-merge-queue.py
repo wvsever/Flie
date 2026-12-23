@@ -868,6 +868,7 @@ class QueueSimulation(unittest.TestCase):
         q.REPO = OWNER + "/flie"
         q.api, q.graphql = self.gh.api, self.gh.graphql
         self.notices, self.sleeps = [], []
+        q._held_run_first_seen.clear()
         q.notice, q.sleep, q.now = self.notices.append, self.sleeps.append, lambda: NOW
         # The real workflow runs these tests before a sweep: they must not write to its summary or annotations.
         self.summary = os.environ.pop("GITHUB_STEP_SUMMARY", None)
@@ -1088,6 +1089,14 @@ class QueueSimulation(unittest.TestCase):
                  "head_branch": "feature/1", "conclusion": "action_required",
                  "pull_requests": [{"number": 1, "head": {"sha": "h1"}, "base": {"sha": "m0"}}]}
         self.gh.check_suites["h1"] = [suite]
+        self.sweep()
+        # The listing can lag the suite: one bounded wait, without a dispatch or a merge.
+        self.assertTrue(any("does not list the held CI run" in n for n in self.notices))
+        self.assertFalse(any("original PR run is absent" in n for n in self.notices))
+        q.now = lambda: NOW + datetime.timedelta(seconds=q.HELD_RUN_LISTING_SECONDS - 1)
+        self.sweep()
+        self.assertFalse(any("original PR run is absent" in n for n in self.notices))
+        q.now = lambda: NOW + datetime.timedelta(seconds=q.HELD_RUN_LISTING_SECONDS)
         self.sweep()
         self.assertEqual(self.gh.merges(), [])
         self.assertEqual(self.gh.dispatches(), [])

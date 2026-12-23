@@ -32,6 +32,14 @@ export interface ChainParty {
   readonly declarationReference: string | null;
   readonly declaredOn: LocalDate | null;
   readonly declarationNote: string | null;
+  /**
+   * What an administrator recorded: the written contract with the party that hired this one lists
+   * the instructions the user company may give the other's workers (Act of 24 July 1987, art. 31;
+   * ADR 0047 amendment of 7 December 2026). False for the client, which has no contract above it.
+   */
+  readonly instructionsClause: boolean;
+  readonly instructionsClauseOn: LocalDate | null;
+  readonly instructionsClauseReference: string | null;
   readonly version: number;
 }
 
@@ -120,7 +128,7 @@ export function readParty(
   if (startsOn !== null && endsOn !== null && endsOn < startsOn)
     return bad('endsOn', 'before-start');
 
-  // The declaration belongs to a contract, so the client has none.
+  // The declaration and the instructions clause belong to a contract, so the client has neither.
   if (role === 'client')
     return {
       ok: true,
@@ -137,8 +145,13 @@ export function readParty(
         declarationReference: null,
         declaredOn: null,
         declarationNote: null,
+        instructionsClause: false,
+        instructionsClauseOn: null,
+        instructionsClauseReference: null,
       },
     };
+  const clause = readClause(body, current);
+  if (!clause.ok) return clause;
   const status = body['declarationStatus'] ?? current?.declarationStatus ?? 'not-declared';
   if (typeof status !== 'string' || !(DECLARATION_STATUSES as readonly string[]).includes(status))
     return bad('declarationStatus', 'unknown-status');
@@ -184,8 +197,65 @@ export function readParty(
       declarationReference: declarationStatus === 'declared' ? reference : null,
       declaredOn: declarationStatus === 'declared' ? declaredOn : null,
       declarationNote: declarationStatus === 'not-required' ? note : null,
+      ...clause.fields,
     },
   };
+}
+
+type ClauseFields = Pick<
+  ChainParty,
+  'instructionsClause' | 'instructionsClauseOn' | 'instructionsClauseReference'
+>;
+
+/**
+ * Reads the instructions clause of a contractor's contract over what is stored. The day and the
+ * reference are optional and kept only while the clause is ticked.
+ */
+function readClause(
+  body: Readonly<Record<string, unknown>>,
+  current?: Partial<ClauseFields>,
+): { readonly ok: true; readonly fields: ClauseFields } | ({ readonly ok: false } & Problem) {
+  const ticked = body['instructionsClause'] ?? current?.instructionsClause ?? false;
+  if (typeof ticked !== 'boolean')
+    return { ok: false, field: 'instructionsClause', reason: 'boolean' };
+  let on = current?.instructionsClauseOn ?? null;
+  const rawOn = body['instructionsClauseOn'];
+  if (rawOn !== undefined) {
+    if (rawOn === null || rawOn === '') on = null;
+    else if (isLocalDate(rawOn)) on = rawOn;
+    else return { ok: false, field: 'instructionsClauseOn', reason: 'date' };
+  }
+  let reference = current?.instructionsClauseReference ?? null;
+  if (body['instructionsClauseReference'] !== undefined) {
+    const read = text(body['instructionsClauseReference'], 40);
+    if (read === undefined)
+      return { ok: false, field: 'instructionsClauseReference', reason: 'length' };
+    reference = read;
+  }
+  return {
+    ok: true,
+    fields: {
+      instructionsClause: ticked,
+      instructionsClauseOn: ticked ? on : null,
+      instructionsClauseReference: ticked ? reference : null,
+    },
+  };
+}
+
+/**
+ * Whether a contract the company itself is party to records the instructions clause: the
+ * company's own contract with the party that hired it, or the contract of a party it hired. A
+ * chain without the company records none. Flie cannot tell which other employer a clause
+ * covers, so any such contract counts (ADR 0047 amendment of 7 December 2026).
+ */
+export function instructionsClauseRecorded(
+  parties: readonly Pick<ChainParty, 'id' | 'parentId' | 'ownCompany' | 'instructionsClause'>[],
+): boolean {
+  const own = parties.find((party) => party.ownCompany);
+  if (own === undefined) return false;
+  return parties.some(
+    (party) => party.instructionsClause && (party.id === own.id || party.parentId === own.id),
+  );
 }
 
 /**

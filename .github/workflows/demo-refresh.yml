@@ -58,13 +58,31 @@ jobs:
           PUBLIC_URL: ${{ vars.PUBLIC_URL }}
         run: |
           set -euo pipefail
+          # Main CI may instead reuse the merge queue's verdict on an identical tree (ci-adopt.py, ci.yml job
+          # "Reuse merge-queue CI result"); the full verdict must then be on the merged PR head, the second parent.
+          REUSED_CI='[.check_runs[] | select(.app.id == 15368 and .conclusion == "success" and (.check_suite.id | type) == "number")] | group_by(.check_suite.id) | if any(.[]; (map(.name) | index("Lint, test, build, smoke and browser tests") != null) and (map(.name) | index("Reuse merge-queue CI result") != null)) then "reused" else "missing" end'
+          full_ci() {
+            local sha=$1 verdict head
+            verdict=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs?per_page=100" --jq '[.check_runs[] | select(.app.id == 15368 and .conclusion == "success" and (.check_suite.id | type) == "number")] | group_by(.check_suite.id) | if any(.[]; (map(.name) | index("Lint, test, build, smoke and browser tests") != null) and (map(.name) | index("Static and repository checks") != null) and (map(.name) | index("Build, smoke and operational rehearsals") != null)) then "success" else "missing" end')
+            if [ "$verdict" = missing ] && [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs?per_page=100" --jq "$REUSED_CI")" = reused ]; then
+              head=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha" --jq 'if (.parents | length) == 2 then .parents[1].sha else "" end')
+              if [[ "$head" =~ ^[0-9a-f]{40}$ ]]; then
+                verdict=$(gh api "repos/$GITHUB_REPOSITORY/commits/$head/check-runs?per_page=100" --jq '[.check_runs[] | select(.app.id == 15368 and .conclusion == "success" and (.check_suite.id | type) == "number")] | group_by(.check_suite.id) | if any(.[]; (map(.name) | index("Lint, test, build, smoke and browser tests") != null) and (map(.name) | index("Static and repository checks") != null) and (map(.name) | index("Build, smoke and operational rehearsals") != null)) then "success" else "missing" end')
+              fi
+            fi
+            echo "$verdict"
+          }
           # Reduced legal/tooling CI has a successful aggregate check, but no
           # application build/smoke verdict. Do not scan main or contact Cloudflare
           # on those completions. Scheduled/manual recovery still searches main.
           if [ "$EVENT" = workflow_run ]; then
             [[ "$TRIGGER_SUITE" =~ ^[0-9]+$ ]]
             trigger=$(gh api "repos/$GITHUB_REPOSITORY/check-suites/$TRIGGER_SUITE/check-runs?per_page=100" --jq '[.check_runs[] | select(.app.id == 15368 and .conclusion == "success" and (.check_suite.id | type) == "number")] | group_by(.check_suite.id) | if any(.[]; (map(.name) | index("Lint, test, build, smoke and browser tests") != null) and (map(.name) | index("Static and repository checks") != null) and (map(.name) | index("Build, smoke and operational rehearsals") != null)) then "success" else "missing" end')
-            if [ "$trigger" != success ]; then
+            if [ "$trigger" = missing ]; then
+              trigger=$(gh api "repos/$GITHUB_REPOSITORY/check-suites/$TRIGGER_SUITE/check-runs?per_page=100" --jq "$REUSED_CI")
+            fi
+            # A reused verdict is checked on the merged PR head by full_ci below.
+            if [ "$trigger" != success ] && [ "$trigger" != reused ]; then
               echo "Reduced or unverified CI completion; no demo deployment."
               printf 'sha=\nupgrade=false\nreload=false\ndeploy=false\n' >> "$GITHUB_OUTPUT"
               exit 0
@@ -73,8 +91,7 @@ jobs:
           sha=""
           if [ "$AUTODEPLOY" != off ]; then
             for candidate in $(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&per_page=20" --jq '.[].sha'); do
-              conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$candidate/check-runs?per_page=100" \
-                --jq '[.check_runs[] | select(.app.id == 15368 and .conclusion == "success" and (.check_suite.id | type) == "number")] | group_by(.check_suite.id) | if any(.[]; (map(.name) | index("Lint, test, build, smoke and browser tests") != null) and (map(.name) | index("Static and repository checks") != null) and (map(.name) | index("Build, smoke and operational rehearsals") != null)) then "success" else "missing" end')
+              conclusion=$(full_ci "$candidate")
               echo "CI on ${candidate::12}: $conclusion"
               if [ "$conclusion" = success ]; then sha="$candidate"; break; fi
             done

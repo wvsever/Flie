@@ -1318,17 +1318,18 @@ def op_next_prepared(ex, request, given):
         if remote_branch_tip(ex, ex.main_ref) != base:
             report("MAIN_CHANGED")
             raise Refusal("STALE", "PREPARATION_STALE", "main changed before prepared allocation")
-        # Persist the exact preparation reference in the same exclusive claim
-        # transaction, so a response lost after acquisition can be replayed.
-        allocation = dict(pack, preparedPool=reference)
+        counts["remainingPackages"] = max(0, eligible_count - 1)
+        refill = counts["remainingPackages"] < low_water
+        # Persist the exact preparation reference and refill hint in the same
+        # exclusive claim transaction, so a response lost after acquisition can
+        # be replayed without losing the low-water wake.
+        allocation = dict(pack, preparedPool=reference, poolRefillSuggested=refill)
         phase_started = time.monotonic()
         revision = led.retrying(lambda: led.claim(allocation, request["sessionId"], "REVIEWER",
                                                   p.get("ttl", 3600), data["revision"], base))
         view = ex.claim_view(led, pack["packageId"], request["sessionId"], led.last_fence)
         phases["ledgerSeconds"] = round(time.monotonic() - phase_started, 3)
         counts["allocatedPropositions"] = pack["size"] if view else 0
-        counts["remainingPackages"] = max(0, eligible_count - 1)
-        refill = counts["remainingPackages"] < low_water
         report("ALLOCATED" if view else "LEASE_UNUSABLE")
         return {"revision": revision, "fence": led.last_fence, "claim": view,
                 "leaseUsable": view is not None, "replayed": False, "poolStatus": "ALLOCATED",
@@ -1503,7 +1504,10 @@ def replayed(ex, led, request):
         if request["operation"] == "claims.nextPrepared":
             if "preparedPool" not in view:
                 raise pool_refusal("replayed allocation has no durable preparation binding")
-            answer.update(preparedReview=view["preparedPool"], poolStatus="ALLOCATED")
+            # A claim recorded before the hint was persisted wakes the refill
+            # job, which rechecks current inventory before preparing anything.
+            answer.update(preparedReview=view["preparedPool"], poolStatus="ALLOCATED",
+                          poolRefillSuggested=claim.get("poolRefillSuggested", True))
     return answer
 
 

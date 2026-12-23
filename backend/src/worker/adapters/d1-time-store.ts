@@ -147,6 +147,30 @@ export class D1TimeStore implements TimeStore {
     return rows.results.map(toEvent);
   }
 
+  async startsBetweenFor(
+    workerIds: readonly string[],
+    fromIso: string,
+    toIso: string,
+  ): Promise<TimeEvent[]> {
+    if (workerIds.length === 0) return [];
+    const statements: D1PreparedStatement[] = [];
+    for (let offset = 0; offset < workerIds.length; offset += 90) {
+      const ids = workerIds.slice(offset, offset + 90);
+      statements.push(
+        this.db
+          .prepare(
+            `SELECT * FROM time_events WHERE event_type = 'start' AND occurred_at >= ? AND occurred_at < ? AND worker_id IN (${ids.map(() => '?').join(', ')}) ORDER BY worker_id, sequence`,
+          )
+          .bind(fromIso, toIso, ...ids),
+      );
+    }
+    const results =
+      statements.length === 1
+        ? [await (statements[0] as D1PreparedStatement).all<EventRow>()]
+        : await this.db.batch<EventRow>(statements);
+    return results.flatMap((result) => result.results.map(toEvent));
+  }
+
   async latestEventsForAll(): Promise<TimeEvent[]> {
     // Two indexed lookups per worker inside one statement, instead of two D1 calls per worker.
     const rows = await this.db

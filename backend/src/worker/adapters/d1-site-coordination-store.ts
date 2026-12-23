@@ -109,6 +109,22 @@ export class D1SiteCoordinationStore implements SiteCoordinationStore {
     return row === null ? null : toCoordination(row);
   }
 
+  async listForSites(worksiteIds: readonly string[]): Promise<readonly SiteCoordination[]> {
+    if (worksiteIds.length === 0) return [];
+    const rows = await this.db
+      .prepare(
+        `SELECT c.*, NULL AS coordinator_name FROM site_coordination c
+         WHERE c.worksite_id IN (SELECT value FROM json_each(?))`,
+      )
+      .bind(JSON.stringify(worksiteIds))
+      .all<Row>();
+    return rows.results.map((row) => ({
+      ...toCoordination(row),
+      coordinatorWorkerId: null,
+      coordinatorMemberId: null,
+    }));
+  }
+
   async linkable(kind: 'worker' | 'member', id: string): Promise<boolean> {
     const row = await this.db
       .prepare(

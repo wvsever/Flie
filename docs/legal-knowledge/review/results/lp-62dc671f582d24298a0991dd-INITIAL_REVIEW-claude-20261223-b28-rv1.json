@@ -1,0 +1,709 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-62dc671f582d24298a0991dd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-rv1"
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "startedAt": "2026-12-23T10:56:20Z",
+  "completedAt": "2026-12-23T11:02:58Z",
+  "assigned": [
+    "lk-571bb802-4dd9-413c-8d81-614ae7b997bd",
+    "lk-5b62a318-bf1a-475c-8afb-7af71c49e1f4",
+    "lk-62b882e4-d7d6-423f-8681-46ae1b1b19b7",
+    "lk-7d2615ac-f0d3-4ea6-96bd-0729268be76c",
+    "lk-81f55eb6-e44e-4e42-9cab-b0683eb9766b",
+    "lk-95bdd858-f8cf-4fc6-9cd4-dfc29534df40",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000004",
+    "lk-e19307e4-c795-49e3-9436-524d9eb01b78",
+    "lk-f2740921-8c61-42c7-a1ab-7e524ac8372b",
+    "lk-fe4662a1-ec75-4af4-912b-0914fbc51f0f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-571bb802-4dd9-413c-8d81-614ae7b997bd",
+      "inputSha256": "251809eef972e7ad6b2f5436ab1de75c787799e76caa29e5a663108aad14ab03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Classifier\" is not a CLP role. Art. 4(1) and 13 place classification on manufacturers, importers and downstream users.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name manufacturer, importer or downstream user (Art. 4(1)); a distributor or downstream user may take over an upstream classification under Art. 4(5)-(6).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc725bdef10cab3ee3818411",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be969382554179dbe25c3ba2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe96d6f8ff8916afbb7bc01f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu.",
+        "Test method A.22 in the Annex to Regulation (EC) No 440/2008: not read; no copy looked for in this review."
+      ],
+      "notes": "Both cumulative requirements (complete refining history known; produced from a non-carcinogenic substance), the burden of demonstration and the Title II consequence limited to carcinogenicity match Note N. Negative case: a history that is only partly known leaves the harmonised classification in place.",
+      "attestation": {
+        "propositionSha256": "251809eef972e7ad6b2f5436ab1de75c787799e76caa29e5a663108aad14ab03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5b62a318-bf1a-475c-8afb-7af71c49e1f4",
+      "inputSha256": "338295f91a66551fe35b99902f2db9866f5e75433c25af5aa2302fed2368d5d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Classifier\" is not a CLP role. Art. 4(1) and 13 place classification on manufacturers, importers and downstream users.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name manufacturer, importer or downstream user (Art. 4(1)); a distributor or downstream user may take over an upstream classification under Art. 4(5)-(6).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "explanation": "The basis of the percentage is not given. Annex VI 1.1.2.3 says concentration limits are weight percentages of the total mixture unless stated otherwise.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add \"weight percentage of the total mixture unless otherwise stated (Annex VI, 1.1.2.3)\".",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc725bdef10cab3ee3818411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be969382554179dbe25c3ba2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe96d6f8ff8916afbb7bc01f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu.",
+        "Test method A.22 in the Annex to Regulation (EC) No 440/2008: not read; no copy looked for in this review."
+      ],
+      "notes": "The sum rule, the restriction to boron compounds that are themselves classified as toxic to reproduction, and the inclusive boundary (\"0,3 % of meer\") match Note 11. Negative case: a sum of 0.29% does not trigger Note 11.",
+      "attestation": {
+        "propositionSha256": "338295f91a66551fe35b99902f2db9866f5e75433c25af5aa2302fed2368d5d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-62b882e4-d7d6-423f-8681-46ae1b1b19b7",
+      "inputSha256": "855077234fbe7370b62983ba605e6d7727868d709fdf507988cefbc9e020577c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Classifier\" is not a CLP role. Art. 4(1) and 13 place classification on manufacturers, importers and downstream users.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name manufacturer, importer or downstream user (Art. 4(1)); a distributor or downstream user may take over an upstream classification under Art. 4(5)-(6).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The sentence \"Do not infer this exemption from a trade name or fibre type\" is a drafting caution, not text of Note Q.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move it to limitations.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The mineral wool entry (650-016-00-2) carries Notes A, Q and R, so Note R is a further, separate ground there; the ceramic fibre entry (650-017-00-8) carries A and R but not Q.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc725bdef10cab3ee3818411",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be969382554179dbe25c3ba2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe96d6f8ff8916afbb7bc01f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0043acb9c7df6ba2f5bf894b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu.",
+        "Test method A.22 in the Annex to Regulation (EC) No 440/2008: not read; no copy looked for in this review."
+      ],
+      "notes": "The four conditions are alternatives (\"een van\", \"of\"); lengths, the 10 and 40 day limits (strictly less) and the tests match.",
+      "attestation": {
+        "propositionSha256": "855077234fbe7370b62983ba605e6d7727868d709fdf507988cefbc9e020577c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7d2615ac-f0d3-4ea6-96bd-0729268be76c",
+      "inputSha256": "117260b0badb867385547ef44c04a8807677268a2bf13aa2b364c9cc2c2bc135",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Classifier\" is not a CLP role. Art. 4(1) and 13 place classification on manufacturers, importers and downstream users.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name manufacturer, importer or downstream user (Art. 4(1)); a distributor or downstream user may take over an upstream classification under Art. 4(5)-(6).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc725bdef10cab3ee3818411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be969382554179dbe25c3ba2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe96d6f8ff8916afbb7bc01f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3088bf5be07762514bd70cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu.",
+        "Test method A.22 in the Annex to Regulation (EC) No 440/2008: not read; no copy looked for in this review."
+      ],
+      "notes": "Strict boundary (less than 0.1% g/g), burden of demonstration and Title II consequence for both hazard classes match Note J. Note P has the same test plus minimum precautionary statements, but is a separate note.",
+      "attestation": {
+        "propositionSha256": "117260b0badb867385547ef44c04a8807677268a2bf13aa2b364c9cc2c2bc135",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-81f55eb6-e44e-4e42-9cab-b0683eb9766b",
+      "inputSha256": "4d11f92107b884ba4f8330e07e897ef16c463fe7ea92dd32b01a9edb293a498b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "explanation": "The quantity gives only the figures. The statement forbids exposure to temperatures above (\"boven\") 50 °C/122 °F.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write \"Not above 50 °C / 122 °F\".",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "For aerosols the Annex I label table uses the combination P410 + P412; Annex IV lists that combination with the same scale instruction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a7fa4be1a6abfaca509ad56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12d41c9d7b0c551719a8df73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9450bee8bf190384c3f5d481",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu.",
+        "Test method A.22 in the Annex to Regulation (EC) No 440/2008: not read; no copy looked for in this review."
+      ],
+      "notes": "Categories 1, 2, 3 and the duty to use the right scale match.",
+      "attestation": {
+        "propositionSha256": "4d11f92107b884ba4f8330e07e897ef16c463fe7ea92dd32b01a9edb293a498b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-95bdd858-f8cf-4fc6-9cd4-dfc29534df40",
+      "inputSha256": "9ae68d9fe0801d7239aaf22eb534752da60a49de49e61f094759f3b29c38b9ec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action ties \"indien water het risico vergroot\" to the flammable-liquid row only. The archived plain text prints a column 5 text once, on the first row of an entry, even when it serves every row: P501 shows its disposal instruction only on the flammable-liquid row although \"…\" in column 2 is common to all classes listed. The same cell of P378 holds the duty to specify media, which must also serve all rows. The text therefore does not support limiting the water condition to flammable liquids.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Do not assign the water condition to flammable liquids alone. Check the cell span in the Official Journal or EUR-Lex table, then state its scope; until then record it as unresolved.",
+          "rootCause": "EXTRACTION",
+          "missingSource": "Original table layout (row spans) of Annex IV table 6.3, P378, as replaced by Regulation (EU) 2016/918"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The obligation has no stated trigger: only flammable liquids 1-3 are quoted. The entry continues with flammable solids 1-2, self-reactive types B-F, pyrophoric liquids 1 and solids 1, water-reactive 1-3, oxidising liquids 1-3 and solids 1-3, and organic peroxides types B-F.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the complete entry (it continues in the next passage) and list the classes and categories in conditions.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0820b479ce8cfc03bd5bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e8df47803097d7a4dbd92c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258151f0bea1dd32bd5e8320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12d41c9d7b0c551719a8df73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu.",
+        "Test method A.22 in the Annex to Regulation (EC) No 440/2008: not read; no copy looked for in this review."
+      ],
+      "notes": "The duty to specify suitable media is correct."
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000004",
+      "inputSha256": "6abc8b0c375debd21280131f0447b8b36cd06b11900d04ef570e9371b973ae2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fdde5280676a246e50af76aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b78ec5238529ccc199054db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu.",
+        "Test method A.22 in the Annex to Regulation (EC) No 440/2008: not read; no copy looked for in this review."
+      ],
+      "notes": "Single-row entry; Annex I table 5.2 also gives P502 for this hazard class. Negative case: P502 is not listed for any other class.",
+      "attestation": {
+        "propositionSha256": "6abc8b0c375debd21280131f0447b8b36cd06b11900d04ef570e9371b973ae2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e19307e4-c795-49e3-9436-524d9eb01b78",
+      "inputSha256": "8e54d04cd0b8870f5b5d6ee9bd810d153c87a315363a46dc4c3ec1d0451d0b5c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The listed condition is a working note, not a condition in the text. The real trigger is missing: P501 is listed for about twenty hazard classes (table 6.5: from flammable liquids through self-reactive, water-reactive and oxidising products to acute toxicity, skin corrosion, sensitisation, CMR, STOT, aspiration and aquatic hazard). The quotation shows only flammable liquids 1-3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the condition by the hazard classes and categories of the complete P501 entry and quote the remaining rows; move the note to limitations.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 28(2) governs disposal statements and is not mentioned. For supply to the public one statement on disposal of the product and of the packaging is given unless Art. 22 does not require it; in all other cases disposal statements are not required when disposal clearly presents no hazard to health or the environment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Art. 28(2) rule with a quotation from passage p-d146310f1f6688d219cf0aa9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12d41c9d7b0c551719a8df73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdde5280676a246e50af76aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu.",
+        "Test method A.22 in the Annex to Regulation (EC) No 440/2008: not read; no copy looked for in this review."
+      ],
+      "notes": "The duty to state whether the requirement concerns contents, container or both is correct."
+    },
+    {
+      "propositionId": "lk-f2740921-8c61-42c7-a1ab-7e524ac8372b",
+      "inputSha256": "8002325bed2d749d780c635c7131373fda19834e583c62070aa61fef74ff33f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b61c16bc80b24b5b2bcc4854",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-991f0a8887b48f54dadb0b59",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu.",
+        "Test method A.22 in the Annex to Regulation (EC) No 440/2008: not read; no copy looked for in this review."
+      ],
+      "notes": "\"mag weggelaten worden\" supports a permission. The quotation holds the whole entry, and the Annex IV introduction confirms that such column 5 text may be used for selection under Art. 22 and 28. Negative case: without P333 on the label the permission does not apply.",
+      "attestation": {
+        "propositionSha256": "8002325bed2d749d780c635c7131373fda19834e583c62070aa61fef74ff33f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fe4662a1-ec75-4af4-912b-0914fbc51f0f",
+      "inputSha256": "8f4d8dce93a6584a981779ab4d77462ba74ecb5eeb892495a7a103e71b8cb5d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Classifier\" is not a CLP role. Art. 4(1) and 13 place classification on manufacturers, importers and downstream users.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name manufacturer, importer or downstream user (Art. 4(1)); a distributor or downstream user may take over an upstream classification under Art. 4(5)-(6).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc725bdef10cab3ee3818411",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be969382554179dbe25c3ba2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe96d6f8ff8916afbb7bc01f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0043acb9c7df6ba2f5bf894b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu.",
+        "Test method A.22 in the Annex to Regulation (EC) No 440/2008: not read; no copy looked for in this review."
+      ],
+      "notes": "Metric, subtraction of two geometric standard errors, strict boundary (greater than 6 μm) and test method A.22 match Note R. Negative case: a result of exactly 6 μm keeps the harmonised classification.",
+      "attestation": {
+        "propositionSha256": "8f4d8dce93a6584a981779ab4d77462ba74ecb5eeb892495a7a103e71b8cb5d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.8
+    }
+  ]
+}

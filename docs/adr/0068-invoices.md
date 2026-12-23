@@ -141,3 +141,15 @@ Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6e
 - A draft line keeps the version it was added from. If a newer version is accepted before the invoice is issued, the invoice can still be issued.
 - A progress claim and a quotation line can bill the same work. Flie does not compare them.
 - Whether several invoices for parts of one quotation line are "dezelfde handeling" of royal decree no. 1, art. 5, § 1, 11° is unknown. `earlierDocuments` is unchanged and lists progress claims only.
+
+## Amendment: what the invoice must state (23 December 2026)
+
+Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), as the first slice of [BC38](../belgian-construction-plan.md#ticket-bc38). Built locally with synthetic data; no migration, nothing sent. An AI reading of royal decree no. 1, art. 5, § 1 (`legal-sources/vat-royal-decree-1-art-5.html`, text from 1 January 2025), not validated by a specialist. It becomes advice, never a block.
+
+- **The card.** On an invoice or credit note, **What the invoice must state** replaces the notes *check with your accountant* and compares the decree's list with the invoice in the browser. What is missing is shown at once, each with its number in art. 5; the rest is one click away.
+- **Missing** is only what the invoice can hold and does not: the seller's name, address or VAT number (2°), the customer's name or address (3°), a line with its description, quantity and amounts (6°, 8°, 9°), and the printed statement on a 0% line (9°bis, 10°, 10°quater).
+- **To check** is what Flie cannot know: whether a customer without a VAT number has one, another date of supply or advance payment (5°), the words of a 0% statement, earlier invoices for the same work other than progress claims (11°), and statements other rules ask for (12°).
+- **Left out:** the particulars for a seller or customer outside Belgium, vehicles, travel agencies, second-hand goods and invoices the customer issues (2°bis, 3°bis, 4°, 7°, 9°ter, 10°bis, 10°ter). The card says that special cases are left out.
+- **No verdict.** The card never says that an invoice is valid. Issuing is not refused, and the server knows nothing of the list. The French words for the 0% statements are not given, because only the Dutch text is saved.
+
+Not built here: the renovation rate's statement and the reverse-charge proposal (BC10), the check against Peppol BIS, sending and receiving.

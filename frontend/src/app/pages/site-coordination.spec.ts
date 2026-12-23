@@ -173,4 +173,54 @@ describe('SiteCoordinationCard', () => {
     });
     expect(JSON.stringify(request.request.body)).not.toContain('Kim');
   });
+
+  it('counts from the plan and the chain into the form, without saving (BC37)', async () => {
+    const { root, http, fixture } = await render(UNKNOWN, true);
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.componentInstance['set']('startsOn', '2027-01-18');
+    fixture.componentInstance['set']('manDays', '40');
+    await settle(fixture);
+    const press = async (text: string): Promise<void> => {
+      const button = [...root.querySelectorAll('button')].find((b) => b.textContent.includes(text));
+      if (button === undefined) throw new Error(`no button ${text}`);
+      button.click();
+      await settle(fixture);
+    };
+    await press('Count from the plan');
+    const plans = http.match((request) => request.url.startsWith('/api/v1/plan?'));
+    expect(plans).toHaveLength(4);
+    const shift = { worksiteId: 's1', date: '2027-01-20', startsAt: '07:00', endsAt: '15:00' };
+    plans.forEach((plan, index) => {
+      plan.flush({
+        shifts:
+          index === 0
+            ? [
+                { ...shift, workerId: 'w1' },
+                { ...shift, workerId: 'w2' },
+              ]
+            : [],
+      });
+    });
+    http.expectOne('/api/v1/projects/p1/chain').flush({
+      parties: [
+        { role: 'client', name: 'Client (demo)', companyNumber: null },
+        { role: 'main-contractor', name: 'Flie Demo', companyNumber: null },
+        { role: 'subcontractor', name: 'Roofer (demo)', companyNumber: null },
+      ],
+    });
+    await settle(fixture);
+    expect(root.querySelector('[data-count="plan"]')?.textContent).toContain(
+      '1 working days, at most 2 people at the same time, 2 man-days',
+    );
+    await press('Fill in these figures');
+    const value = (id: string): string | undefined =>
+      root.querySelector<HTMLInputElement>(`#${id}`)?.value;
+    expect(value('coord-start')).toBe('2027-01-18');
+    expect(value('coord-contractors')).toBe('2');
+    expect(value('coord-peakWorkers')).toBe('2');
+    expect(value('coord-manDays')).toBe('2');
+    // Nothing is saved, so the advice has not changed.
+    http.expectNone({ method: 'PUT', url: '/api/v1/worksites/s1/coordination' });
+    expect(advice(root, 'notice')).toContain('Unknown whether a prior notice is needed');
+  });
 });

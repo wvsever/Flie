@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+        "assessmentSha256": "e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+        "assessmentSha256": "ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0359b2c58df66db8a3f4f842-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "64b4c07dc3d478abcc07cd8a7abd5529e10c366a8986d04ff73bd2da0782a912",
+    "propositionId": "lk-d099e934-e4b1-4ad0-9bb4-24a4bf31fcf5",
+    "results": [
+      {
+        "completedAt": "2026-12-17T22:05:04Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "cb15606f79df58d5eaa1e8da5dfa93d9eda7ee32d52114278b69ee5d86e27e29",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-0359b2c58df66db8a3f4f842-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "bed02f4350189a5c7477bc548662ff5782f0ab35863978f8a456323adbbe630e",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-15T09:58:00Z",
+        "disposition": "REJECT",
+        "itemSha256": "6fb09445773a4a13066941858db2c22dafd67b4724ced58e038b20e4cf7c2572",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c8f7d5fac997f3768ec28b00b4551fbd3e1de68a5f096d942276f7bab127a589",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-dab9f56c3c01ca69251a663a",
+  "fence": 789,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["ACTOR", "SCOPE", "EVIDENCE_AVAILABILITY", "REMEDIATION_STRATEGY"],
+  "scope": "Energiedecreet art. 12.6.1 § 3: staff access, confidentiality and security for the single desk, archived Codex version 1504095 (from 2024-05-27).",
+  "conclusion": "The paragraph limits access to staff who assess applications, requires a staff list, confidentiality and security measures, limits disability data to the status, and allocates the controller role by task. All of this binds the designated service, the network operator or its operating company. The reviews agree on the content and differ in relevance, in how strictly to separate the duties, and in proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-0359b2c58df66db8a3f4f842-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Reads the same duties and withholds a pass for the missing amendment chain.",
+    "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and lists the separate duties. It rightly says that the disability rule limits purpose and is not an exception to confidentiality, although the record files it under exceptions."
+  },
+  "evidence": [
+    {
+      "passageId": "p-35218e4af3ce3dedd082daad",
+      "passageSha256": "80d13a134dffdbfa674a999625bb647e4c6adbc9d79262fe38801671ed447501",
+      "provision": "Energiedecreet art. 12.6.1 § 3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1504095"
+    }
+  ],
+  "blockers": []
+}

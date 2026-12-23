@@ -576,6 +576,8 @@ class WorkflowTest(unittest.TestCase):
         self.assertNotIn(job["concurrency"]["group"], {jobs["execute"]["concurrency"]["group"],
                                                        jobs["publish"]["concurrency"]["group"]})
         self.assertIn("--lane read-only pool-refill", job["steps"][-1]["run"])
+        # Scheduled recovery must not re-prepare an inventory nobody consumes.
+        self.assertIn("pool-refill --require-demand", job["steps"][-1]["run"])
 
     def test_event_driven_prepared_pool_is_main_only_and_coalesces_with_recovery(self):
         requests = self.load("legal-factory-requests.yml")["jobs"]
@@ -596,6 +598,10 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(pool["permissions"], {"contents": "write"})
         self.assertEqual(pool["steps"][0]["with"]["ref"], "${{ github.event.repository.default_branch }}")
         self.assertIn("--lane read-only pool-refill --if-low", pool["steps"][-1]["run"])
+        # Main advances are demand-gated; only a consumer's demand dispatch bypasses the gate.
+        self.assertIn("--require-demand", pool["steps"][-1]["run"])
+        self.assertEqual(pool["steps"][-1]["env"]["DEMAND_WAKE"],
+                         "${{ github.event_name == 'workflow_dispatch' && inputs.reason != 'main-advanced' }}")
         refresh = wf["jobs"]["refresh-request-workflows"]
         self.assertEqual(refresh["concurrency"], requests["refresh-request-workflows"]["concurrency"])
         self.assertIn("inputs.reason == 'main-advanced'", refresh["if"])

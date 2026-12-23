@@ -1,0 +1,840 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-29053bb1dfc3ba8b18eee042",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "startedAt": "2026-12-23T11:02:15Z",
+  "completedAt": "2026-12-23T11:13:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    },
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    }
+  ],
+  "assigned": [
+    "lk-23c27a0f-3e8b-432b-aa61-9e2e6359447e",
+    "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+    "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+    "lk-2a600532-88b4-42c4-bcb0-160650067ecc",
+    "lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec",
+    "lk-318f3654-b53f-4e72-a4b7-08db1be633d3",
+    "lk-323308df-b344-4dbf-b49a-d8e89417c98a",
+    "lk-3252d8e5-419a-4ed0-8676-cb28c267fde8",
+    "lk-33691ffe-4944-446a-9ff3-45331b83ccfe",
+    "lk-355d657b-c1e0-49d0-b445-7667de0580e8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-23c27a0f-3e8b-432b-aa61-9e2e6359447e",
+      "inputSha256": "2fb029e62b3cb03e297cba180eefc560904300bf74e04f7dca1ff8ac2eae9bde",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "The record is pinned to the art. 1.1.2 version of 3 November to 10 December 2026, which is no longer in force, and its limitation says no later consolidated version is archived. The archive now holds the versions of 11 December 2026 (one day) and from 12 December 2026 (flemish-vlarem-ii-art-1-1-2-2026-12-12, Codex version 1533300, passages p-7b65af48da4eb66b8d6bf2f2 and p-ee0fe76b5c0553a5cfea86c9) and the Codex consolidation of 13 December 2026; in all of them definition 8° and its exclusions a)-e) read word for word as quoted.",
+          "proposedCorrection": "Add the version from 12 December 2026 as current evidence (or extend the title's period), and replace the limitation that the later consolidated version was not read.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a30d9fa6b37e3d2e557c4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48da6d7684e6d9148a1ac489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d26ed08da7f0a08e7467395",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e76e9843b113dddfa4e23507",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a4c5550dfc1173989d4f4f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d6ec49501613d70f7803e6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ce2e1eb0d0e72cd9d78dae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-vlarem-ii-art-1-1-2-2026-12-12: definition 8° identical in the version from 12 December 2026"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-vlarem-ii-art-1-1-2-2026-12-12: exclusions c)-e) identical"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2fb029e62b3cb03e297cba180eefc560904300bf74e04f7dca1ff8ac2eae9bde",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors keep fuel, oils, paints, gas cylinders and chemicals at yards; whether such a place is a store under VLAREM II determines classification.",
+        "blind": true
+      },
+      "notes": "Wording verified against flemish-vlarem-ii-1995 art. 1.1.2 and against the 12 December 2026 version; flemish-vlarem-ii-1995-codex-2026-12-13 (consolidation with versions in force on 13 December 2026) was read for currency: art. 1.1.2 shown 'vanaf 2026-12-12' with the same definition. Single definition with its exclusions; no duplicate active record found."
+    },
+    {
+      "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+      "inputSha256": "c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "explanation": "Chapter 6.9 (art. 6.9.0.1) applies only to non-classified groundwater extractions and borings; the title and actor ('anyone who constructs or uses') do not say so, although the condition list carries the scope article. Classified extractions and borings fall under the parallel prohibitions of chapters 5.53 and 5.55 instead.",
+          "proposedCorrection": "Say 'non-classified' in the title and actor and point to the chapter 5.53/5.55 counterparts for classified installations.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7031adb5640329e6c78901f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c67e0db8ea46bb7d9310854e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9c123f096449e8f9ccf302e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction dewatering, foundation or geothermal borings and site wells can lie in a drinking-water protection zone.",
+        "blind": false
+      },
+      "notes": "Text of art. 6.9.1.1ter and art. 6.9.0.1 verified; flemish-vlarem-ii-1995-codex-2026-12-13 (consolidation with versions in force on 13 December 2026) was read for currency: art. 6.9.1.1ter still 'vanaf 2019-10-01', art. 6.9.0.1 'vanaf 2010-03-05', no later version. No duplicate active record states this non-classified prohibition."
+    },
+    {
+      "propositionId": "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+      "inputSha256": "24388c7463837f91eed5530dac11a5859d36ab7ee2df06d6605c0cc878d54a7a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e5", "e6", "e7", "e9", "e10", "e11", "e12", "e13", "e14"],
+          "explanation": "The record joins at least five separately operative rules: the scope of subsection 5.17.3.3 (art. 5.17.3.3.1 §§ 1-2), the compartment duty with its zero-distance derogation (art. 5.17.3.3.2 §§ 1-2), the prohibition of decanting into portable containers (art. 5.17.3.3.2 § 3), the regime for stores existing on 1 May 1999 with identification marks and a first expert examination (art. 5.17.3.3.17), and the rubric 17.1.2.2 classification thresholds of annex 1. Each has its own actor, trigger or timing and cannot be applied or reviewed as one rule.",
+          "proposedCorrection": "Split into (1) scope of subsection 5.17.3.3 incl. the 1 May 1999 exclusion; (2) art. 5.17.3.3.2 §§ 1-2 compartments; (3) art. 5.17.3.3.2 § 3 decanting ban; (4) art. 5.17.3.3.17 existing stores (all of 1°-4°); keep the rubric 17.1.2.2 thresholds as context or a separate classification record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e14"],
+          "explanation": "Art. 5.17.3.3.17, 1° exempts a tank already checked by an approved expert at construction and marked with the letter E, test date and stamp from the later marking duty; 4° (operator keeps the approval certificate and examination report available) and 2°-3° (content of the examination) are omitted. Art. 3.2.3.3 also applies art. 5.17.3.3.2 to existing storage only from 1 June 2018.",
+          "proposedCorrection": "Carry the marking exception, 2°-4° and the art. 3.2.3.3 date in the split existing-stores record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2baa2427b24a0171c9ae06fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32516b8808a4cc800890d9b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e92807ab558357bc2f583004",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cd32d96f43fa77ac217e2da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a334f56fc28a46f47841e213",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3.2.3.3: art. 5.17.3.3.2 for existing storage from 1 June 2018"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "24388c7463837f91eed5530dac11a5859d36ab7ee2df06d6605c0cc878d54a7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors keep propane or other gas tanks for site heating or at depots (rubric 17.1.2.2).",
+        "blind": false
+      },
+      "notes": "Quoted wording verified; flemish-vlarem-ii-1995-codex-2026-12-13 (consolidation with versions in force on 13 December 2026) was read for currency: art. 5.17.3.3.1 (2014-10-04), 5.17.3.3.2 (2015-06-01), 5.17.3.3.17 (2017-02-23) unchanged. No duplicate active record states these articles."
+    },
+    {
+      "propositionId": "lk-2a600532-88b4-42c4-bcb0-160650067ecc",
+      "inputSha256": "117d22c1468f96b40e7c306a9be1614840e9b422108fab18d51f6d6149aeb908",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Chapter 5.53 applies to rubric 53 installations (art. 5.53.1.1 § 1); its § 2 is shown only as '§ 2....' in the archived consolidation, so any further scope rule of that paragraph is unknown. The record does not mention the chapter scope or that gap.",
+          "proposedCorrection": "Add art. 5.53.1.1 § 1 (rubric 53) as scope evidence and record § 2 as not readable in the archive.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6ae632584b3dad89292cb6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d5ade63fb89a6a55777762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f7271307964007dca9a3bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.53.1.1 § 1 chapter scope rubric 53"
+        },
+        {
+          "passageId": "p-68bbf34722ac16e9d3759fd5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.53.1.1 § 2 elided ('§ 2....')"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II art. 5.53.1.1 § 2: the archived Codex consolidations show it only as '§ 2....'; its content was not available."
+      ],
+      "attestation": {
+        "propositionSha256": "117d22c1468f96b40e7c306a9be1614840e9b422108fab18d51f6d6149aeb908",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors construct and fill groundwater extractions and piezometers for dewatering and site works.",
+        "blind": false
+      },
+      "notes": "Wording verified; flemish-vlarem-ii-1995-codex-2026-12-13 (consolidation with versions in force on 13 December 2026) was read for currency: art. 5.53.5.2 still 'vanaf 2022-11-26'. Related notices (art. 5.55.1.3 § 3, art. 6.9.1.1) are separate rules, as the record says. No duplicate active record."
+    },
+    {
+      "propositionId": "lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec",
+      "inputSha256": "2d052c0b7c294b55bc9dfee03a4957303f707824e79c38762ba5d1ad63cce071",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "explanation": "The same definition, in the cited passage, ends with a second mapping: where the destination is set in a spatial implementation plan, 'woongebied met landelijk karakter' means the subcategory 'gebied voor wonen en landbouw'. The record states only the 'industriegebied' mapping.",
+          "proposedCorrection": "Add the 'woongebied met landelijk karakter' mapping as a further element or note it as stated in a separate record.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313e72fbca6825a3a6c88a65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-798f11a8784aabc0e5ac34fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4bee0f9e7e53cc4cea14e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2d052c0b7c294b55bc9dfee03a4957303f707824e79c38762ba5d1ad63cce071",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Classification thresholds for yard installations (e.g. rubrics 4.3, 15, 16.3, 17) depend on whether the site lies wholly in an industrial area.",
+        "blind": true
+      },
+      "notes": "Wording verified; flemish-vlarem-ii-1995-codex-2026-12-13 (consolidation with versions in force on 13 December 2026) was read for currency: 'Art. Toelichting (vanaf 2026-11-03)' with the same text. No duplicate active record."
+    },
+    {
+      "propositionId": "lk-318f3654-b53f-4e72-a4b7-08db1be633d3",
+      "inputSha256": "11b2d3b04d6949e2777f5caf4ea3e358c1fde07adb601c05503ffff0d9c39027",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e11", "e12"],
+          "explanation": "The rubric 6.4 and 17.3.2.1.1 classification thresholds and the 1985 zone-delineation criteria are separate rules already stated in their own records (e.g. lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56 for rubric 6.4, lk-220d70e6-d147-496a-839b-95f0be4b5c32 for rubric 17.3.2.1.1); here they are context, not part of the bund rule.",
+          "proposedCorrection": "Keep them as context (limitations or relationships) rather than as quantities of this rule.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "explanation": "The transitional deadlines for existing tanks in the same instrument (art. 5.6.1.3.17 § 6: 1 January 2003; art. 5.6.1.3.18 § 4: 1 June 2020; art. 3.2.3.3: 1 June 2018) are not in the record; they have all passed, so the rule applies now, but the timing array is empty.",
+          "proposedCorrection": "Add a timing note that the transitional dates for existing tanks have passed.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e61a5bce0b1ccc30e76113a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f709bf2fed2513da2c35910",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fda706a37f6bce5908d8dbc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc30cc60d5c9a4cc6a569292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fac2781995b20d44ec1be77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4b858bd3d792b75befebdbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fa0e166a226a0e54c523dab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06a4d3f37d70d8fe496ab93f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e47f66dc6ed1b579c3bc5169",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49095dc5291bd9b2a616870d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e36b14b9bb98104d413e0a91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.6.1.3.17 § 6 existing tanks by 1 January 2003"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.6.1.3.18 § 4 newly classified tanks by 1 June 2020"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3.2.3.3 from 1 June 2018"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "11b2d3b04d6949e2777f5caf4ea3e358c1fde07adb601c05503ffff0d9c39027",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Company depots and site tanks of non-GHS02 fuels and flammable liquids need a bund of the stated capacity.",
+        "blind": false
+      },
+      "notes": "Art. 5.6.1.3.7 §§ 1-3 verified word for word; flemish-vlarem-ii-1995-codex-2026-12-13 (consolidation with versions in force on 13 December 2026) was read for currency: still 'vanaf 2015-06-01'. Scope art. 5.6.1.1.1 § 1 and transport exclusion § 2 read. No duplicate: the rubric 17 counterpart lk-a8c8df04 is a different article."
+    },
+    {
+      "propositionId": "lk-323308df-b344-4dbf-b49a-d8e89417c98a",
+      "inputSha256": "b6b62a9faa577331cc455e8416d98bee0f440c4ba1632e99b8c39b17ed86e81a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "The permission applies 'without prejudice to' art. 5.2.4.1.2 § 1, which the record calls unread although it is archived: § 1, 1° refuses on any landfill waste under a landfill ban of the Materials Decree and its implementing decrees. VLAREMA art. 4.5.1 (version from 23 July 2026) bans landfilling of waste subject to the incineration ban of art. 4.5.2 § 1, which covers waste collected separately for recycling, waste fit for reuse or recycling and mixed construction and demolition waste not managed under subsection 5.2.16; VLAREMA art. 4.3.2 also requires inert rubble to be kept separate. Art. 5.2.4.1.8 § 2 further limits acceptance to waste expressly allowed in the landfill's permit. Stated without these limits, the record suggests rubble may generally be landfilled, which the binding texts largely exclude.",
+          "proposedCorrection": "Add as conditions the art. 5.2.4.1.2 § 1 refusals (in particular 1°, landfill bans under VLAREMA art. 4.5.1 with art. 4.5.2 § 1) and art. 5.2.4.1.8 § 2 (permit list), and remove the limitation that these articles were not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "explanation": "The provision is a permission addressed to the landfill operator ('kunnen ... worden gestort'), not a definition.",
+          "proposedCorrection": "The schema has no permission kind; describe the rule in title and action as an acceptance permission for the operator rather than a definition, or consider kind exception.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cd7a472c724eaf25867d4089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce326a3f14c1d5a266fc4916",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a7cad1cb5727602dbde0f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d664b78767ab5c1c0962a9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9753cbc97ed504100d239091",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.2.4.1.2 § 1, 1° landfill ban reference and 9° acceptance criteria"
+        },
+        {
+          "passageId": "p-bc6957d7fe149e803d4f172f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-vlarema-2012 art. 4.5.1 (version 1546416 from 2026-07-23) landfill ban"
+        },
+        {
+          "passageId": "p-25671b7be07839f285fc56ea",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-vlarema-2012 art. 4.5.2 § 1 (version 1546417) incineration ban incl. separately collected and recyclable waste and mixed C&D waste"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b6b62a9faa577331cc455e8416d98bee0f440c4ba1632e99b8c39b17ed86e81a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors produce rubble and demolition waste whose disposal route depends on these acceptance rules.",
+        "blind": false
+      },
+      "notes": "Art. 5.2.4.1.8 § 1, 6° wording verified; flemish-vlarem-ii-1995-codex-2026-12-13 (consolidation with versions in force on 13 December 2026) was read for currency: art. 5.2.4.1.8 still 'vanaf 2024-04-08', art. 5.2.4.1.2 'vanaf 2017-02-23'. Arts. 5.2.4.1.9 and 5.2.4.1.10 read (hazardous waste on category 2, category 1 landfills). No duplicate active record."
+    },
+    {
+      "propositionId": "lk-3252d8e5-419a-4ed0-8676-cb28c267fde8",
+      "inputSha256": "ded3fd19156a0a4fe29126e390469441fc92e9e2fa666d712ceee645aef2fd5c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "The record joins four duties with different triggers and transitional dates: the silt trap and hydrocarbon separator for uncovered outdoor waste storage (art. 5.2.1.7 § 5, second paragraph, from 26 September 2023 for older permits), the sectoral discharge standards of annex 5.3.2, 48° above 4,000 t, the preventive measures at or below 4,000 t, and the covered storage of annex 5.2.1.7 waste (§ 6, from 1 October 2022 for older permits). The § 6 covered-storage duty is already stated in the active record lk-5630dae9-fb04-44e4-a604-4a86e2547154, so its inclusion here duplicates that rule.",
+          "proposedCorrection": "Split into (1) § 5 second paragraph silt trap and separator with the 26 September 2023 date; (2) § 5 third and fourth paragraphs discharge regime by capacity with annex 5.3.2, 48°; drop the § 6 covered-storage part and keep lk-5630dae9-fb04-44e4-a604-4a86e2547154 for it.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "§ 5, first paragraph (contaminated rainwater is collected and treated like the installation's other wastewater) frames the duties and is not mentioned.",
+          "proposedCorrection": "Mention § 5, first paragraph, as context in the split records.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d831405a68e10b3f11cc7df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932f3fe31ae03908c22a466d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f29cdfa6390b49635705acd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6148294db56429603348ce44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd76128f3e8b032d22383fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe38a89c61bd96dcf5a9d92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cfe6869f60d72bfb88586fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ded3fd19156a0a4fe29126e390469441fc92e9e2fa666d712ceee645aef2fd5c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors operating waste storage yards (rubrics 2.1-2.2), e.g. for construction waste, store waste outdoors.",
+        "blind": false
+      },
+      "notes": "Wording verified; flemish-vlarem-ii-1995-codex-2026-12-13 (consolidation with versions in force on 13 December 2026) was read for currency: art. 5.2.1.7 still 'vanaf 2022-11-26'."
+    },
+    {
+      "propositionId": "lk-33691ffe-4944-446a-9ff3-45331b83ccfe",
+      "inputSha256": "1bd22ec3abc438603e6ea70bb8e81372e19a9218786c53314437b6d2d5193647",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "explanation": "The same instrument derogates from art. 5.53.3.1, which the record leaves unchecked: art. 5.53.6.1/2.3 (from 6 October 2024) removes the meter duty for drainages of subrubric 53.3; for construction dewatering (subrubric 53.2) art. 5.53.6.1.4 (from 8 April 2025) keeps the art. 5.53.3.1 meter, adds meters for water not returned or put to use, and provides that a venting system on above-ground pumps is not a tapping point under conditions; art. 5.53.6.2.4 sets per-direction meters and a tap only after a meter on a bleed line for installations that pump in several directions. The record's limitation that applicability to temporary construction dewatering 'was not checked' leaves unknown what the archived binding text settles.",
+          "proposedCorrection": "Add the drainage exemption (art. 5.53.6.1/2.3) and the derogations of arts. 5.53.6.1.4 and 5.53.6.2.4 as exceptions with their dates, and state that the meter duty applies to construction dewatering under art. 5.53.6.1.4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68bbf34722ac16e9d3759fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ae632584b3dad89292cb6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d5ade63fb89a6a55777762",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-428476a844aaeede9f702335",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.53.6.1/2.3 drainage exemption"
+        },
+        {
+          "passageId": "p-de0cff12491d34fb83946353",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.53.6.1.4 construction dewatering meters and venting derogation"
+        },
+        {
+          "passageId": "p-5c4900c5dfba2e50eeca4794",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.53.6.2.4 derogation for multi-direction pumping"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II art. 5.53.1.1 § 2: shown only as '§ 2....' in the archived consolidations."
+      ],
+      "attestation": {
+        "propositionSha256": "1bd22ec3abc438603e6ea70bb8e81372e19a9218786c53314437b6d2d5193647",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction dewatering (subrubric 53.2) by contractors is a rubric 53 groundwater extraction.",
+        "blind": false
+      },
+      "notes": "Art. 5.53.3.1 wording verified; flemish-vlarem-ii-1995-codex-2026-12-13 (consolidation with versions in force on 13 December 2026) was read for currency: still 'vanaf 2022-11-26'; arts. 5.53.3.2 and 5.53.3.3 (meter types, technical file, from 6 October 2024) are separate rules. No duplicate active record (lk-1054aa7f and lk-1e6df3ba state the derogating articles)."
+    },
+    {
+      "propositionId": "lk-355d657b-c1e0-49d0-b445-7667de0580e8",
+      "inputSha256": "1e1f88d651de07a61a86eb0e89885dd9584652c59cf32066292f392963a3f2c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "explanation": "The title lists the general conditions as if complete; art. 6.2.2.4.1 § 1 also includes 1° disinfection of water with dangerous pathogens, 5° hazardous-substance limits and 6° no floating layer. The limitation discloses the omission, so it is not misleading in the record itself.",
+          "proposedCorrection": "Mark the list in the title as 'among others' or add 1°, 5° and 6°.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4afabf6a720482c9c46581ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5593a0901aff28677fd7f8c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2442e479bc99704bd107da92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d97920c333f3fd60384b079",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-870c71c51f6f557200b8b76f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df3169f40aa954844459463c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a738f4a0c32c6646e41b2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b749efec27c5d65606202d98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1e1f88d651de07a61a86eb0e89885dd9584652c59cf32066292f392963a3f2c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors build or install individual treatment installations and rebuild dwellings in individually optimised outlying areas.",
+        "blind": true
+      },
+      "notes": "Wording verified; flemish-vlarem-ii-1995-codex-2026-12-13 (consolidation with versions in force on 13 December 2026) was read for currency: art. 6.2.2.4.1 still 'vanaf 2017-02-23' with no end date. The classified counterpart lk-d5ea6a0e (art. 4.2.8.1.1) is a different rule; no duplicate active record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.0,
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099"
+    }
+  ],
+  "notes": "Blind for lk-23c27a0f, lk-2be12d60 and lk-355d657b; the other seven are listed in knownReviewExposure and attested blind false, but the law was verified independently against flemish-vlarem-ii-1995 and the Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, SHA-256 7745d8da…), which was read for currency only and is not cited as a passage."
+}

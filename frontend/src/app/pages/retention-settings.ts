@@ -15,6 +15,11 @@ type Period =
 type RetentionPolicy = Readonly<Record<Period, number | null>> & {
   /** Decided expense receipts: always set, seven years until changed (ADR 0037 amendment). */
   readonly receiptYears: number;
+  /**
+   * Days after a site was archived that its coordinator's link to a person is kept: always set,
+   * 365 until changed (ADR 0012 amendment of 7 December 2026).
+   */
+  readonly coordinatorLinkDays: number;
   readonly version: number;
 };
 
@@ -151,6 +156,27 @@ const FIELDS: readonly PeriodField[] = [
           {{ i18n.t('settings.receiptReference') }} {{ i18n.t('settings.retentionLaw') }}
         </span>
       </div>
+      <div class="field receipt-field">
+        <label class="field-label" for="coordinator-link-days">{{
+          i18n.t('settings.coordinatorLinkDays')
+        }}</label>
+        <input
+          id="coordinator-link-days"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          max="365"
+          step="1"
+          required
+          aria-describedby="coordinator-link-days-hint"
+          [disabled]="policy() === null"
+          [value]="coordinatorLinkDays()"
+          (input)="coordinatorLinkDays.set(+$any($event.target).value)"
+        />
+        <span id="coordinator-link-days-hint" class="muted small">{{
+          i18n.t('settings.coordinatorLinkHint')
+        }}</span>
+      </div>
       @if (message(); as message) {
         <p
           class="notice"
@@ -182,6 +208,7 @@ export class RetentionSettings implements OnInit {
     mileageYears: null,
   });
   protected readonly receiptYears = signal(7);
+  protected readonly coordinatorLinkDays = signal(365);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
 
@@ -205,6 +232,7 @@ export class RetentionSettings implements OnInit {
       mileageYears: policy.mileageYears,
     });
     this.receiptYears.set(policy.receiptYears);
+    this.coordinatorLinkDays.set(policy.coordinatorLinkDays);
   }
 
   private fail(error: unknown): void {
@@ -231,6 +259,7 @@ export class RetentionSettings implements OnInit {
         await this.api.send<RetentionPolicy>('PUT', '/retention-policy', {
           ...this.years(),
           receiptYears: this.receiptYears(),
+          coordinatorLinkDays: this.coordinatorLinkDays(),
           version: current.version,
         }),
       );

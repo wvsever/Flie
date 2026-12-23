@@ -24,6 +24,7 @@ const DEFAULTS: CompanyChoices = {
     subcontractorCounting: null,
     agencyAttendance: null,
     withholding: null,
+    payments: null,
     invoiceArchive: null,
     workerInvoiceFields: null,
     workerScreens: null,
@@ -63,6 +64,11 @@ describe('CompanyChoicesPage', () => {
         { status: 403, statusText: 'Forbidden' },
       );
     else retention.flush(preview);
+    http.expectOne('/api/v1/counterparty-payment-retention').flush({
+      today: '2026-12-23',
+      years: 7,
+      deletable: Array.from({ length: 30 }, (_, index) => (index < 3 ? 2 : 0)),
+    });
     http.expectOne('/api/v1/payroll-policy').flush({ agencyWorkers: 'leave-out', version: 0 });
     await settle(fixture);
     root = fixture.nativeElement as HTMLElement;
@@ -86,6 +92,7 @@ describe('CompanyChoicesPage', () => {
       'Declaration of works: “one single subcontractor”',
       'Official attendance of agency and posted workers',
       'Withholding checks: how long, and evidence',
+      'Payments to companies: how long they are kept',
       'Invoices: Flie as the company’s archive',
       'Receipts: supplier and invoice number from workers',
       'What a worker’s phone shows',
@@ -157,6 +164,7 @@ describe('CompanyChoicesPage', () => {
       agencyAttendance: 'rsz-service',
       withholdingYears: 7,
       withholdingEvidence: 'optional',
+      paymentYears: 7,
       invoiceArchive: true,
       workerInvoiceFields: true,
       workerExpenseReceipts: false,

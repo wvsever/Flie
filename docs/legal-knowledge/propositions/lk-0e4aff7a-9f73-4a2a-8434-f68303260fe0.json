@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-0e4aff7a-9f73-4a2a-8434-f68303260fe0",
   "kind": "obligation",
-  "title": "AI literacy support measures",
+  "title": "Providers and deployers of AI systems must take measures to support the AI literacy of their staff and of others who operate or use the systems on their behalf",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
   "evidence": [
@@ -25,37 +25,60 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze verplichting houdt niet in dat aanbieders of gebruiksverantwoordelijken een bepaald niveau van AI-geletterdheid moeten waarborgen voor personen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-9f7362368c322e877dbee96a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "en houden daarbij rekening met hun technische kennis, ervaring, onderwijs en opleiding en de context waarin de AI-systemen zullen worden gebruikt, evenals met de personen of groepen personen ten aanzien van wie de AI-systemen zullen worden gebruikt."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de hoofdstukken I en II van toepassing met ingang van 2 februari 2025, met uitzondering van artikel 5, lid 1, eerste alinea, punten b bis) en b ter), en artikel 5, leden 1 bis en lid 1 ter, die van toepassing zijn met ingang van 2 december 2026;"
     }
   ],
   "actor": {
-    "text": "Providers and deployers of AI systems.",
+    "text": "Providers and deployers of AI systems, whether or not the system is high-risk.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Take measures supporting development of AI literacy among personnel and other operators/users acting on their behalf.",
+    "text": "Take measures to support the development of AI literacy of their staff and of other persons who operate and use AI systems on their behalf.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The measures take into account the technical knowledge, experience, education and training of those people, the context in which the AI systems will be used, and the persons or groups of persons on whom the systems will be used.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "The obligation does not require guaranteeing a particular literacy level.",
+      "text": "Providers and deployers need not guarantee a particular level of AI literacy for anyone.",
       "evidenceIds": ["e2"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Chapter I, which contains Article 4, applies from 2 February 2025.",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Archived consolidated text of 27 July 2026. Verify article 113 staggered application dates, role, article 2 scope, article 6 classification, applicable annexes and amendments before any product rule; no high-risk classification inferred.",
-    "Partial package research; empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
+    "Read in the archived Dutch consolidated text of 27 July 2026, which is for information only and includes Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026) and two corrigenda. The authentic Official Journal acts, the amending regulation itself and any change after 27 July 2026 are not in the archive.",
+    "Article 4 is marked as replaced by Regulation (EU) 2026/1744. The quoted wording stands in the consolidation dated 27 July 2026; the earlier wording, and the provision fixing the day on which the new wording took effect, are not in the archive. The quoted wording must not be read back to 2 February 2025.",
+    "The exclusions of Article 2 (for example personal non-professional use) are not modelled here.",
+    "Research proposition, not validated and not an executable rule. Empty claim lists do not establish that no other condition or exception exists."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
-    "propositionSha256": "63a00e80e75e816ab6666ea68f6b78603fb3c0389e025f37922b123927a1c3ce",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Art. 4 of the AI Act was read in full: providers and deployers take measures to support AI literacy of staff and others using AI systems on their behalf, without guaranteeing a level. A company that uses an AI agent to operate Flie is a deployer of that system."
-  }
+  "review": null
 }

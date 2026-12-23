@@ -57,6 +57,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   agencyAttendance: view.agencyAttendance,
   withholdingYears: view.withholdingYears,
   withholdingEvidence: view.withholdingEvidence,
+  paymentYears: view.paymentYears,
   invoiceArchive: view.invoiceArchive,
   workerInvoiceFields: view.workerInvoiceFields,
   workerExpenseReceipts: view.workerExpenseReceipts,

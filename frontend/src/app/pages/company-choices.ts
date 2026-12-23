@@ -15,7 +15,7 @@ import type { AgencyPayrollChoice } from '../shared/payroll';
 export type SubcontractorCounting = 'every-level' | 'direct-only';
 export type AgencyAttendance = 'rsz-service' | 'flie';
 export type WithholdingEvidence = 'optional' | 'every-check';
-/** GET /withholding-check-retention: `deletable[n - 1]` checks go with n years kept. */
+/** What the next nightly run would delete: `deletable[n - 1]` records go with n years kept. */
 export interface WithholdingRetentionPreview {
   readonly today: string;
   readonly years: number;
@@ -25,6 +25,7 @@ export type ChoiceCard =
   | 'subcontractorCounting'
   | 'agencyAttendance'
   | 'withholding'
+  | 'payments'
   | 'invoiceArchive'
   | 'workerInvoiceFields'
   | 'workerScreens'
@@ -77,6 +78,8 @@ export interface CompanyChoices {
   readonly agencyAttendance: AgencyAttendance;
   readonly withholdingYears: number;
   readonly withholdingEvidence: WithholdingEvidence;
+  /** Years a payment recorded by hand is kept (ADR 0053 amendment); absent from an older server. */
+  readonly paymentYears?: number;
   readonly invoiceArchive: boolean;
   /** Whether the worker's receipt form asks for the supplier and invoice number; off by default. */
   readonly workerInvoiceFields: boolean;
@@ -286,7 +289,7 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
               }}</span>
             </div>
             <p id="withholding-years-effect" class="muted small" data-withholding-rule>
-              @if (valid()) {
+              @if (validYears(draftYears())) {
                 {{ i18n.t('choices.withholding.rule', { years: draftYears() }) }}
               }
               @if (retentionEffect(); as effect) {
@@ -320,6 +323,47 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
               <dd>{{ i18n.t('choices.withholding.who') }}</dd>
             </dl>
             <p class="muted small" data-changed>{{ changed('withholding') }}</p>
+          </section>
+
+          <section class="card" aria-labelledby="choice-payments">
+            <h2 id="choice-payments">{{ i18n.t('choices.payments.title') }}</h2>
+            <p>{{ i18n.t('choices.payments.question') }}</p>
+            <div class="field">
+              <label class="field-label" for="payment-years">{{
+                i18n.t('choices.payments.years')
+              }}</label>
+              <input
+                id="payment-years"
+                type="number"
+                min="1"
+                max="30"
+                required
+                aria-describedby="payment-years-hint payment-years-effect"
+                [value]="draftPaymentYears()"
+                (input)="draftPaymentYears.set(+$any($event.target).value)"
+              />
+              <span id="payment-years-hint" class="muted small">{{
+                i18n.t('choices.withholding.yearsHint')
+              }}</span>
+            </div>
+            <p id="payment-years-effect" class="muted small">
+              @if (validYears(draftPaymentYears())) {
+                {{ i18n.t('choices.payments.rule', { years: draftPaymentYears() }) }}
+              }
+              @if (paymentEffect(); as effect) {
+                <strong data-payment-effect>{{ effect }}</strong>
+              }
+            </p>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.payments.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.withholding.who') }}</dd>
+            </dl>
+            <p>
+              <a routerLink="/withholding-checks/payments">{{ i18n.t('choices.payments.link') }}</a>
+            </p>
+            <p class="muted small" data-changed>{{ changed('payments') }}</p>
           </section>
 
           <section class="card" aria-labelledby="choice-archive">
@@ -538,6 +582,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftAgency = signal<AgencyAttendance>('rsz-service');
   protected readonly draftYears = signal(7);
   protected readonly draftEvidence = signal<WithholdingEvidence>('optional');
+  protected readonly draftPaymentYears = signal(7);
   protected readonly draftArchive = signal(false);
   protected readonly draftWorkerFields = signal(false);
   protected readonly draftScreens = signal<WorkerScreenValues>(NO_SCREENS);
@@ -550,8 +595,8 @@ export class CompanyChoicesPage implements OnInit {
   /** Advice under the years: how many checks the next run would delete with the years typed. */
   protected readonly retentionEffect = computed<string | null>(() => {
     const preview = this.retention();
-    if (preview === null || !this.valid()) return null;
     const years = this.draftYears();
+    if (preview === null || !this.validYears(years)) return null;
     const count = preview.deletable[years - 1];
     if (count === undefined) return null;
     const year = Number(preview.today.slice(0, 4)) - years;
@@ -560,13 +605,24 @@ export class CompanyChoicesPage implements OnInit {
       ? this.i18n.t('choices.withholding.deletesOne', { years, year })
       : this.i18n.t('choices.withholding.deletesMany', { years, year, count });
   });
+  /** The same for payments recorded by hand. */
+  protected readonly paymentRetention = signal<WithholdingRetentionPreview | null>(null);
+  protected readonly paymentEffect = computed<string | null>(() => {
+    const preview = this.paymentRetention();
+    const years = this.draftPaymentYears();
+    const count = preview?.deletable[years - 1];
+    if (preview === null || count === undefined) return null;
+    const year = Number(preview.today.slice(0, 4)) - years;
+    return count === 0
+      ? this.i18n.t('choices.payments.deletesNone', { years })
+      : this.i18n.t('choices.payments.deletes', { years, year, count });
+  });
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
-  protected readonly valid = computed(() => {
-    const years = this.draftYears();
-    return Number.isInteger(years) && years >= 1 && years <= 30;
-  });
+  protected readonly valid = computed(
+    () => this.validYears(this.draftYears()) && this.validYears(this.draftPaymentYears()),
+  );
 
   ngOnInit(): void {
     void this.load();
@@ -585,11 +641,21 @@ export class CompanyChoicesPage implements OnInit {
       })
       .catch(() => undefined);
     void this.api
+      .get<WithholdingRetentionPreview>('/counterparty-payment-retention')
+      .then((preview) => {
+        this.paymentRetention.set(preview);
+      })
+      .catch(() => undefined);
+    void this.api
       .get<{ agencyWorkers: AgencyPayrollChoice }>('/payroll-policy')
       .then((policy) => {
         this.payrollChoice.set(policy.agencyWorkers);
       })
       .catch(() => undefined);
+  }
+
+  protected validYears(years: number): boolean {
+    return Number.isInteger(years) && years >= 1 && years <= 30;
   }
 
   protected payrollKey(choice: AgencyPayrollChoice): MessageKey {
@@ -632,6 +698,7 @@ export class CompanyChoicesPage implements OnInit {
     this.draftAgency.set(choices.agencyAttendance);
     this.draftYears.set(choices.withholdingYears);
     this.draftEvidence.set(choices.withholdingEvidence);
+    this.draftPaymentYears.set(choices.paymentYears ?? 7);
     this.draftArchive.set(choices.invoiceArchive);
     this.draftWorkerFields.set(choices.workerInvoiceFields);
     this.draftScreens.set(
@@ -667,6 +734,7 @@ export class CompanyChoicesPage implements OnInit {
           agencyAttendance: this.draftAgency(),
           withholdingYears: this.draftYears(),
           withholdingEvidence: this.draftEvidence(),
+          paymentYears: this.draftPaymentYears(),
           invoiceArchive: this.draftArchive(),
           workerInvoiceFields: this.draftWorkerFields(),
           ...this.draftScreens(),

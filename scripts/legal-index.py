@@ -904,7 +904,7 @@ def load_source(root, source):
     return blocks, notes, status if blocks else "MANUAL_REVIEW"
 
 
-def source_md(source, rows, notes, state, topics):
+def source_md(source, rows, notes, state, topics, recopy=None):
     id_, file = source["id"], source.get("file")
     out = ["# " + md(source["title"]), "", "[Back to generated index](../README.md)", "",
            f"- Source ID: {id_}", f"- Authority: {source['authority']}",
@@ -915,6 +915,12 @@ def source_md(source, rows, notes, state, topics):
            "- Recheck after: " + source.get("recheckAfter", "not recorded"), ""]
     if file:
         out.append(f"[Original archived file](../../../../legal-sources/{file})")
+    if source.get("recopyOf"):
+        out.extend(["", f"New copy of [{source['recopyOf']}]({source['recopyOf']}.md), whose archived page lost characters. "
+                    "Quote this copy in new evidence."])
+    if recopy:
+        out.extend(["", f"Lost characters are readable in the new copy [{recopy}]({recopy}.md). "
+                    "This copy stays because existing evidence quotes it."])
     if topics:
         out.extend(["", "Explicit source-ID mentions in regulatory register: " +
                     ", ".join(f"[{t}](../topics/{t.lower()}.md)" for t in topics)])
@@ -982,6 +988,7 @@ def build(root=ROOT):
     passage_count = encoding_review = 0
     counts = collections.Counter()
     by_id = {s["id"]: s for s in sources}
+    recopies = {s["recopyOf"]: s["id"] for s in sources if s.get("recopyOf")}
     # Extract concurrently but render and release each source in manifest order.
     for source, (blocks, notes, state) in zip(sources, ordered_load(root, sources)):
         id_ = source["id"]
@@ -991,12 +998,13 @@ def build(root=ROOT):
         if rows:
             files[f"passages/{id_}.jsonl"] = "".join(
                 jsonline({k: v for k, v in row.items() if k not in PASSAGE_DROPPED}) + "\n" for row in rows)
-        files[f"sources/{id_}.md"] = source_md(source, rows, notes, state, links[id_])
+        files[f"sources/{id_}.md"] = source_md(source, rows, notes, state, links[id_], recopies.get(id_))
         uncertain = any(note.startswith(ENCODING_REVIEW) for note in notes)
         encoding_review += uncertain
         index.append({**({"encodingReview": True} if uncertain else {}), "id": id_, "title": source["title"], "authority": source["authority"],
                       "status": source["status"], "extraction": state, "passages": len(rows),
-                      "sha256": source.get("sha256"), "file": source.get("file"), "topics": links[id_]})
+                      "sha256": source.get("sha256"), "file": source.get("file"), "topics": links[id_],
+                      **({"recopyOf": source["recopyOf"]} if source.get("recopyOf") else {})})
     lines = ["# Generated legal source navigation", "", "[How to use this index](../README.md)", "",
              "Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.", "",
              f"Sources: {len(sources)}. Passage ranges: {passage_count}.", "", "## Extraction status", ""]

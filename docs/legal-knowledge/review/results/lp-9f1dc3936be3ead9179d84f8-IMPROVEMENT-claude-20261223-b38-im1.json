@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9f1dc3936be3ead9179d84f8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b38-im1"
+  },
+  "baseCommit": "2145c5788e23e1841a3a419af86e560b89a6e557",
+  "startedAt": "2026-12-23T12:14:23Z",
+  "completedAt": "2026-12-23T12:20:07Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-0987a06b-f5bc-4e19-9b48-d8c19774aa94",
+    "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+    "lk-442912f8-44e1-429a-9dc0-af77221fec81",
+    "lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840",
+    "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872",
+    "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0987a06b-f5bc-4e19-9b48-d8c19774aa94",
+      "inputSha256": "3582ba345f224366266cd0c8fe418e84b1c3b438a77fd00db642647f9558c119",
+      "outputSha256": "1a85357f694516b5f0a05d2743e12fdde54d7ba1d3bd9aa1e03cb977aef709bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[chatgpt-p1007-20261214-2110 f1] The denominator is not explicit; CJEU C-106/14 interprets the Article 33 threshold per constituent article in a complex product, not on total product mass. The Dutch wording on Article 59 is misleading; identification on the Candidate List must be explicit.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Article 59(1) identification, the definitions of article, supplier and recipient (consumers excluded) and the strict threshold are now quoted and stated. The per-constituent-article denominator is kept as an explicit unknown because judgment C-106/14 is not archived and cannot be quoted; the limitation reports what the reviewer read and warns against using total product weight.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5"],
+          "evidenceIds": ["e1"],
+          "missingSource": "CJEU 10 September 2015, C-106/14 (ECLI:EU:C:2015:576, CELEX 62014CJ0106): not in the archive; cited from the review finding only"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d551cd1f36c9232f749b1a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d95b8eb8cf9320e142e1339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f617aa86353f6ff4884692a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e4a24c202e00d56f870bdd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebb6fb022813f85c87bd67d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "CJEU 10 September 2015, C-106/14 (ECLI:EU:C:2015:576, CELEX 62014CJ0106): not in the archive; cited from the review finding only",
+        "Authentic Official Journal text and full amendment chain of Regulation (EC) No 1907/2006; only the archived Dutch consolidation was read",
+        "Current Candidate List"
+      ]
+    },
+    {
+      "propositionId": "lk-442912f8-44e1-429a-9dc0-af77221fec81",
+      "inputSha256": "9a3f05d9443b434e42b1ce4907c888a73dc432b498d377fa6e98e7874d92ec7b",
+      "outputSha256": "6d735e89bea5742400f390dc5ee11a3da94212e1f5ed0527b8f3bb36694e590e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[chatgpt-p1007-20261214-2110 f1] The denominator is not stated and the Article 59(1) identification condition is vague. CJEU C-106/14, paragraph 82 and operative part 2, establishes the constituent-article calculation for complex products.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The Article 59(1) identification condition and the definitions of article and supplier are now quoted; the strict 0.1% w/w threshold, 45 days and free supply are kept. The denominator is an explicit unknown because judgment C-106/14 is not archived and cannot be quoted. The Dutch quotation is unchanged and its odd wording is recorded as a limitation.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "CJEU 10 September 2015, C-106/14 (ECLI:EU:C:2015:576, CELEX 62014CJ0106): not in the archive; cited from the review finding only",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d551cd1f36c9232f749b1a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d95b8eb8cf9320e142e1339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f617aa86353f6ff4884692a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e4a24c202e00d56f870bdd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebb6fb022813f85c87bd67d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "CJEU 10 September 2015, C-106/14 (ECLI:EU:C:2015:576, CELEX 62014CJ0106): not in the archive; cited from the review finding only",
+        "Authentic Official Journal text and full amendment chain of Regulation (EC) No 1907/2006; only the archived Dutch consolidation was read",
+        "Current Candidate List"
+      ]
+    },
+    {
+      "propositionId": "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+      "inputSha256": "586e72cea0f5e9f6dca576da89ed153f7f92d0063fbe326e8f836c1faec281b5",
+      "outputSha256": "8ed67eab1207b6cd1378e3675af9d1578ed8beffd699f41dcd3e902f4450cfc6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[chatgpt-p1007-20261214-2110 f1] Article 38(1) refers to reporting before commencing or continuing the use, while Article 39(2) gives the initial six-month compliance period. The record leaves timing empty and only says to verify the interaction.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing now states both provisions with quotations and says that the six months run from receipt of the registration number and are not a new period per use. The Article 39(2) record is linked, the Article 37(4) triggers are quoted, and the Title V exclusions of Article 2(5) and 2(7) are exceptions. The combined effect after the six months is left open in a limitation.",
+          "resolutionEvidence": ["e1", "e6", "e7", "e8", "e9", "e10", "e13"],
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-687c240e00982f442c81be8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1dde55bfca38f7c8047a24c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text and full amendment chain of Regulation (EC) No 1907/2006; only the archived Dutch consolidation was read"
+      ]
+    },
+    {
+      "propositionId": "lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840",
+      "inputSha256": "79b4735e0186ce36d7ab664c3670958f7de941dbc9eadbb87956f7aa2db5abb9",
+      "outputSha256": "eb795a7a0d0ba5415b51ae09e216e5304149cf1e860b0267e77a9e8524ba51e1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[chatgpt-p1007-20261214-2110 f1] The scientific R&D exception lacks its controlled-conditions and strict annual quantity boundary; entry-specific PPORD and the Article 67(2) scope are not explicit. A generic R&D label could wrongly permit industrial use.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The Article 3(23) definition with controlled conditions and less than 1 tonne per year is quoted, product and process research is separated with its entry-specific maximum, and Article 67(2) and the Article 2(1) and 2(2) exclusions are added. The existing record for Article 3(23), lk-de20d719-fd52-40de-bf9f-6ea9934a08ea, is REJECTED, so the definition is quoted directly and not linked.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ],
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f06b49443e3e56821b12955",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a07f77b8a62028b95d18ec41",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text and full amendment chain of Regulation (EC) No 1907/2006; only the archived Dutch consolidation was read",
+        "Individual Annex XVII entries other than those covered by their own records",
+        "Acts replacing the directives cited in Articles 2 and 67(2)"
+      ]
+    },
+    {
+      "propositionId": "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872",
+      "inputSha256": "cdb3abe04b930e31d183be7d60abea2990b0bb6325deeba13c1fb458280a369f",
+      "outputSha256": "4a394de345f5a03b67acd7ab28c80e377bd27a3ad0d226a8f7a5879ed2e97407",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[chatgpt-p1007-20261214-2110 f1] Article 2(6) expressly excludes Title IV for specified finished mixtures intended for the final user; the Article 31(4) public-sale exception alone is not the complete scope boundary.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The Article 2(6) exclusion is quoted with each of its four categories and stated as an exception next to the unchanged Article 31(4) exception; the independent triggers of Article 31(1)(b), (c) and 31(3) are named in the limitation.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7", "e8"],
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text and full amendment chain of Regulation (EC) No 1907/2006; only the archived Dutch consolidation was read",
+        "The product legislation named in Article 2(6)"
+      ],
+      "notes": "The older finding on Article 31(4) (chatgpt-p1-007-20261212-0951 f1) was made on digest 677a8bc186 and is already met by the current exception."
+    },
+    {
+      "propositionId": "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32",
+      "inputSha256": "729e2395b6bf50c0d3896b22ad68cb65e531945f9daf9d041e41a407c81b3507",
+      "outputSha256": "23fcd6d1800883908799f0d18fabf873d884354f68711fce05274dadccf499e5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[chatgpt-p1007-20261214-2110 f1] Article 2(6) excludes specified finished mixtures intended for the final user from Title IV even if no SDS is required; that exclusion is absent. The recipient is not explicit in the action.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The Article 2(6) exclusion is quoted with each category and stated as an exception. The action names the recipient and the Article 3(34) definition is a condition. The scope stays limited to points (c) and (d); points (a) and (b) and the update duty remain separate.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "e11", "e12"],
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87a45f3b3b6510e099eb0a9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e4a24c202e00d56f870bdd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2becad2c0a1f877a0eb532",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text and full amendment chain of Regulation (EC) No 1907/2006; only the archived Dutch consolidation was read",
+        "The product legislation named in Article 2(6)"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-35581598-82f6-4592-995d-3761d3ac1838",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.history fr-9ef69bb4-f974-4c2c-baa3-1890a6227232",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "notes": "Improvement of six REACH records after the independent reviews of 14 December 2026."
+}

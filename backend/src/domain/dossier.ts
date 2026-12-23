@@ -10,6 +10,8 @@ export const WORKER_DOCUMENT_KINDS = ['limosa', 'a1', 'work-permit', 'qualificat
 export const EMPLOYER_DOCUMENT_KINDS = [
   'liability-insurance',
   'accident-insurance',
+  'ten-year-insurance',
+  'recognition',
   'other',
 ] as const;
 export type DocumentKind =
@@ -21,6 +23,8 @@ export const DOCUMENTS_PER_SUBJECT = 20;
 
 /** The kinds that carry a name of their own. */
 const LABELLED: readonly DocumentKind[] = ['qualification', 'other'];
+/** The kinds that may name the insurer, or the category and class (BC36). */
+const MAY_BE_LABELLED: readonly DocumentKind[] = ['ten-year-insurance', 'recognition'];
 
 /**
  * The countries whose institutions issue A1 certificates: the EU, EEA and Switzerland, plus the
@@ -143,7 +147,7 @@ export function readDocument(
 
   const label = optional('label', 60);
   if (!label.valid) return bad('label', 'length');
-  if (LABELLED.includes(known) !== (label.value !== null))
+  if (!MAY_BE_LABELLED.includes(known) && LABELLED.includes(known) !== (label.value !== null))
     return bad('label', LABELLED.includes(known) ? 'required' : 'not-allowed');
   const reference = optional('reference', 40);
   if (!reference.valid) return bad('reference', 'length');

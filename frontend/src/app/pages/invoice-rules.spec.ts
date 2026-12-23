@@ -2,7 +2,6 @@ import type { BillableSources, InvoiceDetail, InvoiceLine } from '../api/models'
 import {
   divideRounded,
   hoursFromMinutes,
-  invoiceAdvice,
   invoiceCsv,
   lineNet,
   overQuoted,
@@ -232,24 +231,6 @@ describe('invoice rules', () => {
     );
     expect(draft).toContain('"draft"');
     expect(draft).toContain('"544.50"');
-  });
-
-  it('lists what to check with an accountant, never blocking', () => {
-    expect(invoiceAdvice(detail(), null)).toEqual([]);
-    expect(
-      invoiceAdvice(
-        detail({ state: 'draft', billToAddress: '', paymentTermDays: null }, [
-          line({ taxRateBasisPoints: 0, taxLabel: '0%' }),
-        ]),
-        { sellerVatNumber: null, sellerAddress: '' },
-      ),
-    ).toEqual([
-      'seller-vat-number',
-      'seller-address',
-      'customer-address',
-      'no-due-date',
-      'zero-rate-without-statement',
-    ]);
   });
 
   it('works out what is left to bill', () => {

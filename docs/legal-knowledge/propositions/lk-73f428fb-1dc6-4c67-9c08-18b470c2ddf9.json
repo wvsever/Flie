@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
   "kind": "obligation",
-  "title": "Brussels ordinance of 20 June 2013 on pesticide use, art. 14, § 2 (in force 19 May 2017): a person who fails the basic examination for a phytolicence can take it again after regularly following the basic training of art. 15",
+  "title": "Brussels ordinance of 20 June 2013 on pesticide use, art. 14, § 2, with art. 3, § 1, 2° of the decree of 31 March 2017 (in force 19 May 2017): a person who fails the basic examination for a phytolicence can take it again after regularly following the basic training of art. 15, holding a valid basic-training certificate for the same phytolicence type",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
   "evidence": [
@@ -35,6 +35,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Inwerkingtreding : 19 mei 2017"
+    },
+    {
+      "id": "e4",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "sourceSha256": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zij die in het bezit zijn van een geldig attest van basisopleiding voor hetzelfde type fytolicentie."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "sourceSha256": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zij die het voor de eerste maal afleggen zonder de bijhorende basisopleiding te hebben gevolgd; of"
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "sourceSha256": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a",
+      "passageId": "p-8eb81eccb9cea10ef83fe3c7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het attest van basisopleiding is geldig gedurende 3 jaar vanaf de datum van afgifte en laat de houder toe om twee maal het basisexamen af te leggen."
     }
   ],
   "actor": {
@@ -42,13 +72,17 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Follows the basic training of art. 15 before taking the basic examination again.",
-    "evidenceIds": ["e1"]
+    "text": "Must have followed the basic training of art. 15, and hold a valid certificate of it, before taking the basic examination again.",
+    "evidenceIds": ["e1", "e4"]
   },
   "conditions": [
     {
       "text": "The basic training was followed regularly ('op regelmatige wijze').",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The candidate holds a valid basic-training certificate for the same phytolicence type; the only other admission route is a first attempt without the training.",
+      "evidenceIds": ["e4", "e5"]
     }
   ],
   "exceptions": [],
@@ -58,12 +92,20 @@
       "evidenceIds": ["e2", "e3"]
     }
   ],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "The certificate is valid for 3 years from its issue and allows two attempts at the basic examination.",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "limitations": [
-    "The ordinance does not define 'regularly'. Attendance needed for the initial-training certificate, its three-year validity and the two examination attempts it allows are in art. 7 of the decree of 31 March 2017 (lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a). Art. 3, § 1 of that decree admits first-time candidates without the training.",
+    "The ordinance does not define 'regularly'. The attendance needed for the certificate is in art. 7 of the decree of 31 March 2017 (lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a).",
+    "Reading of art. 14, § 2 together with arts. 3, § 1 and 7 of the decree: the text does not ask for new training after every failure. Someone who already followed the training and failed once can use the second attempt while the certificate is valid. How attempts are counted beyond art. 7's 'twee maal' is not stated and stays UNKNOWN.",
+    "The text permits a new attempt under a condition; it obliges nobody to retake the examination. The record keeps the kind 'obligation' because the schema has no kind for a permission.",
     "The federal rule for a failed candidate (royal decree of 19 March 2013, art. 31) is in lk-b3abddd1-7d2e-4d94-9039-8a706817e531.",
     "Quoted from the Dutch Justel consolidation of the Brussels ordinance of 20 June 2013 (text updated to 18 June 2014, one archived version, no version dates, so evidence is UNDATED). The French text was not compared. The yearly Justel lists checked on 10 December 2026 show no later ordinance naming it in its title; an amendment inside an ordinance with another title is not excluded, and the authentic Gazette text was not read. Of the 17 implementing decrees Justel lists, only those of 31 March 2017 and 6 June 2024 are archived and read. Currency beyond this stays UNKNOWN.",
-    "LR5 improvement 2026-12-23: created as an atomic successor of lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed, which joined six rules with different triggers and consequences (ATOMICITY findings of chatgpt-20261220-1725-6d3e and chatgpt-20261220-1731-b8d7). Not yet independently reviewed.",
+    "LR5 improvement 2026-12-23: created as an atomic successor of lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed, which joined six rules with different triggers and consequences (ATOMICITY findings of chatgpt-20261220-1725-6d3e and chatgpt-20261220-1731-b8d7).",
+    "LR5 improvement 2026-12-23, second pass (findings of claude-20261223-r217a): added the valid certificate for the same phytolicence type (decree, art. 3, § 1, 2°), its validity and attempts, and the note that a new attempt is a permission. This revision is not yet independently reviewed.",
     "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company, site or person is covered. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "relationships": [
@@ -78,6 +120,12 @@
       "target": "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d",
       "evidenceIds": ["e1"],
       "note": "The training to follow is the basic training of art. 15."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+      "evidenceIds": ["e4", "e6"],
+      "note": "Issue, validity and attempts of the basic-training certificate (decree of 31 March 2017, art. 7)."
     }
   ],
   "review": null

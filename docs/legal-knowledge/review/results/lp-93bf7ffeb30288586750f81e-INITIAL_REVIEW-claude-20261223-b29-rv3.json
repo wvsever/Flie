@@ -1,0 +1,746 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-93bf7ffeb30288586750f81e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-rv3"
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "startedAt": "2026-12-23T11:02:54Z",
+  "completedAt": "2026-12-23T11:06:38Z",
+  "assigned": [
+    "lk-62fd14ae-a16b-46c8-8d3f-7c9e24b1000b",
+    "lk-720a9b36-a8d1-42b7-9c3e-ace8f13b000b",
+    "lk-80c5d4b1-a16b-46c8-8d3f-7c9e24b1000e",
+    "lk-ac91b2d7-a6c2-48f1-9bd3-d1e7a3b20008",
+    "lk-b1a7ef62-a16b-46c8-8d3f-7c9e24b1000d",
+    "lk-b55d03ac-e16a-4db8-9ac3-d0a3b7c10009",
+    "lk-b9e016c3-a8d1-42b7-9c3e-ace8f13b0009",
+    "lk-b9e71d3a-e5a1-4bd7-9c32-a9c7d1b20003",
+    "lk-d72b6c09-a16b-46c8-8d3f-7c9e24b1000a",
+    "lk-ed8b2a1c-e5a1-4bd7-9c32-a9c7d1b2000b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-62fd14ae-a16b-46c8-8d3f-7c9e24b1000b",
+      "inputSha256": "6423775af8adf5d4ce67ce1bb592a97fee124ac310b6bfb6a91a3023f9ea2107",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. This record states that isolation hardware must be provided for every energy source and presents the two listed exceptions as the only limits.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/relationships",
+          "explanation": "The safe release of residual or stored energy after isolation, in the same point 1.6.3, is recorded separately as lk-9b07c3da-a16b-46c8-8d3f-7c9e24b1000c. Nothing here points to it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a link to that record if the graph rules allow it."
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The Annex I duty falls on the manufacturer or authorised representative (Article 5(1)(a), Annex I point 1). Article 2(i) covers whoever designs and/or manufactures and is responsible for conformity; a designer without that responsibility is not an addressee. 'Designer/manufacturer' also leaves out the authorised representative.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 'Manufacturer (or authorised representative)' and cite Article 5(1).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06b60c2787da4c26788d3313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83e0879684a386f15cd6a26a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e1800d9f796e8464e77d84d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cb9fcd940e7ce337e75082a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not in the archive, so not read; Belgian applicability not checked"
+      ],
+      "notes": "Isolation, recognisability, both locking cases, the plug exception and the derogation for certain circuits are otherwise rendered correctly. Not blind: I saw an earlier second-opinion verdict on this record while listing the package's records."
+    },
+    {
+      "propositionId": "lk-720a9b36-a8d1-42b7-9c3e-ace8f13b000b",
+      "inputSha256": "3ae94ea97ba3035bd886ba91b554ebb37e724c21dbc1a712ae7ff152d2dde06b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. The effect is limited here, because the requirement is itself framed as minimising the risk.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The Annex I duty falls on the manufacturer or authorised representative (Article 5(1)(a), Annex I point 1). Article 2(i) covers whoever designs and/or manufactures and is responsible for conformity; a designer without that responsibility is not an addressee. 'Designer/manufacturer' also leaves out the authorised representative.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 'Manufacturer (or authorised representative)' and cite Article 5(1).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43266a902fd890552970d989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ade0229d07a57ae0aa090f7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e1800d9f796e8464e77d84d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not in the archive, so not read; Belgian applicability not checked"
+      ],
+      "notes": "The action matches the first paragraph of point 1.5.8. The following sentence only allows comparative emission data to be used for assessment.",
+      "attestation": {
+        "propositionSha256": "3ae94ea97ba3035bd886ba91b554ebb37e724c21dbc1a712ae7ff152d2dde06b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-80c5d4b1-a16b-46c8-8d3f-7c9e24b1000e",
+      "inputSha256": "960b0ba9f80190c30308aa03d90a1b076ffa2a4ddc4b806f0d68f230de2363be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The text says the content must take reasonably foreseeable misuse into account ('rekening houden met'). 'Address ... in instructions' could be read as requiring every such misuse to be described. Point 1.1.2(c) requires warnings, where appropriate, about uses that experience has shown to occur.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'Base the instructions on the intended use and take into account any reasonably foreseeable misuse'.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dfff77513e205385d2080f6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cb9fcd940e7ce337e75082a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a431b80d0c0a20805d0e8622",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-518fcac5968479a321e51743",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not in the archive, so not read; Belgian applicability not checked"
+      ],
+      "notes": "Entailed by point 1.7.4.1(c). Under general principle 2 the instruction requirements of point 1.7.4 apply in all cases, so no hazard condition is missing.",
+      "attestation": {
+        "propositionSha256": "960b0ba9f80190c30308aa03d90a1b076ffa2a4ddc4b806f0d68f230de2363be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ac91b2d7-a6c2-48f1-9bd3-d1e7a3b20008",
+      "inputSha256": "87d13dd0256e1fabf9db748505ef3bec96e655241f7b65c27e5862150b4eecc5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record combines two requirements of point 1.1.7 with different triggers: avoiding risk from exhaust gases or lack of oxygen at the operator station, and protecting the operator where the machinery is used in, or creates, a hazardous environment. The title covers only the first.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into one record for each paragraph and link them as successors.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The second requirement applies if the machinery is intended for use in a hazardous environment that presents risks to the operator's health or safety, or if the machinery itself creates a hazardous environment. 'In dangerous operating environments' does not state the second trigger, and the conditions are empty. The duty to ensure good working conditions is also missing.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State both triggers as alternatives and add that the operator must have good working conditions and be protected against all foreseeable hazards.",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The third paragraph, on a suitable cabin where appropriate, rapid exit and an emergency exit, is one way of meeting both requirements. The record does not mention it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention it in a limitation or add a separate record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. ",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5da66a28f104979cea5df6aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaf5961641093c7dc6fe1966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b34c4e51d6670b2128d3835",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not in the archive, so not read; Belgian applicability not checked"
+      ],
+      "notes": "Read all three paragraphs of point 1.1.7."
+    },
+    {
+      "propositionId": "lk-b1a7ef62-a16b-46c8-8d3f-7c9e24b1000d",
+      "inputSha256": "ef03c53215d4879d0c5222bd35c920df86f5ae8501eb3a9972cf514bee1054a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The quoted text names no actor. Under point 1.7.4.1(b), when no original instructions exist in the language of the country of use, the translation must be supplied by the manufacturer, the authorised representative or the person bringing the machinery into that language area. 'Relevant supplier' does not convey who that is or when the duty arises.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the three possible actors and the condition, quoting point 1.7.4.1(b) from passage p-dfff77513e205385d2080f6f.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The text says 'official Community language(s) of the Member State'. It does not settle which of Belgium's official languages is required in a given place; that depends on Belgian law, which was not available.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add this as an open point in the limitations."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2cb9fcd940e7ce337e75082a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83e0879684a386f15cd6a26a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfff77513e205385d2080f6f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not in the archive, so not read; Belgian applicability not checked"
+      ],
+      "notes": "The language duty, the translation rule and the maintenance exception match the first three paragraphs of point 1.7.4. Under general principle 2 this point applies in all cases.",
+      "attestation": {
+        "propositionSha256": "ef03c53215d4879d0c5222bd35c920df86f5ae8501eb3a9972cf514bee1054a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b55d03ac-e16a-4db8-9ac3-d0a3b7c10009",
+      "inputSha256": "5054a4c038b25a1246e7c06c78aaafe0be2a30acedeac2d805e8035cc24681f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Point 1.3.7 covers the risk of contact that could lead to accidents ('aanraking waardoor zich ongelukken zouden kunnen voordoen'). The action says 'accidental contact risks', which attaches 'accident' to the contact instead of to its result. That narrows the duty to unintentional contact and leaves out deliberate contact, for example during intervention, that causes an accident.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'Design and build moving parts to prevent risks of contact that could lead to accidents or, where risks persist, fit them with guards or protective devices'.",
+          "evidenceIds": ["e1"],
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. The effect is limited here, because the requirement is itself framed around the contact risk.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The Annex I duty falls on the manufacturer or authorised representative (Article 5(1)(a), Annex I point 1). Article 2(i) covers whoever designs and/or manufactures and is responsible for conformity; a designer without that responsibility is not an addressee. 'Designer/manufacturer' also leaves out the authorised representative.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 'Manufacturer (or authorised representative)' and cite Article 5(1).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-16a28afd3f696c8d86e21d8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20520b6d24ae42a35cadf1e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0a365b109f5faf60889055",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not in the archive, so not read; Belgian applicability not checked"
+      ],
+      "notes": "The alternative of guards or protective devices is correct. The choice between them (point 1.3.8) and the blockage rules are separate provisions."
+    },
+    {
+      "propositionId": "lk-b9e016c3-a8d1-42b7-9c3e-ace8f13b0009",
+      "inputSha256": "a877ed2a3d5e32bf63c9d365b901153bc7e1911ce76a07ab87f2d3196ae6ac13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. The effect is limited here, because the requirement concerns interlocked guards, which are fitted against a hazard.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The Annex I duty falls on the manufacturer or authorised representative (Article 5(1)(a), Annex I point 1). Article 2(i) covers whoever designs and/or manufactures and is responsible for conformity; a designer without that responsibility is not an addressee. 'Designer/manufacturer' also leaves out the authorised representative.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 'Manufacturer (or authorised representative)' and cite Article 5(1).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ade0229d07a57ae0aa090f7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05c46cf3ffe33895b5a4a6fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43266a902fd890552970d989",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not in the archive, so not read; Belgian applicability not checked"
+      ],
+      "notes": "The action matches the last paragraph of point 1.4.2.2. The parallel rule for protective devices in point 1.4.3 is separate.",
+      "attestation": {
+        "propositionSha256": "a877ed2a3d5e32bf63c9d365b901153bc7e1911ce76a07ab87f2d3196ae6ac13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b9e71d3a-e5a1-4bd7-9c32-a9c7d1b20003",
+      "inputSha256": "2b6aa829b6a8a40286ed6ea1cf10b3b5c594e3c4b88320b4ad46f0e837fdf316",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The definition in Article 2(d) requires a component or equipment 'voor het hijsen of heffen van een last' (for lifting a load). The action leaves this element out and refers instead to 'where the definition applies', which is circular. As written, other separately marketed items placed on a load would also fit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'for lifting a load' and remove 'where the definition applies'.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Article 2(d) is a definition without an addressee. 'Manufacturer or supplier evaluating scope' and the instruction to 'classify' are editorial additions that are not marked as such.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the definition directly and use 'Not applicable (definition)' as the actor.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not in the archive, so not read; Belgian applicability not checked"
+      ],
+      "notes": "The alternatives (between machine and load, on the load, or integral part of the load), the separate-marketing element and the inclusion of slings are correct."
+    },
+    {
+      "propositionId": "lk-d72b6c09-a16b-46c8-8d3f-7c9e24b1000a",
+      "inputSha256": "802e402699e8d03c9d6b7dcaa02490edca7e9a8d6c9f2a0d4fcce57cd33e0933",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The derogation for technical reasons appears only in the action text, and the exceptions list is empty. It applies if one or more of the conditions cannot be met for technical reasons, and it requires measures to ensure that the work can be done safely.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the derogation to the exceptions with evidence e3.",
+          "evidenceIds": ["e3"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. The effect is limited here, because the requirement refers to danger zones, which presuppose a hazard.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The Annex I duty falls on the manufacturer or authorised representative (Article 5(1)(a), Annex I point 1). Article 2(i) covers whoever designs and/or manufactures and is responsible for conformity; a designer without that responsibility is not an addressee. 'Designer/manufacturer' also leaves out the authorised representative.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 'Manufacturer (or authorised representative)' and cite Article 5(1).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06b60c2787da4c26788d3313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e1800d9f796e8464e77d84d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83e0879684a386f15cd6a26a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-518fcac5968479a321e51743",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fea486ad3a55f0cdc6cd8c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not in the archive, so not read; Belgian applicability not checked"
+      ],
+      "notes": "The action matches the first two paragraphs of point 1.6.1, including the derogation. I also read point 1.2.5, to which it refers.",
+      "attestation": {
+        "propositionSha256": "802e402699e8d03c9d6b7dcaa02490edca7e9a8d6c9f2a0d4fcce57cd33e0933",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ed8b2a1c-e5a1-4bd7-9c32-a9c7d1b2000b",
+      "inputSha256": "007574c5012b299e8ad75d113bb7b31e5ca9452cb41c99216a5c49f80464d169",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-518fcac5968479a321e51743",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f384700e682c268c8e1cce4b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not in the archive, so not read; Belgian applicability not checked"
+      ],
+      "notes": "The order and content of the three steps match point 1.1.2(b). Under general principle 2 the integrated-safety principles apply in all cases, so no hazard condition is missing.",
+      "attestation": {
+        "propositionSha256": "007574c5012b299e8ad75d113bb7b31e5ca9452cb41c99216a5c49f80464d169",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ]
+}

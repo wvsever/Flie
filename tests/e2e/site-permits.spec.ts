@@ -248,7 +248,7 @@ test("the crew reads today's site permits on Today, and nothing of another site"
 
 // ADR 0052: permit expiry reminders by e-mail, a sub-page of Settings. The browser-test server
 // configures no mail provider, so the page says nothing can be sent; the setting still saves.
-test('the administrator turns permit e-mails on from Settings; a supervisor is refused', async ({
+test('the administrator turns permit and vehicle paper e-mails on from Settings; a supervisor is refused', async ({
   page,
   browser,
 }) => {
@@ -257,16 +257,27 @@ test('the administrator turns permit e-mails on from Settings; a supervisor is r
   // Listed with the other settings pages at the top, and linked again from the permit card.
   await page
     .getByRole('navigation', { name: 'Other settings' })
-    .getByRole('link', { name: 'Permit reminders by e-mail' })
+    .getByRole('link', { name: 'Reminders by e-mail' })
     .click();
   await expect(page).toHaveURL(/\/settings\/permit-reminders$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Permit reminders by e-mail');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Reminders by e-mail');
   await expect(page.getByText('No mail provider is set up for this installation')).toBeVisible();
-  await expect(page.getByText('No reminder has been e-mailed.')).toBeVisible();
+  await expect(
+    page
+      .getByRole('region', { name: 'Permit reminders sent' })
+      .getByText('No reminder has been e-mailed.'),
+  ).toBeVisible();
   await expectNoAxeViolations(page);
   const box = page.getByRole('checkbox', { name: 'E-mail the office before a permit ends' });
   await expect(box).not.toBeChecked();
   await box.check();
+  // Vehicle papers have their own switch on the same page (BC45, ADR 0049 amendment).
+  const papers = page.getByRole('checkbox', {
+    name: 'E-mail the office before a vehicle paper ends',
+  });
+  await expect(papers).not.toBeChecked();
+  await papers.check();
+  await expect(page.getByRole('heading', { name: 'Vehicle paper reminders sent' })).toBeVisible();
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText('E-mail reminders saved.')).toBeVisible();
   try {
@@ -274,6 +285,12 @@ test('the administrator turns permit e-mails on from Settings; a supervisor is r
     await expect(
       page.getByRole('checkbox', { name: 'E-mail the office before a permit ends' }),
     ).toBeChecked();
+    await expect(
+      page.getByRole('checkbox', { name: 'E-mail the office before a vehicle paper ends' }),
+    ).toBeChecked();
+    expect(
+      await page.evaluate(async () => (await fetch('/api/v1/vehicle-paper-reminders')).status),
+    ).toBe(200);
 
     const context = await browser.newContext();
     const supervisor = await context.newPage();
@@ -281,10 +298,13 @@ test('the administrator turns permit e-mails on from Settings; a supervisor is r
     expect(
       await supervisor.evaluate(async () => (await fetch('/api/v1/site-permit-reminders')).status),
     ).toBe(403);
+    expect(
+      await supervisor.evaluate(
+        async () => (await fetch('/api/v1/vehicle-paper-reminders')).status,
+      ),
+    ).toBe(403);
     await supervisor.goto('/settings/permit-reminders');
-    await expect(
-      supervisor.getByRole('heading', { name: 'Permit reminders by e-mail' }),
-    ).toHaveCount(0);
+    await expect(supervisor.getByRole('heading', { name: 'Reminders by e-mail' })).toHaveCount(0);
     await context.close();
   } finally {
     // Leave the seeded setting as it was for later tests.
@@ -295,7 +315,11 @@ test('the administrator turns permit e-mails on from Settings; a supervisor is r
       await fetch('/api/v1/site-permit-settings', {
         method: 'PUT',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ emailReminders: false, version: current.version }),
+        body: JSON.stringify({
+          emailReminders: false,
+          vehiclePaperEmailReminders: false,
+          version: current.version,
+        }),
       });
     });
   }

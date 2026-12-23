@@ -28,6 +28,11 @@ export interface SitePermitSettings {
   readonly reminderDays: number;
   /** Whether the nightly run e-mails the company's mailbox (ADR 0052); off by default. */
   readonly emailReminders: boolean;
+  /**
+   * Whether the same nightly run also e-mails it before a vehicle paper ends (BC45, ADR 0049
+   * amendment of 7 December 2026); off by default.
+   */
+  readonly vehiclePaperEmailReminders: boolean;
   /** 0 until an administrator first saves the setting. */
   readonly version: number;
 }
@@ -132,6 +137,7 @@ async function settingsOrDefault(deps: SitePermitDeps): Promise<SitePermitSettin
     (await deps.permits.settings()) ?? {
       reminderDays: DEFAULT_REMINDER_DAYS,
       emailReminders: false,
+      vehiclePaperEmailReminders: false,
       version: 0,
     }
   );
@@ -289,7 +295,8 @@ export async function getSitePermitSettings(
 
 /**
  * Changes how many days before a permit's last day the office is reminded, and whether the
- * nightly run also e-mails the company's mailbox (ADR 0052). A field left out keeps its value.
+ * nightly run also e-mails the company's mailbox (ADR 0052) before a permit or a vehicle paper
+ * ends (ADR 0049 amendment). A field left out keeps its value.
  */
 export async function updateSitePermitSettings(
   deps: SitePermitDeps,
@@ -301,7 +308,11 @@ export async function updateSitePermitSettings(
   const body = asBody(raw);
   const version = versionOf(body);
   if (version === null) return fail({ kind: 'invalid', field: 'version', reason: 'required' });
-  if (body['reminderDays'] === undefined && body['emailReminders'] === undefined)
+  if (
+    body['reminderDays'] === undefined &&
+    body['emailReminders'] === undefined &&
+    body['vehiclePaperEmailReminders'] === undefined
+  )
     return fail({ kind: 'invalid', field: 'reminderDays', reason: 'required' });
   const current = await settingsOrDefault(deps);
   const reminderDays =
@@ -314,16 +325,22 @@ export async function updateSitePermitSettings(
     body['emailReminders'] === undefined ? current.emailReminders : body['emailReminders'];
   if (typeof emailReminders !== 'boolean')
     return fail({ kind: 'invalid', field: 'emailReminders', reason: 'boolean' });
+  const vehiclePaperEmailReminders =
+    body['vehiclePaperEmailReminders'] === undefined
+      ? current.vehiclePaperEmailReminders
+      : body['vehiclePaperEmailReminders'];
+  if (typeof vehiclePaperEmailReminders !== 'boolean')
+    return fail({ kind: 'invalid', field: 'vehiclePaperEmailReminders', reason: 'boolean' });
   if (
     !(await deps.permits.saveSettings(
       allowed.value.userId,
-      { reminderDays, emailReminders },
+      { reminderDays, emailReminders, vehiclePaperEmailReminders },
       version,
       deps.clock.now(),
     ))
   )
     return fail({ kind: 'conflict', reason: 'stale-version' });
-  return ok({ reminderDays, emailReminders, version: version + 1 });
+  return ok({ reminderDays, emailReminders, vehiclePaperEmailReminders, version: version + 1 });
 }
 
 /** The newest e-mailed reminders, for administrators (ADR 0052). */

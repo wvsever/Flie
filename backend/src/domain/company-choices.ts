@@ -44,6 +44,8 @@ export interface CompanyChoiceValues {
   readonly agencyAttendance: AgencyAttendance;
   readonly withholdingYears: number;
   readonly withholdingEvidence: WithholdingEvidence;
+  /** How many years the company keeps payments recorded by hand (ADR 0053 amendment). */
+  readonly paymentYears: number;
   /** Whether Flie keeps the invoice files it stores as the company's archive (VAT Code art. 60). */
   readonly invoiceArchive: boolean;
   /**
@@ -109,6 +111,7 @@ export type ChoiceCard =
   | 'subcontractorCounting'
   | 'agencyAttendance'
   | 'withholding'
+  | 'payments'
   | 'invoiceArchive'
   | 'workerInvoiceFields'
   | 'workerScreens'
@@ -117,6 +120,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
   'withholding',
+  'payments',
   'invoiceArchive',
   'workerInvoiceFields',
   'workerScreens',
@@ -141,6 +145,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   agencyAttendance: 'rsz-service',
   withholdingYears: 7,
   withholdingEvidence: 'optional',
+  paymentYears: 7,
   invoiceArchive: false,
   workerInvoiceFields: false,
   workerExpenseReceipts: false,
@@ -159,6 +164,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     subcontractorCounting: null,
     agencyAttendance: null,
     withholding: null,
+    payments: null,
     invoiceArchive: null,
     workerInvoiceFields: null,
     workerScreens: null,
@@ -171,8 +177,9 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `workerInvoiceFields`, a worker-screen choice or the economic-unemployment count, from a page
- * saved before that choice existed, keeps the current value; null clears the count to unknown.
+ * `paymentYears`, `workerInvoiceFields`, a worker-screen choice or the economic-unemployment count,
+ * from a page saved before that choice existed, keeps the current value; null clears the count to
+ * unknown.
  */
 export function readChoiceValues(
   body: Readonly<Record<string, unknown>>,
@@ -197,6 +204,14 @@ export function readChoiceValues(
   const evidence = body['withholdingEvidence'];
   if (!(WITHHOLDING_EVIDENCES as readonly unknown[]).includes(evidence))
     return { ok: false, field: 'withholdingEvidence' };
+  const paymentYears = body['paymentYears'] ?? current.paymentYears;
+  if (
+    typeof paymentYears !== 'number' ||
+    !Number.isInteger(paymentYears) ||
+    paymentYears < WITHHOLDING_YEARS_MIN ||
+    paymentYears > WITHHOLDING_YEARS_MAX
+  )
+    return { ok: false, field: 'paymentYears' };
   const archive = body['invoiceArchive'];
   if (typeof archive !== 'boolean') return { ok: false, field: 'invoiceArchive' };
   const workerFields = body['workerInvoiceFields'] ?? current.workerInvoiceFields;
@@ -222,6 +237,7 @@ export function readChoiceValues(
       agencyAttendance: attendance as AgencyAttendance,
       withholdingYears: years,
       withholdingEvidence: evidence as WithholdingEvidence,
+      paymentYears,
       invoiceArchive: archive,
       workerInvoiceFields: workerFields,
       ...screens,
@@ -246,6 +262,7 @@ export function changedCards(
     before.withholdingEvidence !== after.withholdingEvidence
   )
     changed.push('withholding');
+  if (before.paymentYears !== after.paymentYears) changed.push('payments');
   if (before.invoiceArchive !== after.invoiceArchive) changed.push('invoiceArchive');
   if (before.workerInvoiceFields !== after.workerInvoiceFields) changed.push('workerInvoiceFields');
   if (WORKER_SCREEN_FIELDS.some((field) => before[field] !== after[field]))

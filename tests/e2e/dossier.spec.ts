@@ -98,3 +98,21 @@ test('a worker who starts within 30 days is listed, and a subcontractor links to
   // No project's chain holds the roofer here, so none is filled in (ADR 0041 update).
   await expect(page.getByLabel('Project (optional)')).toHaveValue('');
 });
+
+test('an administrator records a subcontractor’s recognition with its class (BC36)', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/dossier');
+  const form = page.getByRole('form', { name: 'Add a document' }).first();
+  await page.getByText('Add a document').first().click();
+  await form.getByLabel('Document').selectOption('recognition');
+  await expect(form).toContainText('royal decree of 14 January 2013, art. 78/1');
+  await form.getByLabel('Category and class (optional)').fill('D, class 3');
+  const number = `SYNTH-${test.info().project.name.slice(0, 7)}-${String(Date.now())}`;
+  await form.getByLabel('Register number (optional)').fill(number);
+  await expectNoAxeViolations(page);
+  await form.getByRole('button', { name: 'Add' }).click();
+  await expect(page.getByText('Contractor recognition: D, class 3').first()).toBeVisible();
+  await expect(page.getByText(number)).toBeVisible();
+});

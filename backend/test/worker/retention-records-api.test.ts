@@ -151,6 +151,7 @@ describe('retention periods for plans, work orders and audit events', () => {
       officialSubmissionYears: null,
       mileageYears: null,
       receiptYears: 7,
+      coordinatorLinkDays: 365,
       version: 0,
     });
     await setPeriods(admin, { timeRecordYears: 7 });
@@ -165,6 +166,7 @@ describe('retention periods for plans, work orders and audit events', () => {
       officialSubmissionYears: null,
       mileageYears: null,
       receiptYears: 7,
+      coordinatorLinkDays: 365,
       version: 3,
     });
     await setPeriods(admin, { planYears: null });
@@ -181,6 +183,7 @@ describe('retention periods for plans, work orders and audit events', () => {
       officialSubmissionYears: null,
       mileageYears: null,
       receiptYears: 7,
+      coordinatorLinkDays: 365,
     });
   });
 

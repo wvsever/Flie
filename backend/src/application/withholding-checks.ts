@@ -77,7 +77,8 @@ export interface WithholdingCheckStore {
   memberName(userId: string): Promise<string | null>;
   /**
    * For each instant, how many checks consulted before it the retention run would delete: every
-   * check but the latest of a company that names a still-active project (ADR 0045).
+   * check but the latest of a company that names a still-active project (ADR 0045) and those a
+   * recorded payment relies on (ADR 0053 amendment).
    */
   countPastPeriod(cutoffs: readonly string[]): Promise<number[]>;
 }

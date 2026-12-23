@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-1a64931c3630223c8e3c51a84bc3321708c73c6ce4e4fff91667d3b38b2291e8",
+        "assessmentSha256": "1a64931c3630223c8e3c51a84bc3321708c73c6ce4e4fff91667d3b38b2291e8",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json"
+      },
+      {
+        "assessmentId": "qa-7fcaa0b6f8bbe40cd4dc7529fd03df57da6b15ea3f381c5e276835e81e0b17e1",
+        "assessmentSha256": "7fcaa0b6f8bbe40cd4dc7529fd03df57da6b15ea3f381c5e276835e81e0b17e1",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-eff3835d49cc135812ed39d2-INITIAL_REVIEW-gpt62-20261217-agent14-env.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "a19aec49ea2b8c36c92d66ecb504286e656fbce07e1b42b0ab4af0ed27f4ba31",
+    "propositionId": "lk-0ef33276-41d0-40ab-91b7-fd31debe5504",
+    "results": [
+      {
+        "completedAt": "2026-12-17T16:28:50Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "e007bf60938a20416e07a6a32a40177b62ecda51a5f5c36b36e00390d1c27151",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json",
+        "resultSha256": "2197c897792375b27013eb33d007d937edab9e3070b1806df42eae7f842fbdd1",
+        "reviewerSession": "chatgpt-20261217-agent14-env"
+      },
+      {
+        "completedAt": "2026-12-17T16:55:09Z",
+        "disposition": "REJECT",
+        "itemSha256": "f0bab606d48bfd7716db55e82d4d2f0240cfa75b8a0e1bc8e73de100c2a8a25a",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-eff3835d49cc135812ed39d2-INITIAL_REVIEW-gpt62-20261217-agent14-env.json",
+        "resultSha256": "d4882afb39bf27e0d14a2fc50e972c87733fbfb5b3d4f8ff71025fe3957e789e",
+        "reviewerSession": "gpt62-20261217-agent14-env"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    }
+  },
+  "packageId": "lp-dab9f56c3c01ca69251a663a",
+  "fence": 789,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "VERIFIED_RECONCILIATION",
+  "differenceDimensions": ["EVIDENCE_AVAILABILITY", "SCOPE", "ACTOR"],
+  "scope": "Decree of the Flemish Government of 1 October 2026 (NUMAC 2026008291) arts. 41 and 42, and annex 3, art. 1 of the enforcement decree of 23 May 2025 in the version from 11 December 2026.",
+  "conclusion": "The source that was missing for one review is now archived. The version of annex 3, art. 1 from 11 December 2026 reads \"titel III titel IX van het decreet van 5 april 1995\" in point 1°, which matches the insertion ordered by art. 41 and its date in art. 42. The passage sets the competence of restoration authorities, so it gives a company no duty. The limitation in the record that the enforcement decree is not archived is out of date. What title IX itself requires is outside this narrow record. This record closes no finding, promotes nothing and does not confirm present legal force.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json": "Withheld a decision because annex 3 and title IX had not been read. Annex 3 is now read and confirms the insertion; title IX is not needed for a record that only states the insertion.",
+    "docs/legal-knowledge/review/results/lp-eff3835d49cc135812ed39d2-INITIAL_REVIEW-gpt62-20261217-agent14-env.json": "Rejects as context without a company duty and already notes that the missing-source remark had to be reconsidered. The archived annex supports both points."
+  },
+  "evidence": [
+    {
+      "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+      "passageSha256": "8f74f9351fde438aac50edfa4651fa1d32395fee72e179a1b10052c45a878fa2",
+      "provision": "Decree of 1 October 2026 art. 41 and annex 1, table 1",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+      "versionId": ""
+    },
+    {
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "passageSha256": "53015e2db107e363a8d7f588fb99bbae5429c7511eb8e5b96a183da05bcc81d7",
+      "provision": "Decree of 1 October 2026 art. 42",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+      "versionId": ""
+    },
+    {
+      "passageId": "p-35b37ef3347d954bf1d65541",
+      "passageSha256": "47ab7698dbaf5eddc6ce0ac9edd8a2edac741eb94d406062d29e384bcad9e1a3",
+      "provision": "Omgevingshandhavingsbesluit annex 3, art. 1 (version from 11 December 2026)",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+      "versionId": ""
+    }
+  ],
+  "blockers": []
+}

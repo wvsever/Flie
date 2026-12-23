@@ -43,6 +43,9 @@ const ALLOWED: readonly string[] = ['id', 'companyId', 'workerId', 'source', ...
 const INVISIBLE = /[\p{Cc}\p{Cf}\p{Co}\p{Cs}]/u;
 const spaced = (raw: string): string => raw.trim().replace(/\s+/g, ' ');
 
+/** Kinds an agent neither reads nor proposes: agents were accepted for the earlier ones (ADR 0071). */
+export const KEPT_FROM_AGENTS: readonly DocumentKind[] = ['ten-year-insurance', 'recognition'];
+
 /**
  * Reads a proposal with the rules of a document typed by a person, except that an unreadable first
  * day may be left out. Any other field is refused, so an agent can never say that a person saw the
@@ -81,6 +84,7 @@ export function readProposal(
   );
   if (!read.ok) return bad(read.field, read.reason);
   const { kind, label, reference, issuingCountry, validFrom, validUntil } = read.fields;
+  if (KEPT_FROM_AGENTS.includes(kind)) return bad('kind', 'unknown-kind');
   return {
     ok: true,
     content: {

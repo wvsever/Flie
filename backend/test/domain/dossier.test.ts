@@ -39,6 +39,18 @@ describe('a dossier document', () => {
     });
   });
 
+  it('takes the insurer of a ten-year insurance and the class of a recognition, or neither', () => {
+    for (const kind of ['ten-year-insurance', 'recognition']) {
+      const paper = { kind, validFrom: '2026-01-01' };
+      expect(readDocument(paper, 'employer')).toMatchObject({ ok: true, fields: { label: null } });
+      expect(readDocument({ ...paper, label: 'D, class 3' }, 'employer')).toMatchObject({
+        ok: true,
+        fields: { label: 'D, class 3' },
+      });
+      expect(readDocument(paper, 'worker')).toMatchObject({ ok: false, field: 'kind' });
+    }
+  });
+
   it('refuses a last day before the first', () => {
     expect(readDocument({ ...a1, validUntil: '2026-09-30' }, 'worker')).toMatchObject({
       ok: false,

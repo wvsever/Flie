@@ -1,0 +1,478 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-854c3cbb0223580240dccbc4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b26-rv2"
+  },
+  "baseCommit": "27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+  "startedAt": "2026-12-23T11:33:51Z",
+  "completedAt": "2026-12-23T11:38:39Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    }
+  ],
+  "assigned": [
+    "lk-258c5c53-e10e-43ba-ade5-fcbe0531ca38",
+    "lk-33dc535b-f958-4ccc-a8f2-4c1460202898",
+    "lk-43d1c2f8-674e-4b72-999b-bc955423dce0",
+    "lk-98b5fbe3-1c94-4ecf-8d94-8e7c7fd102d3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-258c5c53-e10e-43ba-ade5-fcbe0531ca38",
+      "inputSha256": "af1d2487206e366723ed17dd34deef7d363c02a29b8bc6bcd8bd09c341dd1d15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "'The specified data-governance and quality provisions' does not say which: Article 10(2), (3) and (4) and Article 4 bis(1), the latter on special categories of personal data for bias detection and correction.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name Article 10(2) to (4) and Article 4 bis(1).",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "id": "f1"
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The record is an exception to the dataset rule of Article 10(1), recorded in lk-98b5fbe3-1c94-4ecf-8d94-8e7c7fd102d3, but has no relationship to it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an EXCEPTION_TO relationship with evidence from Article 10(1) and (6).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record gives no application date; its limitation only says that the dates must be checked. Archived Article 113, point (c), as amended (M1), makes Chapter III, Section 2, applicable from 2 December 2027 for Annex III systems (Article 6(2)) and 2 August 2028 for Annex I systems (Article 6(1)). Article 111(2) limits application to systems already on the market or in service before that date to those with significant design changes afterwards, with 2 August 2030 for systems intended for public authorities. The obligation is therefore not yet applicable today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the application dates and the Article 111(2) transition with quotations from Articles 113 and 111.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e646a810cbb6185380a119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ec2b25be323a5c69b79e1f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa71ee8deadcc40e585c2f5a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 4 bis"
+        },
+        {
+          "passageId": "p-1c95c6f70291caf1e55973c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 113 as amended (application dates)"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 111 transition"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Definitions of provider and deployer"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c31354c79407ae58bee5cbb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 16 provider duties"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), the amending act itself: not in legal-sources/; read only as the ▼M1 text of the archived consolidation.",
+        "Authentic Official Journal text of Regulation (EU) 2024/1689 and its corrigenda (OJ L 91038 of 19.12.2025, OJ L 90343 of 4.5.2026): not in legal-sources/; the archived consolidation says it is not legally binding."
+      ],
+      "notes": "Negative scenario: a high-risk system that uses techniques involving the training of AI models with data stays under Article 10(1) for training, validation and testing datasets.",
+      "attestation": {
+        "propositionSha256": "af1d2487206e366723ed17dd34deef7d363c02a29b8bc6bcd8bd09c341dd1d15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-33dc535b-f958-4ccc-a8f2-4c1460202898",
+      "inputSha256": "dcdcb60e4a55787baa2583aaf86239e8481893e16ca196f33eef327d3df5bf05",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The quoted text is in the passive and names no duty holder. That the provider must ensure it follows from Article 16(a), which is not cited.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a quotation from Article 16(a) as evidence for the actor.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'before market placement or use'. Article 9(8) refers to putting into service ('in gebruik wordt gesteld'), a defined term, as the timing field correctly says.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 'before placing on the market or putting into service'.",
+          "evidenceIds": ["e1"],
+          "rootCause": "TRANSLATION",
+          "id": "f2"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record gives no application date; its limitation only says that the dates must be checked. Archived Article 113, point (c), as amended (M1), makes Chapter III, Section 2, applicable from 2 December 2027 for Annex III systems (Article 6(2)) and 2 August 2028 for Annex I systems (Article 6(1)). Article 111(2) limits application to systems already on the market or in service before that date to those with significant design changes afterwards, with 2 August 2030 for systems intended for public authorities. The obligation is therefore not yet applicable today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the application dates and the Article 111(2) transition with quotations from Articles 113 and 111.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2d279a1ace58a9a1f4728e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3584ce917fd06725bb032aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ec2b25be323a5c69b79e1f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 113 as amended (application dates)"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 111 transition"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Definitions of provider and deployer"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c31354c79407ae58bee5cbb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 16 provider duties"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), the amending act itself: not in legal-sources/; read only as the ▼M1 text of the archived consolidation.",
+        "Authentic Official Journal text of Regulation (EU) 2024/1689 and its corrigenda (OJ L 91038 of 19.12.2025, OJ L 90343 of 4.5.2026): not in legal-sources/; the archived consolidation says it is not legally binding."
+      ],
+      "notes": "Negative scenario: an AI system that is not high-risk is outside Article 9.",
+      "attestation": {
+        "propositionSha256": "dcdcb60e4a55787baa2583aaf86239e8481893e16ca196f33eef327d3df5bf05",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-43d1c2f8-674e-4b72-999b-bc955423dce0",
+      "inputSha256": "a48b85ec41955d25ccca87aee52dd54098332c8c9f932b90665791f62116f3c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing says that the period must suit the intended purpose. That is correct, but quotation e2 starts after those words ('gedurende een periode, die passend is voor het beoogde doel van het AI-systeem met een hoog risico,').",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend e2 to the full second sentence of Article 19(1), including 'met name het Unierecht inzake de bescherming van persoonsgegevens'.",
+          "evidenceIds": ["e2"],
+          "rootCause": "EXTRACTION",
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 19(2) is not recorded: financial institutions keep the logs as part of the documentation kept under Union financial services law.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add it with its quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record gives no application date; its limitation only says that the dates must be checked. Archived Article 113, point (c), as amended (M1), makes Chapter III, Section 3 (Article 19), applicable from 2 December 2027 for Annex III systems (Article 6(2)) and 2 August 2028 for Annex I systems (Article 6(1)). Article 111(2) limits application to systems already on the market or in service before that date to those with significant design changes afterwards, with 2 August 2030 for systems intended for public authorities. The obligation is therefore not yet applicable today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the application dates and the Article 111(2) transition with quotations from Articles 113 and 111.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cfa1daa6fa530628ca47eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c983c5fcebdc0481d942c94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 12"
+        },
+        {
+          "passageId": "p-e1d4c65904881baeaa2683e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea07c7ee4295aafeca91bfb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 113 as amended (application dates)"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 111 transition"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Definitions of provider and deployer"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), the amending act itself: not in legal-sources/; read only as the ▼M1 text of the archived consolidation.",
+        "Authentic Official Journal text of Regulation (EU) 2024/1689 and its corrigenda (OJ L 91038 of 19.12.2025, OJ L 90343 of 4.5.2026): not in legal-sources/; the archived consolidation says it is not legally binding."
+      ],
+      "notes": "Negative scenario: logs that are not under the provider's control are outside the duty.",
+      "attestation": {
+        "propositionSha256": "a48b85ec41955d25ccca87aee52dd54098332c8c9f932b90665791f62116f3c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-98b5fbe3-1c94-4ecf-8d94-8e7c7fd102d3",
+      "inputSha256": "8f0fab15f0a3bbee9814e1890e36451e26644002fc4b29c529d15fefa80928bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "This is a required content element of the data-governance practices, not a condition. It covers only point (b) of the eight points in Article 10(2), and the lead-in of paragraph 2, which imposes the practices, is not quoted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the action, quote the lead-in of Article 10(2), and list the other points or say that they are not extracted.",
+          "evidenceIds": ["e2"],
+          "rootCause": "EXTRACTION",
+          "id": "f1"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title names training and validation data only; Article 10(1) and the action also cover testing datasets.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 'training, validation and testing data'.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "id": "f2"
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 10(6), recorded in lk-258c5c53-e10e-43ba-ade5-fcbe0531ca38 (no training techniques: testing datasets only), is not linked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Link that record.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record gives no application date; its limitation only says that the dates must be checked. Archived Article 113, point (c), as amended (M1), makes Chapter III, Section 2, applicable from 2 December 2027 for Annex III systems (Article 6(2)) and 2 August 2028 for Annex I systems (Article 6(1)). Article 111(2) limits application to systems already on the market or in service before that date to those with significant design changes afterwards, with 2 August 2030 for systems intended for public authorities. The obligation is therefore not yet applicable today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the application dates and the Article 111(2) transition with quotations from Articles 113 and 111.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ec2b25be323a5c69b79e1f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e646a810cbb6185380a119d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2d279a1ace58a9a1f4728e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa71ee8deadcc40e585c2f5a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 4 bis"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 113 as amended (application dates)"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 111 transition"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Definitions of provider and deployer"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c31354c79407ae58bee5cbb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 16 provider duties"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), the amending act itself: not in legal-sources/; read only as the ▼M1 text of the archived consolidation.",
+        "Authentic Official Journal text of Regulation (EU) 2024/1689 and its corrigenda (OJ L 91038 of 19.12.2025, OJ L 90343 of 4.5.2026): not in legal-sources/; the archived consolidation says it is not legally binding."
+      ],
+      "notes": "Negative scenario: a high-risk system that uses no training techniques falls under Article 10(6) instead.",
+      "attestation": {
+        "propositionSha256": "8f0fab15f0a3bbee9814e1890e36451e26644002fc4b29c529d15fefa80928bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 29.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.1
+    }
+  ],
+  "notes": "Blindness is attested false for the three records whose limitations carry earlier reviewer commentary and true for the other one. No earlier findings or result files were opened."
+}

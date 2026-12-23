@@ -36,6 +36,7 @@ on:
       - 'scripts/legal-sources.ts'
       - 'legal-sources/**'
       - 'scripts/test-legal-retrieval.py'
+      - 'scripts/test-legal-scenario-audit.py'
       - 'scripts/test-legal-rejection-inventory.py'
       - 'docs/legal-knowledge/propositions/**'
       - 'docs/legal-knowledge/review/**'
@@ -61,6 +62,7 @@ on:
       - 'scripts/legal-sources.ts'
       - 'legal-sources/**'
       - 'scripts/test-legal-retrieval.py'
+      - 'scripts/test-legal-scenario-audit.py'
       - 'scripts/test-legal-rejection-inventory.py'
       - 'docs/legal-knowledge/propositions/**'
       - 'docs/legal-knowledge/review/**'
@@ -115,6 +117,7 @@ jobs:
           python3 scripts/test-legal-lr7-source-blockers.py
           python3 scripts/test-legal-source-coverage.py
           python3 scripts/test-legal-retrieval.py
+          python3 scripts/test-legal-scenario-audit.py
           python3 scripts/test-legal-lr7-c.py
           python3 scripts/test-legal-lr7-d.py
           python3 scripts/test-legal-lr7-lifecycle.py

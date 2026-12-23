@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-596c8184-ccab-4527-9e90-d5cf23b79eb5",
   "kind": "obligation",
-  "title": "REACH Annex II 0.2.5 — safety data sheet version identification",
+  "title": "REACH Annex II 0.2.5: date, revision marking and change notice on the safety data sheet",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -42,25 +42,30 @@
     "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
-    "text": "Show the compilation date on page one. For revisions identify the replaced version and draw recipients' attention to changes in section 16 unless indicated elsewhere.",
+    "text": "Must state on the first page the date on which the safety data sheet was compiled. For a revised safety data sheet, must state on the first page the date of compilation marked as \"Revision: (date)\" and one or more indications of which version is replaced, such as a version number, a revision number or the date of supersession. When a revised version is provided to recipients, must bring the changes to their attention in section 16.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Revision date, revision marking and indication of the replaced version: only for revised safety data sheets.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Notice of the changes: when the sheet has been revised and the new, revised version is provided to recipients.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The changes need not be brought to attention in section 16 if they are indicated elsewhere.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "The version metadata alone does not establish that the SDS is legally current. Article 31(9) governs update triggers and distribution.",
     "Actual locator: Annex II, not the mechanical Art. 135 index label. Draft reading of archived Dutch consolidation of 22 June 2026; verify authentic text, amendments, scope, effective period and exceptions independently. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "dbcc34da5e7fa0e418c9eea4e2bd10982c3dedbb48d8ac5d61dda7de0c1723a2",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: REACH Annex II points 0.1 to 0.7 were read; point 0.2.5 requires the compilation date, the revision date and the replaced version on page one and the changes in section 16, as stated. It helps a company running Flie tell a current safety data sheet from a superseded one."
-  }
+  "review": null
 }

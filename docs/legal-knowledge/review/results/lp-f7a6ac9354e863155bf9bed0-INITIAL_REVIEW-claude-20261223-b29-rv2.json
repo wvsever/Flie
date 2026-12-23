@@ -1,0 +1,765 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f7a6ac9354e863155bf9bed0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-rv2"
+  },
+  "baseCommit": "ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+  "startedAt": "2026-12-23T11:10:30Z",
+  "completedAt": "2026-12-23T11:11:35Z",
+  "assigned": [
+    "lk-0ac29d84-a39d-4c72-9b56-8e21d4f9a00a",
+    "lk-3d9ac8e2-0c9d-4ad2-91b5-ade8b4e10006",
+    "lk-8e3b94fa-a39d-4c72-9b56-8e21d4f9a016",
+    "lk-9acb01e6-73d2-48b6-9fa1-fc7ab2e10006",
+    "lk-b5f38d72-a16b-46c8-8d3f-7c9e24b10001",
+    "lk-bc1a73e9-e5a1-4bd7-9c32-a9c7d1b2000a",
+    "lk-c4a1f8d7-e5a1-4bd7-9c32-a9c7d1b20004",
+    "lk-c6e71a24-0c9d-4ad2-91b5-ade8b4e1000e",
+    "lk-d4c7a6bf-a16b-46c8-8d3f-7c9e24b10002",
+    "lk-f03b241a-e25a-4b13-8c40-8df9b31c0010"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0ac29d84-a39d-4c72-9b56-8e21d4f9a00a",
+      "inputSha256": "ed6e77676730402abd276d6e8debbc3cfbdb53cf36886edd2b0faa69023c734b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 12, second and third paragraphs, permits exceeding the weekly driving time (Article 6(2)) by one or two hours in exceptional circumstances to reach home or the operating centre, with compensation. It does not relax the 90 hour limit of Article 6(3).",
+          "proposedCorrection": "Reference Article 12 as a derogation from the 56 hour limit only.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'Week' is a defined term: Monday 00.00 to Sunday 24.00 (Article 4(i)). The record does not say so.",
+          "proposedCorrection": "Add the definition.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "resolution": "OPEN",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation only says to check national derogations. The archive already holds the Belgian implementation: Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0) disapplies Articles 5 to 9 for listed transport, including vehicles used in connection with sewerage, flood protection, water, gas or electricity services and road maintenance (letter f).",
+          "proposedCorrection": "Name and link Art. 40 of the Royal Decree of 17 October 2016 as the Belgian derogation list for Articles 5 to 9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4f7fe687f7fd7a1768902ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-692f602701e8a677534ade7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bbf35cc84010e87882d6657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read.",
+        "Directive 2002/15/EC (maximum weekly working time referred to in Article 6(2)): its text was not read; the record states no figure for it."
+      ],
+      "notes": "Negative scenario: 50 hours in one week and 40 in the next is within both limits; 56 plus 35 breaches the 90 hour limit.",
+      "attestation": {
+        "propositionSha256": "ed6e77676730402abd276d6e8debbc3cfbdb53cf36886edd2b0faa69023c734b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3d9ac8e2-0c9d-4ad2-91b5-ade8b4e10006",
+      "inputSha256": "edb2a60811ae537553362050b293e60d6d94d0a4eaf58a1db54314ea2f758eff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The passenger transport derogation is flagged but not stated, although it is in the same passage: Article 8(6 bis) allows postponement up to twelve consecutive 24-hour periods for a single occasional passenger service, under conditions.",
+          "proposedCorrection": "Move it to /exceptions with its quotation.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation only says to check national derogations. The archive already holds the Belgian implementation: Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0) disapplies Articles 5 to 9 for listed transport, including vehicles used in connection with sewerage, flood protection, water, gas or electricity services and road maintenance (letter f).",
+          "proposedCorrection": "Name and link Art. 40 of the Royal Decree of 17 October 2016 as the Belgian derogation list for Articles 5 to 9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4455dd00a60f7c85e5ad38fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049ebe81938ca8b78a3398aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e617ee7b741313f1d1130d7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-031606a623d029d7b553eb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+      ],
+      "notes": "Negative scenario: a weekly rest that starts exactly at the end of the sixth 24-hour period is in time.",
+      "attestation": {
+        "propositionSha256": "edb2a60811ae537553362050b293e60d6d94d0a4eaf58a1db54314ea2f758eff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8e3b94fa-a39d-4c72-9b56-8e21d4f9a016",
+      "inputSha256": "de6240dccba2478a19198e977d4ab3518521bbc23afede2c7e98353d6ae0d7c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation gives the general application date but not the transition: Regulation (EU) 2023/1230, archived consolidation of 27 July 2026, repeals the Directive with effect from 20 January 2027 (Article 51(2)) and applies generally from that date (Article 54). Article 52(1) keeps products placed on the market before that date in conformity with the Directive marketable. For machinery placed on the market from then on the record will be historical.",
+          "proposedCorrection": "State these dates and link the corresponding rule of the Regulation.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The quoted sentence names no actor. The actor follows from Article 5(1)(a), which addresses the manufacturer or the authorised representative before placing on the market or putting into service; the record omits the representative and cites no evidence for the actor.",
+          "proposedCorrection": "Quote Article 5(1)(a) and name 'manufacturer or authorised representative'.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The text says 'alle' (all) special equipment and accessories; the action omits 'all'.",
+          "proposedCorrection": "Write 'Supply all special equipment and accessories essential for ...'.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f384700e682c268c8e1cce4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-518fcac5968479a321e51743",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaf5961641093c7dc6fe1966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, so not read. The Directive is addressed to the Member States (Article 29); the duties of manufacturers apply through that national law."
+      ],
+      "notes": "Negative scenario: ordinary hand tools that are not special equipment essential for safe adjustment, maintenance or use need not be supplied.",
+      "attestation": {
+        "propositionSha256": "de6240dccba2478a19198e977d4ab3518521bbc23afede2c7e98353d6ae0d7c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9acb01e6-73d2-48b6-9fa1-fc7ab2e10006",
+      "inputSha256": "61cec175901d94986a9e2cfe456211360fa8c53f81428e5024606f9bde69620a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record does not say what the exception is from. Article 14(1) concerns Articles 6 to 9, but there requires prior Commission authorisation; paragraph 2 gives the urgent route without repeating the articles.",
+          "proposedCorrection": "Mention Article 14(1) as the context (transport in exceptional circumstances, Articles 6 to 9, ordinary route with Commission authorisation).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f4f37bb7faea5ce62cab6e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+      ],
+      "notes": "Negative scenario: a company cannot invoke this itself; without a decision of the Member State the normal rules continue to apply.",
+      "attestation": {
+        "propositionSha256": "61cec175901d94986a9e2cfe456211360fa8c53f81428e5024606f9bde69620a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b5f38d72-a16b-46c8-8d3f-7c9e24b10001",
+      "inputSha256": "f4075e408e684e9a66576d568f52ad4f162dc8f440a610b975fdb69bf22ef1ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The text is a choice plus a prohibition: the rest may be counted in either of the two weeks, but not in both. The action shows only the limit.",
+          "proposedCorrection": "Write 'may be counted in either week, but not in both'.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-031606a623d029d7b553eb17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e617ee7b741313f1d1130d7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4455dd00a60f7c85e5ad38fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89157d453c5f447969795d2a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+      ],
+      "notes": "Negative scenario: a weekly rest from Friday evening to Sunday evening lies in one week, so the rule is not triggered.",
+      "attestation": {
+        "propositionSha256": "f4075e408e684e9a66576d568f52ad4f162dc8f440a610b975fdb69bf22ef1ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bc1a73e9-e5a1-4bd7-9c32-a9c7d1b2000a",
+      "inputSha256": "e899e3675c3cd893a74cc65089a567de5f39945b29012d50be495b50b72248d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation leaves the transition open although the archive answers it: Regulation (EU) 2023/1230, archived consolidation of 27 July 2026, repeals the Directive with effect from 20 January 2027 (Article 51(2)) and applies generally from that date (Article 54). Article 52(1) keeps products placed on the market before that date in conformity with the Directive marketable. For machinery placed on the market from then on the record will be historical.",
+          "proposedCorrection": "State these dates and link the corresponding rule of the Regulation.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The quotations name no actor; general principle 1 (p-b8f648b0edf8a653a62b4d25) names the manufacturer or authorised representative.",
+          "proposedCorrection": "Add that sentence as evidence for the actor.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-518fcac5968479a321e51743",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, so not read. The Directive is addressed to the Member States (Article 29); the duties of manufacturers apply through that national law."
+      ],
+      "notes": "Negative scenario: a hazard-specific part does not apply where the risk assessment shows that the hazard is absent (general principle 2). The actor follows from general principle 1.",
+      "attestation": {
+        "propositionSha256": "e899e3675c3cd893a74cc65089a567de5f39945b29012d50be495b50b72248d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c4a1f8d7-e5a1-4bd7-9c32-a9c7d1b20004",
+      "inputSha256": "cec3c852bf1b951016c121498320ef0160df5567d2571ec1a1695570ce85d325",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation leaves the transition open although the archive answers it: Regulation (EU) 2023/1230, archived consolidation of 27 July 2026, repeals the Directive with effect from 20 January 2027 (Article 51(2)) and applies generally from that date (Article 54). Article 52(1) keeps products placed on the market before that date in conformity with the Directive marketable. For machinery placed on the market from then on the record will be historical.",
+          "proposedCorrection": "State these dates and link the corresponding rule of the Regulation.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record combines the meaning of the CE mark (two statements) with a duty to cite the applied directives in the EC declaration. They are closely connected in one paragraph, so a split is not required, but the kind 'obligation' fits only the last part.",
+          "proposedCorrection": "Lead with the duty and present the meaning of the mark as context, or split.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-438178ace560d7657e1cf38e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2d13af7fe20b9a96a8b174a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc9062a57d4296dfcdbbcbec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, so not read. The Directive is addressed to the Member States (Article 29); the duties of manufacturers apply through that national law."
+      ],
+      "notes": "Negative scenario: another directive that does not provide for CE marking is not covered by what the mark indicates.",
+      "attestation": {
+        "propositionSha256": "cec3c852bf1b951016c121498320ef0160df5567d2571ec1a1695570ce85d325",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c6e71a24-0c9d-4ad2-91b5-ade8b4e1000e",
+      "inputSha256": "68943a66ae69e957c7adf77aff1914d385d3e4d34feae9b404288840456d5af1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation leaves the transition open although the archive answers it: Regulation (EU) 2023/1230, archived consolidation of 27 July 2026, repeals the Directive with effect from 20 January 2027 (Article 51(2)) and applies generally from that date (Article 54). Article 52(1) keeps products placed on the market before that date in conformity with the Directive marketable. For machinery placed on the market from then on the record will be historical.",
+          "proposedCorrection": "State these dates and link the corresponding rule of the Regulation.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Point 1.4.2.1 has two more requirements that no record on this source covers: the fixings stay attached to the guard or machine on removal, and where possible guards cannot stay in place without their fixings.",
+          "proposedCorrection": "Add both sentences here or create a separate record.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05c46cf3ffe33895b5a4a6fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac57ddd7dffb7bcd0f7ed3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ade0229d07a57ae0aa090f7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, so not read. The Directive is addressed to the Member States (Article 29); the duties of manufacturers apply through that national law."
+      ],
+      "notes": "Negative scenario: movable interlocked guards (1.4.2.2) and adjustable guards (1.4.2.3) follow other rules; the latter must be adjustable without tools.",
+      "attestation": {
+        "propositionSha256": "68943a66ae69e957c7adf77aff1914d385d3e4d34feae9b404288840456d5af1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d4c7a6bf-a16b-46c8-8d3f-7c9e24b10002",
+      "inputSha256": "e6d7b29feb6fa4a64700bfd569da21bedcbaca2f11c122d5d8e2cd0e1b5ed116",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The vehicle must be neither at the driver's home nor at the employer's operating centre where the driver is normally based. 'Away from home or normal operating centre' could be read as either one.",
+          "proposedCorrection": "Write 'located neither at the driver's home nor at the employer's operating centre where the driver is normally based'.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4c562f964167e98419e6f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+      ],
+      "notes": "Negative scenario: travel from home to a vehicle parked at the normal operating centre is outside Article 9(2).",
+      "attestation": {
+        "propositionSha256": "e6d7b29feb6fa4a64700bfd569da21bedcbaca2f11c122d5d8e2cd0e1b5ed116",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f03b241a-e25a-4b13-8c40-8df9b31c0010",
+      "inputSha256": "41a7d47b150824d8ff0261573c08be62020414378800bf3fb50dfabc58c410ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation leaves the transition open although the archive answers it: Regulation (EU) 2023/1230, archived consolidation of 27 July 2026, repeals the Directive with effect from 20 January 2027 (Article 51(2)) and applies generally from that date (Article 54). Article 52(1) keeps products placed on the market before that date in conformity with the Directive marketable. For machinery placed on the market from then on the record will be historical.",
+          "proposedCorrection": "State these dates and link the corresponding rule of the Regulation.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "'Nonconforming marking' is defined in Article 17(1), in the same passage: CE marking on products outside the Directive, a missing CE marking and/or missing EC declaration, or a prohibited misleading marking. Without it the reader may think only of a wrongly drawn mark.",
+          "proposedCorrection": "Add the three cases of Article 17(1) as the trigger.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-375855448035a9765232865d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc9062a57d4296dfcdbbcbec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fe620f9391f7db728309a22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, so not read. The Directive is addressed to the Member States (Article 29); the duties of manufacturers apply through that national law."
+      ],
+      "notes": "Negative scenario: a buyer or user who is not the manufacturer or representative is not addressed by Article 17(2).",
+      "attestation": {
+        "propositionSha256": "41a7d47b150824d8ff0261573c08be62020414378800bf3fb50dfabc58c410ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    },
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.9
+    }
+  ],
+  "notes": "Read only through the blind bundle and the original archived texts (Dutch consolidations; EUR-Lex states these are not authentic)."
+}

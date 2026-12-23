@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-3dba3da8-07d0-47ec-b010-ef9716165534",
+  "kind": "financial",
+  "title": "Heritage municipality subsidy under a cooperation agreement: no subsidy for the year in which recognition is withdrawn, and immediate repayment",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-7fa5f48d-be81-400a-8c53-247abdcbb326"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-1d4e1708303a07c48419d413",
+      "versionId": "1455999",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "Als de erkenning van een onroerenderfgoedgemeente gedurende de looptijd van de samenwerkingsovereenkomst is ingetrokken overeenkomstig artikel 3.2.12 of 3.2.13, heeft zij geen recht op een subsidie voor het jaar waarin de erkenning wordt ingetrokken en is zij gehouden tot de onmiddellijke terugbetaling van de reeds uitbetaalde subsidie van het lopende jaar"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-6174e4ff3795c46360016eb3",
+      "versionId": "1455933",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "De minister kan bij een negatieve evaluatie de erkenning van de onroerenderfgoedgemeente schorsen voor een termijn van maximaal honderdtwintig dagen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-6174e4ff3795c46360016eb3",
+      "versionId": "1455933",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "Op basis van het voorstel van de visitatiecommissie maakt het agentschap voor de minister een voorstel op van de beslissing tot opheffing van de schorsing of tot intrekking van de erkenning."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-5cc0917065ced51390649ac2",
+      "versionId": "1361014",
+      "versionStart": "2019-01-01",
+      "versionEnd": "",
+      "quote": "Als een erkende onroerenderfgoedgemeente zelf te kennen geeft dat ze niet meer erkend wil zijn, formuleert het agentschap een definitief voorstel van beslissing over de intrekking van de erkenning zonder dat de onroerenderfgoedgemeente eerst wordt geschorst."
+    }
+  ],
+  "actor": {
+    "text": "Heritage municipality whose recognition is withdrawn during its cooperation agreement",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Has no right to a subsidy for the year in which the recognition is withdrawn, and must immediately repay the subsidy already paid for the current year.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The recognition is withdrawn during the term of the cooperation agreement.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The withdrawal is made under article 3.2.12 (after a negative evaluation and suspension) or article 3.2.13 (the municipality itself no longer wants to be recognised).",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Repayment is due immediately. The text gives no number of days.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Read in the archived Codex Vlaanderen text of the heritage government decree of 16 May 2014, article 10.1.31, second paragraph (version 1455999, publisher start 2023-01-01, no end date). The publisher dates are not a verified effective period.",
+    "The article refers to article 13, first paragraph, 1°, of the Act of 16 May 2003 for the repayment. That act was not read, so the federal basis for recovery was not checked. A suspension of the recognition is not a withdrawal and is not covered by this paragraph.",
+    "LR5 improvement 2026-12-23: split from the compound record lk-0d9c65dd-c752-4340-9c4f-007601cb3456, which the Opus review claude-20261223-rv16a found to join separately amendable rules. This record states only the consequence of a withdrawal of recognition (article 10.1.31, second paragraph). Quotations were checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated. Empty claim arrays do not establish the absence of further conditions, exceptions or thresholds. Not legal advice and not an executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-0d9c65dd-c752-4340-9c4f-007601cb3456",
+      "evidenceIds": ["e1"],
+      "note": "One-rule successor: the consequence of a withdrawal of recognition (article 10.1.31, second paragraph)."
+    }
+  ]
+}

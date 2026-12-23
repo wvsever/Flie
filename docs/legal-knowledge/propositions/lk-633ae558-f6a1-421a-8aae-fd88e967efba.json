@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-633ae558-f6a1-421a-8aae-fd88e967efba",
   "kind": "obligation",
-  "title": "Flemish Environmental Permit Government Decree 2015, art. 23, § 1 (version from 23 October 2020): before the public inquiry the municipality sends the notice text to the owners of parcels within 100 m of a class 1 classified installation, to owners of adjacent parcels for class 2 installations and for urban-planning works, parcelling or retail on cadastral parcels (adjacent owners by secure delivery), except for line infrastructure and adjustments of parcelling permits; with combined notices the widest applies",
+  "title": "Flemish Environmental Permit Government Decree 2015, art. 23, § 1 (version from 23 October 2020): before the public inquiry the municipality sends the notice text to the owners of parcels within 100 m of a class 1 classified installation, and to owners of adjacent parcels for class 2 installations, for urban-planning works or parcelling on parcels with a cadastral number and for retail activities (adjacent owners by secure delivery), except for line infrastructure and adjustments of parcelling permits; with combined notices the widest applies",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -75,6 +75,26 @@
       "versionStart": "2020-10-23",
       "versionEnd": "",
       "quote": "2° de bijstelling van de omgevingsvergunning voor het verkavelen van gronden. In dat geval gebeurt de individuele kennisgeving overeenkomstig artikel 85 of artikel 86 van het decreet van 25 april 2014."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+      "versionId": "1283631",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "In afwijking van het derde lid wordt een vergunningsaanvraag voor projecten of voor veranderingen aan projecten die uitsluitend mobiele of verplaatsbare inrichtingen of activiteiten omvatten, bekendgemaakt door :\n1° de publicatie op de website van de bevoegde overheid, conform artikel 21;\n2° in voorkomend geval, de publicatie in een dag- of weekblad, conform artikel 22;\n3° de analoge of digitale terinzagelegging van de vergunningsaanvraag in :\na) het gemeentehuis in geval van uitsluitend mobiele of verplaatsbare inrichtingen of activiteiten in één gemeente, conform artikel 24;\nb) het provinciehuis van de provincie of provincies waar het voorwerp van de vergunningsaanvraag voor bovengemeentelijke mobiele of verplaatsbare projecten uitgevoerd zal worden, conform artikel 24;\n4° in voorkomend geval, een informatievergadering, conform artikel 25."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-c51c4419d192d22f7de07ed5",
+      "versionId": "1406272",
+      "versionStart": "2020-10-23",
+      "versionEnd": "",
+      "quote": "§ 3. De gemeente zoekt de namen en adressen van de eigenaars en de haar gekende gebruikers op."
     }
   ],
   "actor": {
@@ -91,18 +111,30 @@
       "evidenceIds": ["e1"]
     },
     {
-      "text": "Class 2 classified installation or activity, or urban-planning works, parcelling or retail activities on a parcel with a cadastral number: owners of adjacent parcels.",
-      "evidenceIds": ["e2", "e3"]
+      "text": "Class 2 classified installation or activity: owners of adjacent parcels (second paragraph).",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Urban-planning works on a parcel with a cadastral number, parcelling of land with a cadastral number, or retail activities: owners of adjacent parcels (third paragraph). The text attaches 'met een kadastraal nummer' to the works and to the parcelling; retail activities are listed separately.",
+      "evidenceIds": ["e3"]
     },
     {
       "text": "An adjacent parcel is a cadastral parcel touching at least at one point the place of the project or parcels of the applicant that border that place.",
       "evidenceIds": ["e5"]
+    },
+    {
+      "text": "The municipality looks up the names and addresses of the owners and of the users known to it (§ 3).",
+      "evidenceIds": ["e9"]
     }
   ],
   "exceptions": [
     {
       "text": "No adjacent-owner notice under the third paragraph for line infrastructure and its appurtenances, nor for adjustments of parcelling permits (those follow arts. 85 or 86 of the decree of 25 April 2014).",
       "evidenceIds": ["e3", "e7"]
+    },
+    {
+      "text": "Art. 16, fourth paragraph: an application for a project, or a change to a project, consisting exclusively of mobile or movable installations or activities is announced by the competent authority's website, where applicable a newspaper, inspection at the town hall or provincial house and where applicable an information meeting; individual notice under art. 23 is not among those means.",
+      "evidenceIds": ["e8"]
     }
   ],
   "timing": [
@@ -119,7 +151,8 @@
   ],
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree of 25 April 2014 (SHA-256 e59bf004…); art. 23 is shown in its version from 23 October 2020. Whether that text is still the version in force on 9 December 2026, and any later amendment, was not verified.",
-    "This is a duty of the municipality, not of the applicant or contractor; art. 18 (content of the notice text) was read but the remaining paragraphs of art. 23 were not checked.",
+    "This is a duty of the municipality, not of the applicant or contractor; art. 18 (content of the notice text) was read. Art. 23, § 2 (notice to the beneficiaries of easements or contractual land-use obligations named in a parcelling application) is not covered.",
+    "LR5 improvement 2026-12-23: separated the class 2 and the third-paragraph cases and corrected the title and condition, which read the cadastral-number qualifier as applying to retail activities, after the INITIAL_REVIEW finding of chatgpt-20261220-1724-lr7c-f93b; added art. 16, fourth paragraph (no individual notice for exclusively mobile or movable projects) and art. 23, § 3, after the finding of claude-w25-rev-a.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -136,14 +169,5 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "04b9247b7b4a67d5da3d0532ab8bab072fb383a8805940345f73bb011d84b615",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 23 §§ 1 to 3 in full; the 100 m radius for class 1, the adjacent owners for class 2 and for building works, the two exceptions, the means of delivery and the widest notice are as stated. It applies to a company as context for the inquiry on its project; the notice is the municipality's task."
-  }
+  "review": null
 }

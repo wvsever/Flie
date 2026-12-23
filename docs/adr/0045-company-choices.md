@@ -54,6 +54,10 @@ Built locally with synthetic data; it closes the follow-up of choice 3 above. It
 - **Demo data:** the facade company has a check from nine years ago, kept under the demo's ten years; typing eight on the card shows that the next cleanup would delete it. The hosted demo is reset each night instead of running retention.
 - **Tests:** domain (`withholding-checks.test.ts`: the year-end rule, the boundary on 31 December and 1 January, years lowered and raised); worker (`withholding-retention-api.test.ts`: the default seven years with audit events, the boundary day across midnight in the company's time zone, the years changed on Company choices at the next run, the latest check of an active project kept and deleted once archived, 100 a night, repeat-safe, an erased member's checks, the preview's counts and roles); Angular (`company-choices.spec.ts`: the rule, the count as the years are typed, no count when refused); browser (`company-choices.spec.ts`, `demo-guide.demo.ts`).
 
+## Implementation note: years for payments recorded by hand (23 December 2026)
+
+A card of its own, **Payments to companies: how long they are kept**, holds `paymentYears` (1 to 30, 7 by default), decided by the owner with the [ADR 0053 amendment](0053-advice-before-a-payment.md#as-built-23-december-2026). It works like the years for checks and is separate from them. The note above that nothing refers to a check no longer holds: a payment names the check it relies on, and that check is kept while the payment is.
+
 ## Implementation note: invoices for a period (6 December 2026)
 
 VAT Code art. 60 § 2 ([saved text](../../legal-sources/vat-code-art-60.html)) asks that invoices be produced "op ieder verzoek en zonder onnodig uitstel", and § 5 that their origin, content and legibility stay guaranteed. The follow-up above is built, locally and with synthetic data:

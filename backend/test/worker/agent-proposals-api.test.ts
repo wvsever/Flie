@@ -134,6 +134,9 @@ describe('proposing', () => {
       { withdrawnOn: null },
       { kind: 'a1' },
       { kind: 'other' },
+      // Recorded by a person only (BC36).
+      { kind: 'ten-year-insurance' },
+      { kind: 'recognition' },
       { label: 'Not for insurance' },
       { validUntil: '2026-11-30' },
       { validFrom: 'December' },

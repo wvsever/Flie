@@ -12,6 +12,7 @@ import {
   readKeyDays,
   type AgentState,
 } from '../domain/agents';
+import { KEPT_FROM_AGENTS } from '../domain/agent-proposals';
 import { localDateIn } from '../domain/dates';
 import type { DocumentKind } from '../domain/dossier';
 import { hasPermission } from '../domain/roles';
@@ -285,16 +286,18 @@ export async function readAgentPapers(
     today,
     companies,
     workers,
-    papers: documents.map((document) => ({
-      id: document.id,
-      companyId: document.employerId,
-      workerId: document.workerId,
-      kind: document.kind,
-      label: document.label,
-      reference: document.reference,
-      issuingCountry: document.issuingCountry,
-      validFrom: document.validFrom,
-      validUntil: document.validUntil,
-    })),
+    papers: documents
+      .filter((document) => !KEPT_FROM_AGENTS.includes(document.kind))
+      .map((document) => ({
+        id: document.id,
+        companyId: document.employerId,
+        workerId: document.workerId,
+        kind: document.kind,
+        label: document.label,
+        reference: document.reference,
+        issuingCountry: document.issuingCountry,
+        validFrom: document.validFrom,
+        validUntil: document.validUntil,
+      })),
   });
 }
