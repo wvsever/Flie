@@ -1,0 +1,46 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T12:13:57Z",
+  "executorCommit": "5ac7c4f1db20dd768d879ad1dd00b5507ac701bd",
+  "requestCommit": "b3641190516bd9c18506b730f76ae6d0984c3951",
+  "resourceUsage": {
+   "processCpuNanoseconds": 8404396953,
+   "processPeakRssBytes": 1318019072,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 8404396500,
+   "waitedChildCpuNanoseconds": 138104000,
+   "waitedChildPeakRssBytes": 1318019072
+  },
+  "runAttempt": "1",
+  "runId": "51328591182",
+  "startedAt": "2026-12-23T12:13:48Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "staged-repair/er-080f495fe1ab838362011807b2605dce921f8a706fecbfd60a4cd6b0c3572bd2",
+   "sha256": "5ec24230eb1137a4297ce631d4d2a26242e51978960faffc7d910eb20db16d15"
+  },
+  {
+   "bytes": 4931,
+   "path": "submissions/fr-46fcf02d-7ba4-4df7-96fd-3a5524e8ce15/repair/er-080f495fe1ab838362011807b2605dce921f8a706fecbfd60a4cd6b0c3572bd2.json",
+   "sha256": "feba6396fabc2f57394c6bee8858a50f95ce27006083cdddeb4138a26a845da9"
+  }
+ ],
+ "operation": "submit.repair",
+ "requestId": "fr-46fcf02d-7ba4-4df7-96fd-3a5524e8ce15",
+ "requestSha256": "6635709c394e5adff3dcf96673afa96b6579177eef34c96265b973ffb93806ed",
+ "result": {
+  "next": "publish.prepare with submissionRequestIds",
+  "repairs": [
+   "er-080f495fe1ab838362011807b2605dce921f8a706fecbfd60a4cd6b0c3572bd2"
+  ],
+  "reviewerSession": "claude-20261223-rev875",
+  "verificationRequestId": "fr-c12edb21-50b1-49fc-900b-456a4566b4f3"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-rev875",
+ "status": "OK"
+}
