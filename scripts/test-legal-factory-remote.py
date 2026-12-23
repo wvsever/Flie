@@ -5686,6 +5686,39 @@ class SubmissionTest(Fixture):
         self.assertIn("unrelated.md", files)
         self.assertIn(f"{queue.RESULTS}/{review['result']['resultFile']}", files)
 
+    def test_sync_withholds_only_reviews_with_a_changed_dependency(self):
+        ex = self.runner()
+        reviews = []
+        for n in (1, 2):
+            package, fence = self.claim(ex, [n])
+            reviews.append(self.review(ex, package, fence, n))
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [r["requestId"] for r in reviews]})
+        branch = published["result"]["branch"]
+        paths = [f"{queue.RESULTS}/{r['result']['resultFile']}" for r in reviews]
+        head = git(self.origin, "rev-parse", branch)
+        code = "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED"
+
+        def sync(stale, code=code):
+            def blockers(root, assessments, results=()):
+                return [{"code": code, "resultPath": path, "propositionId": pid(1)}
+                        for path in results if path in stale and (pathlib.Path(root) / path).is_file()]
+            with mock.patch("legalfactory.quality.fresh_publication_blockers", side_effect=blockers):
+                return self.send(self.runner(), self.request("publish.sync", {
+                    "publicationRequestId": published["requestId"]}))
+        # Another defect, or a publication without any valid review, is still refused as a whole.
+        for response in (sync(paths[:1], "SOURCE_SNAPSHOT_DIGEST_CHANGED"), sync(paths)):
+            self.assertEqual((response["status"], response["errors"][0]["code"]),
+                             ("STALE", "PUBLICATION_EVIDENCE_BINDING_INVALID"))
+            self.assertEqual(git(self.origin, "rev-parse", branch), head)
+        synced = sync(paths[:1])
+        self.assertEqual(synced["status"], "OK", synced["errors"])
+        self.assertTrue(synced["result"]["merged"])
+        self.assertEqual([w["resultPath"] for w in synced["result"]["withheld"]], paths[:1])
+        self.assertEqual(git(self.origin, "diff", "--name-only", "main", branch), paths[1])
+        self.assertEqual(git(self.origin, "merge-base", head, branch), head)
+        # The accepted submission itself stays staged as evidence.
+        self.assertIsNotNone(ex.store.read(f"submissions/{reviews[0]['requestId']}/result.json"))
+
     def test_batch_sync_binds_exact_main_and_publication_head(self):
         ex = self.runner()
         package, fence = self.claim(ex, [2])
