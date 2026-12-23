@@ -197,6 +197,9 @@ test('a customer stays in their own area, without staff menus, workers or hours'
     await expect(customer.getByRole('heading', { level: 1, name: 'Your visits' })).toBeVisible();
     await expect(customer.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
   }
+  // The heading shows before the visits arrive: wait for them, so the checks below read the whole
+  // page and signing out does not cut off a request (a 401 in the console).
+  await expect(customer.getByText(note)).toBeVisible();
   // The seed's workers and anything that reads like hours never reach a customer.
   const text = await customer.locator('main').innerText();
   for (const worker of ['Robin Worker', 'Sam Supervisor', 'Alex Admin', 'Kim Roofer']) {

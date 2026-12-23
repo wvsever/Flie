@@ -1,5 +1,11 @@
 import { expect, test } from './fixtures';
-import { collectProblems, expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
+import {
+  collectProblems,
+  expectNoAxeViolations,
+  FIRST_SCREEN_TIMEOUT_MS,
+  setWorkerScreens,
+  signInAs,
+} from './support';
 
 // Goes offline: the app must come from the service worker, as on a phone.
 test.use({ serviceWorkers: 'allow' });
@@ -7,7 +13,7 @@ test.use({ serviceWorkers: 'allow' });
 test('a signed-out visitor is sent to sign-in without console errors', async ({ page }) => {
   const problems = collectProblems(page);
   await page.goto('/today-or-any-deep-link');
-  await expect(page).toHaveURL(/\/sign-in$/);
+  await expect(page).toHaveURL(/\/sign-in$/, { timeout: FIRST_SCREEN_TIMEOUT_MS });
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
   // Wide screens show the name beside the form, phones inside the card.
   await expect(page.getByText('Flie Demo').locator('visible=true')).toBeVisible();
@@ -18,7 +24,9 @@ test('every screen fits the viewport and passes an automated accessibility scan'
   page,
 }) => {
   await page.goto('/sign-in');
-  await expect(page.getByRole('button', { name: /Alex Admin/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Alex Admin/ })).toBeVisible({
+    timeout: FIRST_SCREEN_TIMEOUT_MS,
+  });
   await expectNoAxeViolations(page);
 
   await signInAs(page, /Alex Admin/);
@@ -189,7 +197,9 @@ test('offline without a remembered member: the sign-in page says it is offline',
   context,
 }) => {
   await page.goto('/sign-in');
-  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible({
+    timeout: FIRST_SCREEN_TIMEOUT_MS,
+  });
   await page.evaluate(async () => navigator.serviceWorker.ready);
   await page.reload();
   await context.setOffline(true);
