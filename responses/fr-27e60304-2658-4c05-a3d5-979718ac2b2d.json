@@ -1,0 +1,136 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T12:44:40Z",
+  "executorCommit": "139066c3ebfbeb4de67296d5b8b9b3cf631b372f",
+  "requestCommit": "1fc4fd1ca39a432f44b4362ff5c200d70e9a53c5",
+  "resourceUsage": {
+   "processCpuNanoseconds": 19799115,
+   "processPeakRssBytes": 693583872,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 19798739,
+   "waitedChildCpuNanoseconds": 112092000,
+   "waitedChildPeakRssBytes": 693583872
+  },
+  "runAttempt": "1",
+  "runId": "51335070606",
+  "startedAt": "2026-12-23T12:44:39Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 3803,
+   "path": "responses/fr-27e60304-2658-4c05-a3d5-979718ac2b2d/plan.json",
+   "sha256": "7d3008177fa7b408ab522f20820f4130aee090d6853221584208642c4c0d6665"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-27e60304-2658-4c05-a3d5-979718ac2b2d",
+ "requestSha256": "46edb7dcc15e208ee8e37c2a21d004943aea42761b12f75b8e6828988d6617c4",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 2,
+   "NO_EDIT": 0,
+   "RECHECK": 1
+  },
+  "items": [
+   {
+    "currentDigest": "be55e844cddb29301cff158c1a8ae8e00dad50eb74291d12b2bf6518f0ada65f",
+    "id": "lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b",
+    "pinnedDigest": "be55e844cddb29301cff158c1a8ae8e00dad50eb74291d12b2bf6518f0ada65f",
+    "readinessReasons": [
+     "Opus claude-20261223-b38-rv1: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-p1-007-20261212-0951: blocked (Full Annex XIII context, current CLP relationship and Title IV exclusions not yet verified; no legal defect confirmed yet.)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review recorded a blocker; resolve or escalate",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-9207c87907c92fa9bb48efdb-INITIAL_REVIEW-claude-20261223-b38-rv1.json"
+     },
+     {
+      "disposition": "BLOCKED",
+      "findingIds": [],
+      "result": "lp-a3e46b66961d1bb1241c9634-INITIAL_REVIEW-chatgpt-p1-007-20261212-0951.json"
+     }
+    ],
+    "route": "RECHECK"
+   },
+   {
+    "currentDigest": "aff6c889f249970be584f342b7a0fe06ddaa27db453f8eabf0b82fea33b7b20f",
+    "id": "lk-bc7a8418-d815-43d9-a866-c7b5ca1bce2a",
+    "pinnedDigest": "aff6c889f249970be584f342b7a0fe06ddaa27db453f8eabf0b82fea33b7b20f",
+    "readinessReasons": [
+     "Opus claude-20261223-b38-rv1: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-9207c87907c92fa9bb48efdb-INITIAL_REVIEW-claude-20261223-b38-rv1.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "237982b50c179cdcd5938b2e1f6cee95c8b4af9f82f0fc731459593ba778557c",
+    "id": "lk-e63a1027-ef58-41d1-b7b3-41c23cd90fd8",
+    "pinnedDigest": "237982b50c179cdcd5938b2e1f6cee95c8b4af9f82f0fc731459593ba778557c",
+    "readinessReasons": [
+     "Opus claude-20261223-b38-rv1: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-9207c87907c92fa9bb48efdb-INITIAL_REVIEW-claude-20261223-b38-rv1.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "aff6c889f249970be584f342b7a0fe06ddaa27db453f8eabf0b82fea33b7b20f",
+      "id": "lk-bc7a8418-d815-43d9-a866-c7b5ca1bce2a"
+     },
+     {
+      "digest": "237982b50c179cdcd5938b2e1f6cee95c8b4af9f82f0fc731459593ba778557c",
+      "id": "lk-e63a1027-ef58-41d1-b7b3-41c23cd90fd8"
+     }
+    ],
+    "packageId": "lp-5ec05a6198a1bedbad638a94",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-bd9484ad118f68eb645a80b8"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-b26-orch",
+ "status": "OK"
+}
