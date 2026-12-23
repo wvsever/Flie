@@ -230,6 +230,23 @@ def annex_reference_number(match):
     return legal_index.annex_qualified_number(match)
 
 
+# Preserve explicitly attributed compound table scope without claiming that
+# the annex/part projection indexes columns or contains the requested values.
+ANNEX_COLUMN_PART_REFERENCE = re.compile(
+    r"\bbijlage\s+(\d+(?:\.\d+)*)\.?(?:\s*,\s*|\s+)"
+    r"(kolom\s+\d+\s+van\s+(?:deel|delen)\s+"
+    r"(\d+(?:(?:\s*,\s*(?:(?:en|of)\s+)?|\s+(?:en|of)\s+)\d+)*))", re.I)
+
+
+def own_column_part_annex_references(text):
+    for match in ANNEX_COLUMN_PART_REFERENCE.finditer(text):
+        end = match.end()
+        if text[end:end + 1] == ",":
+            end += 1
+        if OWN_ANNEX_REFERENCE.match(text, end):
+            yield match[1], " ".join(match[2].split()), tuple(re.findall(r"\d+", match[3]))
+
+
 def rubric_number(label):
     match = re.match(r"^Bijlage 1 · Rubriek (\d+(?:\.\d+)*) · ", label or "")
     return match[1] if match else ""
@@ -687,6 +704,31 @@ def gather(targets, sources, load, mentions, limits=None):
                 for candidate in annex_units.get(number, []):
                     add_limited("versions", candidate, "another archived occurrence of the annex; verify version",
                                 target_source=sid)
+        # A compound column/part reference has a narrower scope than any
+        # parent or part locator. Preserve the literal scope and unresolved
+        # column diagnostic even if another reference already reserved a unit.
+        table_scopes = collections.defaultdict(dict)
+        for unit in wanted:
+            for number, scope, parts in own_column_part_annex_references(unit.text):
+                table_scopes[number][scope] = parts
+        if table_scopes:
+            table_units = collections.defaultdict(list)
+            for unit in units:
+                number = annex_number(unit.article)
+                if number:
+                    table_units[number].append(unit)
+            for number, scopes in sorted(table_scopes.items()):
+                scope = "; ".join(sorted(scopes))
+                out["missing"].append(
+                    f"{sid}: cited annex {number}, {scope} not resolved at column/part level; "
+                    "annex and part locators are candidates only; retrieve and verify the original table and version")
+                locators = {number} | {f"{number} deel {part}" for parts in scopes.values() for part in parts}
+                for locator in sorted(locators):
+                    for candidate in table_units.get(locator, []):
+                        add_limited("outbound", candidate,
+                                    f"literal annex {number}, {scope} reference; annex or part locator only "
+                                    "(column/part scope unresolved; verify instrument and version)",
+                                    target_source=sid)
         # Same instrument: articles that refer to the target article (derogations first), and articles it refers to.
         inbound = []
         for unit in units:
