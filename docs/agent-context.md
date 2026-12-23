@@ -8,7 +8,9 @@
 
 **Tier two** is all detailed documentation, implementation tickets, architecture decisions, legal sources and generated reports. Keep existing owning paths and heading anchors stable. Search or locate headings, read bounded line ranges, and expand only when the task needs the detail. For a relevant policy, read the whole applicable section; for legal evidence, read original provisions and sufficient surrounding context, definitions, exceptions, amendments and temporal evidence. Do not use summaries as substitutes for authoritative evidence.
 
-Use the [bounded Markdown locator](context-index.md) to resolve exact ticket, heading, decision or operation line ranges. Verify its source blob before using a snapshot; local agents can generate fresh locators from Git.
+Use the [bounded Markdown locator](context-index.md) to resolve exact ticket, heading, decision or operation line ranges. Pages named *history* hold superseded notes and dated evidence; open one only for a specific past fact.
+
+**Scope every search.** Most of this repository is legal text and review records, and one unscoped search can return 100,000 characters. Search the owning directory first, and list matching files before showing lines. For application and CI work exclude `legal-sources/`, `docs/legal-knowledge/` and `database/seed/`, for example `git grep -l TERM -- ':!legal-sources' ':!docs/legal-knowledge' ':!database/seed'`. For legal work search by source, passage or proposition ID, or use the Factory's search operations; widen the search whenever completeness requires it.
 
 Do not automatically load all of STATUS, ROADMAP, the implementation plan, decision details, schemas, raw legal archives, assessment history or CI logs. A link is a retrieval locator, not a mandatory full-file read. Use compact indexes and exact IDs, digests, commit SHAs, operation names, diagnostic codes or ticket anchors. Do not repeat unchanged outputs in the conversation. Preserve immutable records, legal safeguards, reviewer independence and required validation.
 
