@@ -3196,6 +3196,14 @@ export const pagesEn = {
   'ready.months.unknown': 'The limit for a posting is unknown here: its text is not saved in Flie.',
   'ready.months.how':
     'Flie counts calendar months with a planned day, or a day worked in an approved week, on a site in that country. The 24 months are the foreseen duration of one posting, not a running total, so this count is only a guide. It does not know where one posting starts or ends and decides nothing: ask your social secretariat or adviser. This is not the 24 months of a Limosa declaration, which is for work done in Belgium.',
+  'ready.replace.title': 'Possible replacement of a posted worker',
+  'ready.replace.line':
+    '{name}’s first day planned or worked at {site} is {first}, after the last planned day there of {earlier} ({last}).',
+  'ready.replace.rule':
+    'If this is a replacement, ask your social secretariat or adviser before the work starts: under art. 12 of Regulation (EC) No 883/2004, as it applies to postings that start before 2 November 2028, a worker sent to replace another posted person does not stay under the sending country’s social security. The plan does not say who replaces whom; Flie only compares these days and decides nothing. Not checked by a specialist.',
+  'ready.a1.request':
+    'An employer requests an A1 certificate from the RSZ on its own service, with a secure sign-in. Flie requests nothing.',
+  'ready.a1.link': 'RSZ: working abroad (in Dutch)',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Expense receipts to review',
   'expenseReceipts.cardTitle': 'Expenses',
