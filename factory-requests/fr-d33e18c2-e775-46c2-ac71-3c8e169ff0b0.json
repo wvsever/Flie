@@ -1,0 +1,606 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-d33e18c2-e775-46c2-ac71-3c8e169ff0b0",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 824,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-073f2869fc68b86ade3d5ddd",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "startedAt": "2026-12-23T11:52:52Z",
+      "completedAt": "2026-12-23T11:58:43Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+          "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+        },
+        {
+          "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+          "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+        },
+        {
+          "sourceId": "flemish-permit-free-acts-architect-amendment-decree-2026-07-10",
+          "sourceSha256": "e72f2002172483d6d7ac46c8543ae968b8ce7519dfde9c8768e2da16189bdcb7"
+        },
+        {
+          "sourceId": "vcro-codex",
+          "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+        },
+        {
+          "sourceId": "flemish-permit-government-decree-2015",
+          "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+        },
+        {
+          "sourceId": "flemish-permit-free-acts-amendment-decree-2016-07-15",
+          "sourceSha256": "b81f5c79d02ed4bab1050559bcaf18f0bd2a59e18c64dbcd4fdeb6927c077cc8"
+        },
+        {
+          "sourceId": "flemish-permit-free-acts-amendment-decree-2026-02-06",
+          "sourceSha256": "86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657"
+        }
+      ],
+      "assigned": [
+        "lk-37e9d586-bb62-4535-84c5-998610ba3c5e",
+        "lk-44311a43-16ed-4519-bd6e-ccdd6460d09f",
+        "lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee",
+        "lk-9eb4fc78-583d-4c17-87bb-2ff364c97ac6",
+        "lk-c2687d0a-492a-4e32-97b2-782ba483e9da",
+        "lk-dc8a2a02-aa06-4e78-a633-7ba36b355ddf",
+        "lk-e13cab2c-e8ed-4448-8753-ad2bcf503c93"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-37e9d586-bb62-4535-84c5-998610ba3c5e",
+          "inputSha256": "c72b3d06f1481d5cdfc8d98b2dd4bde89ee9ec52f180538c9cc165517c69500c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "resolution": "OPEN",
+              "rootCause": "STALE_NOTE",
+              "explanation": "The limitation says VCRO art. 4.2.3 was not read, but the VCRO Codex consolidation is archived (vcro-codex, art. 4.2.3, version from 1 March 2026) and its second paragraph excludes from the permit-free list acts needing an EIA, an appropriate assessment or a mobility study, which confirms art. 1.5. The Codex versions of arts. 1.2 to 1.6 have no end date and no future version, so the 'not verified in force' caveat can be narrowed.",
+              "proposedCorrection": "Cite VCRO art. 4.2.3, second paragraph (p-0b1ebeed58d3a71c17d879b1) for art. 1.5 and narrow the currency limitation to what remains unverified."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5e852954790032a399c3d2f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-32e33dc16e3d55ae29dc54c0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f4fca4e60d9b76ab34f1a436",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7586c4a72d68980d67d91330",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a1b569eaf483168d9cd65c91",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-413f6dff82de3eb96e2d2524",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-db62df27f549c3d1595f9a97",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7ca809d0683194046d32f895",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c0164bf024c85d4d3b0c00c9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f9552c33c2fc2862b760b576",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d7a4fccf269555d4f8f83cd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03c47f66de1acf65fdf8a19a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f0429990d80e1b406a810b27",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5f92665e9bd4c39ee58ae73",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b41d391572d3f468a95d5425",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fff6dbcbbd1b6f0504f76b6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f5e1dfb8ffe3504d59ace167",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b64ca42d38b6b67f6895f3df",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc44b9d31c668224be67d042",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-90a8f0e2cc1c29fb75a168d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 1.4 (version from 22 Nov 2018), same rule as Justel"
+            },
+            {
+              "passageId": "p-0c8063a1ad7f92270adf7575",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 1.5"
+            },
+            {
+              "passageId": "p-ba59975285746dbdc3d93c41",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 1.6 (version from 1 Jan 2025)"
+            },
+            {
+              "passageId": "p-0b1ebeed58d3a71c17d879b1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "VCRO art. 4.2.3 (version from 1 Mar 2026): EIA, appropriate assessment, mobility study exclusion"
+            }
+          ],
+          "unreadSources": [
+            "Integrated Water Policy Decree (art. 1.1.3, para. 2, 46, riparian zones) and the law of 28 December 1967 on non-navigable watercourses (art. 23ter): not read; the companion record states them only as referenced."
+          ],
+          "attestation": {
+            "propositionSha256": "c72b3d06f1481d5cdfc8d98b2dd4bde89ee9ec52f180538c9cc165517c69500c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies rely on these exemptions for building, landscaping and civil works in Flanders; arts. 1.2 to 1.6 bound every exemption.",
+            "blind": false
+          },
+          "notes": "Arts. 1.2 to 1.6 checked in the Justel text and the Codex consolidation; art. 1.3 follows the Codex wording, which matches art. 664 of the 2015 decree and art. 2 of the 2016 decree. Atomicity: the five articles are conditions on one consequence (the exemptions do not apply), kept as one companion record; accepted. No other active record states these limits. Attested non-blind: the record is listed in knownReviewExposure, and its limitations name earlier review sessions."
+        },
+        {
+          "propositionId": "lk-44311a43-16ed-4519-bd6e-ccdd6460d09f",
+          "inputSha256": "7320403ffc4cf425d869c2b1a3f3b139de6c22a6ad7ed34c7751f601e3acaa11",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN",
+              "explanation": "The record joins seven separate exemptions of art. 2.1 (5 fences in side and rear garden, 6 gates and open fences, 7 closed front-garden fences, 8 non-covered constructions, 9 front-garden access and driveway, 10 small garden constructions, 11 detached outbuildings). Each covers a different act (distinct trigger) with its own limits; they are amended separately (item 8 alone by the decree of 6 February 2026; items 6, 8, 9 and 11 by different amending decrees), and art. 2.2 attaches the 30 m radius and the vulnerable-area bar to different subsets. Under the protocol's atomicity probe a distinct trigger or independently amendable consequence gets its own record. The shared actor and dwelling do not make it one rule. The same split was applied to art. 2.1, 8\u00b0/1, 14\u00b0 and 15\u00b0 (lk-35b1e930 into three records). The legal content was checked and is otherwise correct against art. 2.1 (Codex version from 5 September 2026) and art. 2.2.",
+              "proposedCorrection": "Mark this record SPLIT and create successors that each carry their own art. 2.2 conditions: (a) fences, gates and open fences (items 5 to 7, with the 30 m radius only for item 5 and the definition of open fence), or one record per item; (b) non-covered constructions (item 8, with the 1 March 2026 heat-pump exclusion, the swimming-pool overflow, the 30 m radius and the vulnerable-area bar); (c) front-garden access and driveway (item 9, with the ditch-covering exception); (d) small garden constructions (item 10); (e) detached outbuildings and carports (item 11, with the 40 m2 per property total, the definition of property, the 30 m radius and the vulnerable-area bar)."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-413f6dff82de3eb96e2d2524",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db62df27f549c3d1595f9a97",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-198352833445d4dccfdc8429",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c42d51a7592efffe0efb834",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-38265b790236627d547b1344",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8875e1801c927d596c64b197",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cc97b77cfc8a04a3df02d513",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5e852954790032a399c3d2f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3f15c4b9fc86725c1d9fe40",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-241d78e420519f38a6642a94",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c31a0b43a5a54e9b870430c0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0642fcdaf89b6abda839df3c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 2.1 (version from 5 Sep 2026), items 5-11 unchanged by the architect amendment"
+            },
+            {
+              "passageId": "p-b1ff0ae8d1443e6018721a46",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 2.2 (version from 1 Mar 2026)"
+            },
+            {
+              "passageId": "p-6ec7e2272857d66f9ddc5c96",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Decree of 10 July 2026 art. 14: architect condition added only to art. 2.1, 2 and 4"
+            },
+            {
+              "passageId": "p-261f462533f1b4e97905c671",
+              "outcome": "CONTEXT_ONLY",
+              "note": "VCRO art. 1.1.2, 10: spatially vulnerable areas"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "7320403ffc4cf425d869c2b1a3f3b139de6c22a6ad7ed34c7751f601e3acaa11",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Landscapers and builders placing fences, terraces, driveways, carports and sheds at Flemish dwellings rely on these exemptions.",
+            "blind": false
+          },
+          "notes": "Content verified against Justel and Codex arts. 1.1, 2.1, 2.2 and art. 2, 5, of the decree of 6 February 2026; the architect condition of the decree of 10 July 2026 (from 5 September 2026) touches only items 2 and 4. Only the compound structure blocks. No duplicate active record. Attested non-blind: the record is listed in knownReviewExposure, and its limitations name earlier review sessions."
+        },
+        {
+          "propositionId": "lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee",
+          "inputSha256": "5d3d19e64dc14d2d79b9d81438fa8fd1f2ed30ee8532ec64c7615cfb0ade9537",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "'Spatially vulnerable area' is defined in VCRO art. 1.1.2, 10 (archived, version from 20 August 2026). It includes park areas, which is why art. 7.2, 2, excepts them. The record cites no definition.",
+              "proposedCorrection": "Add VCRO art. 1.1.2, 10 (p-261f462533f1b4e97905c671) as evidence for the term, or state that the definition comes from the VCRO."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ed5e1ae7866cf652e1b9ccb1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d99b55289ffa103f47c16146",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-415c8a8feaa7de46905f3b29",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8875e1801c927d596c64b197",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cc97b77cfc8a04a3df02d513",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5e852954790032a399c3d2f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-261f462533f1b4e97905c671",
+              "outcome": "CONTEXT_ONLY",
+              "note": "VCRO art. 1.1.2, 10: spatially vulnerable areas include park areas"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "5d3d19e64dc14d2d79b9d81438fa8fd1f2ed30ee8532ec64c7615cfb0ade9537",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors place temporary constructions (site units, tents, stands) in Flanders; this exemption applies outside the art. 7.1 works context.",
+            "blind": false
+          },
+          "notes": "Art. 7.2 matches the Justel and Codex texts (Codex version from 23 February 2017, no end date, no future version); the definition of property in art. 1.1, 4, is correctly added; arts. 7.1 and 7.3 are correctly kept apart. Single exemption; atomic. No duplicate. Attested non-blind: the record is listed in knownReviewExposure, and its limitations name earlier review sessions."
+        },
+        {
+          "propositionId": "lk-9eb4fc78-583d-4c17-87bb-2ff364c97ac6",
+          "inputSha256": "8dc3f25a5460d6a1b947cefe30d1184df37086ebad955af9feabd875d17cd4ce",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN",
+              "explanation": "The record joins nine separate exemptions of art. 12.1 for different placements (1 inside buildings, 2 on fa\u00e7ades, 3 on industrial-area buildings, 4 on permitted masts, 5 on high-voltage pylons, 6 on lighting poles, 7 stability and safety works, 8 ground-based installations with the volume steps, 9 public domain). Each has its own trigger and its own quantitative limits, and they were amended separately (items 2, 4, 5, 8 and 9 by different amending decrees). Under the atomicity probe these are independently amendable consequences and need their own records. The shared actor and installation type do not make one rule. The content is otherwise correct against art. 12.1 (Justel and Codex version from 22 November 2018), including the open boundary at exactly 35 m.",
+              "proposedCorrection": "Mark this record SPLIT and create successors by placement: (a) inside buildings and on the outside of buildings (items 1 and 2, or one each); (b) on buildings in industrial areas (item 3); (c) on existing permitted masts and high-voltage pylons (items 4 and 5, or one each); (d) on lighting poles on public domain (item 6); (e) stability and safety works (item 7); (f) ground-based installations with the volume steps (item 8); (g) installations on public domain (item 9). Each keeps the companion limits of arts. 1.2 to 1.6."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b3a030b9950e11441a623c65",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-605c949c5f9e5c928b77d09d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e12af729958e11f0e97f1e9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40e33758f1089ae273e248ce",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 12.1 (version from 22 Nov 2018), same wording"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "8dc3f25a5460d6a1b947cefe30d1184df37086ebad955af9feabd875d17cd4ce",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Telecom installers and the contractors working for them place these installations in Flanders.",
+            "blind": false
+          },
+          "notes": "Content checked against Justel and Codex art. 12.1; art. 11.9 is correctly not applied to art. 12.1. Only the compound structure blocks. No duplicate active record (art. 12.4 is a separate record). Attested non-blind: the record is listed in knownReviewExposure, and its limitations name earlier review sessions."
+        },
+        {
+          "propositionId": "lk-c2687d0a-492a-4e32-97b2-782ba483e9da",
+          "inputSha256": "5097857cdfbf3d5e1d72250decbbb95db62304cb2f4fae4e978fbd99c070aa82",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "Art. 8.2, 5, excludes spatially vulnerable areas except park areas. The term is defined in VCRO art. 1.1.2, 10 (archived), which the record does not cite. The opening words 'al dan niet omheinde' (fenced or not) of art. 8.1 are also not stated.",
+              "proposedCorrection": "Cite VCRO art. 1.1.2, 10 (p-261f462533f1b4e97905c671) for the term and add 'whether or not fenced' to the site description."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-477e9be3f82bd2897ab5a1a6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f52c36f1694baf6daa770830",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0b1acf7eddd53505303ef8b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aa137cd6d2f0c5231ed05703",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f3dd292e2fedd6f569638292",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c76b5aa119c5162bef01dd2b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1b0e006bf276bf16a4b3df62",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b541768d2287376dc4b720b1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 8.1 (version from 1 Mar 2026)"
+            },
+            {
+              "passageId": "p-0c5037e404305ffe199b0c98",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 8.2 (version from 1 Mar 2026)"
+            },
+            {
+              "passageId": "p-bdb6328e58f4f655ae2c666b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Decree of 6 February 2026 art. 27: entry into force 1 March 2026"
+            },
+            {
+              "passageId": "p-261f462533f1b4e97905c671",
+              "outcome": "CONTEXT_ONLY",
+              "note": "VCRO art. 1.1.2, 10: spatially vulnerable areas"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "5097857cdfbf3d5e1d72250decbbb95db62304cb2f4fae4e978fbd99c070aa82",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors re-arranging utility, water-treatment, sports or railway sites for their managers in Flanders rely on this exemption.",
+            "blind": false
+          },
+          "notes": "One exemption (re-arrangement proper to the function) over an exhaustive list of site categories, with the shared conditions of art. 8.2; atomic. Verified against Justel and Codex arts. 8.1 and 8.2 (versions from 1 March 2026) and arts. 16 and 17 of the decree of 6 February 2026; no transitional rule in that decree (art. 27: in force 1 March 2026). No duplicate. Attested non-blind: the record is listed in knownReviewExposure, and its limitations name earlier review sessions."
+        },
+        {
+          "propositionId": "lk-dc8a2a02-aa06-4e78-a633-7ba36b355ddf",
+          "inputSha256": "37ddd9eeb9e73b58274e86b741dbc168c8f926ee42a460585ba1c36572451bd0",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN",
+              "explanation": "The record joins seven separate felling exemptions of art. 6.1 with different triggers and actors: 1 trees near permitted buildings (land owner), 2 acute danger with the mayor's prior written consent, 3 felling in an approved management plan, 4 agroforestry after 1 June 2012, 5 felling by or at the request of the pipeline or network operator, 6 felling by or at the request of the railway manager, 7 felling on public domain with replanting. The record itself says the seven items are separate cases with their own conditions. A distinct actor or trigger gets its own record under the atomicity probe. Items 2, 6 and the tall-tree definition were amended separately (2016, 2024, 2026). The content is otherwise correct against art. 6.1 (Justel and Codex version from 1 March 2026).",
+              "proposedCorrection": "Mark this record SPLIT and create one successor per case (items 1 to 7). Each carries the tall-tree definition of art. 6.1, second paragraph, its own conditions and actor, and the relevant amendment date: item 2 wording from 1 March 2026, item 6 and the definition from 24 August 2024."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3709dc3476f70a80f8c7b245",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a849d529521069655837167a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b230a92c460bcded3c909a33",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8a1a9646209826ab67b87e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8c44aaf1cfc84e4b3b8ac57",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 6.1 (version from 1 Mar 2026)"
+            },
+            {
+              "passageId": "p-1c01df35d7561232e5f5922f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "VCRO art. 4.2.1, 3: permit requirement for felling trees of one metre circumference"
+            }
+          ],
+          "unreadSources": [
+            "Forest Decree, Nature Decree and Railway Police Act of 27 April 2018 (art. 20): not read; the record states them only as not researched."
+          ],
+          "attestation": {
+            "propositionSha256": "37ddd9eeb9e73b58274e86b741dbc168c8f926ee42a460585ba1c36572451bd0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Landscapers and contractors fell trees on Flemish sites, including along pipelines, high-voltage lines, railways and public domain.",
+            "blind": false
+          },
+          "notes": "Content verified against art. 6.1 and its footnotes and against VCRO art. 4.2.1, 3, which sets the same one-metre circumference permit requirement. Only the compound structure blocks. No duplicate active record. Attested non-blind: the record is listed in knownReviewExposure, and its limitations name earlier review sessions."
+        },
+        {
+          "propositionId": "lk-e13cab2c-e8ed-4448-8753-ad2bcf503c93",
+          "inputSha256": "2bedb5ae6bebfaf33bb51ccf9882a7d77e06315bf4e7fa543f567d01e3f1292c",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN",
+              "explanation": "The record joins eleven separate public-domain exemptions of art. 10 (1 new pavements up to 300 m2, 2 changes to existing pavements, 3 traffic-calming works, 4 customary underground constructions and utility connections, 5 customary appurtenances, 6 covered cycle sheds, 8 urgent water-management works, 13 charging infrastructure, 14 weirs, 15 solar panels on motorway or railway verges, 16 replacement of bridges and tunnels). They have different triggers, limits and actors (watercourse manager, road manager), and they were amended separately: items 1, 2, 4, 13 and 14 from 1 January 2025; items 6, 15 and 16 from 1 March 2026. Under the atomicity probe each needs its own record. The shared place (public domain) does not make one rule. The content is otherwise correct against art. 10 (Justel and Codex version from 1 March 2026).",
+              "proposedCorrection": "Mark this record SPLIT and create successors per item or per tightly related group: (a) new pavements (1); (b) changes to existing pavements with the permeability exception (2); (c) traffic-calming works (3); (d) customary underground constructions, connections and appurtenances (4 and 5); (e) covered cycle sheds (6); (f) urgent water-management works (8); (g) charging infrastructure (13); (h) weirs in non-navigable watercourses (14); (i) solar panels on verges (15, with the vulnerable-area bar); (j) replacement of bridges and tunnels (16). Each successor keeps its own amendment date."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d9a609972057f6d38647bd17",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-768bbeec3c015f9fc1e3feaf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d8980cd901f08830c10c119d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5b36c2d9b6f1ccd35642071a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-053988da31ae013c398998ae",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 10 (version from 1 Mar 2026)"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "2bedb5ae6bebfaf33bb51ccf9882a7d77e06315bf4e7fa543f567d01e3f1292c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Road, utility and civil-engineering contractors carry out these works on Flemish public domain.",
+            "blind": false
+          },
+          "notes": "Content verified against art. 10 and its footnotes; items 7 and 9 to 12 are correctly left out of the record and are not covered elsewhere. Only the compound structure blocks. No duplicate active record. Attested non-blind: the record is listed in knownReviewExposure, and its limitations name earlier review sessions."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 32.8
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.7
+        }
+      ],
+      "notes": "Final review of improved revisions. Every member was checked against the full archived Justel text of the decree of 16 July 2010 and the Codex consolidation, with no future versions. Also checked: the decree of 10 July 2026 (architect condition, arts. 14 and 15), the decree of 6 February 2026 (no transitional rule) and VCRO arts. 1.1.2, 4.2.1 and 4.2.3. All members are attested non-blind because of known review exposure."
+    }
+  },
+  "baseCommit": "3e1cdcc14b2ea566a6dc81f6a6a054b3481ae2dd",
+  "createdAt": "2026-12-23T11:59:02Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
