@@ -2868,3 +2868,17 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Choice, region and access:** `backend/test/worker/regional-rules-api.test.ts` and `company-choices-api.test.ts`: each rule on its own, no rule for another or unknown region or an archived site, another site and a worker refused.
 - **Screen:** `site-regional-rules.spec.ts` (the limits and classes, a rule switched off, no answer) and `company-choices.spec.ts`; `tests/e2e/site-dust.spec.ts` as the site's supervisor, on desktop and mobile with Axe, with the switched-on answer as a stub.
 - **Not covered:** a specialist's or a native speaker's review.
+
+
+## EV-24a86d49-8e62-444f-a570-ac0e40d17ba3
+
+**Works near a transport pipeline or a gas pipe (BC27)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0124. All 1,099 worker tests and 1,056 frontend tests passed. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/domain/ground-works.test.ts`, `ground-works-api.test.ts`, `ready-check-api.test.ts` and `company-choices-api.test.ts`: the new days and their refusals, an older app's save that keeps them, the orders ahead within the caller's scope, and the choice with its audit.
+- **Rules and screens:** `ground-works-notes.spec.ts`, `ready-check-rules.spec.ts`, `ground-works.spec.ts` and `company-choices.spec.ts`: the two worked-out dates, the line on each day, and the note switched off.
+- **Browser:** `tests/e2e/ground-works.spec.ts`: the line appears and clears, the assigned worker reads the steps, and the note is switched off and on, on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.

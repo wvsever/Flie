@@ -3900,7 +3900,8 @@ paths:
         version is the record's version the administrator saw, 0 when there is none; an older one is 409 stale-version,
         and the same values sent again return the record unchanged. Days are local dates no later than today; the plans
         cannot be received before the request (422 future or before-request). The reference is kept as typed, at most
-        40 characters; its format is not validated. The audit event says which fields are set, never their values.
+        40 characters; its format is not validated. The fields on a transport pipeline and a gas pipe (ADR 0090) keep
+        their stored value when left out; the operators cannot answer before they were notified (422 before-notice). The audit event says which fields are set, never their values.
       requestBody:
         required: true
         content:
@@ -3915,6 +3916,12 @@ paths:
                 klipReference: { type: [string, 'null'], maxLength: 40 }
                 requestedOn: { type: [string, 'null'], format: date }
                 plansReceivedOn: { type: [string, 'null'], format: date }
+                nearPipeline: { type: boolean }
+                operatorsNotifiedOn: { type: [string, 'null'], format: date }
+                operatorsAnsweredOn: { type: [string, 'null'], format: date }
+                startConfirmedOn: { type: [string, 'null'], format: date }
+                findingsSignedOn: { type: [string, 'null'], format: date }
+                nearGas: { type: boolean }
       responses:
         '200':
           description: Saved.
@@ -7372,7 +7379,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
         and economicNoticeAdvice; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -7419,6 +7426,7 @@ paths:
                 mobilityCount: { type: boolean }
                 regionalDust: { type: boolean }
                 regionalDewatering: { type: boolean }
+                groundPlansNote: { type: boolean }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -8376,6 +8384,8 @@ paths:
                     safety,
                     welcome,
                     groundWorks,
+                    groundPlansNote,
+                    pipelineWorks,
                     coordination,
                   ]
                 properties:
@@ -8504,6 +8514,39 @@ paths:
                         country:
                           { type: string, description: ISO code of the site's country (BC28). }
                         plansReceived: { type: boolean }
+                  groundPlansNote:
+                    type: boolean
+                    description: The company's choice whether the check notes plans not recorded as received (ADR 0045, ADR 0069).
+                  pipelineWorks:
+                    type: array
+                    description: >-
+                      The marked orders in the protected zone of a transport pipeline planned from that day to 14 days later,
+                      in the caller's scope and not accepted (BC27, ADR 0090), with which steps have a day recorded; never the
+                      days. What is due is worked out in the browser, as advice.
+                    items:
+                      type: object
+                      required:
+                        [
+                          workOrderId,
+                          title,
+                          worksiteId,
+                          worksiteLabel,
+                          country,
+                          plannedOn,
+                          answered,
+                          startConfirmed,
+                          findingsSigned,
+                        ]
+                      properties:
+                        workOrderId: { type: string, format: uuid }
+                        title: { type: string }
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        country: { type: string }
+                        plannedOn: { type: string, format: date }
+                        answered: { type: boolean }
+                        startConfirmed: { type: boolean }
+                        findingsSigned: { type: boolean }
                   coordination:
                     description: >-
                       The planned sites' prior notice and coordination facts, where any were saved (BC23, ADR 0046 amendment
@@ -9919,6 +9962,12 @@ components:
           klipReference,
           requestedOn,
           plansReceivedOn,
+          nearPipeline,
+          operatorsNotifiedOn,
+          operatorsAnsweredOn,
+          startConfirmedOn,
+          findingsSignedOn,
+          nearGas,
           version,
           updatedByName,
           updatedAt,
@@ -9929,6 +9978,18 @@ components:
         klipReference: { type: [string, 'null'], maxLength: 40 }
         requestedOn: { type: [string, 'null'], format: date }
         plansReceivedOn: { type: [string, 'null'], format: date }
+        nearPipeline:
+          type: boolean
+          description: In the protected zone of a transport pipeline (royal decree of 21 September 1988, art. 1, 6°; ADR 0090).
+        operatorsNotifiedOn: { type: [string, 'null'], format: date }
+        operatorsAnsweredOn: { type: [string, 'null'], format: date }
+        startConfirmedOn: { type: [string, 'null'], format: date }
+        findingsSignedOn: { type: [string, 'null'], format: date }
+        nearGas:
+          {
+            type: boolean,
+            description: Near a natural gas distribution pipe in Flanders (ADR 0090).,
+          }
         version: { type: integer, minimum: 1 }
         updatedByName: { type: string }
         updatedAt: { type: string, format: date-time }
@@ -10739,6 +10800,7 @@ components:
           mobilityCount,
           regionalDust,
           regionalDewatering,
+          groundPlansNote,
           changes,
           version,
         ]
@@ -10807,6 +10869,11 @@ components:
           type: boolean
           description: >-
             Whether sites in Flanders show the rules of VLAREM II for lowering groundwater (BC39); off by default.
+        groundPlansNote:
+          type: boolean
+          description: >-
+            Whether the ready-to-start check notes planned ground works with no plans recorded as received (ADR 0069).
+            True by default.
         changes:
           type: object
           required:
@@ -10822,6 +10889,7 @@ components:
               diaryTemperature,
               mobilityCount,
               regionalRules,
+              groundPlansNote,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -10835,6 +10903,7 @@ components:
             diaryTemperature: { $ref: '#/components/schemas/CompanyChoiceChange' }
             mobilityCount: { $ref: '#/components/schemas/CompanyChoiceChange' }
             regionalRules: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            groundPlansNote: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object

@@ -61,6 +61,9 @@ interface Row {
   regional_dewatering: number;
   regional_rules_changed_at: string | null;
   regional_rules_by: string | null;
+  ground_plans_note: number;
+  ground_plans_note_changed_at: string | null;
+  ground_plans_note_by: string | null;
   version: number;
 }
 
@@ -77,6 +80,7 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   diaryTemperature: 'diary_temperature',
   mobilityCount: 'mobility_count',
   regionalRules: 'regional_rules',
+  groundPlansNote: 'ground_plans_note',
 };
 
 const known = <T extends string>(values: readonly T[], value: string | null): T | null =>
@@ -114,6 +118,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.mobility_count, c.mobility_count_changed_at, u10.display_name AS mobility_count_by,
            c.regional_dust, c.regional_dewatering, c.regional_rules_changed_at,
            u11.display_name AS regional_rules_by,
+           c.ground_plans_note, c.ground_plans_note_changed_at,
+           u12.display_name AS ground_plans_note_by,
            c.version
          FROM company_choices c
          LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
@@ -127,6 +133,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
          LEFT JOIN users u9 ON u9.id = c.diary_temperature_changed_by
          LEFT JOIN users u10 ON u10.id = c.mobility_count_changed_by
          LEFT JOIN users u11 ON u11.id = c.regional_rules_changed_by
+         LEFT JOIN users u12 ON u12.id = c.ground_plans_note_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
@@ -162,6 +169,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       mobilityCount: row.mobility_count === 1,
       regionalDust: row.regional_dust === 1,
       regionalDewatering: row.regional_dewatering === 1,
+      groundPlansNote: row.ground_plans_note === 1,
       changes: {
         subcontractorCounting: change(
           row.subcontractor_counting_changed_at,
@@ -180,6 +188,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         diaryTemperature: change(row.diary_temperature_changed_at, row.diary_temperature_by),
         mobilityCount: change(row.mobility_count_changed_at, row.mobility_count_by),
         regionalRules: change(row.regional_rules_changed_at, row.regional_rules_by),
+        groundPlansNote: change(row.ground_plans_note_changed_at, row.ground_plans_note_by),
       },
       version: row.version,
     };
@@ -212,6 +221,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.mobilityCount ? 1 : 0,
       values.regionalDust ? 1 : 0,
       values.regionalDewatering ? 1 : 0,
+      values.groundPlansNote ? 1 : 0,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -227,8 +237,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  worker_expense_receipts, worker_time_off, worker_snags, worker_trips,
                  worker_materials, worker_signature, economic_notice_count,
                  economic_notice_advice, payment_years, diary_temperature,
-                 mobility_count, regional_dust, regional_dewatering, version, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+                 mobility_count, regional_dust, regional_dewatering, ground_plans_note, version,
+                 updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -240,6 +251,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  economic_notice_count = ?, economic_notice_advice = ?, payment_years = ?,
                  diary_temperature = ?, mobility_count = ?,
                  regional_dust = ?, regional_dewatering = ?,
+                 ground_plans_note = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -257,7 +269,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'workerSnags', ?, 'workerTrips', ?, 'workerMaterials', ?, 'workerSignature', ?,
                'economicNoticeCount', ?, 'economicNoticeAdvice', ?,
                'paymentYears', ?, 'diaryTemperature', ?, 'mobilityCount', ?,
-               'regionalDust', ?, 'regionalDewatering', ?)
+               'regionalDust', ?, 'regionalDewatering', ?, 'groundPlansNote', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

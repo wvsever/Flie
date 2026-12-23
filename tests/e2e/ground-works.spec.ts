@@ -288,3 +288,86 @@ test('a finding on a Walloon site shows the office the 24-hour note, never the w
   await samContext.close();
   await adminContext.close();
 });
+
+// BC27, ADR 0090: on the planned day the ready-to-start check names the steps near a transport
+// pipeline with no day recorded; the crew reads what must be on site; and the company can switch
+// the note on utility plans off. Advice only: nothing is refused.
+test('an order near a transport pipeline names its open steps, and the plans note can be switched off', async ({
+  browser,
+}) => {
+  const title = `Trench by a pipeline ${String(Date.now())}`;
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  const adminProblems = collectProblems(admin);
+  await signInAs(admin, /Alex Admin/);
+  const orderId = await markedOrder(admin, 'flanders', title, 1, {
+    nearPipeline: true,
+    nearGas: true,
+  });
+
+  await admin.goto('/plan');
+  const section = admin.getByRole('region', { name: 'Ready to start' });
+  await section.getByText('Ready to start').click();
+  const items = section.getByRole('listitem').filter({ hasText: title });
+  const pipeline = items.filter({ hasText: 'Works near a transport pipeline' });
+  await expect(pipeline).toContainText('the answers of all operators');
+  await expect(pipeline).toContainText('the confirmation of the start by phone');
+  await expect(pipeline).toContainText('the signed findings document');
+  await expect(pipeline).toContainText('Royal decree of 21 September 1988, arts. 4 and 5');
+  await expect(items.filter({ hasText: 'no plans recorded as received' })).toHaveCount(1);
+  await expectNoAxeViolations(admin);
+
+  // The office types the days; the pipeline line clears and the plans line stays.
+  await pipeline.getByRole('link', { name: 'Open the ground works' }).click();
+  await expect(admin).toHaveURL(new RegExp(`/work-orders/${orderId}/ground-works$`));
+  await admin.getByLabel('Pipeline operators notified on').fill('2026-01-05');
+  await admin.getByLabel('Answers received from all operators on').fill('2026-01-12');
+  await admin.getByLabel('Start confirmed by phone on').fill('2026-01-13');
+  await admin.getByLabel('Findings document signed on').fill('2026-01-13');
+  await expectNoAxeViolations(admin);
+  await admin.getByRole('button', { name: 'Save' }).click();
+  await expect(admin.getByRole('status')).toContainText('Saved.');
+  await admin.goto('/plan');
+  await section.getByText('Ready to start').click();
+  await expect(items).toHaveCount(1);
+  await expect(items).toContainText('no plans recorded as received');
+
+  // The assigned worker reads what applies on site, and none of the office's fields.
+  const robinContext = await browser.newContext();
+  const robin = await robinContext.newPage();
+  await signInAs(robin, /Robin Worker/);
+  await robin.goto(`/work-orders/${orderId}/ground-works`);
+  await expect(robin.getByRole('region', { name: 'Near a transport pipeline' })).toContainText(
+    'must be available on site at all times',
+  );
+  await expect(robin.getByRole('region', { name: 'Near a gas pipe (Flanders)' })).toContainText(
+    'dug with hand tools only',
+  );
+  await expect(robin.getByLabel('Start confirmed by phone on')).toHaveCount(0);
+  await expectNoAxeViolations(robin);
+  await robinContext.close();
+
+  // The administrator switches the plans note off, and on again for the other tests.
+  const setPlansNote = async (on: boolean): Promise<void> => {
+    await admin.goto('/settings/choices');
+    const card = admin.getByRole('region', { name: 'Ground works without utility plans' });
+    await card.getByRole('radio', { name: on ? /^Yes/ : /^No/ }).check();
+    const saved = admin.waitForResponse(
+      (response) =>
+        response.url().endsWith('/company-choices') && response.request().method() === 'PUT',
+    );
+    await admin.getByRole('button', { name: 'Save the choices' }).click();
+    expect((await saved).status()).toBe(200);
+  };
+  await setPlansNote(false);
+  try {
+    await admin.goto('/plan');
+    await section.getByText('Ready to start').click();
+    await expect(section.getByRole('status')).toContainText(/gaps and \d+ open questions/);
+    await expect(items).toHaveCount(0);
+  } finally {
+    await setPlansNote(true);
+  }
+  expect(adminProblems).toEqual([]);
+  await adminContext.close();
+});

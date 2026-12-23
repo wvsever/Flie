@@ -21,7 +21,8 @@
  * appointment are recorded.
  * Of the work orders planned that day (BC27, ADR 0069) only those marked as mechanical ground
  * works, in the same scope, with their site's region and whether a plans-received day is
- * recorded; never the day, the KLIP reference or a finding.
+ * recorded; never the day, the KLIP reference or a finding. Of the orders near a transport
+ * pipeline planned in the two weeks from that day (ADR 0090), which steps have a day recorded.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
 import {
@@ -37,7 +38,9 @@ import type { SitePermit } from '../domain/site-permits';
 import { HOME_COUNTRY, type SiteRegion, type Worksite } from '../domain/sites';
 import { effectiveEvents } from '../domain/time';
 import { addDays, weekStart } from '../domain/timesheets';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { DossierStore } from './dossier';
+import type { GroundWorksStore, PipelineWorks } from './ground-works-ports';
 import type { Actor } from './identity-ports';
 import type { PlanningStore } from './planning-ports';
 import {
@@ -62,6 +65,8 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly safety: SafetyStore;
   readonly welcome: WelcomeStore;
   readonly workOrders: WorkOrderStore;
+  readonly groundWorks: GroundWorksStore;
+  readonly choices: CompanyChoicesStore;
   readonly coordination: SiteCoordinationStore;
 }
 
@@ -131,6 +136,9 @@ export interface ReadyGroundWorks {
   readonly plansReceived: boolean;
 }
 
+/** Three working days, whatever weekends and public holidays fall between them (ADR 0090). */
+export const PIPELINE_LOOKAHEAD_DAYS = 14;
+
 /** A planned site's coordination facts as the check reads them (BC23, ADR 0046 amendment). */
 export interface ReadyCoordination {
   readonly worksiteId: string;
@@ -181,6 +189,13 @@ export interface ReadyCheckAnswer {
   readonly welcome: readonly EngagementWelcome[];
   /** The day's work orders marked as mechanical ground works (BC27, ADR 0069). */
   readonly groundWorks: readonly ReadyGroundWorks[];
+  /** Whether the company wants the note on plans not recorded as received (ADR 0069). */
+  readonly groundPlansNote: boolean;
+  /**
+   * Marked orders near a transport pipeline from that day on, up to PIPELINE_LOOKAHEAD_DAYS ahead
+   * (BC27, ADR 0090): the phone confirmation is due before the day the works start.
+   */
+  readonly pipelineWorks: readonly PipelineWorks[];
   /** The planned sites' prior notice and coordination facts, where any were saved (BC23). */
   readonly coordination: readonly ReadyCoordination[];
   /** Administrators only: the abroad days and stays, from `from` on (ADR 0048 amendments). */
@@ -391,10 +406,12 @@ export async function readyCheckInputs(
   const agencyIds = covering
     .filter((engagement) => agencies.has(engagement.employerId))
     .map((engagement) => engagement.id);
-  const [welcomes, sheets, orders] = await Promise.all([
+  const [welcomes, sheets, orders, pipelines, choices] = await Promise.all([
     deps.welcome.forEngagements(coveringIds),
     admin ? deps.welcome.sheets(agencyIds) : Promise.resolve([]),
     deps.workOrders.listPlannedOn(date),
+    deps.groundWorks.pipelineWorks(date, addDays(date, PIPELINE_LOOKAHEAD_DAYS)),
+    currentChoices(deps.choices),
   ]);
 
   // BC27, ADR 0069: the day's marked orders in the caller's scope, with their site's region.
@@ -509,6 +526,8 @@ export async function readyCheckInputs(
       country: siteOf.get(order.worksiteId)?.country ?? HOME_COUNTRY,
       plansReceived: order.groundPlansReceived,
     })),
+    groundPlansNote: choices.groundPlansNote,
+    pipelineWorks: pipelines.filter((order) => scope === null || scope.has(order.worksiteId)),
     coordination: coordination.map((facts) => ({
       worksiteId: facts.worksiteId,
       startsOn: facts.startsOn,

@@ -72,6 +72,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   mobilityCount: view.mobilityCount,
   regionalDust: view.regionalDust,
   regionalDewatering: view.regionalDewatering,
+  groundPlansNote: view.groundPlansNote,
 });
 
 export async function getCompanyChoices(

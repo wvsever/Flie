@@ -102,6 +102,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Crews abroad decision | [docs/adr/0048-crews-abroad.md](adr/0048-crews-abroad.md) |
 | Obligation inventory and coverage matrix decision | [docs/adr/0072-obligation-inventory.md](adr/0072-obligation-inventory.md) |
 | Proposed withholding on a payment decision | [docs/adr/0073-proposed-withholding.md](adr/0073-proposed-withholding.md) |
+| Works near a transport pipeline or a gas pipe decision | [docs/adr/0090-works-near-pipelines.md](adr/0090-works-near-pipelines.md) |
 | Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Dust rules on Flemish sites decision | [docs/adr/0075-flemish-dust-rules.md](adr/0075-flemish-dust-rules.md) |
 | Regional site rules as company choices decision | [docs/adr/0093-regional-rules-as-choices.md](adr/0093-regional-rules-as-choices.md) |

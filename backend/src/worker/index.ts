@@ -1566,6 +1566,7 @@ const SITE_PERMIT_HANDLERS = {
           permits: new D1SitePermitStore(c.env.DB),
           welcome: new D1WelcomeStore(c.env.DB),
           coordination: new D1SiteCoordinationStore(c.env.DB),
+          choices: new D1CompanyChoicesStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),

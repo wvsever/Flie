@@ -19,6 +19,7 @@ import type {
 } from '../api/models';
 import { installationWide } from './compliance-summary';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
+import { confirmStartBy } from './ground-works-notes';
 import { firstSiteDayOf, isAdvice, lacking, requiredKinds, type SafetyLack } from './safety-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
 import { shiftDays } from '../shared/today';
@@ -68,10 +69,15 @@ export type ReadyCode =
   // site with no day recorded for the plans received; on a site with no region, an unknown.
   | 'ground-plans-missing'
   | 'ground-region-unknown'
+  // BC27, ADR 0090: a marked order near a transport pipeline with a step not recorded.
+  | 'pipeline-steps'
   // The site's recorded facts say a prior notice or a coordinator appears to be needed and none
   // is recorded (BC23, ADR 0046 amendment of 7 December 2026).
   | 'prior-notice-missing'
   | 'coordinator-missing';
+
+/** A step near a transport pipeline with no day recorded (BC27, ADR 0090). */
+export type PipelineStep = 'answers' | 'confirmation' | 'findings';
 
 export interface ReadyItem {
   readonly kind: 'gap' | 'unknown';
@@ -95,6 +101,10 @@ export interface ReadyItem {
   readonly ownCompany?: boolean;
   /** For a1-abroad: the ISO code of the country of the site (BC28, ADR 0048). */
   readonly country?: string;
+  /** For pipeline-steps: what is not recorded, the planned day and the last day to phone. */
+  readonly steps?: readonly PipelineStep[];
+  readonly plannedOn?: string;
+  readonly confirmBy?: string;
   /** For coordinator-missing: who appoints, as the site's advice reads it (BC23). */
   readonly appointer?: CoordinatorAdvice['appointer'];
 }
@@ -227,6 +237,19 @@ export interface ReadyGroundWorks {
   readonly plansReceived: boolean;
 }
 
+/** A marked order near a transport pipeline, planned from the checked day on (BC27, ADR 0090). */
+export interface PipelineWorks {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly country: string;
+  readonly plannedOn: string;
+  readonly answered: boolean;
+  readonly startConfirmed: boolean;
+  readonly findingsSigned: boolean;
+}
+
 /** What `GET /ready-check` returns for one day: the plan and what it names, in the caller's scope. */
 export interface ReadyCheckAnswer {
   readonly date: string;
@@ -244,6 +267,9 @@ export interface ReadyCheckAnswer {
   readonly welcome?: readonly ReadyWelcome[];
   /** The day's work orders marked as mechanical ground works (BC27, ADR 0069). */
   readonly groundWorks?: readonly ReadyGroundWorks[];
+  /** The company's choice to see the note on plans; absent (on) in an older answer. */
+  readonly groundPlansNote?: boolean;
+  readonly pipelineWorks?: readonly PipelineWorks[];
   /** The planned sites' coordination facts (BC23); never the reference, company or person. */
   readonly coordination?: readonly ReadyCoordination[];
   /** Administrators only (BC28, ADR 0048 amendment): days planned or worked abroad. */
@@ -316,6 +342,9 @@ export interface ReadyInputs {
   readonly welcome?: readonly ReadyWelcome[];
   /** The day's marked ground-works orders (BC27, ADR 0069); none read, none checked. */
   readonly groundWorks?: readonly ReadyGroundWorks[];
+  /** The company's choice to see the note on plans; absent (on) in an older answer. */
+  readonly groundPlansNote?: boolean;
+  readonly pipelineWorks?: readonly PipelineWorks[];
   /** The planned sites' coordination facts (BC23); a site without any gives no item. */
   readonly coordination?: readonly ReadyCoordination[];
   /** Days abroad (BC28, ADR 0048 amendment); absent for a supervisor. */
@@ -594,9 +623,11 @@ function welcomeItems(workerId: string, name: string, inputs: ReadyInputs): Read
  * [...] de in paragraaf 1 bedoelde informatie ontvangen heeft" (KLIP decree of 14 March 2008,
  * art. 11, § 2, in force at least since 1 January 2016). On a site with no region recorded it is
  * an unknown; a Brussels or Walloon site gives nothing, as KLIP is Flemish. Advice only, no
- * penalty and no exemption decided (art. 8 exempts works by hand and force majeure).
+ * penalty and no exemption decided (art. 8 exempts works by hand and force majeure). A company may
+ * switch the note off (ADR 0045).
  */
 function groundWorksItems(inputs: ReadyInputs): ReadyItem[] {
+  if (inputs.groundPlansNote === false) return [];
   return (inputs.groundWorks ?? []).flatMap((order): ReadyItem[] => {
     if (order.plansReceived || (order.country ?? BELGIUM) !== BELGIUM) return [];
     if (order.region !== null && order.region !== 'flanders') return [];
@@ -608,6 +639,40 @@ function groundWorksItems(inputs: ReadyInputs): ReadyItem[] {
         site: order.worksiteLabel,
         kind: order.region === null ? 'unknown' : 'gap',
         code: order.region === null ? 'ground-region-unknown' : 'ground-plans-missing',
+      },
+    ];
+  });
+}
+
+/**
+ * BC27, ADR 0090: works in the protected zone of a transport pipeline (royal decree of
+ * 21 September 1988, arts. 4 and 5, federal). On the planned day: the operators' answers and the
+ * signed findings document, where no day is recorded. From the last day to confirm the start by
+ * phone, also before the planned day: that confirmation. Advice only; urgent repairs (art. 5/1)
+ * and works for a pipeline or network operator (arts. 6 to 6/4) follow other steps, which Flie
+ * does not tell apart.
+ */
+function pipelineItems(inputs: ReadyInputs): ReadyItem[] {
+  return (inputs.pipelineWorks ?? []).flatMap((order): ReadyItem[] => {
+    if (order.country !== BELGIUM || order.plannedOn < inputs.date) return [];
+    const starts = order.plannedOn === inputs.date;
+    const confirmBy = confirmStartBy(order.plannedOn);
+    const steps: PipelineStep[] = [];
+    if (starts && !order.answered) steps.push('answers');
+    if (!order.startConfirmed && confirmBy <= inputs.date) steps.push('confirmation');
+    if (starts && !order.findingsSigned) steps.push('findings');
+    if (steps.length === 0) return [];
+    return [
+      {
+        subject: 'order',
+        id: order.workOrderId,
+        name: order.title,
+        site: order.worksiteLabel,
+        kind: 'gap',
+        code: 'pipeline-steps',
+        steps,
+        plannedOn: order.plannedOn,
+        confirmBy,
       },
     ];
   });
@@ -636,17 +701,26 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     items.push(...found);
   }
   const ground = groundWorksItems(inputs);
-  const groundSites = new Set(
-    (inputs.groundWorks ?? [])
+  const pipelines = pipelineItems(inputs);
+  // A site is not ready when an order planned there that day is not; a later one leaves it be.
+  const groundSites = new Set([
+    ...(inputs.groundWorks ?? [])
       .filter((order) => ground.some((item) => item.id === order.workOrderId))
       .map((order) => order.worksiteId),
-  );
+    ...(inputs.pipelineWorks ?? [])
+      .filter(
+        (order) =>
+          order.plannedOn === inputs.date &&
+          pipelines.some((item) => item.id === order.workOrderId),
+      )
+      .map((order) => order.worksiteId),
+  ]);
   for (const [id, name] of sites) {
     const found = siteItems(id, name, inputs);
     if (found.length === 0 && !groundSites.has(id)) readySites.push(name);
     items.push(...found);
   }
-  items.push(...ground);
+  items.push(...ground, ...pipelines);
   // Gaps before unknowns, each in planning order.
   items.sort((a, b) => Number(a.kind === 'unknown') - Number(b.kind === 'unknown'));
   const abroadSites = [...sites]

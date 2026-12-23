@@ -1997,3 +1997,18 @@ This generalises how the Check in and out at work start date is already handled 
 **What it does not settle** — How long health data is kept and who may see it needs the safeguards of the Act of 30 July 2018, art. 9 (item 94), and a specialist's view before real use.
 
 **Affected tickets** — BC27, BC35, BC36, BC37, BC39, BC44.
+
+
+## D-75489898-6fb7-4381-b1e6-c61d8d14176a
+
+**BC27: works near a transport pipeline or a gas pipe, and a choice for the note on utility plans**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), within what the owner accepted in [D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776). The owner asked on 23 December 2026 that the note on utility plans become a setting of the company.
+
+**Decision and reason** — The office records the days of the steps of the royal decree of 21 September 1988, and the ready-to-start check names the steps with no day. The decree is federal, so no regional rule is added. The gas steps are text only. The note on utility plans stays on by default, because it was already shown.
+
+**Alternatives considered** — A checklist the crew ticks; a line on Today; counting with the company calendar; the note off by default.
+
+**Affected tickets** — BC27, BC11.
+
+**Owning detail** — [ADR 0090](adr/0090-works-near-pipelines.md).

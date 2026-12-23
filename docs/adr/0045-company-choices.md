@@ -130,3 +130,8 @@ Follows from the owner's answer of 23 December 2026 ([D-4a2d0403-edbe-44a6-8e69-
 ## Amendment: regional rules (23 December 2026)
 
 With [ADR 0093](0093-regional-rules-as-choices.md), one more card holds a choice per regional rule shown on a site's page (`regional_dust`, on by default because it was already shown; `regional_dewatering`, off; migration 0128), with one change stamp. They shape the site page only.
+
+
+## Amendment: the note on utility plans (23 December 2026)
+
+Accepted by the agent on 23 December 2026 with [ADR 0090](0090-works-near-pipelines.md), after the owner asked that this become a setting. An eighth card asks whether the ready-to-start check shows the note of [ADR 0069](0069-ground-works-gap-and-walloon-notice.md) on ground works with no plans recorded as received. It is on by default. Migration 0124 adds `ground_plans_note` and its change stamp; a body without the field keeps the stored value.

@@ -28,6 +28,7 @@ const DEFAULTS = {
   mobilityCount: false,
   regionalDust: true,
   regionalDewatering: false,
+  groundPlansNote: true,
 };
 
 let admin = '';
@@ -62,6 +63,7 @@ describe('company choices (ADR 0045)', () => {
         diaryTemperature: null,
         mobilityCount: null,
         regionalRules: null,
+        groundPlansNote: null,
       },
       version: 0,
     });
@@ -175,6 +177,7 @@ describe('company choices (ADR 0045)', () => {
         mobilityCount: 0,
         regionalDust: 1,
         regionalDewatering: 0,
+        groundPlansNote: 1,
       },
       {
         changed: ['agencyAttendance'],
@@ -197,6 +200,7 @@ describe('company choices (ADR 0045)', () => {
         mobilityCount: 0,
         regionalDust: 1,
         regionalDewatering: 0,
+        groundPlansNote: 1,
       },
     ]);
   });

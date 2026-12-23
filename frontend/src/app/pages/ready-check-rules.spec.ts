@@ -10,11 +10,13 @@ import {
   worksite,
 } from '../testing/ready-check';
 import { shiftDays } from '../shared/today';
+import { confirmStartBy } from './ground-works-notes';
 import {
   A1_POSTING_MONTHS,
   NEW_ENGAGEMENT_DAYS,
   readyCheck,
   readyCounts,
+  type PipelineWorks,
   type ReadyGroundWorks,
   type ReadyInputs,
   type ReadyWelcome,
@@ -842,6 +844,12 @@ describe('readyCheck, ground works without plans', () => {
     expect(check.readySites).toEqual(['Harbour Lane']);
   });
 
+  it('says nothing where the company switched the note off', () => {
+    const check = readyCheck(inputs({ groundWorks: [order()], groundPlansNote: false }));
+    expect(check.items).toEqual([]);
+    expect(check.readySites).toEqual(['Harbour Lane']);
+  });
+
   it('gives nothing for a Walloon or Brussels site, or a site abroad', () => {
     const check = readyCheck(
       inputs({
@@ -881,5 +889,59 @@ describe('readyCheck, ground works without plans', () => {
     const check = readyCheck(inputs({ groundWorks: [] }));
     expect(check.items).toEqual([]);
     expect(readyCheck(inputs()).items).toEqual([]);
+  });
+});
+
+// BC27, ADR 0090: royal decree of 21 September 1988, arts. 4 and 5, in every region.
+describe('readyCheck, near a transport pipeline', () => {
+  const works = (over: Partial<PipelineWorks> = {}): PipelineWorks => ({
+    workOrderId: 'p1',
+    title: 'Drain (synthetic)',
+    worksiteId: 's1',
+    worksiteLabel: 'Harbour Lane',
+    country: 'BE',
+    plannedOn: DAY,
+    answered: false,
+    startConfirmed: false,
+    findingsSigned: false,
+    ...over,
+  });
+  const steps = (over: Partial<PipelineWorks>) =>
+    readyCheck(inputs({ pipelineWorks: [works(over)] })).items.map((item) => item.steps);
+
+  it('names on the planned day each step with no day recorded, in one gap', () => {
+    const check = readyCheck(inputs({ pipelineWorks: [works()] }));
+    expect(check.items).toMatchObject([
+      {
+        subject: 'order',
+        id: 'p1',
+        kind: 'gap',
+        code: 'pipeline-steps',
+        steps: ['answers', 'confirmation', 'findings'],
+        plannedOn: DAY,
+        confirmBy: confirmStartBy(DAY),
+      },
+    ]);
+    expect(check.readySites).toEqual([]);
+    expect(steps({ answered: true, findingsSigned: true })).toEqual([['confirmation']]);
+    expect(steps({ answered: true, startConfirmed: true, findingsSigned: true })).toEqual([]);
+  });
+
+  it('asks for the phone call from its last day on, before the works start', () => {
+    // The first planned day whose last day to phone is the checked day, and the next one after.
+    let due = shiftDays(DAY, 1);
+    while (confirmStartBy(due) < DAY) due = shiftDays(due, 1);
+    let later = due;
+    while (confirmStartBy(later) <= DAY) later = shiftDays(later, 1);
+    const check = readyCheck(inputs({ pipelineWorks: [works({ plannedOn: due })] }));
+    expect(check.items.map((item) => item.steps)).toEqual([['confirmation']]);
+    // The site itself is ready for the checked day.
+    expect(check.readySites).toEqual(['Harbour Lane']);
+    expect(steps({ plannedOn: later })).toEqual([]);
+    expect(steps({ plannedOn: due, startConfirmed: true })).toEqual([]);
+  });
+
+  it('gives nothing for a site outside Belgium', () => {
+    expect(steps({ country: 'FR' })).toEqual([]);
   });
 });

@@ -82,6 +82,11 @@ export interface CompanyChoiceValues {
   /** Regional rules shown on a site's page, each its own choice (BC39, ADR 0093). */
   readonly regionalDust: boolean;
   readonly regionalDewatering: boolean;
+  /**
+   * Whether the ready-to-start check notes planned ground works with no plans recorded as received
+   * (ADR 0069). On by default, as accepted on 16 December 2026; each company may switch it off.
+   */
+  readonly groundPlansNote: boolean;
 }
 
 /** The six worker-screen choices, in page order; one card on the page holds them. */
@@ -128,7 +133,8 @@ export type ChoiceCard =
   | 'economicNotice'
   | 'diaryTemperature'
   | 'mobilityCount'
-  | 'regionalRules';
+  | 'regionalRules'
+  | 'groundPlansNote';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -141,6 +147,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'diaryTemperature',
   'mobilityCount',
   'regionalRules',
+  'groundPlansNote',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -177,6 +184,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   // Shown since ADR 0075, before the choice existed; a further rule starts off.
   regionalDust: true,
   regionalDewatering: false,
+  groundPlansNote: true,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -193,6 +201,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     diaryTemperature: null,
     mobilityCount: null,
     regionalRules: null,
+    groundPlansNote: null,
   },
   version: 0,
 };
@@ -201,8 +210,8 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `paymentYears`, `workerInvoiceFields`, `diaryTemperature`, `mobilityCount`, a regional rule, a worker-screen choice or the notice count,
- * from a page saved before that choice existed, keeps the current value; null clears the count to
+ * `paymentYears`, `workerInvoiceFields`, `diaryTemperature`, `mobilityCount`, a regional rule, a worker-screen choice, the notice count or
+ * `groundPlansNote`, from a page saved before that choice existed, keeps the current value; null clears the count to
  * unknown.
  */
 export function readChoiceValues(
@@ -262,6 +271,8 @@ export function readChoiceValues(
   if (typeof dust !== 'boolean') return { ok: false, field: 'regionalDust' };
   const dewatering = body['regionalDewatering'] ?? current.regionalDewatering;
   if (typeof dewatering !== 'boolean') return { ok: false, field: 'regionalDewatering' };
+  const groundPlansNote = body['groundPlansNote'] ?? current.groundPlansNote;
+  if (typeof groundPlansNote !== 'boolean') return { ok: false, field: 'groundPlansNote' };
   return {
     ok: true,
     values: {
@@ -280,6 +291,7 @@ export function readChoiceValues(
       mobilityCount: mobility,
       regionalDust: dust,
       regionalDewatering: dewatering,
+      groundPlansNote,
     },
   };
 }
@@ -315,6 +327,7 @@ export function changedCards(
     before.regionalDewatering !== after.regionalDewatering
   )
     changed.push('regionalRules');
+  if (before.groundPlansNote !== after.groundPlansNote) changed.push('groundPlansNote');
   return changed;
 }
 

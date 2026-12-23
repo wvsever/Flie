@@ -2685,6 +2685,43 @@ export const pagesEn = {
   'groundWorks.error.too-many-photos': 'A finding can have at most 6 photos.',
   'groundWorks.error.future': 'That day or time is still to come. Record what has happened.',
   'groundWorks.error.before-request': 'The plans cannot arrive before they were requested.',
+  'groundWorks.error.before-notice': 'The operators cannot answer before they were notified.',
+  'groundWorks.pipeline.near':
+    'Works within 15 metres of a transport pipeline (such as high-pressure gas or oil)',
+  'groundWorks.pipeline.hint':
+    'Type what your company has done. Flie contacts no operator or reporting point, and does not say whether work may start.',
+  'groundWorks.pipeline.notifiedOn': 'Pipeline operators notified on',
+  'groundWorks.pipeline.answeredOn': 'Answers received from all operators on',
+  'groundWorks.pipeline.confirmedOn': 'Start confirmed by phone on',
+  'groundWorks.pipeline.findingsOn': 'Findings document signed on',
+  'groundWorks.pipeline.answersEnd':
+    'The operators have fifteen working days to answer: until {date}.',
+  'groundWorks.pipeline.confirmBy':
+    'Confirm the start to the operators by phone by {date} at the latest: at least three working days before the planned day.',
+  'groundWorks.pipeline.count':
+    'Royal decree of 21 September 1988, art. 4. The decree does not say what a working day is; Flie leaves out Saturdays, Sundays and public holidays. Not validated by a specialist.',
+  'groundWorks.pipeline.title': 'Near a transport pipeline',
+  'groundWorks.pipeline.onSite':
+    'The findings document, signed by the pipeline operator and the contractor, must be available on site at all times. Keep the pipeline markings in place.',
+  'groundWorks.pipeline.source':
+    'Royal decree of 21 September 1988, art. 5. Ask the office for the document. Not validated by a specialist.',
+  'groundWorks.gas.near': 'Works near a natural gas distribution pipe in Flanders',
+  'groundWorks.gas.title': 'Near a gas pipe (Flanders)',
+  'groundWorks.gas.plans':
+    'Do not start before the KLIP plans have arrived, and keep them on site for the whole job (arts. 42 and 46).',
+  'groundWorks.gas.brief': 'Everyone digging knows these steps before the first trench (art. 47).',
+  'groundWorks.gas.trench':
+    'Find the exact position with trial trenches, dug with hand tools only (art. 42).',
+  'groundWorks.gas.machines':
+    'No mechanical digging right next to the pipe if it could damage it, unless suitable protection is in place (art. 48, § 5).',
+  'groundWorks.gas.mismatch':
+    'The plans do not match what you see: tell the gas network operator at once (art. 43).',
+  'groundWorks.gas.unknown':
+    'You find a pipe that is not on the plans: the operators in the area are contacted to identify it (art. 44).',
+  'groundWorks.gas.damage':
+    'Any damage, also to the coating: tell the gas network operator at once (arts. 50 and 53).',
+  'groundWorks.gas.source':
+    'Flemish government decree of 29 May 2026 on natural gas distribution, chapter 8, in force since 26 July 2026. A selection, not the full text. Not validated by a specialist.',
   'groundWorks.walloon':
     'Wallonia: the company doing the works tells the client (maître de l’ouvrage), the coordinator-pilot and the holder of the site execution permit at the latest within 24 hours of finding an installation not on the documents or not where they show it (decree of 30 April 2009, art. 34, § 1, in force since 1 April 2018). Applies to sites under, on or above roads and waterways. Not validated by a specialist.',
   'groundWorks.receivedAt':
@@ -3204,6 +3241,14 @@ export const pagesEn = {
     'Ground works planned at {site}, no plans recorded as received. In Flanders, ground works may start only after the KLIP plans are received (KLIP decree, art. 11, § 2, in force at least since 1 January 2016). Works done by hand and force majeure need no plan request (art. 8); Flie does not decide this. Not validated by a specialist.',
   'ready.code.ground-region-unknown':
     'Ground works planned at {site}; the site’s region is not recorded. In Flanders, ground works start only after the KLIP plans are received (KLIP decree, art. 11, § 2). Not validated by a specialist.',
+  'ready.code.pipeline-steps':
+    'Works near a transport pipeline at {site}, planned on {date}. Not recorded: {steps}.',
+  'ready.pipeline.answers': 'the answers of all operators',
+  'ready.pipeline.confirmation': 'the confirmation of the start by phone',
+  'ready.pipeline.findings': 'the signed findings document',
+  'ready.pipeline.by': 'Phone the operators by {date} at the latest.',
+  'ready.pipeline.source':
+    'Royal decree of 21 September 1988, arts. 4 and 5. Urgent repairs and works for a pipeline or network operator follow other steps; Flie does not decide which. Not validated by a specialist.',
   'ready.openWorkers': 'Open Workers',
   'ready.openDossier': 'Open the dossier',
   // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
@@ -4832,6 +4877,13 @@ export const pagesEn = {
   'econDays.cancel': 'Cancel',
   'econDays.noticeSaved': 'Notice saved.',
   'econDays.noticeRemoved': 'Notice removed.',
+  'choices.groundPlans.title': 'Ground works without utility plans',
+  'choices.groundPlans.question':
+    'Should the ready-to-start check say when ground works are planned in Flanders and no plans are recorded as received?',
+  'choices.groundPlans.on': 'Yes: show it as advice',
+  'choices.groundPlans.off': 'No: leave it out of the check',
+  'choices.groundPlans.law':
+    'In Flanders, ground works may start only after the KLIP plans are received (KLIP decree, art. 11, § 2). Leaving the note out does not change that duty. Not validated by a specialist.',
   'choices.economic.title': 'Economic unemployment: which days count for the notice',
   'choices.economic.question':
     'Which count of the four working days does your company apply to the notice of a full suspension?',

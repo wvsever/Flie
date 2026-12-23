@@ -32,7 +32,8 @@ export type ChoiceCard =
   | 'economicNotice'
   | 'diaryTemperature'
   | 'mobilityCount'
-  | 'regionalRules';
+  | 'regionalRules'
+  | 'groundPlansNote';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -103,6 +104,8 @@ export interface CompanyChoices {
   /** Regional rules on a site's page (BC39); absent from an older server. */
   readonly regionalDust?: boolean;
   readonly regionalDewatering?: boolean;
+  /** Whether the ready-to-start check notes plans not recorded as received; on by default. */
+  readonly groundPlansNote?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -135,6 +138,10 @@ const NOTICE_COUNT: readonly Option<EconomicNoticeCount | null>[] = [
   { value: null, label: 'choices.economic.unknown', isDefault: true },
   { value: 'rva-e21', label: 'choices.economic.rva-e21', isDefault: false },
   { value: 'weekdays', label: 'choices.economic.weekdays', isDefault: false },
+];
+const PLANS_NOTE: readonly Option<boolean>[] = [
+  { value: true, label: 'choices.groundPlans.on', isDefault: true },
+  { value: false, label: 'choices.groundPlans.off', isDefault: false },
 ];
 const WORKER_FIELDS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.workerFields.off', isDefault: true },
@@ -583,6 +590,35 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('economicNotice') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-ground-plans">
+            <h2 id="choice-ground-plans">{{ i18n.t('choices.groundPlans.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.groundPlans.question') }}</legend>
+              @for (option of plansNote; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="groundPlansNote"
+                    [value]="option.value"
+                    [checked]="draftPlansNote() === option.value"
+                    (change)="draftPlansNote.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.groundPlans.law') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('groundPlansNote') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -649,6 +685,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly screenFields = WORKER_SCREEN_FIELDS;
   protected readonly noticeCount = NOTICE_COUNT;
   protected readonly advices = ADVICES;
+  protected readonly plansNote = PLANS_NOTE;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
   protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
@@ -665,6 +702,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftDewatering = signal(false);
   protected readonly draftNoticeCount = signal<EconomicNoticeCount | null>(null);
   protected readonly draftNoticeAdvice = signal<ChoiceAdvice | null>(null);
+  protected readonly draftPlansNote = signal(true);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -789,6 +827,7 @@ export class CompanyChoicesPage implements OnInit {
     this.draftDewatering.set(choices.regionalDewatering === true);
     this.draftNoticeCount.set(choices.economicNoticeCount ?? null);
     this.draftNoticeAdvice.set(choices.economicNoticeAdvice ?? null);
+    this.draftPlansNote.set(choices.groundPlansNote ?? true);
   }
 
   private text(error: unknown): string {
@@ -825,6 +864,7 @@ export class CompanyChoicesPage implements OnInit {
           mobilityCount: this.draftMobility(),
           regionalDust: this.draftDust(),
           regionalDewatering: this.draftDewatering(),
+          groundPlansNote: this.draftPlansNote(),
           version: current.version,
         }),
       );
