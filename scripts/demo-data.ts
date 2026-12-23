@@ -2811,6 +2811,8 @@ async function companyChoices(): Promise<{
     weatherListActivity: 'yes',
     // The dossier offers one tap for the posted roofer, whose Limosa question stays open.
     limosaSeen: true,
+    // The weather page also takes who was told not to come or could not start (BC6).
+    weatherAbsences: true,
     regionalWalloonSoil: true,
     regionalBrusselsSoil: true,
     regionalFlemishSoil: true,

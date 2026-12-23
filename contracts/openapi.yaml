@@ -3975,6 +3975,8 @@ paths:
         plan has them on receipt. Without workerIds the crew is who is planned at the site or has time there that day.
         409 site-archived or too-many-stops (20 per site and day); 422 for a future or other day's time, more than six
         days ago (diary-window), or a worker who was not planned, assigned or recorded at the site (not-at-site).
+        Without a kind it is stopped. told-not-to-come and could-not-start are whole days not worked, taken only while
+        the company's choice weatherAbsences is on (409 choice-off); without workerIds they take who is planned.
         Records facts only: Flie decides no wage and blocks nothing.
       requestBody:
         required: true
@@ -3982,12 +3984,16 @@ paths:
           application/json:
             schema:
               type: object
-              required: [id, date, weather, stoppedAt]
+              required: [id, date, weather]
               properties:
                 id: { type: string, format: uuid }
                 date: { type: string, format: date }
+                kind: { $ref: '#/components/schemas/StopKind' }
                 weather: { $ref: '#/components/schemas/StopWeather' }
-                stoppedAt: { type: string, format: date-time }
+                stoppedAt:
+                  type: string
+                  format: date-time
+                  description: Required for kind stopped; ignored for the two others, which cover the whole day.
                 keptAvailable: { type: boolean }
                 workerIds:
                   type: array
@@ -4046,7 +4052,8 @@ paths:
         From the version the person saw, for today or the six days before; same access as recording. resume needs
         resumedAt after the stop on the same day and may be sent again with a corrected time; keep-available needs
         keptAvailable. A repeated mutation id answers 200 with the stop as it is. 409 stale-version, mutation-reused, or
-        invalid-transition for a withdrawn stop.
+        invalid-transition for a withdrawn stop. A whole day not worked can only be withdrawn, and only while the
+        company's choice weatherAbsences is on (409 choice-off).
       parameters:
         - $ref: '#/components/parameters/Id'
       requestBody:
@@ -8399,7 +8406,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, weatherAbsences, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -8455,6 +8462,7 @@ paths:
                 accidentYears: { type: integer, minimum: 1, maximum: 30 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
+                weatherAbsences: { type: boolean }
                 regionalWalloonSoil: { type: boolean }
                 regionalBrusselsSoil: { type: boolean }
                 regionalFlemishSoil: { type: boolean }
@@ -12428,6 +12436,7 @@ components:
           accidentYears,
           weatherListActivity,
           limosaSeen,
+          weatherAbsences,
           regionalWalloonSoil,
           regionalBrusselsSoil,
           regionalFlemishSoil,
@@ -12545,6 +12554,13 @@ components:
             Whether administrators record, per worker posted to Belgium, the day they saw the Limosa receipt (ADR 0031
             amendment of 23 December 2026). False by default: a new day is refused (409 choice-off) and stored days are
             left out of every answer except the person's export. Switching it off deletes no day.
+        weatherAbsences:
+          type: boolean
+          description: >-
+            Whether supervisors and administrators record who was told not to come because of the weather, or arrived
+            and could not start (ADR 0091 amendment of 24 December 2026). False by default: a new record is refused (409
+            choice-off) and stored ones are left out of every answer except the person's export. Switching it off
+            deletes nothing.
         regionalWalloonSoil:
           type: boolean
           description: Whether sites in Wallonia show the rules for excavated soil (BC39); off by default.
@@ -12592,6 +12608,7 @@ components:
               accidentLog,
               weatherList,
               limosaSeen,
+              weatherAbsences,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -12607,6 +12624,7 @@ components:
             regionalRules: { $ref: '#/components/schemas/CompanyChoiceChange' }
             groundPlansNote: { $ref: '#/components/schemas/CompanyChoiceChange' }
             limosaSeen: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            weatherAbsences: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     FirstAidCard:
       type: object
@@ -14469,6 +14487,12 @@ components:
           startedAt: { type: string, format: date-time }
           endedAt: { type: [string, 'null'], format: date-time }
           here: { type: boolean, description: False for time at another site; administrators only. }
+    StopKind:
+      type: string
+      enum: [stopped, told-not-to-come, could-not-start]
+      description: >-
+        stopped, the work had started; or a whole day not worked, because the crew was told not to come or arrived and
+        could not start (ADR 0091 amendment). The last two are returned only while the choice weatherAbsences is on.
     WeatherStop:
       type: object
       required:
@@ -14477,6 +14501,7 @@ components:
           worksiteId,
           siteLabel,
           date,
+          kind,
           weather,
           stoppedAt,
           resumedAt,
@@ -14492,8 +14517,12 @@ components:
         worksiteId: { type: string, format: uuid }
         siteLabel: { type: string }
         date: { type: string, format: date }
+        kind: { $ref: '#/components/schemas/StopKind' }
         weather: { $ref: '#/components/schemas/StopWeather' }
-        stoppedAt: { type: string, format: date-time }
+        stoppedAt:
+          type: string
+          format: date-time
+          description: The start of the local day for a whole day not worked.
         resumedAt: { type: [string, 'null'], format: date-time }
         keptAvailable:
           type: boolean
@@ -14518,7 +14547,7 @@ components:
                 description: Recorded as other staff than manual on that day (ADR 0050); no hours are counted for them.
     SiteWeatherStops:
       type: object
-      required: [worksiteId, siteLabel, date, crew, stops, canWrite]
+      required: [worksiteId, siteLabel, date, crew, stops, canWrite, absences]
       properties:
         worksiteId: { type: string, format: uuid }
         siteLabel: { type: string }
@@ -14538,6 +14567,9 @@ components:
           type: array
           items: { $ref: '#/components/schemas/WeatherStop' }
         canWrite: { type: boolean }
+        absences:
+          type: boolean
+          description: Whether the company records whole days not worked because of the weather.
     SiteDiaryEntry:
       type: object
       required: [weather, note, dayMark, measures, version, updatedByName, updatedAt]

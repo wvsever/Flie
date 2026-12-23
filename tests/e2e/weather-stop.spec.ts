@@ -61,6 +61,53 @@ test('a supervisor records a weather stop without a signal, and the office reads
   await adminContext.close();
 });
 
+test('the office switches on whole days not worked, and the site records one', async ({
+  browser,
+}) => {
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  const problems = collectProblems(admin);
+  await signInAs(admin, /Alex Admin/);
+  await admin.goto('/settings/choices');
+  const card = admin.getByRole('region', {
+    name: 'Weather: told not to come or could not start',
+  });
+  const save = admin.getByRole('button', { name: 'Save the choices' });
+  await card.getByRole('radio', { name: /^Yes: record it/ }).check();
+  await expectNoAxeViolations(admin);
+  await save.click();
+  await expect(card.getByText('Alex Admin')).toBeVisible();
+
+  await admin.goto(`/sites/${HARBOUR_SITE}/weather-stop`);
+  const form = admin.getByRole('region', { name: 'Record a weather stop' });
+  await form.getByLabel('What happened').selectOption('told-not-to-come');
+  await expect(form.getByLabel('Work stopped at')).toHaveCount(0);
+  await form.getByRole('checkbox', { name: /Robin Worker/ }).check();
+  await form.getByRole('button', { name: 'Record the day' }).click();
+  const day = admin.getByRole('region', { name: /told not to come/ });
+  await expect(day).toContainText('Robin Worker (demo)');
+  await expectNoAxeViolations(admin);
+
+  await admin.goto('/payroll/weather-stops');
+  await expect(admin.getByRole('region', { name: 'Robin Worker (demo)' })).toContainText(
+    'told not to come',
+  );
+
+  // Leave the demo as it was: withdrawn, and the choice off again, which hides the day.
+  await admin.goto(`/sites/${HARBOUR_SITE}/weather-stop`);
+  await day.getByRole('button', { name: 'Recorded by mistake' }).click();
+  await expect(day).toContainText('It counts nowhere.');
+  await admin.goto('/settings/choices');
+  await card.getByRole('radio', { name: /^No: record only/ }).check();
+  await save.click();
+  await admin.goto(`/sites/${HARBOUR_SITE}/weather-stop`);
+  await expect(form).toBeVisible();
+  await expect(day).toHaveCount(0);
+  await expect(form.getByLabel('What happened')).toHaveCount(0);
+  expect(problems).toEqual([]);
+  await adminContext.close();
+});
+
 test('a worker has no weather-stop page', async ({ page }) => {
   await signInAs(page, /Robin Worker/);
   await page.goto(`/sites/${HARBOUR_SITE}/weather-stop`);

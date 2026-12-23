@@ -91,6 +91,9 @@ interface Row {
   limosa_seen: number;
   limosa_seen_changed_at: string | null;
   limosa_seen_by: string | null;
+  weather_absences: number;
+  weather_absences_changed_at: string | null;
+  weather_absences_by: string | null;
   version: number;
 }
 
@@ -112,6 +115,7 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   accidentLog: 'accident_log',
   weatherList: 'weather_list',
   limosaSeen: 'limosa_seen',
+  weatherAbsences: 'weather_absences',
 };
 
 const known = <T extends string>(values: readonly T[], value: string | null): T | null =>
@@ -161,6 +165,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            u14.display_name AS accident_log_by,
            c.weather_list_activity, c.weather_list_changed_at, u15.display_name AS weather_list_by,
            c.limosa_seen, c.limosa_seen_changed_at, u16.display_name AS limosa_seen_by,
+           c.weather_absences, c.weather_absences_changed_at,
+           u17.display_name AS weather_absences_by,
            c.version
          FROM company_choices c
          LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
@@ -179,6 +185,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
          LEFT JOIN users u14 ON u14.id = c.accident_log_changed_by
          LEFT JOIN users u15 ON u15.id = c.weather_list_changed_by
          LEFT JOIN users u16 ON u16.id = c.limosa_seen_changed_by
+         LEFT JOIN users u17 ON u17.id = c.weather_absences_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
@@ -226,6 +233,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         row.weather_list_activity,
       ),
       limosaSeen: row.limosa_seen === 1,
+      weatherAbsences: row.weather_absences === 1,
       regionalWalloonSoil: row.regional_walloon_soil === 1,
       regionalBrusselsSoil: row.regional_brussels_soil === 1,
       regionalFlemishSoil: row.regional_flemish_soil === 1,
@@ -258,6 +266,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         accidentLog: change(row.accident_log_changed_at, row.accident_log_by),
         weatherList: change(row.weather_list_changed_at, row.weather_list_by),
         limosaSeen: change(row.limosa_seen_changed_at, row.limosa_seen_by),
+        weatherAbsences: change(row.weather_absences_changed_at, row.weather_absences_by),
       },
       version: row.version,
     };
@@ -308,6 +317,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.federalElectricalCheck ? 1 : 0,
       values.regionalBrusselsWaste ? 1 : 0,
       values.regionalEnergyPapers ? 1 : 0,
+      values.weatherAbsences ? 1 : 0,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -327,9 +337,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  equipment_register, accident_log, accident_years, weather_list_activity,
                  worker_deliveries, limosa_seen, worker_vehicle_papers, regional_walloon_soil,
                  regional_brussels_soil, regional_flemish_soil, regional_flemish_crusher,
-                 regional_gas_proof, federal_asbestos, federal_electrical_check, regional_brussels_waste, regional_energy_papers, version,
+                 regional_gas_proof, federal_asbestos, federal_electrical_check, regional_brussels_waste, regional_energy_papers, weather_absences, version,
                  updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -349,6 +359,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  regional_walloon_soil = ?, regional_brussels_soil = ?,
                  regional_flemish_soil = ?, regional_flemish_crusher = ?,
                  regional_gas_proof = ?, federal_asbestos = ?, federal_electrical_check = ?, regional_brussels_waste = ?, regional_energy_papers = ?,
+                 weather_absences = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -375,7 +386,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'regionalFlemishSoil', ?, 'regionalFlemishCrusher', ?,
                'regionalGasProof', ?, 'federalAsbestos', ?,
                'federalElectricalCheck', ?, 'regionalBrusselsWaste', ?,
-               'regionalEnergyPapers', ?)
+               'regionalEnergyPapers', ?, 'weatherAbsences', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

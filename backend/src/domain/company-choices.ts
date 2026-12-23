@@ -121,6 +121,12 @@ export interface CompanyChoiceValues {
    * 0031 amendment of 23 December 2026). Off by default: nothing is recorded or shown.
    */
   readonly limosaSeen: boolean;
+  /**
+   * Whether supervisors and administrators record who was told not to come because of the weather,
+   * or arrived and could not start (ADR 0091 amendment). Off by default: nothing is recorded or
+   * shown.
+   */
+  readonly weatherAbsences: boolean;
   readonly regionalWalloonSoil: boolean;
   readonly regionalBrusselsSoil: boolean;
   readonly regionalFlemishSoil: boolean;
@@ -194,7 +200,8 @@ export type ChoiceCard =
   | 'equipmentRegister'
   | 'accidentLog'
   | 'weatherList'
-  | 'limosaSeen';
+  | 'limosaSeen'
+  | 'weatherAbsences';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -212,6 +219,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'accidentLog',
   'weatherList',
   'limosaSeen',
+  'weatherAbsences',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -257,6 +265,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   accidentYears: 10,
   weatherListActivity: null,
   limosaSeen: false,
+  weatherAbsences: false,
   regionalWalloonSoil: false,
   regionalBrusselsSoil: false,
   regionalFlemishSoil: false,
@@ -287,6 +296,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     accidentLog: null,
     weatherList: null,
     limosaSeen: null,
+    weatherAbsences: null,
   },
   version: 0,
 };
@@ -296,7 +306,7 @@ type Field = keyof CompanyChoiceValues;
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
- * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, the equipment register, the
+ * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `weatherAbsences`, the equipment register, the
  * accident log or its years or the weather-list answer, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
@@ -380,6 +390,8 @@ export function readChoiceValues(
     return { ok: false, field: 'weatherListActivity' };
   const limosaSeen = body['limosaSeen'] ?? current.limosaSeen;
   if (typeof limosaSeen !== 'boolean') return { ok: false, field: 'limosaSeen' };
+  const weatherAbsences = body['weatherAbsences'] ?? current.weatherAbsences;
+  if (typeof weatherAbsences !== 'boolean') return { ok: false, field: 'weatherAbsences' };
   const walloonSoil = body['regionalWalloonSoil'] ?? current.regionalWalloonSoil;
   if (typeof walloonSoil !== 'boolean') return { ok: false, field: 'regionalWalloonSoil' };
   const brusselsSoil = body['regionalBrusselsSoil'] ?? current.regionalBrusselsSoil;
@@ -422,6 +434,7 @@ export function readChoiceValues(
       accidentYears,
       weatherListActivity: weatherList as WeatherListActivity | null,
       limosaSeen,
+      weatherAbsences,
       regionalWalloonSoil: walloonSoil,
       regionalBrusselsSoil: brusselsSoil,
       regionalFlemishSoil: flemishSoil,
@@ -474,6 +487,7 @@ export function changedCards(
     changed.push('accidentLog');
   if (before.weatherListActivity !== after.weatherListActivity) changed.push('weatherList');
   if (before.limosaSeen !== after.limosaSeen) changed.push('limosaSeen');
+  if (before.weatherAbsences !== after.weatherAbsences) changed.push('weatherAbsences');
   return changed;
 }
 
