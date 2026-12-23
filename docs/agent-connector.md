@@ -1,19 +1,42 @@
 # Connect your own AI agent
 
-[Back to the documentation index](README.md) · [ADR 0071](adr/0071-company-agents.md)
+[Back to the documentation index](README.md) · [ADR 0071](adr/0071-company-agents.md) · [ADR 0076](adr/0076-remote-agent-connection.md)
 
 Your company's own AI assistant can fill in papers for Flie's dossier: insurance certificates and other papers of subcontractors and, if you allow it, Limosa, A1, work permit and qualification papers of workers. It only **proposes**. An administrator opens each paper, checks it under **More → To review**, and records or rejects it.
 
 **Status:** tried with invented papers on a local Flie only. No company has used it yet. Start with the [test papers](#try-it-with-invented-papers), not with real ones.
 
-## What you need
+## Before you start
 
-- An assistant that can start a local **MCP server** (a program it talks to over standard input and output). Assistants that can only connect to a web address cannot use this yet.
-- Node.js 22 or newer on the computer where the assistant runs, and a copy of the Flie repository at the version your company runs.
-- Your Flie's address, such as `https://flie.example.invalid`.
-- An answer to one question first: may your company share these data with the AI provider behind the assistant? Whatever the agent reads goes there. **Settings → Agents** lists the fields.
+- May your company share these data with the AI provider behind the assistant? Whatever the agent reads goes there. **Settings → Agents** lists the fields.
+- Who can use the connector in the assistant? They can all read what the agent may read, also people who may not see it in Flie. Share it only with people who may.
 
-## Connect it
+## Choose a way
+
+| Your assistant | How | Needs |
+|---|---|---|
+| Claude, Claude Code or ChatGPT | [By signing in](#by-signing-in) | Flie on Cloudflare |
+| Another one that connects to a web address | [With a key](#with-a-key) | — |
+| One that can start a program on your computer | [With the local program](#with-the-local-program) | Node.js and someone technical |
+
+By web address, Flie does more work per request than Cloudflare's free plan promises, above all after a quiet moment. It worked in a short test; if requests fail, the paid plan may be needed ([measurements](adr/0076-remote-agent-connection.md#measurements)).
+
+### By signing in
+
+1. In Flie, an administrator opens **Settings → Agents** and copies the address under **Connect by web address**.
+2. In the assistant, add a custom connector with that address. Its own instructions say where: [Claude](https://claude.com/docs/connectors/building/authentication), [Claude Code](https://code.claude.com/docs/en/mcp), [ChatGPT](https://developers.openai.com/apps-sdk/build/auth).
+3. The assistant sends you to Flie. Sign in as an **administrator**, check which site asks, choose what it may read and propose, and choose **Connect**. Continue only if you started this yourself.
+
+The connection lasts 90 days and appears in the list of agents. It stops at once when you revoke it or are no longer an administrator. If you land on Today instead, you are not signed in as an administrator, or the request waited longer than ten minutes: start again from the assistant.
+
+### With a key
+
+1. Make an agent under **Settings → Agents → New agent** and copy its key.
+2. Give the assistant the address and the key, as the header `Authorization: Bearer` followed by the key. Never put the key in the address: Flie refuses that.
+
+## With the local program
+
+You need Node.js 22 or newer on the computer where the assistant runs, a copy of the Flie repository at the version your company runs, and your Flie's address, such as `https://flie.example.invalid`.
 
 1. In Flie, an administrator opens **Settings → Agents → New agent**, chooses what it may read and propose, and copies the key. Flie shows it once.
 2. Build the connector, in the Flie repository:
@@ -54,7 +77,7 @@ Your company's own AI assistant can fill in papers for Flie's dossier: insurance
 | `list_my_proposals` | Its own proposals and their outcome |
 | `withdraw_proposal` | Withdraws one of its own that still waits |
 
-There is no tool to record, approve, sign, send, pay or change anything else, and Flie has no route for it either. The connector passes requests on; Flie checks each one. It sends the key only to your Flie's address, only over an encrypted connection, except on the same computer, and never follows a redirect.
+There is no tool to record, approve, sign, send, pay or change anything else, and Flie has no route for it either. However it connects, Flie checks each request. The local program sends the key only to your Flie's address, only over an encrypted connection, except on the same computer, and never follows a redirect.
 
 A proposal's text says where the agent found the paper. Ask the agent to name the e-mail's date and the attachment, so you can open the original quickly.
 
@@ -90,6 +113,7 @@ Compare **To review** with this table. If your agent guesses a date, picks a wor
 | *Flie did not answer* | Check the address and the connection |
 | *Too many of your proposals are waiting* | Decide some under **To review**; an agent can have 200 waiting |
 | *Too many requests* | Wait a minute; an agent may ask 60 times a minute |
+| *Flie does not know this assistant* | Use a key, or see `AGENT_CLIENT_HOSTS` in the [deployment guide](deployment.md#connecting-an-assistant-by-web-address) |
 | *You proposed this before* | The same paper is not proposed twice. If you want it after all, ask the agent to describe the source differently |
 
 If you no longer trust the agent, or a key may have been seen by someone else, choose **Revoke** under **Settings → Agents**. It stops at once, and what it still had waiting is deleted.
