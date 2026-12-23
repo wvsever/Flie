@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+        "assessmentSha256": "284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json"
+      },
+      {
+        "assessmentId": "qa-8c28b6dbff7d5661d361cb47291cc0eb24c9f53c3ec9511381dfd7dcfab93678",
+        "assessmentSha256": "8c28b6dbff7d5661d361cb47291cc0eb24c9f53c3ec9511381dfd7dcfab93678",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "f876cc56f44d3dce501857170d256b88cd94e08e7e160ebfc61dd7de676ca65e",
+    "propositionId": "lk-c2b9e1a7-a71c-4bd3-9e82-c8d2a7f10009",
+    "results": [
+      {
+        "completedAt": "2026-12-17T16:13:47.981Z",
+        "disposition": "REJECT",
+        "itemSha256": "5b9225b67ce19a7bfe434646279080c03df8317a67ea04d0ddef487d5c1c0cac",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json",
+        "resultSha256": "59f0ddb9d89e1718e8d2b747cf9c68df2c52f04c11fc1e6128a94b94bf2d430d",
+        "reviewerSession": "chatgpt-lr7-agent16-20261217"
+      },
+      {
+        "completedAt": "2026-12-15T21:20:00Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "78143fa6b46dcd95b3b146827451b194943489d29d92925562a1e7bb353be235",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-5e95145e8599498a801a42f2-INITIAL_REVIEW-chatgpt-p1-005-readiness-20261214.json",
+        "resultSha256": "0385d892c5900f4a3c6494ac7245d9787190202ee590c4617f0e81a0555176b8",
+        "reviewerSession": "chatgpt-p1-005-readiness-20261214"
+      },
+      {
+        "completedAt": "2026-12-19T09:45:43Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "9c451cc6d8f400dbf7a8bfc5b8393a3ed104743f55ef3032a48b3a8c171d93e2",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json",
+        "resultSha256": "03aafb280447f77a6275054aa51c0dc5209b9a8a19e0b46ac5af012456c8ad10",
+        "reviewerSession": "gpt-lr7c-residual-20261218-a"
+      }
+    ],
+    "sourceDigests": {
+      "eu-cyber-resilience-act-2024-2847": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    }
+  },
+  "packageId": "lp-dbd10b5934006a0066a4668a",
+  "fence": 790,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "ACTOR",
+    "SCOPE",
+    "EVIDENCE_AVAILABILITY",
+    "TEMPORAL_APPLICABILITY"
+  ],
+  "scope": "Regulation (EU) 2024/2847 (Cyber Resilience Act) art. 70(1): evaluation reports by the Commission.",
+  "conclusion": "Art. 70(1) sets a public report by 11 December 2030 and every four years after that. The 2028 report in paragraph 2 is a separate duty. The only actor is the Commission. All reviews agree on this and differ in relevance and proof of the amendment chain. This record closes no finding, promotes nothing and does not confirm present legal force. Later amending or implementing acts were not checked.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json": "Rejects because no filing duty for an employer follows. Art. 70 names only the Commission.",
+    "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json": "Finds paragraph 1 supported and separates paragraph 2; withholds a pass for the amendment chain.",
+    "docs/legal-knowledge/review/results/lp-5e95145e8599498a801a42f2-INITIAL_REVIEW-chatgpt-p1-005-readiness-20261214.json": "Confirms the dates and separates the 2028 report; withholds a pass until current law is checked. This agrees with the other undecided review."
+  },
+  "evidence": [
+    {
+      "passageId": "p-3b488b4dd223d28584ceeb1e",
+      "passageSha256": "ce31c6ede52dafac7ea81f1baed47e5295d776da87734d4876c22ca28d7773bf",
+      "provision": "Regulation (EU) 2024/2847 art. 70",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "versionId": ""
+    },
+    {
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "passageSha256": "9b517d30ae6c8bb1a795dd97baf115d83840b81082b40e413262d7282f1214ba",
+      "provision": "Regulation (EU) 2024/2847 art. 71",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "versionId": ""
+    }
+  ],
+  "blockers": []
+}

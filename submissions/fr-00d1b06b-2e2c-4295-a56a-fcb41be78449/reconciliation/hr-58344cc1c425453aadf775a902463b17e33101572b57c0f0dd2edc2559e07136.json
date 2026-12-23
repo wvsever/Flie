@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+        "assessmentSha256": "10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json"
+      },
+      {
+        "assessmentId": "qa-406c96f36d74320ccd15209a9e194500c7294a785fa9b13fffe1de4c5f31b67b",
+        "assessmentSha256": "406c96f36d74320ccd15209a9e194500c7294a785fa9b13fffe1de4c5f31b67b",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "0b3bf8fb65c1784cb401b6da959da6d37f0d1e4a3b8afb29209e52df460e7a41",
+    "propositionId": "lk-c71e8a4b-e8d2-4c71-9a3b-f1e7a9c20002",
+    "results": [
+      {
+        "completedAt": "2026-12-17T16:13:47.981Z",
+        "disposition": "REJECT",
+        "itemSha256": "10c6e87d99b746adb3aef8aca6ac22cf65a51c90e9d96c90c1e7f16bd2e304e7",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json",
+        "resultSha256": "59f0ddb9d89e1718e8d2b747cf9c68df2c52f04c11fc1e6128a94b94bf2d430d",
+        "reviewerSession": "chatgpt-lr7-agent16-20261217"
+      },
+      {
+        "completedAt": "2026-12-19T09:45:43Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "d94dcc3d35a8e2ffd1310c2c66db1446fcdb4bbce86c6891e8fa8ac7fb1e48bf",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json",
+        "resultSha256": "03aafb280447f77a6275054aa51c0dc5209b9a8a19e0b46ac5af012456c8ad10",
+        "reviewerSession": "gpt-lr7c-residual-20261218-a"
+      }
+    ],
+    "sourceDigests": {
+      "eu-cyber-resilience-act-2024-2847": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    }
+  },
+  "packageId": "lp-dbd10b5934006a0066a4668a",
+  "fence": 790,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "ACTOR",
+    "SCOPE",
+    "EVIDENCE_AVAILABILITY",
+    "TEMPORAL_APPLICABILITY"
+  ],
+  "scope": "Regulation (EU) 2024/2847 (Cyber Resilience Act) art. 42(3): application for notification without an accreditation certificate.",
+  "conclusion": "Art. 42(3) puts the duty to supply evidence on a conformity assessment body, not on a manufacturer or a company that keeps workforce records. Chapter IV (arts. 35 to 51) applies from 11 June 2026 under art. 71(2). The reviews agree on the text and date. One rejects for relevance; the other keeps it as restricted context and misses the Belgian procedure and later acts. This record closes no finding, promotes nothing and does not confirm present legal force. Later amending or implementing acts were not checked.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json": "Rejects because the rule concerns bodies seeking notification. Art. 42 confirms that actor.",
+    "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json": "Finds the narrow rule supported and withholds a pass for the Belgian procedure and later acts, which the record does not claim to cover."
+  },
+  "evidence": [
+    {
+      "passageId": "p-22d6d27f7da223a7098e26e8",
+      "passageSha256": "91e4600198910b3131d39f017fa3f9144a571c1be8a1cb04c50538ccd174b973",
+      "provision": "Regulation (EU) 2024/2847 art. 42",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "versionId": ""
+    },
+    {
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "passageSha256": "48b2b2cefee62084f10e37420b7ccab2257454b9f05c0b6bdab43a168c118b2f",
+      "provision": "Regulation (EU) 2024/2847 art. 71(2), second sentence",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "versionId": ""
+    }
+  ],
+  "blockers": []
+}
