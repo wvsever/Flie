@@ -208,6 +208,24 @@ def own_enumerated_annex_numbers(text):
             yield from re.findall(r"\d+(?:\.\d+)*", match[1])
 
 
+# Chapter-qualified citations have their own scope; a bare annex locator
+# cannot establish that the requested chapter exists in the archived version.
+ANNEX_CHAPTER_REFERENCE = re.compile(
+    r"\b(?:bijlage|annexe)\s+(\d+(?:\.\d+)*)\.?(?:\s*,\s*|\s+)"
+    r"((?:hoofdstuk(?:ken)?|chapitres?)\s+\d+(?:\.\d+)*"
+    r"(?:(?:\s*,\s*(?:(?:en|of|et|ou)\s+)?|\s+(?:en|of|et|ou)\s+)"
+    r"\d+(?:\.\d+)*)*)", re.I)
+
+
+def own_chapter_annex_references(text):
+    for match in ANNEX_CHAPTER_REFERENCE.finditer(text):
+        end = match.end()
+        if text[end:end + 1] == ",":
+            end += 1
+        if OWN_ANNEX_REFERENCE.match(text, end):
+            yield match[1], " ".join(match[2].split())
+
+
 def annex_reference_number(match):
     return legal_index.annex_qualified_number(match)
 
@@ -640,16 +658,36 @@ def gather(targets, sources, load, mentions, limits=None):
         # annex reference. Preserve the existing candidate discovery for annex
         # assignments; do not broaden body-only discovery to foreign or
         # identity-ambiguous references.
-        explicit = {annex_reference_number(m) for u in wanted
-                    for m in ANNEX_REFERENCE.finditer(u.text)
-                    if annex_targets or OWN_ANNEX_REFERENCE.match(u.text, m.end())}
-        explicit.update(number for u in wanted for number in own_enumerated_annex_numbers(u.text))
-        if annex_targets or explicit:
+        explicit = set()
+        chapter_scopes = collections.defaultdict(set)
+        for unit in wanted:
+            chapter_starts = {m.start() for m in ANNEX_CHAPTER_REFERENCE.finditer(unit.text)}
+            explicit.update(annex_reference_number(m) for m in ANNEX_REFERENCE.finditer(unit.text)
+                            if m.start() not in chapter_starts
+                            and (annex_targets or OWN_ANNEX_REFERENCE.match(unit.text, m.end())))
+            explicit.update(own_enumerated_annex_numbers(unit.text))
+            for number, scope in own_chapter_annex_references(unit.text):
+                chapter_scopes[number].add(scope)
+        if annex_targets or explicit or chapter_scopes:
             annex_units = collections.defaultdict(list)
             for unit in units:
                 number = annex_number(unit.article)
                 if number:
                     annex_units[number].append(unit)
+            for number, scopes in sorted(chapter_scopes.items()):
+                # The navigation projection indexes annex versions, not chapter
+                # boundaries. Preserve the literal scope, even when a candidate
+                # exists or was already reserved as a target. A placeholder
+                # is never evidence that the requested chapter was retrieved.
+                scope = "; ".join(sorted(scopes))
+                out["missing"].append(
+                    f"{sid}: cited annex {number}, {scope} not resolved at chapter level; "
+                    "annex-level locators are candidates only; retrieve and verify the original chapter and version")
+                for candidate in annex_units.get(number, []):
+                    add_limited("outbound", candidate,
+                                f"literal annex {number}, {scope} reference; annex-level locator only "
+                                "(chapter unresolved; verify instrument and version)",
+                                target_source=sid)
             for number in sorted(explicit - annex_targets):
                 # An unqualified annex reference may identify a collection of
                 # numbered subsections, not interchangeable archived versions.

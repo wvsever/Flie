@@ -1,0 +1,583 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-18f1139a80cea46c120a1e91",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-18f1-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6",
+  "startedAt": "2026-12-17T01:20:02Z",
+  "completedAt": "2026-12-17T01:24:20Z",
+  "assigned": [
+    "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63",
+    "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+    "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+    "lk-eed6af13-dd44-4343-9f89-0cfb637f06d0",
+    "lk-f2920043-ee89-4f94-89af-c178dfe2187d",
+    "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+    "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+    "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+    "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+    "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63",
+      "inputSha256": "68fcb5dec92994377f734df60927d940bb130b8a18a54563b3da24f0e920fe21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 6.2.2 § 1, last paragraph (version 1482778, in force since 7 September 2023, no future version archived) requires the final application to be filed at the latest two years after commissioning (or after completion of the major modification), on pain of inadmissibility. No ACTIVE record states this deadline; the dossier content list (1°-5°) is also uncaptured.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a separate deadline record for the two-year admissibility limit (and optionally the dossier content list); leave this record as the submission-route rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc9eb74291e939f5a293bc2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea9bafb0106b803be1ddab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fcb983536f16b0c5bfc1f7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "68fcb5dec92994377f734df60927d940bb130b8a18a54563b3da24f0e920fe21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it owns or operates a qualifying cogeneration installation in Flanders and seeks CHP certificates.",
+        "blind": true
+      },
+      "notes": "Quote and reading match art. 6.2.2 § 1 first sentence (current version 1482778). § 4 undertakings-in-difficulty bar is covered by lk-723b0032 and the incompleteness deadline by lk-103c20a0; no duplicate found. Art. 6.2.3/1 changes from 1 January 2027 do not affect this rule."
+    },
+    {
+      "propositionId": "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+      "inputSha256": "33e05fd4b8a07138be206899c9d0364c92e4e8d86cacb524d63a2b989be3766c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The prohibition only operates in the self-surrender situation of art. 6.1.15, second paragraph: large or grouped consumers within Energiedecreet art. 7.1.10 § 3, 5° (total consumption above 5 GWh; still present in the archived Energiedecreet version to 31 October 2027 and the version from 1 November 2027) who notified self-surrender before 1 October of year n-2 or when concluding a new supply contract. The record leaves conditions empty and refers only to \"the described procedure\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition naming the large/grouped consumers of Energiedecreet art. 7.1.10 § 3, 5° and the notification route, so the record is self-contained.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9db44510cd4d8b286de9997",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa8bf92af0effead3587a19b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e8af39db2e5730b1e5b70ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VREG (Vlaamse Nutsregulator) surrender procedure referred to in art. 6.1.15, first paragraph (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "33e05fd4b8a07138be206899c9d0364c92e4e8d86cacb524d63a2b989be3766c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty-bearer is an electricity supplier; a construction company is affected only as a large consumer self-surrendering certificates, which is rare.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 6.1.15 (version 1512720, from 1 January 2025, no future version archived). Atomic prohibition; no duplicate found."
+    },
+    {
+      "propositionId": "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+      "inputSha256": "4de929e6b5f684af75c427532d3818ed922de5707495d46b1836389344cfc674",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 6.1.5, last paragraph, sends changes in standard dossiers to the network operator (art. 6.1.2 § 4) instead of VEKA, and the >1 MW paragraph requires a new inspection report with a 2° notification. The record is correctly limited to expertise dossiers but does not say so explicitly against the standard-dossier route.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that standard-dossier holders notify the network operator under the last paragraph of art. 6.1.5, and that >1 MW installations add a new inspection report for 2° changes.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb1975b01d992c64b96452a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5e2bf23a491936487cd332",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4de929e6b5f684af75c427532d3818ed922de5707495d46b1836389344cfc674",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it is the certificate beneficiary of a green-certificate expertise dossier for a renewable installation in Flanders.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 6.1.5 (version 1414437, from 1 January 2021, no later version archived). One notification duty with three alternative triggers; not split. No duplicate found."
+    },
+    {
+      "propositionId": "lk-eed6af13-dd44-4343-9f89-0cfb637f06d0",
+      "inputSha256": "ae540fe4a7445016288f2caa871e4978ab810479b6a8bda40a022fac07416df6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The cited version of art. 7.12.1 (version 1535852, from 1 January 2026) closes the demolition-and-reconstruction premium: § 2, 1st paragraph, 6° requires the planning permit to have been granted by 31 December 2025 (or refused by then and granted on appeal), § 2, 3° requires the permit application from 1 October 2018, § 1 limits it to natural persons within the available budget and § 4 requires registration within three months of the permit. The record states the VEKA payment period as an open rule without any of this, so it reads as a current premium.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions or limitations: premium only for natural persons, permit applied for from 1 October 2018 and granted by 31 December 2025 (or refused by then and granted on appeal), timely registration under § 4, budget limit; state that no new projects qualify and that the payment period only governs pending dossiers.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record is of kind deadline but the three-month payment period and its trigger (applicant submits proof of end of demolition) are only in the action text; timing is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move \"within three months after the applicant submits proof of the end of the demolition works to VEKA\" into timing.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial rules on accepted proof of end of demolition works under art. 7.12.1 § 5 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ae540fe4a7445016288f2caa871e4978ab810479b6a8bda40a022fac07416df6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "VEKA pays the premium to natural persons; a construction company is neither applicant nor payer.",
+        "blind": true
+      },
+      "notes": "Quote matches § 5, third paragraph. Ministerial rules on accepted proof are not archived."
+    },
+    {
+      "propositionId": "lk-f2920043-ee89-4f94-89af-c178dfe2187d",
+      "inputSha256": "66b4765ef5f30d8cb6d66efcac33d62f6e4eee3f954fb636417c9aa3fb33bde5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation mentions a 2026 closure but does not state the period. In the cited version, art. 7.12.1 § 2 covers only permits applied for from 1 October 2018 and granted by 31 December 2025 (or refused by then and granted on appeal).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the closure period in the limitation: permits applied for from 1 October 2018 and granted by 31 December 2025.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Federal VAT legislation on the reduced rate for demolition and reconstruction (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "66b4765ef5f30d8cb6d66efcac33d62f6e4eee3f954fb636417c9aa3fb33bde5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The exclusion concerns natural-person premium applicants, not a construction company.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 7.12.1 § 7 (version 1535852). The date on which a federal reduced VAT rate entered into force for these works and this target group is not archived and correctly stays unknown. No duplicate found."
+    },
+    {
+      "propositionId": "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+      "inputSha256": "2328f67c07de0da2585093fa4b3429f80c7e62217698c772920e738e9fb4717d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "\"Party responsible for EPB calculation\" is vague. Art. 9.1.11 § 6 is a calculation-scope rule. The EPB duties rest on the aangifteplichtige (building owner), with the EPB-verslaggever making the calculation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name the aangifteplichtige (with the EPB reporter performing the calculation) or recast the record as a calculation-scope rule with no actor.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The art. 9.1.17 § 3 sentence is the twin of the art. 9.1.11 § 6 second paragraph and states which requirement the whole-dwelling E-level must meet; it is a consequence of the first exception, not a separate exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Merge the e3 text into the first exception (\"... the combined E-level must meet the art. 9.1.17 § 1 IER requirement for the applicable permit date\").",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73851119b8901827a81f2cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-237b3b389fd04c82cfec5ed2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22820a3f3b1e94d20399225b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55c8933a5bc2911c750ed602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057c0ef4ec012298d977a8dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Earlier versions of Energiebesluit art. 9.1.17 before 20 July 2026 (not archived in the Codex JSON)"
+      ],
+      "attestation": {
+        "propositionSha256": "2328f67c07de0da2585093fa4b3429f80c7e62217698c772920e738e9fb4717d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB E-level calculation scope directly affects building-extension projects of Flemish construction companies.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 9.1.11 § 6 (version 1465049, from 6 February 2023) and art. 9.1.17 § 3 (version 1545995, from 20 July 2026). The 29 May 2026 amending decree changes only art. 9.1.17 § 6 (art. 35), not § 3 or art. 9.1.11. The strict boundary above 800 m3 is correctly stated. No duplicate found."
+    },
+    {
+      "propositionId": "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+      "inputSha256": "7b1b3b12da859b9ec9fac6f77490cdc0031c6fa9bd713e68ec649ddad843fae5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Under art. 7.18.1 and 7.18.3 § 2, 1°, only non-commercial institutions (sector federations) can receive the support, after a ministerial call published in the Belgian Official Gazette. The record names a generic \"applicant\". Whether a call is open, and its period, is not archived and stays unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the actor as a non-commercial institution concluding a sector federation agreement, and add that call publication and period are unknown (not archived).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a41a8213268cb83adc13ffbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df8cbde6c67b63fa63f0f8b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-842b7e7a3df3776c9e4b351b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial calls for sector federation agreements in the Belgian Official Gazette (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7b1b3b12da859b9ec9fac6f77490cdc0031c6fa9bd713e68ec649ddad843fae5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Beneficiaries are non-commercial institutions such as sector federations, not individual construction companies.",
+        "blind": true
+      },
+      "notes": "Quote and quantities match art. 7.18.2 § 2 (version 1454269, from 10 September 2022, no future version). The annual 100,000 euro ceiling is in lk-a41a8213; not a duplicate."
+    },
+    {
+      "propositionId": "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+      "inputSha256": "aacfd262ba6101c62dbd5170b55dbad3d26e4be19ba6d82ff4ba5344ff6cd11d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The exemption depends on the result obligations of art. 7.9.2/0/1 (version from 2 January 2022): the dwelling is in Flanders, and the dwelling or apartment is renovated to label C/B/A, or for apartments B/A, depending on the 30,000/45,000/60,000 euro loan tier, within five years of the inheritance or gift. The scheme period (homes acquired by inheritance or gift from 1 January 2021 to 31 December 2022, natural persons) is not stated. The record says \"historical\" but leaves conditions empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the scheme period and a condition summarising the art. 7.9.2/0/1 label-and-five-year result obligation, or record a DEPENDS_ON relation to a record on art. 7.9.2/0/1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf445c85783899851a888001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9cec5b05ad8d6811aee022b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e9325c44f942e1f53ae711a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "aacfd262ba6101c62dbd5170b55dbad3d26e4be19ba6d82ff4ba5344ff6cd11d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The energielening+ borrowers are natural persons who inherited or were given a home; a construction company is not the borrower.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 7.9.2/0 § 3 (version 1454622, from 1 September 2022). The future versions of arts. 7.9.1 and 7.9.2/1 from 2027 do not alter this provision. No duplicate found."
+    },
+    {
+      "propositionId": "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+      "inputSha256": "f97907ca59cc2a51964d107c393f06089f42c2d6a3a666f6860ab14265fbada1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 6.7.7 says \"meer dan 250 MWh\" from 2021 but \"minimaal 100 MWh\" from 2026, while art. 6.7.8 § 1 uses \"meer dan 100 MWh\". So the boundary at exactly 100 MWh is ambiguous. Also, via art. 6.7.6 the 6.7.7 offtake point defines the scope of the public-organisation PV duty in art. 6.7.8, so the threshold is not only a data-request threshold.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note the \"minimaal\" vs \"meer dan\" boundary at exactly 100 MWh as unresolved. Say that the same offtake-point threshold also delimits the art. 6.7.8 PV obligation through art. 6.7.6, which is a separate record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor text describes a request mechanism rather than a party. VEKA holds the power, and public organisations that are sole owner, leaseholder or holder of building rights (or the electricity offtakers) must supply the data within sixty days.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set the actor to VEKA (power) and mention the public organisations or offtakers as addressees.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e8d67d7e72e0df5501297c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5457853cb10d734c92a84e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f97907ca59cc2a51964d107c393f06089f42c2d6a3a666f6860ab14265fbada1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule addresses public organisations and their offtakers, not private construction companies.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 6.7.7 (version 1508305, from 5 July 2024, no future version archived). No duplicate found."
+    },
+    {
+      "propositionId": "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+      "inputSha256": "c7d50f5bad74df60de8733397cf2ea0fae8525d24b93cfb8fe4d6290154a781b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record lists selected heritage and IER derogations but omits readable, archived chapter-level exclusions that switch off the art. 9.1.15 U/R requirement in common renovation cases. Art. 9.1.20: no EPB requirements where no architect is required and the protected volume is under 3,000 m3. Art. 9.1.21: temporary permits of at most two years. Art. 9.1.22: stand-alone buildings under 50 m2 and small EPN units in unheated industrial or agricultural buildings. Art. 9.1.26 to 9.1.28: individual exemptions and derogations on request, within the art. 9.1.30 § 2 time limit. Art. 9.1.30 § 1 also requires the 9.1.23 first-paragraph and 9.1.24 exemptions to be notified to VEKA before works start, so they are not automatic as the record presents them. The IER derogation is given only for EPW units, although art. 9.1.17 §§ 2 and 2/1 also derogate for office/school buildings and EPN units.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e5", "e8", "e10"],
+          "proposedCorrection": "Add exceptions for arts. 9.1.20, 9.1.21 and 9.1.22, and a reference to the individual exemptions or derogations of arts. 9.1.26-9.1.28 (application under art. 9.1.30 § 2). Add the prior notification of art. 9.1.30 § 1 as a condition of the heritage exemptions, and extend the IER exception to EPN, office and school units (art. 9.1.17 §§ 2, 2/1). Note that the second paragraph of art. 9.1.20 was repealed by art. 36 of the decree of 29 May 2026 only for dossiers notified or applied for from 1 January 2027 (art. 68); the earlier text is not archived and stays unknown for older dossiers.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "\"Party responsible for building renovation\" is vague. The Energiebesluit addresses the aangifteplichtige (building owner) for EPB requirements, with the architect involved.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the aangifteplichtige (building owner) as the actor.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66f868e1908a9c0c3965d05c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-934b696d12b08179bd6f16da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c831183ca5d7ef40b54a881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9d81d8ca86855053b497fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca8ed2c9cfb442a4f0c5532d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35a41aeef010376e9193425a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08a8560d341315166bbe3d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dacdbcb13c083f40cd39c3c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Earlier text of Energiebesluit art. 9.1.20 (second paragraph) applicable to dossiers before 1 January 2027 (not archived)",
+        "Annex VII U/R tables (not assessed)"
+      ],
+      "attestation": {
+        "propositionSha256": "c7d50f5bad74df60de8733397cf2ea0fae8525d24b93cfb8fe4d6290154a781b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The U/R requirements for renovation directly govern insulation and renovation works by Flemish construction companies.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 9.1.15 (version 1414528), 9.1.17 § 1 and 9.1.23/9.1.24 (versions from 20 July 2026). Arts. 38-39 of the decree of 29 May 2026 add S-level lids to 9.1.23/9.1.24 for dossiers from 1 January 2027 only (art. 68); this does not affect the U/R exemptions cited. No duplicate found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

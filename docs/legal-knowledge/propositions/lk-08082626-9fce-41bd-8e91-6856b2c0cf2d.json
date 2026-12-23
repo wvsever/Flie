@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-08082626-9fce-41bd-8e91-6856b2c0cf2d",
   "kind": "exception",
-  "title": "Flemish notification decree of 16 July 2010, art. 5/1 (inserted 2016, amended 2021 and 2025): splitting a dwelling or changing the number of housing units in a building is subject to notification instead of a permit if one subordinate unit is created in an existing dwelling, forms one physical whole with the main unit, takes at most one third of the gross floor area, serves to house persons who must leave Fedasil reception, citizens whose home became uninhabitable through unforeseen circumstances, or persons under temporary protection, is temporary (up to six months after temporary protection ends, otherwise at most three years per property) and main and subordinate unit have the same (bare) owner; ending the split is also subject to notification",
+  "title": "Flemish notification decree of 16 July 2010, art. 5/1 (inserted 2016, amended 2021 and 2025), read with VCRO art. 4.2.2 (version from 1 March 2026): (§ 1) splitting a dwelling or changing the number of housing units in a building is subject to notification instead of a permit if one subordinate unit is created in an existing dwelling, forms one physical whole with the main unit, takes at most one third of the gross floor area, serves to house persons who must leave Fedasil reception, citizens whose home became uninhabitable through unforeseen circumstances, or persons under temporary protection, is temporary (up to six months after temporary protection ends, otherwise at most three years per property) and main and subordinate unit have the same (bare) owner; (§ 2) ending such a split is also subject to notification; the chapter does not apply in the cases of art. 6, and VCRO art. 4.2.2, § 1, allows a notification duty only for temporary acts and never for acts in spatially vulnerable areas other than park areas, so whether art. 5/1 can be used there is unresolved",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -135,14 +135,34 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "in een bestaande woning wordt"
+    },
+    {
+      "id": "e14",
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad",
+      "passageId": "p-746cd607c17cbc81827eb641",
+      "versionId": "1510517",
+      "versionStart": "2026-03-01",
+      "versionEnd": "",
+      "quote": "De meldingsplicht kan alleen ingevoerd worden voor vergunningsplichtige stedenbouwkundige handelingen met een tijdelijk karakter."
+    },
+    {
+      "id": "e15",
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad",
+      "passageId": "p-746cd607c17cbc81827eb641",
+      "versionId": "1510517",
+      "versionStart": "2026-03-01",
+      "versionEnd": "",
+      "quote": "De meldingsplicht, vermeld in het eerste lid, kan nooit worden ingevoerd voor handelingen in ruimtelijk kwetsbaar gebied, met uitzondering van parkgebied."
     }
   ],
   "actor": {
-    "text": "The owner who splits a dwelling or changes its number of housing units (and the contractor carrying out the works for it).",
+    "text": "Art. 5/1 names no actor: the person who splits the dwelling or changes the number of housing units, or has this done (in practice usually the owner, since main and subordinate unit must have the same owner or bare owner). A contractor carrying out the works is not named; for it the notification only determines whether the works need a permit.",
     "evidenceIds": ["e1", "e7"]
   },
   "action": {
-    "text": "Files a notification instead of applying for a permit for the split or change, and again when the split ends.",
+    "text": "§ 1: files a notification instead of applying for a permit for the split or change. § 2: also files a notification when the split or change is ended.",
     "evidenceIds": ["e1", "e8"]
   },
   "conditions": [
@@ -171,6 +191,10 @@
     {
       "text": "Chapter 2 does not apply to acts contrary to planning regulations, spatial implementation plans, plans, subdivision permits or express permit conditions, on parcels with protected monuments (and in protected landscapes, townscapes and archaeological sites), in riparian zones and the 5 m strip along watercourses, or in front of the building line or in the setback zone.",
       "evidenceIds": ["e10", "e11", "e12"]
+    },
+    {
+      "text": "Enabling provision VCRO art. 4.2.2, § 1 (version from 1 March 2026): a notification duty can only be introduced for permit-bound urban-development acts of a temporary character, and never for acts in spatially vulnerable areas (ruimtelijk kwetsbaar gebied), except park areas. Art. 5/1 requires temporary housing, but art. 6 does not name spatially vulnerable areas; no archived text settles whether art. 5/1 still applies to acts there. The VCRO is the higher norm, so the notification route for acts in a spatially vulnerable area other than a park area is at least doubtful and is not stated as available.",
+      "evidenceIds": ["e14", "e15"]
     }
   ],
   "timing": [
@@ -184,6 +208,8 @@
     "Archived Justel text of the Flemish government decree of 16 July 2010 on acts subject to notification (header: in force 1 December 2010, text updated to 26 February 2026; SHA-256 4d3fe1eb…). Passages carry no version dates. The extraction replaced section and degree signs and some accented letters with U+FFFD.",
     "Art. 6 (p-faca9d0c88ea1099bd6b3730, outside this batch) was read as context and is assumed to cover art. 5/1 because both stand in chapter 2; the riparian and watercourse exclusion is paraphrased because its quoted text contains replaced characters.",
     "How and to whom the notification is filed now follows the environmental permit rules (art. 7 of this decree was repealed from 23 February 2017), which were not read.",
+    "Under VCRO art. 4.2.2, § 2 (version from 1 March 2026), a notification act counts as an environmental permit for urban-development acts for rules in other policy fields than spatial planning, and as prior authorisation to build for art. 4 of the Architect Act of 20 February 1939 unless it concerns only acts that are not built (see lk-b6ffdd19-469d-4501-bd5e-ad3b4c505c15). The definition of spatially vulnerable area (VCRO) was not summarised here.",
+    "LR5 improvement 2026-12-17: after two blind Opus initial reviews (run-lr5-opus-w24-6065-a and -b, package lp-6065cc39a7a6c60e1d6e2785), added the limits of the enabling VCRO art. 4.2.2, § 1 (version from 1 March 2026: temporary acts only, never in spatially vulnerable areas except park areas) with the open question whether art. 5/1 applies in such areas, stated § 2 (ending the split) as a separate trigger, and replaced the owner-and-contractor actor by the person who carries out or has the split carried out, since art. 5/1 names no actor. Quotations re-checked against the archived texts.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -200,14 +226,5 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "2934364f15156321f58885692572f20207b7b7cc173961b4c81cbcd731493689",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 5/1 and art. 6 were read in full with the amendment notes and the header of the Justel text (updated to 26 February 2026); the six cumulative conditions, the notification of the end of the split and the exclusions of art. 6 match. It applies to a contractor doing such works for an owner; how the notification is filed was not read."
-  }
+  "review": null
 }

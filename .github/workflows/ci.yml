@@ -203,7 +203,7 @@ jobs:
         run: >-
           bash .github/scripts/run-parallel.sh
           'Audit dependencies::npm audit --audit-level=high'
-          'Format::npm run format:check'
+          'Format::python3 .github/scripts/ci-format-diff.py'
           'Lint::npm run lint'
           'Type check::npm run typecheck'
           'Fast demo quota policy tests::node --test scripts/demo-quota.spec.ts'
@@ -729,6 +729,21 @@ jobs:
 
       - name: Test legal source extraction
         run: python3 scripts/test-legal-index.py
+
+      - name: Inventory HTML encoding migration candidates
+        if: needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal-tooling'
+        run: |
+          python3 scripts/legal-index.py --audit-html-encodings > "$RUNNER_TEMP/html-encoding-inventory.json"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); print(json.dumps({"sources":r["sources"],"counts":r["counts"]},sort_keys=True)); [print(json.dumps(x,sort_keys=True)) for x in r["rows"] if x["status"]!="UNCHANGED_DECODING"]' "$RUNNER_TEMP/html-encoding-inventory.json"
+
+      - name: Preserve HTML encoding inventory
+        if: success() && (needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal-tooling')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: html-encoding-inventory
+          path: ${{ runner.temp }}/html-encoding-inventory.json
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Test structured legal document export
         run: python3 scripts/test-legal-json.py

@@ -1,0 +1,928 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6065cc39a7a6c60e1d6e2785",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-6065-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6",
+  "startedAt": "2026-12-17T01:20:02Z",
+  "completedAt": "2026-12-17T01:23:58Z",
+  "assigned": [
+    "lk-01a7e45b-c99e-4162-81d2-64ad333e7bbc",
+    "lk-08082626-9fce-41bd-8e91-6856b2c0cf2d",
+    "lk-166307a6-3658-4342-9c67-940e55056988",
+    "lk-2172a676-6e1f-4525-a76d-5d17552973bf",
+    "lk-3815d626-9f17-492c-8b30-f806dd52f618",
+    "lk-4026f46c-f4e8-401d-91f0-3dea31141c48",
+    "lk-72979cee-72b3-41bc-a522-72c4120461fc",
+    "lk-a8539c88-0403-4b8d-96f3-27dda8cd2ef5",
+    "lk-acd4e6bf-bab3-43d1-b0a2-28b8e2521140",
+    "lk-cbed727d-16b8-4096-800b-7daaf46c9c05"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01a7e45b-c99e-4162-81d2-64ad333e7bbc",
+      "inputSha256": "57549b31af7b2ad5e52c2e634c19b376ffa03380b9209cffae0dffd63d62d1d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor is given as 'anyone (no actor is named)'. Art. 58 indeed names no actor, but art. 4 limits the decree's personal scope to the operator, persons who want to start works near distribution installations and persons supervising such works. A construction crew working near installations falls within art. 4, 2°, so the record is correct for Flie's use, but the actor text reads broader than the decree's scope article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say that art. 58 names no actor and that the decree applies to the persons in art. 4 (operator, persons starting works near installations, supervisors of such works); cite art. 4 (p-b27e7678ad765cd40414439f).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-612e2828dbce547499bd7f1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ceff2984efa898b2ebb03c35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e99602299f89c2d29fb47ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5d4db045e2f51231c3d332d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b27e7678ad765cd40414439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bijzondere technische bepalingen under art. 75 of the gas decree: not archived.",
+        "Any amendment of the gas decree after the archived Justel snapshot: not verified."
+      ],
+      "notes": "Art. 58 read in full with arts. 2-4, 57, 59, 77-79. Point 2 is paraphrased correctly. Art. 3, third paragraph, extends art. 58 to existing installations. No other ACTIVE record states art. 58.",
+      "attestation": {
+        "propositionSha256": "57549b31af7b2ad5e52c2e634c19b376ffa03380b9209cffae0dffd63d62d1d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction crews working near gas-distribution sites or installations in Flanders fall within art. 4, 2°, and must not enter them or obstruct operator access without permission.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-08082626-9fce-41bd-8e91-6856b2c0cf2d",
+      "inputSha256": "2934364f15156321f58885692572f20207b7b7cc173961b4c81cbcd731493689",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5/1 names no actor. The condition in 6° requires that main and subordinate unit have the same (bare) owner; it does not say the owner files the notification, and nothing makes the contractor responsible for it. Naming the contractor as the actor who files the notification overstates the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Give the actor as the person who carries out or has carried out the split (the initiator); mention the contractor only as a party for whom the notification determines whether the works may start.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 5/1 § 2 (ending the split is also notifiable) is a separate trigger. Keeping it with § 1 is acceptable because § 2 only refers back to § 1, but the title could make the two triggers clearer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Keep one record but state § 2 as a separate action line, or split § 2 into its own record if the corpus treats separate triggers separately.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9de493660b476f1e0f28881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87d252e98a0a0254de120405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48df904ca5306819c68352e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e2a308ddba84d3b1e4f77d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3418c190f7df04916ac1757f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Omgevingsvergunningsbesluit procedure for filing the notification: not read for this record (the record says so)."
+      ],
+      "notes": "Art. 5/1 checked in the archived Justel consolidation (updated to 26 February 2026); the amendment decree of 6 February 2026 repealed arts. 2-5 but left arts. 5/1, 5/2 and 6 unchanged. The table of contents confirms that art. 6 belongs to chapter 2 with art. 5/1. VCRO art. 4.2.2 in its version from 1 March 2026 limits notification to temporary acts, which art. 5/1 is. No duplicate ACTIVE record on art. 5/1.",
+      "attestation": {
+        "propositionSha256": "2934364f15156321f58885692572f20207b7b7cc173961b4c81cbcd731493689",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out a temporary subordinate housing unit in an existing Flemish dwelling need to know whether the job is under notification or permit.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-166307a6-3658-4342-9c67-940e55056988",
+      "inputSha256": "44d3f8f7ff580727a47d0125670f6051ed3ab6063f71969498b072abc625ee25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f3187a5fd66c3e8481d8a15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2da08c885cdb9db3183cf1d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ae9de1cefa969227f084f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5a7cb0647b7bd8840c09023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6056007d2d050f1f6c6a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d9203121c353d9184c926f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5d4db045e2f51231c3d332d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b27e7678ad765cd40414439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bijzondere technische bepalingen under art. 75 of the gas decree: not archived.",
+        "Any amendment of the gas decree after the archived Justel snapshot: not verified."
+      ],
+      "notes": "Art. 17 and art. 54 read in full. The derogation covers only points 1° and 2° and not the free zone above the pipe; the record says so correctly. Combining art. 54 with art. 17 is justified because art. 54 only refers to art. 17 and adds 'increase where possible'. Art. 3, third paragraph, lists art. 17 for existing installations. No duplicate.",
+      "attestation": {
+        "propositionSha256": "44d3f8f7ff580727a47d0125670f6051ed3ab6063f71969498b072abc625ee25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors laying cables, ducts or sewers near existing gas pipes in Flanders must keep these distances unless agreed otherwise under art. 17, third paragraph.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2172a676-6e1f-4525-a76d-5d17552973bf",
+      "inputSha256": "6e1e036db65cb8d9e53951714e5c5eec70abc870334c11e80e219b02fe369c14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "In the title the art. 6.1 permit-free acts decree carve-out is shown in brackets after the 50 cm to 1 m trees only. In art. 1 it applies equally to point 1° (high-stem trees within 15 m) and points 2° and 3°. The conditions text is correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "In the title, attach the art. 6.1, first paragraph, 2° to 7°, carve-out to all three tree-felling points.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The lapse of older municipal regulations is a separate rule in VCRO art. 4.2.6, not in this decree. Here it is context only, and the record keeps the date open between the reading of the operative text (two years from the date the list was established, i.e. 6 February 2028) and the report's reading (1 March 2028). That is acceptable; a separate VCRO art. 4.2.6 record would be cleaner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e16", "e17"],
+          "proposedCorrection": "Optionally move the art. 4.2.6 lapse rule to its own record and link it.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dae89634d07782b72dbcbe5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2709d79c47a10052b0f795b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f720f91e841c2228578aac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cae93e02fa5c8d4094259f49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd7602293e0f4d83969ce5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd5b218cbf13847b77e80e65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0be7c6f7e09f0ec59d86176c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-580a8c3d2930a3bed5e8e397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d85b8c9249b1b3e5b177af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b1ebeed58d3a71c17d879b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598982f71e4140d4a06dc4f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2926c75157a1cb2268911a51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a504b44b424bd2d70709501",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Municipal urban-development regulations adopted under art. 4.2.5 VCRO: local law, not archived.",
+        "Art. 6.1 of the permit-free acts decree: not read for this record."
+      ],
+      "notes": "Art. 1 read in full in the Codex version from 1 March 2026 (no later version archived). VCRO arts. 4.2.5 and 4.2.6 versions from 20 July 2024 are still current in the archived consolidation; the 1 March 2026 VCRO change touches art. 4.2.2, not these articles. One enabling rule with its list; no duplicate.",
+      "attestation": {
+        "propositionSha256": "6e1e036db65cb8d9e53951714e5c5eec70abc870334c11e80e219b02fe369c14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors doing tree felling, roof or facade works, solar panels or heat-pump units in Flemish municipalities may meet a municipal permit duty limited to this list.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3815d626-9f17-492c-8b30-f806dd52f618",
+      "inputSha256": "bfdf844ff69b642260e998f5f52ca0a060e82b8d9393feee3e3fe21472afc10d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "This is the scope record of the decree, but it leaves out the transitional rule of art. 78: without prejudice to art. 3, third paragraph, arts. 14 to 16, 18 and 27 to 36 (burial depth, minimum distances when laying, materials, welding, testing and commissioning) also apply to existing installations that were designed before 26 July 2026 but whose construction starts or continues after it. The limitations only say that art. 78 was 'read as context'. Read alone, the title suggests that installations designed before entry into force fall only under the art. 3, third paragraph list. For contractors building network sections for an operator, that would be wrong.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "missingSource": "flemish-natural-gas-distribution-safety-decree-2026-05-29 art. 78 (not cited)",
+          "proposedCorrection": "Add a condition citing art. 78: arts. 14-16, 18 and 27-36 apply to existing installations designed before 26 July 2026 whose construction starts or continues after that date, without prejudice to art. 3, third paragraph. Reflect this in the title.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 3, third paragraph, also applies arts. 64-65 to existing installations as far as the operator has the plans and technical documents, and art. 66 as far as it has the data. These are operator duties, but the title gives the list as if complete.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the conditional application of arts. 64-66, or say that the list is the unconditional part.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The personal scope is set by art. 4 (the operator, persons who want to start works near installations, and supervisors of such works). The record does not cite it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 4 (p-b27e7678ad765cd40414439f) for the actor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b18340795e56ad625a163684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d4db045e2f51231c3d332d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b27e7678ad765cd40414439f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aac9b92b494f580bde582114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c518a591c8b56810a9595ca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20f3de007063811cddb9c42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bijzondere technische bepalingen under art. 75 of the gas decree: not archived.",
+        "Any amendment of the gas decree after the archived Justel snapshot: not verified."
+      ],
+      "notes": "Art. 3 and the entry-into-force date (Justel header, 26 July 2026; no own commencement article, 10 days after publication on 16 July 2026) are correct. The CORRECT disposition is for the missing art. 78 transitional extension.",
+      "attestation": {
+        "propositionSha256": "bfdf844ff69b642260e998f5f52ca0a060e82b8d9393feee3e3fe21472afc10d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors working near or building Flemish gas distribution networks need the decree's scope for new and existing installations.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4026f46c-f4e8-401d-91f0-3dea31141c48",
+      "inputSha256": "9f13199b9119be32f56441739f7305e3df315f7cd1f85f3bca2361cf6bafe0d9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 40, 1° reads: without the operator's prior written agreement 'mag de hoogte van de dekking boven de leiding niet gewijzigd worden zodat de vereiste ingravingsdiepte wordt gerespecteerd'. Read as written, 'zodat' is a purpose clause: the cover height may not be changed at all without agreement, so that the required depth is kept. The title instead states, as the rule, a narrower reading not in the text: the cover may not be changed 'so that the required burial depth is no longer respected'. On that reading a change that keeps the depth needs no agreement. The action text ('before changing the cover above a pipe') follows the broader literal reading, so the record contradicts itself. The limitation flags the oddity, but the title still states the narrower reading. Art. 56, which makes the third party check that the cover matches the original laying depth, supports the broader reading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "In the title, state that point 1° requires the operator's prior written agreement for any change in the height of the cover above the pipe (aimed at keeping the required burial depth). Keep the narrower reading only as an unresolved alternative in the limitations.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b839ee11f8d7ce8f6ec8982e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b27356bf8751a4a7bc4d59b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2684fd2b48b8e51161e92a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5d4db045e2f51231c3d332d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b27e7678ad765cd40414439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bijzondere technische bepalingen under art. 75 of the gas decree: not archived.",
+        "Any amendment of the gas decree after the archived Justel snapshot: not verified."
+      ],
+      "notes": "Points 2° to 4° and the existing-installation extension (art. 3, third paragraph) are correct. Art. 41 (no structures above an installation) is a separate rule and correctly left out.",
+      "attestation": {
+        "propositionSha256": "9f13199b9119be32f56441739f7305e3df315f7cd1f85f3bca2361cf6bafe0d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Road, paving and utility contractors working above Flemish gas pipes need the operator's written agreement for these acts.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-72979cee-72b3-41bc-a522-72c4120461fc",
+      "inputSha256": "a156e1e781e6425f9e5245f8a756d85e8052586da748a7514b024a088a7e5ebf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The record's own rule is the repeal by the decree of 6 February 2026 (arts. 1-2) with its transitional rule (art. 3) and entry into force (art. 4). Its title and conditions also state independently amendable substantive rules from other instruments: the permit-free acts decree arts. 2.1 and 3.1, 2° and 4°, and the timeline of the architect condition added by arts. 14-15 of the decree of 10 July 2026 (from 5 September 2026, no earlier effect, annulment actions pending); the seaport exemption ceilings of arts. 4.1-4.3; and the permit duty for attached annexes. The architect timeline is already the main claim of ACTIVE record lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3, so the same rule is held twice and would need two updates if the pending annulment cases succeed. The quoted facts are accurate (checked against the Codex texts: arts. 14-15 dated from 5 September 2026, art. 19 gives earlier effect only to arts. 1, 11, 12, 13 and 16, 2°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19", "e20", "e25", "e26", "e27", "e21", "e22", "e23"],
+          "proposedCorrection": "Keep this record to the repeal of arts. 2-5 and art. 1, 1°, 2° and 4°-9°, the transitional rule for acts notified before 1 March 2026 and the entry into force. Keep the report's account of where the acts went as clearly marked explanation. Remove the architect-condition timeline and the seaport ceilings from the conditions and title, and link to lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3 and to the seaport exemption records (create those if they are missing) with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states that attached annexes up to 40 m² 'stay subject to a permit'. Only the report says so. Operatively, the repeal of art. 4 removes the notification route, and whether a given annex needs a permit depends on the permit-free acts decree (which exempts detached annexes up to 40 m² under art. 2.1, 11°, not attached ones). The conditions attribute it to the report correctly, but the title does not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17"],
+          "proposedCorrection": "In the title, attribute the annex statement to the report, or say that the notification route ended and that the general permit duty applies unless an exemption covers the act.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfe240e6eb0e8dd0c042764d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-375aaa265ac8cf3039dde335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a8fa66210f696033504f717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cc1706f1d623f44e2ba8e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9de493660b476f1e0f28881",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87d252e98a0a0254de120405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bbedd8eb09e0228c8e33e59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4f28de97ae6a3419dd27906",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824a84d2c3c8beff0b979212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-929df028d0619d80fa5ac73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41ea66e65c81b14daca68b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffff528a9d91c1b7b359f400",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6810c1a8880974de5042dda3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-093ff02d7b4c36234c9a8ab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5043469aa1680d523713ee2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f68d6e509e12ec7bbdb15f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdaea196e15016d3124e004a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9577bc8fee6fbbd1487ca55a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a0260a992b8ec440126864a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631bd534d3e15baaeb92ee88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9385cba007452095d9522776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0642fcdaf89b6abda839df3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e07906a3f54ffa68effa23da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73566ae9256c5c4618935a55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-774b07d9e24996c05c6ddb79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930218ccc00746b9a41c570e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038645ef0d7587a8a7c16a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab72ed32d0f32333ec24c9df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cace99cd11983f6afba920a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4855c3f73881fb555dd4389d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e692e8f95ca8cde8928c88f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f00e2a788c2e6ac134a12140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ec7e2272857d66f9ddc5c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54638ea71939790ebb0e894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1ceaf5104b91dd7644a623a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71edb344e542537ab763445b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2dda6a8509d14dfed9e7f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f15c4b9fc86725c1d9fe40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241d78e420519f38a6642a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c31a0b43a5a54e9b870430c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bdd3ceba6c2aa7471c5fa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96fa612104af220317177dd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Report to the government and Council of State advice 79.481/1 on the decree of 10 July 2026: not archived.",
+        "Outcome of annulment cases G/A 249.568 and G/A 249.573: not archived."
+      ],
+      "notes": "Arts. 1-4 of the amendment decree, the Justel consolidation of the notification decree (updated to 26 February 2026) and the Codex texts of the permit-free acts decree and the decree of 10 July 2026 were checked. The core repeal and transitional rule are accurate. SPLIT is for the compound successor-regime content that duplicates lk-4018dec9.",
+      "attestation": {
+        "propositionSha256": "a156e1e781e6425f9e5245f8a756d85e8052586da748a7514b024a088a7e5ebf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors in Flanders need to know that interior, facade or roof stability works and attached annexes can no longer be notified from 1 March 2026.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a8539c88-0403-4b8d-96f3-27dda8cd2ef5",
+      "inputSha256": "b34f504284f1cac9fbff4531407a175df5f0891f0691744d5d135552c426eb10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives chapter 8 as 'arts. 35-58'. The table of contents and text show that chapter 8 (works by third parties) is arts. 37-57; art. 58 is in chapter 9 and arts. 35-36 are in chapter 7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Change to 'Chapter 8 (arts. 37-57)'.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "§§ 1-3 hold three related duties of the same actor during the same works (prevent damage; distances, backfilling and consulted safety measures; accessibility). Grouping them is defensible, because §§ 4-5 are in lk-acd4e6bf. § 3, second paragraph (works must not stop operator access within a reasonable time and for a reasonable period) is only partly reflected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Optionally add the 'reasonable time and duration' access rule of § 3, second paragraph.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c3464775b181ade44ac6133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33b46905e0e23fe9659e471c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638595a189d93ad5c2c7036a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8749ff0e5f6ca8552a7fcab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63b97ce200a8237d7528ffbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b18340795e56ad625a163684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5d4db045e2f51231c3d332d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b27e7678ad765cd40414439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bijzondere technische bepalingen under art. 75 of the gas decree: not archived.",
+        "Any amendment of the gas decree after the archived Justel snapshot: not verified.",
+        "Operator backfilling rules referred to in art. 48 § 2: not archived."
+      ],
+      "notes": "Art. 48 read in full with arts. 2, 3, 4, 47 and 49. The third-party definition and the existing-installation extension are correct. No duplicate ACTIVE record on art. 48 §§ 1-3 (§§ 4-5 are in lk-acd4e6bf).",
+      "attestation": {
+        "propositionSha256": "b34f504284f1cac9fbff4531407a175df5f0891f0691744d5d135552c426eb10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors working near Flemish gas distribution installations are third parties under art. 2, 8°, and bear these duties during works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-acd4e6bf-bab3-43d1-b0a2-28b8e2521140",
+      "inputSha256": "2ba6a9322e8e3106063c4dc7588850f84ff25e089bd6ab98249f2d8738a0ca2c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The last sentence of § 5 (the stability of the subsoil may in no case be compromised) is an absolute rule, not part of the exception, but the record places it in the exceptions entry. The title is correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move the subsoil-stability sentence into the action and keep only the protective-devices proviso as the exception.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Chapter 8 is given as arts. 35-58; it is arts. 37-57.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Change to 'Chapter 8 (arts. 37-57)'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c3464775b181ade44ac6133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33b46905e0e23fe9659e471c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638595a189d93ad5c2c7036a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8749ff0e5f6ca8552a7fcab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63b97ce200a8237d7528ffbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b18340795e56ad625a163684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5d4db045e2f51231c3d332d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b27e7678ad765cd40414439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bijzondere technische bepalingen under art. 75 of the gas decree: not archived.",
+        "Any amendment of the gas decree after the archived Justel snapshot: not verified."
+      ],
+      "notes": "Art. 48 §§ 4-5 quoted and read correctly. The limitation that 'onmiddellijke nabijheid' has no distance is apt. No duplicate.",
+      "attestation": {
+        "propositionSha256": "2ba6a9322e8e3106063c4dc7588850f84ff25e089bd6ab98249f2d8738a0ca2c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Excavation contractors using machines near Flemish gas distribution installations are third parties bound by art. 48 §§ 4-5.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cbed727d-16b8-4096-800b-7daaf46c9c05",
+      "inputSha256": "6b581095cbe5610c87a91f80a2a4ac3981e2ec4e600eb02e8754512b0db561bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e14f8ae50152a6d34e012e5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42da6fce47032ba31dc6baf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-602b7b54e89056b1af93232d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8749ff0e5f6ca8552a7fcab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63b97ce200a8237d7528ffbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b18340795e56ad625a163684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5d4db045e2f51231c3d332d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b27e7678ad765cd40414439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bijzondere technische bepalingen under art. 75 of the gas decree: not archived.",
+        "Any amendment of the gas decree after the archived Justel snapshot: not verified.",
+        "Operator instructions for suspending uncovered pipes: not archived."
+      ],
+      "notes": "Art. 51 read in full. Two prohibitions and the support duty for uncovered pipes in one article, all for third parties during works; keeping them together is justified. Existing-installation extension correct. No duplicate.",
+      "attestation": {
+        "propositionSha256": "6b581095cbe5610c87a91f80a2a4ac3981e2ec4e600eb02e8754512b0db561bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors using flames or exposing gas pipes near Flemish distribution installations are bound by art. 51.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

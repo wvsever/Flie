@@ -1,0 +1,551 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6065cc39a7a6c60e1d6e2785",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-6065-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "67a116223ce9c1db867c080584f29c305a84545b",
+  "startedAt": "2026-12-17T01:27:14Z",
+  "completedAt": "2026-12-17T01:35:49Z",
+  "assigned": [
+    "lk-08082626-9fce-41bd-8e91-6856b2c0cf2d",
+    "lk-3815d626-9f17-492c-8b30-f806dd52f618",
+    "lk-4026f46c-f4e8-401d-91f0-3dea31141c48",
+    "lk-72979cee-72b3-41bc-a522-72c4120461fc"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8506 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8506 records, 2408 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w24/stage-imp/run-lr5-opus-w24-6065-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  },
+  "items": [
+    {
+      "propositionId": "lk-08082626-9fce-41bd-8e91-6856b2c0cf2d",
+      "inputSha256": "2934364f15156321f58885692572f20207b7b7cc173961b4c81cbcd731493689",
+      "outputSha256": "0d7aa3f8020bbff658efa827157b9486d6b30514146970c1c6c1e7ff2bee3144",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f1] Art. 5/1 names no actor. The condition in 6° requires that main and subordinate unit have the same (bare) owner; it does not say the owner files the notification, and nothing makes the contractor responsible for it. Naming the contractor as the actor who files the notification overstates the text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Give the actor as the person who carries out or has carried out the split (the initiator); mention the contractor only as a party for whom the notification determines whether the works may start.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor now the person who carries out or has the split carried out (art. 5/1 names no actor; same-owner condition of 6° noted); the contractor is no longer the notifying party.",
+          "resolutionEvidence": ["e1", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Art. 5/1 § 2 (ending the split is also notifiable) is a separate trigger. Keeping it with § 1 is acceptable because § 2 only refers back to § 1, but the title could make the two triggers clearer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Keep one record but state § 2 as a separate action line, or split § 2 into its own record if the corpus treats separate triggers separately.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "§ 2 (ending the split is notifiable) is now a separate trigger in the title and action; kept in one record because § 2 only refers back to § 1.",
+          "resolutionEvidence": ["e8"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The enabling provision VCRO art. 4.2.2, § 1, in its version from 1 March 2026 (vcro-codex, ArtikelVersie 1510517; brought into force with arts. 71 and 79 of the decree of 17 May 2024 by art. 4 of the BVR of 6 February 2026) now allows a notification duty only for permit-bound acts of a temporary character and never for acts in spatially vulnerable areas (ruimtelijk kwetsbaar gebied), except park areas. The record lists only the art. 6 exclusions as exceptions and does not mention this higher-ranking limit, so it presents art. 5/1 as available in spatially vulnerable areas, where the notification route is at least doubtful from 1 March 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Add VCRO art. 4.2.2, § 1 (version from 1 March 2026) as evidence: no notification duty for acts in spatially vulnerable areas other than park areas, and only for temporary acts; state that whether art. 5/1 still applies in spatially vulnerable areas is unresolved (higher norm in force is the default, D-047877e9) rather than silently treating art. 6 as the complete list of exclusions. Also note VCRO art. 4.2.2, § 2 (a notification act counts as a permit for other policy fields and for art. 4 of the architect Act of 1939).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VCRO art. 4.2.2, § 1, version 1510517 from 1 March 2026 (p-746cd607c17cbc81827eb641): notification only for temporary acts and never in spatially vulnerable areas except park areas. Added as an exception with quotes e14 and e15; whether art. 5/1 applies in such areas is stated as unresolved and the route is not stated as available there. § 2 (meldingsakte counts as permit; architect Act) noted in the limitations with a reference to lk-b6ffdd19.",
+          "resolutionEvidence": ["e14", "e15", "p-746cd607c17cbc81827eb641"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Neither art. 5/1 nor art. 6 makes the contractor the notifying party; adding the contractor as actor is not supported by the quoted text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the person who carries out or has the split carried out (in practice the owner) and drop the contractor, or mark it as a practical note.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same correction as Opus a f1: contractor dropped as notifying party.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9de493660b476f1e0f28881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87d252e98a0a0254de120405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48df904ca5306819c68352e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e2a308ddba84d3b1e4f77d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3418c190f7df04916ac1757f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Definition and mapping of ruimtelijk kwetsbaar gebied (VCRO art. 1.1.2) not verified for this record",
+        "Omgevingsvergunningsbesluit procedure for filing the notification: not read for this record (the record says so).",
+        "Omgevingsvergunningsdecreet and Omgevingsvergunningsbesluit rules on the filing of notifications (not checked for this record)"
+      ],
+      "notes": "LR5 improvement 2026-12-17: added VCRO art. 4.2.2 § 1 (from 1 March 2026) limits with the open question for spatially vulnerable areas; § 2 stated as separate trigger; actor corrected. Reviewers agreed on the actor; Opus b's MAJOR on VCRO 4.2.2 verified in the archived Codex version 1510517."
+    },
+    {
+      "propositionId": "lk-3815d626-9f17-492c-8b30-f806dd52f618",
+      "inputSha256": "bfdf844ff69b642260e998f5f52ca0a060e82b8d9393feee3e3fe21472afc10d",
+      "outputSha256": "1bb4ef34ed7e5088026689486979fabcb3d824b8551edec9db186d1592bdbec3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] This is the scope record of the decree, but it leaves out the transitional rule of art. 78: without prejudice to art. 3, third paragraph, arts. 14 to 16, 18 and 27 to 36 (burial depth, minimum distances when laying, materials, welding, testing and commissioning) also apply to existing installations that were designed before 26 July 2026 but whose construction starts or continues after it. The limitations only say that art. 78 was 'read as context'. Read alone, the title suggests that installations designed before entry into force fall only under the art. 3, third paragraph list. For contractors building network sections for an operator, that would be wrong.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "missingSource": "flemish-natural-gas-distribution-safety-decree-2026-05-29 art. 78 (not cited)",
+          "proposedCorrection": "Add a condition citing art. 78: arts. 14-16, 18 and 27-36 apply to existing installations designed before 26 July 2026 whose construction starts or continues after that date, without prejudice to art. 3, third paragraph. Reflect this in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 78 (p-a3bff387588df5961ecfb7b0): added as a transitional condition with quote e7 and in the title: arts. 14-16, 18 and 27-36 apply to existing installations designed before 26 July 2026 whose construction starts or continues afterwards, without prejudice to art. 3, third paragraph.",
+          "resolutionEvidence": ["e7", "p-a3bff387588df5961ecfb7b0"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Art. 3, third paragraph, also applies arts. 64-65 to existing installations as far as the operator has the plans and technical documents, and art. 66 as far as it has the data. These are operator duties, but the title gives the list as if complete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the conditional application of arts. 64-66, or say that the list is the unconditional part.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added the conditional application of arts. 64-65 (as far as the operator has plans and technical documents) and art. 66 (as far as it has the data) as a condition and in the title.",
+          "resolutionEvidence": ["e8"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f3] The personal scope is set by art. 4 (the operator, persons who want to start works near installations, and supervisors of such works). The record does not cite it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite art. 4 (p-b27e7678ad765cd40414439f) for the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now cites art. 4 (operator, persons who want to start works near installations, supervisors of such works).",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13", "p-b27e7678ad765cd40414439f"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. 78 (transitional rule) also makes arts. 14-16, 18 and 27-36 apply to existing installations designed before 26 July 2026 whose construction starts or continues after that date; the record only says art. 78 was read as context, so the scope statement about existing installations is incomplete. The last sentence of art. 3, second paragraph (the operator applies the decree as far as possible when choosing) is also omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add art. 78 as a transitional condition and the operator's 'as far as possible' sentence to the exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 78 added (see Opus a f1); the operator's 'as far as possible' sentence of art. 3, second paragraph, added to the exception with quote e9.",
+          "resolutionEvidence": ["e7", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b18340795e56ad625a163684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d4db045e2f51231c3d332d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b27e7678ad765cd40414439f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aac9b92b494f580bde582114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c518a591c8b56810a9595ca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20f3de007063811cddb9c42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment of the gas decree after the archived Justel snapshot: not verified.",
+        "Bijzondere technische bepalingen under art. 75 of the gas decree: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-17: added art. 78 transitional rule, conditional arts. 64-66, the operator's 'as far as possible' sentence and art. 4 personal scope; formal review set to null."
+    },
+    {
+      "propositionId": "lk-4026f46c-f4e8-401d-91f0-3dea31141c48",
+      "inputSha256": "9f13199b9119be32f56441739f7305e3df315f7cd1f85f3bca2361cf6bafe0d9",
+      "outputSha256": "fce58a6698fd3dacd06a4da5576c0b6fead17cc83a24fce83f24f13723b40562",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 40, 1° reads: without the operator's prior written agreement 'mag de hoogte van de dekking boven de leiding niet gewijzigd worden zodat de vereiste ingravingsdiepte wordt gerespecteerd'. Read as written, 'zodat' is a purpose clause: the cover height may not be changed at all without agreement, so that the required depth is kept. The title instead states, as the rule, a narrower reading not in the text: the cover may not be changed 'so that the required burial depth is no longer respected'. On that reading a change that keeps the depth needs no agreement. The action text ('before changing the cover above a pipe') follows the broader literal reading, so the record contradicts itself. The limitation flags the oddity, but the title still states the narrower reading. Art. 56, which makes the third party check that the cover matches the original laying depth, supports the broader reading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "In the title, state that point 1° requires the operator's prior written agreement for any change in the height of the cover above the pipe (aimed at keeping the required burial depth). Keep the narrower reading only as an unresolved alternative in the limitations.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Re-read art. 40, 1° (p-b27356bf8751a4a7bc4d59b7) and art. 56 (p-c3826fe938dee136c102049e). The title now states point 1° as written (the height of the cover may not be changed without prior written agreement, with the 'zodat' clause quoted), matching the action; the narrower reading is kept only as an unresolved alternative in the limitations.",
+          "resolutionEvidence": ["e2", "p-b27356bf8751a4a7bc4d59b7", "p-c3826fe938dee136c102049e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b839ee11f8d7ce8f6ec8982e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b27356bf8751a4a7bc4d59b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2684fd2b48b8e51161e92a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5d4db045e2f51231c3d332d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b27e7678ad765cd40414439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment of the gas decree after the archived Justel snapshot: not verified.",
+        "Bijzondere technische bepalingen under art. 75 of the decree (not archived)",
+        "Bijzondere technische bepalingen under art. 75 of the gas decree: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-17: title states art. 40, 1° as written; narrower reading moved to limitations as unresolved. Opus b (PASS) and Opus a disagreed; the text supports Opus a: the title contradicted the action and the literal wording."
+    },
+    {
+      "propositionId": "lk-72979cee-72b3-41bc-a522-72c4120461fc",
+      "inputSha256": "a156e1e781e6425f9e5245f8a756d85e8052586da748a7514b024a088a7e5ebf",
+      "outputSha256": "7e445a071803d8efc6cb12e99fe1dfaca8374a29a0d0498ce3f5c107f18b15eb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f1] The record's own rule is the repeal by the decree of 6 February 2026 (arts. 1-2) with its transitional rule (art. 3) and entry into force (art. 4). Its title and conditions also state independently amendable substantive rules from other instruments: the permit-free acts decree arts. 2.1 and 3.1, 2° and 4°, and the timeline of the architect condition added by arts. 14-15 of the decree of 10 July 2026 (from 5 September 2026, no earlier effect, annulment actions pending); the seaport exemption ceilings of arts. 4.1-4.3; and the permit duty for attached annexes. The architect timeline is already the main claim of ACTIVE record lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3, so the same rule is held twice and would need two updates if the pending annulment cases succeed. The quoted facts are accurate (checked against the Codex texts: arts. 14-15 dated from 5 September 2026, art. 19 gives earlier effect only to arts. 1, 11, 12, 13 and 16, 2°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e19", "e20", "e25", "e26", "e27", "e21", "e22", "e23"],
+          "proposedCorrection": "Keep this record to the repeal of arts. 2-5 and art. 1, 1°, 2° and 4°-9°, the transitional rule for acts notified before 1 March 2026 and the entry into force. Keep the report's account of where the acts went as clearly marked explanation. Remove the architect-condition timeline and the seaport ceilings from the conditions and title, and link to lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3 and to the seaport exemption records (create those if they are missing) with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split. Successor lk-25165a94 keeps the repeal (arts. 1-2), the transitional rule (art. 3) and the entry into force (art. 4) of the decree of 6 February 2026, with the reports marked as explanation; the architect-condition timeline is not restated and points to ACTIVE lk-4018dec9 (unassigned, unchanged); the seaport rules became full successors lk-c17b50d2 (art. 4.1), lk-4c39e6ff (art. 4.2) and lk-31630df3 (art. 4.3), each with art. 4.4, the art. 1.1 definitions, the general exclusions of arts. 1.2-1.6 and the 1 March 2026 entry into force of the amending decree (art. 27).",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e21",
+            "e22",
+            "e23",
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23",
+            "p-a6815242aed29e097b6ef95e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The title states that attached annexes up to 40 m² 'stay subject to a permit'. Only the report says so. Operatively, the repeal of art. 4 removes the notification route, and whether a given annex needs a permit depends on the permit-free acts decree (which exempts detached annexes up to 40 m² under art. 2.1, 11°, not attached ones). The conditions attribute it to the report correctly, but the title does not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e17"],
+          "proposedCorrection": "In the title, attribute the annex statement to the report, or say that the notification route ended and that the general permit duty applies unless an exemption covers the act.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "In successor lk-25165a94 the title attributes the annex statement to the report; the condition says that operatively the repeal ends the notification route and that whether an annex needs a permit depends on the permit-free acts exemptions.",
+          "resolutionEvidence": ["e17", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record combines the repeal of arts. 1 (points), 2-5 of the notification decree and its transitional rule (BVR 6 February 2026, arts. 1-3) with substantive rules of other instruments: the current exemption conditions of arts. 2.1 and 3.1, 2° and 4°, of the permit-free acts decree including the architect condition added by arts. 14-15 of the decree of 10 July 2026 from 5 September 2026 (already the subject of lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3), and the seaport area thresholds of arts. 4.1-4.3 of the permit-free acts decree. These are separate rules with different actors, versions and dates; one record cannot be reviewed or kept current as one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e19", "e20", "e21", "e22", "e23", "e25", "e26"],
+          "proposedCorrection": "Keep this record to the amendment: repeal of art. 1, 1°, 2° and 4° to 9°, and arts. 2 to 5 from 1 March 2026, plus art. 3 (notifications made before 1 March 2026 handled under the procedural rules valid on the date of notification), with the report's statement of intent as context only. Move the arts. 2.1/3.1 exemption and architect condition to lk-4018dec9 (existing) and the seaport exemptions to their own permit-free-acts records; replace the corresponding conditions and quantities by cross-references.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as Opus a f1.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13", "e21", "e22", "e23"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfe240e6eb0e8dd0c042764d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-375aaa265ac8cf3039dde335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a8fa66210f696033504f717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cc1706f1d623f44e2ba8e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9de493660b476f1e0f28881",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87d252e98a0a0254de120405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bbedd8eb09e0228c8e33e59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4f28de97ae6a3419dd27906",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824a84d2c3c8beff0b979212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-929df028d0619d80fa5ac73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41ea66e65c81b14daca68b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffff528a9d91c1b7b359f400",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6810c1a8880974de5042dda3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-093ff02d7b4c36234c9a8ab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5043469aa1680d523713ee2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f68d6e509e12ec7bbdb15f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdaea196e15016d3124e004a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9577bc8fee6fbbd1487ca55a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a0260a992b8ec440126864a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631bd534d3e15baaeb92ee88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9385cba007452095d9522776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0642fcdaf89b6abda839df3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e07906a3f54ffa68effa23da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73566ae9256c5c4618935a55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-774b07d9e24996c05c6ddb79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930218ccc00746b9a41c570e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038645ef0d7587a8a7c16a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab72ed32d0f32333ec24c9df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cace99cd11983f6afba920a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4855c3f73881fb555dd4389d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e692e8f95ca8cde8928c88f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f00e2a788c2e6ac134a12140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ec7e2272857d66f9ddc5c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54638ea71939790ebb0e894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1ceaf5104b91dd7644a623a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71edb344e542537ab763445b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2dda6a8509d14dfed9e7f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f15c4b9fc86725c1d9fe40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241d78e420519f38a6642a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c31a0b43a5a54e9b870430c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bdd3ceba6c2aa7471c5fa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96fa612104af220317177dd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Outcome of annulment cases G/A 249.568 and G/A 249.573: not archived.",
+        "Report to the government and Council of State advice 79.481/1 on the decree of 10 July 2026: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-17: split into lk-25165a94-d2ef-4f27-bdb1-3edc581a73df (repeal, transitional rule, entry into force), lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (permit-free acts art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3); the architect timeline stays in unassigned ACTIVE lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3. No typed relationships point to the original; lk-21afa945, lk-4018dec9, lk-6df7f579, lk-ed8ae202 and lk-fda7d3ee refer to it in text only.",
+      "successorIds": [
+        "lk-25165a94-d2ef-4f27-bdb1-3edc581a73df",
+        "lk-c17b50d2-b4b1-440b-9288-16437ee1fc81",
+        "lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6",
+        "lk-31630df3-35b1-4391-8b50-b49eca2651cb"
+      ]
+    }
+  ]
+}

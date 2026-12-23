@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-4792c5ea-3a98-491c-81e0-8eb7fffd0986",
   "kind": "obligation",
   "title": "Materials Decree art. 30 §§ 1-2 (version from 11 April 2021): hazardous waste that is disposed of must be registered and identified; during collection, transport and temporary storage it must be properly packaged or stored and labelled under international and European rules, and every transport of hazardous waste is accompanied by an identification form (paper or electronic) with the applicable data of annex I B of Regulation (EC) No 1013/2006",
@@ -72,7 +72,8 @@
   "limitations": [
     "Archived Codex Vlaanderen open-data consolidation of the Materials Decree of 23 December 2011 (SHA-256 5775fd24…); art. 30 §§ 1-2 are shown in their version from 11 April 2021. Each quoted article appears in one version with no end date in the archive; whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Which construction waste is hazardous follows the waste list of art. 35 and the government's implementing rules, which were not read. The VLAREMA identification-form rules are covered by lk-aaf59c65-3da7-4d54-8bef-a58dee5325be and were not re-read here.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-17: split into lk-0599a99c-3242-4017-9e2b-65fce119e045 (§ 1 registration and identification), lk-71cf823e-481f-4013-96e3-039e73d4be4b (§ 2, first sentence, packaging, storage and labelling) and lk-0fb8a869-d529-4dba-bebd-14ad2d9e35d2 (§ 2, second sentence, identification form, with the reading of the Regulation (EC) No 1013/2006 reference under art. 85 of Regulation (EU) 2024/1157). The government's power to set further rules is stated in the successors as a delegation, not a condition. This record is kept unchanged as history."
   ],
   "secondOpinions": [
     {
@@ -88,14 +89,14 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "f7e540c5beb64c76a683451f0ebe6471420222db2c7b8b251eef15cc0d476d6d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 30 was read in full; registration and identification, packaging and labelling and the identification form for every transport of hazardous waste match §§ 1 and 2. It applies to a construction company that stores or carries hazardous site waste."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three separately amendable duties of art. 30 §§ 1-2 with different triggers (registration and identification on disposal; packaging, storage and labelling during collection, transport and temporary storage; an identification form with every transport); two blind Opus initial reviews (run-lr5-opus-w24-1ca0-a and -b, package lp-1ca0a11c5ad12b1e39344055) (ATOMICITY, MAJOR). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-0599a99c-3242-4017-9e2b-65fce119e045",
+      "lk-71cf823e-481f-4013-96e3-039e73d4be4b",
+      "lk-0fb8a869-d529-4dba-bebd-14ad2d9e35d2"
+    ]
   }
 }

@@ -4,7 +4,9 @@
  *   fragment, to an existing heading or explicit anchor;
  * - governance and feature registers: each index row has a well-formed
  *   PREFIX-uuid-v4 ID, IDs are unique, and the details page has exactly one
- *   matching heading per row and no heading without a row.
+ *   matching heading per row and no heading without a row;
+ * - size limits: the tier-one pages as a whole, and each section and line of
+ *   the tier-two pages agents are routed to.
  *
  * Usage: node scripts/check-docs.ts
  */
@@ -46,6 +48,73 @@ function proseLines(markdown: string): string[] {
     }
     return fenced ? '' : line.replace(/`[^`]*`/g, '');
   });
+}
+
+/**
+ * Tier-two pages agents are routed to. A section runs to the next heading of any
+ * level. `sections` names older sections allowed over the limit; `longLines` is
+ * how many older lines may be. Lower an exemption when you shorten the text; do
+ * not add one for new text. Legal evidence and registers are not limited here.
+ */
+const sectionBudget = 8_000;
+const lineBudget = 1_000;
+const tierTwoExemptions: Record<string, { sections: string[]; longLines: number }> = {
+  'STATUS.md': { sections: [], longLines: 28 },
+  'ROADMAP.md': { sections: ['Belgian construction expansion (proposed)'], longLines: 4 },
+  'docs/README.md': { sections: ['Documentation index'], longLines: 0 },
+  'docs/agent-guidance.md': { sections: [], longLines: 1 },
+  'docs/deployment.md': { sections: ['Local development'], longLines: 6 },
+  'docs/implementation-plan.md': { sections: ['Ordered implementation backlog'], longLines: 15 },
+  'docs/merge-queue.md': { sections: ['Acceptance'], longLines: 12 },
+  'docs/legal-knowledge/README.md': { sections: [], longLines: 3 },
+  'docs/legal-knowledge/review/quality-dimensions.md': { sections: [], longLines: 2 },
+  'docs/legal-knowledge/review/remote-execution.md': {
+    sections: ['Operations', 'Bulk review publication', 'Active request workflow refresh'],
+    longLines: 20,
+  },
+  'docs/legal-knowledge/review/remote/agent-instructions.md': {
+    sections: [
+      'Taking part in the legal review factory through GitHub (for ChatGPT and Claude sessions)',
+      'Independent GitHub issue fixes (software maintenance)',
+    ],
+    longLines: 13,
+  },
+  'docs/legal-knowledge/review/review-protocol.md': { sections: [], longLines: 1 },
+};
+
+for (const [file, exempt] of Object.entries(tierTwoExemptions)) {
+  const path = join(repoRoot, file);
+  if (!existsSync(path)) {
+    problems.push(`Missing tier-two page: ${file}`);
+    continue;
+  }
+  const lines = readFileSync(path, 'utf8').split('\n');
+  const prose = proseLines(lines.join('\n'));
+  const long = lines.flatMap((line, index) => (line.length > lineBudget ? [index + 1] : []));
+  if (long.length > exempt.longLines) {
+    problems.push(
+      `${file} has ${long.length} lines over ${lineBudget} code units (${exempt.longLines} exempt), at lines ${long.join(', ')}; split new text into shorter paragraphs or list items`,
+    );
+  }
+  let heading = '(top)';
+  let size = 0;
+  const closeSection = (): void => {
+    if (size > sectionBudget && !exempt.sections.includes(heading)) {
+      problems.push(
+        `${file} section "${heading}" has ${size} code units; the limit is ${sectionBudget}. Add subheadings, or move superseded notes to a history page`,
+      );
+    }
+  };
+  lines.forEach((line, index) => {
+    const match = /^#{1,6}\s+(.+?)\s*$/.exec(prose[index] ?? '');
+    if (match !== null) {
+      closeSection();
+      heading = line.replace(/^#+\s+/, '').trim();
+      size = 0;
+    }
+    size += line.length + 1;
+  });
+  closeSection();
 }
 
 /** GitHub's heading anchor algorithm, including -1, -2 suffixes for duplicates. */

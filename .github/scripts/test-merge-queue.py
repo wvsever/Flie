@@ -383,6 +383,34 @@ class FailureClassification(unittest.TestCase):
         checkout = job(13, "Legal knowledge index", "failure", ["Run actions/checkout@3d3c42e5"])
         self.assertEqual(q.classify_failure([checkout], {})[0], "infrastructure")
 
+    def test_audit_only_failure_requires_every_failure_to_be_the_audit(self):
+        def note(message, level="failure"):
+            return {"title": "", "message": message, "annotation_level": level}
+        audit = note("Audit dependencies failed (exit 1); expand its log group above")
+        leave = note("Process completed with exit code 1.")
+        static = job(7, q.AUDIT_JOB, "failure", [q.AUDIT_STEP])
+        aggregate = job(6, q.CHECK, "failure", ["Require every selected job to succeed"])
+        self.assertTrue(q.audit_only_failure([static, aggregate], {7: [leave, audit]}))
+        self.assertTrue(q.audit_only_failure([static], {7: [audit, leave, note("Node.js 20 is deprecated", "warning")]}))
+        # PR 1201: formatting failed beside the audit, so main's lockfile alone cannot repair it.
+        formatting = note("Format failed (exit 1); expand its log group above")
+        self.assertFalse(q.audit_only_failure([static], {7: [leave, formatting, audit]}))
+        self.assertFalse(q.audit_only_failure([static], {7: [leave]}))
+        self.assertFalse(q.audit_only_failure([static], {}))
+        self.assertFalse(q.audit_only_failure([static], {7: [audit, note("Something else broke")]}))
+        self.assertFalse(q.audit_only_failure([static, job(8, "Angular unit tests", "failure", ["Test"])], {7: [audit]}))
+        self.assertFalse(q.audit_only_failure([job(7, q.AUDIT_JOB, "failure", ["Install"])], {7: [audit]}))
+        self.assertFalse(q.audit_only_failure([dict(static, conclusion="timed_out")], {7: [audit]}))
+
+    def test_audit_names_match_the_workflow(self):
+        # The retry silently stops working if CI renames the job, the step, the check or its annotation.
+        root = pathlib.Path(q.__file__).resolve().parents[1]
+        workflow = (root / "workflows/ci.yml").read_text()
+        self.assertIn(f"name: {q.AUDIT_JOB}\n", workflow)
+        self.assertIn(f"- name: {q.AUDIT_STEP}\n", workflow)
+        self.assertIn(f"'{q.AUDIT_CHECK}::npm audit", workflow)
+        self.assertIn("failed (exit $code); expand its log group above", (root / "scripts/run-parallel.sh").read_text())
+
     def test_run_that_never_started(self):
         self.assertEqual(q.classify_failure([], {})[0], "not-started")
 
@@ -653,6 +681,7 @@ class FakeGitHub:
         self.other_suite_runs = {}
         self.repository_suite_runs = {}
         self.up_to_date, self.closed = set(), []
+        self.merge_bases, self.lockfiles = {}, {}
 
     def add(self, number, author=OWNER, branch=None, labels=(q.READY,), ci="success", behind=0,
             mergeable=True, files=("frontend/x.ts",), fork=False, state="blocked"):
@@ -694,7 +723,10 @@ class FakeGitHub:
                 raise RuntimeError("compare unavailable")
             if self.main == "m0" or head in self.up_to_date:
                 return {"behind_by": 0}
-            return {"behind_by": self.behind.get(head, 0) or 1}
+            answer = {"behind_by": self.behind.get(head, 0) or 1}
+            if head in self.merge_bases:
+                answer["merge_base_commit"] = {"sha": self.merge_bases[head]}
+            return answer
         if path == "/actions/runs" and "check_suite_id=" not in path_query:
             return {"workflow_runs": [r for runs in self.runs.values() for r in runs
                                       if r.get("conclusion") == "action_required"]}
@@ -777,6 +809,9 @@ class FakeGitHub:
             return None
         if parts[0] == "contents":
             name = "/".join(parts[1:])
+            ref = path_query.partition("ref=")[2]
+            if name == q.LOCKFILE and ref in self.lockfiles:
+                return {"sha": self.lockfiles[ref]}
             if method == "PUT":
                 self.contents[name] = body["content"]
                 return {}
@@ -1416,6 +1451,62 @@ class QueueSimulation(unittest.TestCase):
         self.gh.runs["h1"][-1].update(conclusion="success")
         self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "busy")
         self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
+
+    def audit_red(self, pull, *extra):
+        """Block a PR on the dependency audit; main's lockfile was L0 at its merge base m0."""
+        head = pull["head"]["sha"]
+        self.gh.jobs[self.gh.runs[head][-1]["id"]] = [job(7, q.AUDIT_JOB, "failure", [q.AUDIT_STEP])]
+        self.gh.annotations[7] = [{"title": "", "annotation_level": "failure", "message": message} for message in (
+            "Process completed with exit code 1.",
+            *(f"{name} failed (exit 1); expand its log group above" for name in (q.AUDIT_CHECK, *extra)))]
+        self.gh.merge_bases[head] = "m0"
+        self.gh.lockfiles.update(m0="L0")
+
+    def test_audit_only_failure_resyncs_once_main_changes_the_lockfile(self):
+        pull = self.gh.add(1, labels=(q.READY, "queue:blocked"), ci="failure", behind=1)
+        self.audit_red(pull)
+        # Main advanced without touching the lockfile: nothing can have changed for the audit.
+        self.gh.main = "m1"
+        self.gh.lockfiles["m1"] = "L0"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(self.gh.updates(), [])
+        self.gh.main = "m2"
+        self.gh.lockfiles["m2"] = "L1"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "busy")
+        self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
+        self.assertEqual(self.gh.merges(), [])
+        # Still red after that synchronization: main may advance, but only a new lockfile allows another retry.
+        self.gh.merge_bases["h1"] = "m2"
+        self.gh.main = "m3"
+        self.gh.lockfiles["m3"] = "L1"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 1)
+
+    def test_audit_retry_fails_closed(self):
+        pull = self.gh.add(1, labels=(q.READY, "queue:blocked"), ci="failure", behind=1)
+        self.audit_red(pull, "Format")
+        self.gh.main = "m2"
+        self.gh.lockfiles["m2"] = "L1"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        # An unknown merge base or lockfile is not evidence of a repair.
+        self.audit_red(pull)
+        self.gh.lockfiles.pop("m0")
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.gh.lockfiles["m0"] = "L0"
+        self.gh.merge_bases.clear()
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(self.gh.updates(), [])
+
+    def test_audit_retry_of_a_publication_uses_the_factory(self):
+        pull, _ = self.publication(1)
+        pull["labels"].append({"name": "queue:blocked"})
+        self.gh.runs["h1"][-1].update(conclusion="failure")
+        self.audit_red(pull)
+        self.gh.main = "m1"
+        self.gh.lockfiles["m1"] = "L1"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "busy")
+        self.assertEqual(self.gh.updates(), [])
+        self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
 
     def test_pending_batch_sync_does_not_reserve_or_duplicate_ordinary_sync(self):
         pull, publication = self.publication(1)

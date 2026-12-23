@@ -1,0 +1,518 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3c30c6b96a821c9dae9529c5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-3c30-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "67a116223ce9c1db867c080584f29c305a84545b",
+  "startedAt": "2026-12-17T01:27:16Z",
+  "completedAt": "2026-12-17T01:37:46Z",
+  "assigned": [
+    "lk-5dc39719-ed92-4826-8c79-07ef5a2af5be",
+    "lk-627fccb9-9c46-487e-8f09-aaa1f2c4a3ae",
+    "lk-9f68b883-ac5f-45bc-a651-3445bfce228a",
+    "lk-a61e4260-4afb-43fd-b8e6-35510bd54f18",
+    "lk-e88587a9-72c0-482c-874b-44b3f34ced26"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8508 propositions; no warning or error for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 8508 records, 0 errors, 0 dependency cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w24/stage-imp/run-lr5-opus-w24-3c30-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  },
+  "items": [
+    {
+      "propositionId": "lk-5dc39719-ed92-4826-8c79-07ef5a2af5be",
+      "inputSha256": "5f42ff4a7b8abfdd2dd140d8136757a14824ba043ad57fee6faad5595631682d",
+      "outputSha256": "eb2799db941c81590f574f9b5786b563dbc2425a81aeebdf0e87fff41b9450c8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-a f1] True duplicate: ACTIVE record lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad cites the same consolidated fee decree art. 3/1 (passage p-7ba42d4895f00703105b50d7, version 1538510 from 1 February 2026) and states the same rule in full: formula, November 2017 base index, new index of the second month before, annual indexation from 1 February 2026, rounding up to ten cents and no indexed amounts before 1 February 2026; both also list the indexed base amounts (EUR 10, EUR 5, EUR 5 extra). The text of both records is accurate against the archive.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5", "e6", "e11", "e12"],
+          "proposedCorrection": "Keep lk-5dc39719-ed92-4826-8c79-07ef5a2af5be as the single indexation record (it reads both the amending decree of 30 January 2026 and the consolidated art. 3/1 and settles the 1 versus 15 February 2026 entry into force); remove the art. 3/1 indexation content from lk-61c62134 so that it keeps only the base amounts (KLIP decree art. 5 § 1 and fee decree arts. 1-3) with a link to this record, and record the merge edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Duplicate confirmed: lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad states the same art. 3/1 rule from passage p-7ba42d4895f00703105b50d7. Reviewer a's proposal (edit lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad) would change an unassigned record, so per the orchestrator's instruction this record was narrowed instead: kind amendment, claims limited to art. 2 of the decree of 30 January 2026 inserting art. 3/1 and art. 3 setting its entry into force on 1 February 2026 (Justel header 15 February 2026), with a DEPENDS_ON edge to lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad, which does not cite the amending decree. The formula, rounding and base amounts were removed.",
+          "resolutionEvidence": [
+            "p-b81d32dcfc1e1ced4e7cf3f8",
+            "p-b14677bf6c033592689fcdd9",
+            "p-fc37b7b2fbb6a624608a8adb",
+            "p-7ba42d4895f00703105b50d7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-b f1] Duplicate: ACTIVE record lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad already states the same rule from the same art. 3/1 of the KLIP fee decree (passage p-7ba42d4895f00703105b50d7, version 1538510 from 1 February 2026): yearly indexation from 1 February 2026 with base index November 2017, the new index of the second month before the indexed fee takes effect, rounding up to the next ten cents, and no indexed amounts for the period before 1 February 2026. It also gives the same EUR 10, EUR 5 and EUR 5 base amounts. This record adds only the reading of the amending decree of 30 January 2026 (art. 3: art. 2 in force on 1 February 2026, not on the general date of 15 February 2026).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e6", "e7", "e11", "e12"],
+          "proposedCorrection": "Merge into lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad and keep that record. Carry over the amending decree of 30 January 2026 (art. 2 inserting art. 3/1; art. 3 setting its entry into force on 1 February 2026; Justel general entry into force 15 February 2026) as evidence or limitation, then retire this record with a successor edge. If the improvement agent prefers atomic records, split the indexation out of lk-61c62134 into a single record instead, but do not keep two ACTIVE records stating the art. 3/1 rule.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Duplicate confirmed. Rather than retiring the record and losing the amending-act and entry-into-force content that lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad lacks (its limitation says the amending decree was not read), the record was narrowed to that content (kind amendment) with a DEPENDS_ON edge to lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad; no two ACTIVE records now state the art. 3/1 rule.",
+          "resolutionEvidence": [
+            "p-b81d32dcfc1e1ced4e7cf3f8",
+            "p-b14677bf6c033592689fcdd9",
+            "p-fc37b7b2fbb6a624608a8adb",
+            "p-7ba42d4895f00703105b50d7"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-b f2] Fee decree art. 3 (version from 1 January 2018) lets the minister adjust the amounts of arts. 1 and 2 within EUR 5-8 and EUR 5-30. The record presents EUR 5 and EUR 5 as fixed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add that the minister may adjust the art. 1 and art. 2 amounts within those limits; no adjusting ministerial decree is archived.",
+          "resolutionNote": "Fee decree art. 3 confirmed (minister may adjust art. 1 within EUR 5-8 and art. 2 within EUR 5-30). The amounts were removed from this record; lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad already states the ranges, and the limitation points to it.",
+          "resolutionEvidence": ["p-bc299b641db6edae23fe7011"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d5658dbca37d468bb57da7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b81d32dcfc1e1ced4e7cf3f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14677bf6c033592689fcdd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1295051e5331fdf89b09b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-360d849d67e2c853a928d4f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bff9ea39f2525e70793d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b28d94bda027d27dcda66b7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f93ff5e6ddb81cc62229803",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd31c70529b645641435535",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a3105d9fc7ac8b04ed4a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc299b641db6edae23fe7011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdd2f38406cc4d384dc499ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ba42d4895f00703105b50d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971a6d55b1076d174c45ac60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc37b7b2fbb6a624608a8adb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecfe14413a6262a88d89394c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-627fccb9-9c46-487e-8f09-aaa1f2c4a3ae",
+      "inputSha256": "bd6be6d1cf2e4b7b42041e8039a6f8c3204bab974a37cc5f305a5205664bf1d6",
+      "outputSha256": "c975a5c3d2aa7950fed312d9208dca07ec2da0ae8c3fa1622b42be53fe08fcc0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-a f1] Art. 5.59 sets qualification requirements 'om in aanmerking te komen' within the housing-infrastructure subsidy; it is an eligibility condition of that subsidy, not a free-standing obligation. Since 10 October 2026 art. 5.57 limits subsidy initiators to woonmaatschappijen (and municipalities or intermunicipal bodies acting as contracting authority under art. 5.58).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Consider kind 'condition' or state in the action that it is an eligibility condition of the art. 5.57 subsidy; add the art. 5.57 (version 10 October 2026) initiator scope to the limitations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Kind changed to financial; title and action state art. 5.59 as a condition of the art. 5.57 subsidy; the art. 5.57 initiators (version from 10 October 2026) are in the actor, title and evidence.",
+          "resolutionEvidence": [
+            "p-33037eb7e98dd3e659a510e5",
+            "p-ed7347ae72dc041804c1e6bd",
+            "p-7446c4be6e7b7ad5b0bc890d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-b f1] Art. 5.59 sets the qualifications that designers of an urban study must have \"om in aanmerking te komen\", within the subsidy for laying or adapting housing infrastructure (book 5, part 2, title 3, chapter 2, arts. 5.56-5.63). It imposes no duty on designers. It is an eligibility condition of a subsidy that the VMSW grants to the initiator. From the art. 5.57 version of 10 October 2026, the initiator is a woonmaatschappij, or a municipality or intermunicipal association acting as contracting authority under art. 5.58, or the VMSW itself. Art. 5.56/1 applies chapter 2 by analogy to basiskoten. Kind \"obligation\" with designers as actor makes the article look like a qualification duty for any designer, for example the design office of a design-and-build contractor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Change the actor to the subsidy initiator (woonmaatschappij; municipality or intermunicipal association acting as contracting authority under arts. 5.57 and 5.58, version from 10 October 2026; VMSW) and the action to: the study costs are eligible only if the designers hold the listed qualifications. Use a non-obligation kind, such as a condition of a subsidy or a financial record. State that designers have no duty under this article and that \"gelijkwaardig\" is undefined.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.59 tests designers' qualifications 'om in aanmerking te komen' within the chapter 2 subsidy. Actor changed to the initiator (woonmaatschappij; municipality or intermunicipal association acting as contracting authority under arts. 5.57 fourth paragraph and 5.58; VMSW using the financing itself), kind to financial, and the record states that designers have no duty under the article and that 'gelijkwaardig' is undefined. Added: art. 5.61 § 3, 1° (study as general cost) and the analogous application under arts. 5.56/1, 5.47/7 and 7.25.",
+          "resolutionEvidence": [
+            "p-33037eb7e98dd3e659a510e5",
+            "p-ed7347ae72dc041804c1e6bd",
+            "p-7446c4be6e7b7ad5b0bc890d",
+            "p-abee8125025c637fefcc0b75",
+            "p-d9f7807b9cda2d408b1d275a",
+            "p-fc849216374cf855264b7340",
+            "p-bf79c7cf8272e74c435370ee"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-b f2] Art. 5.59 is still version 1412627 from 1 January 2021 with no end date in the archive, which is consolidated to at least 10 October 2026. The surrounding arts. 5.56, 5.57 and 5.58 changed on 1 July and 10 October 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record the current versions of arts. 5.56 to 5.58 that frame the subsidy and drop the open \"not verified\" statement for art. 5.59.",
+          "resolutionNote": "Version statement replaced: art. 5.59 version 1412627 from 1 January 2021, no end date, no later version; arts. 5.56, 5.56/1, 5.58 from 1 July 2026 and 5.57 from 10 October 2026 recorded; transitional position for files started before 10 October 2026 stated as unknown.",
+          "resolutionEvidence": [
+            "p-33037eb7e98dd3e659a510e5",
+            "p-f6994f8c5453bd8f534208ca",
+            "p-ed7347ae72dc041804c1e6bd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2617c3ab23deb2193cef8a81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33037eb7e98dd3e659a510e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86de26c9d84e7a1723760711",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-9f68b883-ac5f-45bc-a651-3445bfce228a",
+      "inputSha256": "29f1dba3cdfa7b30a2c40f8422b04b969908ea8ceefd1e1e6fa9f092035e5e3f",
+      "outputSha256": "3fa990fd195fecf6f598fcbe828c9fba5552051aaf2ae7d785efa2d5ce0592cf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-a f1] The record combines two independently amendable duties of art. 2.33/12: § 1 (inform the local population and send remarks or the meeting report to the agency, with its own cumulative exemption: no urban study or works AND cost at most EUR 1,000,000 excl. VAT or at most eight dwellings or lots) and § 2 (hold a plenary meeting after the preliminary design has been sent and the operation qualifies or a design was filed, with a separate agency exemption on the initiator's request). Different triggers, consequences and exemptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 2.33/12 § 1 information duty with its exemption and (b) art. 2.33/12 § 2 plenary meeting with both preconditions and the agency's options (exemption, and allowing the meeting after only condition 1°), each quoting the full paragraph; keep successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed in art. 2.33/12 (version 1458209): § 1 and § 2 have separate triggers, exemptions and counterparts. Split into lk-af22a372-b594-4dc9-a3f0-3beafd618546 (§ 1 information duty with the cumulative exemption, alternative cost or dwelling test) and lk-28f4f7a0-634e-451a-b3ad-eadd7604ad72 (§ 2 plenary meeting with both preconditions quoted in full, the agency exemption a/b and the agency permission of the second paragraph, 2°).",
+          "resolutionEvidence": ["p-ba135d4dbbe8bc90ace3274b", "p-e2eee69a1c90161c4f7d106f"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-a f2] Art. 2.33/1, 4° (version 1 July 2026) lists the initiators (VMSW, woonmaatschappijen, recognised initiators, the Vlaams-Brabant agency, private actors for CBO calls); art. 5.47/7 also binds a private initiator to art. 2.33/12, and art. 2.33/11 § 3 starts the agency's advice period only once art. 2.33/12 is met. Operations financed only from own means or other bank loans go through no planning phase (art. 2.33/9, last paragraph).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the split records, name the initiators by reference to art. 2.33/1, 4°, and note art. 2.33/9 last paragraph and art. 2.33/11 § 3 as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors name the initiators by art. 2.33/1, 4° (version from 1 July 2026, items a-e), add the private initiator bound by art. 5.47/7, and state art. 2.33/9 last paragraph (no planning phase for own-means or other-bank financing; whether art. 2.33/12 then applies is unknown) and art. 2.33/11 § 3 second paragraph as context.",
+          "resolutionEvidence": [
+            "p-849ec6b9d8d82f04635e8fff",
+            "p-efb1e4a64fc48c1938a5a2a7",
+            "p-fc849216374cf855264b7340",
+            "p-da6185a5ae1022c61c9735cf",
+            "p-c2d15151205b53e7faca3bb2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-b f1] The record combines two duties of art. 2.33/12 that can be amended separately. § 1 requires informing the local population and sending remarks or the meeting report to the agency, with an exemption when no study or works are needed and cost is at most EUR 1,000,000 or at most eight dwellings or lots. § 2 requires holding a plenary meeting on the studies and preliminary designs, with two cumulative preconditions and an exemption the agency grants on request. Each has its own trigger, its own exceptions and a different counterpart.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 2.33/12 § 1 information duty with its exemption, and (b) art. 2.33/12 § 2 plenary meeting duty with both preconditions (preliminary design sent; operation in principle eligible for multi-year planning or preliminary design filed), the agency exemption (2°a/b) and the agency permission in the second paragraph, 2°. Keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed in art. 2.33/12 (version 1458209): § 1 and § 2 have separate triggers, exemptions and counterparts. Split into lk-af22a372-b594-4dc9-a3f0-3beafd618546 (§ 1 information duty with the cumulative exemption, alternative cost or dwelling test) and lk-28f4f7a0-634e-451a-b3ad-eadd7604ad72 (§ 2 plenary meeting with both preconditions quoted in full, the agency exemption a/b and the agency permission of the second paragraph, 2°).",
+          "resolutionEvidence": ["p-ba135d4dbbe8bc90ace3274b", "p-e2eee69a1c90161c4f7d106f"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-b f2] Art. 2.33/12 is still version 1458209 from 1 January 2023 with no end date. The archive is consolidated to at least 10 October 2026, and neighbouring arts. 2.33/9, 2.33/11 and 2.33/14 changed on 1 July 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the version facts in place of \"not verified\".",
+          "resolutionNote": "Successors state art. 2.33/12 version 1458209 from 1 January 2023 with no end date and no later version, and the 1 July 2026 versions of the neighbouring articles read.",
+          "resolutionEvidence": [
+            "p-ba135d4dbbe8bc90ace3274b",
+            "p-baba3e7a688c85f3800973f9",
+            "p-d7f9e343034c0b1156635627"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20faba7c784d9e868763f7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba135d4dbbe8bc90ace3274b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2eee69a1c90161c4f7d106f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c572a35b3accb95168da9ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-af22a372-b594-4dc9-a3f0-3beafd618546",
+        "lk-28f4f7a0-634e-451a-b3ad-eadd7604ad72"
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-a61e4260-4afb-43fd-b8e6-35510bd54f18",
+      "inputSha256": "39022003f8e8a4cc312faa383dda766d3015aaed3ab6a0cc4810fe958ba31e50",
+      "outputSha256": "9a736951dc6d0fd639f854706d42bf92326334659728f29abde09ce9ba2ce7e4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-a f1] Two independently amendable rules from two articles in one record: art. 5.84 (grant conditional on compliance with ministerial norms; also a repayment ground under art. 5.83 § 3, 6° and checked under art. 5.89) and art. 5.87 (maximum EUR 55,000 per pitch, ABEX-indexed, applied through art. 5.86 § 2).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into an art. 5.84 eligibility-condition record and an art. 5.87 maximum-amount record, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Reviewer b judged a non-split acceptable; the text supports reviewer a: art. 5.84 (grant condition, title 2, with its own repayment consequence in art. 5.83 § 3, 6° and check in art. 5.89) and art. 5.87 (amount cap, title 3, applied through art. 5.86 § 2) are separate articles that can be amended independently. Split into lk-b8372c45-d2b6-41d1-b2fd-fca9b1e34dd9 (art. 5.84) and lk-66458dde-64af-424d-8b22-716d008454a0 (art. 5.87).",
+          "resolutionEvidence": [
+            "p-ec0cc7802fffc98fb83c272f",
+            "p-94b484428ac50f0feb0b0c50",
+            "p-20419f3cfb8ca0d029fbb74a",
+            "p-40e2d846ee610f518096dd92",
+            "p-ddb3931896ee7695dd1f8789"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-a f2] Self-contained probe: the title and action present a general 'subsidy for caravan sites', but in the versions from 10 October 2026 art. 5.82 grants it only to initiators that renovate caravan sites, art. 5.86 § 1 is emptied and § 2 lists renovation costs, and art. 5.85 caps it at 90% of the renovation cost. That scope sits only in a limitation, so title and conditions suggest broader scope (for example new caravan sites) than the current text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "In both split records, state in title and conditions that since 10 October 2026 the subsidy is for renovating caravan sites (art. 5.82, 5.85, 5.86 § 2, versions from 10 October 2026) and cite those passages; say that the earlier versions of those articles are not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors state in title and conditions that since 10 October 2026 the subsidy goes to initiators that renovate caravan sites (art. 5.82, definition of renovation in art. 5.81, 2°), cite those passages, and B adds the 90% cap of art. 5.85 and the art. 5.86 § 2 application; the earlier versions of arts. 5.82, 5.85 and 5.86 are stated as not archived and the transitional position as unknown.",
+          "resolutionEvidence": [
+            "p-a86ff808fcdc6ff0922b8b35",
+            "p-e52c68a7b91f97f64d01565f",
+            "p-ed75fb0227ef14cdf43aa49c",
+            "p-ddb3931896ee7695dd1f8789"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-b f1] The title presents a general caravan-site subsidy. From 10 October 2026, art. 5.82 grants it only to initiators that renovate caravan sites, art. 5.85 caps it at 90% of the renovation cost, and art. 5.86 § 2 applies the art. 5.87 maximum. The limitation says so, but the title and action do not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the title: from 10 October 2026 the subsidy applies to the renovation of caravan sites (art. 5.82), and the per-pitch cap of art. 5.87 limits it (art. 5.86 § 2, last paragraph).",
+          "resolutionNote": "Renovation scope from 10 October 2026 (art. 5.82) and the art. 5.86 § 2 application of the art. 5.87 cap are now in the titles and conditions of both successors.",
+          "resolutionEvidence": ["p-a86ff808fcdc6ff0922b8b35", "p-ddb3931896ee7695dd1f8789"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-b f2] The record combines the grant condition (art. 5.84 norms) with the amount cap (art. 5.87). Read together they form one financial rule of the subsidy, so no split is required, but the record should say why it does not split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a short note that arts. 5.84 and 5.87 are kept together as the condition and the cap of one subsidy.",
+          "resolutionNote": "Not kept together: the record was split following reviewer a's MAJOR finding (separate articles, separate consequences), so no non-split note is needed.",
+          "resolutionEvidence": ["p-ec0cc7802fffc98fb83c272f", "p-94b484428ac50f0feb0b0c50"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e52c68a7b91f97f64d01565f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec0cc7802fffc98fb83c272f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b484428ac50f0feb0b0c50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6fadf0725efdad1b7aecd89",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-b8372c45-d2b6-41d1-b2fd-fca9b1e34dd9",
+        "lk-66458dde-64af-424d-8b22-716d008454a0"
+      ],
+      "unreadSources": ["Ministerial norms for caravan sites under art. 5.84 (not archived)"]
+    },
+    {
+      "propositionId": "lk-e88587a9-72c0-482c-874b-44b3f34ced26",
+      "inputSha256": "84336cd555cc67761139a6a680592000f09636d74b1a4238a9a6680b589e6b69",
+      "outputSha256": "f187e3af05dbf0f2b1888dfa298809eb04843f4cca625531aba7ebf736f4da23",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-a f1] The record joins two independently amendable eligibility conditions of art. 5.49, fourth paragraph: 1° (demolition follow-up plan for a rebuilding or a renovation of more than 25% of the outer shell above 2,000 m², with the fifth-paragraph template derogation for single-family dwellings, declared under art. 5.54, 5°) and 3° (proof after completion of at least 70% by weight reuse or recycling for a rebuilding or a renovation above 2,000 m², with the EWC 17 05 04 and backfilling exclusions and proof by sloopattest or weighbridge tickets). They differ in trigger (outer-shell condition only in 1°), timing (before versus after completion), proof and exceptions. Condition 2° already has its own record (lk-6a42d6e9), so splitting 1° and 3° follows the same granularity.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) art. 5.49, fourth paragraph 1° with the fifth paragraph and art. 5.54, 5°, and (b) art. 5.49, fourth paragraph 3°; keep the open question about whether the 2,000 m² limit applies to a rebuilding in both, and successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Reviewer b found a non-split acceptable; the text supports reviewer a: conditions 1° and 3° of art. 5.49, fourth paragraph, differ in trigger (outer-shell limb only in 1°), timing, proof and exceptions (fifth-paragraph template only for 1°; EWC 17 05 04 and backfilling only for 3°), and 2° already has its own record. Split into lk-3ec3fcd7-e74e-488d-90dd-382ad30c7b79 (1°, fifth paragraph, art. 5.54, 5°) and lk-79006e0b-a530-4655-89db-580291d939a6 (3°), both keeping the open question on the 2,000 m² limit for a rebuilding.",
+          "resolutionEvidence": ["p-429e2602aec6ba7f0bd51c67", "p-9d2ae7fe732847dfac63479e"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-b f1] The record combines two eligibility conditions of art. 5.49, fourth paragraph: 1° the demolition follow-up plan and 3° the 70% reuse or recycling proof. Their scopes differ (only 1° has the 25% outer-shell limb). They are kept together as the construction and demolition waste conditions of one premium, which is acceptable, but the record does not explain this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a note explaining why 1° and 3° are not split, or split them if the improvement agent prefers one condition per record.",
+          "resolutionNote": "Split rather than a non-split note, following reviewer a's MAJOR finding.",
+          "resolutionEvidence": ["p-429e2602aec6ba7f0bd51c67"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-lr5-opus-w24-3c30-b f2] Art. 5.49 is version 1550864 from 10 October 2026 with no end date. The archive holds no transitional rule for applications filed before 10 October 2026, and art. 5.53 § 1 requires the application before the works are ordered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that no transitional provision for pending applications was found in the archive and that this remains unknown.",
+          "resolutionNote": "Both successors state that no transitional provision for applications filed before 10 October 2026 was found in the archive (art. 7.32 concerns 2016-2020 works under an earlier numbering) and that, given art. 5.53 § 1, the applicable version for such applications is unknown.",
+          "resolutionEvidence": ["p-50586b24aecd4a95a3122414", "p-429e2602aec6ba7f0bd51c67"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f10d5be94d5da96c7657f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ccfdc752996e6e4dccc946",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c8d2cb15caeacab7a30df5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d2ae7fe732847dfac63479e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed7347ae72dc041804c1e6bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-3ec3fcd7-e74e-488d-90dd-382ad30c7b79",
+        "lk-79006e0b-a530-4655-89db-580291d939a6"
+      ],
+      "unreadSources": []
+    }
+  ]
+}

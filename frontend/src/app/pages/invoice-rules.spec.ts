@@ -5,6 +5,7 @@ import {
   invoiceAdvice,
   invoiceCsv,
   lineNet,
+  overQuoted,
   parseBasisPoints,
   parseCents,
   parseDecimal,
@@ -12,11 +13,14 @@ import {
   parseThousandths,
   plainAmount,
   plainQuantity,
+  type QuotedLine,
   shareOf,
   taxOn,
   totalsOf,
   unbilledMinutes,
+  unbilledThousandths,
   unclaimedCents,
+  unitKey,
 } from './invoice-rules';
 
 // B3, ADR 0068: the browser works out the same figures as the server, with the same rule.
@@ -262,6 +266,7 @@ describe('invoice rules', () => {
       ],
       materials: [],
       workOrders: [],
+      quotationLines: [],
       progressClaimedCents: 3_600_000,
     };
     expect(sources.weeks.map(unbilledMinutes)).toEqual([1680]);
@@ -269,5 +274,35 @@ describe('invoice rules', () => {
     expect(
       unclaimedCents({ ...sources, project: { ...sources.project, contractValueCents: null } }),
     ).toBeNull();
+  });
+
+  it('sets a quotation line billed quantity beside the quoted one', () => {
+    const line: QuotedLine = {
+      id: 'q1',
+      quotationId: 'q',
+      quotationTitle: 'Terrace',
+      quotationRevision: 1,
+      key: 'q1',
+      description: 'Lay slabs',
+      quantityThousandths: 40_000,
+      unit: 'square-metre',
+      unitPriceCents: 6500,
+      taxCodeId: 't1',
+      billedThousandths: 25_500,
+      billedInOtherUnit: false,
+    };
+    expect(unbilledThousandths(line)).toBe(14_500);
+    expect(overQuoted(line)).toBe(0);
+    expect(overQuoted(line, 14_500)).toBe(0);
+    expect(overQuoted(line, 15_000)).toBe(500);
+    const passed = { ...line, billedThousandths: 41_000 };
+    expect(unbilledThousandths(passed)).toBe(0);
+    expect(overQuoted(passed)).toBe(1000);
+  });
+
+  it('names the units Flie knows and leaves a typed one alone', () => {
+    expect(unitKey('square-metre')).toBe('materials.unit.square-metre');
+    expect(unitKey('day')).toBe('invoices.unit.day');
+    expect(unitKey('pallet of 40')).toBeNull();
   });
 });

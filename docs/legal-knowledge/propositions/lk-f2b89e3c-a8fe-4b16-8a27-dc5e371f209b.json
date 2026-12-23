@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
   "kind": "obligation",
-  "title": "E-level calculation scope for building extensions",
+  "title": "Energiebesluit art. 9.1.11, § 6: E-level calculation scope for building extensions (added part only; whole dwelling in the single-dwelling major-renovation case)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -35,17 +35,61 @@
       "versionStart": "2026-07-20",
       "versionEnd": "",
       "quote": "In dat geval dient het gezamenlijk E-peil te voldoen aan de eis die in § 1 wordt opgelegd."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-55c8933a5bc2911c750ed602",
+      "versionId": "1545995",
+      "versionStart": "2026-07-20",
+      "versionEnd": "",
+      "quote": "§3. In afwijking van § 1 wordt bij de ingrijpende energetische renovatie van een gebouw dat eveneens uitgebreid wordt, al dan niet voorafgegaan door sloopwerken, met een bijkomend beschermd volume dat groter is dan 800 m3, en dat in totaal slechts 1 wooneenheid bevat, het E-peil berekend voor de volledige wooneenheid."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ee9fc4812325e08dc7241f7a",
+      "versionId": "1462758",
+      "versionStart": "2023-04-01",
+      "versionEnd": "",
+      "quote": "§ 1. Als er voor een gebouw EPB-eisen gelden volgens artikel 11.1.1, § 1, is de houder van de omgevingsvergunning voor stedenbouwkundige handelingen of de meldingsplichtige de aangifteplichtige."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-16488804c1df152158ee3dab",
+      "versionId": "1285873",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Dit hoofdstuk van toepassing op gebouwen waarvoor energie verbruikt wordt om een specifieke binnentemperatuur te bereiken, en waarvoor een aanvraag tot het verkrijgen van een omgevingsvergunning voor stedenbouwkundige handelingen wordt ingediend."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-16488804c1df152158ee3dab",
+      "versionId": "1285873",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Dit hoofdstuk is ook van toepassing op de gebouwen waarvoor de verplichting tot het verkrijgen van een omgevingsvergunning voor stedenbouwkundige handelingen vervangen werd door de melding."
     }
   ],
   "actor": {
-    "text": "Party responsible for EPB calculation",
-    "evidenceIds": ["e1", "e2"]
+    "text": "The article is impersonal: it sets how the E-level is calculated. Under Energy Decree art. 11.1.9, § 1 the EPB declarant (aangifteplichtige) for a building subject to EPB requirements is the holder of the environmental permit for urban planning acts or the person who made the notification; neither article names the contractor as addressee.",
+    "evidenceIds": ["e1", "e5"]
   },
   "action": {
-    "text": "Calculate E-level for the extension alone when qualifying enlargement occurs",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Calculate the E-level only for the part of the building added by the extension when a qualifying extension occurs.",
+    "evidenceIds": ["e1"]
   },
   "conditions": [
+    {
+      "text": "Chapter scope (art. 9.1.1, first paragraph, version from 23 February 2017): the EPB chapter applies to buildings in which energy is used to reach a specific indoor temperature and for which an environmental permit for urban planning acts is applied for, or for which that permit obligation was replaced by a notification.",
+      "evidenceIds": ["e6", "e7"]
+    },
     {
       "text": "Extension, with or without prior demolition, adds one or more dwellings OR additional protected volume strictly above 800 m³.",
       "evidenceIds": ["e1"]
@@ -53,12 +97,8 @@
   ],
   "exceptions": [
     {
-      "text": "Major energy renovation with extension above 800 m³ and exactly one dwelling in total: calculate E-level for the entire dwelling, with or without prior demolition.",
-      "evidenceIds": ["e2"]
-    },
-    {
-      "text": "Under the art. 9.1.17 §3 version from 20 July 2026, the joint E-level must comply with §1 of that article.",
-      "evidenceIds": ["e3"]
+      "text": "Major energy renovation of a building that is also extended, with or without prior demolition, by additional protected volume above 800 m³ and that contains only one dwelling in total: the E-level is calculated only for the entire dwelling (art. 9.1.11, § 6, second paragraph; repeated in art. 9.1.17, § 3, first sentence, version from 20 July 2026). In that case, and only in that case, the joint E-level must meet the major-renovation requirement of art. 9.1.17, § 1 for the applicable notification or permit-application date.",
+      "evidenceIds": ["e2", "e3", "e4"]
     }
   ],
   "timing": [],
@@ -66,7 +106,8 @@
   "limitations": [
     "Archived article 9.1.11., publisher version 1465049; start metadata 2023-02-06T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
     "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
-    "The 800 m³ boundary is strict; an extension of exactly 800 m³ without an additional dwelling does not meet the volume trigger. The art. 9.1.17 evidence is the version from 20 July 2026; verify earlier permit cohorts separately. General EPB scope and calculation annexes still require project-specific verification."
+    "The 800 m³ boundary is strict; an extension of exactly 800 m³ without an additional dwelling does not meet the volume trigger. The art. 9.1.17 evidence is the version from 20 July 2026 (the decree of 29 May 2026 changes only art. 9.1.17, § 6, by its art. 35); verify earlier permit cohorts separately. Other EPB scope exclusions (arts. 9.1.20 to 9.1.22) and the calculation annexes still require project-specific verification.",
+    "LR5 improvement 2026-12-17: after two blind reviews (package lp-18f1139a80cea46c120a1e91) and a GPT-6.2 review (package lp-112cd7a383f13c4a67ea71a3), the separate art. 9.1.17, § 3 'exception' was merged into the single-dwelling major-renovation exception so that the joint E-level target is tied to that case only, the actor was recast as an impersonal calculation rule with the EPB declarant identified under Energy Decree art. 11.1.9, § 1, and the art. 9.1.1 chapter scope was added."
   ],
   "review": null,
   "unresolvedReferences": [
@@ -76,6 +117,14 @@
       "sourceId": "flemish-energy-decree-2010",
       "evidenceIds": ["e3"],
       "note": "Select the applicable dated IER E-level target; no numerical target asserted."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-f4973d45-4205-449f-89b7-24f68ba81717",
+      "evidenceIds": ["e5"],
+      "note": "The EPB declarant who answers for EPB compliance of the building is identified by Energy Decree art. 11.1.9, § 1, stated in the target."
     }
   ]
 }

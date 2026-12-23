@@ -1,6 +1,6 @@
 # ADR 0067 — Itemised quotations, versions and the project budget
 
-Status: accepted by the agent on 7 December 2026 for the first slice of ticket [B1](../commercial-and-hosting-options.md#ticket-b1) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed. Register entry: [D-95bf27ec-6d38-47f7-8251-9e29a63142f1](../decisions-details.md#d-95bf27ec-6d38-47f7-8251-9e29a63142f1). [Amended by the agent on 15 December 2026](#amendment-tax-per-rate-15-december-2026): tax is grouped per rate.
+Status: accepted by the agent on 7 December 2026 for the first slice of ticket [B1](../commercial-and-hosting-options.md#ticket-b1) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed. Register entry: [D-95bf27ec-6d38-47f7-8251-9e29a63142f1](../decisions-details.md#d-95bf27ec-6d38-47f7-8251-9e29a63142f1). [Amended by the agent on 15 December 2026](#amendment-tax-per-rate-15-december-2026): tax is grouped per rate. [Amended by the agent on 23 December 2026](#amendment-one-tax-code-list-23-december-2026): quotations and invoices share one list of tax codes, and an invoice can bill an accepted line.
 
 None of the owner's exceptions applies: nothing is deployed, paid, filed or sent; sign-in, sessions and personal-data handling are unchanged (a quotation holds member ids and company figures only, no customer contact data); no legal rule becomes a block; and no owner decision is reversed.
 
@@ -66,3 +66,9 @@ Accepted by the agent on 15 December 2026, with [ADR 0068's amendment of the sam
 - **Tests.** Two codes at 21% with 2 cents each: per code 0 + 0, per rate 1 cent, in both implementations.
 - **Unknown.** As for invoices: EN 16931's rules are not saved (owner item 162). Quotation amounts are never negative, so the direction of halves does not arise here.
 
+## Amendment: one tax-code list (23 December 2026)
+
+Accepted by the agent on 23 December 2026 with [ADR 0068's amendment of the same day](0068-invoices.md#amendment-billing-an-accepted-quotation-line-23-december-2026), under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data.
+
+- **One list.** A tax code recorded on Quotations can be chosen on an invoice line and the other way round. It has a label, a rate, an optional statement printed on invoices, and `active` in place of `archived`. The label and rate still never change. The list, its table and migration 0101 are described in ADR 0068's amendment.
+- **Billing.** An invoice line can bill a line of the newest accepted version. `sourceLineId` is followed back to the first version, so what was billed carries over an amendment. The shape of `QuotationLine` is unchanged, and nothing is written to a quotation when it is billed.
