@@ -1,0 +1,828 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-671721e5-6dbe-408f-849b-55b2589243cc",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 878,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-5bfde4cae4baa1a4d9535071",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "startedAt": "2026-12-23T13:17:57Z",
+      "completedAt": "2026-12-23T13:24:27Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+          "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+        }
+      ],
+      "assigned": [
+        "lk-40b5938b-1243-48cf-b897-09b963cab401",
+        "lk-42f2777e-5ba6-4cf9-9f10-04007ccf4769",
+        "lk-4d4b032b-5974-42d5-acf8-3308a46ce843",
+        "lk-67c68819-9177-47c4-a7f1-f42e255d3157",
+        "lk-727cf6b8-b0e5-4268-8fee-77964b08b099",
+        "lk-79e5a18b-750e-40be-92ff-4198872fe339",
+        "lk-827f6d2e-8ad9-45f7-b71c-033530861c5d",
+        "lk-ad6fc243-c570-4930-b2a9-a1bbc78b7784",
+        "lk-af24bb53-dc42-4d59-bed9-dac3b857de36",
+        "lk-b3170017-b064-48d7-94f1-e17330faafda"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-40b5938b-1243-48cf-b897-09b963cab401",
+          "inputSha256": "60b7304d8223e66f8d443622638fb787c6b74d832458e6e50d270e88eecd9841",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-50078d8aa3150b14ad0ac494",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c00a75c77bfe7fca58bfa324",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9bb62197a1b895e2d3ed92c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "VLAREM II art. 6.2.2.1.2 \u00a7 4 (overflow rules referred to) was not re-read for this item; the record only refers to it.",
+            "Provincial and municipal planning regulations (art. 19) are not archived and were not read."
+          ],
+          "attestation": {
+            "propositionSha256": "60b7304d8223e66f8d443622638fb787c6b74d832458e6e50d270e88eecd9841",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "A Belgian construction company designing or building drainage, rainwater tanks, infiltration or buffer facilities and paving in Flanders carries out the acts of art. 4 of the Rainwater Regulation 2023."
+          },
+          "notes": "Checked against art. 9 (all three paragraphs) in the archived Codex consolidation, read with arts. 2, 3\u00b0 (buffervoorziening), 4, 8 \u00a7 2, 11 (collective buffer for road projects, also sized under art. 9) and 12 (reasoned exceptions). Title, condition (technical impossibility and >= 1000 m2), 43 l/m2, 5 l/s/ha, measuring rule and overflow reference are exact. No later version archived; no other ACTIVE record states art. 9."
+        },
+        {
+          "propositionId": "lk-42f2777e-5ba6-4cf9-9f10-04007ccf4769",
+          "inputSha256": "a5452bcdd82a4955ae38eae6b497b1ab97bfa7f174053f08863137c5525b0c41",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "Art. 2, third paragraph, of the archived Justel text says the electricity distribution system operators or their operating company also take part in handling and processing the requests (\"staan mee in voor de behandeling en de verwerking\"); the record presents handling as done by Wonen in Vlaanderen and VEKA only, with the operators only paying and recovering.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Add that the distribution system operators also take part in handling and processing the requests (art. 2, third paragraph).",
+              "rootCause": "MISREAD_TEXT"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The allocation of tasks among the agencies and operators (arts. 1-2) is institutional context rather than a condition on the applicant duty of art. 3; it does not change the applicant rule but would read better as context or a limitation.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Move the agency/operator task allocation from conditions to a limitation or context note.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The only archived consolidation is Justel with text updates to 20 June 2025 (art. 3 date from BVR 2025-05-23/10, in force 1 July 2025). Whether arts. 1-3 changed after that date is not shown by an archived later version; the limitation should say so explicitly for these articles, not only for the Energy Decision.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State that arts. 1-3 are read in the Justel text updated to 20 June 2025 and that no later consolidation of this decree was checked.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-964338148644d1b38ef50ff6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6f4848c2cc4d55170fd4bb4f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-37b28655a808fcbd443e7d0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ac52bfad5e28fefa8e518381",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9d167620e95f83a986da6e62",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "No consolidation of the decree of 4 February 2022 later than the Justel update of 20 June 2025 is archived; later amendments unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "a5452bcdd82a4955ae38eae6b497b1ab97bfa7f174053f08863137c5525b0c41",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "A construction contractor issues the invoices and the contractor certificate (art. 3, 4\u00b0) that clients file with the single desk for Flemish renovation and energy premiums."
+          },
+          "notes": "Checked against arts. 1, 2 and 3 of the archived Justel consolidation (updated to 20 June 2025): single desk, Wonen in Vlaanderen and VEKA tasks, operator payment and recovery, electronic form, contents of the request incl. contractor certificate (3, 4\u00b0), plans and permit on request. No other ACTIVE record states arts. 1-3; arts. 4, 23 and 36 are in separate records."
+        },
+        {
+          "propositionId": "lk-4d4b032b-5974-42d5-acf8-3308a46ce843",
+          "inputSha256": "29f1a48f5ae0f1e5a80443943b1358d8b7de7c3bcffa67458bea8e0080636b14",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins at least seven independently amendable rules from four instruments with different actors and dates: (a) the decree-level duty of the Vennootschap to conclude a sanitation contract and its scope (IWB decree art. 2.6.2.1 \u00a7\u00a7 1-3, actor nv Aquafin); (b) standard contracts and fee calculation (2014 decree arts. 6 and 9); (c) the timetable, indicative dates and 48-hour reporting duty of the operator (art. 10, first two paragraphs); (d) nullity without a valid timetable (art. 10, third paragraph); (e) the application contents for dewatering (art. 22, fourth paragraph); (f) the 28-day signing deadline on pain of nullity (art. 25); (g) the VLAREM II art. 5.53.6.1.3 \u00a7 5 consent rule for > 10 m3/h and (h) the rubric 53.2 classification thresholds and exception d of annex 1. Each of these was checked and is quoted correctly, but (g) is already stated in the ACTIVE records lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd and lk-5875fe4f-d972-44ae-8b6a-f33198eb3a8d, and (h) is a separate classification rule with its own versions (3 November 2026 to 25 September 2027).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e6",
+                "e8",
+                "e9",
+                "e10",
+                "e18",
+                "e19"
+              ],
+              "proposedCorrection": "Split into atomic records: (1) IWB art. 2.6.2.1 \u00a7\u00a7 1-2 scope of a dewatering sanitation contract (with the unresolved art. 5.53.6.1.1 \u00a7 2 cross-reference as a limitation); (2) 2014 decree art. 22, fourth paragraph, application contents; (3) art. 10 timetable and 48-hour report of actual start and end; (4) art. 10, third paragraph, nullity; (5) art. 25, 28-day signature on pain of nullity (read with art. 23, second paragraph); keep arts. 6 and 9 and IWB \u00a7 3 as context. Drop the VLAREM consent sentence (kept in lk-a1f28b26) and the rubric 53.2 thresholds (a classification record) from this record, referencing them instead.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The decree-level rule (art. 2.6.2.1 \u00a7 1) is addressed to the Vennootschap, while the 2014 decree duties (arts. 10, 22, 25) bind the operator; one actor field cannot carry both. Who is the operator of site dewatering is unresolved, as the record itself says.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Give each successor its own actor: Aquafin for the decree-level contract duty, the operator (exploitant) for the application, timetable, 48-hour report and signature.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-29361e8d12a648e6f96c6f0a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c19928d3461a2b074766f8d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e9b2d9d0210027c2d8f09d24",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f156aafd38e30bb521f919cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-022a43be5b3b959dfcef0457",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8c09f0add4ebabaaf3d0438d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-30714ca56bbea108fc0ca32f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-372b3947e7a60414a5d54bf8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c194e50f0fa976b713d6fec6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-53f2b9264b03920873ed8ea5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-eafafcd57f1d64287f5463ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd6e5be734238273df198db7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e37d94f053dd73f3715687cc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8fcc48ad5361f301107abd27",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5ee8901224f57ad2248b262d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2329699ea5fd59e361793797",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3c46348ad5024d74adaee818",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b84570554dbd2835884b4b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-638b4e6340bf9254e701d353",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e00d013f49a9c02a4fff279b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1d07296aa7072abb39b834fb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c113466c7756898300f6c66",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d39c921b1966fad187a5c447",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-284b0a5087c1acc8ee9a0d63",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-052c41a519fa0dac1bcb47a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2d44f5903010f804aab1e814",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3fafaac3c3276ca2d8722b8b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-de0cff12491d34fb83946353",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-616080d736b9a0de54f47319",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c71c1ef07d662b2559e980e2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Journal text of the decree of 21 February 2014 not archived; only the Codex consolidation was read.",
+            "Earlier wording of VLAREM II art. 5.53.6.1.1 \u00a7 2 is not archived."
+          ],
+          "attestation": {
+            "propositionSha256": "29f1a48f5ae0f1e5a80443943b1358d8b7de7c3bcffa67458bea8e0080636b14",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Construction companies operate site dewatering (rubric 53.2) and may discharge it to a public sewer under an Aquafin sanitation contract."
+          },
+          "notes": "Verified arts. 1 (18 bronbemaling), 6, 9, 10, 22, 23, 24, 25 and 27 of the 2014 decree (Codex, no future version), IWB decree art. 2.6.2.1 (version from 23 January 2023) and VLAREM II arts. 5.53.6.1.1 and 5.53.6.1.3 \u00a7 5 (versions from 8 April 2025, unchanged in the Codex text of 13 December 2026). Quotes are exact; the cross-reference gap (art. 5.53.6.1.1 has no \u00a7 2) is real and correctly left unresolved. Non-blind: the digest-bearing limitations mention earlier review; the law was verified independently."
+        },
+        {
+          "propositionId": "lk-67c68819-9177-47c4-a7f1-f42e255d3157",
+          "inputSha256": "9fffafa3dc5095bf45766dd49c1053db1df6b6acadf7937596147ac7f965ef94",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "Quote e4 starts mid-sentence (\"kan de in rekening te brengen ...\"); the condition that the 30 m2 reduction applies only where a new tank complying with art. 7 is provided or an existing tank is connected under art. 7 rests on the omitted opening clause of the same sentence (\"Als in een nieuwe hemelwaterput wordt voorzien die voldoet aan de bepalingen van artikel 7 of als reeds een bestaande hemelwaterput aanwezig is waarop wordt aangesloten conform artikel 7,\"). The condition is correct in law.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4"
+              ],
+              "proposedCorrection": "Extend e4 to include the opening conditional clause of art. 8 \u00a7 2, second paragraph.",
+              "rootCause": "EXTRACTION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8281c20143db477b170b1bb9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4734a86157a8be54a1371b6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1d9be1dc2daecbd80806940c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1e8423ac283d9964237eb30a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Provincial and municipal planning regulations (art. 19) are not archived and were not read."
+          ],
+          "attestation": {
+            "propositionSha256": "9fffafa3dc5095bf45766dd49c1053db1df6b6acadf7937596147ac7f965ef94",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "A Belgian construction company designing or building drainage, rainwater tanks, infiltration or buffer facilities and paving in Flanders carries out the acts of art. 4 of the Rainwater Regulation 2023."
+          },
+          "notes": "Checked against art. 8 \u00a7\u00a7 1-2 and art. 7 \u00a7 6 (roof surface, extensions, green roofs halved) and art. 2, 11\u00b0 (permeable paving). The calculation rule, the ceiling on the increase, the 120 m2 parcel threshold and the reductions are stated correctly. No duplicate ACTIVE record."
+        },
+        {
+          "propositionId": "lk-727cf6b8-b0e5-4268-8fee-77964b08b099",
+          "inputSha256": "ac44e0288606a0a2e1f5522b6e74c2cb22fb2b87ba3342a5d6e4636103425a51",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-c00a75c77bfe7fca58bfa324",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9bb62197a1b895e2d3ed92c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-18a7fac83783015e8050afec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0df3d7900a5b86d2279d7853",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-80ac819dd79e2985fc3d1a7e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71f295c02bdfd03acc21c734",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Provincial and municipal planning regulations (art. 19) are not archived and were not read."
+          ],
+          "attestation": {
+            "propositionSha256": "ac44e0288606a0a2e1f5522b6e74c2cb22fb2b87ba3342a5d6e4636103425a51",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "A Belgian construction company designing or building drainage, rainwater tanks, infiltration or buffer facilities and paving in Flanders carries out the acts of art. 4 of the Rainwater Regulation 2023."
+          },
+          "notes": "Checked against art. 10 (all paragraphs), art. 7 \u00a7 5 (green roofs, tank connection only) and art. 8 \u00a7 2, 1\u00b0 and 2\u00b0. Exceptions (pipes under or through existing buildings, other regulation) and minimum connected parts are exact; the green-roof note is correctly limited to the tank. Art. 12 reasoned exceptions also apply. No duplicate ACTIVE record."
+        },
+        {
+          "propositionId": "lk-79e5a18b-750e-40be-92ff-4198872fe339",
+          "inputSha256": "d2917449ecfb8ab4bf6e2273c1f75cf959763cdaa65db136e2734970193de803",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins three distinct operative rules plus legislative history: art. 4, fourth paragraph (replacing the finishing layer is not relaying when a foundation layer is present and kept), which applies to all paving on private and public domain; art. 4, fifth paragraph (public-domain acts fully exempt under art. 10 of the exemption decree are outside the regulation and follow the code of good practice of 20 August 2012); and art. 22, second paragraph (public-domain obligations for permit applications filed from 7 January 2025, except subdivision applications). The art. 22 rule is already stated in the ACTIVE record lk-af24bb53-dc42-4d59-bed9-dac3b857de36 of this package (same passage p-79831a29e6baba146fb84b03, same quote), so this record duplicates it in part.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "Split into (1) art. 4, fourth paragraph, finishing-layer rule with a general actor (anyone relaying paving, private or public); (2) art. 4, fifth paragraph, public-domain art. 10 exclusion and the code of good practice. Remove the art. 22 timing (kept in lk-af24bb53-dc42-4d59-bed9-dac3b857de36) and refer to it.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "The examples of local trenches, speed ramps, raised junctions and utility trenches come from the report to the Flemish Government, which paraphrases art. 10 of the exemption decree as it stood in 2023. They are placed in the exceptions array as if they were exceptions of the regulation; the operative test is whether the act is fully exempt under art. 10 as in force (Codex version from 1 March 2026, where 3\u00b0 and 4\u00b0 still cover traffic-calming within the existing paving width and usual underground utility constructions, but 2\u00b0 now withholds the exemption only where permeable paving is replaced by non-permeable paving).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4",
+                "e5"
+              ],
+              "proposedCorrection": "Move the report examples to a limitation marked as non-binding legislative history and state that art. 10 of the exemption decree in its current version decides.",
+              "rootCause": "GUIDANCE_AS_LAW"
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The actor is limited to road and utility works on public domain, but the finishing-layer rule of art. 4, fourth paragraph, is not limited to public domain.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Give the finishing-layer rule its own general actor in the split.",
+              "rootCause": "OVERGENERALISED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b3b325da54cf5b29399eb0f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4d314f3b8558fb42708b064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79831a29e6baba146fb84b03",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d136b0b9ac76a72317a40337",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-23e3f63568f9f8939ad78680",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4ae7427e20598f1879a24da5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b466c1412f4c722eaa405bf6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e94f9e2614bdee4a677462dc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ec0930d70a614f2ba8a749b4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6b7e26b6ec659c8dd57080e9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c8a47cc8e4e4852933e7840c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da557c0e46e3344e6ad37b43",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-053988da31ae013c398998ae",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Exemption decree art. 10, Codex version 1539392 from 1 March 2026."
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Ministerial decree of 20 August 2012 (code of good practice for sewer systems) is not archived and was not read."
+          ],
+          "attestation": {
+            "propositionSha256": "d2917449ecfb8ab4bf6e2273c1f75cf959763cdaa65db136e2734970193de803",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Road and utility contractors and builders relaying paving in Flanders depend on whether their works fall inside the Rainwater Regulation 2023."
+          },
+          "notes": "All quotes checked against art. 4 (all paragraphs), art. 22 and the report on art. 4. Art. 10 of the exemption decree read in the archived Codex consolidation (version from 1 March 2026). The art. 4, first to third paragraphs, are in lk-278071f6-16fb-4e55-9016-5439013ddf0f, which defers paragraphs 4-5 to this record."
+        },
+        {
+          "propositionId": "lk-827f6d2e-8ad9-45f7-b71c-033530861c5d",
+          "inputSha256": "78168989a5b7e233f4f6b7c2cacaf9df998d9c2425edda418fdb415af632bc9b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "Art. 8 \u00a7\u00a7 3-6 hold five separable technical requirements (above-ground construction, minimum infiltration surface and buffer volume, groundwater and infiltration tests, measuring method, overflow). They apply to the same facility, actor and time, so the grouping is acceptable, but a split per paragraph would make later amendments easier to track.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally split by paragraph if any paragraph is amended.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1d9be1dc2daecbd80806940c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e8423ac283d9964237eb30a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eadbb54f4e2b1e31f758349d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c0dde57d3fb24129a823557f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50078d8aa3150b14ad0ac494",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c00a75c77bfe7fca58bfa324",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "VLAREM II art. 6.2.2.1.2 \u00a7 4 (overflow rules referred to) was not re-read for this item; the record only refers to it.",
+            "Provincial and municipal planning regulations (art. 19) are not archived and were not read."
+          ],
+          "attestation": {
+            "propositionSha256": "78168989a5b7e233f4f6b7c2cacaf9df998d9c2425edda418fdb415af632bc9b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "A Belgian construction company designing or building drainage, rainwater tanks, infiltration or buffer facilities and paving in Flanders carries out the acts of art. 4 of the Rainwater Regulation 2023."
+          },
+          "notes": "Checked against art. 8 \u00a7\u00a7 3-6, read with \u00a7 2 and arts. 9 and 12. Thresholds (8%, 33 l/m2, > 1000 m2 and > 50 cm, 3 tests, 30 cm) and the 50 cm presumption are exact. No duplicate ACTIVE record."
+        },
+        {
+          "propositionId": "lk-ad6fc243-c570-4930-b2a9-a1bbc78b7784",
+          "inputSha256": "32838a51d0c21826225d2c9b2faf9fb4233a854c57e7ac4efd4b4717f478d5ff",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-641c0b256ecdd9d03acdab91",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-984a8ea5d8c4c9b46133884a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b09ec17a05dacada80469ba9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-369c0c446e7550f408167c35",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0df3d7900a5b86d2279d7853",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-80ac819dd79e2985fc3d1a7e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "VLAREM II art. 6.2.2.1.2 \u00a7 4 (overflow rules referred to) was not re-read for this item; the record only refers to it.",
+            "Provincial and municipal planning regulations (art. 19) are not archived and were not read."
+          ],
+          "attestation": {
+            "propositionSha256": "32838a51d0c21826225d2c9b2faf9fb4233a854c57e7ac4efd4b4717f478d5ff",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "A Belgian construction company designing or building drainage, rainwater tanks, infiltration or buffer facilities and paving in Flanders carries out the acts of art. 4 of the Rainwater Regulation 2023."
+          },
+          "notes": "Checked against art. 7 \u00a7\u00a7 1-7, in particular \u00a7 4 (pump, tap points, supply pipes, maximal use, overflow, volume). Quotes are exact; volumes of \u00a7\u00a7 1-3 are correctly left to lk-ed07ae54, lk-09ea4aa7 and lk-d2a99271. No duplicate of \u00a7 4 found among ACTIVE records."
+        },
+        {
+          "propositionId": "lk-af24bb53-dc42-4d59-bed9-dac3b857de36",
+          "inputSha256": "69d31509cd3b75cb89ef2dd0e76a574eb018c1768fc2ef9506cd707cc97ecc93",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-4d314f3b8558fb42708b064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-79831a29e6baba146fb84b03",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d136b0b9ac76a72317a40337",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e3688f1408c29b7fd82ba8d4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5ff6c568c5d35ecafd135c4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5efee06dc3f0f6afdf61581a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Provincial and municipal planning regulations (art. 19) are not archived and were not read."
+          ],
+          "attestation": {
+            "propositionSha256": "69d31509cd3b75cb89ef2dd0e76a574eb018c1768fc2ef9506cd707cc97ecc93",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "A Belgian construction company designing or building drainage, rainwater tanks, infiltration or buffer facilities and paving in Flanders carries out the acts of art. 4 of the Rainwater Regulation 2023."
+          },
+          "notes": "Checked against arts. 21 and 22 of the archived consolidation; dates and the subdivision exception are exact. The guidance page is cited only as agreeing and labelled not law. This record should be kept as the single statement of art. 22; lk-79e5a18b repeats its public-domain date (see the split finding there)."
+        },
+        {
+          "propositionId": "lk-b3170017-b064-48d7-94f1-e17330faafda",
+          "inputSha256": "9a714c2cd18520393d80a6c4a75ca251a90eda030a368b975f6330c7edf9f583",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record states in the present tense that accesses and driveways are exempt \"only if the rainwater falling on them infiltrates naturally into the soil on the own property\" and that the exemption \"does not cover vaulting over or piping ditches\". That is the wording inserted from 2 October 2023 by arts. 13, 14 and 16, but it is no longer the text in force. The archived Codex consolidation of the exemption decree shows art. 2.1 (version from 5 September 2026), art. 3.1 (version from 5 September 2026) and art. 5.2 (version from 1 March 2026) with a different condition, that the rainwater \"niet wordt afgevoerd van het eigen terrein\", with 2.1, 9\u00b0 and 3.1, 8\u00b0 limited to the front garden, and with the ditch exclusion now covering \"grachten en waterlopen, behalve de overwelving of inbuizing van een baangracht\" (art. 12/1.3 for 2.1 and 3.1, art. 5.2, 3\u00b0/1 for agricultural areas). Art. 2.1, 8\u00b0 and 11\u00b0 also now use the not-drained-off wording. The ACTIVE record lk-44311a43-16ed-4519-bd6e-ccdd6460d09f already states the current art. 2.1 wording. The intermediate amendment (the decree of 7 June 2024 named in the 2026 amending decree) is not archived, so the exact end date of the 2023 wording is unknown.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e5"
+              ],
+              "proposedCorrection": "Restate as a historical amendment: arts. 13, 14 and 16 inserted this wording from 2 October 2023; the wording was later replaced (current Codex text: not drained off the own property; ditch exclusion with a road-ditch exception). Mark the period of application as from 2 October 2023 to an unknown date, refer to lk-44311a43-16ed-4519-bd6e-ccdd6460d09f for current art. 2.1, and do not present the 2023 condition as current law.",
+              "rootCause": "STALE_VERSION",
+              "missingSource": "Flemish Government decree of 7 June 2024 amending the exemption decree (not archived)."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0b10f6680b331fa6ea4ad361",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4dc82e955b7e7db11736821e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8faf2910091eda98ca68b45c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2b787a53633803d64dc26bf8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ed6c05103523fcca6b93f65d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-857b0d04ecf6d4978f69fcaa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0642fcdaf89b6abda839df3c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Exemption decree art. 2.1, Codex version 1549449 from 5 September 2026."
+            },
+            {
+              "passageId": "p-8d5a02cd361ce32266e5d129",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Exemption decree art. 3.1, Codex version 1549452 from 5 September 2026."
+            },
+            {
+              "passageId": "p-0f1f91365688bcba5db2a6fc",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Exemption decree art. 5.2, Codex version 1539371 from 1 March 2026."
+            },
+            {
+              "passageId": "p-87f1f7e6dcb8792edc331cd0",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Exemption decree art. 12/1.3, Codex version 1539397 from 1 March 2026."
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Flemish Government decree of 7 June 2024 amending the exemption decree is not archived; when the 2023 wording was first replaced is unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "9a714c2cd18520393d80a6c4a75ca251a90eda030a368b975f6330c7edf9f583",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Contractors laying driveways, accesses and outbuildings in Flanders rely on these permit exemptions."
+          },
+          "notes": "Amending articles 13, 14 and 16 are quoted exactly from the rainwater decree; the defect is currency. Compared with the archived Codex consolidation of the exemption decree (arts. 2.1, 3.1, 5.2, 12/1.3) and the archived amending decree of 6 February 2026 (arts. 2, 4, 10 and 25, in force 1 March 2026)."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.2
+        }
+      ],
+      "notes": "Blind for all members except lk-4d4b032b-5974-42d5-acf8-3308a46ce843 (known review exposure, attested non-blind). Fine rules: no penalty provision is claimed by any member."
+    }
+  },
+  "baseCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+  "createdAt": "2026-12-23T13:24:44Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
