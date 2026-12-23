@@ -1,4 +1,10 @@
-import type { VehiclePaperStore } from '../../application/vehicle-papers';
+import type { MailFailure } from '../../application/mail-ports';
+import type { ReminderMailState, ReminderOutcome } from '../../application/reminder-mail';
+import type {
+  VehiclePaperReminderRecord,
+  VehiclePaperReminderStore,
+  VehiclePaperStore,
+} from '../../application/vehicle-papers';
 import type {
   TransportCategory,
   VehiclePaper,
@@ -143,7 +149,116 @@ export class D1VehiclePaperStore implements VehiclePaperStore {
         .prepare('DELETE FROM vehicle_papers WHERE id = ? AND version = ?')
         .bind(paper.id, expectedVersion),
       this.audit(actorId, 'vehicle-paper.removed', paper, now),
+      // Its e-mailed reminders go with it (ADR 0049 amendment of 7 December 2026).
+      this.db
+        .prepare(
+          'DELETE FROM vehicle_paper_reminders WHERE paper_id = ?1 AND NOT EXISTS (SELECT 1 FROM vehicle_papers WHERE id = ?1)',
+        )
+        .bind(paper.id),
     ]);
     return (removed?.meta.changes ?? 0) === 1;
+  }
+}
+
+interface ReminderRow {
+  id: string;
+  paper_id: string;
+  vehicle_id: string;
+  kind: VehiclePaperKind;
+  valid_until: string;
+  send_key: string;
+  state: ReminderMailState;
+  failure: MailFailure | null;
+  provider: string | null;
+  provider_message_id: string | null;
+  attempts: number;
+  created_at: string;
+  updated_at: string;
+}
+
+const toReminder = (r: ReminderRow): VehiclePaperReminderRecord => ({
+  id: r.id,
+  paperId: r.paper_id,
+  vehicleId: r.vehicle_id,
+  kind: r.kind,
+  validUntil: r.valid_until,
+  sendKey: r.send_key,
+  state: r.state,
+  failure: r.failure,
+  provider: r.provider,
+  providerMessageId: r.provider_message_id,
+  attempts: r.attempts,
+  createdAt: r.created_at,
+  updatedAt: r.updated_at,
+});
+
+/**
+ * The e-mailed reminders of a vehicle's papers (ADR 0049 amendment of 7 December 2026), one row
+ * per paper and last day, so the nightly run sends each once. No address, reference or text.
+ */
+export class D1VehiclePaperReminderStore implements VehiclePaperReminderStore {
+  constructor(private readonly db: D1Database) {}
+
+  async list(limit: number): Promise<VehiclePaperReminderRecord[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT r.* FROM vehicle_paper_reminders r
+         WHERE EXISTS (SELECT 1 FROM vehicle_papers p WHERE p.id = r.paper_id)
+         ORDER BY r.updated_at DESC, r.id LIMIT ?`,
+      )
+      .bind(limit)
+      .all<ReminderRow>();
+    return rows.results.map(toReminder);
+  }
+
+  async find(paper: VehiclePaper): Promise<VehiclePaperReminderRecord | null> {
+    const row = await this.db
+      .prepare('SELECT * FROM vehicle_paper_reminders WHERE paper_id = ? AND valid_until = ?')
+      .bind(paper.id, paper.validUntil)
+      .first<ReminderRow>();
+    return row === null ? null : toReminder(row);
+  }
+
+  async claim(paper: VehiclePaper, id: string, sendKey: string, now: string): Promise<boolean> {
+    const result = await this.db
+      .prepare(
+        `INSERT INTO vehicle_paper_reminders (id, paper_id, vehicle_id, kind, valid_until, send_key,
+           state, attempts, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, 'pending', 1, ?, ?)
+         ON CONFLICT (paper_id, valid_until) DO NOTHING`,
+      )
+      .bind(id, paper.id, paper.vehicleId, paper.kind, paper.validUntil, sendKey, now, now)
+      .run();
+    return result.meta.changes === 1;
+  }
+
+  async retry(before: VehiclePaperReminderRecord, sendKey: string, now: string): Promise<boolean> {
+    const result = await this.db
+      .prepare(
+        `UPDATE vehicle_paper_reminders
+         SET send_key = ?, state = 'pending', failure = NULL, attempts = attempts + 1, updated_at = ?
+         WHERE id = ? AND state = ? AND send_key = ? AND updated_at = ?`,
+      )
+      .bind(sendKey, now, before.id, before.state, before.sendKey, before.updatedAt)
+      .run();
+    return result.meta.changes === 1;
+  }
+
+  async finish(id: string, outcome: ReminderOutcome, now: string): Promise<void> {
+    await this.db
+      .prepare(
+        `UPDATE vehicle_paper_reminders
+         SET state = ?, failure = ?, provider = ?, provider_message_id = ?, updated_at = ?
+         WHERE id = ?`,
+      )
+      .bind(
+        outcome.ok ? 'sent' : 'failed',
+        outcome.ok ? null : outcome.reason,
+        outcome.provider,
+        outcome.ok ? outcome.messageId.slice(0, 200) : null,
+        now,
+        id,
+      )
+      .run();
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
   "kind": "obligation",
   "title": "Responsibility for delivery, placement and proper functioning of the registration device on the site (Programme Act 2026, art. 125)",
@@ -11,15 +11,25 @@
     "text": "Are responsible for the delivery, the placement and the proper functioning of the registration device on the temporary or mobile construction site; art. 125 replaces the first paragraph of § 2 and repeals its second paragraph.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Scope of the section: it applies to temporary or mobile construction sites where works are carried out whose total amount excluding VAT is equal to or higher than EUR 500,000 (Welfare Act art. 31bis § 2).",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Section 1 enters into force on a date set by the King and at the latest on 1 January 2027.",
-      "evidenceIds": ["e2"]
+      "text": "Art. 125 applies from 1 January 2027: the royal decree of 16 September 2026, art. 8, puts chapter 1 of title 6 of the Programme Act into force on that date, within the Act's limit (art. 129) of a date set by the King and at the latest 1 January 2027. RSZ guidance (not law) says the registration obligation takes effect only on 1 April 2027.",
+      "evidenceIds": ["e3", "e4", "e2", "e5"]
     }
   ],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "EUR 500,000 excluding VAT, boundary included ('gelijk is aan of hoger is dan').",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "limitations": [
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
     "Source is the archived Justel page of the Programme Act of 30 May 2026 as published (Belgian Official Gazette of 1 June 2026). It shows the amending wording only, not the consolidated Welfare Act of 4 August 1996 or Social Penal Code; read the consolidated articles before relying on the resulting text.",
@@ -61,6 +71,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze afdeling treedt in werking op de door de Koning te bepalen datum en uiterlijk op 1 januari 2027."
+    },
+    {
+      "id": "e3",
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Treden in werking op 1 januari 2027:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-ciao-employer-page",
+      "sourceSha256": "d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283",
+      "passageId": "p-adde38ff67dfbc2ddda3fed0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Om een volledig functionele toepassing te garanderen en u de tijd te geven om u voldoende voor te bereiden, zal de registratieverplichting pas in werking treden op 1 april 2027."
+    },
+    {
+      "id": "e6",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze afdeling is van toepassing op de tijdelijke of mobiele bouwplaatsen waar werken worden uitgevoerd waarvan het totale bedrag exclusief btw gelijk is aan of hoger is dan [2 500.000]2 euro"
     }
   ],
   "secondOpinions": [
@@ -77,14 +127,18 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "24268d84bb54eef10c4996e9bd3c538ede10a73bd628a2c85adbf952746e576a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 125 and 129 of the Programme Act of 30 May 2026 and arts. 31bis and 31quater of the saved Welfare Act; they support the responsibility of the art. 31quater, § 1 persons for the registration device and commencement at the latest on 1 January 2027. The new line on Chamber documents 028, 037 and 042 matches those documents, which are not law and change no rule; it applies to contractors and subcontractors on a site within the attendance registration."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e3", "e4", "e2", "e5"],
+      "note": "Default under D-047877e9-2593-41f5-8123-bc55b8264a28: 1 January 2027, the date the royal decree of 16 September 2026, art. 8 sets for chapter 1 of title 6 of the Programme Act of 30 May 2026, within the Act's own limit (art. 129) of a date set by the King and at the latest 1 January 2027. RSZ and other guidance give 1 April 2027 (Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d, conflict 1; D-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc); the company's administrator sets the date it applies, recorded as the company's own unvalidated value."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived Programme Act or royal decree; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-23"
   }
 }
