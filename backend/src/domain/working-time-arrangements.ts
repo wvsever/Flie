@@ -3,6 +3,8 @@
  * choices that change the wording of the working-time notes, never the hours. The company's
  * normal week and a 9-hour day apply to everyone; a voluntary overtime agreement (Labour Act,
  * art. 25bis) and a Saturday agreement (royal decree no. 213, art. 7, § 2) belong to one worker.
+ * Saturday, Sunday or public-holiday work that is a regime in the work rules needs no notice to
+ * the social inspector (Act of 6 April 1960, art. 5; amendment of 23 December 2026).
  */
 import { isLocalDate } from './dates';
 
@@ -11,6 +13,9 @@ export const ARRANGEMENT_KINDS = [
   'nine-hour-day',
   'overtime-agreement',
   'saturday-agreement',
+  'saturday-in-rules',
+  'sunday-in-rules',
+  'holiday-in-rules',
 ] as const;
 export type ArrangementKind = (typeof ARRANGEMENT_KINDS)[number];
 

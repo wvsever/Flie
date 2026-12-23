@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, output, signal } from '@ang
 import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { readPlanShifts } from '../shared/plan-reads';
 import { localToday } from '../shared/today';
 import { hoursLabel, weekdayName } from '../shared/work-rules';
 import {
@@ -77,12 +78,11 @@ export class WorkRulesSuggestion {
     this.error.set(null);
     this.found.set(null);
     try {
-      const plans = await Promise.all(
-        pastRanges(localToday(this.company.timeZone())).map((range) =>
-          this.api.get<{ shifts: PastShift[] }>(`/plan?from=${range.from}&to=${range.to}`),
-        ),
+      const shifts = await readPlanShifts(
+        pastRanges(localToday(this.company.timeZone())),
+        (range) => this.api.get<{ shifts: PastShift[] }>(`/plan?from=${range.from}&to=${range.to}`),
       );
-      const found = suggestFramework(plans.flatMap((plan) => plan.shifts));
+      const found = suggestFramework(shifts);
       this.found.set(found);
       this.empty.set(found === null);
     } catch (error: unknown) {

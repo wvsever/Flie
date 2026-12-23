@@ -189,3 +189,56 @@ test('the page offers the binding PC 124 replacement days and the 2028 rest days
   await expect(page.getByText(/Construction \(PC 124\): Tuesday, 26 December 2028/)).toBeVisible();
   await expectNoAxeViolations(page);
 });
+
+test('an administrator adds an event of an iCalendar file for one site, and only that site shows it', async ({
+  page,
+}, testInfo) => {
+  // ADR 0033 amendment of 23 December 2026. A year far ahead, one per browser project.
+  const ahead = testInfo.project.name === 'mobile-chromium' ? 24 : 25;
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/plan/calendar');
+  const heading = page.getByRole('heading', { level: 2, name: /^Days off in \d{4}$/ });
+  const first = Number(((await heading.textContent()) ?? '').replace(/\D/g, ''));
+  const year = String(first + ahead);
+  for (let shown = first; shown < first + ahead; shown++)
+    await page.getByRole('button', { name: `${String(shown + 1)} →` }).click();
+  await expect(heading).toHaveText(`Days off in ${year}`);
+
+  const section = page.getByRole('region', { name: 'Add from a calendar file (.ics)' });
+  await section.getByLabel('iCalendar file').setInputFiles({
+    name: 'days.ics',
+    mimeType: 'text/calendar',
+    buffer: Buffer.from(
+      [
+        'BEGIN:VCALENDAR',
+        'X-WR-CALNAME:Synthetic site calendar (test)',
+        'BEGIN:VEVENT',
+        `DTSTART;VALUE=DATE:${year}0502`,
+        `DTEND;VALUE=DATE:${year}0504`,
+        'SUMMARY:Site closed (test)',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        `DTSTART;VALUE=DATE:${year}0610`,
+        'SUMMARY:Not a day off (test)',
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n'),
+    ),
+  });
+  await expect(section).toContainText(`Events in ${year}: 2.`);
+  await section.getByRole('checkbox', { name: /^Not a day off/ }).uncheck();
+  await section.getByLabel('Add them as').selectOption({ label: 'Collective rest day' });
+  await section.getByLabel('Applies to').selectOption({ label: 'Harbour Lane 12 (demo)' });
+  await expect(section.getByLabel(/Where the dates come from/)).toHaveValue(
+    'Synthetic site calendar (test)',
+  );
+  await section.getByRole('button', { name: 'Add the chosen events (1)' }).click();
+  await expect(page.getByRole('status').first()).toContainText('Added from the file: 1.');
+  const list = page.getByRole('region', { name: `Days off in ${year}` });
+  await expect(list.getByRole('heading', { name: 'Only for one site or region' })).toBeVisible();
+  await expect(list).toContainText('Harbour Lane 12 (demo) · ');
+  await expect(section).toContainText('already in the calendar');
+  await expectNoAxeViolations(page);
+  await list.getByRole('button', { name: /^Remove Site closed \(test\)/ }).click();
+  await expect(page.getByRole('status').first()).toContainText('Site closed (test) removed.');
+});

@@ -619,6 +619,11 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
         row["laterClaimFences"] = sorted(c["fence"] for c in later)
         # Unreadable expiry counts as live: only a lease known to be over stops holding publication back.
         row["laterLiveClaimFences"] = sorted(c["fence"] for c in later if lease_live(c, now) is not False)
+        # Blindness also holds for an earlier claim: never publish while another session's lease on
+        # the package is live, so that reviewer cannot read this verdict on main before submitting.
+        row["otherLiveClaimFences"] = sorted(
+            c["fence"] for c in ledger if c.get("packageId") == package and type(c.get("fence")) is int
+            and c.get("session") != receipt["sessionId"] and lease_live(c, now) is not False)
     else:
         row["claimState"] = "REPAIR_VERIFICATION_RECEIPT_REQUIRES_PROTOCOL_CHECK"
 
@@ -656,7 +661,8 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
     # Advisory aggregation only: preserve the entire accepted review package. A later claim on the same
     # package (such as the independent second review) defers it while that lease is live, so it is not
     # published under an ongoing blind review; a finished one does not undo this accepted submission.
-    if operation == "submit.result" and row.get("claimRole") == "REVIEWER" and not row.get("laterLiveClaimFences"):
+    if (operation == "submit.result" and row.get("claimRole") == "REVIEWER"
+            and not row.get("laterLiveClaimFences") and row.get("otherLiveClaimFences") == []):
         reviewed = json_object(bound[prefix + "result.json"])
         if (reviewed and reviewed.get("phase") in remote.REVIEW_PHASES
                 and row.get("reviewOnlyInventory") == "REVIEW_ONLY"
@@ -670,6 +676,7 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
                         row["reviewPropositionIds"] = members
                         row["acceptedAt"] = remote.stamp(accepted_at)
                         row["reviewFileCount"] = len(targets)
+                        row["reviewTargetPaths"] = sorted(targets)
                 except (KeyError, ValueError, TypeError, AttributeError):
                     pass
     if any(p["status"] == "OK" for p in preparations):
@@ -867,7 +874,8 @@ def review_publication_plan(staged, now, target=BULK_DEFAULT_TARGET,
         if type(files) is not int or not 1 <= files <= BULK_MAX_FILES:
             plan["deferredSubmissions"].append(rid)
             continue
-        candidate = (claims._parse(row["acceptedAt"]), rid, set(row["reviewPropositionIds"]), files)
+        candidate = (claims._parse(row["acceptedAt"]), rid, set(row["reviewPropositionIds"]), files,
+                     frozenset(row.get("reviewTargetPaths") or ()))
         if row.get("state") == "NO_PREPARE_REQUEST_OBSERVED":
             candidates.append(candidate)
         elif row.get("state") == "PREPARE_NON_OK_RECORDED":
@@ -882,18 +890,25 @@ def review_publication_plan(staged, now, target=BULK_DEFAULT_TARGET,
             smallest = min(attempts, key=lambda p: (p["submissionCount"], p["requestId"]))
             retries.setdefault((smallest["submissionCount"] // 2, smallest["requestId"]), []).append(candidate)
     def select(group, limit):
+        # Independent reviews of the same propositions (the policy's A/B pair) may share a batch:
+        # both bind the same unchanged input digests and write distinct append-only files, so one
+        # PR lands a complete package. Overlap is refused only when the staged paths collide
+        # (or are unknown), and the record budget counts every submission's propositions.
         picked, overlaps, deferred = [], [], []
-        members, files = set(), 0
-        for accepted_at, rid, ids, count in sorted(group, key=lambda c: (c[0], c[1])):
-            if members & ids:
+        members, files, records, paths = set(), 0, 0, set()
+        for accepted_at, rid, ids, count, targets in sorted(group, key=lambda c: (c[0], c[1])):
+            if members & ids and (not targets or paths & targets):
                 overlaps.append(rid)
                 continue
-            if len(members | ids) > maximum or len(picked) >= limit or files + count > BULK_MAX_FILES:
+            if (len(members | ids) > maximum or len(picked) >= limit or files + count > BULK_MAX_FILES
+                    or records + len(ids) > remote.MAX_EXPANDED_PUBLICATION_RECORDS):
                 deferred.append(rid)
                 continue
             picked.append((accepted_at, rid))
             members.update(ids)
+            paths.update(targets)
             files += count
+            records += len(ids)
         return picked, members, files, overlaps, deferred
     picked, members, files, overlaps, deferred = select(candidates, remote.MAX_PUBLICATION_SUBMISSIONS)
     age = int((now - picked[0][0]).total_seconds()) if picked else None
