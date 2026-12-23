@@ -370,9 +370,9 @@ describe('the ready-to-start check reads', () => {
       shift(addDays(today(), -400)),
       shift(addDays(today(), -800)),
     ]);
-    const office = await json<Answer & { abroad: { from: string; days: unknown[] } }>(
-      await read(admin),
-    );
+    const office = await json<
+      Answer & { abroad: { from: string; days: unknown[]; stays: unknown[] } }
+    >(await read(admin));
     expect(office.abroad.from <= addDays(today(), -400)).toBe(true);
     expect(office.abroad.from > addDays(today(), -800)).toBe(true);
     expect(office.abroad.days).toEqual(
@@ -386,6 +386,24 @@ describe('the ready-to-start check reads', () => {
     // Kim works for another employer: nothing of theirs; nothing outside the window, in Belgium,
     // voided or in a week not approved.
     expect(office.abroad.days).toHaveLength(4);
+    // Robin's first and last planned day there within the window; Kim is not an own worker.
+    expect(office.abroad.stays).toEqual([
+      {
+        worksiteId: SITE.harbour,
+        workerId: ROBIN,
+        workerName: 'Robin Worker (demo)',
+        firstOn: addDays(today(), -400),
+        lastOn: tomorrow(),
+      },
+    ]);
+    // Without that old shift, the first day worked in an approved week counts, not only the plan.
+    await env.DB.prepare('DELETE FROM shifts WHERE worker_id = ? AND shift_date < ?')
+      .bind(ROBIN, addDays(today(), -300))
+      .run();
+    const later = await json<{ abroad: { stays: unknown[] } }>(await read(admin));
+    expect(later.abroad.stays).toMatchObject([
+      { workerId: ROBIN, firstOn: addDays(approvedWeek, 1), lastOn: tomorrow() },
+    ]);
     // A supervisor reads none of it.
     await publish();
     const crew = await json<Answer>(await read(supervisor));

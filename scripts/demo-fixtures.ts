@@ -225,6 +225,8 @@ export interface DemoText {
     readonly site: string;
     readonly address: string;
     readonly workers: readonly [string, string];
+    /** An own worker planned there only before the second one came (ADR 0048, 23 December 2026). */
+    readonly earlier: string;
     /** Why the office entered the hours worked there in the last two weeks (ADR 0048 amendment). */
     readonly sheet: string;
   };
@@ -490,6 +492,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       site: 'Werf Breda (demo, Nederland)',
       address: 'Voorbeeldstraat 1, 4811 Breda, Nederland',
       workers: ['Jens Verhoeven', 'Wout De Smet'],
+      earlier: 'Bram Claes',
       sheet: 'Uren van het papieren blad op de werf in Breda (demo)',
     },
     safety: {
@@ -689,6 +692,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       site: 'Chantier Breda (démo, Pays-Bas)',
       address: 'Voorbeeldstraat 1, 4811 Breda, Pays-Bas',
       workers: ['Julien Lambert', 'Arnaud Simon'],
+      earlier: 'Maxime Renard',
       sheet: 'Heures de la feuille papier du chantier de Breda (démo)',
     },
     safety: {

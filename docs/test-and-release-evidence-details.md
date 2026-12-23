@@ -2160,6 +2160,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `CHECK_PORT_OFFSET=300 npm run check` passed every step but the browser tests in 1,373 s with 4 jobs: format, lint, type checks, repository checks, backend 476 unit tests, 918 in workerd and 21 on Node.js, Angular 844, workloads 2, build, bundle, smoke 14/14, backup rehearsal, bootstrap rehearsal, Node.js host rehearsal and demo browser tests 27. Browser tests: 268 passed, 10 failed and 4 did not run, all on mobile Chromium in absences, accessibility, calendar and customers specs, each waiting for a page heading or URL while the container's load average was 30 to 38 from parallel runs. Run again alone (`npx playwright test --project=mobile-chromium` on those four specs and `ready-check.spec.ts`, 2 workers): 29 passed.
 - **Not proven:** the replacement note and the link to the official A1 request (not built); whether calendar months touched match how an institution counts a posting's foreseen duration; a specialist's reading; a deployed installation.
 
+**Results: third slice, 23 December 2026** ([ADR 0048 amendment](adr/0048-crews-abroad.md#amendment-23-december-2026-a-possible-replacement-and-the-official-a1-request), accepted by the agent). No migration. Local only, synthetic data. Linux container, Node 22.
+
+- **API:** `ready-check-api.test.ts`, the months test extended (`stays` holds an own worker's first and last day at the site, not another employer's worker's; without the old shift, the first day worked in an approved week counts; a supervisor still gets no `abroad`).
+- **Rules and screen:** `ready-check-rules.spec.ts`, 1 new test (a newcomer after a colleague's last day at the same site is asked about, naming only who left last; colleagues side by side, at another site or absent from the answer raise nothing); `ready-check.spec.ts`, the BC28 test extended (the question and the official link).
+- **Browser:** `ready-check.spec.ts` on both projects, 10 passed (the link, no replacement question when nobody left, no axe violation); the demo walk, 27 passed (Bram and Wout at Breda, not Jens).
+- **Demo:** `npm run demo:snapshot` passed every self-check: 4,126 rows in 107 tables.
+- **First download:** 299.45 of 300.00 kB; the texts and the rule load with the Plan and Obligations pages.
+- **Suites:** backend in workerd 1,089, Angular 1,043; type checks, lint and repository checks passed. The full browser suite runs on the pull request.
+- **Not proven:** that a newcomer in the plan is a replacement in the sense of art. 12 (asked, not decided); the A1 service behind its sign-in; a specialist's reading; a deployed installation.
+
 ## EV-195b5a6c-691a-4727-9054-635d1ec264db
 
 **Open ADRs accepted by the agent**
