@@ -9,7 +9,9 @@
  * 15 December 2026). Two tax codes at the same rate share one group.
  */
 import type { BillableSources, InvoiceDetail, InvoiceLine } from '../api/models';
+import type { MessageKey } from '../i18n/messages';
 import { csvField } from '../shared/trip-csv';
+import { MATERIAL_UNITS } from './materials';
 
 export function divideRounded(numerator: bigint, denominator: bigint): bigint {
   const negative = numerator < 0n;
@@ -271,6 +273,26 @@ export function invoiceAdvice(
 /** An approved week's minutes not billed yet. */
 export const unbilledMinutes = (week: BillableSources['weeks'][number]): number =>
   Math.max(0, week.approvedMinutes - week.billedMinutes);
+
+export type QuotedLine = BillableSources['quotationLines'][number];
+
+/** A quoted quantity not billed yet; zero once it is reached or passed. */
+export const unbilledThousandths = (line: QuotedLine): number =>
+  Math.max(0, line.quantityThousandths - line.billedThousandths);
+
+/**
+ * How far billing `adding` more passes the quoted quantity; zero while it does not. Advice only:
+ * the server records any quantity (ADR 0068, amendment of 23 December 2026).
+ */
+export const overQuoted = (line: QuotedLine, adding = 0): number =>
+  Math.max(0, line.billedThousandths + adding - line.quantityThousandths);
+
+/** The message naming a unit Flie knows, or null for one the office typed. */
+export function unitKey(unit: string): MessageKey | null {
+  if ((MATERIAL_UNITS as readonly string[]).includes(unit))
+    return `materials.unit.${unit}` as MessageKey;
+  return unit === 'hour' || unit === 'day' || unit === 'lump-sum' ? `invoices.unit.${unit}` : null;
+}
 
 /** The contract value not claimed yet; null without a contract value. */
 export function unclaimedCents(sources: BillableSources): number | null {

@@ -2189,19 +2189,31 @@ async function lendingChain(): Promise<number> {
 
 /**
  * An itemised quotation for the house renovation (B1, ADR 0067): the company's own two tax codes
- * (the demo company's entries, not rates Flie ships), version 1 with labour, materials, machine
+ * (the demo company's entries, not rates Flie ships; the one list invoices use too), version 1 with labour, materials, machine
  * hours and a lump sum, sent and accepted, so it is the project budget; then an amendment in
  * draft that adds a wall to tile with no cost estimate yet, so the margin shows unknown while the
  * accepted version stays as it was. Invented amounts; nothing is sent to anyone.
  */
-async function quotation(): Promise<{ revisions: number; budget: boolean }> {
-  const code = async (label: string, rateBasisPoints: number): Promise<string> => {
+async function quotation(): Promise<{
+  revisions: number;
+  budget: boolean;
+  codes: { readonly standard: string; readonly renovation: string };
+}> {
+  const code = async (
+    label: string,
+    rateBasisPoints: number,
+    invoiceNote: string | null,
+  ): Promise<string> => {
     const id = randomUUID();
-    await api('admin', 'POST', '/tax-codes', { id, label, rateBasisPoints });
+    await api('admin', 'POST', '/tax-codes', { id, label, rateBasisPoints, invoiceNote });
     return id;
   };
-  const standard = await code(text.quotation.standardTax, 2100);
-  const renovation = await code(text.quotation.renovationTax, 600);
+  const standard = await code(text.quotation.standardTax, 2100, null);
+  const renovation = await code(
+    text.quotation.renovationTax,
+    600,
+    INVOICE_TEXT[language].reducedNote,
+  );
   const id = randomUUID();
   const first = randomUUID();
   await api('admin', 'POST', '/quotations', {
@@ -2274,7 +2286,11 @@ async function quotation(): Promise<{ revisions: number; budget: boolean }> {
     'GET',
     `/quotations/${id}`,
   );
-  return { revisions: detail.revisions.length, budget: detail.budgetRevisionId === first };
+  return {
+    revisions: detail.revisions.length,
+    budget: detail.budgetRevisionId === first,
+    codes: { standard, renovation },
+  };
 }
 
 /**
@@ -2618,12 +2634,21 @@ async function agencyInvoices(): Promise<{ readonly lines: number; readonly open
 }
 
 /**
- * Invoices to the house's homeowner (B3, ADR 0068): the company's seller details and two tax
- * codes of its own, two progress claims on the contract value with approved hours and a skip,
- * the second claim corrected by a credit note, and a third claim left as a draft. Numbers are
- * given once and in order; nothing is sent anywhere. Returns the numbers given.
+ * Invoices to the house's homeowner (B3, ADR 0068): the company's seller details, the quotation's
+ * two tax codes, two progress claims on the contract value with approved hours and a skip,
+ * the second claim corrected by a credit note, a third claim left as a draft, and a draft that
+ * bills two lines of the accepted quotation: part of the tiler's hours, and more tiles than were
+ * quoted, which shows the advice. Numbers are given once and in order; nothing is sent anywhere.
+ * Returns the numbers given.
  */
-async function invoices(): Promise<{ readonly issued: string[]; readonly drafts: number }> {
+async function invoices(codes: {
+  readonly standard: string;
+  readonly renovation: string;
+}): Promise<{
+  readonly issued: string[];
+  readonly drafts: number;
+  readonly quoted: readonly { quantityThousandths: number; billedThousandths: number }[];
+}> {
   const wording = INVOICE_TEXT[language];
   await api('admin', 'PUT', '/invoice-settings', {
     version: null,
@@ -2632,17 +2657,7 @@ async function invoices(): Promise<{ readonly issued: string[]; readonly drafts:
     sellerVatNumber: wording.vatNumber,
     sellerBankAccount: wording.bankAccount,
   });
-  const taxCode = async (label: string, rate: number, note: string | null): Promise<string> =>
-    (
-      await api<{ taxCode: { id: string } }>('admin', 'POST', '/invoice-tax-codes', {
-        id: randomUUID(),
-        label,
-        rateBasisPoints: rate,
-        invoiceNote: note,
-      })
-    ).taxCode.id;
-  const standard = await taxCode(wording.standardRate, 2100, null);
-  const reduced = await taxCode(wording.reducedRate, 600, wording.reducedNote);
+  const { standard, renovation: reduced } = codes;
 
   const project = projectIds.house;
   const draft = async (): Promise<{ id: string; version: number }> => {
@@ -2746,7 +2761,31 @@ async function invoices(): Promise<{ readonly issued: string[]; readonly drafts:
 
   const third = await draft();
   await progress(third, 2, 1500);
-  return { issued, drafts: 1 };
+
+  type Quoted = {
+    id: string;
+    quotationRevision: number;
+    description: string;
+    quantityThousandths: number;
+    billedThousandths: number;
+    taxCodeId: string;
+  };
+  const quotedLines = async (): Promise<Quoted[]> =>
+    (
+      await api<{ quotationLines: Quoted[] }>('admin', 'GET', `/projects/${project}/billable`)
+    ).quotationLines.filter((each) =>
+      [text.quotation.tiler, text.quotation.tiles].includes(each.description),
+    );
+  const fourth = await draft();
+  for (const each of await quotedLines())
+    await line(fourth, {
+      kind: 'fixed',
+      quotationLineId: each.id,
+      quotationRevision: each.quotationRevision,
+      quantityThousandths: each.description === text.quotation.tiler ? 25_000 : 20_000,
+      taxCodeId: each.taxCodeId,
+    });
+  return { issued, drafts: 2, quoted: await quotedLines() };
 }
 
 /**
@@ -3815,7 +3854,7 @@ async function main(): Promise<void> {
       await api<{ country: string }>('admin', 'GET', `/worksites/${abroad.site}`)
     ).country;
     const agency = await agencyInvoices();
-    const billed = await invoices();
+    const billed = await invoices(quoted.codes);
     const safe = await safety();
     const { recorded: permits, container } = await sitePermits();
     const reminded = await permitReminders(container);
@@ -4037,12 +4076,18 @@ async function main(): Promise<void> {
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
       [
-        'two progress claims, the second corrected by a credit note, numbered in order, and a draft',
+        'two progress claims, the second corrected by a credit note, numbered in order, and two drafts',
         billed.issued.length === 3 &&
           /^\d{4}-0001$/.test(billed.issued[0] ?? '') &&
           /^\d{4}-0002$/.test(billed.issued[1] ?? '') &&
           /^C\d{4}-0001$/.test(billed.issued[2] ?? '') &&
-          billed.drafts === 1,
+          billed.drafts === 2,
+      ],
+      [
+        'two accepted quotation lines on a draft invoice, one billed above its quote',
+        billed.quoted.length === 2 &&
+          billed.quoted.filter((each) => each.billedThousandths > each.quantityThousandths)
+            .length === 1,
       ],
       ['a project chain with a declaration recorded', chained === 4],
       ['the school chain without the company, so the plan asks about lending', lending === 2],

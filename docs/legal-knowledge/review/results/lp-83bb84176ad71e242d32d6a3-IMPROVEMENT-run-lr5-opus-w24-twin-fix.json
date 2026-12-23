@@ -1,0 +1,449 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-83bb84176ad71e242d32d6a3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-twin-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3884d5a054d5a5cb285f0006deb6027b8cef8b2f",
+  "startedAt": "2026-12-17T01:47:36Z",
+  "completedAt": "2026-12-17T01:53:33Z",
+  "assigned": [
+    "lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336",
+    "lk-f2920043-ee89-4f94-89af-c178dfe2187d",
+    "lk-1504c132-0357-48b4-8c6e-71e64caa71ff",
+    "lk-06218a2e-561e-4367-90d1-eaa3bea54e14",
+    "lk-c91001ba-50d3-4b25-a13f-b06b9f739323",
+    "lk-6a42d6e9-2f06-4aa0-a2ec-3ab98b960d82",
+    "lk-9934b851-0df1-4f09-87f4-30d6aff14bdf"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336",
+      "inputSha256": "efdef72c06382039f415594252f00d2152dde91080fa0174af6280d10b82baff",
+      "outputSha256": "9b52dbe78808294949efcd6077cc3e1cdf90bf58b4c362daf922b1171b13cb3e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] lk-bd9ab673-f35a-4d9b-8c72-15862cc4ad9f (GIPOD decree art. 11/1, § 1) was marked MERGED into this record; the graph reports LIFECYCLE_MISMATCH because this record lacks the MERGED_FROM back-edge. Add it, add the consolidated Codex passage p-8c6e08ff955c74c8fffb07a2 if no equivalent current-version passage is bound, and check the record against art. 11/1, § 1 in the version from 23 July 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e16"],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Add MERGED_FROM to lk-bd9ab673 and evidence from p-8c6e08ff955c74c8fffb07a2.",
+          "resolutionNote": "Schema moved to 1.2.0; MERGED_FROM edge to lk-bd9ab673 added with evidence e15 and e16 quoted from the consolidated art. 11/1, § 1 (Codex version 1546595, from 23 July 2026, no end date), which the record did not bind before (it cited only the inserting art. 16 of the decree of 3 July 2026). The consolidated first and second subparagraphs have the same wording as the inserting text (only 'm²' for 'm2'); the stale limitation saying the consolidated text was not compared was corrected. Actor, action, 50 m² threshold, sixty-day term, six-month coordination-meeting exemption, invitees and the art. 3 definitions (version 1546589) were re-checked: no other change. Graph now 0 errors.",
+          "resolutionEvidence": [
+            "p-8c6e08ff955c74c8fffb07a2",
+            "p-6c2e4700eeceb3fa60c78fe8",
+            "p-99f3481021252dffe47169d6",
+            "p-6db8908ee5b05f887ebb5b51"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c6e08ff955c74c8fffb07a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13b9fe3b0d9c112a2507b9a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Survivor of the merge of lk-bd9ab673-f35a-4d9b-8c72-15862cc4ad9f; answer and linking terms of art. 11/1, § 1, third to fifth subparagraphs, stay in lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40."
+    },
+    {
+      "propositionId": "lk-f2920043-ee89-4f94-89af-c178dfe2187d",
+      "inputSha256": "66b4765ef5f30d8cb6d66efcac33d62f6e4eee3f954fb636417c9aa3fb33bde5",
+      "outputSha256": "1bdc1a50edd196cdc2b4cb11a46578a42fc7ed63b6899efae90a33c0e3547184",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[orchestrator run-lr5-orchestrator] Energiebesluit art. 7.12.1 demolition-and-rebuilding premium: twin lk-eed6af13-dd44-4343-9f89-0cfb637f06d0 was corrected to say the scheme is closed (natural persons only, within the budget, § 1; permit applied for from 1 October 2018 and granted by 31 December 2025, or refused by then and granted on appeal, § 2; registration within three months of the permit, § 4). This record (§ 7 reduced-VAT exclusion) does not state that period in its own text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "State the closed period in the record with quotations from §§ 1, 2 and 4.",
+          "resolutionNote": "Verified against art. 7.12.1, version 1535852 from 1 January 2026 (the only archived version; the Government decree of 29 May 2026 does not mention art. 7.12.1, text search): the record did not state the period. Added a condition with quotations from § 1 (natural persons, budget), § 2, first paragraph, 3° and 6° and third paragraph (permit applied for from 1 October 2018, granted by 31 December 2025, or refused by then and granted on appeal) and § 4, first paragraph (registration within three months); title now names the paragraph and the closure; version note and LR5 line added.",
+          "resolutionEvidence": [
+            "p-e498a78de06da55cc2898827",
+            "p-822ee0052485dd0dd0de5ec4",
+            "p-392321e7d6a1387349e0ccac"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e87c6e77df430501ab97b023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-1504c132-0357-48b4-8c6e-71e64caa71ff",
+      "inputSha256": "628d59af913861936ad37fdc6355ef44c960768a50677c1bd242e1a22a013c60",
+      "outputSha256": "0c0050f74adff418b26fb6fa18fb3fe52d8ece43fb554eb21e5a2494cbc6350d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[orchestrator run-lr5-orchestrator] Energiebesluit art. 7.12.1 demolition-and-rebuilding premium: twin lk-eed6af13-dd44-4343-9f89-0cfb637f06d0 was corrected to say the scheme is closed (natural persons only, within the budget, § 1; permit applied for from 1 October 2018 and granted by 31 December 2025, or refused by then and granted on appeal, § 2; registration within three months of the permit, § 4). This record (§ 4 registration period) does not state that period in its own text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "State the closed period in the record with quotations from §§ 1, 2 and 4.",
+          "resolutionNote": "Verified against art. 7.12.1, version 1535852 from 1 January 2026 (the only archived version; the Government decree of 29 May 2026 does not mention art. 7.12.1, text search): the record did not state the period. Added a condition with quotations from § 1 (natural persons, budget), § 2, first paragraph, 3° and 6° and third paragraph (permit applied for from 1 October 2018, granted by 31 December 2025, or refused by then and granted on appeal) and § 4, first paragraph (registration within three months); title now names the paragraph and the closure; version note and LR5 line added.",
+          "resolutionEvidence": [
+            "p-e498a78de06da55cc2898827",
+            "p-822ee0052485dd0dd0de5ec4",
+            "p-392321e7d6a1387349e0ccac"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e87c6e77df430501ab97b023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "The formal review (REJECTED, Opus, 10 December 2026) bound the input digest and was set to null; it is re-recorded after review."
+    },
+    {
+      "propositionId": "lk-06218a2e-561e-4367-90d1-eaa3bea54e14",
+      "inputSha256": "8eb3a16538195212f2f653ffe655f76d9fea27179e4baa2e5c87bb7784ea20f5",
+      "outputSha256": "8f93ffc1f5b4af3582ca2606ef68a3528eab6f0beb92fa49c440a8f24d36670d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[orchestrator run-lr5-orchestrator] Energiebesluit art. 7.12.1 demolition-and-rebuilding premium: twin lk-eed6af13-dd44-4343-9f89-0cfb637f06d0 was corrected to say the scheme is closed (natural persons only, within the budget, § 1; permit applied for from 1 October 2018 and granted by 31 December 2025, or refused by then and granted on appeal, § 2; registration within three months of the permit, § 4). This record (§ 1 natural persons within budget) does not state that period in its own text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "State the closed period in the record with quotations from §§ 1, 2 and 4.",
+          "resolutionNote": "Verified against art. 7.12.1, version 1535852 from 1 January 2026 (the only archived version; the Government decree of 29 May 2026 does not mention art. 7.12.1, text search): the record did not state the period. Added a condition with quotations from § 1 (natural persons, budget), § 2, first paragraph, 3° and 6° and third paragraph (permit applied for from 1 October 2018, granted by 31 December 2025, or refused by then and granted on appeal) and § 4, first paragraph (registration within three months); title now names the paragraph and the closure; version note and LR5 line added.",
+          "resolutionEvidence": [
+            "p-e498a78de06da55cc2898827",
+            "p-822ee0052485dd0dd0de5ec4",
+            "p-392321e7d6a1387349e0ccac"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e87c6e77df430501ab97b023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "The formal review (REJECTED, Opus, 10 December 2026) bound the input digest and was set to null; it is re-recorded after review."
+    },
+    {
+      "propositionId": "lk-c91001ba-50d3-4b25-a13f-b06b9f739323",
+      "inputSha256": "b9ccac957bc518dee19a63df38bb5b0f683e49b77e318924dff123b80bfead22",
+      "outputSha256": "638a9ac750cf243b679065853974a1461840191701f58e0520aed3b476c8a6fa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[orchestrator run-lr5-orchestrator] Energiebesluit art. 7.12.1 demolition-and-rebuilding premium: twin lk-eed6af13-dd44-4343-9f89-0cfb637f06d0 was corrected to say the scheme is closed (natural persons only, within the budget, § 1; permit applied for from 1 October 2018 and granted by 31 December 2025, or refused by then and granted on appeal, § 2; registration within three months of the permit, § 4). This record (§ 6, 4° EPB recovery) does not state that period in its own text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "State the closed period in the record with quotations from §§ 1, 2 and 4.",
+          "resolutionNote": "Verified against art. 7.12.1, version 1535852 from 1 January 2026 (the only archived version; the Government decree of 29 May 2026 does not mention art. 7.12.1, text search): the record did not state the period. Added a condition with quotations from § 1 (natural persons, budget), § 2, first paragraph, 3° and 6° and third paragraph (permit applied for from 1 October 2018, granted by 31 December 2025, or refused by then and granted on appeal) and § 4, first paragraph (registration within three months); title now names the paragraph and the closure; version note and LR5 line added.",
+          "resolutionEvidence": [
+            "p-e498a78de06da55cc2898827",
+            "p-822ee0052485dd0dd0de5ec4",
+            "p-392321e7d6a1387349e0ccac"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e87c6e77df430501ab97b023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-6a42d6e9-2f06-4aa0-a2ec-3ab98b960d82",
+      "inputSha256": "048863c42074cf3d8c1ebae8e330ad8a73b5a7c70b65dee7f047b424a8b474e6",
+      "outputSha256": "179a05ab3c102834967a933c66f475ac95d1fed450966867a58b5d7f99d736dc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[orchestrator run-lr5-orchestrator] Besluit Vlaamse Codex Wonen van 2021 art. 5.49 (first to third paragraphs, fourth paragraph 2° and sixth paragraph) bundles separate conditions; twin lk-e88587a9-72c0-482c-874b-44b3f34ced26 was split into lk-3ec3fcd7-e74e-488d-90dd-382ad30c7b79 (fourth paragraph 1°) and lk-79006e0b-a530-4655-89db-580291d939a6 (fourth paragraph 3°). Split this record the same way.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "One rule per successor.",
+          "resolutionNote": "Verified in art. 5.49 version 1550864 (from 10 October 2026): the EPC-label condition (second paragraph, with the third-paragraph exceptions), the flood-safety condition (fourth paragraph, 2°, above 5,000 m²) and the overheating condition (sixth paragraph, art. 5.51 § 2 premiums only, above 2,000 m²) have different triggers, proof and exceptions. Split into lk-68851958-996d-434d-a657-c9145198df51 (first to third paragraphs), lk-11bfd28a-e9e7-4a29-8c69-4a80c2e9a1cb (fourth paragraph, 2°, with art. 5.54, 6° declaration) and lk-852b2b98-f41e-426e-8a86-088f6908bd61 (sixth paragraph, with the art. 5.54, 7° declaration noted); original marked SPLIT and kept as history.",
+          "resolutionEvidence": [
+            "p-429e2602aec6ba7f0bd51c67",
+            "p-9d2ae7fe732847dfac63479e",
+            "p-50586b24aecd4a95a3122414"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d2ae7fe732847dfac63479e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50586b24aecd4a95a3122414",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80bb10e31258fc18e59b1147",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43c97b09d6b1674f456f004f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-68851958-996d-434d-a657-c9145198df51",
+        "lk-11bfd28a-e9e7-4a29-8c69-4a80c2e9a1cb",
+        "lk-852b2b98-f41e-426e-8a86-088f6908bd61"
+      ],
+      "notes": "No record has a typed edge to lk-6a42d6e9; lk-3ec3fcd7-e74e-488d-90dd-382ad30c7b79 and lk-79006e0b-a530-4655-89db-580291d939a6 (unassigned) name it in a limitation as stating the other art. 5.49 conditions; that text should now point to the three successors. Successors' new digests: lk-68851958-996d-434d-a657-c9145198df51 8901eef7310bde56233aa7ef308ea914f18eea80f7f59fc49dc853ee89503afa; lk-11bfd28a-e9e7-4a29-8c69-4a80c2e9a1cb 709970e6f47d9a6d52428542a2b0082d18f6149ace7da81371387f9960fa0651; lk-852b2b98-f41e-426e-8a86-088f6908bd61 cb1666a6621cd155cc1eb980e0396932d0ce2d4d19ab73e6dc30a0759f2ff09e."
+    },
+    {
+      "propositionId": "lk-9934b851-0df1-4f09-87f4-30d6aff14bdf",
+      "inputSha256": "2f36e5e58ad479104ee5f63ff32e784a77bd4e249268e3a1179e5b19e74514ac",
+      "outputSha256": "01abcc64b8efa69930a804c7e9ef96ecf62bef5d7dbb02209933b13f6ec4aaa6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] Energiebesluit art. 6.7.6 (public organisations' rooftop PV, governed by art. 6.7.7): twin lk-ff94d783-341c-4a56-aed6-c931f6aac2b0 (art. 6.7.2 data request) names art. 6.7.6 as an exception; add an EXCEPTION_TO edge from this record to lk-ff94d783 with its dependency digest if the text supports it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Add EXCEPTION_TO lk-ff94d783.",
+          "resolutionNote": "Supported by the text: art. 6.7.6 (version 1471367 from 24 June 2023, only archived version) begins 'In afwijking van artikel 6.7.2 tot en met 6.7.5'. EXCEPTION_TO edge to lk-ff94d783 added with evidence e1 (schema already 1.2.0); dependency digest recorded; title made self-contained (article, version, effect).",
+          "resolutionEvidence": ["p-a154499f549e6c2870b58841", "p-3e8c750b8a27bbf7adc7bf86"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e8d67d7e72e0df5501297c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ff94d783-341c-4a56-aed6-c931f6aac2b0": "16e7021c67a3e00d0c6ecae3cfd036f9d19016290ce067cdddcb5906393af643"
+      },
+      "unreadSources": [],
+      "notes": "lk-ff94d783 (unassigned) still says in a limitation that this record carries no EXCEPTION_TO edge to it; that sentence is now stale."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 after the edits; 8562 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 19 warnings (unrelated unresolved research gaps); LIFECYCLE_MISMATCH for lk-bd9ab673 resolved"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
