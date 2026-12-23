@@ -1,0 +1,451 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f2eaf469369b001429b4e611",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "startedAt": "2026-12-23T19:56:27Z",
+  "completedAt": "2026-12-23T20:01:29Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    }
+  ],
+  "assigned": [
+    "lk-1dfe4d18-8eed-411b-9edc-86d4393d72e7",
+    "lk-53ac5bda-c125-4904-aa32-7f38eac2e830",
+    "lk-795e0b5b-5484-4db8-9478-0dfd59ddb284",
+    "lk-81eb4f8e-b5d3-46e1-a693-4e5b3dd2b391",
+    "lk-97f0e961-a06a-4460-ac0a-540746bf9270",
+    "lk-a1fbafc9-3953-440c-b206-0a6cd14e95d0",
+    "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+    "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1dfe4d18-8eed-411b-9edc-86d4393d72e7",
+      "inputSha256": "4be94eaf2920353ad25994ea4aeb8e5a078a0c3cc1527429642cc5bb19be793d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f46bbba925346795895dd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf5ce0b2338df0fb7bf02f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d91ce628abcbcabaf9203a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68dc43fc54eb7879ec94127b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2c06420749bd1db6615ee92",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c": "d15ed66d63c9bf7ea6e93cdf5323278487a9d8334ef2aec0812860506b1414b1"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4be94eaf2920353ad25994ea4aeb8e5a078a0c3cc1527429642cc5bb19be793d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works in Flanders is often the holder of, or works under, an environmental permit for urban-development acts, so the rule bears on its projects.",
+        "blind": true
+      },
+      "notes": "Checked against art. 99 (Codex version 1548810, from 2026-08-20, no end date, no future version archived) in the archived consolidation: the per-phase paragraph is the last subparagraph of § 1, separate from § 3 (partial lapse). Quote, condition and timing match; no other ACTIVE record states the rule; dependency target lk-90cdd325 digest unchanged at base and origin/main."
+    },
+    {
+      "propositionId": "lk-53ac5bda-c125-4904-aa32-7f38eac2e830",
+      "inputSha256": "03f9e793d1922774bd5603b3d6ff4e313353636d02e68782496896da0e38dd54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says it was not researched whether the art. 101 suspension grounds affect the calculation, but art. 101 (version 1548811 from 2026-08-20) expressly suspends the two-, three- or five-year periods of art. 99 'in voorkomend geval verlengd conform artikel 99, § 1', so the suspension also applies to an extended period.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence with: art. 101 suspends the periods of art. 99, where applicable as extended under art. 99, § 1 (see lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f46bbba925346795895dd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf5ce0b2338df0fb7bf02f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d91ce628abcbcabaf9203a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68dc43fc54eb7879ec94127b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2c06420749bd1db6615ee92",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c": "d15ed66d63c9bf7ea6e93cdf5323278487a9d8334ef2aec0812860506b1414b1"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "03f9e793d1922774bd5603b3d6ff4e313353636d02e68782496896da0e38dd54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works in Flanders is often the holder of, or works under, an environmental permit for urban-development acts, so the rule bears on its projects.",
+        "blind": true
+      },
+      "notes": "All five quotes match art. 99, § 1, second and third subparagraphs (version 1548810). Actor, request form and deadline (secured mail, at least three months before the end of the original two-year period, on pain of lapse), the two exhaustive refusal grounds, the decision deadline, deemed approval and the two-year extension of points 3° to 6° (not 2°) are correct. One extension procedure, atomic; no other ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-795e0b5b-5484-4db8-9478-0dfd59ddb284",
+      "inputSha256": "74bf77fb488586de5b3aef3d10754fd199b880518bd13c25149d6eca80227514",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The second exception also restates the art. 56, second paragraph, rule that publication on the competent authority's website counts as the posting of arts. 35, 49 and 54 of the decree; that is part of the forms-of-publication rule already stated in lk-3f9e418e-779b-4035-9e8a-0bb0de7d9426 and is not a qualification of the art. 59 poster duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e9"
+          ],
+          "proposedCorrection": "Keep only the town-hall/provincial-house poster under art. 56, second paragraph, 1°, and refer to lk-3f9e418e for the website publication rule.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-146cd93670e5c1a5c4daf5fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b64babaffd37c626a46f80d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9425d1098d7867277dd750f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab1456ab2f9d0acc6f1f116d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34daacbefac5f66ac4e0bfd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-695c7afd66b9b0dd91580af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e252d849a63cdda8b62a281",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fe5fa88679354ee7ccc497d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-811dad4af07d3bea43a88ce4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3f9e418e-779b-4035-9e8a-0bb0de7d9426": "92de6c86f8a04e2292205f4186c50a82058d44e1dfc68efa91ebd100e91beb86"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "74bf77fb488586de5b3aef3d10754fd199b880518bd13c25149d6eca80227514",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as permit applicant in Flanders must put up and keep the decision poster on site, so the rule bears on its projects.",
+        "blind": true
+      },
+      "notes": "Art. 59 (version 1406287 from 2020-10-23, no end date, no future versions in the archived Government decree) read in full with arts. 20, 55, 56, 57 and 58: cases, format, heading, ten-day/thirty-day timing, placement, start-date declaration and the § 3 derogation all match. The art. 20 reference in the declaration is as written in the archived text. No other ACTIVE record states the poster duty."
+    },
+    {
+      "propositionId": "lk-81eb4f8e-b5d3-46e1-a693-4e5b3dd2b391",
+      "inputSha256": "09630d316a1b37dc77cc827c53db1d4fd8c757529f9dfc8cf590a5b4ae4bb0c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2e252d849a63cdda8b62a281",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-695c7afd66b9b0dd91580af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-146cd93670e5c1a5c4daf5fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b64babaffd37c626a46f80d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "09630d316a1b37dc77cc827c53db1d4fd8c757529f9dfc8cf590a5b4ae4bb0c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as permit applicant in Flanders may be asked for declarations or evidence about the publication of its permit decision, so the rule bears on its projects.",
+        "blind": true
+      },
+      "notes": "Art. 58 (single version 1283674 from 2017-02-23) quoted exactly; actor alternatives, trigger (dispute and request) and absence of a period are correctly stated. Atomic; no ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-97f0e961-a06a-4460-ac0a-540746bf9270",
+      "inputSha256": "a1061d63588ba34518d6aca4e4b0303312e5dc6dc16ff4047c61d66791f25667",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f2bf2bea24efdafd7c281f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcbe2cd52795fd251ff8fd05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a1061d63588ba34518d6aca4e4b0303312e5dc6dc16ff4047c61d66791f25667",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may file or support environmental permit applications and notifications in Flanders, so the filing rule bears on its office work.",
+        "blind": true
+      },
+      "notes": "Art. 14/1 (version 1479317, 2023-08-18 to the 2999-12-31 placeholder) read in full: the list, the French-language derogation and the fifth and sixth paragraph powers match; the 3000-01-01 future version (1513320) is correctly kept out; art. 153/1 (version 1406315) is only a cross-reference. The seventh paragraph defines the internal case-handling system and is not needed for the rule. No ACTIVE duplicate; lk-5af706ec states art. 153/1, not this list."
+    },
+    {
+      "propositionId": "lk-a1fbafc9-3953-440c-b206-0a6cd14e95d0",
+      "inputSha256": "802a769050fa6943e581b0966f150b2e68b8cf868a6172d8e32c1480f0ba38d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f2bf2bea24efdafd7c281f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcbe2cd52795fd251ff8fd05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "802a769050fa6943e581b0966f150b2e68b8cf868a6172d8e32c1480f0ba38d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may file or support environmental permit applications and notifications in Flanders, so the filing rule bears on its office work.",
+        "blind": true
+      },
+      "notes": "Art. 14/1, fourth paragraph (version 1479317) quoted exactly; discretionary request ('kan'), actors including the appellant and 'onverwijld' are correct; the future version 1513320 has no such paragraph and is correctly excluded. Atomic; no ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+      "inputSha256": "5027120d2385523ef5b3ccf7a11ef5fef348cce7a0650faf5900a40fc66bcd2f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-53ac5bda-c125-4904-aa32-7f38eac2e830",
+        "lk-1dfe4d18-8eed-411b-9edc-86d4393d72e7"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins the extension procedure of art. 99, § 1, second and third subparagraphs, with the separate per-phase counting rule of the last subparagraph of § 1, which has its own trigger and consequence.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Already split: lifecycle SPLIT with successors lk-53ac5bda (extension) and lk-1dfe4d18 (per-phase counting), both reviewed in this package.",
+          "resolutionEvidence": [
+            "e1",
+            "e5"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f46bbba925346795895dd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf5ce0b2338df0fb7bf02f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d91ce628abcbcabaf9203a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68dc43fc54eb7879ec94127b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2c06420749bd1db6615ee92",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5027120d2385523ef5b3ccf7a11ef5fef348cce7a0650faf5900a40fc66bcd2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works in Flanders is often the holder of, or works under, an environmental permit for urban-development acts, so the rule bears on its projects.",
+        "blind": false
+      },
+      "notes": "Historical compound record (lifecycle SPLIT); its quotes are accurate against version 1548810. Not blind: listed in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e",
+      "inputSha256": "ba869acb89ff69f909719bc73d6b5352296b35c4dd25a8e349c59e7d4ca179f8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-97f0e961-a06a-4460-ac0a-540746bf9270",
+        "lk-a1fbafc9-3953-440c-b206-0a6cd14e95d0"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins the digital-filing duty of art. 14/1, second paragraph, with the distinct fourth-paragraph duty to provide digitally drafted documents on the authority's request, and also states art. 153/1 as part of the action.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Already split: lifecycle SPLIT with successors lk-97f0e961 (filing list, derogation, powers) and lk-a1fbafc9 (fourth paragraph), both reviewed in this package.",
+          "resolutionEvidence": [
+            "e1",
+            "e3"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f2bf2bea24efdafd7c281f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcbe2cd52795fd251ff8fd05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ba869acb89ff69f909719bc73d6b5352296b35c4dd25a8e349c59e7d4ca179f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may file or support environmental permit applications and notifications in Flanders, so the filing rule bears on its office work.",
+        "blind": false
+      },
+      "notes": "Historical compound record (lifecycle SPLIT). Not blind: listed in knownReviewExposure. Graph note outside this package: lk-5af706ec still DEPENDS_ON this SPLIT record; its target should become lk-97f0e961."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.8
+    }
+  ]
+}
