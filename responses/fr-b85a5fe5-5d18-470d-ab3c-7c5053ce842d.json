@@ -1,0 +1,87 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T10:40:51Z",
+  "executorCommit": "59b1f0e86a9f279a534cbf982f453a45c9a53b80",
+  "requestCommit": "17b41d692ff6e6b05bff616a8567111b63ff232c",
+  "resourceUsage": {
+   "processCpuNanoseconds": 15497599,
+   "processPeakRssBytes": 690024448,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 15497385,
+   "waitedChildCpuNanoseconds": 122553000,
+   "waitedChildPeakRssBytes": 690024448
+  },
+  "runAttempt": "1",
+  "runId": "51311652333",
+  "startedAt": "2026-12-23T10:40:50Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-b85a5fe5-5d18-470d-ab3c-7c5053ce842d",
+ "requestSha256": "b98e13b6a81b8ff99057a01492d92e2d44009dcde12cef7e54b45c86ba97d539",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-23T14:40:10Z",
+     "fence": 744,
+     "packageId": "lp-40180132b56ee1c52429717b",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-a",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 628,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 1,
+     "COMPLETE": 278,
+     "IMPROVING": 0,
+     "QUEUED": 348,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 744
+   },
+   "membersBlocked": 66,
+   "membersCompleted": 2740,
+   "revision": 1143,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 1,
+    "COMPLETE": 278,
+    "IMPROVING": 0,
+    "QUEUED": 464,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-rb5a",
+ "status": "OK"
+}
