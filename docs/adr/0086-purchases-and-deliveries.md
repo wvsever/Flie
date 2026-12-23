@@ -34,7 +34,7 @@ Two questions decide whether the agent may accept this ADR:
 
 ## Amendment: the supplier's invoice (23 December 2026)
 
-Accepted by the agent on 23 December 2026, on the same grounds as above: no new kind of personal data, and no legal rule as a block. Migration `0144_supplier_invoice_orders.sql`. It builds on received invoices ([ADR 0080](0080-supplier-invoices.md)).
+Accepted by the agent on 23 December 2026, on the same grounds as above: no new kind of personal data, and no legal rule as a block. Migration `0149_supplier_invoice_orders.sql`. It builds on received invoices ([ADR 0080](0080-supplier-invoices.md)).
 
 - **A person chooses.** An administrator picks the order a received invoice or credit note belongs to and types the quantities it charges. The page lists the supplier's own orders first and proposes nothing: ADR 0080 stores no invoice lines, so there is nothing to read them from. A document belongs to one order; an order can have several documents.
 - **The server compares.** Per order line, everything invoiced less everything credited is set against what arrived. The document's amount without VAT is set against its quantities at the order's prices, with one cent per line for rounding. While a price is missing the page says that the amount was not compared.

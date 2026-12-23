@@ -1,4 +1,4 @@
--- Migration 0144: which purchase order a received invoice belongs to, and whether a person approved
+-- Migration 0149: which purchase order a received invoice belongs to, and whether a person approved
 -- it (BC13, ADR 0086 amendment). One order per document; an order can have several invoices and
 -- credit notes. Quantities are whole thousandths of the order line's unit, positive on a credit
 -- note too. The record goes with its invoice or its order, whichever is deleted first.
