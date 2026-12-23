@@ -29,6 +29,10 @@ test('a supervisor reads the dust rules on a Flemish site only', async ({ browse
   const supervisor = await context.newPage();
   await signInAs(supervisor, /Sam Supervisor/);
   await inRegion(supervisor, 'flanders');
+  // The stored site has no region and the choice is one row for the whole company, so the server's
+  // answer is a stub as well; the backend tests cover the real one.
+  let rules = ['dust'];
+  await supervisor.route('**/regional-rules', (route) => route.fulfill({ json: { rules } }));
   await supervisor.goto(`/sites/${HARBOUR}`);
   const card = supervisor.getByRole('region', { name: 'Dust on site (Flanders)' });
   await expect(card).toContainText('at least one of these measures');
@@ -39,10 +43,7 @@ test('a supervisor reads the dust rules on a Flemish site only', async ({ browse
     supervisor.getByRole('heading', { name: 'Lowering groundwater (Flanders)' }),
   ).toHaveCount(0);
 
-  // The choice is one row for the whole company, so the switched-on answer is a stub.
-  await supervisor.route('**/regional-rules', (route) =>
-    route.fulfill({ json: { rules: ['dust', 'dewatering'] } }),
-  );
+  rules = ['dust', 'dewatering'];
   await supervisor.reload();
   const water = supervisor.getByRole('region', { name: 'Lowering groundwater (Flanders)' });
   await expect(water).toContainText('less than 1,000 m³ pumped a day');
