@@ -57,9 +57,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
             i18n.t('payroll.agencyLink')
           }}</a>
           · <a routerLink="wage-categories">{{ i18n.t('payroll.wageLink') }}</a> ·
-          <a routerLink="travel-days">{{ i18n.t('payroll.travelLink') }}</a>
-        </p>
-        <p class="small">
+          <a routerLink="travel-days">{{ i18n.t('payroll.travelLink') }}</a> ·
           <a routerLink="weather-stops">{{ i18n.t('payroll.weatherLink') }}</a>
         </p>
       </header>

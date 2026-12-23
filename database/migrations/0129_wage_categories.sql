@@ -1,4 +1,4 @@
--- Migration 0131: the wage category of a manual worker, from a date (BC35, ADR 0077). The employer
+-- Migration 0129: the wage category of a manual worker, from a date (BC35, ADR 0077). The employer
 -- decides it (PC 124 agreement of 12 June 2014 on worker categories, art. 12); an administrator
 -- records it, and the payroll file repeats it on the worker's lines. No wage is stored, and
 -- nothing reads it to refuse anything.

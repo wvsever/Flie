@@ -1,4 +1,4 @@
--- Migration 0129: the detailed statement behind a claim on a public works contract (BC25, ADR
+-- Migration 0131: the detailed statement behind a claim on a public works contract (BC25, ADR
 -- 0094; royal decree of 14 January 2013, art. 95, § 1). One row per item with the quantity carried
 -- out in this claim. The text, unit and price are kept as they were, so a statement already sent
 -- does not change with the quotation. Earlier quantities are added up from the earlier claims.
