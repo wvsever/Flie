@@ -1,0 +1,74 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T11:22:31Z",
+  "executorCommit": "0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+  "requestCommit": "1ccb12d12d7e89ae44402dee859113293bed8c9f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 988724593,
+   "processPeakRssBytes": 728055808,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 988724113,
+   "waitedChildCpuNanoseconds": 199562000,
+   "waitedChildPeakRssBytes": 728055808
+  },
+  "runAttempt": "1",
+  "runId": "51319043165",
+  "startedAt": "2026-12-23T11:22:30Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "reconciliation-claims/lp-b7c3552272b937f27958163d/799",
+   "sha256": "3736336f59774f97e4a462cde687dd4816ab50bc2d4001d2602086d239955993"
+  },
+  {
+   "bytes": 39,
+   "path": "staged-reconciliation/hr-0327f699821b66f18ea3e4db9b11610b3649c79004c0555f9a3ca753f9b25d6b",
+   "sha256": "3736336f59774f97e4a462cde687dd4816ab50bc2d4001d2602086d239955993"
+  },
+  {
+   "bytes": 39,
+   "path": "staged-reconciliation/hr-c1dfda2b30c49dcfbe0ba44a315f140701c9cd701cc11990eba83d9c6955e3b3",
+   "sha256": "3736336f59774f97e4a462cde687dd4816ab50bc2d4001d2602086d239955993"
+  },
+  {
+   "bytes": 39,
+   "path": "staged-reconciliation/hr-d4c49230af1b78fd0b77a7fd872c6948ad6ed4be3d0478084ea017866115dc3d",
+   "sha256": "3736336f59774f97e4a462cde687dd4816ab50bc2d4001d2602086d239955993"
+  },
+  {
+   "bytes": 9462,
+   "path": "submissions/fr-4639614e-ba8e-4410-b89e-9f5c84650651/reconciliation/hr-0327f699821b66f18ea3e4db9b11610b3649c79004c0555f9a3ca753f9b25d6b.json",
+   "sha256": "5c7ed8a60c0716f740374a4ff55edb0012cad6246c35975598d1b30ac7b9ad6b"
+  },
+  {
+   "bytes": 11285,
+   "path": "submissions/fr-4639614e-ba8e-4410-b89e-9f5c84650651/reconciliation/hr-c1dfda2b30c49dcfbe0ba44a315f140701c9cd701cc11990eba83d9c6955e3b3.json",
+   "sha256": "38462a0f83f2ac7da58d04645cb22b349663da099376462054d674206b33d23c"
+  },
+  {
+   "bytes": 12170,
+   "path": "submissions/fr-4639614e-ba8e-4410-b89e-9f5c84650651/reconciliation/hr-d4c49230af1b78fd0b77a7fd872c6948ad6ed4be3d0478084ea017866115dc3d.json",
+   "sha256": "d0c8b0d51cbbbd8fe88a7f382c3106f9f416a1d9062d4878f4e2bc140a180457"
+  }
+ ],
+ "operation": "submit.reconciliation",
+ "requestId": "fr-4639614e-ba8e-4410-b89e-9f5c84650651",
+ "requestSha256": "bddcdfd552d364709510dceeb072b0e9bd79bc4befd529ff5c3e1683ec2dd955",
+ "result": {
+  "fence": 799,
+  "next": "publish.prepare with submissionRequestIds",
+  "packageId": "lp-b7c3552272b937f27958163d",
+  "reconciliations": [
+   "hr-0327f699821b66f18ea3e4db9b11610b3649c79004c0555f9a3ca753f9b25d6b",
+   "hr-c1dfda2b30c49dcfbe0ba44a315f140701c9cd701cc11990eba83d9c6955e3b3",
+   "hr-d4c49230af1b78fd0b77a7fd872c6948ad6ed4be3d0478084ea017866115dc3d"
+  ],
+  "reviewerSession": "opus-rc279-20261223-a"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "opus-rc279-20261223-a",
+ "status": "OK"
+}
