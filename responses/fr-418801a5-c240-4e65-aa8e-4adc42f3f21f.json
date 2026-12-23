@@ -1,0 +1,75 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T18:33:56Z",
+  "executorCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "requestCommit": "8a8d12308ee1261e0758e86bb00bbd9fbdeba10e",
+  "resourceUsage": {
+   "processCpuNanoseconds": 140115157,
+   "processPeakRssBytes": 68587520,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 140115102,
+   "waitedChildCpuNanoseconds": 683021000,
+   "waitedChildPeakRssBytes": 68587520
+  },
+  "runAttempt": "1",
+  "runId": "51407807064",
+  "startedAt": "2026-12-23T18:33:52Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-418801a5-c240-4e65-aa8e-4adc42f3f21f",
+ "requestSha256": "2277e474f526f74370e437028ed6f3d917d2f740589057ecc525c111ffb57d75",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-23T22:33:54Z",
+   "fence": 1043,
+   "members": [
+    {
+     "digest": "11adc54ce0703130e548d9af493fa3d81a19835b8234b931f2b0e50baf29b3bd",
+     "id": "lk-0c201a87-3068-484f-9f62-e711e2b57bc3"
+    },
+    {
+     "digest": "f68e6b9ed365bd144e734a5d50dca77419b0e91f0ebd4198537dffcfb3839184",
+     "id": "lk-2378e5c4-7746-4bef-8c61-ef82401d3720"
+    },
+    {
+     "digest": "6e848131d402ddd3bec79441ace70a99936ceff1716d3caad81d65b84b28df61",
+     "id": "lk-78b5b661-649e-4ff0-a0ba-2ee068a1ef71"
+    },
+    {
+     "digest": "f2b20d05e9eb6602e65512b6b8d55b17503d2a0f19540ad979c1e337e1ff065b",
+     "id": "lk-d7bae88c-e777-4bf4-98f8-dd110065bd4b"
+    },
+    {
+     "digest": "c85df8f9abb4f9482a1bb7231627bb56be5e31280085cc25397d031375b73528",
+     "id": "lk-fe8546b7-f787-439d-8ec8-772d3e421692"
+    }
+   ],
+   "packageId": "lp-5e044ce3079ea9685a37a3a2",
+   "role": "REVIEWER",
+   "session": "claude-20261223-fr12",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [],
+  "fence": 1043,
+  "leaseUsable": true,
+  "preparedReview": {
+   "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+   "bundleSha256": "f4a8343238d3d342daf30defe2c53e35028cc8153a027339b54b93e4e785268e",
+   "packageId": "lp-5e044ce3079ea9685a37a3a2",
+   "requestId": "fr-983d5d47-6e60-41a7-82c1-bdd0d60fa38c",
+   "states": [
+    "INDEPENDENCE_BLOCKED",
+    "CONTEXT_INCOMPLETE"
+   ]
+  },
+  "replayed": false,
+  "revision": 1716
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-fr12",
+ "status": "OK"
+}
