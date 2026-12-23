@@ -142,6 +142,9 @@ export type RouteId =
   | 'workingTimeArrangements.list'
   | 'workingTimeArrangements.add'
   | 'workingTimeArrangement.remove'
+  | 'weekendNotices.list'
+  | 'weekendNotices.add'
+  | 'weekendNotice.remove'
   | 'workRulesHours.list'
   | 'workRulesHours.add'
   | 'workRulesHours.remove'
@@ -215,6 +218,11 @@ export type RouteId =
   | 'worksite.crewMessages.crew'
   | 'worksite.diary.get'
   | 'worksite.diary.write'
+  // Weather stops (BC6, ADR 0091).
+  | 'worksite.weatherStops.list'
+  | 'worksite.weatherStops.create'
+  | 'weatherStop.act'
+  | 'weatherStops.list'
   | 'me.crewMessages'
   | 'me.crewMessage.confirm'
   | 'worksite.snags.list'
@@ -546,6 +554,13 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/worksites/:id/diary',
     methods: { GET: 'worksite.diary.get', PUT: 'worksite.diary.write' },
   },
+  // Weather stops (BC6, ADR 0091): recorded on site, listed per month for the office.
+  {
+    path: '/worksites/:id/weather-stops',
+    methods: { GET: 'worksite.weatherStops.list', POST: 'worksite.weatherStops.create' },
+  },
+  { path: '/weather-stops', methods: { GET: 'weatherStops.list' } },
+  { path: '/weather-stops/:id/actions', methods: { POST: 'weatherStop.act' } },
   {
     path: '/worksites/:id/snags',
     methods: { GET: 'worksite.snags.list', POST: 'worksite.snags.create' },
@@ -741,6 +756,12 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/working-time/arrangements/:id',
     methods: { DELETE: 'workingTimeArrangement.remove' },
   },
+  // Letters to the social inspector on weekend and public-holiday work (BC22, ADR 0044).
+  {
+    path: '/working-time/weekend-notices',
+    methods: { GET: 'weekendNotices.list', POST: 'weekendNotices.add' },
+  },
+  { path: '/working-time/weekend-notices/:id', methods: { DELETE: 'weekendNotice.remove' } },
   // The hours the company's work rules state (BC41, ADR 0063).
   {
     path: '/working-time/work-rules',

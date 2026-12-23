@@ -6,6 +6,7 @@
  */
 import {
   MAX_ENTRIES_PER_REQUEST,
+  isCompanyWide,
   readCalendarEntry,
   sameEntry,
   type CalendarEntry,
@@ -26,18 +27,29 @@ function admin(actor: Actor | null): Result<Actor> {
   return hasPermission(actor.role, 'sites:manage') ? ok(actor) : fail({ kind: 'forbidden' });
 }
 
+/** The days off of a range: the whole company's, and apart those of one site or region. */
+export interface CalendarList {
+  readonly entries: CalendarEntry[];
+  readonly siteEntries: CalendarEntry[];
+}
+
+export const splitCalendar = (all: readonly CalendarEntry[]): CalendarList => ({
+  entries: all.filter(isCompanyWide),
+  siteEntries: all.filter((entry) => !isCompanyWide(entry)),
+});
+
 /** Entries that touch the inclusive range, for administrators. */
 export async function listCalendar(
   deps: PlanningDeps,
   actor: Actor | null,
   from: unknown,
   to: unknown,
-): Promise<Result<CalendarEntry[]>> {
+): Promise<Result<CalendarList>> {
   const allowed = admin(actor);
   if (!allowed.ok) return allowed;
   if (!isLocalDate(from) || !isLocalDate(to) || to < from || addDays(from, MAX_RANGE_DAYS) < to)
     return fail({ kind: 'invalid', field: 'from', reason: 'range' });
-  return ok(await deps.planning.calendarBetween(from, to));
+  return ok(splitCalendar(await deps.planning.calendarWithSites(from, to)));
 }
 
 /**
@@ -82,6 +94,19 @@ export async function addCalendarEntries(
     return same
       ? ok({ entries: entries.map((entry) => stored.get(entry.id) ?? entry), replayed: true })
       : fail({ kind: 'conflict', reason: 'mutation-reused' });
+  }
+  const siteIds = [...new Set(entries.flatMap((entry) => entry.worksiteId ?? []))];
+  if (siteIds.length > 0) {
+    const known = new Set((await deps.store.listWorksites(siteIds)).map((site) => site.id));
+    const index = entries.findIndex(
+      ({ worksiteId }) => worksiteId !== undefined && !known.has(worksiteId),
+    );
+    if (index >= 0)
+      return fail({
+        kind: 'invalid',
+        field: `entries[${String(index)}].worksiteId`,
+        reason: 'unknown',
+      });
   }
   const now = new Date(deps.clock.now()).toISOString();
   if ((await deps.planning.addCalendarEntries(entries, allowed.value.userId, now)) !== 'added')

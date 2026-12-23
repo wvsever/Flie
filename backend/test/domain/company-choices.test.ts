@@ -33,6 +33,7 @@ describe('company choices', () => {
       economicNoticeAdvice: null,
       // Accepted by the owner on 16 December 2026; a company may switch it off.
       groundPlansNote: true,
+      weatherListActivity: null,
     });
   });
 
@@ -140,6 +141,7 @@ describe('company choices', () => {
       ['economicNoticeCount', 'saturdays'],
       ['economicNoticeCount', 1],
       ['economicNoticeAdvice', 'Jan Peeters'],
+      ['weatherListActivity', 'maybe'],
     ] as const)
       expect(
         readChoiceValues({ ...body, economicNoticeCount: 'weekdays', [field]: value }),

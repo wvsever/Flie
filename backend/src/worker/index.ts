@@ -70,6 +70,10 @@ import { D1SiteDiaryStore } from './adapters/d1-site-diary-store';
 import * as snags from '../application/snags';
 import type { SnagDeps } from '../application/snags';
 import { D1SnagStore } from './adapters/d1-snag-store';
+import * as weatherStops from '../application/weather-stops';
+import { D1WeatherStopStore } from './adapters/d1-weather-stop-store';
+import * as weekendWork from '../application/weekend-work';
+import { D1WeekendNoticeStore } from './adapters/d1-weekend-notice-store';
 import * as groundWorks from '../application/ground-works';
 import { D1GroundWorksStore } from './adapters/d1-ground-works-store';
 import * as projectLinks from '../application/project-links';
@@ -302,6 +306,8 @@ interface Context {
     SiteDiaryDeps &
     SnagDeps &
     groundWorks.GroundWorksDeps &
+    weatherStops.WeatherStopDeps &
+    weekendWork.WeekendNoticeDeps &
     PhotoDeps &
     MaterialDeps &
     ChainDeps &
@@ -1053,6 +1059,36 @@ const SITE_HANDLERS = {
       const result = await siteDiary.writeDiaryEntry(c.sites, c.actor, id(c), body);
       return respond(c, result, (value) => value);
     }),
+  // Weather stops (BC6, ADR 0091).
+  'worksite.weatherStops.list': siteRead(
+    (c) => weatherStops.readSiteStops(c.sites, c.actor, id(c), c.url.searchParams.get('date')),
+    (value) => value,
+  ),
+  'worksite.weatherStops.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await weatherStops.recordStop(c.sites, c.actor, id(c), body);
+      // A replay answers 200 with the stored stop, so a resend from the outbox is safe.
+      return respond(
+        c,
+        result,
+        (value) => value.stop,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'weatherStop.act': siteMutation(async (c, b) => {
+    const result = await weatherStops.actOnStop(c.sites, c.actor, id(c), b);
+    return result.ok ? { ok: true, value: result.value.stop } : result;
+  }),
+  'weatherStops.list': siteRead(
+    (c) =>
+      weatherStops.listStops(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (stops) => ({ stops }),
+  ),
   'worksite.snags.list': siteRead(
     (c) => snags.listSiteSnags(c.sites, c.actor, id(c)),
     (value) => value,
@@ -1299,7 +1335,7 @@ const SITE_HANDLERS = {
         c.url.searchParams.get('from'),
         c.url.searchParams.get('to'),
       ),
-    (entries) => ({ entries }),
+    (list) => ({ ...list }),
   ),
   'calendar.entries.add': siteMutation(
     (c, b) => calendar.addCalendarEntries(c.sites, c.actor, b),
@@ -1963,6 +1999,31 @@ const WORKING_TIME_ARRANGEMENT_HANDLERS = {
     }),
   'workingTimeArrangement.remove': siteRead(
     (c) => workingTimeArrangements.removeArrangement(arrangementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  // Letters on weekend and public-holiday work (amendment of 23 December 2026).
+  'weekendNotices.list': siteRead(
+    (c) =>
+      weekendWork.listNotices(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (value) => value,
+  ),
+  'weekendNotices.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await weekendWork.addNotice(c.sites, c.actor, body);
+      return respond(
+        c,
+        result,
+        (value) => value.notice,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'weekendNotice.remove': siteRead(
+    (c) => weekendWork.removeNotice(c.sites, c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -3270,6 +3331,8 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     visits: new D1VisitStore(env.DB),
     crewMessages: new D1CrewMessageStore(env.DB),
     siteDiary: new D1SiteDiaryStore(env.DB),
+    weatherStops: new D1WeatherStopStore(env.DB),
+    weekendNotices: new D1WeekendNoticeStore(env.DB),
     snags: new D1SnagStore(env.DB),
     groundWorks: new D1GroundWorksStore(env.DB),
     photos: new D1PhotoStore(env.DB),
@@ -3292,6 +3355,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     planning: new D1PlanningStore(env.DB),
     absenceRequests: new D1AbsenceRequestStore(env.DB),
     payroll: new D1PayrollStore(env.DB),
+    choices: new D1CompanyChoicesStore(env.DB),
     retention: new D1RetentionStore(env.DB),
     objects: objectStore(env),
     sha256Hex: sha256OfBytes,

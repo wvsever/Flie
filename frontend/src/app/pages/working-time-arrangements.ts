@@ -21,6 +21,9 @@ const KINDS: readonly ArrangementKind[] = [
   'nine-hour-day',
   'overtime-agreement',
   'saturday-agreement',
+  'saturday-in-rules',
+  'sunday-in-rules',
+  'holiday-in-rules',
 ];
 const WORKER_KINDS: readonly ArrangementKind[] = ['overtime-agreement', 'saturday-agreement'];
 const MAX_REFERENCE = 160;

@@ -10,4 +10,9 @@ export default [
     path: 'agency-invoices',
     loadComponent: () => import('./agency-invoices').then((m) => m.AgencyInvoices),
   },
+  // The month's hours lost to weather stops (BC6, ADR 0091).
+  {
+    path: 'weather-stops',
+    loadComponent: () => import('./weather-month').then((m) => m.WeatherMonth),
+  },
 ] satisfies Routes;

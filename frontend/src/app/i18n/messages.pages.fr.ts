@@ -327,8 +327,11 @@ export const pagesFr: PageMessages = {
   'catchUp.overdue': 'En retard',
   'catchUp.granted': 'Accordé le {date}',
   'catchUp.unsettled': 'Non réglé',
+  'catchUp.constructionTitle': 'Repos compensatoire de la construction',
+  'catchUp.constructionHint':
+    'Accordé en vertu de l’arrêté royal n° 213 ou d’un accord de la CP 124 sur la réduction du temps de travail. Il ne compte pas comme repos pour le travail du dimanche ou des jours fériés.',
   'catchUp.source':
-    'Loi sur le travail du 16 mars 1971, art. 16, et loi sur les jours fériés du 4 janvier 1974, art. 11, telles que le projet les a lues ; non vérifié par un spécialiste. Flie ne sait pas si une dérogation ou un accord sectoriel fixe une autre règle, et ne compte pas le repos compensatoire de la construction de l’arrêté royal n° 213. Si le contrat a été suspendu, par exemple pour maladie, le repos pour le travail un jour férié est dû dans les six semaines qui suivent la fin de la suspension, et avant la fin d’un préavis (loi sur les jours fériés, art. 11) ; Flie ne le voit pas, vérifiez donc d’abord une ligne en retard. Pour un travailleur à temps partiel, le repos est égal à la durée réelle du travail presté le jour férié (arrêté royal du 18 avril 1974, art. 1bis). L’employeur avertit le fonctionnaire désigné par le Roi au plus tard huit jours après le jour férié, et avant que le repos soit accordé (loi sur les jours fériés, art. 13 § 3).',
+    'Loi sur le travail du 16 mars 1971, art. 16, et loi sur les jours fériés du 4 janvier 1974, art. 11, telles que le projet les a lues ; non vérifié par un spécialiste. Flie ne sait pas si une dérogation ou un accord sectoriel fixe une autre règle. Le repos compensatoire de la construction figure à part. Si le contrat a été suspendu, par exemple pour maladie, le repos pour le travail un jour férié est dû dans les six semaines qui suivent la fin de la suspension, et avant la fin d’un préavis (loi sur les jours fériés, art. 11) ; Flie ne le voit pas, vérifiez donc d’abord une ligne en retard. Pour un travailleur à temps partiel, le repos est égal à la durée réelle du travail presté le jour férié (arrêté royal du 18 avril 1974, art. 1bis). L’employeur avertit le fonctionnaire désigné par le Roi au plus tard huit jours après le jour férié, et avant que le repos soit accordé (loi sur les jours fériés, art. 13 § 3).',
   'timesheets.yearlyLink':
     'Heures par an (construction) : heures du samedi et heures au-delà des limites',
   'arrangements.yearlyLink':
@@ -446,6 +449,15 @@ export const pagesFr: PageMessages = {
     'L’accord écrit du travailleur pour prester des heures supplémentaires volontaires, au plus 360 heures par année civile depuis le 1er avril 2026 (loi sur le travail, art. 25bis). Les remarques au-delà de 8 et 40 heures le mentionnent.',
   'arrangements.hint.saturday-agreement':
     'L’accord écrit et volontaire du travailleur pour travailler le samedi, conservé sur le chantier, au plus 96 heures par an (arrêté royal n° 213, art. 7, § 2, ouvriers de la construction). Il ne remplace ni l’accord de la délégation syndicale ou le protocole d’adhésion, ni les trois cas énumérés.',
+  'arrangements.kind.saturday-in-rules': 'Travail du samedi dans le règlement de travail',
+  'arrangements.kind.sunday-in-rules': 'Travail du dimanche dans le règlement de travail',
+  'arrangements.kind.holiday-in-rules': 'Travail des jours fériés dans le règlement de travail',
+  'arrangements.hint.saturday-in-rules':
+    'Votre règlement de travail prévoit ce travail : aucune lettre à l’inspecteur social n’est donc nécessaire (loi du 6 avril 1960, art. 5). Gardez le règlement de travail disponible sur le chantier. Cela ne remplace pas la dérogation elle-même.',
+  'arrangements.hint.sunday-in-rules':
+    'Votre règlement de travail prévoit ce travail : aucune lettre à l’inspecteur social n’est donc nécessaire (loi du 6 avril 1960, art. 5). Gardez le règlement de travail disponible sur le chantier. Cela ne remplace pas la dérogation elle-même.',
+  'arrangements.hint.holiday-in-rules':
+    'Votre règlement de travail prévoit ce travail : aucune lettre à l’inspecteur social n’est donc nécessaire (loi du 6 avril 1960, art. 5). Gardez le règlement de travail disponible sur le chantier. Cela ne remplace pas la dérogation elle-même.',
   'arrangements.worker': 'Travailleur',
   'arrangements.workerChoose': 'Choisissez un travailleur',
   'arrangements.unknownWorker': 'un ancien travailleur',
@@ -543,6 +555,73 @@ export const pagesFr: PageMessages = {
   'planWorkRules.planned':
     'Le temps planifié va du début à la fin, sans pauses. Simple conseil : le planning se publie quand même.',
   'planWorkRules.settingsLink': 'Horaires du règlement de travail',
+  // Weekend and holiday work, and notes from the plan (BC22, ADR 0044).
+  'planTime.title': 'Temps de travail dans ce planning',
+  'planTime.letterLink': 'Rédiger la lettre ou indiquer que le règlement de travail le prévoit',
+  'planTime.workers': 'Remarques pour {n} travailleurs',
+  'planTime.next.ceiling':
+    'La durée prévue, pauses comprises, dépasse le plafond de la loi sur le travail, art. 27. Aller au-delà n’est permis que dans des cas comme un accident ou un travail urgent aux machines. Vérifiez les pauses ou modifiez le planning.',
+  'planTime.source':
+    'Conseils d’après le planning ; la publication reste possible. Le repos avant le premier service du lundi n’est pas vérifié ici. Loi sur le travail du 16 mars 1971, loi du 4 janvier 1974 relative aux jours fériés et loi du 6 avril 1960, telles que le projet les lit ; non vérifiées par un spécialiste.',
+  'weekendWork.title': 'Travail le week-end et les jours fériés',
+  'weekendWork.intro':
+    'Les travaux de construction un samedi, un dimanche ou un jour férié que votre règlement de travail ne prévoit pas doivent être annoncés par lettre à l’inspecteur social. Flie remplit la lettre d’après le planning. Vous l’imprimez et l’envoyez.',
+  'weekendWork.none':
+    'Aucun travail n’est prévu un samedi, un dimanche ou un jour férié ces deux dernières semaines ni les quatre prochaines.',
+  'weekendWork.planned': 'Travailleurs : {n} · {from} à {to}',
+  'weekendWork.covered': 'Prévu par le règlement de travail. Gardez-le disponible sur le chantier.',
+  'weekendWork.notified': 'Annoncé le {date}',
+  'weekendWork.due': 'Avis à l’inspecteur social au plus tard le {date}',
+  'weekendWork.afterStart':
+    'Aucun avis enregistré. Si la veille n’était pas possible, il est dû dans les 24 heures après le début : au plus tard le {date} à {time}',
+  'weekendWork.missed':
+    'Aucun avis enregistré. Le dernier moment était le {date} à {time}. Si vous avez envoyé une lettre, enregistrez-la avec sa date.',
+  'weekendWork.changed':
+    'Le planning compte maintenant plus de travailleurs ou des heures plus longues que la lettre. Envisagez une nouvelle lettre.',
+  'weekendWork.write': 'Rédiger la lettre',
+  'weekendWork.inRules': 'Prévu par le règlement de travail',
+  'weekendWork.inRulesSaved':
+    'Enregistré : {kind} est prévu par le règlement de travail à partir de cette date. Vous pouvez le modifier dans les régimes de temps de travail.',
+  'weekendWork.printAgain': 'Imprimer à nouveau',
+  'weekendWork.remove': 'Supprimer l’avis',
+  'weekendWork.removed': 'Avis supprimé pour chaque jour de la lettre.',
+  'weekendWork.suggestion':
+    'Lettres cette année pour {kind} : {n}. Si vous prévoyez ce travail dans votre règlement de travail et le gardez disponible sur le chantier, aucune lettre n’est nécessaire (loi du 6 avril 1960, art. 5).',
+  'weekendWork.kind.saturday': 'le travail du samedi',
+  'weekendWork.kind.sunday': 'le travail du dimanche',
+  'weekendWork.kind.public-holiday': 'le travail des jours fériés',
+  'weekendWork.letter': 'Lettre à l’inspecteur social',
+  'weekendWork.to': 'Inspecteur social du district des travaux',
+  'weekendWork.toHint':
+    'Nom du service et adresse. Flie reprend la dernière adresse utilisée pour ce chantier, ou pour un autre chantier.',
+  'weekendWork.ground': 'Pourquoi le travail est permis ce jour-là',
+  'weekendWork.groundHint':
+    'Indiquez la dérogation que vous invoquez. Choisissez un exemple ou écrivez le vôtre ; Flie ne vérifie pas si elle s’applique.',
+  'weekendWork.ground.saturday-hours':
+    'Arrêté royal n° 213 du 26 septembre 1983, art. 7, § 2 : heures du samedi dans la construction',
+  'weekendWork.ground.more-work':
+    'Loi du 16 mars 1971 sur le travail, art. 25 : surcroît extraordinaire de travail, avec l’autorisation requise',
+  'weekendWork.ground.urgent':
+    'Loi du 16 mars 1971 sur le travail, art. 26 : accident, travaux urgents aux machines ou au matériel, ou nécessité imprévue',
+  'weekendWork.ground.sunday':
+    'Loi du 16 mars 1971 sur le travail, art. 12 : travaux qui peuvent être exécutés le dimanche',
+  'weekendWork.ground.holiday':
+    'Loi du 4 janvier 1974 relative aux jours fériés, art. 10 : travail permis parce qu’il peut être exécuté le dimanche',
+  'weekendWork.on': 'Date de la lettre',
+  'weekendWork.language':
+    'Passez d’abord Flie en néerlandais ou en français : la lettre suit la langue de votre écran.',
+  'weekendWork.record': 'Imprimer la lettre et enregistrer l’avis',
+  'weekendWork.recordHint':
+    'Flie n’envoie rien. Les textes lus ne disent pas si un e-mail vaut lettre.',
+  'weekendWork.recorded': 'Enregistré : annoncé le {date}. Envoyez maintenant la lettre imprimée.',
+  'weekendWork.subject': 'Avis de travaux de construction un samedi, un dimanche ou un jour férié',
+  'weekendWork.body':
+    'En application de l’article 5 de la loi du 6 avril 1960 et de l’article 2 de l’arrêté royal du 30 mai 1960, nous vous informons que des travaux sont ou ont été exécutés sur ce chantier les jours suivants :',
+  'weekendWork.letterDay': '{date}, de {from} à {to}, nombre de travailleurs : {n}',
+  'weekendWork.letterGround': 'Dérogation invoquée : {ground}',
+  'weekendWork.sign': 'Nom et signature :',
+  'weekendWork.source':
+    'Loi du 6 avril 1960 concernant l’exécution de travaux de construction, art. 4 et 5, et arrêté royal du 30 mai 1960, art. 2, tels que le projet les lit ; non vérifiés par un spécialiste. La loi vise les travaux qu’elle énumère, des terrassements à la construction métallique. Un employeur sans règlement de travail disponible sur le chantier ne peut invoquer de dérogation. Seuls les services planifiés sont montrés, pas le temps enregistré sans service planifié.',
   'committees.back': 'Paramètres',
   'committees.title': 'Commission paritaire',
   'committees.linkHint':
@@ -1541,6 +1620,31 @@ export const pagesFr: PageMessages = {
   'calendar.fileOriginHint': 'Vaut pour chaque ligne du fichier.',
   'calendar.fileAdd': 'Ajouter depuis le fichier ({n})',
   'calendar.fileAdded': 'Ajoutés depuis le fichier : {n}.',
+  'calendar.scope': 'Vaut pour',
+  'calendar.scope.company': "Toute l'entreprise",
+  'calendar.scope.regions': "Chantiers d'une région",
+  'calendar.scope.region': 'Chantiers : {region}',
+  'calendar.scope.sites': 'Un seul chantier',
+  'calendar.scope.oneSite': 'Un seul chantier',
+  'calendar.scopeHint':
+    "Un jour de congé pour une région ou un seul chantier ne marque que les postes qui y sont planifiés. Les travailleurs ne le voient pas sous Aujourd'hui et il ne compte ni dans la paie ni dans les congés. Celui d'une région ne vaut que pour les chantiers dont la région est encodée.",
+  'calendar.siteEntries': 'Seulement pour un chantier ou une région',
+  'calendar.siteEntriesHint': "Le planning n'avertit que pour les postes sur ces chantiers.",
+  'calendar.removeOneFor': 'Supprimer {name} pour {scope}, {period}',
+  'ical.title': "Ajouter depuis un fichier d'agenda (.ics)",
+  'ical.intro':
+    "Un fichier iCalendar, tel que l'exportent les applications d'agenda et les sites web. Un tel fichier ne dit pas de quel type de congé il s'agit : choisissez les événements et le type, puis recommencez pour un autre type. Rien n'est envoyé avant que vous n'ajoutiez.",
+  'ical.choose': 'Fichier iCalendar',
+  'ical.notCalendar': "Ce n'est pas un fichier iCalendar.",
+  'ical.read': 'Événements en {year} : {n}.',
+  'ical.otherYears': "Événements d'autres années : {n}. Changez l'année ci-dessus pour les voir.",
+  'ical.events': 'Ajouter ces événements de {year}',
+  'ical.known': 'déjà dans le calendrier',
+  'ical.skipped': 'Événements non lus : {n}. Ajoutez-les à la main si nécessaire.',
+  'ical.noName': 'Événement sans nom',
+  'ical.recurring': 'Il se répète selon une règle et le fichier ne donne pas ses dates.',
+  'ical.kind': 'Les ajouter comme',
+  'ical.add': 'Ajouter les événements choisis ({n})',
   'calendar.problem.date': 'Une date est illisible.',
   'calendar.problem.end-before-start': 'La fin est avant le début.',
   'calendar.problem.too-long': 'Un congé dure au plus 42 jours.',
@@ -1980,6 +2084,7 @@ export const pagesFr: PageMessages = {
   'payroll.periodEmpty': 'Pas encore d’heures ni de congés approuvés dans cette période.',
   'payroll.agencyLink':
     'Factures des agences d’intérim : les heures facturées à côté des heures approuvées',
+  'payroll.weatherLink': 'Heures perdues pour intempéries, par mois',
   'agency.title': 'Factures des agences d’intérim',
   'agency.hint':
     'Saisissez les heures que la facture d’une agence d’intérim indique pour chaque travailleur, comparez-les aux heures approuvées dans Flie et acceptez ou contestez chaque écart avec une note.',
@@ -2041,6 +2146,7 @@ export const pagesFr: PageMessages = {
   'payroll.kind.public-holiday': 'Jour férié pendant des vacances',
   'payroll.kind.rest-day': 'Jour de repos pendant des vacances (CP 124)',
   'payroll.kind.construction-catch-up-rest': 'Repos compensatoire construction (CP 124)',
+  'payroll.kind.weather-stop': 'Arrêt pour intempéries après le début du travail (construction)',
   'payroll.mappingTitle': 'Correspondance de paie',
   'payroll.mappingIntro':
     'Saisissez le code que votre prestataire de paie utilise pour chaque type d’heures ; Flie ne connaît les codes d’aucun prestataire. Une version enregistrée ne change jamais : pour modifier un code, enregistrez une nouvelle version à partir d’un lundi ultérieur.',
@@ -4186,6 +4292,7 @@ export const pagesFr: PageMessages = {
   'invoiceExport.failed': 'L’export s’est arrêté avant d’être complet. Réessayez.',
   // The site diary (BC7, ADR 0051).
   'sites.diary': 'Journal de chantier',
+  'sites.weatherStop': 'Arrêt pour intempéries',
   'sites.jumpTo': 'Sur cette page',
   'diary.back': 'Retour au chantier',
   'diary.title': 'Journal de chantier',
@@ -4234,6 +4341,64 @@ export const pagesFr: PageMessages = {
     'Quelqu’un a modifié la note de ce jour entre-temps. Rouvrez le jour pour la voir.',
   'diary.error.window':
     'Une note ne peut être écrite que pour aujourd’hui et les six jours précédents.',
+  // Weather stops (BC6, ADR 0091).
+  'weatherStop.title': 'Arrêt pour intempéries',
+  'weatherStop.offline':
+    'Pas de connexion. Ce que vous enregistrez ici reste sur ce téléphone et sera envoyé plus tard.',
+  'weatherStop.saved': 'Enregistré.',
+  'weatherStop.rejected': 'Une modification n’a pas été acceptée : {reason}',
+  'weatherStop.since': 'arrêté depuis {from}',
+  'weatherStop.between': 'arrêté de {from} à {to}',
+  'weatherStop.recordedBy': 'Enregistré par {name}',
+  'weatherStop.waiting': 'en attente d’envoi',
+  'weatherStop.withdrawn': 'Enregistré par erreur. Ne compte nulle part.',
+  'weatherStop.crewLater':
+    'L’équipe sera reprise du planning et du temps enregistré quand ceci arrivera dans Flie.',
+  'weatherStop.kept':
+    'L’équipe a dû rester disponible, avec une tâche à l’abri ou des vêtements de protection',
+  'weatherStop.resumeTime': 'Travail repris à',
+  'weatherStop.resume': 'Reprendre le travail',
+  'weatherStop.changeResume': 'Modifier l’heure',
+  'weatherStop.withdraw': 'Enregistré par erreur',
+  'weatherStop.otherWork': 'Autre travail ouvert sur ce chantier',
+  'weatherStop.otherWorkHint':
+    'Une suggestion : quelque chose ici est peut-être possible à l’abri.',
+  'weatherStop.new': 'Enregistrer un arrêt pour intempéries',
+  'weatherStop.time': 'Travail arrêté à',
+  'weatherStop.crew': 'Qui a été arrêté',
+  'weatherStop.record': 'Enregistrer l’arrêt',
+  'weatherStop.planned': 'prévu {times}',
+  'weatherStop.notPlanned': 'pas prévu ici',
+  'weatherStop.started': 'commencé à {time}',
+  'weatherStop.notStarted': 'aucun début enregistré',
+  'weatherStop.lost': '{hours} heures prévues perdues',
+  'weatherStop.workedDuring': '{hours} enregistrées pendant l’arrêt',
+  'weatherStop.noStart': 'aucun début enregistré avant l’arrêt, à vérifier',
+  'weatherStop.noPlan': 'rien de prévu pendant l’arrêt',
+  'weatherStop.left':
+    'Parti avant la reprise alors qu’il fallait rester disponible. Art. 4 : la moitié du salaire n’est peut-être pas due ; à vérifier avec le service de paie.',
+  'weatherStop.hoursHint':
+    'Les heures perdues sont les heures prévues pendant l’arrêt, moins le temps enregistré durant celui-ci. Les pauses prévues ne sont pas déduites. Flie n’affiche aucun montant et ne décide rien sur le salaire.',
+  'weatherStop.law.unknown':
+    'Si l’activité normale de votre entreprise figure sur la liste de l’arrêté royal du 16 décembre 1981, un ouvrier qui avait commencé garde le salaire de la journée. Votre secrétariat social peut le confirmer ; la réponse s’indique dans Paramètres, Choix de l’entreprise.',
+  'weatherStop.law.yes':
+    'Arrêté royal du 16 décembre 1981 : un ouvrier qui avait commencé garde le salaire de la journée. L’employeur peut payer la moitié pour les heures perdues si le fonds de sécurité d’existence paie le reste.',
+  'weatherStop.law.no':
+    'Votre entreprise a répondu que son activité normale ne figure pas sur la liste de l’arrêté royal du 16 décembre 1981. Demandez au service de paie comment payer les heures perdues.',
+  'weatherStop.error.stale':
+    'Quelqu’un a modifié cet arrêt entre-temps. Regardez-le à nouveau et refaites votre modification.',
+  'weatherStop.error.window':
+    'Un arrêt peut être enregistré ou modifié pour aujourd’hui et les six jours précédents.',
+  'weatherStop.error.notAtSite':
+    'Une personne choisie n’était ni prévue, ni affectée, ni enregistrée sur ce chantier ce jour-là.',
+  'weatherStop.error.beforeStop': 'Le travail reprend après l’arrêt. Vérifiez l’heure.',
+  'weatherStop.error.noCrew': 'Personne n’était prévu ou enregistré sur ce chantier ce jour-là.',
+  'weatherMonth.title': 'Heures perdues pour intempéries',
+  'weatherMonth.intro': 'Par ouvrier et par mois, d’après les arrêts enregistrés sur chantier.',
+  'weatherMonth.total': '{hours} heures perdues',
+  'weatherMonth.none': 'Aucun arrêt pour intempéries enregistré ce mois-ci.',
+  'weatherMonth.note':
+    'Ce sont des jours où le travail avait commencé puis a été arrêté. Les jours où personne n’a pu commencer ne sont pas dans cette liste. Flie n’envoie rien à l’ONEM ni au fonds de sécurité d’existence.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Factures',
   'invoices.hint':
@@ -4689,4 +4854,13 @@ export const pagesFr: PageMessages = {
     'L’arrêté royal du 30 juillet 2010, art. 2, demande un avertissement « ten laatste vier werkdagen op voorhand » et ne dit pas quels jours sont ouvrables. La feuille info E21 de l’ONEM compte le samedi et pas le dimanche ; c’est une indication, pas la loi. Une suspension à partir du lundi 11 janvier 2027 donne le mercredi 6 janvier selon E21 et le mardi 5 janvier du lundi au vendredi.',
   'choices.economic.who': 'Votre secrétariat social, comptable ou avocat.',
   'choices.economic.link': 'Ouvrir la page chômage économique',
+  'choices.weather.title': 'Intempéries : votre travail est-il sur la liste de 1981 ?',
+  'choices.weather.question':
+    'L’activité normale de votre entreprise figure-t-elle sur la liste de l’arrêté royal du 16 décembre 1981 ?',
+  'choices.weather.unknown': 'Pas encore connu',
+  'choices.weather.yes': 'Oui, elle est sur la liste',
+  'choices.weather.no': 'Non, elle n’est pas sur la liste',
+  'choices.weather.law':
+    'L’arrêté concerne les ouvriers arrêtés par le mauvais temps après avoir commencé. La liste comprend par exemple les terrassements, fondations, routes, maçonnerie et béton, démolition, échafaudages et toitures. La peinture, le carrelage, le plafonnage et la menuiserie n’y figurent pas. Avec « Non », Flie laisse les heures perdues hors du fichier de paie.',
+  'choices.weather.who': 'Votre secrétariat social.',
 };

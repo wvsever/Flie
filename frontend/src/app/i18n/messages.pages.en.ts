@@ -319,8 +319,11 @@ export const pagesEn = {
   'catchUp.overdue': 'Overdue',
   'catchUp.granted': 'Given on {date}',
   'catchUp.unsettled': 'Not settled',
+  'catchUp.constructionTitle': 'Construction catch-up rest',
+  'catchUp.constructionHint':
+    'Approved under royal decree no. 213 or a PC 124 agreement on working-time reduction. It does not count as rest for Sunday or public-holiday work.',
   'catchUp.source':
-    'Labour Act of 16 March 1971, art. 16, and Public Holidays Act of 4 January 1974, art. 11, as read by the project; not checked by a specialist. Flie does not know whether a derogation or a sector agreement sets another rule, and does not count construction catch-up rest under royal decree no. 213. When the contract was suspended, for example by illness, rest for holiday work is due within six weeks after the suspension ends, and before the end of a notice period (Public Holidays Act, art. 11); Flie does not see this, so check an overdue line first. For a part-time worker the rest equals the time actually worked on the holiday (royal decree of 18 April 1974, art. 1bis). The employer tells the official the King designates within eight days after the holiday, and before the rest is given (Public Holidays Act, art. 13 § 3).',
+    'Labour Act of 16 March 1971, art. 16, and Public Holidays Act of 4 January 1974, art. 11, as read by the project; not checked by a specialist. Flie does not know whether a derogation or a sector agreement sets another rule. Construction catch-up rest is listed apart. When the contract was suspended, for example by illness, rest for holiday work is due within six weeks after the suspension ends, and before the end of a notice period (Public Holidays Act, art. 11); Flie does not see this, so check an overdue line first. For a part-time worker the rest equals the time actually worked on the holiday (royal decree of 18 April 1974, art. 1bis). The employer tells the official the King designates within eight days after the holiday, and before the rest is given (Public Holidays Act, art. 13 § 3).',
   'timesheets.yearlyLink': 'Yearly hours (construction): Saturday hours and hours above the limits',
   'arrangements.yearlyLink':
     'Yearly hours (construction): the counts of royal decree no. 213 for this year',
@@ -431,6 +434,15 @@ export const pagesEn = {
     "The worker's written agreement to work voluntary overtime, at most 360 hours a calendar year since 1 April 2026 (Labour Act, art. 25bis). The notes above 8 and 40 hours name it.",
   'arrangements.hint.saturday-agreement':
     "The worker's written, voluntary agreement to work on Saturdays, kept on site, at most 96 hours a year (royal decree no. 213, art. 7 § 2, blue-collar workers in construction). It does not replace the union delegation's agreement or the accession protocol, nor the three listed cases.",
+  'arrangements.kind.saturday-in-rules': 'Saturday work in the work rules',
+  'arrangements.kind.sunday-in-rules': 'Sunday work in the work rules',
+  'arrangements.kind.holiday-in-rules': 'Public-holiday work in the work rules',
+  'arrangements.hint.saturday-in-rules':
+    'Your work rules provide for this work, so no letter to the social inspector is needed (Act of 6 April 1960, art. 5). Keep the work rules available on site. It does not replace the derogation itself.',
+  'arrangements.hint.sunday-in-rules':
+    'Your work rules provide for this work, so no letter to the social inspector is needed (Act of 6 April 1960, art. 5). Keep the work rules available on site. It does not replace the derogation itself.',
+  'arrangements.hint.holiday-in-rules':
+    'Your work rules provide for this work, so no letter to the social inspector is needed (Act of 6 April 1960, art. 5). Keep the work rules available on site. It does not replace the derogation itself.',
   'arrangements.worker': 'Worker',
   'arrangements.workerChoose': 'Choose a worker',
   'arrangements.unknownWorker': 'a former worker',
@@ -523,6 +535,73 @@ export const pagesEn = {
   'planWorkRules.planned':
     'Planned time runs from start to end, without breaks. Advice only: the plan still publishes.',
   'planWorkRules.settingsLink': 'Hours in the work rules',
+  // Weekend and holiday work, and notes from the plan (BC22, ADR 0044).
+  'planTime.title': 'Working time in this plan',
+  'planTime.letterLink': 'Write the letter or say that the work rules cover it',
+  'planTime.workers': 'Notes for {n} workers',
+  'planTime.next.ceiling':
+    'The planned length, breaks included, is above the ceiling of the Labour Act, art. 27. Above it is allowed only in cases such as an accident or urgent work on machines. Check the breaks or change the plan.',
+  'planTime.source':
+    'Advice from the plan; the plan still publishes. The rest before Monday’s first shift is not checked here. Labour Act of 16 March 1971, Public Holidays Act of 4 January 1974 and Act of 6 April 1960, as read by the project; not checked by a specialist.',
+  'weekendWork.title': 'Weekend and public-holiday work',
+  'weekendWork.intro':
+    'Construction work on a Saturday, Sunday or public holiday that your work rules do not provide for must be announced by letter to the social inspector. Flie fills in the letter from the plan. You print and send it.',
+  'weekendWork.none':
+    'No Saturday, Sunday or public-holiday work is planned in the last two weeks or the next four.',
+  'weekendWork.planned': 'Workers: {n} · {from} to {to}',
+  'weekendWork.covered': 'Covered by the work rules. Keep them available on site.',
+  'weekendWork.notified': 'Notified on {date}',
+  'weekendWork.due': 'Notice to the social inspector due by {date}',
+  'weekendWork.afterStart':
+    'No notice recorded. If the day before was not possible, it is due within 24 hours after the start: by {date} at {time}',
+  'weekendWork.missed':
+    'No notice recorded. The last moment was {date} at {time}. If you did send a letter, record it with its date.',
+  'weekendWork.changed':
+    'The plan now has more workers or longer hours than the letter. Consider a new letter.',
+  'weekendWork.write': 'Write the letter',
+  'weekendWork.inRules': 'Covered by the work rules',
+  'weekendWork.inRulesSaved':
+    'Recorded: {kind} is in the work rules from this date. You can change it under Working-time arrangements.',
+  'weekendWork.printAgain': 'Print again',
+  'weekendWork.remove': 'Remove the notice',
+  'weekendWork.removed': 'Notice removed for every day of the letter.',
+  'weekendWork.suggestion':
+    'Letters this year for {kind}: {n}. If you put this work in your work rules and keep them available on site, no letter is needed (Act of 6 April 1960, art. 5).',
+  'weekendWork.kind.saturday': 'Saturday work',
+  'weekendWork.kind.sunday': 'Sunday work',
+  'weekendWork.kind.public-holiday': 'public-holiday work',
+  'weekendWork.letter': 'Letter to the social inspector',
+  'weekendWork.to': 'Social inspector of the district of the works',
+  'weekendWork.toHint':
+    'Name of the office and its address. Flie fills in the last one you used for this site, or for another site.',
+  'weekendWork.ground': 'Why the work may be done on this day',
+  'weekendWork.groundHint':
+    'Name the derogation you rely on. Pick an example or type your own; Flie does not check whether it applies.',
+  'weekendWork.ground.saturday-hours':
+    'Royal decree no. 213 of 26 September 1983, art. 7, § 2: Saturday hours in construction',
+  'weekendWork.ground.more-work':
+    'Labour Act of 16 March 1971, art. 25: extraordinary increase of work, with the permission it requires',
+  'weekendWork.ground.urgent':
+    'Labour Act of 16 March 1971, art. 26: accident, urgent work on machines or equipment, or unforeseen necessity',
+  'weekendWork.ground.sunday':
+    'Labour Act of 16 March 1971, art. 12: work that may be done on a Sunday',
+  'weekendWork.ground.holiday':
+    'Public Holidays Act of 4 January 1974, art. 10: work allowed because it may be done on a Sunday',
+  'weekendWork.on': 'Date of the letter',
+  'weekendWork.language':
+    'Switch Flie to Dutch or French first: the letter uses the language of your screen.',
+  'weekendWork.record': 'Print the letter and record the notice',
+  'weekendWork.recordHint':
+    'Flie sends nothing. The texts read do not say whether e-mail counts as a letter.',
+  'weekendWork.recorded': 'Recorded: notified on {date}. Now send the printed letter.',
+  'weekendWork.subject': 'Notice of construction works on a Saturday, Sunday or public holiday',
+  'weekendWork.body':
+    'Under article 5 of the Act of 6 April 1960 and article 2 of the royal decree of 30 May 1960, we inform you that works will be or were carried out at this site on the following days:',
+  'weekendWork.letterDay': '{date}, from {from} to {to}, number of workers: {n}',
+  'weekendWork.letterGround': 'Derogation relied on: {ground}',
+  'weekendWork.sign': 'Name and signature:',
+  'weekendWork.source':
+    'Act of 6 April 1960 on construction works, arts. 4 and 5, and royal decree of 30 May 1960, art. 2, as read by the project; not checked by a specialist. The Act covers the works it lists, from ground works to metal construction. An employer without work rules available on site cannot rely on a derogation. Only planned shifts are shown, not recorded time without a planned shift.',
   'committees.back': 'Settings',
   'committees.title': 'Joint committee',
   'committees.linkHint': 'the committee your social secretariat uses, per staff group',
@@ -1491,6 +1570,31 @@ export const pagesEn = {
   'calendar.fileOriginHint': 'Applies to every line of the file.',
   'calendar.fileAdd': 'Add from the file ({n})',
   'calendar.fileAdded': 'Added from the file: {n}.',
+  'calendar.scope': 'Applies to',
+  'calendar.scope.company': 'The whole company',
+  'calendar.scope.regions': 'Sites of a region',
+  'calendar.scope.region': 'Sites in {region}',
+  'calendar.scope.sites': 'One site',
+  'calendar.scope.oneSite': 'One site',
+  'calendar.scopeHint':
+    "A day off for a region or one site marks only shifts planned there. It is not shown to workers on Today and does not count in payroll or time off. A region's day off reaches only sites whose region is recorded.",
+  'calendar.siteEntries': 'Only for one site or region',
+  'calendar.siteEntriesHint': 'The plan warns only for shifts at these sites.',
+  'calendar.removeOneFor': 'Remove {name} for {scope}, {period}',
+  'ical.title': 'Add from a calendar file (.ics)',
+  'ical.intro':
+    'An iCalendar file, as calendar apps and websites export it. Such a file does not say what kind of day off an event is: choose the events and the kind, and choose again for another kind. Nothing is sent until you add.',
+  'ical.choose': 'iCalendar file',
+  'ical.notCalendar': 'This is not an iCalendar file.',
+  'ical.read': 'Events in {year}: {n}.',
+  'ical.otherYears': 'Events in other years: {n}. Change the year above to see them.',
+  'ical.events': 'Add these events of {year}',
+  'ical.known': 'already in the calendar',
+  'ical.skipped': 'Events not read: {n}. Add them by hand if you need them.',
+  'ical.noName': 'Event without a name',
+  'ical.recurring': 'It repeats by a rule, and the file does not list its dates.',
+  'ical.kind': 'Add them as',
+  'ical.add': 'Add the chosen events ({n})',
   'calendar.problem.date': 'A date cannot be read.',
   'calendar.problem.end-before-start': 'The end is before the start.',
   'calendar.problem.too-long': 'A day off lasts at most 42 days.',
@@ -1918,6 +2022,7 @@ export const pagesEn = {
   'payroll.periodEmpty': 'No approved hours or leave in this period yet.',
   'payroll.agencyLink':
     'Agency invoices: compare the hours agencies invoice with the approved hours',
+  'payroll.weatherLink': 'Hours lost to weather stops, per month',
   'agency.title': 'Agency invoices',
   'agency.hint':
     'Type the hours each worker’s line on a temporary work agency’s invoice lists, then compare them with the hours approved in Flie and accept or dispute each difference with a note.',
@@ -1976,6 +2081,7 @@ export const pagesEn = {
   'payroll.kind.public-holiday': 'Public holiday inside a holiday',
   'payroll.kind.rest-day': 'Rest day inside a holiday (PC 124)',
   'payroll.kind.construction-catch-up-rest': 'Construction catch-up rest (PC 124)',
+  'payroll.kind.weather-stop': 'Bad-weather stop after work started (construction)',
   'payroll.mappingTitle': 'Payroll mapping',
   'payroll.mappingIntro':
     "Enter the code your payroll provider uses for each kind of hours; Flie knows no provider's codes. A saved version never changes: to change a code, save a new version from a later Monday.",
@@ -4065,6 +4171,7 @@ export const pagesEn = {
   'invoiceExport.failed': 'The export stopped before it was complete. Try again.',
   // The site diary (BC7, ADR 0051).
   'sites.diary': 'Site diary',
+  'sites.weatherStop': 'Weather stop',
   'sites.jumpTo': 'On this page',
   'diary.back': 'Back to the site',
   'diary.title': 'Site diary',
@@ -4111,6 +4218,63 @@ export const pagesEn = {
   'diary.error.stale':
     'Someone changed this day’s note in the meantime. Open the day again to see it.',
   'diary.error.window': 'A note can only be written for today and the six days before.',
+  // Weather stops (BC6, ADR 0091).
+  'weatherStop.title': 'Weather stop',
+  'weatherStop.offline':
+    'No connection. What you record here is kept on this phone and sent later.',
+  'weatherStop.saved': 'Recorded.',
+  'weatherStop.rejected': 'A change was not accepted: {reason}',
+  'weatherStop.since': 'stopped since {from}',
+  'weatherStop.between': 'stopped from {from} to {to}',
+  'weatherStop.recordedBy': 'Recorded by {name}',
+  'weatherStop.waiting': 'waiting to be sent',
+  'weatherStop.withdrawn': 'Recorded by mistake. It counts nowhere.',
+  'weatherStop.crewLater':
+    'The crew is taken from the plan and the recorded time when this reaches Flie.',
+  'weatherStop.kept':
+    'The crew was told to stay available, with a sheltered task or protective clothing',
+  'weatherStop.resumeTime': 'Work resumed at',
+  'weatherStop.resume': 'Resume work',
+  'weatherStop.changeResume': 'Change the time',
+  'weatherStop.withdraw': 'Recorded by mistake',
+  'weatherStop.otherWork': 'Other open work on this site',
+  'weatherStop.otherWorkHint': 'A suggestion: something here may be possible under shelter.',
+  'weatherStop.new': 'Record a weather stop',
+  'weatherStop.time': 'Work stopped at',
+  'weatherStop.crew': 'Who was stopped',
+  'weatherStop.record': 'Record weather stop',
+  'weatherStop.planned': 'planned {times}',
+  'weatherStop.notPlanned': 'not planned here',
+  'weatherStop.started': 'started {time}',
+  'weatherStop.notStarted': 'no start recorded',
+  'weatherStop.lost': '{hours} planned hours lost',
+  'weatherStop.workedDuring': '{hours} recorded during the stop',
+  'weatherStop.noStart': 'no start recorded before the stop, check',
+  'weatherStop.noPlan': 'nothing planned during the stop',
+  'weatherStop.left':
+    'Left before work resumed while told to stay available. Art. 4: the half wage may not be owed; check with payroll.',
+  'weatherStop.hoursHint':
+    'Hours lost are the planned hours during the stop, less the time recorded in it. Planned breaks are not taken off. Flie shows no amounts and decides nothing about wage.',
+  'weatherStop.law.unknown':
+    'If your company’s normal activity is on the list of the royal decree of 16 December 1981, a manual worker who had started keeps the day’s wage. Your social secretariat can confirm this; the answer goes under Settings, Company choices.',
+  'weatherStop.law.yes':
+    'Royal decree of 16 December 1981: a manual worker who had started keeps the day’s wage. The employer may pay half for the hours lost when the construction fund pays the rest.',
+  'weatherStop.law.no':
+    'Your company answered that its normal activity is not on the list of the royal decree of 16 December 1981. Ask payroll how to pay the hours lost.',
+  'weatherStop.error.stale':
+    'Someone changed this weather stop in the meantime. Look at it again and repeat your change.',
+  'weatherStop.error.window':
+    'A weather stop can be recorded or changed for today and the six days before.',
+  'weatherStop.error.notAtSite':
+    'Someone chosen was not planned, assigned or recorded at this site that day.',
+  'weatherStop.error.beforeStop': 'Work resumes after it stopped. Check the time.',
+  'weatherStop.error.noCrew': 'Nobody was planned or recorded at this site that day.',
+  'weatherMonth.title': 'Hours lost to weather stops',
+  'weatherMonth.intro': 'Per worker and month, from the stops recorded on site.',
+  'weatherMonth.total': '{hours} hours lost',
+  'weatherMonth.none': 'No weather stops recorded in this month.',
+  'weatherMonth.note':
+    'These are days on which work had started and was then stopped. Days on which nobody could start are not in this list. Flie sends nothing to the RVA or the construction fund.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Invoices',
   'invoices.hint':
@@ -4555,4 +4719,13 @@ export const pagesEn = {
     'The royal decree of 30 July 2010, art. 2, asks for notice “ten laatste vier werkdagen op voorhand” and does not say which days are working days. The RVA’s leaflet E21 counts Saturday and not Sunday; that is guidance, not law. A suspension from Monday 11 January 2027 gives Wednesday 6 January by E21 and Tuesday 5 January from Monday to Friday.',
   'choices.economic.who': 'Your social secretariat, accountant or lawyer.',
   'choices.economic.link': 'Open the economic-unemployment page',
+  'choices.weather.title': 'Weather stops: is your work on the 1981 list?',
+  'choices.weather.question':
+    'Is your company’s normal activity on the list of the royal decree of 16 December 1981?',
+  'choices.weather.unknown': 'Not known yet',
+  'choices.weather.yes': 'Yes, it is on the list',
+  'choices.weather.no': 'No, it is not on the list',
+  'choices.weather.law':
+    'The decree covers workers stopped by bad weather after they started. Its list has, for example, ground works, foundations, roads, masonry and concrete, demolition, scaffolding and roofing. Painting, tiling, plastering and joinery are not on it. With “No”, Flie leaves the hours lost out of the payroll file.',
+  'choices.weather.who': 'Your social secretariat.',
 } as const;

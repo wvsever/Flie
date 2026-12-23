@@ -52,6 +52,15 @@ describe('CatchUpRestPage (BC22)', () => {
         { workerId: 'w-ann', date: shiftDays(sunday, 2), category: null, catchUpRest: true },
         // Bo's ordinary absence does not count.
         { workerId: 'w-bo', date: shiftDays(sunday, 1), category: null, catchUpRest: false },
+        // Nor does his construction catch-up rest, which is listed apart.
+        {
+          workerId: 'w-bo',
+          workerName: 'Bo (demo)',
+          date: shiftDays(sunday, 3),
+          category: 'compensatory-rest',
+          catchUpRest: false,
+          constructionCatchUp: true,
+        },
       ],
     });
     plans[1]?.flush({ absences: [] });
@@ -70,6 +79,9 @@ describe('CatchUpRestPage (BC22)', () => {
     ]);
     expect(root.textContent).toContain('at least half a day of catch-up rest');
     expect(root.textContent).toContain('Overdue: 1 · Open: 0 · Given: 1');
+    const apart = root.querySelector('[data-construction-rest]');
+    expect(apart?.querySelectorAll('li').length).toBe(1);
+    expect(apart?.textContent).toContain('Bo (demo)');
     expect(root.querySelector('button')).toBeNull();
   });
 });

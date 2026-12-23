@@ -48,3 +48,6 @@
 | [EV-9baba528-0149-4269-9e88-9cfc177618da](test-and-release-evidence-details.md#ev-9baba528-0149-4269-9e88-9cfc177618da) | Private-customer contract checks on a quotation (BC24) |
 | [EV-fdd208b5-8185-4f21-9e03-93a62917a0ed](test-and-release-evidence-details.md#ev-fdd208b5-8185-4f21-9e03-93a62917a0ed) | Risk assessments and toolbox talks per site (BC37) |
 | [EV-24a86d49-8e62-444f-a570-ac0e40d17ba3](test-and-release-evidence-details.md#ev-24a86d49-8e62-444f-a570-ac0e40d17ba3) | Works near a transport pipeline or a gas pipe (BC27) |
+| [EV-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22](test-and-release-evidence-details.md#ev-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22) | iCalendar files and days off of one site or region (BC12) |
+| [EV-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140](test-and-release-evidence-details.md#ev-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140) | Weather stops and the hours lost (BC6) |
+| [EV-cafc07b1-e0f5-4dea-ac37-82df686bfcca](test-and-release-evidence-details.md#ev-cafc07b1-e0f5-4dea-ac37-82df686bfcca) | Weekend-work letters and notes from the plan (BC22) |

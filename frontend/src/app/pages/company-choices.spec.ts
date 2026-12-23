@@ -21,6 +21,7 @@ const DEFAULTS: CompanyChoices = {
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   groundPlansNote: true,
+  weatherListActivity: null,
   changes: {
     subcontractorCounting: null,
     agencyAttendance: null,
@@ -31,6 +32,7 @@ const DEFAULTS: CompanyChoices = {
     workerScreens: null,
     economicNotice: null,
     groundPlansNote: null,
+    weatherList: null,
   },
   version: 0,
 };
@@ -100,6 +102,7 @@ describe('CompanyChoicesPage', () => {
       'What a worker’s phone shows',
       'Economic unemployment: which days count for the notice',
       'Ground works without utility plans',
+      'Weather stops: is your work on the 1981 list?',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -179,6 +182,7 @@ describe('CompanyChoicesPage', () => {
       economicNoticeCount: null,
       economicNoticeAdvice: null,
       groundPlansNote: true,
+      weatherListActivity: null,
       version: 0,
     });
     request.flush({
@@ -250,6 +254,20 @@ describe('CompanyChoicesPage', () => {
     request.flush({ ...DEFAULTS, groundPlansNote: false, version: 1 });
     await settle(fixture);
     expect(radio('groundPlansNote', 'false').checked).toBe(true);
+  });
+
+  // BC6, ADR 0091: unknown until the company answers; it changes wording and the payroll file only.
+  it('records whether the company’s work is on the 1981 weather list, unknown by default', async () => {
+    await render();
+    expect(radio('weatherListActivity', 'unknown').checked).toBe(true);
+    radio('weatherListActivity', 'no').click();
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    expect(request.request.body).toMatchObject({ weatherListActivity: 'no', version: 0 });
+    request.flush({ ...DEFAULTS, weatherListActivity: 'no', version: 1 });
+    await settle(fixture);
+    expect(radio('weatherListActivity', 'no').checked).toBe(true);
   });
 
   it('does not save a period outside 1 to 30 years', async () => {

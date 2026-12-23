@@ -14,6 +14,11 @@ export const SUPERVISOR_ROUTES: Routes = [
     path: 'sites/:id/diary',
     loadComponent: () => import('./site-diary').then((m) => m.SiteDiary),
   },
+  // Weather stops of a site's day (BC6, ADR 0091), opened from the site page.
+  {
+    path: 'sites/:id/weather-stop',
+    loadComponent: () => import('./site-weather-stop').then((m) => m.SiteWeatherStop),
+  },
   // Economic unemployment per worker (BC42 Part B, ADR 0064), linked from Hours and the Plan page.
   {
     path: 'economic-unemployment',

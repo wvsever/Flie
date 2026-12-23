@@ -7,6 +7,7 @@ import { ABSENCE_CATEGORIES, type AbsenceCategory } from './absences';
 import type { DayOff } from './calendar';
 import { notHolidayDayOn, type NamedDay } from './holiday-days';
 import { mondayOf, shiftDays } from './today';
+import { lostDays, type WeatherListActivity, type WeatherStop } from './weather-stops';
 
 /**
  * `public-holiday` and `rest-day` are days of an approved holiday that the company calendar marks
@@ -21,6 +22,9 @@ export const PAYROLL_KINDS = [
   // Compensatory rest approved as construction catch-up rest: royal decree of 10 June 2001,
   // art. 16, 2° (ADR 0024 amendment of 5 December 2026).
   'construction-catch-up-rest',
+  // Hours lost to bad weather after the work had started: royal decree of 10 June 2001, art. 23,
+  // 3° (BC6, ADR 0091).
+  'weather-stop',
 ] as const;
 export type PayrollKind = (typeof PAYROLL_KINDS)[number];
 export type PayrollCodes = Readonly<Record<PayrollKind, string | null>>;
@@ -33,11 +37,13 @@ export function payrollKindLabel(
   | 'payroll.kind.public-holiday'
   | 'payroll.kind.rest-day'
   | 'payroll.kind.construction-catch-up-rest'
+  | 'payroll.kind.weather-stop'
   | `absence.category.${AbsenceCategory}` {
   return kind === 'worked' ||
     kind === 'public-holiday' ||
     kind === 'rest-day' ||
-    kind === 'construction-catch-up-rest'
+    kind === 'construction-catch-up-rest' ||
+    kind === 'weather-stop'
     ? `payroll.kind.${kind}`
     : `absence.category.${kind}`;
 }
@@ -107,6 +113,10 @@ export interface PayrollWeek {
   readonly workers: readonly PayrollWorker[];
   /** The company's days off that touch the week (ADR 0033); absent from older answers. */
   readonly daysOff?: readonly DayOff[];
+  /** The week's weather stops (BC6, ADR 0091); absent from older answers. */
+  readonly weatherStops?: readonly WeatherStop[];
+  /** The company's answer about the 1981 list; null or absent while not known. */
+  readonly weatherListActivity?: WeatherListActivity | null;
 }
 
 /** One line of the payroll file: one worker, one day, one kind of hours. */
@@ -278,6 +288,26 @@ function absenceLine(
 const exportable = (week: PayrollWeek): PayrollWorker[] =>
   week.workers.filter((worker) => worker.timesheet !== 'not-approved');
 
+/**
+ * The minutes each approved worker lost to weather stops, by day (BC6, ADR 0091). None when the
+ * company answered that the 1981 list does not cover its work. Approved leave on the day is not
+ * lost time. A week that waits for approval has none, as it has no other lines.
+ */
+function weatherDays(week: PayrollWeek, worker: PayrollWorker): Map<string, number> {
+  const days = new Map<string, number>();
+  if (week.weatherListActivity === 'no' || worker.timesheet !== 'approved') return days;
+  const stops = (week.weatherStops ?? []).map((stop) => ({
+    ...stop,
+    workers: stop.workers.filter((member) => member.workerId === worker.workerId),
+  }));
+  const absent = (_: string, date: string): PayrollAbsenceDay[] =>
+    worker.absences.filter((day) => day.date === date);
+  // An approved week has no time still running, so "now" is never read.
+  for (const { date, lost } of lostDays(stops, week.timeZone, `${week.week}T00:00:00.000Z`, absent))
+    if (lost.lostMinutes > 0) days.set(date, lost.lostMinutes);
+  return days;
+}
+
 /** Whether the company's choice keeps a worker's agency days out of the file. */
 const leftOut = (week: PayrollWeek): boolean => week.agencyWorkers === 'leave-out';
 
@@ -345,6 +375,16 @@ function minutesByDay(week: PayrollWeek): DayEntry[] {
         PAYROLL_KINDS.indexOf(a.kind) - PAYROLL_KINDS.indexOf(b.kind),
     ))
       entries.push({ worker, ...entry, agency: agencyOn(worker, entry.date) });
+    for (const [date, minutes] of weatherDays(week, worker))
+      entries.push({
+        worker,
+        date,
+        kind: 'weather-stop',
+        minutes,
+        wholeDay: false,
+        agency: agencyOn(worker, date),
+        dayOff: null,
+      });
   }
   return entries;
 }
@@ -450,6 +490,9 @@ export function expectedTotals(week: PayrollWeek): PayrollTotal[] {
       const { kind } = absenceLine(week, worker, day);
       leave.set(kind, (leave.get(kind) ?? 0) + day.minutes);
     }
+    for (const [date, minutes] of weatherDays(week, worker))
+      if (!skip(worker, date))
+        leave.set('weather-stop', (leave.get('weather-stop') ?? 0) + minutes);
     for (const kind of PAYROLL_KINDS) {
       const minutes = leave.get(kind) ?? 0;
       if (minutes > 0) totals.push({ workerId: worker.workerId, kind, minutes });

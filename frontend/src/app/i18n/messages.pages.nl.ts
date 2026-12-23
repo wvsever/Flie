@@ -321,8 +321,11 @@ export const pagesNl: PageMessages = {
   'catchUp.overdue': 'Te laat',
   'catchUp.granted': 'Gegeven op {date}',
   'catchUp.unsettled': 'Niet geregeld',
+  'catchUp.constructionTitle': 'Bouwinhaalrust',
+  'catchUp.constructionHint':
+    'Goedgekeurd op grond van koninklijk besluit nr. 213 of een akkoord van PC 124 over arbeidsduurvermindering. Ze telt niet als rust voor zondags- of feestdagwerk.',
   'catchUp.source':
-    'Arbeidswet van 16 maart 1971, art. 16, en Feestdagenwet van 4 januari 1974, art. 11, zoals het project ze las; niet nagekeken door een specialist. Flie weet niet of een afwijking of een sectorakkoord een andere regel oplegt, en telt geen bouwinhaalrust onder koninklijk besluit nr. 213. Werd de overeenkomst geschorst, bijvoorbeeld door ziekte, dan is de inhaalrust voor arbeid op een feestdag verschuldigd binnen zes weken na het einde van de schorsing, en vóór het einde van een opzeggingstermijn (Feestdagenwet, art. 11); Flie ziet dat niet, dus kijk een te late regel eerst na. Voor een deeltijdse werknemer is de inhaalrust gelijk aan de werkelijke duur van de arbeid op de feestdag (koninklijk besluit van 18 april 1974, art. 1bis). De werkgever verwittigt de door de Koning aangewezen ambtenaar uiterlijk acht dagen na de feestdag, en vóór de inhaalrust verleend wordt (Feestdagenwet, art. 13 § 3).',
+    'Arbeidswet van 16 maart 1971, art. 16, en Feestdagenwet van 4 januari 1974, art. 11, zoals het project ze las; niet nagekeken door een specialist. Flie weet niet of een afwijking of een sectorakkoord een andere regel oplegt. Bouwinhaalrust staat apart. Werd de overeenkomst geschorst, bijvoorbeeld door ziekte, dan is de inhaalrust voor arbeid op een feestdag verschuldigd binnen zes weken na het einde van de schorsing, en vóór het einde van een opzeggingstermijn (Feestdagenwet, art. 11); Flie ziet dat niet, dus kijk een te late regel eerst na. Voor een deeltijdse werknemer is de inhaalrust gelijk aan de werkelijke duur van de arbeid op de feestdag (koninklijk besluit van 18 april 1974, art. 1bis). De werkgever verwittigt de door de Koning aangewezen ambtenaar uiterlijk acht dagen na de feestdag, en vóór de inhaalrust verleend wordt (Feestdagenwet, art. 13 § 3).',
   'timesheets.yearlyLink': 'Uren per jaar (bouw): zaterdaguren en uren boven de grenzen',
   'arrangements.yearlyLink':
     'Uren per jaar (bouw): de tellingen van koninklijk besluit nr. 213 voor dit jaar',
@@ -437,6 +440,15 @@ export const pagesNl: PageMessages = {
     'Het schriftelijk akkoord van de werknemer om vrijwillige overuren te presteren, hoogstens 360 uur per kalenderjaar sinds 1 april 2026 (Arbeidswet, art. 25bis). De opmerkingen boven 8 en 40 uur noemen het.',
   'arrangements.hint.saturday-agreement':
     'Het schriftelijk, vrijwillig akkoord van de werknemer om op zaterdag te werken, bewaard op de werf, hoogstens 96 uur per jaar (koninklijk besluit nr. 213, art. 7 § 2, arbeiders in de bouw). Het vervangt niet het akkoord van de vakbondsafvaardiging of het protocol van toetreding, noch de drie opgesomde gevallen.',
+  'arrangements.kind.saturday-in-rules': 'Zaterdagwerk in het arbeidsreglement',
+  'arrangements.kind.sunday-in-rules': 'Zondagswerk in het arbeidsreglement',
+  'arrangements.kind.holiday-in-rules': 'Feestdagwerk in het arbeidsreglement',
+  'arrangements.hint.saturday-in-rules':
+    'Uw arbeidsreglement voorziet dit werk, dus is geen brief aan de sociaal inspecteur nodig (wet van 6 april 1960, art. 5). Hou het arbeidsreglement beschikbaar op de werf. Dit vervangt de afwijking zelf niet.',
+  'arrangements.hint.sunday-in-rules':
+    'Uw arbeidsreglement voorziet dit werk, dus is geen brief aan de sociaal inspecteur nodig (wet van 6 april 1960, art. 5). Hou het arbeidsreglement beschikbaar op de werf. Dit vervangt de afwijking zelf niet.',
+  'arrangements.hint.holiday-in-rules':
+    'Uw arbeidsreglement voorziet dit werk, dus is geen brief aan de sociaal inspecteur nodig (wet van 6 april 1960, art. 5). Hou het arbeidsreglement beschikbaar op de werf. Dit vervangt de afwijking zelf niet.',
   'arrangements.worker': 'Werknemer',
   'arrangements.workerChoose': 'Kies een werknemer',
   'arrangements.unknownWorker': 'een voormalige werknemer',
@@ -532,6 +544,73 @@ export const pagesNl: PageMessages = {
   'planWorkRules.planned':
     'Geplande tijd loopt van begin tot einde, zonder pauzes. Enkel advies: de planning wordt gewoon gepubliceerd.',
   'planWorkRules.settingsLink': 'Uren in het arbeidsreglement',
+  // Weekend and holiday work, and notes from the plan (BC22, ADR 0044).
+  'planTime.title': 'Arbeidstijd in deze planning',
+  'planTime.letterLink': 'Schrijf de brief of geef aan dat het arbeidsreglement dit regelt',
+  'planTime.workers': 'Opmerkingen voor {n} werknemers',
+  'planTime.next.ceiling':
+    'De geplande duur, pauzes inbegrepen, ligt boven de grens van de Arbeidswet, art. 27. Daarboven mag alleen in gevallen zoals een ongeval of dringend werk aan machines. Controleer de pauzes of wijzig de planning.',
+  'planTime.source':
+    'Advies op basis van de planning; publiceren blijft mogelijk. De rust vóór de eerste dienst van maandag wordt hier niet nagekeken. Arbeidswet van 16 maart 1971, Feestdagenwet van 4 januari 1974 en wet van 6 april 1960, zoals het project ze leest; niet nagekeken door een specialist.',
+  'weekendWork.title': 'Weekend- en feestdagwerk',
+  'weekendWork.intro':
+    'Bouwwerk op een zaterdag, zondag of feestdag dat uw arbeidsreglement niet voorziet, moet u met een brief melden aan de sociaal inspecteur. Flie vult de brief in vanuit de planning. U drukt hem af en verstuurt hem.',
+  'weekendWork.none':
+    'Er is geen werk op zaterdag, zondag of een feestdag gepland in de voorbije twee of de volgende vier weken.',
+  'weekendWork.planned': 'Werknemers: {n} · {from} tot {to}',
+  'weekendWork.covered': 'Geregeld in het arbeidsreglement. Hou het beschikbaar op de werf.',
+  'weekendWork.notified': 'Gemeld op {date}',
+  'weekendWork.due': 'Melding aan de sociaal inspecteur uiterlijk op {date}',
+  'weekendWork.afterStart':
+    'Geen melding geregistreerd. Als het de dag vooraf niet kon, moet het binnen 24 uur na de start: uiterlijk op {date} om {time}',
+  'weekendWork.missed':
+    'Geen melding geregistreerd. Het laatste moment was {date} om {time}. Hebt u toch een brief verstuurd, registreer hem dan met zijn datum.',
+  'weekendWork.changed':
+    'De planning telt nu meer werknemers of langere uren dan de brief. Overweeg een nieuwe brief.',
+  'weekendWork.write': 'Brief schrijven',
+  'weekendWork.inRules': 'Staat in het arbeidsreglement',
+  'weekendWork.inRulesSaved':
+    'Geregistreerd: {kind} staat vanaf deze datum in het arbeidsreglement. U kunt dit wijzigen bij de arbeidstijdregelingen.',
+  'weekendWork.printAgain': 'Opnieuw afdrukken',
+  'weekendWork.remove': 'Melding verwijderen',
+  'weekendWork.removed': 'Melding verwijderd voor elke dag van de brief.',
+  'weekendWork.suggestion':
+    'Brieven dit jaar voor {kind}: {n}. Neemt u dit werk op in uw arbeidsreglement en houdt u het beschikbaar op de werf, dan is geen brief nodig (wet van 6 april 1960, art. 5).',
+  'weekendWork.kind.saturday': 'zaterdagwerk',
+  'weekendWork.kind.sunday': 'zondagswerk',
+  'weekendWork.kind.public-holiday': 'feestdagwerk',
+  'weekendWork.letter': 'Brief aan de sociaal inspecteur',
+  'weekendWork.to': 'Sociaal inspecteur van het district van de werken',
+  'weekendWork.toHint':
+    'Naam van de dienst en adres. Flie vult het laatste adres in dat u voor deze werf gebruikte, of voor een andere werf.',
+  'weekendWork.ground': 'Waarom er op deze dag gewerkt mag worden',
+  'weekendWork.groundHint':
+    'Noem de afwijking waarop u steunt. Kies een voorbeeld of typ zelf; Flie controleert niet of ze van toepassing is.',
+  'weekendWork.ground.saturday-hours':
+    'Koninklijk besluit nr. 213 van 26 september 1983, art. 7, § 2: zaterdaguren in de bouw',
+  'weekendWork.ground.more-work':
+    'Arbeidswet van 16 maart 1971, art. 25: buitengewone vermeerdering van werk, met de vereiste toelating',
+  'weekendWork.ground.urgent':
+    'Arbeidswet van 16 maart 1971, art. 26: ongeval, dringende arbeid aan machines of materieel, of onvoorziene noodzakelijkheid',
+  'weekendWork.ground.sunday':
+    'Arbeidswet van 16 maart 1971, art. 12: werk dat op zondag mag worden uitgevoerd',
+  'weekendWork.ground.holiday':
+    'Feestdagenwet van 4 januari 1974, art. 10: werk toegelaten omdat het op zondag mag worden uitgevoerd',
+  'weekendWork.on': 'Datum van de brief',
+  'weekendWork.language':
+    'Zet Flie eerst in het Nederlands of Frans: de brief gebruikt de taal van uw scherm.',
+  'weekendWork.record': 'Brief afdrukken en melding registreren',
+  'weekendWork.recordHint':
+    'Flie verstuurt niets. De gelezen teksten zeggen niet of e-mail als brief telt.',
+  'weekendWork.recorded': 'Geregistreerd: gemeld op {date}. Verstuur nu de afgedrukte brief.',
+  'weekendWork.subject': 'Kennisgeving van bouwwerken op een zaterdag, zondag of feestdag',
+  'weekendWork.body':
+    'Met toepassing van artikel 5 van de wet van 6 april 1960 en artikel 2 van het koninklijk besluit van 30 mei 1960 brengen wij u op de hoogte dat op deze werf op de volgende dagen werken worden of werden uitgevoerd:',
+  'weekendWork.letterDay': '{date}, van {from} tot {to}, aantal werknemers: {n}',
+  'weekendWork.letterGround': 'Ingeroepen afwijking: {ground}',
+  'weekendWork.sign': 'Naam en handtekening:',
+  'weekendWork.source':
+    'Wet van 6 april 1960 betreffende de uitvoering van bouwwerken, art. 4 en 5, en koninklijk besluit van 30 mei 1960, art. 2, zoals het project ze leest; niet nagekeken door een specialist. De wet geldt voor de werken die ze opsomt, van grondwerken tot metaalconstructie. Een werkgever zonder arbeidsreglement op de werf kan geen afwijking inroepen. Alleen geplande diensten staan hier, geen geregistreerde tijd zonder geplande dienst.',
   'committees.back': 'Instellingen',
   'committees.title': 'Paritair comité',
   'committees.linkHint': 'het comité dat je sociaal secretariaat gebruikt, per personeelsgroep',
@@ -1519,6 +1598,32 @@ export const pagesNl: PageMessages = {
   'calendar.fileOriginHint': 'Geldt voor elke regel van het bestand.',
   'calendar.fileAdd': 'Toevoegen uit het bestand ({n})',
   'calendar.fileAdded': 'Toegevoegd uit het bestand: {n}.',
+  'calendar.scope': 'Geldt voor',
+  'calendar.scope.company': 'Het hele bedrijf',
+  'calendar.scope.regions': 'Werven van een gewest',
+  'calendar.scope.region': 'Werven in {region}',
+  'calendar.scope.sites': 'Eén werf',
+  'calendar.scope.oneSite': 'Eén werf',
+  'calendar.scopeHint':
+    'Een vrije dag voor een gewest of één werf markeert alleen shifts die daar gepland zijn. Werknemers zien hem niet op Vandaag en hij telt niet mee in de lonen of het verlof. Een vrije dag voor een gewest geldt alleen voor werven waarvan het gewest ingevuld is.',
+  'calendar.siteEntries': 'Alleen voor één werf of gewest',
+  'calendar.siteEntriesHint': 'De planning waarschuwt alleen voor shifts op deze werven.',
+  'calendar.removeOneFor': '{name} voor {scope} verwijderen, {period}',
+  'ical.title': 'Toevoegen uit een agendabestand (.ics)',
+  'ical.intro':
+    'Een iCalendar-bestand, zoals agenda-apps en websites het exporteren. Zo’n bestand zegt niet welke soort vrije dag een gebeurtenis is: kies de gebeurtenissen en de soort, en kies opnieuw voor een andere soort. Er wordt niets verstuurd voor je toevoegt.',
+  'ical.choose': 'iCalendar-bestand',
+  'ical.notCalendar': 'Dit is geen iCalendar-bestand.',
+  'ical.read': 'Gebeurtenissen in {year}: {n}.',
+  'ical.otherYears':
+    'Gebeurtenissen in andere jaren: {n}. Kies hierboven een ander jaar om ze te zien.',
+  'ical.events': 'Deze gebeurtenissen van {year} toevoegen',
+  'ical.known': 'staat al in de kalender',
+  'ical.skipped': 'Niet gelezen gebeurtenissen: {n}. Voeg ze met de hand toe als je ze nodig hebt.',
+  'ical.noName': 'Gebeurtenis zonder naam',
+  'ical.recurring': 'Ze herhaalt zich volgens een regel en het bestand noemt de datums niet.',
+  'ical.kind': 'Toevoegen als',
+  'ical.add': 'De gekozen gebeurtenissen toevoegen ({n})',
   'calendar.problem.date': 'Een datum is niet leesbaar.',
   'calendar.problem.end-before-start': 'Het einde ligt voor het begin.',
   'calendar.problem.too-long': 'Een vrije dag duurt hoogstens 42 dagen.',
@@ -1952,6 +2057,7 @@ export const pagesNl: PageMessages = {
     'Minuten blijven op de dag waarop ze gewerkt zijn. Uren die een werknemer als inhaalrust neemt, worden betaald wanneer de rust wordt toegekend (koninklijk besluit nr. 213, art. 7); je loonbureau past dat toe. Voor zaterdagen wordt de toeslag van 50% toch betaald wanneer de uren gepresteerd worden.',
   'payroll.periodEmpty': 'Nog geen goedgekeurde uren of verlof in deze periode.',
   'payroll.agencyLink': 'Facturen van uitzendkantoren: de gefactureerde uren naast de goedgekeurde',
+  'payroll.weatherLink': 'Uren verloren door weerstilstand, per maand',
   'agency.title': 'Facturen van uitzendkantoren',
   'agency.hint':
     'Typ de uren die de factuur van een uitzendkantoor per werknemer vermeldt, vergelijk ze met de uren die in Flie goedgekeurd zijn en aanvaard of betwist elk verschil met een opmerking.',
@@ -2012,6 +2118,7 @@ export const pagesNl: PageMessages = {
   'payroll.kind.public-holiday': 'Feestdag in een vakantie',
   'payroll.kind.rest-day': 'Rustdag in een vakantie (PC 124)',
   'payroll.kind.construction-catch-up-rest': 'Inhaalrust bouw (PC 124)',
+  'payroll.kind.weather-stop': 'Slecht weer na aanvang van het werk (bouw)',
   'payroll.mappingTitle': 'Loonkoppeling',
   'payroll.mappingIntro':
     'Vul per soort uren de code in die je loonverwerker gebruikt; Flie kent de codes van geen enkele verwerker. Een bewaarde versie verandert nooit: om een code te wijzigen bewaar je een nieuwe versie vanaf een latere maandag.',
@@ -4143,6 +4250,7 @@ export const pagesNl: PageMessages = {
   'invoiceExport.failed': 'De export is gestopt voor hij klaar was. Probeer opnieuw.',
   // The site diary (BC7, ADR 0051).
   'sites.diary': 'Werfdagboek',
+  'sites.weatherStop': 'Weerstilstand',
   'sites.jumpTo': 'Op deze pagina',
   'diary.back': 'Terug naar de werf',
   'diary.title': 'Werfdagboek',
@@ -4191,6 +4299,64 @@ export const pagesNl: PageMessages = {
     'Iemand heeft de notitie van deze dag intussen gewijzigd. Open de dag opnieuw om ze te zien.',
   'diary.error.window':
     'Een notitie kan alleen worden geschreven voor vandaag en de zes dagen ervoor.',
+  // Weather stops (BC6, ADR 0091).
+  'weatherStop.title': 'Weerstilstand',
+  'weatherStop.offline':
+    'Geen verbinding. Wat u hier invult, blijft op deze telefoon en wordt later verzonden.',
+  'weatherStop.saved': 'Geregistreerd.',
+  'weatherStop.rejected': 'Een wijziging is niet aanvaard: {reason}',
+  'weatherStop.since': 'stilgelegd sinds {from}',
+  'weatherStop.between': 'stilgelegd van {from} tot {to}',
+  'weatherStop.recordedBy': 'Geregistreerd door {name}',
+  'weatherStop.waiting': 'wacht op verzending',
+  'weatherStop.withdrawn': 'Per vergissing geregistreerd. Telt nergens mee.',
+  'weatherStop.crewLater':
+    'De ploeg wordt uit de planning en de geregistreerde tijd gehaald zodra dit in Flie aankomt.',
+  'weatherStop.kept':
+    'De ploeg moest beschikbaar blijven, met een taak onder beschutting of beschermkledij',
+  'weatherStop.resumeTime': 'Werk hervat om',
+  'weatherStop.resume': 'Werk hervatten',
+  'weatherStop.changeResume': 'Tijdstip wijzigen',
+  'weatherStop.withdraw': 'Per vergissing geregistreerd',
+  'weatherStop.otherWork': 'Ander open werk op deze werf',
+  'weatherStop.otherWorkHint': 'Een suggestie: misschien kan hier iets onder beschutting.',
+  'weatherStop.new': 'Een weerstilstand registreren',
+  'weatherStop.time': 'Werk stilgelegd om',
+  'weatherStop.crew': 'Wie werd stilgelegd',
+  'weatherStop.record': 'Weerstilstand registreren',
+  'weatherStop.planned': 'gepland {times}',
+  'weatherStop.notPlanned': 'hier niet gepland',
+  'weatherStop.started': 'begonnen om {time}',
+  'weatherStop.notStarted': 'geen begin geregistreerd',
+  'weatherStop.lost': '{hours} geplande uren verloren',
+  'weatherStop.workedDuring': '{hours} geregistreerd tijdens de stilstand',
+  'weatherStop.noStart': 'geen begin geregistreerd vóór de stilstand, kijk dit na',
+  'weatherStop.noPlan': 'niets gepland tijdens de stilstand',
+  'weatherStop.left':
+    'Vertrokken vóór de hervatting terwijl beschikbaar blijven gevraagd was. Art. 4: het halve loon is misschien niet verschuldigd; vraag het na bij de loonadministratie.',
+  'weatherStop.hoursHint':
+    'Verloren uren zijn de geplande uren tijdens de stilstand, min de tijd die toen geregistreerd is. Geplande pauzes gaan er niet af. Flie toont geen bedragen en beslist niets over loon.',
+  'weatherStop.law.unknown':
+    'Staat de normale activiteit van uw bedrijf op de lijst van het koninklijk besluit van 16 december 1981, dan behoudt een arbeider die al begonnen was het dagloon. Uw sociaal secretariaat kan dit bevestigen; het antwoord vult u in bij Instellingen, Bedrijfskeuzes.',
+  'weatherStop.law.yes':
+    'Koninklijk besluit van 16 december 1981: een arbeider die al begonnen was, behoudt het dagloon. De werkgever mag de helft betalen voor de verloren uren als het fonds voor bestaanszekerheid de rest betaalt.',
+  'weatherStop.law.no':
+    'Uw bedrijf antwoordde dat zijn normale activiteit niet op de lijst van het koninklijk besluit van 16 december 1981 staat. Vraag de loonadministratie hoe de verloren uren betaald worden.',
+  'weatherStop.error.stale':
+    'Iemand wijzigde deze weerstilstand intussen. Bekijk hem opnieuw en herhaal uw wijziging.',
+  'weatherStop.error.window':
+    'Een weerstilstand kan geregistreerd of gewijzigd worden voor vandaag en de zes dagen ervoor.',
+  'weatherStop.error.notAtSite':
+    'Iemand die gekozen is, was die dag niet gepland, ingedeeld of geregistreerd op deze werf.',
+  'weatherStop.error.beforeStop': 'Het werk hervat nadat het stilviel. Kijk het tijdstip na.',
+  'weatherStop.error.noCrew': 'Niemand was die dag op deze werf gepland of geregistreerd.',
+  'weatherMonth.title': 'Uren verloren door weerstilstand',
+  'weatherMonth.intro':
+    'Per arbeider en maand, uit de stilstanden die op de werf geregistreerd zijn.',
+  'weatherMonth.total': '{hours} uren verloren',
+  'weatherMonth.none': 'Geen weerstilstand geregistreerd in deze maand.',
+  'weatherMonth.note':
+    'Dit zijn dagen waarop het werk begonnen was en dan stilviel. Dagen waarop niemand kon beginnen, staan niet in deze lijst. Flie stuurt niets naar de RVA of het fonds voor bestaanszekerheid.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Facturen',
   'invoices.hint':
@@ -4643,4 +4809,13 @@ export const pagesNl: PageMessages = {
     'Het koninklijk besluit van 30 juli 2010, art. 2, vraagt een kennisgeving “ten laatste vier werkdagen op voorhand” en zegt niet welke dagen werkdagen zijn. Infoblad E21 van de RVA telt zaterdag wel en zondag niet; dat is een richtlijn, geen wet. Een schorsing vanaf maandag 11 januari 2027 geeft woensdag 6 januari volgens E21 en dinsdag 5 januari van maandag tot vrijdag.',
   'choices.economic.who': 'Je sociaal secretariaat, boekhouder of advocaat.',
   'choices.economic.link': 'De pagina economische werkloosheid openen',
+  'choices.weather.title': 'Weerstilstand: staat uw werk op de lijst van 1981?',
+  'choices.weather.question':
+    'Staat de normale activiteit van uw bedrijf op de lijst van het koninklijk besluit van 16 december 1981?',
+  'choices.weather.unknown': 'Nog niet bekend',
+  'choices.weather.yes': 'Ja, ze staat op de lijst',
+  'choices.weather.no': 'Nee, ze staat niet op de lijst',
+  'choices.weather.law':
+    'Het besluit gaat over arbeiders die door slecht weer moeten stoppen nadat ze begonnen zijn. Op de lijst staan bijvoorbeeld grondwerken, funderingen, wegen, metsel- en betonwerk, afbraak, steigerbouw en dakwerken. Schilderen, tegelwerk, pleisterwerk en schrijnwerk staan er niet op. Bij “Nee” laat Flie de verloren uren uit het loonbestand.',
+  'choices.weather.who': 'Uw sociaal secretariaat.',
 };
