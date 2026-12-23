@@ -2,76 +2,76 @@
 
 | ID | Short description |
 |---|---|
-| [EV-41b8f7cb-dff3-413e-a2d6-f4b6822d9aa8](test-and-release-evidence-details.md#ev-41b8f7cb-dff3-413e-a2d6-f4b6822d9aa8) | Scaffold and CI |
-| [EV-449ea9d1-658a-4d35-9621-c6fdee141de0](test-and-release-evidence-details.md#ev-449ea9d1-658a-4d35-9621-c6fdee141de0) | Internal field pilot |
-| [EV-a5154902-6664-4408-8248-f07f9e2c24bd](test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Security and privacy |
-| [EV-2fba9480-d07a-42c3-a559-c39434a5c246](test-and-release-evidence-details.md#ev-2fba9480-d07a-42c3-a559-c39434a5c246) | Company installation |
-| [EV-14c0067c-539c-4d20-a93d-d4c3b4ee61ce](test-and-release-evidence-details.md#ev-14c0067c-539c-4d20-a93d-d4c3b4ee61ce) | Belgian activation |
-| [EV-e4020727-48dc-4cb4-938e-42cc3b842c82](test-and-release-evidence-details.md#ev-e4020727-48dc-4cb4-938e-42cc3b842c82) | Cost and capacity |
-| [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](test-and-release-evidence-details.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b) | Public demo installation |
-| [EV-c6322b48-19aa-4e89-ad15-395f5e37f8f7](test-and-release-evidence-details.md#ev-c6322b48-19aa-4e89-ad15-395f5e37f8f7) | Authenticated shared demo |
-| [EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4](test-and-release-evidence-details.md#ev-375f15d6-baf4-49d1-8a2b-e7484855f9b4) | Portable Node.js host |
-| [EV-20e03975-704c-4f7e-9bad-e65c42b498f4](test-and-release-evidence-details.md#ev-20e03975-704c-4f7e-9bad-e65c42b498f4) | Expense receipts by photo |
-| [EV-05841612-0dfc-4e7a-a0f0-d876f0e1ee6e](test-and-release-evidence-details.md#ev-05841612-0dfc-4e7a-a0f0-d876f0e1ee6e) | Counterparty withholding checks |
-| [EV-18787110-b1a9-4b9c-a51b-b0c50902b5cd](test-and-release-evidence-details.md#ev-18787110-b1a9-4b9c-a51b-b0c50902b5cd) | Working-time advice |
-| [EV-f3b374f7-a18e-45e9-a0f0-f0606c670f43](test-and-release-evidence-details.md#ev-f3b374f7-a18e-45e9-a0f0-f0606c670f43) | Company choices |
-| [EV-e30601db-be86-441d-8749-c28343d3425c](test-and-release-evidence-details.md#ev-e30601db-be86-441d-8749-c28343d3425c) | Site diary |
-| [EV-e98d312a-70d7-4041-b144-86db7efcf012](test-and-release-evidence-details.md#ev-e98d312a-70d7-4041-b144-86db7efcf012) | Working with another company's crew |
-| [EV-e28486dc-ee38-47f8-a479-e5399065b5a4](test-and-release-evidence-details.md#ev-e28486dc-ee38-47f8-a479-e5399065b5a4) | Belgian crews working abroad |
-| [EV-922f6cb7-1b8d-4169-a303-07955bbf5f13](test-and-release-evidence-details.md#ev-922f6cb7-1b8d-4169-a303-07955bbf5f13) | Prior notice and safety coordination |
-| [EV-377ea40a-f1b0-427b-94b6-542d278b83c4](test-and-release-evidence-details.md#ev-377ea40a-f1b0-427b-94b6-542d278b83c4) | Ground works and utility plans |
-| [EV-195b5a6c-691a-4727-9054-635d1ec264db](test-and-release-evidence-details.md#ev-195b5a6c-691a-4727-9054-635d1ec264db) | Open ADRs accepted by the agent |
-| [EV-9e4825ea-c177-467e-a9a0-e2dd715c9347](test-and-release-evidence-details.md#ev-9e4825ea-c177-467e-a9a0-e2dd715c9347) | Fable review of the older legal wording |
-| [EV-45f9f156-15b4-400f-87aa-cd176fd8d870](test-and-release-evidence-details.md#ev-45f9f156-15b4-400f-87aa-cd176fd8d870) | Joint committee per staff group (BC29, first slice) |
-| [EV-20e5db37-fd53-4b7e-8c1e-9d35c3e09ae8](test-and-release-evidence-details.md#ev-20e5db37-fd53-4b7e-8c1e-9d35c3e09ae8) | Working hours from the work rules in planning (BC41, first slice) |
-| [EV-9dc75697-383f-44ae-a119-06dc4d8de17a](test-and-release-evidence-details.md#ev-9dc75697-383f-44ae-a119-06dc4d8de17a) | Permit reminders by e-mail |
-| [EV-5435765f-5c05-426d-a68e-f9958474f0f4](test-and-release-evidence-details.md#ev-5435765f-5c05-426d-a68e-f9958474f0f4) | Fable review of the rule check |
-| [EV-0c788ed0-ad0b-4b00-a676-0d53bc0e6ca3](test-and-release-evidence-details.md#ev-0c788ed0-ad0b-4b00-a676-0d53bc0e6ca3) | The owner's decisions on the Fable review's questions (items 179 to 190) |
-| [EV-13ca5cdf-784f-4a5d-a1b7-e550a78319cd](test-and-release-evidence-details.md#ev-13ca5cdf-784f-4a5d-a1b7-e550a78319cd) | Welcome record and workstation sheet (BC44, first slice) |
-| [EV-cef7a05c-3210-4126-918e-3e32140919b2](test-and-release-evidence-details.md#ev-cef7a05c-3210-4126-918e-3e32140919b2) | Itemised quotations (B1, first slice) |
-| [EV-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9](test-and-release-evidence-details.md#ev-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9) | Invoices: progress claims, credit notes and gap-free numbers (B3, first slice) |
-| [EV-08f9cfbe-01d9-49d9-9712-0bda7a444a51](test-and-release-evidence-details.md#ev-08f9cfbe-01d9-49d9-9712-0bda7a444a51) | Economic unemployment in PC 124: notice helper (BC42, Part A) |
-| [EV-eb51871d-53ad-4836-9237-c3f576ec5c75](test-and-release-evidence-details.md#ev-eb51871d-53ad-4836-9237-c3f576ec5c75) | Obligation inventory and coverage matrix (BC32) |
-| [EV-94649886-846b-4392-9a3b-c9d8c06aa7a4](test-and-release-evidence-details.md#ev-94649886-846b-4392-9a3b-c9d8c06aa7a4) | CIaO qualification run (BC33) |
-| [EV-a390a359-9d61-44df-b924-cc607b22c636](test-and-release-evidence-details.md#ev-a390a359-9d61-44df-b924-cc607b22c636) | Company agents: identity, key and separate routes (ADR 0071, step 1) |
-| [EV-c7ce06f1-a245-4b79-86e2-675a239d392f](test-and-release-evidence-details.md#ev-c7ce06f1-a245-4b79-86e2-675a239d392f) | Company agents: proposals and their review (ADR 0071, step 2) |
-| [EV-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58](test-and-release-evidence-details.md#ev-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58) | Company agents: the connector, its guide and test papers (ADR 0071, step 3) |
-| [EV-8e2d6b17-4c3a-4f59-b0e1-95a7d3c8f264](test-and-release-evidence-details.md#ev-8e2d6b17-4c3a-4f59-b0e1-95a7d3c8f264) | Company agents: connecting by web address and by signing in (ADR 0076) |
-| [EV-410b0852-6813-4c2c-a881-6e42a213f3a8](test-and-release-evidence-details.md#ev-410b0852-6813-4c2c-a881-6e42a213f3a8) | Proposed withholding on a payment (BC34) |
-| [EV-876e9a05-6d1d-492e-a81c-3d44c42eda49](test-and-release-evidence-details.md#ev-876e9a05-6d1d-492e-a81c-3d44c42eda49) | Collective agreements behind Flie's figures (BC30) |
-| [EV-7a8a8845-fc88-4412-8bed-65cafbf5d03a](test-and-release-evidence-details.md#ev-7a8a8845-fc88-4412-8bed-65cafbf5d03a) | A site's days, crew and contractors counted from the plan (BC37) |
-| [EV-79d10605-3a1e-4def-93d1-18f79265b83a](test-and-release-evidence-details.md#ev-79d10605-3a1e-4def-93d1-18f79265b83a) | What an invoice must state (BC38) |
-| [EV-d02f4257-51e8-49d7-8dca-2c06d89a39a5](test-and-release-evidence-details.md#ev-d02f4257-51e8-49d7-8dca-2c06d89a39a5) | Ten-year insurance and contractor recognition in the dossier (BC36) |
-| [EV-f4885a1c-ed18-425f-a435-5578e19250ab](test-and-release-evidence-details.md#ev-f4885a1c-ed18-425f-a435-5578e19250ab) | Work rules' hours from the plan, and the daily minimum (BC41) |
-| [EV-d1937b1d-90b4-4aed-a0c2-7981ef2217c7](test-and-release-evidence-details.md#ev-d1937b1d-90b4-4aed-a0c2-7981ef2217c7) | Dust rules on Flemish sites (BC39) |
-| [EV-ca2b2707-b677-463c-97bd-7ff3b85dff69](test-and-release-evidence-details.md#ev-ca2b2707-b677-463c-97bd-7ff3b85dff69) | Reading Catena and comparing it with the chain (BC33) |
-| [EV-c264880e-6c51-44f6-b009-4540e7b62d52](test-and-release-evidence-details.md#ev-c264880e-6c51-44f6-b009-4540e7b62d52) | Wage categories in the payroll file (BC35) |
-| [EV-df8ce0a5-deea-48d9-ae93-8461ae808c0c](test-and-release-evidence-details.md#ev-df8ce0a5-deea-48d9-ae93-8461ae808c0c) | Daily travel per worker (BC35) |
-| [EV-728ff552-4b77-4fe6-a6ae-a09846faf25b](test-and-release-evidence-details.md#ev-728ff552-4b77-4fe6-a6ae-a09846faf25b) | Certificate checklist per project (BC40) |
-| [EV-c4a3427e-524a-4573-a4ef-bbf5078324d7](test-and-release-evidence-details.md#ev-c4a3427e-524a-4573-a4ef-bbf5078324d7) | Handover dossier per project (BC40) |
-| [EV-f39a1703-5352-4abb-9585-7ed54dee8607](test-and-release-evidence-details.md#ev-f39a1703-5352-4abb-9585-7ed54dee8607) | Withheld amounts saved with a payment (BC34) |
-| [EV-57a833d5-461a-41f1-9569-fd033dfb90a6](test-and-release-evidence-details.md#ev-57a833d5-461a-41f1-9569-fd033dfb90a6) | Invoices received from suppliers (BC38) |
-| [EV-3ae2d9cf-b566-4194-9f7a-dce8819ba616](test-and-release-evidence-details.md#ev-3ae2d9cf-b566-4194-9f7a-dce8819ba616) | Asking RSZ's withholding service about one company (BC34) |
-| [EV-146c5ffe-f84f-45ee-821e-f639e8f95d57](test-and-release-evidence-details.md#ev-146c5ffe-f84f-45ee-821e-f639e8f95d57) | Public works contracts, claims and periods (BC25) |
-| [EV-b4d54f32-9104-4c63-807d-d9e6101b3d75](test-and-release-evidence-details.md#ev-b4d54f32-9104-4c63-807d-d9e6101b3d75) | A public claim's detailed statement and the contract reference on the e-invoice (BC25) |
-| [EV-4d9b8a71-15a6-419d-831d-3748b9b9e79c](test-and-release-evidence-details.md#ev-4d9b8a71-15a6-419d-831d-3748b9b9e79c) | Contractor recognition and the chain (BC31) |
-| [EV-2fdf8acb-2480-4115-b7bf-80aa08ce066c](test-and-release-evidence-details.md#ev-2fdf8acb-2480-4115-b7bf-80aa08ce066c) | References to prevention documents (BC37) |
-| [EV-8bf37272-f7d0-43d0-ae76-0081edb9f958](test-and-release-evidence-details.md#ev-8bf37272-f7d0-43d0-ae76-0081edb9f958) | Cold and heat tick list in the site diary (BC37) |
-| [EV-24728521-40eb-4fe9-a060-fa44f71fb1ca](test-and-release-evidence-details.md#ev-24728521-40eb-4fe9-a060-fa44f71fb1ca) | Structured invoice file (BC38) |
-| [EV-75514920-cc9b-4113-a1b8-74a4edf468c8](test-and-release-evidence-details.md#ev-75514920-cc9b-4113-a1b8-74a4edf468c8) | The year's kilometres towards the mobility day (BC35) |
-| [EV-cfedf0da-7c66-46d7-8e0a-109933d8b063](test-and-release-evidence-details.md#ev-cfedf0da-7c66-46d7-8e0a-109933d8b063) | Regional rules as company choices, and groundwater in Flanders (BC39) |
-| [EV-24a86d49-8e62-444f-a570-ac0e40d17ba3](test-and-release-evidence-details.md#ev-24a86d49-8e62-444f-a570-ac0e40d17ba3) | Works near a transport pipeline or a gas pipe (BC27) |
-| [EV-9baba528-0149-4269-9e88-9cfc177618da](test-and-release-evidence-details.md#ev-9baba528-0149-4269-9e88-9cfc177618da) | Private-customer contract checks on a quotation (BC24) |
-| [EV-fdd208b5-8185-4f21-9e03-93a62917a0ed](test-and-release-evidence-details.md#ev-fdd208b5-8185-4f21-9e03-93a62917a0ed) | Risk assessments and toolbox talks per site (BC37) |
-| [EV-53ff67b4-c217-4a19-a1e1-97d8f142c9e6](test-and-release-evidence-details.md#ev-53ff67b4-c217-4a19-a1e1-97d8f142c9e6) | Inspection dossier per site and period (BC37) |
-| [EV-12a591c9-44a9-4d88-a2fe-726d271a3eda](test-and-release-evidence-details.md#ev-12a591c9-44a9-4d88-a2fe-726d271a3eda) | Register of equipment inspections (BC37) |
-| [EV-7f0c3a52-8f43-4f0e-a3f5-5b9d1e64c2d7](test-and-release-evidence-details.md#ev-7f0c3a52-8f43-4f0e-a3f5-5b9d1e64c2d7) | Log of accidents and first aid (BC37) |
-| [EV-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22](test-and-release-evidence-details.md#ev-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22) | iCalendar files and days off of one site or region (BC12) |
-| [EV-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140](test-and-release-evidence-details.md#ev-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140) | Weather stops and the hours lost (BC6) |
-| [EV-cafc07b1-e0f5-4dea-ac37-82df686bfcca](test-and-release-evidence-details.md#ev-cafc07b1-e0f5-4dea-ac37-82df686bfcca) | Weekend-work letters and notes from the plan (BC22) |
-| [EV-a25e5867-0742-4cb4-8672-6d2813033d4c](test-and-release-evidence-details.md#ev-a25e5867-0742-4cb4-8672-6d2813033d4c) | Purchase requests, orders and deliveries (BC13) |
-| [EV-12622b48-a8cd-4b67-a1cd-3fb171fb511c](test-and-release-evidence-details.md#ev-12622b48-a8cd-4b67-a1cd-3fb171fb511c) | Flemish statement and documents per direct contract (BC36 with BC4) |
-| [EV-78c1a700-cb82-4e6a-92ca-92f779da7a26](test-and-release-evidence-details.md#ev-78c1a700-cb82-4e6a-92ca-92f779da7a26) | The day a Limosa receipt was seen, as a company choice (BC36 with BC4) |
-| [EV-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c](test-and-release-evidence-details.md#ev-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c) | GIPOD on Flemish permits and the lines on signs for the crew (BC16) |
-| [EV-9dd805c8-1548-4c9c-b71d-fc2876b0d50b](test-and-release-evidence-details.md#ev-9dd805c8-1548-4c9c-b71d-fc2876b0d50b) | Renovation premium sheet per invoice (BC17) |
-| [EV-a17b6e7d-2985-4845-9c0a-542724ecb96b](test-and-release-evidence-details.md#ev-a17b6e7d-2985-4845-9c0a-542724ecb96b) | Excavated soil in Wallonia and Brussels as regional rules (BC39) |
+| [EV-41b8f7cb-dff3-413e-a2d6-f4b6822d9aa8](evidence/ev-41b8f7cb-dff3-413e-a2d6-f4b6822d9aa8.md#ev-41b8f7cb-dff3-413e-a2d6-f4b6822d9aa8) | Scaffold and CI |
+| [EV-449ea9d1-658a-4d35-9621-c6fdee141de0](evidence/ev-449ea9d1-658a-4d35-9621-c6fdee141de0.md#ev-449ea9d1-658a-4d35-9621-c6fdee141de0) | Internal field pilot |
+| [EV-a5154902-6664-4408-8248-f07f9e2c24bd](evidence/ev-a5154902-6664-4408-8248-f07f9e2c24bd.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd) | Security and privacy |
+| [EV-2fba9480-d07a-42c3-a559-c39434a5c246](evidence/ev-2fba9480-d07a-42c3-a559-c39434a5c246.md#ev-2fba9480-d07a-42c3-a559-c39434a5c246) | Company installation |
+| [EV-14c0067c-539c-4d20-a93d-d4c3b4ee61ce](evidence/ev-14c0067c-539c-4d20-a93d-d4c3b4ee61ce.md#ev-14c0067c-539c-4d20-a93d-d4c3b4ee61ce) | Belgian activation |
+| [EV-e4020727-48dc-4cb4-938e-42cc3b842c82](evidence/ev-e4020727-48dc-4cb4-938e-42cc3b842c82.md#ev-e4020727-48dc-4cb4-938e-42cc3b842c82) | Cost and capacity |
+| [EV-74de2b71-e0ab-4230-8881-bd8419bac84b](evidence/ev-74de2b71-e0ab-4230-8881-bd8419bac84b.md#ev-74de2b71-e0ab-4230-8881-bd8419bac84b) | Public demo installation |
+| [EV-c6322b48-19aa-4e89-ad15-395f5e37f8f7](evidence/ev-c6322b48-19aa-4e89-ad15-395f5e37f8f7.md#ev-c6322b48-19aa-4e89-ad15-395f5e37f8f7) | Authenticated shared demo |
+| [EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4](evidence/ev-375f15d6-baf4-49d1-8a2b-e7484855f9b4.md#ev-375f15d6-baf4-49d1-8a2b-e7484855f9b4) | Portable Node.js host |
+| [EV-20e03975-704c-4f7e-9bad-e65c42b498f4](evidence/ev-20e03975-704c-4f7e-9bad-e65c42b498f4.md#ev-20e03975-704c-4f7e-9bad-e65c42b498f4) | Expense receipts by photo |
+| [EV-05841612-0dfc-4e7a-a0f0-d876f0e1ee6e](evidence/ev-05841612-0dfc-4e7a-a0f0-d876f0e1ee6e.md#ev-05841612-0dfc-4e7a-a0f0-d876f0e1ee6e) | Counterparty withholding checks |
+| [EV-18787110-b1a9-4b9c-a51b-b0c50902b5cd](evidence/ev-18787110-b1a9-4b9c-a51b-b0c50902b5cd.md#ev-18787110-b1a9-4b9c-a51b-b0c50902b5cd) | Working-time advice |
+| [EV-f3b374f7-a18e-45e9-a0f0-f0606c670f43](evidence/ev-f3b374f7-a18e-45e9-a0f0-f0606c670f43.md#ev-f3b374f7-a18e-45e9-a0f0-f0606c670f43) | Company choices |
+| [EV-e30601db-be86-441d-8749-c28343d3425c](evidence/ev-e30601db-be86-441d-8749-c28343d3425c.md#ev-e30601db-be86-441d-8749-c28343d3425c) | Site diary |
+| [EV-e98d312a-70d7-4041-b144-86db7efcf012](evidence/ev-e98d312a-70d7-4041-b144-86db7efcf012.md#ev-e98d312a-70d7-4041-b144-86db7efcf012) | Working with another company's crew |
+| [EV-e28486dc-ee38-47f8-a479-e5399065b5a4](evidence/ev-e28486dc-ee38-47f8-a479-e5399065b5a4.md#ev-e28486dc-ee38-47f8-a479-e5399065b5a4) | Belgian crews working abroad |
+| [EV-922f6cb7-1b8d-4169-a303-07955bbf5f13](evidence/ev-922f6cb7-1b8d-4169-a303-07955bbf5f13.md#ev-922f6cb7-1b8d-4169-a303-07955bbf5f13) | Prior notice and safety coordination |
+| [EV-377ea40a-f1b0-427b-94b6-542d278b83c4](evidence/ev-377ea40a-f1b0-427b-94b6-542d278b83c4.md#ev-377ea40a-f1b0-427b-94b6-542d278b83c4) | Ground works and utility plans |
+| [EV-195b5a6c-691a-4727-9054-635d1ec264db](evidence/ev-195b5a6c-691a-4727-9054-635d1ec264db.md#ev-195b5a6c-691a-4727-9054-635d1ec264db) | Open ADRs accepted by the agent |
+| [EV-9e4825ea-c177-467e-a9a0-e2dd715c9347](evidence/ev-9e4825ea-c177-467e-a9a0-e2dd715c9347.md#ev-9e4825ea-c177-467e-a9a0-e2dd715c9347) | Fable review of the older legal wording |
+| [EV-45f9f156-15b4-400f-87aa-cd176fd8d870](evidence/ev-45f9f156-15b4-400f-87aa-cd176fd8d870.md#ev-45f9f156-15b4-400f-87aa-cd176fd8d870) | Joint committee per staff group (BC29, first slice) |
+| [EV-20e5db37-fd53-4b7e-8c1e-9d35c3e09ae8](evidence/ev-20e5db37-fd53-4b7e-8c1e-9d35c3e09ae8.md#ev-20e5db37-fd53-4b7e-8c1e-9d35c3e09ae8) | Working hours from the work rules in planning (BC41, first slice) |
+| [EV-9dc75697-383f-44ae-a119-06dc4d8de17a](evidence/ev-9dc75697-383f-44ae-a119-06dc4d8de17a.md#ev-9dc75697-383f-44ae-a119-06dc4d8de17a) | Permit reminders by e-mail |
+| [EV-5435765f-5c05-426d-a68e-f9958474f0f4](evidence/ev-5435765f-5c05-426d-a68e-f9958474f0f4.md#ev-5435765f-5c05-426d-a68e-f9958474f0f4) | Fable review of the rule check |
+| [EV-0c788ed0-ad0b-4b00-a676-0d53bc0e6ca3](evidence/ev-0c788ed0-ad0b-4b00-a676-0d53bc0e6ca3.md#ev-0c788ed0-ad0b-4b00-a676-0d53bc0e6ca3) | The owner's decisions on the Fable review's questions (items 179 to 190) |
+| [EV-13ca5cdf-784f-4a5d-a1b7-e550a78319cd](evidence/ev-13ca5cdf-784f-4a5d-a1b7-e550a78319cd.md#ev-13ca5cdf-784f-4a5d-a1b7-e550a78319cd) | Welcome record and workstation sheet (BC44, first slice) |
+| [EV-cef7a05c-3210-4126-918e-3e32140919b2](evidence/ev-cef7a05c-3210-4126-918e-3e32140919b2.md#ev-cef7a05c-3210-4126-918e-3e32140919b2) | Itemised quotations (B1, first slice) |
+| [EV-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9](evidence/ev-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9.md#ev-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9) | Invoices: progress claims, credit notes and gap-free numbers (B3, first slice) |
+| [EV-08f9cfbe-01d9-49d9-9712-0bda7a444a51](evidence/ev-08f9cfbe-01d9-49d9-9712-0bda7a444a51.md#ev-08f9cfbe-01d9-49d9-9712-0bda7a444a51) | Economic unemployment in PC 124: notice helper (BC42, Part A) |
+| [EV-eb51871d-53ad-4836-9237-c3f576ec5c75](evidence/ev-eb51871d-53ad-4836-9237-c3f576ec5c75.md#ev-eb51871d-53ad-4836-9237-c3f576ec5c75) | Obligation inventory and coverage matrix (BC32) |
+| [EV-94649886-846b-4392-9a3b-c9d8c06aa7a4](evidence/ev-94649886-846b-4392-9a3b-c9d8c06aa7a4.md#ev-94649886-846b-4392-9a3b-c9d8c06aa7a4) | CIaO qualification run (BC33) |
+| [EV-a390a359-9d61-44df-b924-cc607b22c636](evidence/ev-a390a359-9d61-44df-b924-cc607b22c636.md#ev-a390a359-9d61-44df-b924-cc607b22c636) | Company agents: identity, key and separate routes (ADR 0071, step 1) |
+| [EV-c7ce06f1-a245-4b79-86e2-675a239d392f](evidence/ev-c7ce06f1-a245-4b79-86e2-675a239d392f.md#ev-c7ce06f1-a245-4b79-86e2-675a239d392f) | Company agents: proposals and their review (ADR 0071, step 2) |
+| [EV-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58](evidence/ev-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58.md#ev-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58) | Company agents: the connector, its guide and test papers (ADR 0071, step 3) |
+| [EV-8e2d6b17-4c3a-4f59-b0e1-95a7d3c8f264](evidence/ev-8e2d6b17-4c3a-4f59-b0e1-95a7d3c8f264.md#ev-8e2d6b17-4c3a-4f59-b0e1-95a7d3c8f264) | Company agents: connecting by web address and by signing in (ADR 0076) |
+| [EV-410b0852-6813-4c2c-a881-6e42a213f3a8](evidence/ev-410b0852-6813-4c2c-a881-6e42a213f3a8.md#ev-410b0852-6813-4c2c-a881-6e42a213f3a8) | Proposed withholding on a payment (BC34) |
+| [EV-876e9a05-6d1d-492e-a81c-3d44c42eda49](evidence/ev-876e9a05-6d1d-492e-a81c-3d44c42eda49.md#ev-876e9a05-6d1d-492e-a81c-3d44c42eda49) | Collective agreements behind Flie's figures (BC30) |
+| [EV-7a8a8845-fc88-4412-8bed-65cafbf5d03a](evidence/ev-7a8a8845-fc88-4412-8bed-65cafbf5d03a.md#ev-7a8a8845-fc88-4412-8bed-65cafbf5d03a) | A site's days, crew and contractors counted from the plan (BC37) |
+| [EV-79d10605-3a1e-4def-93d1-18f79265b83a](evidence/ev-79d10605-3a1e-4def-93d1-18f79265b83a.md#ev-79d10605-3a1e-4def-93d1-18f79265b83a) | What an invoice must state (BC38) |
+| [EV-d02f4257-51e8-49d7-8dca-2c06d89a39a5](evidence/ev-d02f4257-51e8-49d7-8dca-2c06d89a39a5.md#ev-d02f4257-51e8-49d7-8dca-2c06d89a39a5) | Ten-year insurance and contractor recognition in the dossier (BC36) |
+| [EV-f4885a1c-ed18-425f-a435-5578e19250ab](evidence/ev-f4885a1c-ed18-425f-a435-5578e19250ab.md#ev-f4885a1c-ed18-425f-a435-5578e19250ab) | Work rules' hours from the plan, and the daily minimum (BC41) |
+| [EV-d1937b1d-90b4-4aed-a0c2-7981ef2217c7](evidence/ev-d1937b1d-90b4-4aed-a0c2-7981ef2217c7.md#ev-d1937b1d-90b4-4aed-a0c2-7981ef2217c7) | Dust rules on Flemish sites (BC39) |
+| [EV-ca2b2707-b677-463c-97bd-7ff3b85dff69](evidence/ev-ca2b2707-b677-463c-97bd-7ff3b85dff69.md#ev-ca2b2707-b677-463c-97bd-7ff3b85dff69) | Reading Catena and comparing it with the chain (BC33) |
+| [EV-c264880e-6c51-44f6-b009-4540e7b62d52](evidence/ev-c264880e-6c51-44f6-b009-4540e7b62d52.md#ev-c264880e-6c51-44f6-b009-4540e7b62d52) | Wage categories in the payroll file (BC35) |
+| [EV-df8ce0a5-deea-48d9-ae93-8461ae808c0c](evidence/ev-df8ce0a5-deea-48d9-ae93-8461ae808c0c.md#ev-df8ce0a5-deea-48d9-ae93-8461ae808c0c) | Daily travel per worker (BC35) |
+| [EV-728ff552-4b77-4fe6-a6ae-a09846faf25b](evidence/ev-728ff552-4b77-4fe6-a6ae-a09846faf25b.md#ev-728ff552-4b77-4fe6-a6ae-a09846faf25b) | Certificate checklist per project (BC40) |
+| [EV-c4a3427e-524a-4573-a4ef-bbf5078324d7](evidence/ev-c4a3427e-524a-4573-a4ef-bbf5078324d7.md#ev-c4a3427e-524a-4573-a4ef-bbf5078324d7) | Handover dossier per project (BC40) |
+| [EV-f39a1703-5352-4abb-9585-7ed54dee8607](evidence/ev-f39a1703-5352-4abb-9585-7ed54dee8607.md#ev-f39a1703-5352-4abb-9585-7ed54dee8607) | Withheld amounts saved with a payment (BC34) |
+| [EV-57a833d5-461a-41f1-9569-fd033dfb90a6](evidence/ev-57a833d5-461a-41f1-9569-fd033dfb90a6.md#ev-57a833d5-461a-41f1-9569-fd033dfb90a6) | Invoices received from suppliers (BC38) |
+| [EV-3ae2d9cf-b566-4194-9f7a-dce8819ba616](evidence/ev-3ae2d9cf-b566-4194-9f7a-dce8819ba616.md#ev-3ae2d9cf-b566-4194-9f7a-dce8819ba616) | Asking RSZ's withholding service about one company (BC34) |
+| [EV-146c5ffe-f84f-45ee-821e-f639e8f95d57](evidence/ev-146c5ffe-f84f-45ee-821e-f639e8f95d57.md#ev-146c5ffe-f84f-45ee-821e-f639e8f95d57) | Public works contracts, claims and periods (BC25) |
+| [EV-b4d54f32-9104-4c63-807d-d9e6101b3d75](evidence/ev-b4d54f32-9104-4c63-807d-d9e6101b3d75.md#ev-b4d54f32-9104-4c63-807d-d9e6101b3d75) | A public claim's detailed statement and the contract reference on the e-invoice (BC25) |
+| [EV-4d9b8a71-15a6-419d-831d-3748b9b9e79c](evidence/ev-4d9b8a71-15a6-419d-831d-3748b9b9e79c.md#ev-4d9b8a71-15a6-419d-831d-3748b9b9e79c) | Contractor recognition and the chain (BC31) |
+| [EV-2fdf8acb-2480-4115-b7bf-80aa08ce066c](evidence/ev-2fdf8acb-2480-4115-b7bf-80aa08ce066c.md#ev-2fdf8acb-2480-4115-b7bf-80aa08ce066c) | References to prevention documents (BC37) |
+| [EV-8bf37272-f7d0-43d0-ae76-0081edb9f958](evidence/ev-8bf37272-f7d0-43d0-ae76-0081edb9f958.md#ev-8bf37272-f7d0-43d0-ae76-0081edb9f958) | Cold and heat tick list in the site diary (BC37) |
+| [EV-24728521-40eb-4fe9-a060-fa44f71fb1ca](evidence/ev-24728521-40eb-4fe9-a060-fa44f71fb1ca.md#ev-24728521-40eb-4fe9-a060-fa44f71fb1ca) | Structured invoice file (BC38) |
+| [EV-75514920-cc9b-4113-a1b8-74a4edf468c8](evidence/ev-75514920-cc9b-4113-a1b8-74a4edf468c8.md#ev-75514920-cc9b-4113-a1b8-74a4edf468c8) | The year's kilometres towards the mobility day (BC35) |
+| [EV-cfedf0da-7c66-46d7-8e0a-109933d8b063](evidence/ev-cfedf0da-7c66-46d7-8e0a-109933d8b063.md#ev-cfedf0da-7c66-46d7-8e0a-109933d8b063) | Regional rules as company choices, and groundwater in Flanders (BC39) |
+| [EV-24a86d49-8e62-444f-a570-ac0e40d17ba3](evidence/ev-24a86d49-8e62-444f-a570-ac0e40d17ba3.md#ev-24a86d49-8e62-444f-a570-ac0e40d17ba3) | Works near a transport pipeline or a gas pipe (BC27) |
+| [EV-9baba528-0149-4269-9e88-9cfc177618da](evidence/ev-9baba528-0149-4269-9e88-9cfc177618da.md#ev-9baba528-0149-4269-9e88-9cfc177618da) | Private-customer contract checks on a quotation (BC24) |
+| [EV-fdd208b5-8185-4f21-9e03-93a62917a0ed](evidence/ev-fdd208b5-8185-4f21-9e03-93a62917a0ed.md#ev-fdd208b5-8185-4f21-9e03-93a62917a0ed) | Risk assessments and toolbox talks per site (BC37) |
+| [EV-53ff67b4-c217-4a19-a1e1-97d8f142c9e6](evidence/ev-53ff67b4-c217-4a19-a1e1-97d8f142c9e6.md#ev-53ff67b4-c217-4a19-a1e1-97d8f142c9e6) | Inspection dossier per site and period (BC37) |
+| [EV-12a591c9-44a9-4d88-a2fe-726d271a3eda](evidence/ev-12a591c9-44a9-4d88-a2fe-726d271a3eda.md#ev-12a591c9-44a9-4d88-a2fe-726d271a3eda) | Register of equipment inspections (BC37) |
+| [EV-7f0c3a52-8f43-4f0e-a3f5-5b9d1e64c2d7](evidence/ev-7f0c3a52-8f43-4f0e-a3f5-5b9d1e64c2d7.md#ev-7f0c3a52-8f43-4f0e-a3f5-5b9d1e64c2d7) | Log of accidents and first aid (BC37) |
+| [EV-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22](evidence/ev-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22.md#ev-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22) | iCalendar files and days off of one site or region (BC12) |
+| [EV-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140](evidence/ev-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140.md#ev-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140) | Weather stops and the hours lost (BC6) |
+| [EV-cafc07b1-e0f5-4dea-ac37-82df686bfcca](evidence/ev-cafc07b1-e0f5-4dea-ac37-82df686bfcca.md#ev-cafc07b1-e0f5-4dea-ac37-82df686bfcca) | Weekend-work letters and notes from the plan (BC22) |
+| [EV-a25e5867-0742-4cb4-8672-6d2813033d4c](evidence/ev-a25e5867-0742-4cb4-8672-6d2813033d4c.md#ev-a25e5867-0742-4cb4-8672-6d2813033d4c) | Purchase requests, orders and deliveries (BC13) |
+| [EV-12622b48-a8cd-4b67-a1cd-3fb171fb511c](evidence/ev-12622b48-a8cd-4b67-a1cd-3fb171fb511c.md#ev-12622b48-a8cd-4b67-a1cd-3fb171fb511c) | Flemish statement and documents per direct contract (BC36 with BC4) |
+| [EV-78c1a700-cb82-4e6a-92ca-92f779da7a26](evidence/ev-78c1a700-cb82-4e6a-92ca-92f779da7a26.md#ev-78c1a700-cb82-4e6a-92ca-92f779da7a26) | The day a Limosa receipt was seen, as a company choice (BC36 with BC4) |
+| [EV-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c](evidence/ev-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c.md#ev-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c) | GIPOD on Flemish permits and the lines on signs for the crew (BC16) |
+| [EV-9dd805c8-1548-4c9c-b71d-fc2876b0d50b](evidence/ev-9dd805c8-1548-4c9c-b71d-fc2876b0d50b.md#ev-9dd805c8-1548-4c9c-b71d-fc2876b0d50b) | Renovation premium sheet per invoice (BC17) |
+| [EV-a17b6e7d-2985-4845-9c0a-542724ecb96b](evidence/ev-a17b6e7d-2985-4845-9c0a-542724ecb96b.md#ev-a17b6e7d-2985-4845-9c0a-542724ecb96b) | Excavated soil in Wallonia and Brussels as regional rules (BC39) |

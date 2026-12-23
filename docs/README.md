@@ -10,7 +10,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 
 | Topic | Detail page |
 |---|---|
-| Feature index and acceptance scenarios | [docs/features.md](features.md) |
+| Feature index and acceptance scenarios, with one page per feature in `docs/features/` | [docs/features.md](features.md) |
 | Daily worker and supervisor workflows | [docs/functional-specification.md](functional-specification.md) |
 | Crew entry, shared clocks, NFC/QR badges, equipment and site operations | [docs/crew-and-site-operations.md](crew-and-site-operations.md) |
 | Quotations, cost versus budget, invoices, payments and hosting options | [docs/commercial-and-hosting-options.md](commercial-and-hosting-options.md) |
@@ -35,11 +35,11 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Texts still to download, with where to get each and what it unblocks | [docs/texts-to-download.md](texts-to-download.md) |
 | Paid standards the saved texts cite, for a company that wants to buy them | [docs/texts-to-buy.md](texts-to-buy.md) |
 | Photo capture and private uploads | [docs/photos.md](photos.md) |
-| What works today and what is next | [STATUS.md](../STATUS.md); superseded notes in the [status history](status-history.md) |
+| What works today and what is next, with one page per area in `docs/status/` | [STATUS.md](../STATUS.md); superseded notes in the [status history](status-history.md) |
 | Release scope and sequencing | [ROADMAP.md](../ROADMAP.md) |
 | Implementation tickets, dependencies and release gates | [docs/implementation-plan.md](implementation-plan.md); earlier tasks and notes in the [plan history](implementation-plan-history.md) |
 | Architecture and runtime boundaries | [ARCHITECTURE.md](../ARCHITECTURE.md) |
-| Project decisions and their status | [docs/decisions.md](decisions.md) |
+| Project decisions and their status, with one page per decision in `docs/decisions/` | [docs/decisions.md](decisions.md) |
 | Open questions, owners and resolution criteria | [docs/open-questions.md](open-questions.md) |
 | Open questions: analysis of 3 December 2026 (evidence, options and recommendations) | [docs/open-questions-analysis-2026-12-03.md](open-questions-analysis-2026-12-03.md) |
 | Open questions: analysis of 5 December 2026 (options at no cost, decisions awaiting the owner, questions ready to send) | [docs/open-questions-analysis-2026-12-05.md](open-questions-analysis-2026-12-05.md) |
@@ -50,7 +50,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
 | Delivery and operational risks | [docs/risks.md](risks.md) |
-| Test and release evidence | [docs/test-and-release-evidence.md](test-and-release-evidence.md) |
+| Test and release evidence: index, with one page per entry in `docs/evidence/` | [docs/test-and-release-evidence.md](test-and-release-evidence.md) |
 | Initial platform decision | [docs/adr/0001-initial-platform.md](adr/0001-initial-platform.md) |
 | Single-company installation decision | [docs/adr/0002-single-company-installation.md](adr/0002-single-company-installation.md) |
 | Scaffold toolchain decision | [docs/adr/0003-scaffold-toolchain.md](adr/0003-scaffold-toolchain.md) |
