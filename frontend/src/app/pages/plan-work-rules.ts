@@ -24,7 +24,7 @@ import {
 /**
  * Notes on the Plan page from the hours the company's work rules state (BC41, ADR 0063). Worked
  * out in the browser: a shift on a day the work rules leave out, starting before or ending after
- * the daily window, a day above the daily maximum and a week above the weekly maximum, with the
+ * the daily window, a day above the daily maximum or below the daily minimum and a week above the weekly maximum, with the
  * next step (arts. 11 and 12, or the art. 14 notice for a temporary change under a derogation, an
  * unreviewed reading) and, beside a Saturday note, BC22's 1960 Act Saturday note. Advice only:
  * the plan still publishes, and Flie judges no work rules and decides no derogation. With no
@@ -124,12 +124,16 @@ export class PlanWorkRules implements OnInit {
         });
       }
       case 'daily-max':
-        return this.i18n.t('planWorkRules.dailyMax', {
-          name,
-          date: this.i18n.formatLocalDate(note.date),
-          hours: hoursLabel(note.minutes),
-          limit: hoursLabel(note.limitMinutes),
-        });
+      case 'daily-min':
+        return this.i18n.t(
+          note.kind === 'daily-max' ? 'planWorkRules.dailyMax' : 'planWorkRules.dailyMin',
+          {
+            name,
+            date: this.i18n.formatLocalDate(note.date),
+            hours: hoursLabel(note.minutes),
+            limit: hoursLabel(note.limitMinutes),
+          },
+        );
       case 'weekly-max':
         return this.i18n.t('planWorkRules.weeklyMax', {
           name,

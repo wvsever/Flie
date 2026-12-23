@@ -22,11 +22,19 @@ import {
   isNewcomer,
   readyCounts,
   type AbroadMonths,
+  type PossibleReplacement,
   type ReadyCheck,
   type ReadyItem,
   type ReadyWelcome,
 } from './ready-check-rules';
 import { ReadyWelcomeEntry } from './ready-welcome';
+
+/**
+ * The social security portal's page where an employer requests an A1 (BC28), read on 23 December
+ * 2026. The page exists in Dutch and French, not in English.
+ */
+export const a1RequestService = (locale: string): string =>
+  `https://www.socialsecurity.be/site_${locale.startsWith('fr') ? 'fr' : 'nl'}/employer/applics/gotot/index.htm`;
 
 /** Items about a newcomer's welcome (BC44): answered in the welcome list below, not elsewhere. */
 const WELCOME_CODES: ReadonlySet<string> = new Set([
@@ -193,6 +201,23 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
             </ul>
             <p class="small">{{ limitText() }}</p>
             <p class="small muted">{{ i18n.t('ready.months.how') }}</p>
+            @if (check.replacements?.length) {
+              <p class="small">
+                <strong>{{ i18n.t('ready.replace.title') }}</strong>
+              </p>
+              <ul class="small notes">
+                @for (entry of check.replacements; track entry.workerId + entry.site) {
+                  <li>{{ replacementText(entry) }}</li>
+                }
+              </ul>
+              <p class="small">{{ i18n.t('ready.replace.rule') }}</p>
+            }
+            <p class="small">
+              {{ i18n.t('ready.a1.request') }}
+              <a [href]="a1Service()" rel="noopener noreferrer" target="_blank">{{
+                i18n.t('ready.a1.link')
+              }}</a>
+            </p>
           }
           @if (check.readyWorkers.length > 0) {
             <p class="small">
@@ -372,6 +397,23 @@ export class ReadyCheckSection {
       count: entry.months.length,
       ahead: entry.ahead,
     });
+  }
+
+  /** BC28, ADR 0048 amendment of 23 December 2026: who may replace whom, asked and not decided. */
+  protected replacementText(entry: PossibleReplacement): string {
+    return this.i18n.t('ready.replace.line', {
+      name: entry.name,
+      site: entry.site,
+      first: this.i18n.formatLocalDate(entry.firstOn),
+      earlier: new Intl.ListFormat(this.i18n.locale(), { type: 'conjunction' }).format(
+        entry.earlier,
+      ),
+      last: this.i18n.formatLocalDate(entry.lastOn),
+    });
+  }
+
+  protected a1Service(): string {
+    return a1RequestService(this.i18n.locale());
   }
 
   /** The 24 months of art. 12 only where its text is saved; otherwise the limit is unknown. */

@@ -1583,5 +1583,25 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
                 self.assertEqual(plan["packages"], [])
 
 
+class RestoredResultTests(unittest.TestCase):
+    def test_only_the_exact_restored_result_and_defect_are_accepted(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("legal_factory_restored", HERE / "legal-factory.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        root = HERE.parent
+        (path, _), = cli.RESTORED_RESULTS.items()
+        known = {"code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED", "resultPath": path}
+        self.assertTrue(cli.restored_result_blocker(root, known))
+        self.assertFalse(cli.restored_result_blocker(root, dict(known, code="SOURCE_SNAPSHOT_DIGEST_CHANGED")))
+        self.assertFalse(cli.restored_result_blocker(root, dict(known, resultPath=path.replace("rv1", "rv2"))))
+        self.assertFalse(cli.restored_result_blocker(root, {"code": known["code"], "assessmentPath": path}))
+        with tempfile.TemporaryDirectory() as other:
+            changed = pathlib.Path(other) / path
+            changed.parent.mkdir(parents=True)
+            changed.write_bytes((root / path).read_bytes() + b" ")
+            self.assertFalse(cli.restored_result_blocker(pathlib.Path(other), known))
+
+
 if __name__ == "__main__":
     unittest.main()
