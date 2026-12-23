@@ -1,0 +1,78 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T19:29:14Z",
+  "executorCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "requestCommit": "39e3a24331ce297d89eda6a27806d7bf12570637",
+  "resourceUsage": {
+   "processCpuNanoseconds": 26166466,
+   "processPeakRssBytes": 52113408,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 26166467,
+   "waitedChildCpuNanoseconds": 136326000,
+   "waitedChildPeakRssBytes": 52113408
+  },
+  "runAttempt": "1",
+  "runId": "51418925459",
+  "startedAt": "2026-12-23T19:29:13Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-a197a6da-c674-4de7-84bc-6dc7e9ae3371",
+ "requestSha256": "bdb15e72be66559ad9ef0bb79ca8537acb879ede2b1843013a73ecd2698521aa",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 964,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 1,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 28,
+     "COMPLETE": 586,
+     "IMPROVING": 0,
+     "QUEUED": 349,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 1081
+   },
+   "membersBlocked": 66,
+   "membersCompleted": 5802,
+   "revision": 1791,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 28,
+    "COMPLETE": 587,
+    "IMPROVING": 0,
+    "QUEUED": 465,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-fr13",
+ "status": "OK"
+}
