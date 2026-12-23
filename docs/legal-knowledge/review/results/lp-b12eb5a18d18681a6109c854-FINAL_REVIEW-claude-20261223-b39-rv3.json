@@ -1,0 +1,831 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b12eb5a18d18681a6109c854",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b39-rv3"
+  },
+  "baseCommit": "b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+  "startedAt": "2026-12-23T14:35:05Z",
+  "completedAt": "2026-12-23T14:40:49Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    },
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ],
+  "assigned": [
+    "lk-06b6920e-1d54-498f-8bd4-0333c112ab1f",
+    "lk-0e1ecbb6-e3a6-4f3d-b65b-1e760df277c8",
+    "lk-54064f41-fc07-42bf-846c-e504093c493b",
+    "lk-5eceb366-1c86-4584-b193-6185e497f7e6",
+    "lk-a6570a3b-f524-4bdb-986e-df85724117b2",
+    "lk-ca263fa6-bc58-4e8e-9cc3-a374cd8820bd",
+    "lk-e3d1db20-1294-4f85-87fb-b8797cb21f32",
+    "lk-f52c9128-6e8d-4c45-8847-1da915c0bb01",
+    "lk-f7738340-e560-4d7a-9232-113c839d0115",
+    "lk-fd40c0dd-b350-47bb-a938-c0045cc4c4a9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06b6920e-1d54-498f-8bd4-0333c112ab1f",
+      "inputSha256": "235f9102230fe7450e15d01db0626afdaae5704fb8c846711b05ead456e7116e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The general REACH exception is not stated: Article 67(1), second sentence, says that an Annex XVII restriction does not apply to the manufacture, placing on the market or use of a substance in scientific research and development. It is outside the entry itself and has little weight for construction work, so it does not change the operative claim.",
+          "proposedCorrection": "Add to the exceptions or limitations: scientific research and development is outside Annex XVII restrictions under Article 67(1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0bbf8f74fd1c0b2606ad83a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d42c3879418cbfc643f090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72b6beb7119c954917e072f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7374c7f111037c04ec86788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34dc636b313514263b5e8708",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 23 October 2001 (asbestos): not in the archive, so the Belgian position on the point 2 options was not checked"
+      ],
+      "notes": "Points 1 to 3 of entry 6 support the title, action, condition and both exceptions. The market option in point 2 is correctly shown as a power of the Member State. The electrolysis derogation ended on 1 July 2025 and is rightly historical. The reference to article VI.3-13 of the Codex was checked in the archived text. The Annex XVII export exception for entries 1 to 58 does not help here because manufacture is prohibited. Negative case: fibres not intentionally added are outside point 1. The earlier MAJOR finding (market option and labelling missing) is resolved; the Belgian position is honestly left UNKNOWN.",
+      "attestation": {
+        "propositionSha256": "235f9102230fe7450e15d01db0626afdaae5704fb8c846711b05ead456e7116e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-0e1ecbb6-e3a6-4f3d-b65b-1e760df277c8",
+      "inputSha256": "07462a036a6e3b7431992e0cc9f2ba595cdd5750cef6c5dc52384d549653e6de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "\"Until the date given there\" suggests that every Appendix 11 use has an end date. Point 2(e) sets an end date only where column 2 gives one; the cumene row in Appendix 11 has none.",
+          "proposedCorrection": "Say: \"until the date given there, if a date is given\".",
+          "evidenceIds": ["e11"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Two general exceptions sit outside entry 28 and are not mentioned: Article 67(1) (scientific research and development) and the opening words of Annex XVII (storage, handling and transfer for export of substances in entries 1 to 58, unless their manufacture is prohibited).",
+          "proposedCorrection": "Mention both in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb65632594714534e954f261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f88be25e6ffe35ff092e1f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de39ea0b83fb4ff53d85752c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9e0b7ecdd4cefffaad70803",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c36ff17f3850c8b3ed873315",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7f2a5171df9677d542430ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed4ea6bff2eabf9d0d47c4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0deba64ba7d009ad29073c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcb72f4013916f2e350f5bdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106710999fcf41d45aa88ed5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-065d8ed642552929bcfaf6f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68ce7d4b9541d89bf537a728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cca7611dc25f0337878d39b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc725bdef10cab3ee3818411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c6ec5c92d1ef05d9bc90557",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34dc636b313514263b5e8708",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic amending instruments behind the consolidated Appendix 2 and CLP Annex VI wording: not read"
+      ],
+      "notes": "The full table row was read in order (name, index, EC, CAS, note L) with the rows before and after it; the numbers belong to this substance and not to a neighbour. The heading of Appendix 2 names entry 28, category 1B. I checked CLP Annex VI part 3 as well: 649-453-00-1 is classified there as Carc. 1B with note L, so the condition in the entry 28 heading is met. Negative case: a mixture supplied only to professional users is outside point 1. After my own reading I compared the earlier EVIDENCE finding: the row, the appendix heading, entry 28 and note L are now bound to exact text, so it is resolved.",
+      "attestation": {
+        "propositionSha256": "07462a036a6e3b7431992e0cc9f2ba595cdd5750cef6c5dc52384d549653e6de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-54064f41-fc07-42bf-846c-e504093c493b",
+      "inputSha256": "63d77463fd02900448758c3221befa83aae118432e5d6f7bd04626537c7ccede",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The general REACH exception is not stated: Article 67(1), second sentence, says that an Annex XVII restriction does not apply to the manufacture, placing on the market or use of a substance in scientific research and development. It is outside the entry itself and has little weight for construction work, so it does not change the operative claim.",
+          "proposedCorrection": "Add to the exceptions or limitations: scientific research and development is outside Annex XVII restrictions under Article 67(1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0f963365c88c55c17502809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c835b1fff3ba2f0aa2765241",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf62e260b673fc8fcd2b1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c34046870c8c46d54021a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aef2bd0f275847af20e4ac0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-420b4f367535e713705a79a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c91441e0c578e5526eb9b56f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "English version of entry 77 and the authentic amending regulation: not in the archive, so the scope of point 1(a) stays unknown"
+      ],
+      "notes": "All ten exceptions (a) to (j), both limits, the date and the Appendix 14 link match the text. The limits are exceeded only above the value, not at it. Point 2 on vehicles is kept apart. Negative case: an article at exactly 0.080 mg/m3 that is not furniture or wood-based is not caught. The earlier MAJOR finding (two of ten exceptions) is resolved; the doubt about natural and added formaldehyde is bounded as an explicit unknown.",
+      "attestation": {
+        "propositionSha256": "63d77463fd02900448758c3221befa83aae118432e5d6f7bd04626537c7ccede",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-5eceb366-1c86-4584-b193-6185e497f7e6",
+      "inputSha256": "719971fe2069945783e729182eb1a50f8a2ad95c20f40bdb034dca585d775404",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Point 3 of entry 78 is neither stated nor named as left out. If the concentration cannot be determined by available analytical methods or documentation, only particles of at least 0.1 micrometre (or 0.3 micrometre in length for fibre-like particles) count towards the point 1 limit. The limitation lists the omitted points but not point 3.",
+          "proposedCorrection": "Add point 3 as a condition, or name it in the limitations as not covered.",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The general REACH exception is not stated: Article 67(1), second sentence, says that an Annex XVII restriction does not apply to the manufacture, placing on the market or use of a substance in scientific research and development. It is outside the entry itself and has little weight for construction work, so it does not change the operative claim.",
+          "proposedCorrection": "Add to the exceptions or limitations: scientific research and development is outside Annex XVII restrictions under Article 67(1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-123c1935d833eee4dae1289c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e33c728e8a70ef1a66119cc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ef2485901c509918e177bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c835b1fff3ba2f0aa2765241",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cf62e260b673fc8fcd2b1e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e4b6e673b317d4aebb66fb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Authentic amending regulation that inserted entry 78: not in the archive"],
+      "notes": "Definition, exclusions, point 1 scope, points 4(a), 4(g), 5, 6(j) and 16 match the text. Point 6(j) gives 17 October 2031. Point 16, second paragraph, supports that earlier placing on the market does not help for this use. Negative case: a granule shown to be degradable under Appendix 15 is outside the definition. The earlier MAJOR finding is resolved.",
+      "attestation": {
+        "propositionSha256": "719971fe2069945783e729182eb1a50f8a2ad95c20f40bdb034dca585d775404",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a6570a3b-f524-4bdb-986e-df85724117b2",
+      "inputSha256": "9d56e05bc6396be91db8c372d0518acd7547ee6f5d0c0d50f77d503a99265ece",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a0f963365c88c55c17502809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c835b1fff3ba2f0aa2765241",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf62e260b673fc8fcd2b1e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-54064f41-fc07-42bf-846c-e504093c493b": "63d77463fd02900448758c3221befa83aae118432e5d6f7bd04626537c7ccede"
+      },
+      "unreadSources": ["Authentic amending regulation that inserted entry 77: not in the archive"],
+      "notes": "Point 1(c) and (d) are correctly shown as alternatives, each with its own cumulative conditions. The EXCEPTION_TO target was read in this package. Overlap with the target record is explained in the limitations; keeping this record unsplit is acceptable because it is only a detailed reading of two exceptions. Negative case: a professional-use article that exposes the public in foreseeable use fails (d). The earlier MAJOR finding (no alternative connective) is resolved.",
+      "attestation": {
+        "propositionSha256": "9d56e05bc6396be91db8c372d0518acd7547ee6f5d0c0d50f77d503a99265ece",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ca263fa6-bc58-4e8e-9cc3-a374cd8820bd",
+      "inputSha256": "a5693bba902b1c428e1402b497ceaf2a83f5fd3a524269b2665820c92e1184ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "\"Until the date given there\" suggests that every Appendix 11 use has an end date. Point 2(e) sets an end date only where column 2 gives one; the cumene row in Appendix 11 has none.",
+          "proposedCorrection": "Say: \"until the date given there, if a date is given\".",
+          "evidenceIds": ["e11"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Two general exceptions sit outside entry 28 and are not mentioned: Article 67(1) (scientific research and development) and the opening words of Annex XVII (storage, handling and transfer for export of substances in entries 1 to 58, unless their manufacture is prohibited).",
+          "proposedCorrection": "Mention both in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb65632594714534e954f261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f88be25e6ffe35ff092e1f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de39ea0b83fb4ff53d85752c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9e0b7ecdd4cefffaad70803",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c36ff17f3850c8b3ed873315",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7f2a5171df9677d542430ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed4ea6bff2eabf9d0d47c4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0deba64ba7d009ad29073c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcb72f4013916f2e350f5bdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106710999fcf41d45aa88ed5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-065d8ed642552929bcfaf6f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68ce7d4b9541d89bf537a728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cca7611dc25f0337878d39b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc725bdef10cab3ee3818411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c6ec5c92d1ef05d9bc90557",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34dc636b313514263b5e8708",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic amending instruments behind the consolidated Appendix 2 and CLP Annex VI wording: not read"
+      ],
+      "notes": "The full table row was read in order (name, index, EC, CAS, note L) with the rows before and after it; the numbers belong to this substance and not to a neighbour. The heading of Appendix 2 names entry 28, category 1B. I checked CLP Annex VI part 3 as well: 649-454-00-7 is classified there as Carc. 1B with note L, so the condition in the entry 28 heading is met. Negative case: a mixture supplied only to professional users is outside point 1. After my own reading I compared the earlier EVIDENCE finding: the row, the appendix heading, entry 28 and note L are now bound to exact text, so it is resolved.",
+      "attestation": {
+        "propositionSha256": "a5693bba902b1c428e1402b497ceaf2a83f5fd3a524269b2665820c92e1184ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e3d1db20-1294-4f85-87fb-b8797cb21f32",
+      "inputSha256": "87ee726a4af675e603247f83e27fe21b7233dc1e90d20f4c72db2993d72e0ba7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The general REACH exception is not stated: Article 67(1), second sentence, says that an Annex XVII restriction does not apply to the manufacture, placing on the market or use of a substance in scientific research and development. It is outside the entry itself and has little weight for construction work, so it does not change the operative claim.",
+          "proposedCorrection": "Add to the exceptions or limitations: scientific research and development is outside Annex XVII restrictions under Article 67(1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "The title does not mention that the duty falls away below 0.1% by weight, nor that the employer or self-employed person must ensure the training. The actor and exceptions state both, so this only matters where the title is shown alone.",
+          "proposedCorrection": "For example: \"... employers must ensure that users of diisocyanates (0.1% by weight or more) ... complete training before use\".",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8f7c5027fe3de318d2941c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca5978705e2a22911784e130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cdce40254c4a95eda91574f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b24307b2de743611584f52ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian rules under point 6 beyond article VI.1-27 of the Codex: not checked"
+      ],
+      "notes": "Points 1 and 3 of entry 74 support every claim, including supervisors, the strict limit below 0.1% and training before use. The supplier duty in point 2 is kept apart. Negative case: a mixture with a proven total below 0.1% diisocyanates needs no training under this entry. The earlier MAJOR finding (supervisors missing) is resolved.",
+      "attestation": {
+        "propositionSha256": "87ee726a4af675e603247f83e27fe21b7233dc1e90d20f4c72db2993d72e0ba7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f52c9128-6e8d-4c45-8847-1da915c0bb01",
+      "inputSha256": "e4eb2f0ade82d9d19acaab0addae014a8dff7a9883e4dede35010a707034e8de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The general REACH exception is not stated: Article 67(1), second sentence, says that an Annex XVII restriction does not apply to the manufacture, placing on the market or use of a substance in scientific research and development. It is outside the entry itself and has little weight for construction work, so it does not change the operative claim.",
+          "proposedCorrection": "Add to the exceptions or limitations: scientific research and development is outside Annex XVII restrictions under Article 67(1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the ban without the 0.1% by weight limit, so on its own it suggests that any amount is caught. The quantities and the action state the limit correctly.",
+          "proposedCorrection": "Add \"at or above 0.1% by weight\" to the title.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b196152b124e0262551535e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed0b9c2e83f3cc98f37b5e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac7168becfea829ecca298e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2026/859: only its citation is in the archived consolidation; its entry into force was not verified"
+      ],
+      "notes": "Points 1 to 7 of entry 83 were read in full. The counter-exception in point 4, the later date in point 5 and the two cumulative conditions in point 6 are stated correctly. Negative case: use inside an industrial site by its own workers is outside \"professional user\". The earlier MAJOR finding (points 3 to 7 missing) is resolved, and the unproven entry-into-force date was rightly left out.",
+      "attestation": {
+        "propositionSha256": "e4eb2f0ade82d9d19acaab0addae014a8dff7a9883e4dede35010a707034e8de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f7738340-e560-4d7a-9232-113c839d0115",
+      "inputSha256": "498e62343884a3892d6cfc24870946d0c37c868374cbff583d406678c6ae206b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca5978705e2a22911784e130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cdce40254c4a95eda91574f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b24307b2de743611584f52ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8f7c5027fe3de318d2941c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c7a6b0b5a2585121cf54f8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47766ef72cf4b5a7667e94d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44eaf19339b2822e6b3f6a27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b57d005042e78362282c4565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bab7fd6afb7948387b197b1b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e3d1db20-1294-4f85-87fb-b8797cb21f32": "87ee726a4af675e603247f83e27fe21b7233dc1e90d20f4c72db2993d72e0ba7"
+      },
+      "unreadSources": ["Belgian requirements beyond article VI.1-27 of the Codex: not checked"],
+      "notes": "Both use lists in point 4(b) and (c), the trainer requirement, the minimum levels and point 6 match the text. Article VI.1-27, last paragraph, was read with its amendment note (in force 14 December 2023) and supports the Belgian sentence. The DEPENDS_ON target was read in this package. Negative case: a mixture below 0.1% does not trigger the training. The earlier MAJOR finding (use lists and link to point 1(b) missing) is resolved.",
+      "attestation": {
+        "propositionSha256": "498e62343884a3892d6cfc24870946d0c37c868374cbff583d406678c6ae206b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-fd40c0dd-b350-47bb-a938-c0045cc4c4a9",
+      "inputSha256": "45dd56076fdd2e358406aa69d4c7eaf6866f67b226169f5ec4d9986665636294",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "\"Until the date given there\" suggests that every Appendix 11 use has an end date. Point 2(e) sets an end date only where column 2 gives one; the cumene row in Appendix 11 has none.",
+          "proposedCorrection": "Say: \"until the date given there, if a date is given\".",
+          "evidenceIds": ["e11"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Two general exceptions sit outside entry 28 and are not mentioned: Article 67(1) (scientific research and development) and the opening words of Annex XVII (storage, handling and transfer for export of substances in entries 1 to 58, unless their manufacture is prohibited).",
+          "proposedCorrection": "Mention both in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f88be25e6ffe35ff092e1f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de39ea0b83fb4ff53d85752c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-844b6dc5e3cf6223ca5e45b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9e0b7ecdd4cefffaad70803",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c36ff17f3850c8b3ed873315",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7f2a5171df9677d542430ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed4ea6bff2eabf9d0d47c4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0deba64ba7d009ad29073c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcb72f4013916f2e350f5bdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106710999fcf41d45aa88ed5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-065d8ed642552929bcfaf6f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68ce7d4b9541d89bf537a728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cca7611dc25f0337878d39b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc725bdef10cab3ee3818411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c6ec5c92d1ef05d9bc90557",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34dc636b313514263b5e8708",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic amending instruments behind the consolidated Appendix 2 and CLP Annex VI wording: not read"
+      ],
+      "notes": "The full table row was read in order (name, index, EC, CAS, note L) with the rows before and after it; the numbers belong to this substance and not to a neighbour. The heading of Appendix 2 names entry 28, category 1B. I checked CLP Annex VI part 3 as well: 649-456-00-8 is classified there as Carc. 1B with note L, so the condition in the entry 28 heading is met. Negative case: a mixture supplied only to professional users is outside point 1. After my own reading I compared the earlier EVIDENCE finding: the row, the appendix heading, entry 28 and note L are now bound to exact text, so it is resolved.",
+      "attestation": {
+        "propositionSha256": "45dd56076fdd2e358406aa69d4c7eaf6866f67b226169f5ec4d9986665636294",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.6
+    }
+  ]
+}
