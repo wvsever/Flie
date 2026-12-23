@@ -96,18 +96,20 @@ def index_by_proposition(results):
 
 
 def package_readiness(props, results, graph_ok=None, evidence_ok=None, authors=(), policies=None):
-    """Readiness of each proposition. props: {id: {digest, priority, lifecycle, relationships}}.
+    """Readiness of each proposition. props: {id: {digest, priority, lifecycle, relationships}}, and
+    undatedDigest when the record may differ from an earlier revision only by an added start date.
     graph_ok / evidence_ok: {id: bool}; an id that is missing is *not validated* and never ready.
     Returns {id: {ready, reasons, families, warnings, gatePolicy, auditSelected, applicability}}."""
     graph_ok = {} if graph_ok is None else graph_ok
     evidence_ok = {} if evidence_ok is None else evidence_ok
     by_pid = index_by_proposition(results)
     digests = {pid: p["digest"] for pid, p in props.items()}
+    undated = {pid: p["undatedDigest"] for pid, p in props.items() if p.get("undatedDigest")}
     out = {}
     for pid in sorted(props):
         p = props[pid]
         out[pid] = protocol.evaluate(
             pid, p["digest"], p.get("gatePriority", p["priority"]), by_pid.get(pid, []), p.get("lifecycle", "ACTIVE"),
-            graph_ok.get(pid), evidence_ok.get(pid), authors, policies, p.get("relationships", ()), digests)
+            graph_ok.get(pid), evidence_ok.get(pid), authors, policies, p.get("relationships", ()), digests, undated)
         del out[pid]["sessions"]
     return out

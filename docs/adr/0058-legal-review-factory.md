@@ -58,3 +58,22 @@ Research infrastructure only; no application code, rule, sign-in, session or per
 Accepted by the agent on 2026-12-11 at the owner's explicit request ([D-71f11da7-5866-4d58-82a5-06cf4aeb631d](../decisions-details.md#d-71f11da7-5866-4d58-82a5-06cf4aeb631d)). Policy 2.1.0 adds GPT-6.2 as a recognized independent reviewer and formal research-review family, and as an improvement actor. P0 still requires two blind Opus sessions; P1 and UNKNOWN require one Sonnet, Opus or GPT-6.2 pass plus a distinct Opus pass; P2 and P3 accept one Sonnet, Opus or GPT-6.2 pass plus the existing deterministic Opus audits (same seeds and rates). GPT-6.2 may add a review or objection at every priority. Existing policies and review records are honoured without rewriting history. No automatic external model invocation is added. Only actual, independent reviewer sessions can be recorded; an improver cannot review its own output. No change to production behavior or legal certification.
 
 Acceptance: synthetic tests cover policy-bound recognition, unchanged P0 requirements and audit selection, distinct P1 sessions, material objections, formal-review eligibility, self-review exclusion, dependency changes and evidence/graph checks. CI must pass before merge.
+
+## Amendment — one review when only a start date is added (23 December 2026, proposed)
+
+Status: proposed, not accepted. The owner has not agreed to change the review requirement. This amendment takes effect only if the owner accepts it and the pull request that contains it merges; reverting that pull request restores the full requirement.
+
+Default search shows a record only when a sourced start date is recorded in `legalValidity`. On 23 December 2026, 1,117 of the 1,139 active P0 records that met the gate had no `legalValidity` (4,833 of 4,998 at all priorities). Adding a date changes the digest, so every review already made lapses. For P0 that means two new blind Opus reviews per record: 2,234 passes for text that has not changed.
+
+A revision that only adds a start date is ready when all of these hold:
+
+- Removing `legalValidity`, and the evidence that only `legalValidity` cites, gives exactly a digest that met the full gate and has no open objection. The Factory rebuilds and compares that digest; it does not rely on the improver's `changeKind`.
+- `legalValidity` states a KNOWN `entryIntoForce` or `applicationFrom` with evidence. A known end date, a repeal, intervals or a transitional rule need the full review.
+- One Opus session that neither wrote nor reviewed the earlier text, and did not write the date, passes the dated revision. It reads the whole record and checks that the source sets this date for this provision and this wording.
+- Evidence, graph and dependency checks pass, and no objection is open on the dated revision.
+
+A review that binds a dependency stays valid when that dependency only gained a start date. Otherwise dating one record would withdraw the readiness of the records that depend on it. The reviewer of the dependent record has then not seen that date.
+
+Main risk: a wrong start date is seen by one reviewer instead of two. A date taken from the original act for a provision that was amended later would show a rule as applying too early, and default search would present it with that date. The dependency rule carries the same error to dependent records without a new review.
+
+Unchanged: the requirements for the text itself, the formal status, REJECTED records, the exclusion of end dates, and the separate gate for runtime compliance rules. No record is dated or accepted by this amendment. Acceptance: `scripts/test-legal-factory-policy.py`, class `StartDates`.

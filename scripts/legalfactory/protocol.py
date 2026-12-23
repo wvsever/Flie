@@ -421,8 +421,9 @@ def _pass_facts(item):
     return False, bool(APPLICABILITY_TEXT.search(item.get("notes", "")))
 
 
-def _dependency_problems(item, needed, digests, version):
-    """Reasons a 1.1.0 pass does not bind the current digests of the targets it depends on (none for legacy)."""
+def _dependency_problems(item, needed, digests, version, undated=None):
+    """Reasons a 1.1.0 pass does not bind the current digests of the targets it depends on (none for legacy).
+    undated: {id: digest before a start date was added}; a dependency that only gained a start date still matches."""
     if version == "1.0.0" or not needed:
         return []
     bound = item.get("dependencyDigests", {})
@@ -430,21 +431,14 @@ def _dependency_problems(item, needed, digests, version):
     if any(t not in bound for t in needed):
         out.append("dependency digests not bound")
     for target in sorted(needed):
-        if target in bound and bound[target] != digests.get(target):
+        if target in bound and bound[target] != digests.get(target) and bound[target] != (undated or {}).get(target):
             out.append(f"stale: dependency {target} changed")
     return out
 
 
-def evaluate(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=None, evidence_ok=None, authors=(),
-             policies=None, relationships=(), digests=None):
-    """Factory readiness of one proposition at its current digest (ADR 0058, versioned policy).
-
-    results: validated review results of any protocol version. authors: sessions known to have authored the record.
-    priority: the gate priority (priority.gate_priority), never a lowering explicit value.
-    graph_ok / evidence_ok: True, False, or None for *not validated* (never success).
-    relationships: [{type, target}] of the record; digests: {id: current digest} for dependency binding.
-    Returns a dict: ready, reasons, warnings, families, gatePolicy (policy version whose gate was met, or None),
-    auditSelected (under the current policy), applicability (VERIFIED or UNVERIFIED), sessions."""
+def _evaluate(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=None, evidence_ok=None, authors=(),
+             policies=None, relationships=(), digests=None, undated=None):
+    """The gate on exactly one digest; `evaluate` documents the arguments and the result."""
     policies = policies or policy_mod.load()
     current = policy_mod.current(policies)
     cur_version = current["policyVersion"]
@@ -492,7 +486,7 @@ def evaluate(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=None, 
                     ignored.append(f"{family} {session} reviewed its own revision (not counted)")
                 else:
                     blind, confirmed = _pass_facts(item)
-                    problems = _dependency_problems(item, needed, digests, r["protocolVersion"])
+                    problems = _dependency_problems(item, needed, digests, r["protocolVersion"], undated)
                     passes.append({"session": session, "family": family, "blind": blind, "applicability": confirmed,
                                    "policyVersion": result_policy(r), "legacy": r["protocolVersion"] == "1.0.0", "when": when,
                                    "problems": problems})
@@ -527,6 +521,51 @@ def evaluate(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=None, 
             "auditSelected": policy_mod.audit_selected(current, priority, pid),
             "applicability": "VERIFIED" if any(p["applicability"] for p in usable) else "UNVERIFIED",
             "sessions": sorted({p["session"] for p in passes})}
+
+
+def start_date_policies(policies):
+    """The current policy with one separate Opus pass at every priority, for a revision that only added a start date."""
+    current = policy_mod.current(policies)
+    tier = {"requirements": [{"families": ["Opus"], "sessions": 1}], "audit": None}
+    return {**policies, current["policyVersion"]: dict(current, tiers={p: tier for p in current["tiers"]})}
+
+
+def evaluate(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=None, evidence_ok=None, authors=(),
+             policies=None, relationships=(), digests=None, undated=None):
+    """Factory readiness of one proposition at its current digest (ADR 0058, versioned policy).
+
+    results: validated review results of any protocol version. authors: sessions known to have authored the record.
+    priority: the gate priority (priority.gate_priority), never a lowering explicit value.
+    graph_ok / evidence_ok: True, False, or None for *not validated* (never success).
+    relationships: [{type, target}] of the record; digests: {id: current digest} for dependency binding.
+    undated: {id: digest before a start date was added}, from start_dates.without_start_date, for records whose only
+    possible difference from an earlier revision is an added, sourced start date (ADR 0058, start-date amendment).
+    Returns a dict: ready, reasons, warnings, families, gatePolicy (policy version whose gate was met, or None),
+    auditSelected (under the current policy), applicability (VERIFIED or UNVERIFIED), sessions."""
+    policies = policies or policy_mod.load()
+    more = {"relationships": relationships, "digests": digests, "undated": undated}
+    out = _evaluate(pid, digest, priority, results, lifecycle, graph_ok, evidence_ok, authors, policies, **more)
+    before = (undated or {}).get(pid)
+    if out["ready"] or before is None:
+        return out
+    full = _evaluate(pid, before, priority, results, lifecycle, graph_ok, evidence_ok, authors, policies, **more)
+    if not full["ready"]:
+        return out
+    # The reviewed text is unchanged. One Opus session that neither wrote nor reviewed it must pass the dated revision.
+    involved = set(authors) | set(full["sessions"]) | writers(results, pid, before)
+    dated = _evaluate(pid, digest, priority, results, lifecycle, graph_ok, evidence_ok, involved,
+                      start_date_policies(policies), **more)
+    dated["auditSelected"] = full["auditSelected"]
+    if not dated["ready"]:
+        dated["reasons"].append("only a start date was added to a revision that met the full gate: one separate Opus "
+                                "review of the dated revision is enough")
+        return dated
+    return dict(dated, gatePolicy=full["gatePolicy"], families=sorted({*full["families"], *dated["families"]}),
+                sessions=sorted({*full["sessions"], *dated["sessions"]}),
+                applicability="VERIFIED" if "VERIFIED" in (full["applicability"], dated["applicability"])
+                else "UNVERIFIED",
+                warnings=sorted({*full["warnings"], *dated["warnings"],
+                                 "start date added after the full review and checked by one separate session"}))
 
 
 def readiness(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=True, evidence_ok=True, authors=(),
