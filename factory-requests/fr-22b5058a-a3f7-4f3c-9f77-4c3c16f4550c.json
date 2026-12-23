@@ -1,0 +1,1451 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-22b5058a-a3f7-4f3c-9f77-4c3c16f4550c",
+  "sessionId": "claude-20261223-rv17a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 797,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-0edf93135d7420a219d8c343",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-rv17a"
+      },
+      "baseCommit": "ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+      "startedAt": "2026-12-23T11:03:11Z",
+      "completedAt": "2026-12-23T11:17:31Z",
+      "assigned": [
+        "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+        "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+        "lk-554d663e-8b4d-455a-8365-baf03cd53cee",
+        "lk-706711d3-e828-4e53-9730-a88642876483",
+        "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+        "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c",
+        "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+        "lk-9171b990-599f-4633-b210-92e067e9ce47",
+        "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+        "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+        "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+        "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+        "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+        "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63",
+        "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+        "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+        "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+        "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+        "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+        "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+          "inputSha256": "5cecc7569718867233d2062ba749fea808079a9bd542f6df075160f1c2cd4d98",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The limitation says the archive contains other article versions \"up to 23 January 2025\". The archived consolidation holds later versions: art. 180 and 181 from 2 June 2025, arts. 78 and 85 from 1 December 2025, arts. 1, 17 and 215 to 217 from 1 January 2026, and nine future versions from 6 December 2026. Arts. 159 and 160 are not among them, so the claim is unaffected.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Replace the date by \"up to 1 January 2026, with nine versions from 6 December 2026 (arts. 62, 135, 137, 140, 155, 157/1, 157/2, 211, 212), none of them art. 159 or 160\".",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66cf8286c6f6643e76f6267d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e3a53afd7249bb400305329b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata."
+          ],
+          "attestation": {
+            "propositionSha256": "5cecc7569718867233d2062ba749fea808079a9bd542f6df075160f1c2cd4d98",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The prohibition is impersonal, so a construction company that mixes batches of excavated soil in the Flemish Region is covered if all stated elements are met.",
+            "blind": true
+          },
+          "notes": "Arts. 158 to 162 read in full. All elements of art. 160 (several batches, different quality, during or after excavation, intention, lower concentration, otherwise disallowed use method) are stated. Negative scenario: mixing batches of the same quality, or without that intention, is not covered."
+        },
+        {
+          "propositionId": "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+          "inputSha256": "2950535eefa6afd48e8e629dd0d4a5959ec521fc1541467e3bde40c4b867b606",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The actor is given as the works contractor for both § 1 routes. Art. 173/1, § 1, first paragraph and art. 190, § 2 are passive and name nobody; only art. 200 names the works contractor, for the second-paragraph route. The bracket discloses that the article is impersonal, and the derogation is by transport, so no wrong duty follows, but the headline actor is narrower than the text and differs from lk-8a600daa.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State: \"Whoever would have to report the transport under art. 173/1, § 1: the works contractor for the art. 200 route; not named for the art. 190, § 2 route.\"",
+              "rootCause": "OVERGENERALISED",
+              "evidenceIds": [
+                "e2",
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8aa9def2dcd80669b66cd5f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-295fd8943f03fcd11670796f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-48c01337e07fd6fc22e13b6d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-25f01f101b82cc522e5f68f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-063c3a200428a00c97dc32d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b7b5d8f93331c28ffc46611f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f6596f4517a004d3865321",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bf45410f94ed1d44358ad3be",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-706711d3-e828-4e53-9730-a88642876483": "d5cb6285cc0717fbcad35f6cebfdbcba8ce14ac004e5164fea1cf093f4c22c70",
+            "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d": "acc397d6a34efe554d88eda84192c27c4c8632ee3c8189b1dd88c46254080073"
+          },
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata."
+          ],
+          "attestation": {
+            "propositionSha256": "2950535eefa6afd48e8e629dd0d4a5959ec521fc1541467e3bde40c4b867b606",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Works contractors and clients excavating soil in the Flemish Region are within VLAREBO title III, chapter XIII; the record keeps the project facts (report duty, facility, vehicle mass) as conditions.",
+            "blind": true
+          },
+          "notes": "Arts. 173, 173/1, 174/1, 190 and 200 read in full. The limit is strict (less than 3.5 tonnes) and refers to maximum authorised mass. Negative scenario: a vehicle combination of exactly 3.5 tonnes maximum authorised mass is not exempt."
+        },
+        {
+          "propositionId": "lk-554d663e-8b4d-455a-8365-baf03cd53cee",
+          "inputSha256": "8cbf8a40db5e947477b89b5a84bdd4661299c43a3bb1ad82a307eb87cdcf0112",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-25f01f101b82cc522e5f68f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-063c3a200428a00c97dc32d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-48c01337e07fd6fc22e13b6d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8aa9def2dcd80669b66cd5f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-295fd8943f03fcd11670796f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2d72bfa64d923795dc21819e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e3e00eb355a6fcd537cf0338",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66cf8286c6f6643e76f6267d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6fb322968c4e242d4c43e1da",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-706711d3-e828-4e53-9730-a88642876483": "d5cb6285cc0717fbcad35f6cebfdbcba8ce14ac004e5164fea1cf093f4c22c70"
+          },
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata."
+          ],
+          "attestation": {
+            "propositionSha256": "8cbf8a40db5e947477b89b5a84bdd4661299c43a3bb1ad82a307eb87cdcf0112",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Works contractors and clients excavating soil in the Flemish Region are within VLAREBO title III, chapter XIII; the record keeps the project facts (report duty, facility, vehicle mass) as conditions.",
+            "blind": false
+          },
+          "notes": "Art. 200, second paragraph read with its first paragraph, the heading \"Meldingsprocedure voor de werken waarvoor geen technisch verslag opgemaakt hoeft te worden\" and arts. 158, 173 and 173/1. Actor, addressee, object and moment match; the reach under art. 173/1, §§ 2 and 3 is rightly kept unknown. Negative scenario: works for which a technical report is required follow art. 190, not this report."
+        },
+        {
+          "propositionId": "lk-706711d3-e828-4e53-9730-a88642876483",
+          "inputSha256": "d5cb6285cc0717fbcad35f6cebfdbcba8ce14ac004e5164fea1cf093f4c22c70",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-48c01337e07fd6fc22e13b6d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8aa9def2dcd80669b66cd5f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-295fd8943f03fcd11670796f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-25f01f101b82cc522e5f68f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-063c3a200428a00c97dc32d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b7b5d8f93331c28ffc46611f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2d72bfa64d923795dc21819e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e3e00eb355a6fcd537cf0338",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66cf8286c6f6643e76f6267d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6fb322968c4e242d4c43e1da",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+          },
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata.",
+            "Codes of good practice for the cadastral work zone and the on-site use zone (art. 173, 2° and 3°): not read; whether an exemption applies to given works stays a project fact."
+          ],
+          "attestation": {
+            "propositionSha256": "d5cb6285cc0717fbcad35f6cebfdbcba8ce14ac004e5164fea1cf093f4c22c70",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Works contractors and clients excavating soil in the Flemish Region are within VLAREBO title III, chapter XIII; the record keeps the project facts (report duty, facility, vehicle mass) as conditions.",
+            "blind": false
+          },
+          "notes": "Arts. 158, 159, 173, 173/1, 174/1 and 200 read in full. The six data items, the four art. 173 cases, the composite-batch override (strictly more than 250 m3, cases 1° and 2° only), the 3.5 tonnes derogation and the § 3 form match the text. Negative scenario: transport in a vehicle of 3 tonnes maximum authorised mass need not be reported."
+        },
+        {
+          "propositionId": "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+          "inputSha256": "2143af694a9406a5769cdc4dd47766a16703672e7f9717f5e863d2a657a15e4e",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record joins three rules of art. 17 with different triggers, consequences and holders of the right or duty: § 1, the custody report and its copy; § 2, safekeeping, return and the power to withhold return until costs are paid; § 3, the power to sell, transfer free of charge or destroy unclaimed goods, with the ninety-day and fourteen-day limits and the notice efforts. Each can be amended alone, and the actor field has to combine the authority and the right holder. The record itself says the split is open.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split into three successors: (1) art. 17, § 1, report and copy; (2) art. 17, § 2, custody, return and suspension until execution and storage costs are paid, limited to storage costs where no right holder is a liable offender or an art. 71, § 2, second paragraph holder; (3) art. 17, § 3, sale first, then free transfer or destruction after ninety days, the disproportionate-cost exception, reasonable efforts and the fourteen-day bar except for hazardous or perishable substances.",
+              "rootCause": "COMPOUND",
+              "evidenceIds": [
+                "e1",
+                "e3",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3f835b318c6f78e5c1cc394f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-50262597b9939577d1552427",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a1cda132b27b724c7d918d11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-76aea3365bdd8ad7183fccf9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12346bfad00a80e84e5d5947",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e25b2617549f239ff6b21ecf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d14bfaff509c05d9c6c3201d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata."
+          ],
+          "notes": "Art. 17 and Kaderdecreet art. 71 read in full. The individual statements match the text, including sale before free transfer or destruction; no successor IDs are proposed here."
+        },
+        {
+          "propositionId": "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c",
+          "inputSha256": "9b2818be3cd7b9ce4c1f78e276387ba6cf6cde6ec86a6c7ec6caf6990722c5da",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/6",
+              "explanation": "The limitation lists arts. 173/1, 201 and 201/3 as the articles that refer to art. 190. Art. 191/1, second paragraph also does so by range: for use of soil materials requiring a technical report, the non-recognised storage site, soil-cleaning centre or dredging-spoil facility follows \"de procedure, vermeld in artikel 185 tot en met 191\". It does not name the reporter of transport to such a facility or a deadline, so the conclusion stands.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add art. 191/1, second paragraph to the list and say that it names the non-recognised facility for the later use procedure, not the reporter of the incoming transport.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c291e6e0fa839e4a512a9b43",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fcd344d321691957008896b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e5e98eef7c06a9d9ab5010b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66cf8286c6f6643e76f6267d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6fb322968c4e242d4c43e1da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-48c01337e07fd6fc22e13b6d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8aa9def2dcd80669b66cd5f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-551fcfefb06c5d0a0d85ac59",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+          },
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata."
+          ],
+          "attestation": {
+            "propositionSha256": "9b2818be3cd7b9ce4c1f78e276387ba6cf6cde6ec86a6c7ec6caf6990722c5da",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Works contractors and clients excavating soil in the Flemish Region are within VLAREBO title III, chapter XIII; the record keeps the project facts (report duty, facility, vehicle mass) as conditions.",
+            "blind": false
+          },
+          "notes": "Arts. 159, 173, 173/1, 185, 189 to 192, 201 and 201/3 read. The seven data items match; the passive wording is rightly kept without an actor. Negative scenario: transport straight to the place of use falls under art. 190, § 1."
+        },
+        {
+          "propositionId": "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+          "inputSha256": "acc397d6a34efe554d88eda84192c27c4c8632ee3c8189b1dd88c46254080073",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/6",
+              "explanation": "The limitation says the articles that refer to art. 190 are arts. 173/1, 201 and 201/3. Art. 191/1, second paragraph also refers to it by range (arts. 185 to 191) for non-recognised facilities. It names no reporter for the incoming transport and no deadline, so the unknown remains.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add art. 191/1, second paragraph to the list of articles read.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-48c01337e07fd6fc22e13b6d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8aa9def2dcd80669b66cd5f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-295fd8943f03fcd11670796f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c291e6e0fa839e4a512a9b43",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fcd344d321691957008896b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e5e98eef7c06a9d9ab5010b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b7b5d8f93331c28ffc46611f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66cf8286c6f6643e76f6267d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6fb322968c4e242d4c43e1da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-551fcfefb06c5d0a0d85ac59",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f",
+            "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c": "9b2818be3cd7b9ce4c1f78e276387ba6cf6cde6ec86a6c7ec6caf6990722c5da"
+          },
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata."
+          ],
+          "attestation": {
+            "propositionSha256": "acc397d6a34efe554d88eda84192c27c4c8632ee3c8189b1dd88c46254080073",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Works contractors and clients excavating soil in the Flemish Region are within VLAREBO title III, chapter XIII; the record keeps the project facts (report duty, facility, vehicle mass) as conditions.",
+            "blind": false
+          },
+          "notes": "Art. 173/1 read in full with arts. 173 and 190. Trigger (report required, drawn up only after the works in one of three facility types), § 2 and § 3 match. Negative scenario: works whose technical report exists before excavation are outside § 1, first paragraph."
+        },
+        {
+          "propositionId": "lk-9171b990-599f-4633-b210-92e067e9ce47",
+          "inputSha256": "11b4b09c52eb95a3d2a2c1703cb52abbd9e8886c9e5fe813f0b2a8e0e318c362",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Art. 197 only changes how a soil management report is issued, so it applies only where that report is required. Art. 173, first paragraph exempts four cases from the technical report, the soil-moving permit and the soil management report, including less than 250 m3 excavated from non-suspect land (1°) and less than 250 m3 from suspect land used in the cadastral work zone under the code of good practice (2°), unless the soil comes from a composite batch of more than 250 m3 (second paragraph). The record never mentions art. 173. With the same 250 m3 limit, its statements that the option \"does not lift the soil management report\" and that compliance is checked by a technical report read as if small exempt volumes still need both documents.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a condition: \"A soil management report is required for the use (art. 173): none of the exemptions of art. 173, first paragraph applies, or the composite-batch rule of the second paragraph brings the report back. The 250 m3 of art. 173, 1° and 2° is the volume excavated, dredged or cleared; the 250 m3 of art. 197 is the quantity used.\" Quote art. 173 (p-48c01337e07fd6fc22e13b6d) and add DEPENDS_ON lk-3b97731e-7026-40a6-a1c5-6492fec690fe.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1",
+                "e5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "Art. 182, § 2, second paragraph makes the permit in this procedure depend on a declaration that the soil materials will be delivered to different destinations. The record holds this only in a limitation, although art. 199 also works from \"een lijst met verschillende bestemmingen\".",
+              "resolution": "OPEN",
+              "proposedCorrection": "Move the art. 182, § 2 declaration into the conditions with a quotation from p-9e6b09493e23b8341d52c803.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3d3e56c52256521450770ea3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-211a0a16ab69d9fd54fad1d6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-adb0e26abd8d88e0c81e6d97",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-81a5676c58d5407c79e14f09",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e24bb05df6e631048bfbff36",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2cbe065bf1affb44895dc88f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-219013ce0d38d0a56b7e895d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-190e473b2c77fe39c29bc926",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-eb92c516f96038dc542bba95",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8f35e07cd7ab84c0668ecf47",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-65f4a05bd43f104430b3bc88",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66cf8286c6f6643e76f6267d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2d72bfa64d923795dc21819e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e3e00eb355a6fcd537cf0338",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-48c01337e07fd6fc22e13b6d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e6b09493e23b8341d52c803",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72dcd9bf4b0a5e3cf0e06340",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata.",
+            "VLAREBO annexes V to VII (values behind arts. 161 and 168): not read; not needed for the finding."
+          ],
+          "notes": "Arts. 159, 161, 162, 168, 169, 173, 182, 184, 192 and 196 to 199 read in full. Volume limit, alternative condition sets and the art. 198 and 199 roles match the text."
+        },
+        {
+          "propositionId": "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+          "inputSha256": "2da513a3753be69861615891e61c944b7f8af01fd1671e6782307ec282405f71",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The record joins the commencement clause (art. 25) and the repeals (art. 20). This is acceptable as one amendment event: art. 20 has no operative date of its own and takes effect only through art. 25, 3°, by the same authority on the same day. Separate records would still make the repeals easier to cite.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optional: move the art. 20 repeals to their own amendment record that depends on the art. 25 commencement record.",
+              "rootCause": "COMPOUND",
+              "evidenceIds": [
+                "e1",
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9821ac0879adc3b2676e99bd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76aea3365bdd8ad7183fccf9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12346bfad00a80e84e5d5947",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a64b06cce5c7f02009f9a9b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata.",
+            "Transitional rules of the Kaderdecreet for facts before 1 April 2026: not read for this record; it makes no claim about them."
+          ],
+          "attestation": {
+            "propositionSha256": "2da513a3753be69861615891e61c944b7f8af01fd1671e6782307ec282405f71",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Flemish environmental and spatial-planning enforcement regime that replaced the repealed decrees on 1 April 2026 applies to construction companies active in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Arts. 15 to 26 read in full. Dates, the art. 18 exception (Gazette 28 July 2025, Codex start 29 July 2025), the chapters of the decree of 26 April 2024 and the listed repeals match. Non-split justified in the finding."
+        },
+        {
+          "propositionId": "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+          "inputSha256": "f1a9e474b012d7c0967f3dcc688e272877650572aafe1629aebbec40fa945037",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "The condition says restoration by financial equivalent applies only in so far as factual restoration is not possible (art. 48, § 1). Art. 48, § 2, second paragraph sets when the offender cannot be obliged to restore in fact: where it is not feasible, where it is manifestly disproportionate to the public losses established in the case, or where it causes manifestly disproportionate harm to the offender or third parties. § 3 then values the damage that \"feitelijk onhersteld zal blijven\". Without this, the record reads as if only impossibility opens the financial equivalent and hides the two proportionality grounds a builder would rely on.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Extend the condition with the three grounds of art. 48, § 2, second paragraph (p-3b5f1c28ee6c54ada61db43e) and state that the amount equals the valuation of the public damage that stays unrepaired in fact (§ 3), each with a quotation.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e14",
+                "e13"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "The third zone column (\"andere\") is stated but not quoted; the cited passage contains the sentence \"In een zone met een bestemming van een andere aard ... zijn de reguliere forfaits van de kolom met het opschrift \"andere\" in de tabel van toepassing\".",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add that sentence as evidence from p-beae06e0b2c8840d32a6603b.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e5",
+                "e16"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c5086fa5552281050bb9fa48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9d6bac7e968f55fcce40a0da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af43e2efc8e3cf33a0983372",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e97b177bb27d1bfd3d492c44",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-beae06e0b2c8840d32a6603b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-023c9b13a0e46aac34dd58ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a075ca19f779188ef35bd7cd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b782b6f8c60eb00038a84ba7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b5f1c28ee6c54ada61db43e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7476566b494b75eea4d0a9f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0974e224fec88c0b4852769d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cf6e9af1e8ed514dacfd30c8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1de62c97b0c9aced89b8ee8f",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata.",
+            "Annex 4 table with the flat amounts: an image that is not in the archived text. Effect: no amount can be checked or given."
+          ],
+          "notes": "Art. 15, annex 4 art. 1 and Kaderdecreet arts. 47 and 48 read in full. Units, columns, exclusions, comparison rule, indexation and rounding match; the inconsistent index base (December 2026) is rightly flagged."
+        },
+        {
+          "propositionId": "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+          "inputSha256": "fbac87131bc07ac5bb1aedcd8ca19f81a79ea465730ceda80d92357307e40713",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-4613ac0cc13557defaa4b94f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ffd2c1bd1894b612c1eaa928",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5b3997170ee9cfef5e708127",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f6596f4517a004d3865321",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bf45410f94ed1d44358ad3be",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4f0f61b35826dae2b9e41d6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-10b8318dac3173ea2343bd56",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-6fb322968c4e242d4c43e1da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-48c01337e07fd6fc22e13b6d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8aa9def2dcd80669b66cd5f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66cf8286c6f6643e76f6267d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+          },
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata.",
+            "Amending decree that gave art. 180 its wording from 2 June 2025: not archived; transitional treatment of reports under preparation stays unknown.",
+            "Standard procedure for the technical report (OVAM/minister): not read; how the assessment is made stays unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "fbac87131bc07ac5bb1aedcd8ca19f81a79ea465730ceda80d92357307e40713",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a construction company acting as initiator of large earthworks in the Flemish Region, or executing them for one; the volume and depth threshold is stated.",
+            "blind": false
+          },
+          "notes": "Arts. 158, 173, 175, 176 and 180 read in full. Item 18° is one of the mandatory contents; the threshold (more than 2500 m3 deeper than 2 m below ground level) follows the wording. Arts. 229 to 233 and 235 are empty in the archive, so no transitional rule was found there. Negative scenario: exactly 2500 m3, or 5000 m3 excavated to 1.5 m, does not trigger item 18°."
+        },
+        {
+          "propositionId": "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+          "inputSha256": "6cf5da607fc8630746b5e8b562bbaa7be10f9e2940c9d61bf807947d60919f7b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-48c01337e07fd6fc22e13b6d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8aa9def2dcd80669b66cd5f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-295fd8943f03fcd11670796f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2d72bfa64d923795dc21819e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e3e00eb355a6fcd537cf0338",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66cf8286c6f6643e76f6267d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6fb322968c4e242d4c43e1da",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+          },
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata."
+          ],
+          "attestation": {
+            "propositionSha256": "6cf5da607fc8630746b5e8b562bbaa7be10f9e2940c9d61bf807947d60919f7b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Works contractors and clients excavating soil in the Flemish Region are within VLAREBO title III, chapter XIII; the record keeps the project facts (report duty, facility, vehicle mass) as conditions.",
+            "blind": false
+          },
+          "notes": "Art. 173/1 read in full with arts. 158 and 173. The duty-holder, the client as author of the declaration and the condition match; the reach where no soil is transported, and form and retention, are rightly unknown. Negative scenario: works for which a technical report is mandatory."
+        },
+        {
+          "propositionId": "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+          "inputSha256": "e03f9ce352afe1b7f0d922a5ff06168563a6a6ad82ae4d468a928bfd1af8ebb5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7609550279961aa2042ad3d8",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata.",
+            "Annex 20 form and annex 2 addenda library of the decree of 27 November 2015: not read; which addenda apply stays unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "e03f9ce352afe1b7f0d922a5ff06168563a6a6ad82ae4d468a928bfd1af8ebb5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company that operates a classified installation or activity in the Flemish Region and stops it or lets the permit lapse.",
+            "blind": false
+          },
+          "notes": "Annex 1 art. 25, art. 98 of the decree of 27 November 2015 and DABM art. 16.6.6 read in full. Actor, two events, two months, secured dispatch, form and addenda match; the fine range of EUR 50 to 400,000 in the limitation matches art. 16.6.6, § 2. Negative scenario: a temporary standstill is not a definitive cessation."
+        },
+        {
+          "propositionId": "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63",
+          "inputSha256": "1863675b7e9f06f562cd84162d700f4da5e3331eb7b1945579b3f7ef7c34cf52",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "The exception relies on lk-723b0032-09d7-4e51-87d3-cd60bcdcd217 for the meaning of \"onderneming in moeilijkheden\" and \"startdatum\", but only in running text; no relationship binds that record.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a DEPENDS_ON relationship to lk-723b0032-09d7-4e51-87d3-cd60bcdcd217 with e10 as evidence.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e10"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cc9eb74291e939f5a293bc2c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-eea9bafb0106b803be1ddab4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1fcb983536f16b0c5bfc1f7d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a8ffea5390e2e603f823a234",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b2205b0fa5c00b10c7caea2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-979efdf8ebc0919ef15bd0f7",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata.",
+            "VEKA and OVAM form models: not read; they are not law in this record."
+          ],
+          "attestation": {
+            "propositionSha256": "1863675b7e9f06f562cd84162d700f4da5e3331eb7b1945579b3f7ef7c34cf52",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it applies for certificates for its own CHP installation in the Flemish Region; the record states that scope.",
+            "blind": false
+          },
+          "notes": "Arts. 6.2.2 to 6.2.4 read in full. The five dossier items, the 200 kW boundary (at most / more than), the two alternative two-year limits and the § 4 bar match. The deadline is kept as timing of the same filing by the same applicant, so no split is needed. Negative scenario: a project with a start date before 1 January 2020 is not caught by § 4."
+        },
+        {
+          "propositionId": "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+          "inputSha256": "e011231854a5d58b49942c2c4fc1dbb9bb95d50675107379fa1bfeb12b70b7be",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-fa8bf92af0effead3587a19b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e8af39db2e5730b1e5b70ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-883643dd6a8a7fb2e7bd4929",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata.",
+            "Surrender procedure of the Vlaamse Nutsregulator: not archived; not needed for the prohibition."
+          ],
+          "attestation": {
+            "propositionSha256": "e011231854a5d58b49942c2c4fc1dbb9bb95d50675107379fa1bfeb12b70b7be",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a construction company only as a large or grouped consumer above 5 GWh dealing with its supplier; the record states that scope.",
+            "blind": false
+          },
+          "notes": "Energiebesluit art. 6.1.15 and Energiedecreet arts. 7.1.10, § 3 and 13.3.5, § 1 read. The prohibition, the two notification routes and the fine recourse match, including that the recourse is tied to the notice before 1 October of year n-2. Negative scenario: a consumer outside the 5 GWh group is not covered."
+        },
+        {
+          "propositionId": "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+          "inputSha256": "035bccef05a468047d2d5d6b52e557b85831f94a2bed65644a505f0d1bd7ade4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The split between VEKA and the network operator turns on two terms defined in art. 1.1.1, § 2. An \"expertisedossier\" concerns CHP or renewable electricity \"met uitzondering van zonne-energie\"; a \"standaarddossier\" concerns solar energy. The record uses both terms without the definitions, so a holder of solar panels cannot see that the notice goes to the network operator.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the art. 1.1.1, § 2, 40/3/1° and 97/1° definitions with a quotation: solar installations are standard dossiers, other renewable or CHP installations expertise dossiers.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1",
+                "e6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bb1975b01d992c64b96452a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6ed129b25d42fd3032830cf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ef28a7bf54b006eec38006f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata."
+          ],
+          "attestation": {
+            "propositionSha256": "035bccef05a468047d2d5d6b52e557b85831f94a2bed65644a505f0d1bd7ade4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it is the certificate beneficiary of an expertise dossier; the record states that condition.",
+            "blind": false
+          },
+          "notes": "Arts. 1.1.1 (definitions), 6.1.2 to 6.1.5 and 6.1.10 read. The three categories of change, the immediate duty and the new inspection report above 1 MW for 2° changes only match the text. Negative scenario: a change to a solar installation is notified to the network operator."
+        },
+        {
+          "propositionId": "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+          "inputSha256": "eec618daa84aa0a3f209db9a94532d33ec8e121736147dd3c0c7b4b5487bd53a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "Art. 7.18.5, 4°, b makes payment of the balance depend on a declaration of honour that the submitted costs are not and will not be subsidised by other funders. This limits the same costs, but is not named among the related limits.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add art. 7.18.5, 4°, b to the related rules in the limitation.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a41a8213268cb83adc13ffbd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-df8cbde6c67b63fa63f0f8b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-842b7e7a3df3776c9e4b351b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f35aa7198109dd0fb6092f82",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-98b4b963e73aafdb607f3194",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-26a90008bcfcdb4e9469ff67",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-53f324a0dac107b847d713ad",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata.",
+            "Ministerial calls for sector federation agreements: not archived; opening, budget and period stay unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "eec618daa84aa0a3f209db9a94532d33ec8e121736147dd3c0c7b4b5487bd53a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The beneficiary is a non-commercial institution (sector federation); a construction company can only be a member of it.",
+            "blind": true
+          },
+          "notes": "Arts. 7.18.1 to 7.18.5 read in full. Cost categories, 2 FTE, 100% and the flat 15% of the personnel subsidy match; the EUR 100,000 annual ceiling is cross-referred. Negative scenario: a general overhead cost not exclusively linked to the project is not eligible."
+        },
+        {
+          "propositionId": "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+          "inputSha256": "c4e94c53ea899569f7b793c6ef705e3bd5322274165d5fd89eafb6294881ed0a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "Art. 7.9.2/0/1, § 2/1 is one of the conditions to be met: where renovation or rebuilding creates several housing units, the same label applies to all units. It appears only in a limitation as \"not restated\".",
+              "resolution": "OPEN",
+              "proposedCorrection": "Move § 2/1 into the conditions with a quotation.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e5",
+                "e6",
+                "e7"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cf445c85783899851a888001",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f9cec5b05ad8d6811aee022b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0e9325c44f942e1f53ae711a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bc7d68d911463f477a2418e6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b1852dc55be058ac8ba005e2",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-4821ad1e4800fadc2035e778",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-53b70519656c81c66623aab1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-df9cdfbef905b42f9ba3b858",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata.",
+            "Ministerial rules on proof of acquisition (art. 7.9.2/0/1, § 3): not read; proof stays unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "c4e94c53ea899569f7b793c6ef705e3bd5322274165d5fd89eafb6294881ed0a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The borrower is a natural person who acquired a home by inheritance or gift; a construction company cannot be the borrower.",
+            "blind": true
+          },
+          "notes": "Arts. 7.9.2/0 and 7.9.2/0/1 read in full. Interest rule, 2% minimum, acquisition window, loan tiers and labels and the five-year period match. Negative scenario: a home acquired by purchase is outside the loan."
+        },
+        {
+          "propositionId": "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+          "inputSha256": "2b760f27f33b458320891f037ae59d332cd9d17752cedea6679d715e64c15444",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-50e8d67d7e72e0df5501297c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b5457853cb10d734c92a84e6",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-a154499f549e6c2870b58841",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata."
+          ],
+          "attestation": {
+            "propositionSha256": "2b760f27f33b458320891f037ae59d332cd9d17752cedea6679d715e64c15444",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The addressees are public organisations and offtakers of their buildings, not construction companies as such.",
+            "blind": true
+          },
+          "notes": "Arts. 6.7.1, 6.7.2 and 6.7.6 to 6.7.8 and Energiedecreet art. 7.7.3, § 1 read. The two thresholds, the wording difference at exactly 100 MWh and the addressees match. Negative scenario: a private owner falls under art. 6.7.2 (more than 1 GWh)."
+        },
+        {
+          "propositionId": "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692",
+          "inputSha256": "e68b11698ac3c9adb509c3229c41fc6744fba5450c46a3c59b15e119ae762e2d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The connection and twelve-month injection condition (art. 6.4.2, § 2, 2°) is stated correctly but none of the cited quotations (e3 to e5 cover 1°, 3° and 4°) contains it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a quotation of § 2, 2° from p-867211b9b699b7721d8e0776.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-867211b9b699b7721d8e0776",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0594c8c73e1e78cbcd78d7f9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c984186de090aaf02f135bdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e1195e3ec1fcc2961188364a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-399cfd02e9f07ed9acdaea90",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and amendment chain of the cited articles: not archived; the Codex consolidation was read. Effect: versions and dates rest on publisher metadata."
+          ],
+          "attestation": {
+            "propositionSha256": "e68b11698ac3c9adb509c3229c41fc6744fba5450c46a3c59b15e119ae762e2d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The registration window closed on 31 December 2022, so no current application is possible.",
+            "blind": true
+          },
+          "notes": "Art. 6.4.2 read. \"Uiterlijk voor 1 januari 2023\" and inadmissibility match; all four eligibility conditions are cumulative (\"al de volgende voorwaarden\"). Negative scenario: an installation commissioned on 1 January 2021 does not qualify."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 9.7,
+          "detail": "run by the remote factory executor at ebc2ed23b2432338af79a2d76ac81133a543a7ee"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 4.1,
+          "detail": "run by the remote factory executor at ebc2ed23b2432338af79a2d76ac81133a543a7ee"
+        }
+      ],
+      "notes": "Prior review results, research results, pilot files and the review and secondOpinions fields were not opened. Blind is attested only where the record itself carries no commentary about earlier reviewers' conclusions; the limitations of the other members quote such conclusions on earlier digests.",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-decree-2009",
+          "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        {
+          "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+          "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        {
+          "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+          "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+        },
+        {
+          "sourceId": "flemish-vlarebo-2007",
+          "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+        }
+      ]
+    }
+  },
+  "baseCommit": "a6e52ca9f271bd012e63cb070922e967ca7250ec",
+  "createdAt": "2026-12-23T11:25:25Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
