@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-a6010b72-2277-4e65-a5e6-b5186ace6219",
   "kind": "deadline",
-  "title": "Heritage project call application deadline",
+  "title": "Heritage project subsidy after a call (article 10.3.7): the application dossier is filed before the filing term in the call has expired",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-7fa5f48d-be81-400a-8c53-247abdcbb326"],
   "evidence": [
@@ -15,6 +15,46 @@
       "versionStart": "2026-04-15",
       "versionEnd": "",
       "quote": "Uiterlijk vóór de indieningstermijn in de projectoproep is verstreken, dient de aanvrager schriftelijk of via het daarvoor voorziene digitale platform een aanvraagdossier in bij het agentschap."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c",
+      "passageId": "p-7dd6385670316275e32659bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Op projectoproepen voor een projectsubsidie als vermeld in artikel 10.3.6 van het Onroerenderfgoedbesluit van 16 mei 2014, die gelanceerd zijn vóór de datum van inwerkingtreding van dit besluit, zijn de regels die golden voorafgaand aan die datum van toepassing."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c",
+      "passageId": "p-d371d3dc3db90efbb37f2f9c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op 15 april 2026."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-44b62fc537ca20622ba62e10",
+      "versionId": "1542448",
+      "versionStart": "2026-04-15",
+      "versionEnd": "",
+      "quote": "Het aanvraagdossier bevat al de volgende elementen:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-44b62fc537ca20622ba62e10",
+      "versionId": "1542448",
+      "versionStart": "2026-04-15",
+      "versionEnd": "",
+      "quote": "Als de aanvrager nalaat de ontbrekende gegevens of documenten in te dienen binnen de termijn vermeld in het verzoek tot aanvulling, vermeld in het derde lid of niet voldoet aan de deelnemingsvoorwaarden, wordt de aanvraag onontvankelijk verklaard"
     }
   ],
   "actor": {
@@ -22,16 +62,39 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Submit the dossier to the agency in writing or through designated digital platform before the call deadline expires.",
-    "evidenceIds": ["e1"]
+    "text": "Files an application dossier with all the elements of Article 10.3.7, second paragraph, with the agency, in writing or through the designated digital platform.",
+    "evidenceIds": ["e1", "e4"]
   },
-  "conditions": [],
-  "exceptions": [],
-  "timing": [],
+  "conditions": [
+    {
+      "text": "The project call was launched on or after 15 April 2026.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Transitional rule (Article 30 of the Flemish Government decree of 3 April 2026): a call launched before 15 April 2026 follows the rules that applied before that date.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Before the filing term stated in the project call has expired.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "If the applicant does not supply missing data or documents within the term in the request to complete the file, or does not meet the participation conditions, the application is declared inadmissible.",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Draft reading of archived Article 10.3.7. (Codex version 1542448; publisher start 2026-04-15T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
-    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required."
+    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+    "The text of Article 10.3.7 in force before 15 April 2026 is not archived, so the rule for calls launched before that date is UNKNOWN.",
+    "The required elements are a signed application form, a description of the project, a motivation, a plan of approach and a financial plan, each with the details listed in the second paragraph. The call sets the filing term; this article gives no fixed date.",
+    "Negative scenario: a special project subsidy on the initiative of the minister (Article 10.3.19) has no call and no filing term under this article.",
+    "LR5 improvement 2026-12-23: transitional rule of Article 30, the required content and the inadmissibility added (review claude-20261223-rv2a, package lp-2d95b02d727979f345a396ac)."
   ],
   "review": null
 }
