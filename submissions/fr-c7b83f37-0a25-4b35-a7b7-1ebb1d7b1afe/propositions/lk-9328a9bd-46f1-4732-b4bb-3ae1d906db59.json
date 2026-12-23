@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-9328a9bd-46f1-4732-b4bb-3ae1d906db59",
+  "kind": "deadline",
+  "title": "Flemish research premium (Government decree Article 11.3.15): a beneficiary who does not request payment within two years is deemed to waive the premium; one extension is possible",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-6b22a87927cd505a937a3d86",
+      "versionId": "1413757",
+      "versionStart": "2020-12-15",
+      "versionEnd": "",
+      "quote": "Een premienemer wordt geacht afstand te doen van de onderzoekspremie als hij niet, overeenkomstig artikel 11.3.12, verzoekt om de uitbetaling ervan binnen twee jaar vanaf de dag die volgt op de kennisgeving van de beslissing waarmee het agentschap de uitvoering van voorafgaand onderzoek goedkeurt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-6b22a87927cd505a937a3d86",
+      "versionId": "1413757",
+      "versionStart": "2020-12-15",
+      "versionEnd": "",
+      "quote": "In uitzonderlijke omstandigheden en na uitdrukkelijke toestemming van het agentschap kan de termijn, vermeld in het eerste lid, eenmalig verlengd worden. Daarvoor richt de premienemer vóór de termijn verstreken is, schriftelijk of via het daarvoor voorziene digitale platform een gemotiveerd verzoek aan het agentschap."
+    }
+  ],
+  "actor": {
+    "text": "The beneficiary (premienemer) of a research premium.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Is deemed to waive the research premium if they do not request its payment, in accordance with Article 11.3.12, within two years.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The agency has given notice of the decision by which it approves the carrying out of the prior research.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "In exceptional circumstances and with the explicit consent of the agency, the two-year term can be extended once. The beneficiary sends the agency a reasoned request, in writing or through the designated digital platform, before the term has expired.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Within two years from the day after the notice of the decision by which the agency approves the carrying out of the prior research.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Read in the archived Codex Vlaanderen consolidation: Article 11.3.15, version 1413757 (publisher start 2020-12-15, no end date). The publisher dates are not a verified effective period; the Official Gazette text was not compared.",
+    "The term starts from the decision that approves the carrying out of the research, not from the later finding that the research was correctly carried out (Article 11.3.12, second paragraph). For a premium for a management plan the article names no starting point.",
+    "The article states no length for the extension and does not define exceptional circumstances.",
+    "How payment is requested is in lk-2b1b9f42-439c-41db-a833-f971c3e329b2.",
+    "Negative scenario: a request for extension sent after the two years have expired does not meet this article.",
+    "LR5 improvement 2026-12-23: split from lk-f9149052-00b4-425c-b648-9fc8858ee43c after the Opus review claude-20261223-fr5. This record states only the deemed waiver and its extension (Article 11.3.15); the starting point was made precise.",
+    "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-f9149052-00b4-425c-b648-9fc8858ee43c",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "Deemed waiver after two years; e1 and e2 repeat its e2 and e3."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-2b1b9f42-439c-41db-a833-f971c3e329b2",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "The payment request that prevents the waiver is the one of Article 11.3.12."
+    }
+  ],
+  "review": null
+}
