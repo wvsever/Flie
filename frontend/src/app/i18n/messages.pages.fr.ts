@@ -3495,7 +3495,7 @@ export const pagesFr: PageMessages = {
   'paymentAdvice.hint':
     'Choisissez l’entreprise que vous allez payer, ou que vous avez payée, et le jour du paiement. Flie montre ce que vos contrôles de retenue enregistrés disent de ce jour. Rien n’est enregistré ici.',
   'paymentAdvice.never':
-    'Un conseil seulement. Flie ne bloque ni n’effectue aucun paiement, ne dit jamais qu’un paiement est autorisé et ne calcule aucun montant à retenir.',
+    'Un conseil seulement. Flie ne bloque ni n’effectue aucun paiement et ne dit jamais qu’un paiement est autorisé. Un montant à retenir est une proposition que vous confirmez.',
   'paymentAdvice.paymentTitle': 'Le paiement',
   'paymentAdvice.company': 'Entreprise que vous payez',
   'paymentAdvice.chooseCompany': 'Choisissez une entreprise',
@@ -3510,7 +3510,7 @@ export const pagesFr: PageMessages = {
   'paymentAdvice.line.other-day':
     'Le dernier contrôle date d’un jour antérieur. La loi regarde les dettes de l’entreprise le jour de chaque paiement : un contrôle le jour où vous payez est le choix prudent.',
   'paymentAdvice.line.obligation':
-    'Le dernier contrôle indiquait une obligation de retenue. Flie ne calcule aucun montant : convenez de la retenue avec votre comptable.',
+    'Le dernier contrôle indiquait une obligation de retenue. Après un contrôle récent, Flie propose les montants ci-dessous.',
   'paymentAdvice.line.unavailable':
     'Lors du dernier contrôle, le service n’a pas répondu. Ce n’est pas « pas d’obligation » : contrôlez à nouveau.',
   'paymentAdvice.line.same-day':
@@ -3524,6 +3524,51 @@ export const pagesFr: PageMessages = {
   'paymentAdvice.staleSetting':
     'Votre entreprise considère un contrôle comme périmé après {days} jours. Modifiez-le sous Contrôles de retenue ; c’est votre choix, pas un délai légal.',
   'paymentAdvice.back': 'Retour aux contrôles de retenue',
+  // A proposed withholding on a payment (BC34, ADR 0073).
+  'withholdingProposal.title': 'Retenue proposée',
+  'withholdingProposal.hint':
+    'Indiquez le paiement et ce que le service officiel affiche le jour où vous payez. Flie propose les montants ; vous les confirmez ou les modifiez. Convenez-en avec votre comptable. Rien n’est enregistré, envoyé ni payé.',
+  'withholdingProposal.kind': 'Ce que vous payez',
+  'withholdingProposal.kind.invoice': 'Une facture, ou une partie',
+  'withholdingProposal.kind.advance': 'Un acompte sans facture',
+  'withholdingProposal.kind.credit-note': 'Une facture avec une note de crédit',
+  'withholdingProposal.reference': 'Numéro de facture (facultatif)',
+  'withholdingProposal.invoice': 'Facture entière, hors TVA (€)',
+  'withholdingProposal.payment': 'Ce paiement, hors TVA (€)',
+  'withholdingProposal.vat': 'TVA payée en même temps (€)',
+  'withholdingProposal.shown': 'Le service affiche une obligation pour',
+  'withholdingProposal.regime.rsz': 'Dettes sociales (ONSS)',
+  'withholdingProposal.regime.tax': 'Dettes fiscales (SPF Finances)',
+  'withholdingProposal.regime.rsvz': 'Cotisations d’indépendant (INASTI)',
+  'withholdingProposal.certificateDebt': 'Dette sur l’attestation (€, facultatif) : {name}',
+  'withholdingProposal.certificateDay': 'Attestation délivrée le : {name}',
+  'withholdingProposal.confirm': 'Retenir (€) : {name}',
+  'withholdingProposal.why': 'Proposition : {amount}, {percent} % hors TVA. {source}.',
+  'withholdingProposal.note.limited-by-certificate': 'Limité à la dette sur l’attestation.',
+  'withholdingProposal.note.certificate-not-valid':
+    'L’attestation n’est pas utilisée : elle est valable 20 jours après sa délivrance.',
+  'withholdingProposal.note.invoice-below-certificate':
+    'L’attestation n’est pas utilisée : elle compte à partir d’une facture de 7 143 €.',
+  'withholdingProposal.note.dropped-both-debts':
+    'Rien pour l’INASTI tant que des dettes sociales et fiscales sont affichées.',
+  'withholdingProposal.note.before-start':
+    'Cette retenue n’avait pas encore commencé le jour du paiement.',
+  'withholdingProposal.refusal.advance':
+    'Aucun montant proposé : les textes lus par le projet ne disent rien des acomptes. Demandez à votre comptable.',
+  'withholdingProposal.refusal.credit-note':
+    'Aucun montant proposé : les textes lus par le projet ne disent rien des notes de crédit. Demandez à votre comptable.',
+  'withholdingProposal.refusal.bad-amount':
+    'Indiquez la facture et le paiement, par exemple 1250,50.',
+  'withholdingProposal.refusal.part-exceeds-invoice':
+    'Le paiement dépasse la facture entière. Vérifiez les deux montants.',
+  'withholdingProposal.refusal.none-shown': 'Cochez ce que le service affiche.',
+  'withholdingProposal.badConfirmed':
+    'Indiquez chaque montant à retenir ; ensemble, ils ne peuvent pas dépasser le paiement hors TVA.',
+  'withholdingProposal.rest':
+    'Retenu : {withheld}. Reste pour l’entreprise : {rest}, TVA comprise.',
+  'withholdingProposal.download': 'Télécharger la liste pour votre banque ou comptable',
+  'withholdingProposal.rates':
+    'Taux version {version}, d’après des textes lus jusqu’au {day}. Aucun spécialiste ne les a validés.',
   'inventory.link': 'Toutes les obligations et ce que Flie couvre',
   'inventory.title': 'Les obligations et ce que Flie couvre',
   'inventory.hint':
@@ -3573,13 +3618,14 @@ export const pagesFr: PageMessages = {
   'payments.hint':
     'Enregistrez à la main ce que votre entreprise a payé à une autre. Chaque paiement garde le contrôle de retenue qui comptait ce jour-là : le dernier fait ce jour ou avant.',
   'payments.never':
-    'Flie n’effectue ni ne bloque aucun paiement, ne dit jamais qu’un paiement est autorisé et ne calcule aucun montant à retenir. Un paiement à un indépendant est une donnée personnelle : n’enregistrez que ce dont votre entreprise a besoin.',
+    'Flie n’effectue ni ne bloque aucun paiement et ne dit jamais qu’un paiement est autorisé. Cette page ne calcule aucun montant à retenir. Un paiement à un indépendant est une donnée personnelle : n’enregistrez que ce dont votre entreprise a besoin.',
   'payments.record': 'Enregistrer un paiement',
   'payments.recordFor': 'Paiements à {name}',
   'payments.correctTitle': 'Corriger un paiement',
   'payments.company': 'Entreprise que vous avez payée',
   'payments.amount': 'Montant payé (€)',
-  'payments.amountHint': 'Par exemple 1250,50.',
+  'payments.amountHint':
+    'Ce que cette entreprise a reçu, sans les montants retenus. Par exemple 1250,50.',
   'payments.zeroHint': 'Indiquez 0 si ce paiement n’a pas eu lieu.',
   'payments.invoice': 'Référence de la facture (facultatif)',
   'payments.save': 'Enregistrer le paiement',

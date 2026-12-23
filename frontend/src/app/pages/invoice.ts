@@ -794,22 +794,20 @@ export class InvoicePage implements OnInit {
       this.error.set(this.i18n.t(body));
       return;
     }
-    if (
-      await this.run(() =>
-        this.api.send('POST', `/invoices/${detail.invoice.id}/lines`, {
-          id: crypto.randomUUID(),
-          version: detail.invoice.version,
-          ...body,
-        }),
-      )
-    ) {
+    await this.run(async () => {
+      await this.api.send('POST', `/invoices/${detail.invoice.id}/lines`, {
+        id: crypto.randomUUID(),
+        version: detail.invoice.version,
+        ...body,
+      });
+      // Cleared before the page reloads: after it, this would wipe the next line being typed.
       this.quotedQuantity.set('');
       // The quotation line and its tax code stay chosen; every other kind starts afresh.
       if (this.kind() !== 'quotation') {
         element.reset();
         this.taxCodeId.set(null);
       }
-    }
+    });
   }
 
   protected async remove(line: InvoiceLine): Promise<void> {

@@ -1,7 +1,7 @@
 -- Migration 0104: payments to counterparties, recorded by hand (BC3, ADR 0053 amendment accepted by
 -- the owner on 23 December 2026). An administrator records that the company paid a counterparty: its
 -- company number, the day, the amount and optionally the invoice reference. Flie pays nothing,
--- blocks nothing and computes no amount to withhold. (Migration 0101 is taken by another change.)
+-- blocks nothing and computes no amount to withhold.
 --
 -- A payment is one or more entries with the same payment_id: revision 1 as first recorded, and each
 -- correction as the next revision. The highest revision counts; an amount of 0 in a correction says

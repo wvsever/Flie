@@ -3456,7 +3456,7 @@ export const pagesNl: PageMessages = {
   'paymentAdvice.hint':
     'Kies het bedrijf dat je gaat betalen of betaalde, en de dag van de betaling. Flie toont wat je vastgelegde controles inhoudingsplicht over die dag zeggen. Hier wordt niets opgeslagen.',
   'paymentAdvice.never':
-    'Alleen advies. Flie blokkeert of doet geen betaling, zegt nooit dat een betaling vrijgegeven is en berekent geen in te houden bedrag.',
+    'Alleen advies. Flie blokkeert of doet geen betaling en zegt nooit dat een betaling vrijgegeven is. Een in te houden bedrag is een voorstel dat jij bevestigt.',
   'paymentAdvice.paymentTitle': 'De betaling',
   'paymentAdvice.company': 'Bedrijf dat je betaalt',
   'paymentAdvice.chooseCompany': 'Kies een bedrijf',
@@ -3471,7 +3471,7 @@ export const pagesNl: PageMessages = {
   'paymentAdvice.line.other-day':
     'De laatste controle is van een eerdere dag. De wet kijkt naar de schulden van het bedrijf op de dag van elke betaling, dus een controle op de dag dat je betaalt is de voorzichtige keuze.',
   'paymentAdvice.line.obligation':
-    'De laatste controle meldde een inhoudingsplicht. Flie berekent geen bedrag: spreek de inhouding af met je boekhouder.',
+    'De laatste controle meldde een inhoudingsplicht. Na een recente controle stelt Flie hieronder de bedragen voor.',
   'paymentAdvice.line.unavailable':
     'Bij de laatste controle gaf de dienst geen antwoord. Dat is geen “geen inhoudingsplicht”: controleer opnieuw.',
   'paymentAdvice.line.same-day':
@@ -3485,6 +3485,50 @@ export const pagesNl: PageMessages = {
   'paymentAdvice.staleSetting':
     'Je bedrijf vindt een controle verouderd na {days} dagen. Wijzig dat bij Controles inhoudingsplicht; het is je eigen keuze, geen wettelijke termijn.',
   'paymentAdvice.back': 'Terug naar de controles inhoudingsplicht',
+  // A proposed withholding on a payment (BC34, ADR 0073).
+  'withholdingProposal.title': 'Voorgestelde inhouding',
+  'withholdingProposal.hint':
+    'Vul de betaling in en wat de officiële dienst toont op de dag dat je betaalt. Flie stelt de bedragen voor; jij bevestigt of wijzigt ze. Spreek ze af met je boekhouder. Er wordt niets opgeslagen, verstuurd of betaald.',
+  'withholdingProposal.kind': 'Wat je betaalt',
+  'withholdingProposal.kind.invoice': 'Een factuur of een deel ervan',
+  'withholdingProposal.kind.advance': 'Een voorschot zonder factuur',
+  'withholdingProposal.kind.credit-note': 'Een factuur met een creditnota',
+  'withholdingProposal.reference': 'Factuurnummer (optioneel)',
+  'withholdingProposal.invoice': 'Volledige factuur, zonder btw (€)',
+  'withholdingProposal.payment': 'Deze betaling, zonder btw (€)',
+  'withholdingProposal.vat': 'Btw die je meebetaalt (€)',
+  'withholdingProposal.shown': 'De dienst toont een inhoudingsplicht voor',
+  'withholdingProposal.regime.rsz': 'Sociale schulden (RSZ)',
+  'withholdingProposal.regime.tax': 'Fiscale schulden (FOD Financiën)',
+  'withholdingProposal.regime.rsvz': 'Sociale bijdragen zelfstandigen (RSVZ)',
+  'withholdingProposal.certificateDebt': 'Schuld op het attest (€, optioneel): {name}',
+  'withholdingProposal.certificateDay': 'Attest afgeleverd op: {name}',
+  'withholdingProposal.confirm': 'Inhouden (€): {name}',
+  'withholdingProposal.why': 'Voorstel: {amount}, {percent}% zonder btw. {source}.',
+  'withholdingProposal.note.limited-by-certificate': 'Beperkt tot de schuld op het attest.',
+  'withholdingProposal.note.certificate-not-valid':
+    'Het attest telt niet mee: het is 20 dagen geldig na aflevering.',
+  'withholdingProposal.note.invoice-below-certificate':
+    'Het attest telt niet mee: het geldt vanaf een factuur van € 7.143.',
+  'withholdingProposal.note.dropped-both-debts':
+    'Niets voor het RSVZ zolang sociale én fiscale schulden getoond worden.',
+  'withholdingProposal.note.before-start':
+    'Deze inhouding was nog niet begonnen op de dag van de betaling.',
+  'withholdingProposal.refusal.advance':
+    'Geen bedrag voorgesteld: de teksten die het project las, zeggen niets over voorschotten. Vraag het je boekhouder.',
+  'withholdingProposal.refusal.credit-note':
+    'Geen bedrag voorgesteld: de teksten die het project las, zeggen niets over creditnota’s. Vraag het je boekhouder.',
+  'withholdingProposal.refusal.bad-amount': 'Vul de factuur en de betaling in, zoals 1250,50.',
+  'withholdingProposal.refusal.part-exceeds-invoice':
+    'De betaling is hoger dan de volledige factuur. Kijk beide bedragen na.',
+  'withholdingProposal.refusal.none-shown': 'Vink aan wat de dienst toont.',
+  'withholdingProposal.badConfirmed':
+    'Vul elk in te houden bedrag in; samen mogen ze niet hoger zijn dan de betaling zonder btw.',
+  'withholdingProposal.rest':
+    'Ingehouden: {withheld}. Blijft voor het bedrijf: {rest}, btw inbegrepen.',
+  'withholdingProposal.download': 'Download de lijst voor je bank of boekhouder',
+  'withholdingProposal.rates':
+    'Tarieven versie {version}, uit teksten gelezen tot {day}. Geen specialist heeft ze gevalideerd.',
   'inventory.link': 'Alle verplichtingen en wat Flie dekt',
   'inventory.title': 'Verplichtingen en wat Flie dekt',
   'inventory.hint':
@@ -3534,13 +3578,13 @@ export const pagesNl: PageMessages = {
   'payments.hint':
     'Leg met de hand vast wat je bedrijf aan een ander bedrijf betaalde. Elke betaling bewaart de controle inhoudingsplicht die op die dag telde: de laatste van op of vóór die dag.',
   'payments.never':
-    'Flie doet of blokkeert geen betaling, zegt nooit dat een betaling vrijgegeven is en berekent geen in te houden bedrag. Een betaling aan een zelfstandige is een persoonsgegeven: leg alleen vast wat je bedrijf nodig heeft.',
+    'Flie doet of blokkeert geen betaling en zegt nooit dat een betaling vrijgegeven is. Deze pagina berekent geen in te houden bedrag. Een betaling aan een zelfstandige is een persoonsgegeven: leg alleen vast wat je bedrijf nodig heeft.',
   'payments.record': 'Een betaling vastleggen',
   'payments.recordFor': 'Betalingen aan {name}',
   'payments.correctTitle': 'Een betaling verbeteren',
   'payments.company': 'Bedrijf dat je betaalde',
   'payments.amount': 'Betaald bedrag (€)',
-  'payments.amountHint': 'Bijvoorbeeld 1250,50.',
+  'payments.amountHint': 'Wat dit bedrijf ontving, zonder wat je inhield. Bijvoorbeeld 1250,50.',
   'payments.zeroHint': 'Vul 0 in als deze betaling niet gebeurde.',
   'payments.invoice': 'Factuurreferentie (optioneel)',
   'payments.save': 'Betaling bewaren',

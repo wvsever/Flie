@@ -2440,6 +2440,18 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Size:** first download 299.29 kB of 300 kB, unchanged; the page is a lazy chunk of 85 kB, 24 kB compressed.
 - **Not covered:** a specialist's or a native speaker's review of the rows; physical phones.
 
+## EV-94649886-846b-4392-9a3b-c9d8c06aa7a4
+
+**CIaO qualification run (BC33)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, invented answers. **Nothing was sent to RSZ and no adapter is qualified.** Hosted CI for the pull request is the authoritative result.
+
+- **Tests:** `backend/test/integrations/ciao-qualification.test.ts`, 10 tests passed: reading only by default; every operation once and only to the simulation address; an unknown arrival stops the run; a lost departure is found and not sent again; no token or test data; later remarks; a pack without person, company, declaration, id or token.
+- **Command:** `npm run qualify:ciao` without settings made no request and wrote a pack with 14 of 14 cases *not run*.
+- **Not run:** every case against RSZ's simulation, for lack of a registered company's access.
+
 ## EV-a390a359-9d61-44df-b924-cc607b22c636
 
 **Company agents: identity, key and separate routes (ADR 0071, step 1)**
@@ -2477,3 +2489,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Suites:** backend 553 unit, 1,034 in workerd and 21 on Node.js; Angular 964; type checks and lint passed. Backup rehearsal 18/18 and Node.js host rehearsal 15/15.
 - **First download:** 299.29 kB of 300 kB, unchanged.
 - **Not covered:** the accessibility gate scans the empty page in three languages and a filled page only in English; the other browser tests and the demo walk (left to hosted CI), a real AI agent, a native speaker's review of the Dutch and French texts, and a deployed installation.
+
+## EV-410b0852-6813-4c2c-a881-6e42a213f3a8
+
+**Proposed withholding on a payment (BC34)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/withholding-proposal-rules.spec.ts`: RSZ only, tax only, both, all three with the RSVZ part dropped, part of an invoice, rounding, certificates and their 20 days, €7,143 exactly and one cent less, the day before and of the RSVZ start, no amount for an advance or a credit note, and the file.
+- **Screen:** `withholding-proposal.spec.ts` and `payment-advice.spec.ts`: a changed amount is kept until the payment changes, more than the payment is refused, another company starts empty, and a stale check gives no proposal.
+- **Browser:** `tests/e2e/withholding-checks.spec.ts`, 8 tests on mobile and desktop Chromium passed, with Axe on the filled-in proposal, the download and no request other than reading.
+- **Not covered:** a specialist's or a native speaker's review; saved evidence per payment, which is not built.

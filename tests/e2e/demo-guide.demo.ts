@@ -648,7 +648,7 @@ test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom
   await payment.getByLabel('Bedrijf dat je betaalt').selectOption('0203040596');
   await expect(page.locator('[data-advice]')).toHaveText([
     /ouder dan de periode van 1 dagen/,
-    /De laatste controle meldde een inhoudingsplicht\. Flie berekent geen bedrag/,
+    /De laatste controle meldde een inhoudingsplicht\. Na een recente controle/,
   ]);
 
   // Payments recorded by hand (ADR 0053 amendment), each with the check behind it.

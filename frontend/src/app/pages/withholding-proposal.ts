@@ -1,0 +1,387 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+  type WritableSignal,
+} from '@angular/core';
+import type { MessageKey } from '../i18n/messages';
+import { I18n } from '../i18n/i18n.service';
+import { formatMoney, parseCents, plainAmount } from './invoice-rules';
+import {
+  proposalCsv,
+  proposeWithholding,
+  REGIMES,
+  WITHHOLDING_RATES,
+  type Certificate,
+  type PaymentKind,
+  type ProposalLine,
+  type Regime,
+} from './withholding-proposal-rules';
+
+type Texts = Readonly<Partial<Record<Regime, string>>>;
+
+/**
+ * The proposed withholding on a payment (BC34, ADR 0073), under the advice for a company whose
+ * check reported an obligation. The office types the payment and what the official service shows,
+ * confirms or changes each amount and downloads the list for the bank or accountant. Everything
+ * stays in this page: nothing is stored, sent, paid or blocked.
+ */
+@Component({
+  selector: 'flie-withholding-proposal',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    fieldset {
+      display: grid;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .choice input {
+      flex: none;
+    }
+
+    .lines {
+      display: grid;
+      gap: 1rem;
+      margin: 0 0 1rem;
+      padding: 0;
+      list-style: none;
+    }
+  `,
+  template: `
+    <form
+      class="card form"
+      aria-labelledby="proposal-heading"
+      (submit)="$event.preventDefault()"
+      data-withholding-proposal
+    >
+      <h2 id="proposal-heading">{{ i18n.t('withholdingProposal.title') }}</h2>
+      <p class="small muted">{{ i18n.t('withholdingProposal.hint') }}</p>
+      <div class="form-row">
+        <div class="field grow">
+          <label class="field-label" for="proposal-kind">{{
+            i18n.t('withholdingProposal.kind')
+          }}</label>
+          <select id="proposal-kind" (change)="kind.set($any($event.target).value)">
+            @for (option of kinds; track option) {
+              <option [value]="option" [selected]="option === kind()">
+                {{ i18n.t(kindKey(option)) }}
+              </option>
+            }
+          </select>
+        </div>
+        <div class="field grow">
+          <label class="field-label" for="proposal-reference">{{
+            i18n.t('withholdingProposal.reference')
+          }}</label>
+          <input
+            id="proposal-reference"
+            maxlength="60"
+            autocomplete="off"
+            [value]="reference()"
+            (input)="reference.set($any($event.target).value)"
+          />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field grow">
+          <label class="field-label" for="proposal-invoice">{{
+            i18n.t('withholdingProposal.invoice')
+          }}</label>
+          <input
+            id="proposal-invoice"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="invoice()"
+            (input)="invoice.set($any($event.target).value)"
+          />
+        </div>
+        <div class="field grow">
+          <label class="field-label" for="proposal-payment">{{
+            i18n.t('withholdingProposal.payment')
+          }}</label>
+          <input
+            id="proposal-payment"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="payment()"
+            (input)="payment.set($any($event.target).value)"
+          />
+        </div>
+        <div class="field grow">
+          <label class="field-label" for="proposal-vat">{{
+            i18n.t('withholdingProposal.vat')
+          }}</label>
+          <input
+            id="proposal-vat"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="vat()"
+            (input)="vat.set($any($event.target).value)"
+          />
+        </div>
+      </div>
+      <fieldset>
+        <legend class="field-label">{{ i18n.t('withholdingProposal.shown') }}</legend>
+        @for (regime of regimes; track regime) {
+          <label class="choice">
+            <input
+              type="checkbox"
+              [checked]="shown()[regime]"
+              (change)="show(regime, $any($event.target).checked)"
+            />
+            <span>{{ i18n.t(regimeKey(regime)) }}</span>
+          </label>
+        }
+      </fieldset>
+      @for (regime of certificateRegimes(); track regime) {
+        <div class="form-row">
+          <div class="field grow">
+            <label class="field-label" [for]="'certificate-debt-' + regime">{{
+              i18n.t('withholdingProposal.certificateDebt', { name: i18n.t(regimeKey(regime)) })
+            }}</label>
+            <input
+              [id]="'certificate-debt-' + regime"
+              inputmode="decimal"
+              autocomplete="off"
+              [value]="certificateDebt()[regime] ?? ''"
+              (input)="setText(certificateDebt, regime, $any($event.target).value)"
+            />
+          </div>
+          <div class="field grow">
+            <label class="field-label" [for]="'certificate-day-' + regime">{{
+              i18n.t('withholdingProposal.certificateDay', { name: i18n.t(regimeKey(regime)) })
+            }}</label>
+            <input
+              [id]="'certificate-day-' + regime"
+              type="date"
+              [value]="certificateDay()[regime] ?? ''"
+              (input)="setText(certificateDay, regime, $any($event.target).value)"
+            />
+          </div>
+        </div>
+      }
+
+      <div aria-live="polite">
+        @if (proposal().refusal; as refusal) {
+          <p class="small notice" data-refusal>{{ i18n.t(refusalKey(refusal)) }}</p>
+        }
+      </div>
+      @if (lines().length > 0) {
+        <ul class="lines">
+          @for (line of lines(); track line.regime) {
+            <li [attr.data-line]="line.regime">
+              <div class="field">
+                <label class="field-label" [for]="'confirm-' + line.regime">{{
+                  i18n.t('withholdingProposal.confirm', { name: i18n.t(regimeKey(line.regime)) })
+                }}</label>
+                <input
+                  [id]="'confirm-' + line.regime"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  [value]="confirmedText()[line.regime] ?? plain(line.cents)"
+                  [attr.aria-describedby]="'why-' + line.regime"
+                  (input)="setText(confirmedText, line.regime, $any($event.target).value)"
+                />
+              </div>
+              <p class="small muted" [id]="'why-' + line.regime">
+                {{
+                  i18n.t('withholdingProposal.why', {
+                    amount: money(line.cents),
+                    percent: line.percent,
+                    source: source(line.regime),
+                  })
+                }}
+                @for (note of line.notes; track note) {
+                  {{ i18n.t(noteKey(note)) }}
+                }
+              </p>
+            </li>
+          }
+        </ul>
+        @if (rest(); as rest) {
+          <p data-rest>
+            <strong>{{
+              i18n.t('withholdingProposal.rest', {
+                withheld: money(rest.withheldCents),
+                rest: money(rest.restCents),
+              })
+            }}</strong>
+          </p>
+          <button type="button" class="btn btn-secondary" (click)="download()">
+            {{ i18n.t('withholdingProposal.download') }}
+          </button>
+        } @else {
+          <p class="small notice-error" role="status">
+            {{ i18n.t('withholdingProposal.badConfirmed') }}
+          </p>
+        }
+        <p class="small muted">
+          {{
+            i18n.t('withholdingProposal.rates', {
+              version: rates.version,
+              day: i18n.formatLocalDate(rates.readOn),
+            })
+          }}
+        </p>
+      }
+    </form>
+  `,
+})
+export class WithholdingProposal {
+  protected readonly i18n = inject(I18n);
+  readonly companyNumber = input.required<string>();
+  readonly companyName = input.required<string>();
+  readonly paymentDay = input.required<string>();
+  /** When the check that counts was made, for the file. */
+  readonly checkedAt = input.required<string>();
+
+  protected readonly rates = WITHHOLDING_RATES;
+  protected readonly regimes = REGIMES;
+  protected readonly kinds: readonly PaymentKind[] = ['invoice', 'advance', 'credit-note'];
+
+  protected readonly kind = this.perCompany<PaymentKind>(() => 'invoice');
+  protected readonly reference = this.perCompany(() => '');
+  protected readonly invoice = this.perCompany(() => '');
+  protected readonly payment = this.perCompany(() => '');
+  protected readonly vat = this.perCompany(() => '0');
+  protected readonly shown = this.perCompany<Readonly<Record<Regime, boolean>>>(() => ({
+    rsz: false,
+    tax: false,
+    rsvz: false,
+  }));
+  protected readonly certificateDebt = this.perCompany<Texts>(() => ({}));
+  protected readonly certificateDay = this.perCompany<Texts>(() => ({}));
+
+  /** Another company starts empty: one company's invoice never carries over to the next. */
+  private perCompany<T>(initial: () => T): WritableSignal<T> {
+    return linkedSignal({ source: () => this.companyNumber(), computation: initial });
+  }
+
+  private readonly vatCents = computed(() => parseCents(this.vat()));
+  protected readonly certificateRegimes = computed(() =>
+    REGIMES.filter(
+      (regime) =>
+        this.shown()[regime] &&
+        WITHHOLDING_RATES.regimes[regime].certificate &&
+        (parseCents(this.invoice()) ?? 0) >= WITHHOLDING_RATES.certificateFromCents,
+    ),
+  );
+
+  protected readonly proposal = computed(() => {
+    const paymentCents = parseCents(this.payment());
+    const invoiceCents = parseCents(this.invoice());
+    const certificates: Partial<Record<Regime, Certificate>> = {};
+    for (const regime of this.certificateRegimes()) {
+      const debt = this.certificateDebt()[regime]?.trim() ?? '';
+      const debtCents = debt === '' ? null : parseCents(debt);
+      if (debtCents !== null)
+        certificates[regime] = { debtCents, issuedOn: this.certificateDay()[regime] ?? '' };
+    }
+    return proposeWithholding({
+      kind: this.kind(),
+      paymentDay: this.paymentDay(),
+      paymentCents: this.vatCents() === null ? 0 : (paymentCents ?? 0),
+      invoiceCents: invoiceCents ?? 0,
+      shown: this.shown(),
+      certificates,
+    });
+  });
+  protected readonly lines = computed<readonly ProposalLine[]>(() => {
+    const proposal = this.proposal();
+    return proposal.refusal === null ? proposal.lines : [];
+  });
+  /** What the office typed over a proposal; a new proposal clears it. */
+  protected readonly confirmedText = linkedSignal<readonly ProposalLine[], Texts>({
+    source: this.lines,
+    computation: () => ({}),
+  });
+  private readonly confirmed = computed<Readonly<Partial<Record<Regime, number>>> | null>(() => {
+    const result: Partial<Record<Regime, number>> = {};
+    for (const line of this.lines()) {
+      const text = this.confirmedText()[line.regime];
+      const cents = text === undefined ? line.cents : text.trim() === '' ? null : parseCents(text);
+      if (cents === null) return null;
+      result[line.regime] = cents;
+    }
+    return result;
+  });
+  /** The withheld total and what is left for the contractor; null while an amount can't be right. */
+  protected readonly rest = computed(() => {
+    const confirmed = this.confirmed();
+    if (confirmed === null) return null;
+    const withheldCents = Object.values(confirmed).reduce((sum, cents) => sum + cents, 0);
+    const paymentCents = parseCents(this.payment()) ?? 0;
+    if (withheldCents > paymentCents) return null;
+    return { withheldCents, restCents: paymentCents + (this.vatCents() ?? 0) - withheldCents };
+  });
+
+  protected show(regime: Regime, checked: boolean): void {
+    this.shown.update((shown) => ({ ...shown, [regime]: checked }));
+  }
+
+  protected setText(
+    target: { update(change: (texts: Texts) => Texts): void },
+    regime: Regime,
+    text: string,
+  ): void {
+    target.update((texts) => ({ ...texts, [regime]: text }));
+  }
+
+  protected money(cents: number): string {
+    return formatMoney(cents, this.i18n.locale());
+  }
+
+  protected plain(cents: number): string {
+    return plainAmount(cents);
+  }
+
+  protected source(regime: Regime): string {
+    return WITHHOLDING_RATES.regimes[regime].source;
+  }
+
+  protected kindKey(kind: PaymentKind): MessageKey {
+    return `withholdingProposal.kind.${kind}`;
+  }
+
+  protected regimeKey(regime: Regime): MessageKey {
+    return `withholdingProposal.regime.${regime}`;
+  }
+
+  protected refusalKey(
+    refusal: NonNullable<ReturnType<typeof this.proposal>['refusal']>,
+  ): MessageKey {
+    return `withholdingProposal.refusal.${refusal}`;
+  }
+
+  protected noteKey(note: ProposalLine['notes'][number]): MessageKey {
+    return `withholdingProposal.note.${note}`;
+  }
+
+  protected download(): void {
+    const confirmed = this.confirmed();
+    if (confirmed === null || this.rest() === null) return;
+    const csv = proposalCsv({
+      companyNumber: this.companyNumber(),
+      companyName: this.companyName(),
+      paymentDay: this.paymentDay(),
+      invoiceReference: this.reference().trim(),
+      paymentCents: parseCents(this.payment()) ?? 0,
+      vatCents: this.vatCents() ?? 0,
+      checkedAt: this.checkedAt(),
+      lines: this.lines(),
+      confirmed,
+    });
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `flie-withholding-${this.companyNumber()}-${this.paymentDay()}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+}

@@ -51,3 +51,13 @@ ADR 0017 gave official attendance a provider port, a resolver and a lifecycle, w
   - the CIAW adapter;
   - any production use.
 - **The 2.0.0 contract** the manual mentions is not published. If it changes fields before 1 April 2027, `ciao-contract.ts` is the one file to change.
+
+## Amendment: a qualification run a company can repeat (23 December 2026)
+
+Status: proposed for ticket [BC33](../belgian-construction-plan.md#ticket-bc33); built and tested with invented answers only. The adapter's behaviour is unchanged.
+
+- **One command, `npm run qualify:ciao`,** runs each operation of the contract in simulation and writes a redacted evidence pack, with *not run* and the reason for every case that did not run. The [runbook](../ciao-qualification.md) says how.
+- **It cannot register in production.** The address is fixed in the code. Reading is the default; sending needs `--send` and a file in which the operator states that RSZ gave the test data.
+- **Nothing is sent twice.** An unknown first arrival stops the run. The lost-answer case throws an answer away and must find the registration by its custom reference.
+- **It uses the adapter's own code** for tokens, building a registration and reading answers, so a pass says something about the adapter. It does not go through the database, the lifecycle of ADR 0017 or a badge reader; a person shows those separately.
+- **The pack holds codes and counts only.** Registration ids go to a separate private file, for reading remarks on later days.
