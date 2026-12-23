@@ -1,0 +1,522 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-07145ea3b834989e4965fa51",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr-rq1a"
+  },
+  "baseCommit": "85f8d88495a317c1e77cb2837ce205e73eaac3e0",
+  "startedAt": "2026-12-23T16:42:30Z",
+  "completedAt": "2026-12-23T16:53:21Z",
+  "policyVersion": "2.1.0",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463"
+    },
+    {
+      "sourceId": "brussels-waste-ordinance-2012",
+      "sourceSha256": "8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78"
+    }
+  ],
+  "assigned": [
+    "lk-51093f40-687c-4f16-88f8-18d92426e728",
+    "lk-5805c998-069a-4da8-8ce9-0fd3503119e5",
+    "lk-583680d9-c0ab-4506-bdfe-4987256f825d",
+    "lk-5cdbcf0a-b4f8-4802-8089-467ac925952c",
+    "lk-5f6e1832-311f-4b6f-96d9-50b8e827d823",
+    "lk-66102ec2-5c14-44fd-a603-0e8ba7133d3a",
+    "lk-6eccc926-9bb0-42db-a8bf-11b5ca6fdeb4",
+    "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+    "lk-754a0b54-e2a8-4450-bff9-291567095365",
+    "lk-8a1e49a3-6c82-440d-b25e-ca329d6056c3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-51093f40-687c-4f16-88f8-18d92426e728",
+      "inputSha256": "5f98bf72c10e2da32fddeca7b50bab9479924cefc05a8d1a4b7def2cfd9128db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record gives no date of entry into force and does not say that this is the row as inserted in 2016.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the version and its date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9579f9329d1047f194dfcd99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22d6367c346d1230dc2b645c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa382d4d313919620bff90c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-895a0d6ef656bb76996426f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5f98bf72c10e2da32fddeca7b50bab9479924cefc05a8d1a4b7def2cfd9128db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5805c998-069a-4da8-8ce9-0fd3503119e5",
+      "inputSha256": "9a1ac9271290ed63dbec7f4576af79aee420f26122a0cafcd905914f3c7a381a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9579f9329d1047f194dfcd99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-895a0d6ef656bb76996426f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8133f9b5bb48f3aa4ca2009",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ba135e98446bd488384955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ba63b6da01b9ecd1bc4f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59896b1a2d4b984ec4b76cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-231e5160194f169022a34734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa382d4d313919620bff90c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22d6367c346d1230dc2b645c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9a1ac9271290ed63dbec7f4576af79aee420f26122a0cafcd905914f3c7a381a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-583680d9-c0ab-4506-bdfe-4987256f825d",
+      "inputSha256": "56abbc3ea9354f74fba92c7e9962fd21da2159947caff0a1d3af49e7ae64d962",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The documents of Brudalex art. 1.7 § 1, 5-6 (producer of recycled aggregates; end user of recycled aggregates and soils) and § 2, 4-5 are not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add them or state that they are outside the record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-713ab115f12c47c91e1012c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6851eea2764721a8d88cc797",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9855cc938a84708e66073f74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08cb072e3683f74841c83075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4807afbed5de3b76dc71944",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aee311ab360c9ed2c1f83c9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "56abbc3ea9354f74fba92c7e9962fd21da2159947caff0a1d3af49e7ae64d962",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5cdbcf0a-b4f8-4802-8089-467ac925952c",
+      "inputSha256": "be9dc84e80f8066fb5ebb97c04f5d98e603c2ad549f8c39573cf154f6748d55e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9579f9329d1047f194dfcd99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-895a0d6ef656bb76996426f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ba135e98446bd488384955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ba63b6da01b9ecd1bc4f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59896b1a2d4b984ec4b76cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-231e5160194f169022a34734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa382d4d313919620bff90c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "be9dc84e80f8066fb5ebb97c04f5d98e603c2ad549f8c39573cf154f6748d55e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-5f6e1832-311f-4b6f-96d9-50b8e827d823",
+      "inputSha256": "090683db19db0398548d9e7d62fdc62c5ef623bdd86ad589487dbe6c9db7a0ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6119eeb7a4a70e2a61e28b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffa04b194e33f2685d9064d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-70015619-4f26-4909-8d8f-ab850f25c646": "442c1471934ba5ebe72df9f65cc7f6c01faff53c0405e338acb9c7287e752014",
+        "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa": "6b31a990cf78117c70020c98f3dbc953a134229b2e9b4abce9e7fb251ecacce1",
+        "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb": "fa41fb0bd898f0476e2d2b2a109d8a4796508f0b6af5bd20433c0c6c2c24ea49"
+      },
+      "attestation": {
+        "propositionSha256": "090683db19db0398548d9e7d62fdc62c5ef623bdd86ad589487dbe6c9db7a0ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-66102ec2-5c14-44fd-a603-0e8ba7133d3a",
+      "inputSha256": "3bb300c323255b4623590df43522f76d2b35a1e7770ecd4a9eca3a6fc574ddae",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins the holder's duty to hand over batteries with the rules on treatment, disposal and removal of acid, which bind other parties.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split the holder's hand-over duty from the treatment, disposal and acid-removal rules. Keep the effect of Regulation (EU) 2023/1542 as UNKNOWN until it is archived and read.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08fd3f6067e56df769ad8ca4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aedfed1d7dd2a6349244ca2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3d5502e353c6a8e3f4d0b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d053e19d5764c719369389d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e50e30cbadc796f4e7707316",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2023/1542: not read; its effect stays UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-6eccc926-9bb0-42db-a8bf-11b5ca6fdeb4",
+      "inputSha256": "8f23c50f4e103dcdca2085c4c22f843cc2630f2289159d7243f9f0f4f4ec872a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 1.6 § 1 (document signed by the person who accepts the waste) and § 4 (document of the contractor who is the producer) are different duties of different parties.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split § 1 from § 4.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c52a37bce94901285631853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4aee311ab360c9ed2c1f83c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9855cc938a84708e66073f74",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+      "inputSha256": "442c1471934ba5ebe72df9f65cc7f6c01faff53c0405e338acb9c7287e752014",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ffa04b194e33f2685d9064d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6119eeb7a4a70e2a61e28b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa": "6b31a990cf78117c70020c98f3dbc953a134229b2e9b4abce9e7fb251ecacce1"
+      },
+      "attestation": {
+        "propositionSha256": "442c1471934ba5ebe72df9f65cc7f6c01faff53c0405e338acb9c7287e752014",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-754a0b54-e2a8-4450-bff9-291567095365",
+      "inputSha256": "bcd15ef0bd57a518c5b4e1fe4bb580b2c93cf806dc7fbec28f4b37ac04e267eb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 4.9.5 sets separate rules for soil (§ 1), aggregates (§ 2) and materials not placed under a construction (§ 3), each with its own conditions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into § 1, § 2 and § 3.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63972c5e61480dc55a17f533",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef9d29db7e7167192a2b30fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b1bebdb0842629d66cd451d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8400a532ee589c8ceca2d5a8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8a1e49a3-6c82-440d-b25e-ca329d6056c3",
+      "inputSha256": "b9bd860b71e4b8caadab0ca533fe3fc99c023fca0615ba32825baf098aa3520e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7dd31382994bb1b5a799163f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a1911a582d60d5db9e05b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ba135e98446bd488384955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ba63b6da01b9ecd1bc4f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59896b1a2d4b984ec4b76cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-231e5160194f169022a34734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce88e7f7a492fa2aa7e3b95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a925b773632311443dfadba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b9bd860b71e4b8caadab0ca533fe3fc99c023fca0615ba32825baf098aa3520e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 85f8d88495a317c1e77cb2837ce205e73eaac3e0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 85f8d88495a317c1e77cb2837ce205e73eaac3e0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.0
+    }
+  ]
+}
