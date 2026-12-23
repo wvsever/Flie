@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3955280f19dc52a41ea6d681",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+  "startedAt": "2026-12-23T13:17:57Z",
+  "completedAt": "2026-12-23T13:19:34Z",
+  "assigned": ["lk-00da8b81-5828-41d2-98c8-86870c5d83a1"],
+  "items": [
+    {
+      "propositionId": "lk-00da8b81-5828-41d2-98c8-86870c5d83a1",
+      "inputSha256": "9ba6591a95b3264c28dd3da09ca4d779972e155765e584b6e8b0cb5739697731",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974534895b6a2ab570e698d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fec35aa385277d88b870c83e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b153004d516d1908ddfeaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0eb01d70159bafe32ace7fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45ebfb52dac74f3e4ba5991a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3e3270558aba6e7250f0ec6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c02d3eb6c9a01c89bac8b503",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb6c9cafc75113798a9697da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5873610b28245c0d5d6e16fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e780fc308fad666b0da5cca4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2390aefe683dad093559bc8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88287c8ca7f8844a161b441e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-468516ec0598161f706a8331",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of Energiebesluit art. 1.1.1 before 20 July 2026 are not archived in legal-sources/flemish-energy-decree-2010.json (only Codex versions 1545945 and 1552302); the record limits itself accordingly.",
+        "The Belgian standard / Flemish specifications defining beschermd volume (Energiedecreet art. 1.1.3, 14°) are not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "9ba6591a95b3264c28dd3da09ca4d779972e155765e584b6e8b0cb5739697731",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The definition classifies building works (partial demolition and new construction or heavy renovation) for the Flemish EPB requirements, which a construction company executing such works in Flanders meets directly.",
+        "blind": true
+      },
+      "notes": "Checked against the archived Codex JSON: art. 1.1.1 § 2, 46/2° wording identical in versions 1545945 (2026-07-20 to 2026-12-31) and 1552302 (from 2027-01-01); exclusions in 50° and 112° and the distinct 47/2° herbouw confirmed; § 1 imports Energiedecreet definitions and the Energiedecreet (art. 1.1.3, version 1547365) defines no 'gedeeltelijke herbouw'; 14° and 139° quoted correctly; art. 11.1.9 § 1 actor reference accurate. Only one rule; no ACTIVE duplicate of 46/2° found in propositions/."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.2
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

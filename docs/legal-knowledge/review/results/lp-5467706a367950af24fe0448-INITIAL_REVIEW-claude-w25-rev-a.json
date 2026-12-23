@@ -1,0 +1,765 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5467706a367950af24fe0448",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+  "startedAt": "2026-12-23T13:17:57Z",
+  "completedAt": "2026-12-23T13:24:09Z",
+  "assigned": [
+    "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5",
+    "lk-a5176ac4-fb20-40f9-8fa1-0bc281a6495d",
+    "lk-a540a991-9766-44b2-b878-8815f76c6342",
+    "lk-a8c8df04-c544-4536-b622-fb73530bb751",
+    "lk-ad1da95c-d086-4492-958d-51de25b03c55",
+    "lk-ad3e1b94-394b-447d-a5f3-f3181d59fe07",
+    "lk-ae89e478-1dbf-4499-b4d4-f90ece8e8bc7",
+    "lk-aeb558b1-6d36-415d-b6ad-b5f35307fd64",
+    "lk-aebea175-fa1f-46ee-bc35-5f41808efd92",
+    "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5",
+      "inputSha256": "cad3d0b48ce68e5bb09e85def3bf92f9fb312f785ab028b1cdd42fc8e8da3dba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Art. 4.1.4.2 VLAREM II (version from 23 February 2017, part 4 general conditions that apply to all classified installations under art. 3.1.1 § 1) requires the operator to keep the data of every registration duty imposed by VLAREM II, registers included, available to the supervisor and to retain them for at least 5 years. The art. 5.6.1.1.7 register is such a registration duty. The record states only the one-month on-site period and its limitation questions what that month means, without the linked 5-year retention; a reader could treat the register as disposable after one month.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to timing/limitations (or a DEPENDS_ON link to lk-ad3e1b94) that art. 4.1.4.2 requires the register data to be retained for at least 5 years and kept available to the supervisor; state that the one-month period concerns availability on site and that its relation to the general 5-year retention is not otherwise settled by the text.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Ingedeeld in klasse 1' is ambiguous (class of the rubric 6.4 store alone or of the whole installation); the limitation flags it, but the title and condition read as if settled.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mirror the limitation's open question in the condition text."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-572f98e7f93f53e03073c68a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9f61c82ddf76f187b9da439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2299fb3f49a03d011abafa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0757740560e4a7619726e12c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cb6be9a58efa360ed48daf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fa0e166a226a0e54c523dab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ed2c2c1a5ff86665f3982d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.1.4.2, basis of finding f1"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cad3d0b48ce68e5bb09e85def3bf92f9fb312f785ab028b1cdd42fc8e8da3dba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a class 1 classified installation in Flanders that includes a rubric 6.4 store of flammable liquids is within the article; whether a given depot is class 1 stays a fact for the company.",
+        "blind": false
+      },
+      "notes": "Currency checked against the archived later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents and article text): Text of art. 5.6.1.1.7 §§ 1-2, scope art. 5.6.1.1.1, rubric 6.4 and art. 1.1.2 definition verified; no later version. Retention link to art. 4.1.4.2 missing."
+    },
+    {
+      "propositionId": "lk-a5176ac4-fb20-40f9-8fa1-0bc281a6495d",
+      "inputSha256": "7bc8f22fbe98dacf811ae2385f1d7d32a894a78fa3916f9fbd495ff58aeca940",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The rule on installations not yet subject to the AREI (§ 3) is a condition, not a timing element.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecb222233da7a18ecb015523",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-026d4e7d932bc1a2385e57d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e35bea82ddbb4541ef601d47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cb6be9a58efa360ed48daf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-572f98e7f93f53e03073c68a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c317f45e02e0d6680a9861",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fa0e166a226a0e54c523dab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7bc8f22fbe98dacf811ae2385f1d7d32a894a78fa3916f9fbd495ff58aeca940",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical work and installations at a rubric 6.4 store operated by or for a construction company in Flanders fall under the article; the AREI renvoi itself is federal and its current numbering is left open as the record states.",
+        "blind": false
+      },
+      "notes": "Currency checked against the archived later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents and article text): Art. 5.6.1.1.6 §§ 1-3 quoted correctly; current version from 1 June 2015 with no later version; scope art. 5.6.1.1.1 and rubric 6.4 checked. The three paragraphs form one rule on electrical installations in such stores. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-a540a991-9766-44b2-b878-8815f76c6342",
+      "inputSha256": "d23d0d6c1381cbc5c35f6d61a5fe2a0ca9b41fa66f66b9e9fadd5456a3c865ff",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins two independently amendable obligations of art. 5.55.1.3 with different triggers and consequences: § 1 (on taking a borehole, its installation or a part out of service, always seal the aquifer exposure with impermeable material) and § 2 (fill a decommissioned borehole according to annex 5.53.1 where it is a potential danger to groundwater quality). No reason for the non-split is given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into one record for § 1 and one for § 2, retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "§ 3 (two days' advance notice of constructing or filling a boring subject to permit or notification) has no record of its own; the proposition on art. 5.53.5.2 only mentions it. Art. 5.55.1.2 (version from 6 October 2024) also requires decommissioning of a boring to be done by a VLAREL-recognised drilling company, which is relevant context for the actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Note that § 3 is unproposed and mention the recognised-driller requirement of art. 5.55.1.3's neighbour art. 5.55.1.2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7381abcb682cd388c348ec47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d06dd26fbb65b7964bf56f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-292b8c8bc6effe3f6e6bd3ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c70bc5d0260b18722a80c34",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II annex 5.53.1 (code of good practice) in its version in force: only the 2009 Gazette text is archived and arts. 5.53.5.1 and 5.55.1.2 were rewritten from 6 October 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "d23d0d6c1381cbc5c35f6d61a5fe2a0ca9b41fa66f66b9e9fadd5456a3c865ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies drilling or operating rubric 55 boreholes (for example for geothermal or site investigation) in Flanders are operators or performers within chapter 5.55; annex 5.53.1 content is not verified.",
+        "blind": true
+      },
+      "notes": "Currency checked against the archived later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents and article text): Wording of §§ 1-2 matches the archived text (version from 26 November 2022, no later version)."
+    },
+    {
+      "propositionId": "lk-a8c8df04-c544-4536-b622-fb73530bb751",
+      "inputSha256": "4f89f582e3f9e551fb398790e1a24eb0ffdf2820894f271860f090756638da1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3de926d61478449a41b51358",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f05fd85bb4b4746c75ab22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb8d26f088b3266f9cf00d1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9754b1bf44fd01587c929551",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2acf5a1fd124bf2b1d43b329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27d9c78135abda8c71f50e86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-828b6d89193f148c522bcffa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eedb8a127291e7d94c33c59",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4f89f582e3f9e551fb398790e1a24eb0ffdf2820894f271860f090756638da1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's depot store of dangerous liquids classified in rubric 17 in fixed tanks or portable containers in Flanders must meet these bund capacities.",
+        "blind": false
+      },
+      "notes": "Currency checked against the archived later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents and article text): Every branch of art. 5.17.4.3.7 §§ 1-4 checked against the text, including the strictest-rule sentence, the double-walled-tank exclusion and the largest-container floor; group definitions in art. 1.1.2 (version from 12 December 2026) checked; scope arts. 5.17.4.1.1-5.17.4.1.2; no later version. The parallel rubric 6.4 rule (art. 5.6.1.3.7) is a different article, not a duplicate."
+    },
+    {
+      "propositionId": "lk-ad1da95c-d086-4492-958d-51de25b03c55",
+      "inputSha256": "3598b5b6a258827766b0a13efa5ad37d3180dde147a6a42bfb7b6c2c5e56ec51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Chapter 5bis.19.8 (integral conditions for standard woodworking companies, articles from 1 October 2019) is not archived with text ('...'); the record says the copy holds no replacing conditions, which only shows that the text was not available, not that no replacing conditions exist.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that chapter 5bis.19.8 was not readable and that its effect on chapter 5.19 for standard woodworking companies is unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a164c902688faf863460fbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e59bad1c306804b54e0ec6f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fc81f566b924ab45420b66d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b46d5a85ac988b6f72dd25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c3d182c7d48797db010244a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6e75c48388c77d26a7cede4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4dbfe22fa7a2198b2b48bf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37bd316972335af936c808b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab56b748e24d114362314115",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["VLAREM II chapter 5bis.19.8 article texts (archived only as '...')"],
+      "attestation": {
+        "propositionSha256": "3598b5b6a258827766b0a13efa5ad37d3180dde147a6a42bfb7b6c2c5e56ec51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's own joinery or carpentry workshop classified in rubric 19 is covered; woodworking tied to the construction or demolition works themselves is excluded from rubric 19 by the rubric's exception.",
+        "blind": true
+      },
+      "notes": "Currency checked against the archived later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents and article text): Art. 5.19.1.3 (from 23 February 2017), scope art. 5.19.1.1 § 1, rubric 19 exception and rubric 19.3 bands (annex version from 3 November 2026) verified; no later version."
+    },
+    {
+      "propositionId": "lk-ad3e1b94-394b-447d-a5f3-f3181d59fe07",
+      "inputSha256": "d725c01ca42de0a8458dfa4875d320db991b330c954a29aa4c6c9ba939b190a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-74a5f7c63978ac49c1dd2210",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ed2c2c1a5ff86665f3982d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f725a91dfe35a4f57c26d2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d820cbdf247c4823fea65f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d725c01ca42de0a8458dfa4875d320db991b330c954a29aa4c6c9ba939b190a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every classified installation of a construction company in Flanders (art. 3.1.1 § 1) is subject to the 5-year retention of imposed measuring and registration data.",
+        "blind": false
+      },
+      "notes": "Currency checked against the archived later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents and article text): Art. 4.1.4.2 and art. 3.1.1 § 1 verified; no later version. The Omgevingshandhavingsbesluit infringement records restate the duty as an enforcement rule and are not duplicates."
+    },
+    {
+      "propositionId": "lk-ae89e478-1dbf-4499-b4d4-f90ece8e8bc7",
+      "inputSha256": "8ede022937546ef7e8416d2ee465028805ad1c2efa5d59a5c3870d2b07815643",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins two separate articles, 4.1.12.4 (clean-up and environmental restoration after an incident, with its own information duty) and 4.1.12.5 (measures to prevent recurrence, with its own information duty). Each article is independently amendable and has its own consequence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into one record per article, retain this one as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de097f91043df45d9feee1bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6937b77f7161c1fc4e674c44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdabaaee85bfd7b510c24669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b1a3007808b00a8ed942f4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8ede022937546ef7e8416d2ee465028805ad1c2efa5d59a5c3870d2b07815643",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator of a classified installation of a construction company in Flanders (for example a yard fuel store) is bound after an incident ('voorval' as defined in art. 1.1.2).",
+        "blind": false
+      },
+      "notes": "Currency checked against the archived later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents and article text): Quotes match the articles (both from 20 September 2013, no later version); 'voorval' definition and neighbouring arts. 4.1.12.2-4.1.12.3 read."
+    },
+    {
+      "propositionId": "lk-aeb558b1-6d36-415d-b6ad-b5f35307fd64",
+      "inputSha256": "3e5c0e84a6162519899ea1cc74394df1c0377e2540266448c39c480ecb92a715",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9e8daba4a704169deaeb5b19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-103af03dc7b4ab3c5f8b12b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e18bb2072c720a89cd0738",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the 2021 amending decree that produced the 'bevoegd voor lucht' wording of art. 4.1.5.4"
+      ],
+      "attestation": {
+        "propositionSha256": "3e5c0e84a6162519899ea1cc74394df1c0377e2540266448c39c480ecb92a715",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a groundwater extraction (for example a classified dewatering installation) in Flanders must report its definitive decommissioning within three months.",
+        "blind": true
+      },
+      "notes": "Currency checked against the archived later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents and article text): Text verified (version from 24 June 2021, no later version). The original 2017 insertion in the permit government decree (art. 197 of the decree of 27 November 2015) was seen; the recipient wording remains open as the record states."
+    },
+    {
+      "propositionId": "lk-aebea175-fa1f-46ee-bc35-5f41808efd92",
+      "inputSha256": "4b0bb68fe75f911499567283a10cdd09cfb77cdef209889ceadb4e0559c38944",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Annex 5.28, chapter II, § 8 (Veiligheid) contains three requirements; the record states the first (risks to operators and third parties, railing where needed) and the third (protection against vehicle impact) but omits the second: the silo must be built so that, allowing for the changing fill level, no spaces above the manure can arise that are completely closed off from the outside air. That safety requirement is in the cited passage and in no other active record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the no-closed-headspace requirement to action and evidence.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5.28.4.3 § 2, 1° applies annex 5.28 chapters 1-3 to 'de bodem, de wanden en de kanaalverbindingen' of stores of other liquid fertilisers; whether it carries the chapter II § 8 safety measures (railing, impact protection) is not evident from that wording.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the 28.4 route to what § 2, 1° covers or flag it as an interpretation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1cbfa6394d242593c42f759",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-166c9b961ba257811e573b14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f06e35b4504e7e1307015f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cfc8b8dba7fcb98c24337a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4ee10c1565793dd75f466db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-120de6f30151304b06751eb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcc5abfed1870279cd6c866b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c073a1522e039932ae74d02a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-807547792634a26c2587b41d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76736d960b205d6fccc71ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1a32f77de84946d0b901a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0edc39d8a4e5a0572b2626ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4b0bb68fe75f911499567283a10cdd09cfb77cdef209889ceadb4e0559c38944",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company building a manure silo for a classified slurry store (subrubric 28.2) in Flanders executes these rules through the operator's order.",
+        "blind": false
+      },
+      "notes": "Currency checked against the archived later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents and article text): Art. 5.28.2.1 § 1, art. 5.28.2.3 §§ 2 and 9, art. 5.28.4.1 and 5.28.4.3 § 2 and annex 5.28 chapter II read (versions from 2014/2019/2022, no later version)."
+    },
+    {
+      "propositionId": "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23",
+      "inputSha256": "a93c924caae30f35a96eb205822a808890001c943e08be2f6e7bd576d55cc490",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Annex 5.28, chapter I, § 4 requires pipe penetrations to be leak-free and also that penetrating parts can always be fitted and removed unless their expected service life is at least that of the store. The record states only leak-freedom, although the title claims to cover pipe penetrations and the omitted requirement is in the cited passage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add the demountability requirement and its service-life exception.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins three independently amendable paragraphs of chapter I (§ 2 walls and slab-wall joint, § 3 finishing, § 4 pipe penetrations), while sibling records split the chapter by paragraph (base slab, protection-zone rule).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into one record per paragraph (walls with joint, finishing, pipe penetrations), retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b67e08f980da06907f2109f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9cffd465bfceeb4e3e3db94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2503894e3898e48b4f663c7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c3e08af0a2cc7b4008aedf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2886907eabd4cafa052d4e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ab73393f9f0c9301736f07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cfc8b8dba7fcb98c24337a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4ee10c1565793dd75f466db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-120de6f30151304b06751eb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcc5abfed1870279cd6c866b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c073a1522e039932ae74d02a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-807547792634a26c2587b41d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76736d960b205d6fccc71ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1a32f77de84946d0b901a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0edc39d8a4e5a0572b2626ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a93c924caae30f35a96eb205822a808890001c943e08be2f6e7bd576d55cc490",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company building a manure cellar for a classified slurry store (subrubric 28.2) or a rubric 28.4 store in Flanders executes these rules through the operator's order.",
+        "blind": false
+      },
+      "notes": "Currency checked against the archived later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents and article text): Wall thicknesses, reinforced-concrete minimum and finishing rules verified against annex 5.28 chapter I (version from 1 October 2019, no later version)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.2
+    }
+  ]
+}
