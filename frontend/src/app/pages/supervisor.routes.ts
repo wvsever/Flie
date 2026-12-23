@@ -19,6 +19,8 @@ export const SUPERVISOR_ROUTES: Routes = [
     path: 'sites/:id/weather-stop',
     loadComponent: () => import('./site-weather-stop').then((m) => m.SiteWeatherStop),
   },
+  // Purchase requests, orders and deliveries (BC13, ADR 0086), linked from the overview.
+  { path: 'purchases', loadComponent: () => import('./purchases') },
   // Economic unemployment per worker (BC42 Part B, ADR 0064), linked from Hours and the Plan page.
   {
     path: 'economic-unemployment',

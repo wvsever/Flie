@@ -42,7 +42,7 @@ export type EconomicNoticeCount = 'rva-e21' | 'weekdays';
 export type ChoiceAdvice = 'social-secretariat' | 'accountant' | 'lawyer' | 'other';
 const ADVICES: readonly ChoiceAdvice[] = ['social-secretariat', 'accountant', 'lawyer', 'other'];
 
-/** The six choices of what a worker's phone shows, in page order; each off by default. */
+/** The choices of what a worker's phone shows, in page order; each off by default. */
 export const WORKER_SCREEN_FIELDS = [
   'workerExpenseReceipts',
   'workerTimeOff',
@@ -50,6 +50,7 @@ export const WORKER_SCREEN_FIELDS = [
   'workerTrips',
   'workerMaterials',
   'workerSignature',
+  'workerDeliveries',
 ] as const;
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 type WorkerScreenValues = Readonly<Record<WorkerScreenField, boolean>>;
@@ -60,6 +61,7 @@ const SCREEN_LABELS: Readonly<Record<WorkerScreenField, MessageKey>> = {
   workerTrips: 'choices.workerScreens.trips',
   workerMaterials: 'choices.workerScreens.materials',
   workerSignature: 'choices.workerScreens.signature',
+  workerDeliveries: 'choices.workerScreens.deliveries',
 };
 const NO_SCREENS: WorkerScreenValues = {
   workerExpenseReceipts: false,
@@ -68,6 +70,7 @@ const NO_SCREENS: WorkerScreenValues = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  workerDeliveries: false,
 };
 
 export interface ChoiceChange {
@@ -93,6 +96,7 @@ export interface CompanyChoices {
   readonly workerTrips?: boolean;
   readonly workerMaterials?: boolean;
   readonly workerSignature?: boolean;
+  readonly workerDeliveries?: boolean;
   /** The company's own notice count, or null (unknown); absent from an older server. */
   readonly economicNoticeCount?: EconomicNoticeCount | null;
   readonly economicNoticeAdvice?: ChoiceAdvice | null;

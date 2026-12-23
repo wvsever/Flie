@@ -79,6 +79,9 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
   'site-safety-record': 'SELECT 1 FROM site_safety_records r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
+  'purchase-request': 'SELECT 1 FROM purchase_requests r WHERE r.id = a.resource_id',
+  'purchase-order': 'SELECT 1 FROM purchase_orders r WHERE r.id = a.resource_id',
+  'purchase-delivery': 'SELECT 1 FROM purchase_deliveries r WHERE r.id = a.resource_id',
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
   'counterparty-payment': 'SELECT 1 FROM counterparty_payments r WHERE r.id = a.resource_id',
   'vehicle-paper': 'SELECT 1 FROM vehicle_papers r WHERE r.id = a.resource_id',
@@ -187,6 +190,9 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM expense_receipts t WHERE t.worksite_id = s.id)
   -- An earlier rejection may name another site than its receipt does now (ADR 0037 amendment).
   OR EXISTS (SELECT 1 FROM expense_receipt_rejections t WHERE t.worksite_id = s.id)
+  -- Purchase requests and orders (BC13) keep their site until their own period removes them.
+  OR EXISTS (SELECT 1 FROM purchase_requests t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM purchase_orders t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -1177,9 +1183,12 @@ export class D1RetentionStore implements RetentionStore {
       bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
       // An expense receipt (BC14, ADR 0037) keeps its site and amount; only the order goes.
       bind(`UPDATE expense_receipts SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
+      // Purchases (BC13, ADR 0086) likewise keep their site.
+      bind(`UPDATE purchase_requests SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
+      bind(`UPDATE purchase_orders SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, , photos, materials, , signatures, , , , , history, , workOrders] =
+    const [auditEvents, , photos, materials, , signatures, , , , , history, , , , workOrders] =
       results.map(changes);
     return {
       workOrders: workOrders ?? 0,

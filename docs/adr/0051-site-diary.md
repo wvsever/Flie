@@ -38,3 +38,5 @@ The diary stores no new kind of personal data, and the existing rules apply unch
 One table (migration 0084), one route with GET and PUT, the **Site diary** page in English, Dutch and French, a button on the site page, demo data with notes on the two last working days at the Mechelen flats, unit tests for the rules and the browser's summary, API tests for another site, an unknown and a malformed id, a day before the supervisor's assignment, a worker, a future and an out-of-window day, a replay and a stale version, the audit event, retention and the export, and browser tests on a phone and a laptop with Axe.
 
 Not in this slice: the inspection dossier and its export, the cold and heat tick list (BC47 in BC37), quantities and deliveries (BC13), offline writing, printing, the planned crew from published shifts, crew messages of the day, and showing the diary to workers.
+
+*23 December 2026:* the diary lists the day's deliveries, read from purchases ([ADR 0086](0086-purchases-and-deliveries.md)), instead of the fixed line that they are not recorded. A list the caller cannot read is still shown as could not be read.

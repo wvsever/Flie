@@ -29,6 +29,7 @@ import { TimeCard } from './time-card';
 import { TodaySites } from './today-sites';
 import { TripCard } from './trip-card';
 import { ReceiptCard } from './receipt-card';
+import { DeliveryCard } from './delivery-card';
 import { MyWorkOrders } from './work-orders';
 
 /**
@@ -57,6 +58,7 @@ import { MyWorkOrders } from './work-orders';
     TodaySites,
     TripCard,
     ReceiptCard,
+    DeliveryCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
@@ -263,6 +265,8 @@ import { MyWorkOrders } from './work-orders';
                 <flie-receipt-card
                   [shown]="reviewer() || screens().expenseReceipts || receiptsToFollow() > 0"
                 />
+                <!-- Recording what arrived for the site (BC13); the page loads when opened. -->
+                <flie-delivery-card [shown]="reviewer() || screens().deliveries === true" />
               } @else {
                 <!-- An administrator without a worker record has no day of their own here. -->
                 <flie-admin-card [noWorker]="true" />

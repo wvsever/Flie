@@ -47,6 +47,7 @@ interface Row {
   worker_trips: number;
   worker_materials: number;
   worker_signature: number;
+  worker_deliveries: number;
   worker_screens_changed_at: string | null;
   worker_screens_by: string | null;
   economic_notice_count: string | null;
@@ -101,7 +102,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.worker_invoice_fields, c.worker_invoice_fields_changed_at,
            u5.display_name AS worker_invoice_fields_by,
            c.worker_expense_receipts, c.worker_time_off, c.worker_snags, c.worker_trips,
-           c.worker_materials, c.worker_signature, c.worker_screens_changed_at,
+           c.worker_materials, c.worker_signature, c.worker_deliveries, c.worker_screens_changed_at,
            u6.display_name AS worker_screens_by,
            c.economic_notice_count, c.economic_notice_advice, c.economic_notice_changed_at,
            u7.display_name AS economic_notice_by,
@@ -147,6 +148,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       workerTrips: row.worker_trips === 1,
       workerMaterials: row.worker_materials === 1,
       workerSignature: row.worker_signature === 1,
+      workerDeliveries: row.worker_deliveries === 1,
       economicNoticeCount: known<EconomicNoticeCount>(
         ECONOMIC_NOTICE_COUNTS,
         row.economic_notice_count,
@@ -204,6 +206,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.paymentYears,
       values.groundPlansNote ? 1 : 0,
       values.weatherListActivity,
+      values.workerDeliveries ? 1 : 0,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -219,8 +222,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  worker_expense_receipts, worker_time_off, worker_snags, worker_trips,
                  worker_materials, worker_signature, economic_notice_count,
                  economic_notice_advice, payment_years, ground_plans_note,
-                 weather_list_activity, version, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+                 weather_list_activity, worker_deliveries, version, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
                ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
@@ -233,6 +236,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  economic_notice_count = ?, economic_notice_advice = ?, payment_years = ?,
                  ground_plans_note = ?,
                  weather_list_activity = ?,
+                 worker_deliveries = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -249,7 +253,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'workerInvoiceFields', ?, 'workerExpenseReceipts', ?, 'workerTimeOff', ?,
                'workerSnags', ?, 'workerTrips', ?, 'workerMaterials', ?, 'workerSignature', ?,
                'economicNoticeCount', ?, 'economicNoticeAdvice', ?,
-               'paymentYears', ?, 'groundPlansNote', ?, 'weatherListActivity', ?)
+               'paymentYears', ?, 'groundPlansNote', ?, 'weatherListActivity', ?,
+               'workerDeliveries', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

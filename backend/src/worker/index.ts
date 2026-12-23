@@ -126,6 +126,8 @@ import type { PhotoDeps } from '../application/photos';
 import { bookMaterial, listMaterials, type MaterialDeps } from '../application/materials';
 import { D1MaterialStore } from './adapters/d1-material-store';
 import * as expenseReceipts from '../application/expense-receipts';
+import * as purchases from '../application/purchases';
+import { D1PurchaseStore } from './adapters/d1-purchase-store';
 import { D1ExpenseReceiptStore } from './adapters/d1-expense-receipt-store';
 import { addChainParty, listChain, updateChainParty, type ChainDeps } from '../application/chain';
 import { readCatena } from '../application/catena';
@@ -321,7 +323,8 @@ interface Context {
     RetentionDeps &
     AbsenceRequestDeps &
     PayrollDeps &
-    expenseReceipts.ExpenseReceiptDeps;
+    expenseReceipts.ExpenseReceiptDeps &
+    purchases.PurchaseDeps;
   readonly actor: Actor | null;
   readonly signIn: SignInProviders;
   readonly demo: DemoMode;
@@ -2360,6 +2363,69 @@ const EXPENSE_RECEIPT_HANDLERS = {
   ),
 };
 
+/** Purchase requests, orders and deliveries (BC13, ADR 0086). */
+const PURCHASE_HANDLERS = {
+  'purchases.list': siteRead(
+    (c) =>
+      purchases.listPurchases(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+        c.url.searchParams.get('worksiteId'),
+      ),
+    (list) => list,
+  ),
+  'purchaseRequests.create': async (c: Context): Promise<Response> =>
+    withJson(c, async (body) => {
+      const result = await purchases.createPurchaseRequest(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    }),
+  'purchaseRequest.decide': siteMutation((c, b) =>
+    purchases.decidePurchaseRequest(c.sites, c.actor, id(c), b),
+  ),
+  'purchaseOrders.create': async (c: Context): Promise<Response> =>
+    withJson(c, async (body) => {
+      const result = await purchases.createPurchaseOrder(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    }),
+  'purchaseOrders.expected': siteRead(
+    (c) => purchases.expectedOrders(c.sites, c.actor),
+    (orders) => ({ orders }),
+  ),
+  'purchaseOrder.change': siteMutation((c, b) =>
+    purchases.changePurchaseOrder(c.sites, c.actor, id(c), b),
+  ),
+  /**
+   * With the photo of the delivery note it is a multipart form like an expense receipt, refused on
+   * a demo and without photo storage; without one it is JSON and allowed there too.
+   */
+  'purchaseOrder.deliver': async (c: Context): Promise<Response> => {
+    if (c.actor === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const read = await readReceiptForm(c, true);
+    if (read instanceof Response) return read;
+    if (read.image !== null) {
+      if (demoRestricted(c.demo)) return demoDisabled(c);
+      if (c.env.FILES === undefined) return noPhotoStorage(c);
+    }
+    const result = await purchases.recordDelivery(c.sites, c.actor, id(c), read.fields, read.image);
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'purchaseDelivery.withdraw': siteMutation((c, b) =>
+    purchases.withdrawDelivery(c.sites, c.actor, id(c), b),
+  ),
+  'purchaseDelivery.image': async (c: Context): Promise<Response> => {
+    const result = await purchases.readDeliveryImage(c.sites, c.actor, id(c));
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.contentType,
+      result.value.sizeBytes,
+      result.value.object.body,
+    );
+  },
+};
+
 const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   health: async (context) => {
     const report = await checkHealth({
@@ -3237,6 +3303,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,
+  ...PURCHASE_HANDLERS,
 };
 
 function logError(requestId: string, message: string, error: unknown): void {
@@ -3338,6 +3405,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     expenseReceipts: new D1ExpenseReceiptStore(env.DB),
+    purchases: new D1PurchaseStore(env.DB),
     chain: new D1ChainStore(env.DB),
     dossier: new D1DossierStore(env.DB),
     agencyInvoices: new D1AgencyInvoiceStore(env.DB),
@@ -3548,11 +3616,15 @@ export default {
       hash: sha256Hex,
     };
     const now = deps.clock.now();
-    const result = await photos.photoMaintenance(siteDeps(env, deps), now);
+    // The run makes a limited number of database calls, so the time zone is read once for all steps.
+    const sites = siteDeps(env, deps);
+    const timeZone = await sites.companyTimeZone();
+    const nightlySites = { ...sites, companyTimeZone: () => Promise.resolve(timeZone) };
+    const result = await photos.photoMaintenance(nightlySites, now);
     // Snag photos (BC19) follow the same retention, on accepted snags.
-    const snagPhotos = await snags.snagPhotoMaintenance(siteDeps(env, deps), now);
+    const snagPhotos = await snags.snagPhotoMaintenance(nightlySites, now);
     // Photos of ground findings (BC27) follow the photo retention of their accepted work order.
-    const findingPhotos = await groundWorks.findingPhotoMaintenance(siteDeps(env, deps), now);
+    const findingPhotos = await groundWorks.findingPhotoMaintenance(nightlySites, now);
     // Counts only: never photo ids, keys or personal data.
     console.log(
       JSON.stringify({
@@ -3564,13 +3636,17 @@ export default {
       }),
     );
     // Expense receipts (BC14, ADR 0037): their own period in whole years under Record retention.
-    const receipts = await expenseReceipts.receiptMaintenance(siteDeps(env, deps), now);
+    const period = await expenseReceipts.receiptPeriod(nightlySites, now);
+    const receipts = await expenseReceipts.receiptMaintenance(nightlySites, now, period);
     console.log(JSON.stringify({ level: 'info', message: 'receipt maintenance', ...receipts }));
     const oauthRecords = await deleteExpiredOAuthRecords(
       env.DB,
       Math.floor(Date.parse(now) / 1000),
     );
     console.log(JSON.stringify({ level: 'info', message: 'oauth maintenance', oauthRecords }));
+    // Purchases (BC13, ADR 0086): the same period, from the year they were closed. Counts only.
+    const purchased = await purchases.purchaseMaintenance(nightlySites, now, period.before);
+    console.log(JSON.stringify({ level: 'info', message: 'purchase maintenance', ...purchased }));
     const refusals = await deleteOldRefusals({
       refusals: new D1RefusalStore(env.DB),
       clock: deps.clock,
@@ -3581,7 +3657,6 @@ export default {
     );
     // Permit expiry reminders by e-mail (BC16, ADR 0052), before retention, so a permit about to
     // end is reminded of first. Counts only in the log.
-    const nightlySites = siteDeps(env, deps);
     // Read once for both kinds of reminder: a run may make fewer than 50 calls to D1.
     const permitStore = new D1SitePermitStore(env.DB);
     const reminderSettings = await permitStore.settings();
@@ -3613,7 +3688,7 @@ export default {
     console.log(
       JSON.stringify({ level: 'info', message: 'vehicle paper reminders', ...paperReminders }),
     );
-    const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
+    const kept = await retention.retentionMaintenance(nightlySites, now);
     console.log(
       JSON.stringify({
         level: 'info',

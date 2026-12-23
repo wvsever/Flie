@@ -195,7 +195,7 @@ export async function openSettled(page: Page, path: string, quietMs = 150): Prom
   }
 }
 
-/** The six company choices of what a worker's phone shows (ADR 0045 amendment, 6 December 2026). */
+/** The company choices of what a worker's phone shows (ADR 0045 amendment, 6 December 2026). */
 export const WORKER_SCREENS = [
   'workerExpenseReceipts',
   'workerTimeOff',
@@ -203,6 +203,7 @@ export const WORKER_SCREENS = [
   'workerTrips',
   'workerMaterials',
   'workerSignature',
+  'workerDeliveries',
 ] as const;
 
 /**

@@ -1,0 +1,173 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import type { PurchaseList } from '../api/models';
+import { I18n } from '../i18n/i18n.service';
+import { MemoryDeviceStore } from '../offline/device-store';
+import { DEVICE_STORE } from '../offline/device-store.token';
+import { Session } from '../session/session.service';
+import { must } from '../testing/must';
+import { purchaseDelivery, purchaseOrder, purchaseRequest } from '../testing/purchases';
+import { settle } from '../testing/settle';
+import Purchases from './purchases';
+
+const SITE = { id: 's1', label: 'Harbour Lane 12 (demo)', state: 'active' };
+
+describe('Purchases (BC13)', () => {
+  let http: HttpTestingController;
+  let fixture: ComponentFixture<Purchases>;
+  let root: HTMLElement;
+
+  const isList = (url: string) => url.startsWith('/api/v1/purchases?');
+
+  async function answerList(list: Partial<PurchaseList>) {
+    http
+      .expectOne((request) => isList(request.urlWithParams))
+      .flush({ from: '', to: '', complete: true, requests: [], orders: [], ...list });
+    await settle(fixture);
+  }
+
+  async function render(role: 'admin' | 'supervisor', list: Partial<PurchaseList>) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        { provide: DEVICE_STORE, useValue: Promise.resolve(new MemoryDeviceStore(true)) },
+      ],
+    });
+    TestBed.inject(Session).user.set({ id: 'u1', displayName: 'Alex', role });
+    http = TestBed.inject(HttpTestingController);
+    await TestBed.inject(I18n).loadPages();
+    fixture = TestBed.createComponent(Purchases);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/worksites').flush({ worksites: [SITE] });
+    await answerList(list);
+    http.match('/api/v1/worksites/s1/work-orders').forEach((request) => {
+      request.flush({ workOrders: [] });
+    });
+    await settle(fixture);
+    root = fixture.nativeElement as HTMLElement;
+  }
+
+  const labels = (): string[] =>
+    [...root.querySelectorAll('button')].map((each) => each.textContent.trim());
+
+  function press(text: string) {
+    must(
+      [...root.querySelectorAll('button')].find((each) => each.textContent.trim() === text),
+    ).click();
+    fixture.detectChanges();
+  }
+
+  function type(selector: string, value: string) {
+    const field = must(root.querySelector<HTMLInputElement>(selector));
+    field.value = value;
+    field.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+  }
+
+  async function submit(form: Element | null | undefined) {
+    must(form).dispatchEvent(new Event('submit'));
+    await settle(fixture);
+  }
+
+  afterEach(() => {
+    http.verify();
+  });
+
+  it('shows the shortfall per project, and the price only when the server sent one', async () => {
+    const order = purchaseOrder({ deliveries: [purchaseDelivery()] });
+    const line = must(order.lines[0]);
+    await render('admin', {
+      orders: [{ ...order, lines: [{ ...line, unitPriceCents: 1_250 }] }],
+    });
+    const card = must(root.querySelector('[aria-labelledby="purchase-differences-heading"]'));
+    expect(card.textContent).toContain('Harbour Lane renovation (demo)');
+    expect(card.textContent).toContain('2 pieces');
+    expect(root.textContent).toContain('12.50');
+    expect(root.textContent).toContain('125.00');
+  });
+
+  it('lets a supervisor ask, but not order, decline or close', async () => {
+    await render('supervisor', {
+      requests: [purchaseRequest({ mine: true })],
+      orders: [purchaseOrder()],
+    });
+    expect(labels()).toContain('Withdraw');
+    for (const label of ['Order', 'Decline', 'New order', 'Close order', 'Cancel order'])
+      expect(labels()).not.toContain(label);
+    expect(root.textContent).not.toContain('€');
+    type('#request-item-1', 'Plasterboard');
+    type('#request-quantity-1', '10');
+    await submit(root.querySelector('[aria-labelledby="purchase-ask-heading"] form'));
+    const sent = http.expectOne('/api/v1/purchase-requests');
+    expect(sent.request.body).toMatchObject({
+      worksiteId: 's1',
+      lines: [{ item: 'Plasterboard', quantityThousandths: 10_000, unit: 'piece' }],
+    });
+    sent.flush({}, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    await answerList({});
+  });
+
+  it('orders what a request still needs, against the version it showed', async () => {
+    const part = purchaseOrder();
+    await render('admin', {
+      requests: [purchaseRequest({ version: 3 })],
+      orders: [{ ...part, lines: [{ ...must(part.lines[0]), quantityThousandths: 4_000 }] }],
+    });
+    press('Order');
+    await settle(fixture);
+    const quantity = must(root.querySelector<HTMLInputElement>('[id^="order-quantity-"]'));
+    expect(quantity.value).toBe('6');
+    type('#order-supplier', 'Building Supplies (demo)');
+    type('[id^="order-price-"]', '12,50');
+    await submit(quantity.closest('form'));
+    const sent = http.expectOne('/api/v1/purchase-orders');
+    expect(sent.request.body).toMatchObject({
+      requestId: 'q1',
+      requestVersion: 3,
+      completesRequest: true,
+      supplierName: 'Building Supplies (demo)',
+      lines: [{ requestLine: 1, quantityThousandths: 6_000, unitPriceCents: 1_250 }],
+    });
+    sent.flush({}, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    await answerList({});
+    expect(root.textContent).toContain('Place it with the supplier yourself.');
+  });
+
+  it('declines with a reason, and says when it changed in the meantime', async () => {
+    await render('admin', { requests: [purchaseRequest()] });
+    press('Decline');
+    type('#purchase-reason', 'Still in the depot');
+    await submit(root.querySelector('#purchase-reason')?.closest('form'));
+    const sent = http.expectOne('/api/v1/purchase-requests/q1/decision');
+    expect(sent.request.body).toEqual({
+      action: 'decline',
+      version: 1,
+      reason: 'Still in the depot',
+    });
+    sent.flush(
+      { status: 409, reason: 'version-mismatch' },
+      { status: 409, statusText: 'Conflict' },
+    );
+    await settle(fixture);
+    expect(root.textContent).toContain('This changed in the meantime.');
+  });
+
+  it('closes an order with something delivered, and offers to cancel only one without', async () => {
+    await render('admin', { orders: [purchaseOrder({ deliveries: [purchaseDelivery()] })] });
+    expect(labels()).not.toContain('Cancel order');
+    press('Close order');
+    await submit(root.querySelector('#purchase-reason')?.closest('form'));
+    const sent = http.expectOne('/api/v1/purchase-orders/o1/state');
+    expect(sent.request.body).toEqual({ action: 'close', version: 1, reason: null });
+    sent.flush({});
+    await settle(fixture);
+    await answerList({ orders: [purchaseOrder({ state: 'closed' })] });
+    expect(labels()).toContain('Open again');
+  });
+});

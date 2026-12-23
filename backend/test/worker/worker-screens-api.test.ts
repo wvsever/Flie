@@ -27,6 +27,7 @@ const ALL_OFF = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  workerDeliveries: false,
 };
 const ALL_ON = Object.fromEntries(Object.keys(ALL_OFF).map((key) => [key, true]));
 
@@ -70,6 +71,7 @@ describe('the worker-screen choices', () => {
       trips: false,
       materials: false,
       signature: false,
+      deliveries: false,
     });
     const choices = await json(await call('/api/v1/company-choices', { cookie: admin }));
     expect(choices).toMatchObject({ ...ALL_OFF, version: 0, changes: { workerScreens: null } });
