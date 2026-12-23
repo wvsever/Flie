@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-97bc7dee-4d50-4bd9-81f8-39f27c349c21",
   "kind": "exception",
   "title": "VLAREM II arts. 5.6.1.2.12 §§ 1-2 and 6 and 5.17.4.2.12 §§ 1-2 and 6 (underground tanks that became classified on 1 June 2015, versions from 1 January 2025): for tanks not classified before 1 June 2015 and classified from that date in rubric 6.4 (flammable liquids) or rubric 17.2 or 17.3 (dangerous substances), the distance, prohibition and separation-distance rules and the construction and installation rules for tanks, pipes, filling point and filling place do not apply; the first general inspection and, for certain buried metal tanks, a corrosivity study were due by 1 June 2016 in water-catchment areas and protection zones and 1 June 2018 elsewhere, and the tanks had to be equipped with overfill protection, leak detection (small tanks exempt under § 3) and cathodic protection by the same dates; the same transition applies to stricter conditions for tanks permitted before 1 June 2015",
@@ -166,6 +166,7 @@
     "Chapter 5.6 covers classified storage of flammable liquids (rubric 6.4) and section 5.17.4 classified stores of dangerous liquids (rubric 17, groups 1-3 defined in art. 1.1.2); which regime applies to a given depot tank depends on its classification and CLP labelling (see lk-0790c314-d81f-4c19-b221-5fb807f4d6c4) and was not verified; the environmental permit may set other or additional conditions.",
     "Context read but not quoted: § 3 of both articles (no leak-detection system required for small tanks, covered by lk-da869569-47a9-4349-a4ba-d0e85838fd20) and §§ 4-5 of both articles (replacement tanks meet all rules except distance, prohibition and separation-distance rules; these tanks count as existing tanks at permit renewal). All transition dates are in the past.",
     "1 June 2015 is the date of a reform of the VLAREM classification of fuel and dangerous-substance storage; the old and new rubric texts were not read here.",
+    "LR5 improvement 2026-12-23: split into lk-d30cad33-827b-482b-991a-becb0cee16f4 (art. 5.6.1.2.12, exemption with §§ 4-6), lk-8486ce4e-5c0f-4d48-8a47-2ac228133220 (§ 1, first inspection and corrosivity study), lk-a1bd828c-bbe9-43f8-b51d-57a1ef99b3ca (§§ 2-3, equipment), lk-b80e5c81-265c-4794-be5f-a0a375da8ab1 (art. 5.17.4.2.12, exemption with §§ 4-6), lk-6513bb3a-54d9-45ee-b780-aaef40efd8cd (§ 1, first inspection and corrosivity study) and lk-d940895f-b24d-49ae-ba12-21b6525e7737 (§§ 2-3, equipment); this record is kept unchanged as history.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -176,14 +177,17 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "4ec4397eeb0627af0a69451f6ee1027944c1fd7a813d98443a7edb47cc65c003",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): arts. 5.6.1.2.12 and 5.17.4.2.12 (from 1 January 2025) support the exemptions and past transition dates; the corrected claim that flammable-liquid tanks too had to be equipped under § 2, and the corrosivity scope, are quoted exactly. It concerns an older underground fuel or dangerous-liquid tank at a company depot."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two parallel transitional articles (arts. 5.6.1.2.12, rubric 6.4, and 5.17.4.2.12, rubrics 17.2-17.3) and, within each, an ongoing exemption and dated inspection, corrosivity-study and equipment obligations; two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-d30cad33-827b-482b-991a-becb0cee16f4",
+      "lk-8486ce4e-5c0f-4d48-8a47-2ac228133220",
+      "lk-a1bd828c-bbe9-43f8-b51d-57a1ef99b3ca",
+      "lk-b80e5c81-265c-4794-be5f-a0a375da8ab1",
+      "lk-6513bb3a-54d9-45ee-b780-aaef40efd8cd",
+      "lk-d940895f-b24d-49ae-ba12-21b6525e7737"
+    ]
   }
 }
