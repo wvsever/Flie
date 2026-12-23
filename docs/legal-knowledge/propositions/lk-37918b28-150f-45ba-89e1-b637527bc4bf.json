@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-37918b28-150f-45ba-89e1-b637527bc4bf",
   "kind": "exception",
   "title": "Permit-free acts decree arts. 11.1 and 11.9 (Justel text updated to 26 November 2026): no urban-development permit is needed for small-scale technical infrastructure placed by or for the government to collect or publish data on health, environment or safety, nor for technical constructions of general interest at most five metres above ground and at most 30 m³ above ground on private domain (not in World Heritage areas or buffer zones, nor within 30 m of inventoried unprotected buildings) or 60 m³ on public domain; the exemptions of arts. 11.1 to 11.8 apply only insofar as the acts are not listed in annex 1 of the Flemish Government decree of 24 October 2025 on environmental impact assessment",
@@ -111,6 +111,7 @@
     "'Technical constructions of general interest' is not defined in the passages read; the Council of State advice of 2010 (same source, non-normative) called the term 'small-scale technical infrastructure' vague. Annex 1 of the EIA decree of 24 October 2025 was not read.",
     "The general limits of arts. 1.2 to 1.6 apply to every exemption in this decree (other legislation such as heritage and archaeology, conflicting permit conditions, plans and recent subdivision permits, acts needing an EIA, appropriate assessment or mobility study, watercourse strips); see the companion proposition on those articles.",
     "For Flie: whether a job is permit-free depends on facts Flie cannot verify (zoning, whether the building is mainly permitted or deemed permitted, heritage status, distances, plans). Flie may at most record the company's own assessment for a site as unvalidated office data; it must not decide that no permit is needed.",
+    "LR5 improvement 2026-12-23: split into lk-a2369e6b-9d01-4427-9ec1-55d158c03fc2 (art. 11.1, first subparagraph) and lk-a2b25caf-1c17-476f-ae31-63c92a21fe03 (art. 11.1, second subparagraph), each with the art. 11.9 limit; the successor on the second subparagraph no longer states the heritage sentence as an 'or' limited to the private domain. This record is kept unchanged as history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -127,14 +128,13 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "d82707338f7d9f9890c27b3a43477605e0ad7fdab62f7473b0d5c9d907cbaff0",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 11.1 and 11.9 were read in full with arts. 11.2 to 11.8, and the height and volume limits, the heritage exclusions and the annex 1 limit each have a quote that says it. It applies to a contractor placing cabinets or small technical installations for a utility or public body."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the two distinct exemptions of art. 11.1 (first subparagraph: government data infrastructure; second subparagraph, inserted from 1 March 2026: technical constructions of general interest with size and heritage limits); a GPT-6.2 initial review (gpt62-lr7c-20261220-1723, package lp-8f048236bff49d34308cde89) and a blind Opus initial review (claude-w25-rev-b, package lp-ca91c0268c28903f02d8033c) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-a2369e6b-9d01-4427-9ec1-55d158c03fc2",
+      "lk-a2b25caf-1c17-476f-ae31-63c92a21fe03"
+    ]
   }
 }
