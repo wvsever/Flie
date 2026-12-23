@@ -13064,6 +13064,28 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61',
     recopyOf: 'temporary-work-act-1987',
   },
+  {
+    id: 'electrical-installations-book-3-2025-nl',
+    title:
+      'AREI/RGIE Book 3, installations for transmission and distribution of electrical energy, FOD Economie publication version 05 of 28 October 2024 (Dutch; text before the royal decree of 20 July 2026 changed chapter 7.1 from 1 October 2026)',
+    url: 'https://economie.fgov.be/sites/default/files/Files/Publications/files/AREI-Bijlage-Boek-3-installaties-voor-transmissie-en-distributie-van-elektrische-energie-2025.pdf',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9',
+  },
+  {
+    id: 'brugel-electricity-technical-regulation-2026-nl',
+    title:
+      'Brussels electricity distribution technical regulation, coordinated version at 1 April 2026 with the changes of Brugel decisions 305 and 380 marked, published by Brugel, Dutch',
+    url: 'https://brugel.brussels/publication/document/notype/2026/nl/Technisch-reglement-elektriciteitsdistributienet-2026.pdf',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',

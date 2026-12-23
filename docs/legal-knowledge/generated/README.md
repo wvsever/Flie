@@ -4,12 +4,12 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1380. Passage ranges: 166894.
+Sources: 1382. Passage ranges: 168371.
 
 ## Extraction status
 
-- EXTRACTED: 1350
-- EXTRACTED_WITH_GAPS: 16
+- EXTRACTED: 1351
+- EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
 - Text encoding needs review (still searchable; see the source page): 24
@@ -507,6 +507,7 @@ Sources: 1380. Passage ranges: 166894.
 | [The Belgian act transposing Directive (EU) 2024/2853 on liability for defective products (transposition deadline 9 December 2026), presumably amending Civil Code Book 6, arts. 6.41 to 6.53](sources/belgian-product-liability-transposition-2024-2853.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text](sources/breyne-act-1971.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 21 October 1971 implementing the Breyne Act of 9 July 1971, consolidated](sources/breyne-royal-decree-1971.md) | VERIFIED | EXTRACTED | 15 |
+| [Brussels electricity distribution technical regulation, coordinated version at 1 April 2026 with the changes of Brugel decisions 305 and 380 marked, published by Brugel, Dutch](sources/brugel-electricity-technical-regulation-2026-nl.md) | VERIFIED | EXTRACTED | 892 |
 | [Ordinance of 2 May 2013, Brussels Code of Air, Climate and Energy Management (arts. 3.2.16 to 3.2.26, 3.4.1/1), consolidated](sources/brussels-air-climate-energy-code-2013.md) | VERIFIED | EXTRACTED | 410 |
 | [Brussels ordinance of 2 May 2013 laying down the air, climate and energy code (COBRACE), consolidated, French](sources/brussels-air-climate-energy-code-2013-fr.md) | VERIFIED | EXTRACTED | 405 |
 | [Brussels government decree of 1 December 2016 on waste management (Brudalex), consolidated](sources/brussels-brudalex-2016.md) | VERIFIED | EXTRACTED | 576 |
@@ -614,6 +615,7 @@ Sources: 1380. Passage ranges: 166894.
 | [Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), Dutch consolidated text of 20 May 2024, with the amendments of Regulation (EU) 2024/1183 (European Digital Identity Framework)](sources/eidas-regulation-910-2014-consolidated-2024-05-20.md) | VERIFIED | EXTRACTED | 141 |
 | [Royal decree of 6 October 2025 amending parts of Books 1 and 2 of the electrical installations rules (AREI/RGIE)](sources/electrical-installations-amendment-royal-decree-2025.md) | VERIFIED | EXTRACTED | 108 |
 | [AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 07 of 15 September 2026](sources/electrical-installations-book-1-v07-2026.md) | VERIFIED | EXTRACTED_WITH_GAPS | 643 |
+| [AREI/RGIE Book 3, installations for transmission and distribution of electrical energy, FOD Economie publication version 05 of 28 October 2024 (Dutch; text before the royal decree of 20 July 2026 changed chapter 7.1 from 1 October 2026)](sources/electrical-installations-book-3-2025-nl.md) | VERIFIED | EXTRACTED_WITH_GAPS | 585 |
 | [Royal decree of 8 September 2019 establishing Book 1 (low and very low voltage), Book 2 (high voltage) and Book 3 (transmission and distribution) of the electrical installations rules (AREI/RGIE), consolidated](sources/electrical-installations-royal-decree-2019.md) | VERIFIED | EXTRACTED | 57 |
 | [Act of 13 June 2005 on electronic communications, Justel consolidated text](sources/electronic-communications-act-2005.md) | VERIFIED | EXTRACTED | 384 |
 | [Royal decree of 4 April 2003 regulating the sending of advertising by electronic mail (exceptions to prior consent), Justel consolidated text](sources/email-advertising-royal-decree-2003-04-04.md) | VERIFIED | EXTRACTED | 18 |
