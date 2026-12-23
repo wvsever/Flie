@@ -1,0 +1,601 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e6d0799626ba3bfd34da7f2b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-im10"
+  },
+  "baseCommit": "5f38170b089f83bfa82381b15fb668b4c7444b85",
+  "startedAt": "2026-12-23T14:51:19Z",
+  "completedAt": "2026-12-23T15:02:29Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    }
+  ],
+  "assigned": [
+    "lk-0e36440c-21fd-4a27-816b-95aec6f18c8e",
+    "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+    "lk-a6750baf-7438-4b82-93de-b90df731c9ab",
+    "lk-df018c77-af11-41cb-8d6b-fc47c68560c7",
+    "lk-f55b626d-3033-44ed-8e1b-583cfce84d88"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e36440c-21fd-4a27-816b-95aec6f18c8e",
+      "inputSha256": "72a1a573312833a775840f9336fb9cc096e589364aaacfe672f1aaf61c623de3",
+      "outputSha256": "a539643694ec85fec4ca82e069a2dbb400a7c099fa997c3e4b393f89d37ecb2d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record presents small dewatering and other non-classified extractions only as 'outside chapter 5.53' and its limitation sends them to art. 6.9.1.1 alone. Art. 6.9.1.2 (version from 5 March 2010, p-06e50ffb12389ad913b211ba), which art. 6.9.0.1 (p-3891b22d79b716bd4e93370d) applies to non-classified groundwater extraction and boreholes, repeats the three sentences of art. 5.53.2.1 word for word, including the clay plugs or cementing. A contractor with a small site dewatering would wrongly conclude that this rule does not apply.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep the exemptions from classification, but state in the same exception that art. 6.9.1.2 imposes the same rule on non-classified extractions and boreholes. Cite p-06e50ffb12389ad913b211ba and p-3891b22d79b716bd4e93370d as evidence and link lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b in the limitation next to lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e7",
+            "e2"
+          ],
+          "resolutionNote": "Verified: art. 6.9.1.2 repeats the rule and art. 6.9.0.1 applies chapter 6.9 to non-classified groundwater extraction and boreholes. Both exceptions now say so with quotations, and the limitation links lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b.",
+          "resolutionEvidence": [
+            "p-06e50ffb12389ad913b211ba",
+            "p-3891b22d79b716bd4e93370d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Exemption c of rubric 53 (at most 150 m³ net a year) covers only applications other than those classified in rubric 53.5, 1° (operation of public roads, tunnels included, or public transport infrastructure) and 53.5, 2° (water control in mining subsidence areas). The record says only 'needed for the listed uses', so it hides this carve-out. The quotation e7 contains it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Write: 'dewatering of at most 150 m³ net a year needed to keep structures or sites in use or to maintain them, except the dewatering classified in rubric 53.5, 1° (public roads and public transport infrastructure) or 53.5, 2° (mining subsidence areas)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e7"
+          ],
+          "resolutionNote": "Verified in rubric 53, exemption c, and rubric 53.5. The carve-out for 53.5, 1° and 2°, is stated.",
+          "resolutionEvidence": [
+            "p-616080d736b9a0de54f47319",
+            "p-c71c1ef07d662b2559e980e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28087a67bb3a6c2f77d3d958",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-464746ec4d83dd7210468eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b539a484b5d330c5db0b562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add271578a63200e28dfba34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+        "Code of good practice of annex 5.53.1 (technical detail on sealing): not compared"
+      ]
+    },
+    {
+      "propositionId": "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+      "inputSha256": "5e08978a0725239cf83c6316d201b1188146b42c3d708927a7ace0c5912eebe4",
+      "outputSha256": "9734f58cc26955847fac6c0e6c077d771d5ab0db220408976bbbde320c201c4a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record names only existing installations and the chapter exclusions. VLAREM II also limits siting rules (inplantingsregels) in part 3. Art. 3.1.1 § 5 (version from 23 February 2017, p-78a75d56aafbb7ca60a2131d): unless the environmental conditions say otherwise, siting rules do not apply to a new installation, or a permitted change to it, if they would prevent the right to operate obtained by a permit or notification, nor at renewal of that permit; siting rules that apply only because the classification list or a spatial plan changed also do not apply to a new change of at most 100 % of the operation allowed on that date. Art. 3.2.1.1 (p-c838b76466f43dc529bb350a) gives the first exemption to existing installations and art. 3.2.2.2 (p-cafd1dadd5b56693fbddd637) exempts a change of an existing installation of at most 100 % of the operation allowed on 1 January 1993. A lawfully permitted plant next to which a residential area is later designated would be shown as prohibited. The archived text does not define 'inplantingsregels'; a prohibition based only on location or distance fits its ordinary meaning.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception that states art. 3.1.1 § 5 for new installations with an acquired right to operate, and arts. 3.2.1.1 and 3.2.2.2 for existing installations and their changes, with those passages as evidence. State as a limitation that the text does not define 'inplantingsregels'. Mention art. 3.2.2.1 (parts added after 1 January 1993 do not share the transitional rules).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolutionNote": "Verified in arts. 3.1.1 § 5, 3.2.1.1, 3.2.2.1 and 3.2.2.2. Two exceptions added with quotations and a DEPENDS_ON relation to lk-4183d9ab-3497-4013-acc8-fed04e61e406. That the prohibition is a siting rule is recorded as a reading, because the text does not define inplantingsregels. The individual deviation of art. 1.2.2.1 is added too.",
+          "resolutionEvidence": [
+            "p-78a75d56aafbb7ca60a2131d",
+            "p-c838b76466f43dc529bb350a",
+            "p-cafd1dadd5b56693fbddd637",
+            "p-b9a42b4b6ac6d8f803830a7d",
+            "p-34030665bb225dc0df366df5",
+            "p-b9fd31ffcfaa296b934e1f92"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the boundaries of residential areas follow from spatial planning rules that were not read. Art. 1.1.2 itself defines 'gebied' (p-5bc786d2a6a49d8e08f51174, p-cd8809d6ece6341821f83a76): areas of the regional plans, and areas and designation categories of other plans, spatial implementation plans and valid subdivision permits, which are equated with the regional-plan areas.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add that art. 1.1.2 ('gebied') equates the corresponding categories of the later plans, such as 'wonen', and valid subdivision permits with the regional-plan areas; keep the statement that the plans themselves were not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 1.1.2 (gebied). Condition added; the limitation keeps that the plans were not read and notes that the equation clause names points b, c and d, not e.",
+          "resolutionEvidence": [
+            "p-5bc786d2a6a49d8e08f51174",
+            "p-cd8809d6ece6341821f83a76"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title limits the permit deviation to 'ceramic products'. That is the heading of section 5.30.1, but art. 5.30.1.1 applies the section to subrubrics 20.3.5, 30.2.1° and 30.9, and 30.2.1° in annex 1 (version from 3 November 2026, p-fd06f9bf5107679ef9915583) also covers objects of clay, gypsum, concrete and similar materials. A concrete products plant would misread the title.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Write in the title: 'a permit may deviate for installations of subrubrics 20.3.5, 30.2.1° and 30.9', and add to the exception that 30.2.1° also names concrete and gypsum objects while the section heading speaks of ceramic products.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ],
+          "resolutionNote": "Verified in art. 5.30.1.1 and rubric 30.2.1°. Title and exception use the subrubrics; whether the heading limits the section stays unsettled in the limitations.",
+          "resolutionEvidence": [
+            "p-440a23799222a08235b5ab85",
+            "p-fd06f9bf5107679ef9915583",
+            "p-301a03a32f49c17ef70950bb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-301a03a32f49c17ef70950bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34030665bb225dc0df366df5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440a23799222a08235b5ab85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-490c1a0244a3d3f030797452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bc786d2a6a49d8e08f51174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dceb3596d9425eb3e4682ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78a75d56aafbb7ca60a2131d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89c82018280a6de0ff658e82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dc654b5a70d1805a3779db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc7bd580decffd86f33ddef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9fd31ffcfaa296b934e1f92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c838b76466f43dc529bb350a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafd1dadd5b56693fbddd637",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbc7c775456b8f2dc64fc11f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd8809d6ece6341821f83a76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd06f9bf5107679ef9915583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffc6fab444f0ddab28846390",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+        "Spatial plans and the decree of 24 January 1984 on groundwater: not read; they set the zone boundaries"
+      ]
+    },
+    {
+      "propositionId": "lk-a6750baf-7438-4b82-93de-b90df731c9ab",
+      "inputSha256": "06a247a8c768218649328fd84e5667fa258c8fada84829144215f42a03bbcf18",
+      "outputSha256": "e2c9f00d23f05fd242531a6dfcd698d145b3d3513117ffccf8ec8fc9446ddb1b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record names only existing installations and the chapter exclusions. VLAREM II also limits siting rules (inplantingsregels) in part 3. Art. 3.1.1 § 5 (version from 23 February 2017, p-78a75d56aafbb7ca60a2131d): unless the environmental conditions say otherwise, siting rules do not apply to a new installation, or a permitted change to it, if they would prevent the right to operate obtained by a permit or notification, nor at renewal of that permit; siting rules that apply only because the classification list or a spatial plan changed also do not apply to a new change of at most 100 % of the operation allowed on that date. Art. 3.2.1.1 (p-c838b76466f43dc529bb350a) gives the first exemption to existing installations and art. 3.2.2.2 (p-cafd1dadd5b56693fbddd637) exempts a change of an existing installation of at most 100 % of the operation allowed on 1 January 1993. A lawfully permitted plant next to which a residential area is later designated would be shown as prohibited. The archived text does not define 'inplantingsregels'; a prohibition based only on location or distance fits its ordinary meaning.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception that states art. 3.1.1 § 5 for new installations with an acquired right to operate, and arts. 3.2.1.1 and 3.2.2.2 for existing installations and their changes, with those passages as evidence. State as a limitation that the text does not define 'inplantingsregels'. Mention art. 3.2.2.1 (parts added after 1 January 1993 do not share the transitional rules).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolutionNote": "Verified in arts. 3.1.1 § 5, 3.2.1.1, 3.2.2.1 and 3.2.2.2. Two exceptions added with quotations and a DEPENDS_ON relation to lk-4183d9ab-3497-4013-acc8-fed04e61e406. That the prohibition is a siting rule is recorded as a reading, because the text does not define inplantingsregels. The individual deviation of art. 1.2.2.1 is added too.",
+          "resolutionEvidence": [
+            "p-78a75d56aafbb7ca60a2131d",
+            "p-c838b76466f43dc529bb350a",
+            "p-cafd1dadd5b56693fbddd637",
+            "p-b9a42b4b6ac6d8f803830a7d",
+            "p-34030665bb225dc0df366df5",
+            "p-b9fd31ffcfaa296b934e1f92"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the boundaries of residential areas follow from spatial planning rules that were not read. Art. 1.1.2 itself defines 'gebied' (p-5bc786d2a6a49d8e08f51174, p-cd8809d6ece6341821f83a76): areas of the regional plans, and areas and designation categories of other plans, spatial implementation plans and valid subdivision permits, which are equated with the regional-plan areas.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add that art. 1.1.2 ('gebied') equates the corresponding categories of the later plans, such as 'wonen', and valid subdivision permits with the regional-plan areas; keep the statement that the plans themselves were not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 1.1.2 (gebied). Condition added; the limitation keeps that the plans were not read and notes that the equation clause names points b, c and d, not e.",
+          "resolutionEvidence": [
+            "p-5bc786d2a6a49d8e08f51174",
+            "p-cd8809d6ece6341821f83a76"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34030665bb225dc0df366df5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-490c1a0244a3d3f030797452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bc786d2a6a49d8e08f51174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78a75d56aafbb7ca60a2131d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89c82018280a6de0ff658e82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dc654b5a70d1805a3779db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc7bd580decffd86f33ddef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9fd31ffcfaa296b934e1f92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c838b76466f43dc529bb350a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafd1dadd5b56693fbddd637",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbc7c775456b8f2dc64fc11f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd8809d6ece6341821f83a76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffc6fab444f0ddab28846390",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+        "Spatial plans and the decree of 24 January 1984 on groundwater: not read; they set the zone boundaries"
+      ]
+    },
+    {
+      "propositionId": "lk-df018c77-af11-41cb-8d6b-fc47c68560c7",
+      "inputSha256": "3470a939d5b5e473336809d6ef07a675c3a95d218bb6282732170274a46870c1",
+      "outputSha256": "9503caa79dd3b2b0d1f350e418abcc1ac0208f0d84bd0d8f32381ccb68a6baec",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record presents small dewatering and other non-classified extractions only as 'outside chapter 5.53' and its limitation sends them to art. 6.9.1.1 alone. Art. 6.9.1.2 (version from 5 March 2010, p-06e50ffb12389ad913b211ba), which art. 6.9.0.1 (p-3891b22d79b716bd4e93370d) applies to non-classified groundwater extraction and boreholes, repeats the three sentences of art. 5.53.2.1 word for word, including the sealing of the top. A contractor with a small site dewatering would wrongly conclude that this rule does not apply.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep the exemptions from classification, but state in the same exception that art. 6.9.1.2 imposes the same rule on non-classified extractions and boreholes. Cite p-06e50ffb12389ad913b211ba and p-3891b22d79b716bd4e93370d as evidence and link lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b in the limitation next to lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e7",
+            "e2"
+          ],
+          "resolutionNote": "Verified: art. 6.9.1.2 repeats the rule and art. 6.9.0.1 applies chapter 6.9 to non-classified groundwater extraction and boreholes. Both exceptions now say so with quotations, and the limitation links lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b.",
+          "resolutionEvidence": [
+            "p-06e50ffb12389ad913b211ba",
+            "p-3891b22d79b716bd4e93370d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Exemption c of rubric 53 (at most 150 m³ net a year) covers only applications other than those classified in rubric 53.5, 1° (operation of public roads, tunnels included, or public transport infrastructure) and 53.5, 2° (water control in mining subsidence areas). The record says only 'needed for the listed uses', so it hides this carve-out. The quotation e7 contains it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Write: 'dewatering of at most 150 m³ net a year needed to keep structures or sites in use or to maintain them, except the dewatering classified in rubric 53.5, 1° (public roads and public transport infrastructure) or 53.5, 2° (mining subsidence areas)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e7"
+          ],
+          "resolutionNote": "Verified in rubric 53, exemption c, and rubric 53.5. The carve-out for 53.5, 1° and 2°, is stated.",
+          "resolutionEvidence": [
+            "p-616080d736b9a0de54f47319",
+            "p-c71c1ef07d662b2559e980e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28087a67bb3a6c2f77d3d958",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-464746ec4d83dd7210468eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b539a484b5d330c5db0b562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add271578a63200e28dfba34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+        "Code of good practice of annex 5.53.1 (technical detail on sealing): not compared"
+      ]
+    },
+    {
+      "propositionId": "lk-f55b626d-3033-44ed-8e1b-583cfce84d88",
+      "inputSha256": "84b8667b53c8150605df373458535246575e3a2d6102ceaa9520ee49a1a0ffd9",
+      "outputSha256": "5e20bb219ceaefe3fd0579e2f6d0da8ce1880d7f2c7b628a01afccf442c11a95",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record presents small dewatering and other non-classified extractions only as 'outside chapter 5.53' and its limitation sends them to art. 6.9.1.1 alone. Art. 6.9.1.2 (version from 5 March 2010, p-06e50ffb12389ad913b211ba), which art. 6.9.0.1 (p-3891b22d79b716bd4e93370d) applies to non-classified groundwater extraction and boreholes, repeats the three sentences of art. 5.53.2.1 word for word, including the ban on connecting aquifers. A contractor with a small site dewatering would wrongly conclude that this rule does not apply.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep the exemptions from classification, but state in the same exception that art. 6.9.1.2 imposes the same rule on non-classified extractions and boreholes. Cite p-06e50ffb12389ad913b211ba and p-3891b22d79b716bd4e93370d as evidence and link lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b in the limitation next to lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e7",
+            "e2"
+          ],
+          "resolutionNote": "Verified: art. 6.9.1.2 repeats the rule and art. 6.9.0.1 applies chapter 6.9 to non-classified groundwater extraction and boreholes. Both exceptions now say so with quotations, and the limitation links lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b.",
+          "resolutionEvidence": [
+            "p-06e50ffb12389ad913b211ba",
+            "p-3891b22d79b716bd4e93370d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Exemption c of rubric 53 (at most 150 m³ net a year) covers only applications other than those classified in rubric 53.5, 1° (operation of public roads, tunnels included, or public transport infrastructure) and 53.5, 2° (water control in mining subsidence areas). The record says only 'needed for the listed uses', so it hides this carve-out. The quotation e7 contains it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Write: 'dewatering of at most 150 m³ net a year needed to keep structures or sites in use or to maintain them, except the dewatering classified in rubric 53.5, 1° (public roads and public transport infrastructure) or 53.5, 2° (mining subsidence areas)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e7"
+          ],
+          "resolutionNote": "Verified in rubric 53, exemption c, and rubric 53.5. The carve-out for 53.5, 1° and 2°, is stated.",
+          "resolutionEvidence": [
+            "p-616080d736b9a0de54f47319",
+            "p-c71c1ef07d662b2559e980e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28087a67bb3a6c2f77d3d958",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-464746ec4d83dd7210468eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b539a484b5d330c5db0b562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add271578a63200e28dfba34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1549afe69e01a3c7a3eb9b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived; wording and start dates rest on the Codex consolidation",
+        "Code of good practice of annex 5.53.1 (technical detail on sealing): not compared"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-158e6294-beed-4b56-a107-18a32954301b (evidence check)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "remote factory executor at 5f38170b089f83bfa82381b15fb668b4c7444b85, 5 corrected records, all valid"
+    },
+    {
+      "command": "validate.proposition fr-158e6294-beed-4b56-a107-18a32954301b (graph check)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "remote factory executor at 5f38170b089f83bfa82381b15fb668b4c7444b85, 5 corrected records, all valid"
+    },
+    {
+      "command": "validate.proposition fr-158e6294-beed-4b56-a107-18a32954301b (schema check)",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "remote factory executor at 5f38170b089f83bfa82381b15fb668b4c7444b85, 5 corrected records, all valid"
+    }
+  ],
+  "notes": "Corrections after the initial review by claude-20261223-fr8 (package lp-3f196baf63d0aa65d26b9233, submission fr-735b925d-e619-4c6d-ba39-a9e2a3854e70). Five records corrected, none split."
+}
