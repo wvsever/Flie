@@ -21,6 +21,8 @@ export type GasRegion = 'flanders' | 'wallonia' | 'brussels';
 export interface ProjectCertificateStore {
   /** The regions recorded on the project's active sites, once each. */
   siteRegions(projectId: string): Promise<GasRegion[]>;
+  /** Whether an active site of the project is in Belgium. */
+  inBelgium(projectId: string): Promise<boolean>;
   /** The project's lines, by kind and name. */
   list(projectId: string): Promise<ProjectCertificate[]>;
   get(id: string): Promise<ProjectCertificate | null>;
@@ -52,15 +54,18 @@ export async function listCertificates(
   deps: ProjectCertificateDeps,
   actor: Actor | null,
   projectId: string,
-): Promise<Result<{ certificates: ProjectCertificate[]; gasRegions: GasRegion[] }>> {
+): Promise<
+  Result<{ certificates: ProjectCertificate[]; gasRegions: GasRegion[]; electricalCheck: boolean }>
+> {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   if (!UUID.test(projectId) || (await deps.store.getProject(projectId)) === null)
     return fail({ kind: 'not-found' });
-  const { regionalGasProof } = await currentChoices(deps.choices);
+  const { regionalGasProof, federalElectricalCheck } = await currentChoices(deps.choices);
   return ok({
     certificates: await deps.certificates.list(projectId),
     gasRegions: regionalGasProof ? await deps.certificates.siteRegions(projectId) : [],
+    electricalCheck: federalElectricalCheck && (await deps.certificates.inBelgium(projectId)),
   });
 }
 

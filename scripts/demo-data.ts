@@ -2809,6 +2809,7 @@ async function companyChoices(): Promise<{
     regionalFlemishCrusher: true,
     regionalGasProof: true,
     federalAsbestos: true,
+    federalElectricalCheck: true,
     version: 0,
   });
 }

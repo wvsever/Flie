@@ -27,6 +27,8 @@ type ListedKind = (typeof LISTED)[number];
 /** Regions with a rule on papers for a new gas installation, in the order the screen lists them. */
 const GAS_REGIONS = ['flanders', 'wallonia', 'brussels'] as const;
 type GasRegion = (typeof GAS_REGIONS)[number];
+/** What the card on the electrical check says, in reading order. */
+const ELECTRICAL_PARTS = ['before', 'change', 'papers', 'faults', 'site', 'again'] as const;
 export type CertificateKind = ListedKind | 'warranty' | 'other';
 
 export interface ProjectCertificate {
@@ -144,6 +146,17 @@ interface Line {
             </li>
           }
         </ul>
+        @if (electrical()) {
+          <div class="small" data-electrical>
+            <strong>{{ i18n.t('certificates.electrical.title') }}</strong>
+            <ul>
+              @for (part of electricalParts; track part) {
+                <li>{{ i18n.t(electricalKey(part)) }}</li>
+              }
+            </ul>
+            <p class="muted">{{ i18n.t('certificates.electrical.note') }}</p>
+          </div>
+        }
         @if (gas(); as regions) {
           <div class="small" data-gas>
             <strong>{{ i18n.t('certificates.gas.title') }}</strong>
@@ -229,6 +242,16 @@ export class ProjectCertificates {
   /** Null until read. */
   protected readonly stored = signal<readonly ProjectCertificate[] | null>(null);
   private readonly gasRegions = signal<readonly GasRegion[]>([]);
+  private readonly electricalCheck = signal(false);
+  protected readonly electricalParts = ELECTRICAL_PARTS;
+  /** Shown when the server says so, unless the project has no electrical inspection. */
+  protected readonly electrical = computed(
+    () =>
+      this.electricalCheck() &&
+      !(this.stored() ?? []).some(
+        (line) => line.kind === 'electrical-inspection' && line.state === 'not-applicable',
+      ),
+  );
   /** The regions to explain, or null: the company left them off, or the project has no gas. */
   protected readonly gas = computed(() => {
     const none = (this.stored() ?? []).filter(
@@ -277,6 +300,10 @@ export class ProjectCertificates {
 
   protected kindKey(kind: CertificateKind): MessageKey {
     return `certificates.kind.${kind}`;
+  }
+
+  protected electricalKey(part: (typeof ELECTRICAL_PARTS)[number]): MessageKey {
+    return `certificates.electrical.${part}`;
   }
 
   protected gasKey(region: GasRegion): MessageKey {
@@ -398,8 +425,10 @@ export class ProjectCertificates {
       const answer = await this.api.get<{
         certificates: ProjectCertificate[];
         gasRegions?: readonly GasRegion[];
+        electricalCheck?: boolean;
       }>(`/projects/${this.project().id}/certificates`);
       this.gasRegions.set(answer.gasRegions ?? []);
+      this.electricalCheck.set(answer.electricalCheck === true);
       this.stored.set(answer.certificates);
     } catch (error: unknown) {
       this.loaded = false;

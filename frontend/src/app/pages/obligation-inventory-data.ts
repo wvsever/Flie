@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 9, date: '2026-12-23' } as const;
+export const INVENTORY_VERSION = { number: 10, date: '2026-12-23' } as const;
 
 export interface Text {
   readonly en: string;
@@ -2150,11 +2150,16 @@ export const INVENTORY: readonly Obligation[] = [
       'Le rapport de l’organisme agréé et les schémas signés.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
+    note: text(
+      'Once the company switches it on, Flie shows this beside the certificates of a project with an active site in Belgium. Flie checks and sends nothing, and does not remind anyone of the next visit.',
+      'Zodra het bedrijf het aanzet, toont Flie dit bij de attesten van een project met een actieve werf in België. Flie controleert en verstuurt niets, en herinnert niemand aan het volgende controlebezoek.',
+      'Une fois activé par l’entreprise, Flie le montre avec les certificats d’un projet dont un chantier actif est en Belgique. Flie ne contrôle et n’envoie rien, et ne rappelle à personne la visite suivante.',
+    ),
     rules: [],
     registers: ['REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7'],
     tickets: ['BC40'],
-    adrs: [],
+    adrs: ['0079', '0093'],
   },
   {
     id: 'OBL-82b43174-6e99-4092-95f9-cb2a227d9efe',

@@ -1389,6 +1389,21 @@ export const pagesNl: PageMessages = {
   'certificates.removed': 'Verwijderd: {name}.',
   'certificates.named': '{kind}: {label}',
   'certificates.taken': 'Dit document is al vastgelegd. Verwijder het eerst om het te verbeteren.',
+  'certificates.electrical.title': 'Elektrische installatie: keuring vóór gebruik',
+  'certificates.electrical.before':
+    'Nieuwe installatie: een erkend organisme controleert ze ter plaatse vóór de ingebruikname (afdeling 6.4.1). Wie de stroom levert, gaat eerst na of het verslag er is (6.4.6.2).',
+  'certificates.electrical.change':
+    'Belangrijke wijziging of uitbreiding: dezelfde controle vóór de ingebruikname, voor het nieuwe of gewijzigde deel (6.4.7.3).',
+  'certificates.electrical.papers':
+    'Woningen: de verantwoordelijke voor de uitvoering maakt de eendraadsschema’s en situatieplannen. Is de installatie in orde, dan ondertekenen en dateren die verantwoordelijke en het erkend organisme ze. De eigenaar krijgt het verslag en de ondertekende plannen (3.1.2.1).',
+  'certificates.electrical.faults':
+    'Inbreuken bij deze controle: gebruik de installatie, of dat deel ervan, niet (9.1.3.1).',
+  'certificates.electrical.site':
+    'Uw eigen tijdelijke installatie op de werf: gecontroleerd vóór elk gebruik als ze uit losse delen bestaat, zoals verdeelborden en kabels, en bij het eerste gebruik als ze één vast geheel is, zoals een werfkeet (6.4.7.2).',
+  'certificates.electrical.again':
+    'Daarna: om de 25 jaar voor woningen, elk jaar voor tijdelijke installaties, om de 5 jaar voor de meeste andere (6.5.2).',
+  'certificates.electrical.note':
+    'AREI, Boek 1, versie 07 van 15 september 2026. Een selectie: buiten woningen bestaan er uitzonderingen voor dwingende bedrijfsvereisten. Niet gevalideerd door een specialist. Flie controleert en verstuurt niets.',
   'certificates.gas.title': 'Nieuwe gasinstallatie',
   'certificates.gas.flanders':
     'Vlaanderen: voor een geheel of gedeeltelijk nieuwe binneninstallatie in gebruik gaat, geeft de netgebruiker de netbeheerder een conformiteitsattest. Daaruit blijkt dat de installatie aan de geldende NBN-normen voldoet. Het besluit zegt niet wie het attest opstelt.',
@@ -5040,8 +5055,8 @@ export const pagesNl: PageMessages = {
   'choices.mobility.count': 'De kilometers van elke arbeider in het jaar, voor de mobiliteitsdag',
   'choices.mobility.note':
     'Standaard uit. Alleen beheerders zien de telling. Ze gebruikt de verplaatsingen die u al vastlegt en bewaart niets extra; uitschakelen verwijdert niets.',
-  'choices.regional.title': 'Regels per gewest op de werfpagina',
-  'choices.regional.question': 'Welke regels toont een werf in haar gewest?',
+  'choices.regional.title': 'Regels per gewest en voor België',
+  'choices.regional.question': 'Welke regels toont Flie?',
   'choices.regional.dust': 'Vlaanderen: stof bij werken in openlucht',
   'choices.regional.dewatering': 'Vlaanderen: grondwater verlagen',
   'choices.regional.walloonSoil': 'Wallonië: uitgegraven grond',
@@ -5050,8 +5065,9 @@ export const pagesNl: PageMessages = {
   'choices.regional.flemishCrusher': 'Vlaanderen: puinbreker op de werf',
   'choices.regional.gasProof': 'Nieuwe gasinstallatie: wat de netbeheerder vraagt',
   'choices.regional.asbestos': 'België: asbest voor en tijdens de werken',
+  'choices.regional.electrical': 'België: keuring van een elektrische installatie vóór gebruik',
   'choices.regional.note':
-    'Beheerders en de werfleiders van de werf zien ze op een actieve werf waarvan het gewest is vastgelegd. Het is advies: er wordt niets vastgelegd of geblokkeerd. De regel over gas staat bij de attesten van een project, alleen voor beheerders.',
+    'Beheerders en de werfleiders van de werf zien de werfregels op de pagina van een actieve werf: de gewestelijke als dat gewest is vastgelegd, die over asbest op elke werf in België. De regels over gas en elektriciteit staan bij de attesten van een project, alleen voor beheerders. Het is advies: er wordt niets vastgelegd of geblokkeerd.',
   'choices.diary.title': 'Werfdagboek: koude en warme dagen',
   'choices.diary.question': 'Wat biedt het werfdagboek aan?',
   'choices.diary.temperature':

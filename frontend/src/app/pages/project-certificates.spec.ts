@@ -82,6 +82,23 @@ describe('ProjectCertificates (BC40)', () => {
     expect(text('[data-kind="warranty"]')).toContain('Warranty: Roof');
   });
 
+  it('explains the electrical check, unless the project has none', async () => {
+    expect(root().querySelector('[data-electrical]')).toBeNull();
+    const again = async (lines: ProjectCertificate[]): Promise<void> => {
+      button('Remove: Warranty: Roof').click();
+      http.expectOne({ method: 'DELETE', url: '/api/v1/project-certificates/c3' }).flush({});
+      await settle(fixture);
+      await answer([...lines, line({ id: 'c3', kind: 'warranty', label: 'Roof' })], {
+        electricalCheck: true,
+      });
+    };
+    await again([]);
+    expect(text('[data-electrical]')).toMatch(/recognised body.*6\.4\.1.*site cabin.*25 years/);
+    expect(text('[data-electrical]')).toContain('Not validated by a specialist');
+    await again([line({ id: 'e1', kind: 'electrical-inspection', state: 'not-applicable' })]);
+    expect(root().querySelector('[data-electrical]')).toBeNull();
+  });
+
   it('explains the gas papers per region of the project, unless it has no gas', async () => {
     expect(root().querySelector('[data-gas]')).toBeNull();
     const again = async (lines: ProjectCertificate[]): Promise<void> => {

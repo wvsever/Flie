@@ -1407,6 +1407,21 @@ export const pagesFr: PageMessages = {
   'certificates.removed': 'Supprimé : {name}.',
   'certificates.named': '{kind} : {label}',
   'certificates.taken': 'Ce document est déjà enregistré. Supprimez-le d’abord pour le corriger.',
+  'certificates.electrical.title': 'Installation électrique : contrôle avant usage',
+  'certificates.electrical.before':
+    'Nouvelle installation : un organisme agréé la contrôle sur place avant sa mise en usage (section 6.4.1). Celui qui fournit le courant s’assure d’abord que le rapport existe (6.4.6.2).',
+  'certificates.electrical.change':
+    'Modification ou extension importante : le même contrôle avant la mise en usage, pour la partie ajoutée ou modifiée (6.4.7.3).',
+  'certificates.electrical.papers':
+    'Habitations : le responsable de l’exécution établit les schémas unifilaires et les plans de position. Si l’installation est conforme, ce responsable et l’organisme agréé les signent et les datent. Le propriétaire reçoit le rapport et les plans signés (3.1.2.1).',
+  'certificates.electrical.faults':
+    'Infractions constatées lors de ce contrôle : n’utilisez pas l’installation, ou cette partie (9.1.3.1).',
+  'certificates.electrical.site':
+    'Votre propre installation temporaire sur chantier : contrôlée avant chaque usage si elle est composée d’éléments séparés, comme des tableaux et des câbles, et au premier usage si elle forme un ensemble fixe, comme une baraque de chantier (6.4.7.2).',
+  'certificates.electrical.again':
+    'Ensuite : tous les 25 ans pour les habitations, chaque année pour les installations temporaires, tous les 5 ans pour la plupart des autres (6.5.2).',
+  'certificates.electrical.note':
+    'RGIE, Livre 1, version 07 du 15 septembre 2026, lu en néerlandais. Une sélection : hors habitations, il existe des exceptions pour des impératifs d’exploitation. Non validé par un spécialiste. Flie ne contrôle et n’envoie rien.',
   'certificates.gas.title': 'Nouvelle installation de gaz',
   'certificates.gas.flanders':
     'Flandre : avant la mise en service d’une installation intérieure entièrement ou partiellement neuve, l’utilisateur du réseau remet au gestionnaire de réseau une attestation de conformité. Elle montre que l’installation répond aux normes NBN en vigueur. L’arrêté ne dit pas qui l’établit.',
@@ -5082,8 +5097,8 @@ export const pagesFr: PageMessages = {
     'Les kilomètres de chaque ouvrier sur l’année, pour le jour de mobilité',
   'choices.mobility.note':
     'Désactivé par défaut. Seuls les administrateurs voient le total. Il utilise les déplacements déjà enregistrés et ne conserve rien de plus ; le désactiver ne supprime rien.',
-  'choices.regional.title': 'Règles régionales sur la page d’un chantier',
-  'choices.regional.question': 'Quelles règles un chantier montre-t-il dans sa région ?',
+  'choices.regional.title': 'Règles par région et pour la Belgique',
+  'choices.regional.question': 'Quelles règles Flie montre-t-il ?',
   'choices.regional.dust': 'Flandre : poussière des travaux en plein air',
   'choices.regional.dewatering': 'Flandre : rabattement de nappe',
   'choices.regional.walloonSoil': 'Wallonie : terres excavées',
@@ -5093,8 +5108,9 @@ export const pagesFr: PageMessages = {
   'choices.regional.gasProof':
     'Nouvelle installation de gaz : ce que demande le gestionnaire de réseau',
   'choices.regional.asbestos': 'Belgique : amiante avant et pendant les travaux',
+  'choices.regional.electrical': 'Belgique : contrôle d’une installation électrique avant usage',
   'choices.regional.note':
-    'Les administrateurs et les responsables du chantier les voient sur un chantier actif dont la région est enregistrée. Ce sont des conseils : rien n’est enregistré ni bloqué. La règle sur le gaz figure avec les certificats d’un projet, pour les administrateurs seulement.',
+    'Les administrateurs et les responsables du chantier voient les règles de chantier sur la page d’un chantier actif : les règles régionales si cette région est enregistrée, celle sur l’amiante sur chaque chantier en Belgique. Les règles sur le gaz et l’électricité figurent avec les certificats d’un projet, pour les administrateurs seulement. Ce sont des conseils : rien n’est enregistré ni bloqué.',
   'choices.diary.title': 'Journal de chantier : journées froides et chaudes',
   'choices.diary.question': 'Que propose le journal de chantier ?',
   'choices.diary.temperature':

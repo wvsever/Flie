@@ -69,6 +69,37 @@ describe('project certificates', () => {
       ]);
   });
 
+  it('explains the electrical check for an active site in Belgium, once switched on', async () => {
+    const shown = async () =>
+      (await json<{ electricalCheck: unknown }>(await call(PATH, { cookie: admin })))
+        .electricalCheck;
+    const site = (country: string, state = 'active') =>
+      env.DB.batch([
+        env.DB.prepare('UPDATE worksites SET project_id = NULL'),
+        env.DB.prepare(
+          `UPDATE worksites SET project_id = ?, country = ?, region = NULL, state = ?
+           WHERE id = (SELECT MIN(id) FROM worksites)`,
+        ).bind(PROJECT, country, state),
+      ]);
+    await site('BE');
+    expect(await shown()).toBe(false);
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, federalElectricalCheck: true },
+    });
+    expect(saved.status).toBe(200);
+    expect(
+      (await json<{ changes: { regionalRules: unknown } }>(saved)).changes.regionalRules,
+    ).not.toBeNull();
+    expect(await shown()).toBe(true);
+    await site('NL');
+    expect(await shown()).toBe(false);
+    await site('BE', 'archived');
+    expect(await shown()).toBe(false);
+  });
+
   it('names the regions of the active sites once the company wants the gas lines', async () => {
     const regions = async () =>
       (await json<{ gasRegions: unknown }>(await call(PATH, { cookie: admin }))).gasRegions;

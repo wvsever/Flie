@@ -54,6 +54,17 @@ export class D1ProjectCertificateStore implements ProjectCertificateStore {
     return rows.results.map((row) => row.region);
   }
 
+  async inBelgium(projectId: string): Promise<boolean> {
+    const row = await this.db
+      .prepare(
+        `SELECT 1 AS found FROM worksites
+         WHERE project_id = ? AND state = 'active' AND country = 'BE' LIMIT 1`,
+      )
+      .bind(projectId)
+      .first<{ found: number }>();
+    return row !== null;
+  }
+
   async get(id: string): Promise<ProjectCertificate | null> {
     const row = await this.db
       .prepare('SELECT * FROM project_certificates WHERE id = ?')

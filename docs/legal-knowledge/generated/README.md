@@ -35,7 +35,7 @@ Sources: 1374. Passage ranges: 166404.
 - [KBO registration of working partners and helpers (P0)](topics/reg-96ac678f-1845-4ae9-9916-89baa3ad985f.md) (0 explicitly linked sources)
 - [Construction Products Regulation (EU) 2024/3110 (P1)](topics/reg-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.md) (2 explicitly linked sources)
 - [Electrical installations: AREI / RGIE (P1)](topics/reg-36746b90-b0ee-4a77-aa2a-efbe3ec886d7.md) (2 explicitly linked sources)
-- [Gas installations (P1)](topics/reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.md) (4 explicitly linked sources)
+- [Gas installations (P1)](topics/reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.md) (5 explicitly linked sources)
 - [Chemicals: REACH and CLP (P1)](topics/reg-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.md) (4 explicitly linked sources)
 - [Flanders: soil movement (grondverzet) (P1)](topics/reg-1cc2f949-a294-424f-92f2-1da01744e317.md) (2 explicitly linked sources)
 - [Flanders: soil investigation and remediation duties (P2)](topics/reg-13bb05c1-4dc9-4261-abea-04c747b06c05.md) (0 explicitly linked sources)

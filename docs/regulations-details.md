@@ -578,6 +578,8 @@ Proposed, not built: an electrical-inspection reference in the handover dossier 
 
 Not in the copies: whether a seal already placed may be removed, and the French text. The proposal above is unchanged. Status: research candidate; read in part; no rule.
 
+**Progress:** 23 December 2026: the check before use, the signed plans for homes, the firm's own temporary installation and the intervals are shown as advice beside a project's certificates when the company switches it on ([ADR 0079](adr/0079-project-certificates.md#amendment-23-december-2026-the-check-of-an-electrical-installation)). No reminder, no BA4/BA5 kind, no engine rule, not validated by a specialist.
+
 ## REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46
 
 **Gas installations (P1)**

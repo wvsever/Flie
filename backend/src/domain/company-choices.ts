@@ -128,6 +128,8 @@ export interface CompanyChoiceValues {
   /** Per region, what the gas network operator asks, beside a project's certificates (BC40). */
   readonly regionalGasProof: boolean;
   readonly federalAsbestos: boolean;
+  /** When an electrical installation is checked, beside a project's certificates (BC40). */
+  readonly federalElectricalCheck: boolean;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -258,6 +260,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   regionalFlemishCrusher: false,
   regionalGasProof: false,
   federalAsbestos: false,
+  federalElectricalCheck: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -384,6 +387,8 @@ export function readChoiceValues(
   if (typeof gasProof !== 'boolean') return { ok: false, field: 'regionalGasProof' };
   const asbestos = body['federalAsbestos'] ?? current.federalAsbestos;
   if (typeof asbestos !== 'boolean') return { ok: false, field: 'federalAsbestos' };
+  const electrical = body['federalElectricalCheck'] ?? current.federalElectricalCheck;
+  if (typeof electrical !== 'boolean') return { ok: false, field: 'federalElectricalCheck' };
   return {
     ok: true,
     values: {
@@ -414,6 +419,7 @@ export function readChoiceValues(
       regionalFlemishCrusher: flemishCrusher,
       regionalGasProof: gasProof,
       federalAsbestos: asbestos,
+      federalElectricalCheck: electrical,
     },
   };
 }
@@ -446,7 +452,8 @@ export function changedCards(
   if (before.mobilityCount !== after.mobilityCount) changed.push('mobilityCount');
   if (
     REGIONAL_RULE_FIELDS.some((field) => before[field] !== after[field]) ||
-    before.regionalGasProof !== after.regionalGasProof
+    before.regionalGasProof !== after.regionalGasProof ||
+    before.federalElectricalCheck !== after.federalElectricalCheck
   )
     changed.push('regionalRules');
   if (before.groundPlansNote !== after.groundPlansNote) changed.push('groundPlansNote');

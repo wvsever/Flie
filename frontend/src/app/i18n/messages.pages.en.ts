@@ -1366,6 +1366,21 @@ export const pagesEn = {
   'certificates.removed': 'Removed: {name}.',
   'certificates.named': '{kind}: {label}',
   'certificates.taken': 'This document is already recorded. Remove it first to correct it.',
+  'certificates.electrical.title': 'Electrical installation: check before use',
+  'certificates.electrical.before':
+    'New installation: a recognised body checks it on site before it is used (section 6.4.1). Whoever supplies the power first makes sure the report is there (6.4.6.2).',
+  'certificates.electrical.change':
+    'Major change or extension: the same check before use, for the new or changed part (6.4.7.3).',
+  'certificates.electrical.papers':
+    'Homes: whoever is responsible for the works draws the single-line diagrams and location plans. When the installation passes, they and the recognised body sign and date them. The owner gets the report and the signed plans (3.1.2.1).',
+  'certificates.electrical.faults':
+    'Faults found at this check: do not use the installation, or that part of it (9.1.3.1).',
+  'certificates.electrical.site':
+    'Your own temporary installation on site: checked before every use when it is put together from separate parts, such as distribution boards and cables, and at first use when it is one fixed unit, such as a site cabin (6.4.7.2).',
+  'certificates.electrical.again':
+    'After that: every 25 years for homes, every year for temporary installations, every 5 years for most others (6.5.2).',
+  'certificates.electrical.note':
+    'AREI, Book 1, version 07 of 15 September 2026. A selection: outside homes there are exceptions for urgent operating needs. Not validated by a specialist. Flie checks and sends nothing.',
   'certificates.gas.title': 'New gas installation',
   'certificates.gas.flanders':
     'Flanders: before a wholly or partly new indoor installation is used, the network user gives the network operator a conformity certificate. It shows that the installation meets the NBN standards in force. The decree doesn’t say who issues it.',
@@ -4946,8 +4961,8 @@ export const pagesEn = {
   'choices.mobility.count': 'Each worker’s kilometres of the year, towards the mobility day',
   'choices.mobility.note':
     'Off by default. Only administrators see the count. It uses the travel you already record and stores nothing more; switching it off deletes nothing.',
-  'choices.regional.title': 'Regional rules on a site’s page',
-  'choices.regional.question': 'Which rules does a site show in its region?',
+  'choices.regional.title': 'Rules per region and for Belgium',
+  'choices.regional.question': 'Which rules does Flie show?',
   'choices.regional.dust': 'Flanders: dust from works in the open air',
   'choices.regional.dewatering': 'Flanders: lowering groundwater',
   'choices.regional.walloonSoil': 'Wallonia: excavated soil',
@@ -4956,8 +4971,9 @@ export const pagesEn = {
   'choices.regional.flemishCrusher': 'Flanders: rubble crusher on site',
   'choices.regional.gasProof': 'New gas installation: what the network operator asks',
   'choices.regional.asbestos': 'Belgium: asbestos before and during works',
+  'choices.regional.electrical': 'Belgium: check of an electrical installation before use',
   'choices.regional.note':
-    'Administrators and the site’s supervisors see them on an active site with that region recorded. They are advice: nothing is recorded or blocked. The line on gas is beside a project’s certificates, for administrators only.',
+    'Administrators and the site’s supervisors see the site rules on the page of an active site: the regional ones when that region is recorded, the one on asbestos on every site in Belgium. The lines on gas and electricity are beside a project’s certificates, for administrators only. They are advice: nothing is recorded or blocked.',
   'choices.diary.title': 'Site diary: cold and hot days',
   'choices.diary.question': 'What does the site diary offer?',
   'choices.diary.temperature': 'A tick list of measures for a day marked as cold or hot',

@@ -11,7 +11,7 @@ The owner wants the company's administrator to decide which regional rules Flie 
 
 ## Decision
 
-- **One card on Company choices, "Regional rules on a site's page"**, with a choice per rule (migration 0128, [ADR 0045](0045-company-choices.md)). The dust rules start **on**, because sites already showed them. Groundwater, and any later rule, starts **off**.
+- **One card on Company choices, "Regional rules on a site's page"** (renamed "Rules per region and for Belgium" on 23 December 2026), with a choice per rule (migration 0128, [ADR 0045](0045-company-choices.md)). The dust rules start **on**, because sites already showed them. Groundwater, and any later rule, starts **off**.
 - **The server says which rules a site shows** (`GET /worksites/{id}/regional-rules`): those of the site's recorded region that are switched on, for administrators and the site's supervisors. A supervisor cannot read the company choices themselves. An archived site and an unknown region show none.
 - **A card "Lowering groundwater (Flanders)"** on the site page: the four limits, the three classes, and below them the conditions with their articles.
 - **Nothing to fill in.** Flie asks for no volume or depth, classifies nothing, records nothing, files nothing and blocks nothing.

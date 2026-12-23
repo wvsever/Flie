@@ -38,3 +38,15 @@ Status: accepted by the agent on the terms of [ADR 0093](0093-regional-rules-as-
 - **Brussels:** a report by a certified installer or an accredited body before the connection is put into service (`brugel-decision-414-2026-gas-technical-regulation`, art. 3.20, § 2). That version applies from 1 January 2027; the one before it was not read for this, and the card says so.
 - **One choice for three regions**, unlike the site rules, because it is one subject and a project shows only its own regions.
 - **What stays open:** the Flemish special technical provisions (art. 75), each operator's own forms, and changes to an existing installation in Wallonia and Brussels. The checklist still says *not recorded*, never *missing*.
+
+## Amendment, 23 December 2026: the check of an electrical installation
+
+Status: accepted by the agent on the terms of [ADR 0093](0093-regional-rules-as-choices.md): advice behind one more company choice, `federal_electrical_check` (migration 0136), off until the administrator switches it on. Built locally with synthetic data; not legal advice, and not validated by a specialist.
+
+Read in the AREI, Book 1, version 07 of 15 September 2026 (`electrical-installations-book-1-v07-2026`, Dutch text), sections 3.1.2.1, 6.4.1, 6.4.6.2, 6.4.7.2, 6.4.7.3, 6.5.2 and 9.1.3.1:
+
+- **What it shows**, below a project's checklist: the check before use of a new installation and of a major change, the plans and signatures for homes, that a rejected installation is not used, the check of the firm's own temporary installation, and how often control visits follow.
+- **Where:** a project with an active site in Belgium, in any region or none. Nothing appears when the electrical inspection is marked *not applicable*.
+- **What it leaves out, and says so:** outside homes, use without or before the check for urgent operating needs (at most 48 hours for a temporary installation, a check within 30 days for a major change), each on conditions. It also leaves out Books 2 and 3 and the BA4 and BA5 competences.
+- **No next visit is calculated.** Flie does not know the kind of installation, so it shows the intervals and reminds nobody.
+- **The card on Company choices** is now called "Rules per region and for Belgium", because two of its rules are federal.
