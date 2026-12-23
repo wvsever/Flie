@@ -25,6 +25,7 @@ const SCREENS: Readonly<
       '/workers',
       '/people',
       '/dossier',
+      '/to-review',
       '/settings',
       // The company's agents (ADR 0071).
       '/settings/agents',

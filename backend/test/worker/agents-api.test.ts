@@ -247,18 +247,27 @@ describe('the agent boundary', () => {
     expect((await as(key)).status).toBe(200);
   });
 
-  it('keeps agent routes apart and read-only, and refuses every session on them', async () => {
+  it('keeps agent routes apart, and refuses every session on them', async () => {
+    const { agent } = await made();
     const agentRoutes = ROUTE_TABLE.filter((entry) => isAgentRoute(entry.route));
-    expect(agentRoutes).toHaveLength(2);
+    // The whole list: a new one is a decision (ADR 0071), never a side effect.
+    expect(agentRoutes.map((entry) => `${entry.method} ${entry.path}`).sort()).toEqual([
+      'GET /agent/papers',
+      'GET /agent/proposals',
+      'GET /agent/self',
+      'POST /agent/proposals',
+      'POST /agent/proposals/:id/withdraw',
+    ]);
     for (const entry of ROUTE_TABLE)
       expect(isAgentRoute(entry.route), entry.path).toBe(entry.path.startsWith('/agent/'));
     for (const entry of agentRoutes) {
       expect(isCustomerRoute(entry.route)).toBe(false);
-      expect(entry.method).toBe('GET');
-      expect((await call(`/api/v1${entry.path}`)).status).toBe(401);
+      const path = concrete(entry.path, agent.id);
+      const body = entry.method === 'GET' ? undefined : {};
+      expect((await call(path, { method: entry.method, body })).status).toBe(401);
       for (const role of ['admin', 'supervisor', 'employee'] as const) {
         const cookie = await signIn(DEMO[role]);
-        expect((await call(`/api/v1${entry.path}`, { cookie })).status, role).toBe(401);
+        expect((await call(path, { method: entry.method, body, cookie })).status, role).toBe(401);
       }
     }
   });

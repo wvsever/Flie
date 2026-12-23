@@ -134,7 +134,9 @@ import {
   type DossierDeps,
 } from '../application/dossier';
 import * as agents from '../application/agents';
+import * as proposals from '../application/agent-proposals';
 import type { AgentActor } from '../application/agent-ports';
+import { D1AgentProposalStore } from './adapters/d1-agent-proposal-store';
 import { agentDeps, resolveAgent } from './agent-auth';
 import { D1DossierStore } from './adapters/d1-dossier-store';
 import * as safety from '../application/safety';
@@ -613,6 +615,10 @@ function callbackUrl(context: Context): string {
 }
 
 const id = (context: Context): string => context.params['id'] ?? '';
+const proposalDeps = (context: Context): proposals.ProposalDeps => ({
+  ...context.sites,
+  proposals: new D1AgentProposalStore(context.env.DB),
+});
 
 /** Body-taking site handlers: parse JSON, run the use case, map the result. */
 function siteMutation<T>(
@@ -2424,7 +2430,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       ),
     ),
 
-  // ---- The company's agents (ADR 0071): administrators manage, an agent reads ----
+  // ---- The company's agents (ADR 0071): administrators manage, an agent reads and proposes ----
   'agents.list': async (c) =>
     respond(c, await agents.listAgents(c.agents, c.actor), (list) => ({ agents: list })),
   'agents.create': (c) =>
@@ -2464,6 +2470,45 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
     ),
   'agent.papers': async (c) =>
     respond(c, await agents.readAgentPapers(c.sites, c.agent), (papers) => papers),
+  'agent.proposals.list': async (c) =>
+    respond(c, await proposals.listOwnProposals(proposalDeps(c), c.agent), (list) => ({
+      proposals: list,
+    })),
+  'agent.proposals.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await proposals.proposePaper(proposalDeps(c), c.agent, body);
+      return respond(
+        c,
+        result,
+        ({ proposal }) => proposal,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'agent.proposal.withdraw': async (c) =>
+    respond(
+      c,
+      await proposals.withdrawProposal(proposalDeps(c), c.agent, id(c)),
+      (proposal) => proposal,
+    ),
+  'agentProposals.list': async (c) =>
+    respond(c, await proposals.listProposals(proposalDeps(c), c.actor), (value) => value),
+  'agentProposals.count': async (c) =>
+    respond(c, await proposals.countProposals(proposalDeps(c), c.actor), (waiting) => ({
+      waiting,
+    })),
+  'agentProposal.record': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await proposals.recordProposal(proposalDeps(c), c.actor, id(c), body),
+        (document) => ({ document }),
+        201,
+      ),
+    ),
+  'agentProposal.reject': async (c) =>
+    respond(c, await proposals.rejectProposal(proposalDeps(c), c.actor, id(c)), () => ({
+      state: 'rejected',
+    })),
 
   // ---- Read-only project links (BC18 slice 2): administrators share, anyone with one reads ----
   'project.links.list': async (c) =>
@@ -3135,6 +3180,7 @@ export default {
         projectLinks: kept.projectLinks,
         snagLinks: kept.snagLinks,
         coordinatorLinks: kept.coordinatorLinks,
+        agentProposals: kept.agentProposals,
         timeEvents: kept.time?.events ?? null,
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,

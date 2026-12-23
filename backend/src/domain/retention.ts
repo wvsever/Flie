@@ -186,7 +186,9 @@ export const AUDIT_RECORD_TYPES = [
   'trip',
   // Read-only project links (BC18): their events go once the link itself is deleted.
   'project-link',
+  // The company's agents (ADR 0071) are kept; their proposals go after the audit period.
   'agent',
+  'agent-proposal',
   'customer',
   'customer-invitation',
   'customer-access',

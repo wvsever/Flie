@@ -32,3 +32,4 @@
 | [EV-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9](test-and-release-evidence-details.md#ev-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9) | Invoices: progress claims, credit notes and gap-free numbers (B3, first slice) |
 | [EV-08f9cfbe-01d9-49d9-9712-0bda7a444a51](test-and-release-evidence-details.md#ev-08f9cfbe-01d9-49d9-9712-0bda7a444a51) | Economic unemployment in PC 124: notice helper (BC42, Part A) |
 | [EV-a390a359-9d61-44df-b924-cc607b22c636](test-and-release-evidence-details.md#ev-a390a359-9d61-44df-b924-cc607b22c636) | Company agents: identity, key and separate routes (ADR 0071, step 1) |
+| [EV-c7ce06f1-a245-4b79-86e2-675a239d392f](test-and-release-evidence-details.md#ev-c7ce06f1-a245-4b79-86e2-675a239d392f) | Company agents: proposals and their review (ADR 0071, step 2) |

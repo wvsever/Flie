@@ -1,6 +1,6 @@
 # ADR 0071 — The company's own agent proposes, a person decides
 
-Status: accepted by the project owner on 23 December 2026, with all three recommendations under [What the owner decides](#what-the-owner-decides); item 193 of the [owner's checklist](../owner-decisions.md). Register entry: [D-169a0cc3-e22b-4705-98c8-3a985cc4172e](../decisions-details.md#d-169a0cc3-e22b-4705-98c8-3a985cc4172e). Step 1 of the [delivery](#delivery-and-acceptance) is built locally with synthetic data ([notes](#implementation-notes-step-1-23-december-2026)); steps 2 to 4 are not built, and the pilot needs its own approval. Nothing here is legal advice.
+Status: accepted by the project owner on 23 December 2026, with all three recommendations under [What the owner decides](#what-the-owner-decides); item 193 of the [owner's checklist](../owner-decisions.md). Register entry: [D-169a0cc3-e22b-4705-98c8-3a985cc4172e](../decisions-details.md#d-169a0cc3-e22b-4705-98c8-3a985cc4172e). Step 1 of the [delivery](#delivery-and-acceptance) is built locally with synthetic data ([notes](#implementation-notes-step-1-23-december-2026)), and so is step 2 ([notes](#implementation-notes-step-2-23-december-2026)); steps 3 and 4 are not built, and the pilot needs its own approval. Nothing here is legal advice.
 
 ## Context
 
@@ -133,3 +133,20 @@ Built: the agent's record and key, the separate routes, the limits and **Setting
 - **Last use** is written at most once an hour, so reading costs few database writes. Reads are not in the audit trail; making an agent, replacing its key and revoking it are.
 - **The agent column in `audit_events`** comes with proposals, since an agent records nothing yet.
 - **A key outlives the administrator who made it.** Deactivating that member does not end the agent, because the agent belongs to the company. The page shows who made each agent; revoke it or give it a new key when a person who could have copied the key leaves.
+
+## Implementation notes: step 2 (23 December 2026)
+
+Built: proposals, **To review** under **More**, and the Overview's line. An agent can now propose a paper and withdraw it; it still changes nothing in the dossier. Where the build adds detail to the decision:
+
+- **Migration 0102** adds `agent_proposals` and `audit_events.actor_agent_id`.
+- **Three agent routes:** `GET` and `POST /agent/proposals`, and `POST /agent/proposals/:id/withdraw`. A test holds the whole list of agent routes, so a new one is a deliberate change.
+- **An unreadable first day** may be left out, although a document needs one: the page says the agent could not read it, and the administrator must fill it in before recording.
+- **Any field that is not part of a proposal is refused,** `checkedOn`, `checkedBy` and `note` included. So are invisible and direction-changing characters, which could make a reference read as something else.
+- **Whose paper it is cannot be changed** while recording. If the agent chose the wrong company or worker, reject the proposal. For a worker, the page names the employer, to tell two people with the same name apart.
+- **"Looks the same"** means the same kind, name and last day, and the same reference unless one has none. It is a hint and blocks nothing.
+- **The recorded document gets its own id** from the server, never the one the agent chose.
+- **A repeated request about a decided proposal** can be compared only by its kind, since its contents are gone.
+- **Revoking an agent deletes what it proposed and still waits.** Giving it a new key does not.
+- **The agent learns only the outcome,** not who decided or what was recorded instead.
+- **The page lists the 50 oldest** and says how many wait. Rows of decided proposals go after the company's audit period; without one they stay.
+- **The menu entry** is always there for administrators, also without an agent. The demo company holds no proposals.

@@ -316,6 +316,7 @@ export class Shell {
       items.push({ path: '/workers', label: 'nav.workers', icon: 'workers' });
       items.push({ path: '/people', label: 'nav.people', icon: 'people' });
       items.push({ path: '/dossier', label: 'nav.dossier', icon: 'payroll' });
+      items.push({ path: '/to-review', label: 'review.title', icon: 'official' });
       items.push({ path: '/customers', label: 'nav.customers', icon: 'customers' });
       items.push({ path: '/quotations', label: 'quotes.nav', icon: 'payroll' });
       items.push({ path: '/invoices', label: 'nav.invoices', icon: 'payroll' });

@@ -1,7 +1,6 @@
 /**
- * The company's own agents (ADR 0071, step 1): administrators make, re-key and revoke them, and an
- * agent reads the few fields its permissions name. An agent changes nothing yet; proposals are the
- * next step.
+ * The company's own agents (ADR 0071): administrators make, re-key and revoke them, and an agent
+ * reads the few fields its permissions name. What it proposes is in agent-proposals.ts.
  */
 import {
   AGENT_KEY_PREFIX,
@@ -168,7 +167,7 @@ export async function replaceAgentKey(
   return replaced ? answer(deps, id, key) : fail({ kind: 'conflict', reason: 'stale-version' });
 }
 
-/** Ends an agent for good. Revoking a revoked agent returns it unchanged. */
+/** Ends an agent for good, with its waiting proposals. Revoking a revoked agent returns it unchanged. */
 export async function revokeAgent(
   deps: AgentDeps,
   actor: Actor | null,
@@ -229,14 +228,13 @@ export interface AgentPapers {
 }
 
 /**
- * The subjects an agent may match a paper to, with their current papers. Every field is listed
- * here by name, so a column added to a record never reaches an agent by itself.
+ * Whom this agent may read about and propose papers for: active subcontractors with company
+ * papers, and active workers engaged today or starting within 30 days with worker papers.
  */
-export async function readAgentPapers(
+export async function agentSubjects(
   deps: AgentReadDeps,
-  agent: AgentActor | null,
-): Promise<Result<AgentPapers>> {
-  if (agent === null) return fail({ kind: 'unauthenticated' });
+  agent: AgentActor,
+): Promise<Pick<AgentPapers, 'today' | 'companies' | 'workers'>> {
   const [employers, today] = await Promise.all([
     deps.store.listEmployers(),
     deps.companyTimeZone().then((timeZone) => localDateIn(new Date(deps.clock.now()), timeZone)),
@@ -266,6 +264,19 @@ export async function readAgentPapers(
     });
   }
 
+  return { today, companies, workers };
+}
+
+/**
+ * The subjects an agent may match a paper to, with their current papers. Every field is listed
+ * here by name, so a column added to a record never reaches an agent by itself.
+ */
+export async function readAgentPapers(
+  deps: AgentReadDeps,
+  agent: AgentActor | null,
+): Promise<Result<AgentPapers>> {
+  if (agent === null) return fail({ kind: 'unauthenticated' });
+  const { today, companies, workers } = await agentSubjects(deps, agent);
   const documents = await deps.dossier.listCurrentFor({
     employerIds: companies.map((company) => company.id),
     workerIds: workers.map((worker) => worker.id),

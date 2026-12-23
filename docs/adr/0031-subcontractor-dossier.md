@@ -137,3 +137,7 @@ Built locally with synthetic data. Where the build differs in detail from the am
 ## Amendment, 6 December 2026: onward subcontracting (Fable review)
 
 Accepted by the agent on 6 December 2026. The register now holds the instrument: the Act of 15 May 2024, art. 147, forbids a subcontractor in construction to pass on the whole of its contract or to keep only the coordination. The dossier line names that rule and asks to check that the company carries out part of the work itself; it judges nothing. The posted-worker line says a Limosa declaration is due before the work starts unless an exemption applies; for an A1 it still says to ask an adviser. See the [Fable review](../legal-sources.md#older-readings-6-december-2026).
+
+## Amendment, 23 December 2026: values proposed by the company's agent
+
+Accepted by the project owner with [ADR 0071](0071-company-agents.md). An administrator still records every document. The values may now come from a proposal of the company's own agent, which the administrator checks, corrects and records on **To review**. A proposal is not a dossier document, no copy is stored, and that a person saw the original is ticked by that person only.

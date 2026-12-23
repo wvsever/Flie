@@ -180,6 +180,17 @@ export interface RetentionStore {
    */
   deleteSpentProjectLinks(beforeIso: string, beforeDate: LocalDate, limit: number): Promise<number>;
   /**
+   * Ends proposals of the company's agents (ADR 0071) waiting since before `waitingBefore` and
+   * deletes what they said; deletes those decided before `decidedBefore`, none when it is null.
+   * Returns how many expired.
+   */
+  endAgentProposals(
+    waitingBefore: string,
+    decidedBefore: string | null,
+    now: string,
+    limit: number,
+  ): Promise<number>;
+  /**
    * Clears the link from a site's coordinator to a person in Flie (BC23) on sites archived before
    * `beforeIso`, keeping the company and the dates.
    */

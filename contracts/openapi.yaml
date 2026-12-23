@@ -1267,7 +1267,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     post:
       operationId: revokeAgent
-      summary: End an agent for good. Administrators only; revoking a revoked agent returns it unchanged.
+      summary: End an agent for good, with its waiting proposals. Administrators only; again returns it unchanged.
       responses:
         '200':
           description: The revoked agent.
@@ -1345,6 +1345,200 @@ paths:
                     items: { $ref: '#/components/schemas/AgentPaper' }
         '401': { $ref: '#/components/responses/Problem' }
         '429': { $ref: '#/components/responses/Problem' }
+  /agent/proposals:
+    get:
+      operationId: listOwnAgentProposals
+      summary: The agent's own proposals, waiting ones first (ADR 0071).
+      description: >-
+        At most 400. Once a proposal no longer waits, only its id, kind, state and times remain; what was
+        recorded instead and by whom is not told.
+      security:
+        - agentKey: []
+      responses:
+        '200':
+          description: The proposals.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [proposals]
+                properties:
+                  proposals:
+                    type: array
+                    items: { $ref: '#/components/schemas/AgentProposal' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: proposeAgentPaper
+      summary: Propose a paper for the dossier; an administrator records or rejects it (ADR 0071).
+      description: >-
+        For exactly one subject from GET /agent/papers (404 for any other). Leave out a date or reference you
+        cannot read; never guess. Any field not listed here is refused (422 not-allowed), checkedOn included:
+        only a person can say they saw the original. The id is chosen by the agent: the same request again
+        answers 200, and the id with other values is 409 mutation-reused. At most 200 waiting per agent
+        (409 too-many-proposals). Audited under the agent.
+      security:
+        - agentKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, kind, source]
+              properties:
+                id: { type: string, format: uuid }
+                companyId: { type: string, format: uuid }
+                workerId: { type: string, format: uuid }
+                kind: { $ref: '#/components/schemas/AgentPaperKind' }
+                label:
+                  type: [string, 'null']
+                  maxLength: 60
+                  description: Required for qualification and other; refused for the rest.
+                reference: { type: [string, 'null'], maxLength: 40 }
+                issuingCountry: { type: [string, 'null'], description: Only for an A1. }
+                validFrom: { type: [string, 'null'], format: date }
+                validUntil: { type: [string, 'null'], format: date }
+                source:
+                  type: string
+                  minLength: 1
+                  maxLength: 160
+                  description: Where the agent found it, shown as plain text in the agent's words.
+      responses:
+        '200':
+          description: A replay of the same request.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentProposal' }
+        '201':
+          description: Waiting for an administrator.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentProposal' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /agent/proposals/{id}/withdraw:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: withdrawAgentProposal
+      summary: Withdraw the agent's own waiting proposal (ADR 0071).
+      description: Its contents are deleted. Again returns it unchanged; 409 proposal-decided once decided.
+      security:
+        - agentKey: []
+      responses:
+        '200':
+          description: The withdrawn proposal.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentProposal' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /agent-proposals:
+    get:
+      operationId: listAgentProposals
+      summary: What the company's agents proposed and still waits (ADR 0071). Administrators only.
+      description: The 50 oldest, each beside its subject's current papers of the same kind.
+      responses:
+        '200':
+          description: Waiting proposals.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [waiting, proposals]
+                properties:
+                  waiting: { type: integer, description: 'All that wait, also those not listed.' }
+                  proposals:
+                    type: array
+                    items: { $ref: '#/components/schemas/ProposalToReview' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /agent-proposals/count:
+    get:
+      operationId: countAgentProposals
+      summary: How many proposals wait. Administrators only.
+      responses:
+        '200':
+          description: The number.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [waiting]
+                properties:
+                  waiting: { type: integer }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /agent-proposals/{id}/record:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: recordAgentProposal
+      summary: Record a proposal in the dossier as this administrator. Administrators only.
+      description: >-
+        Adds the document with every check of adding one by hand, and marks the proposal, both or neither. A
+        field left out keeps the proposed value; whose paper it is cannot be changed. 409 proposal-decided when
+        it no longer waits, 409 too-many-documents. Audited with the names of the changed fields, never values.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                kind: { $ref: '#/components/schemas/AgentPaperKind' }
+                label: { type: [string, 'null'], maxLength: 60 }
+                reference: { type: [string, 'null'], maxLength: 40 }
+                issuingCountry: { type: [string, 'null'] }
+                validFrom: { type: string, format: date }
+                validUntil: { type: [string, 'null'], format: date }
+                checkedOn:
+                  type: [string, 'null']
+                  format: date
+                  description: When this administrator saw the original.
+      responses:
+        '201':
+          description: The recorded document.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [document]
+                properties:
+                  document: { $ref: '#/components/schemas/DossierDocument' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /agent-proposals/{id}/reject:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: rejectAgentProposal
+      summary: Reject a proposal; its contents are deleted. Administrators only.
+      description: 409 proposal-decided when it no longer waits. Audited.
+      responses:
+        '200':
+          description: Rejected.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [state]
+                properties:
+                  state: { type: string, const: rejected }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
   /dossier:
     get:
       operationId: getDossier
@@ -10744,6 +10938,95 @@ components:
       properties:
         agent: { $ref: '#/components/schemas/Agent' }
         key: { type: [string, 'null'], description: Shown once. }
+    AgentPaperKind:
+      type: string
+      enum: [limosa, a1, work-permit, qualification, liability-insurance, accident-insurance, other]
+    AgentProposal:
+      type: object
+      description: Contents are null once it no longer waits.
+      required:
+        [
+          id,
+          state,
+          kind,
+          companyId,
+          workerId,
+          label,
+          reference,
+          issuingCountry,
+          validFrom,
+          validUntil,
+          source,
+          createdAt,
+          decidedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        state: { type: string, enum: [waiting, recorded, rejected, withdrawn, expired] }
+        kind: { $ref: '#/components/schemas/AgentPaperKind' }
+        companyId: { type: [string, 'null'], format: uuid }
+        workerId: { type: [string, 'null'], format: uuid }
+        label: { type: [string, 'null'] }
+        reference: { type: [string, 'null'] }
+        issuingCountry: { type: [string, 'null'] }
+        validFrom: { type: [string, 'null'], format: date }
+        validUntil: { type: [string, 'null'], format: date }
+        source: { type: [string, 'null'] }
+        createdAt: { type: string, format: date-time }
+        decidedAt: { type: [string, 'null'], format: date-time }
+    ProposalToReview:
+      type: object
+      required:
+        [
+          id,
+          agentName,
+          source,
+          createdAt,
+          workerId,
+          employerId,
+          subjectName,
+          workerEmployerName,
+          kind,
+          label,
+          reference,
+          issuingCountry,
+          validFrom,
+          validUntil,
+          current,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        agentName: { type: string }
+        source: { type: string, maxLength: 160, description: "The agent's words; never a link." }
+        createdAt: { type: string, format: date-time }
+        workerId: { type: [string, 'null'], format: uuid }
+        employerId: { type: [string, 'null'], format: uuid }
+        subjectName: { type: string }
+        workerEmployerName: { type: [string, 'null'] }
+        kind: { $ref: '#/components/schemas/AgentPaperKind' }
+        label: { type: [string, 'null'] }
+        reference: { type: [string, 'null'] }
+        issuingCountry: { type: [string, 'null'] }
+        validFrom:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: Null when the agent could not read it.,
+          }
+        validUntil: { type: [string, 'null'], format: date }
+        current:
+          type: array
+          description: The subject's current papers of the same kind.
+          items:
+            type: object
+            required: [id, label, reference, validFrom, validUntil, looksSame]
+            properties:
+              id: { type: string, format: uuid }
+              label: { type: [string, 'null'] }
+              reference: { type: [string, 'null'] }
+              validFrom: { type: string, format: date }
+              validUntil: { type: [string, 'null'], format: date }
+              looksSame: { type: boolean, description: A hint only. }
     AgentPaper:
       type: object
       required:

@@ -94,7 +94,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Economic unemployment in PC 124 decision (proposed) | [docs/adr/0064-economic-unemployment-pc124.md](adr/0064-economic-unemployment-pc124.md) |
 | Ground works and utility plans decision | [docs/adr/0066-ground-works-and-utility-plans.md](adr/0066-ground-works-and-utility-plans.md) |
 | Ground works plans note and Walloon notice decision (accepted, built) | [docs/adr/0069-ground-works-gap-and-walloon-notice.md](adr/0069-ground-works-gap-and-walloon-notice.md) |
-| Company agents decision (accepted, first step built) | [docs/adr/0071-company-agents.md](adr/0071-company-agents.md) |
+| Company agents decision (accepted, first two steps built) | [docs/adr/0071-company-agents.md](adr/0071-company-agents.md) |
 | Site diary decision | [docs/adr/0051-site-diary.md](adr/0051-site-diary.md) |
 | Permit reminders by e-mail decision | [docs/adr/0052-permit-reminders-by-email.md](adr/0052-permit-reminders-by-email.md) |
 | Another company's crew decision | [docs/adr/0047-another-companys-crew.md](adr/0047-another-companys-crew.md) |

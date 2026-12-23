@@ -226,6 +226,13 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO expense_receipt_rejections (receipt_id, round, worksite_id, spent_on, amount_cents, category, decision_reason, decided_by, decided_at, mutation_id, request_sha256, resubmitted_at) SELECT id, 1, worksite_id, spent_on, 1520, category, 'Wrong amount (demo)', ?, ?, ?, ?, ? FROM expense_receipts WHERE submitted_by = ?",
     ).bind(DEMO.supervisor, at, crypto.randomUUID(), 'f'.repeat(64), at, DEMO.employee),
+    // An agent proposed a paper about Robin that nobody decided yet (ADR 0071).
+    env.DB.prepare(
+      "INSERT INTO agents (id, display_name, company_papers, worker_papers, key_hash, key_expires_at, key_days, created_by, created_at) VALUES ('6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c71', 'Assistant (demo)', 0, 1, 'none', ?1, 90, ?2, ?1)",
+    ).bind(at, DEMO.admin),
+    env.DB.prepare(
+      "INSERT INTO agent_proposals (id, agent_id, kind, worker_id, reference, source, created_at) VALUES ('6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c72', '6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c71', 'a1', ?, 'A1-DEMO', 'mail (demo)', ?)",
+    ).bind(ROBIN, at),
     // Robin is linked as the execution coordinator of the harbour site (BC23, ADR 0046
     // amendment of 6 December 2026).
     env.DB.prepare(
@@ -267,6 +274,7 @@ describe('personal data export', () => {
         'absenceRequests',
         'absences',
         'agencyInvoiceLines',
+        'agentProposals',
         'assignments',
         'auditEvents',
         'crewMessagesReceived',

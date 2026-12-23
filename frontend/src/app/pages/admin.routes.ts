@@ -12,6 +12,8 @@ export const ADMIN_ROUTES: Routes = [
   { path: 'workers', loadComponent: () => import('./workers').then((m) => m.Workers) },
   { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
+  // What the company's agents proposed (ADR 0071).
+  { path: 'to-review', loadComponent: () => import('./to-review').then((m) => m.ToReview) },
   // Counterparty withholding checks (BC3, ADR 0041), linked from the dossier.
   {
     path: 'withholding-checks',

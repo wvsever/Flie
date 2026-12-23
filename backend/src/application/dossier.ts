@@ -13,6 +13,7 @@ import {
   DOCUMENTS_PER_SUBJECT,
   readDocument,
   readPosting,
+  type DocumentFields,
   type DocumentKind,
   type DossierDocument,
   type PostingStatus,
@@ -97,7 +98,7 @@ type Body = Readonly<Record<string, unknown>>;
 const asBody = (raw: unknown): Body =>
   typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Body) : {};
 
-function administrator(actor: Actor | null): Result<Actor> {
+export function dossierAdministrator(actor: Actor | null): Result<Actor> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   if (!hasPermission(actor.role, 'workers:manage')) return fail({ kind: 'forbidden' });
   return ok(actor);
@@ -112,7 +113,7 @@ export async function readDossier(
     readonly onwardSubcontracting: OnwardSubcontracting[];
   }>
 > {
-  const allowed = administrator(actor);
+  const allowed = dossierAdministrator(actor);
   if (!allowed.ok) return allowed;
   const [documents, onwardSubcontracting] = await Promise.all([
     deps.dossier.list(),
@@ -121,13 +122,37 @@ export async function readDossier(
   return ok({ documents, onwardSubcontracting });
 }
 
+/** A document ready to add, once its subject is known and still has room; adds nothing itself. */
+export async function newDocument(
+  deps: DossierDeps,
+  actor: Actor,
+  owner: Pick<DossierDocument, 'id' | 'workerId' | 'employerId'>,
+  fields: DocumentFields,
+): Promise<Result<DossierDocument>> {
+  const { workerId, employerId } = owner;
+  // Unknown identifiers answer 404, so an id reveals nothing.
+  const found =
+    workerId !== null
+      ? (await deps.store.getWorker(workerId)) !== null
+      : employerId !== null && (await deps.store.getEmployer(employerId)) !== null;
+  if (!(UUID.test(workerId ?? employerId ?? '') && found)) return fail({ kind: 'not-found' });
+  if ((await deps.dossier.countCurrent({ workerId, employerId })) >= DOCUMENTS_PER_SUBJECT)
+    return fail({ kind: 'conflict', reason: 'too-many-documents' });
+  return ok({
+    ...owner,
+    ...fields,
+    checkedBy: fields.checkedOn === null ? null : actor.userId,
+    version: 1,
+  });
+}
+
 /** Adds a document; the id is chosen by the browser, so the same request again returns it. */
 export async function addDocument(
   deps: DossierDeps,
   actor: Actor | null,
   raw: unknown,
 ): Promise<Result<{ readonly document: DossierDocument; readonly replayed: boolean }>> {
-  const allowed = administrator(actor);
+  const allowed = dossierAdministrator(actor);
   if (!allowed.ok) return allowed;
   const body = asBody(raw);
   const id = body['id'];
@@ -152,23 +177,9 @@ export async function addDocument(
       ? ok({ document: existing, replayed: true })
       : fail({ kind: 'conflict', reason: 'mutation-reused' });
 
-  // Unknown identifiers answer 404, so an id reveals nothing.
-  const found =
-    workerId !== null
-      ? (await deps.store.getWorker(workerId)) !== null
-      : employerId !== null && (await deps.store.getEmployer(employerId)) !== null;
-  if (!(UUID.test(workerId ?? employerId ?? '') && found)) return fail({ kind: 'not-found' });
-  if ((await deps.dossier.countCurrent({ workerId, employerId })) >= DOCUMENTS_PER_SUBJECT)
-    return fail({ kind: 'conflict', reason: 'too-many-documents' });
-
-  const document: DossierDocument = {
-    id,
-    workerId,
-    employerId,
-    ...read.fields,
-    checkedBy: read.fields.checkedOn === null ? null : allowed.value.userId,
-    version: 1,
-  };
+  const made = await newDocument(deps, allowed.value, { id, workerId, employerId }, read.fields);
+  if (!made.ok) return made;
+  const document = made.value;
   if ((await deps.dossier.create(allowed.value.userId, document, deps.clock.now())) === 'duplicate')
     return fail({ kind: 'conflict', reason: 'mutation-reused' });
   return ok({ document, replayed: false });
@@ -181,7 +192,7 @@ export async function updateDocument(
   id: string,
   raw: unknown,
 ): Promise<Result<DossierDocument>> {
-  const allowed = administrator(actor);
+  const allowed = dossierAdministrator(actor);
   if (!allowed.ok) return allowed;
   const current = UUID.test(id) ? await deps.dossier.get(id) : null;
   if (current === null) return fail({ kind: 'not-found' });
@@ -215,7 +226,7 @@ export async function setPosting(
   id: string,
   raw: unknown,
 ): Promise<Result<Engagement>> {
-  const allowed = administrator(actor);
+  const allowed = dossierAdministrator(actor);
   if (!allowed.ok) return allowed;
   const current = UUID.test(id) ? await deps.store.getEngagement(id) : null;
   if (current === null) return fail({ kind: 'not-found' });

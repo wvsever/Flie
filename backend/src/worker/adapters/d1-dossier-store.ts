@@ -154,21 +154,34 @@ export class D1DossierStore implements DossierStore {
       );
   }
 
+  /**
+   * Adds a document with its audit event, for a batch of its own or after another statement whose
+   * change it depends on.
+   */
+  adding(
+    actorId: string,
+    document: DossierDocument,
+    now: string,
+    when: 'always' | 'after-a-change',
+  ): D1PreparedStatement[] {
+    return [
+      this.db
+        .prepare(
+          `INSERT INTO dossier_documents (id, worker_id, employer_id, ${COLUMNS.join(', ')}, version, created_at, updated_at)
+           SELECT ?, ?, ?, ${COLUMNS.map(() => '?').join(', ')}, 1, ?, ?${when === 'always' ? '' : ' WHERE changes() = 1'}`,
+        )
+        .bind(document.id, document.workerId, document.employerId, ...values(document), now, now),
+      this.audit(actorId, 'dossier.document-added', document, now),
+    ];
+  }
+
   async create(
     actorId: string,
     document: DossierDocument,
     now: string,
   ): Promise<'created' | 'duplicate'> {
     try {
-      await this.db.batch([
-        this.db
-          .prepare(
-            `INSERT INTO dossier_documents (id, worker_id, employer_id, ${COLUMNS.join(', ')}, version, created_at, updated_at)
-             VALUES (?, ?, ?, ${COLUMNS.map(() => '?').join(', ')}, 1, ?, ?)`,
-          )
-          .bind(document.id, document.workerId, document.employerId, ...values(document), now, now),
-        this.audit(actorId, 'dossier.document-added', document, now),
-      ]);
+      await this.db.batch(this.adding(actorId, document, now, 'always'));
       return 'created';
     } catch (error: unknown) {
       if (error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message)) return 'duplicate';

@@ -1,4 +1,5 @@
 import type { AgentStore, NewAgent, StoredAgent } from '../../application/agent-ports';
+import { CLEAR_PROPOSAL } from './d1-agent-proposal-store';
 
 interface Row {
   id: string;
@@ -137,6 +138,13 @@ export class D1AgentStore implements AgentStore {
         )
         .bind(now, actorId, id),
       this.audit(actorId, 'agent.revoked', id, now),
+      // A revoked agent may have been misled or its key leaked: nothing it proposed keeps waiting.
+      this.db
+        .prepare(
+          `UPDATE agent_proposals SET state = 'withdrawn', decided_at = ?, decided_by = ?, ${CLEAR_PROPOSAL}
+           WHERE agent_id = ? AND state = 'waiting'`,
+        )
+        .bind(now, actorId, id),
     ]);
   }
 

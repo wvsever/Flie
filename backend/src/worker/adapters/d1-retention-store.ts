@@ -28,6 +28,7 @@ import type {
   RetentionYears,
   SweepRecord,
 } from '../../application/retention-ports';
+import { CLEAR_PROPOSAL } from './d1-agent-proposal-store';
 
 /** Where the record an audit event describes lives; looked up by primary key. */
 const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
@@ -52,6 +53,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'vehicle-assignment': 'SELECT 1 FROM vehicle_assignments r WHERE r.id = a.resource_id',
   trip: 'SELECT 1 FROM vehicle_trips r WHERE r.id = a.resource_id',
   agent: 'SELECT 1 FROM agents r WHERE r.id = a.resource_id',
+  'agent-proposal': 'SELECT 1 FROM agent_proposals r WHERE r.id = a.resource_id',
   'project-link': 'SELECT 1 FROM project_links r WHERE r.id = a.resource_id',
   customer: 'SELECT 1 FROM customers r WHERE r.id = a.resource_id',
   'customer-invitation': 'SELECT 1 FROM customer_invitations r WHERE r.id = a.resource_id',
@@ -666,6 +668,31 @@ export class D1RetentionStore implements RetentionStore {
       .bind(beforeIso, beforeDate, limit)
       .run();
     return changes(result);
+  }
+
+  async endAgentProposals(
+    waitingBefore: string,
+    decidedBefore: string | null,
+    now: string,
+    limit: number,
+  ): Promise<number> {
+    const [expired] = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE agent_proposals SET state = 'expired', decided_at = ?1, ${CLEAR_PROPOSAL}
+           WHERE id IN (SELECT id FROM agent_proposals
+                        WHERE state = 'waiting' AND created_at < ?2 LIMIT ?3)`,
+        )
+        .bind(now, waitingBefore, limit),
+      // A null cutoff matches nothing.
+      this.db
+        .prepare(
+          `DELETE FROM agent_proposals WHERE id IN (
+             SELECT id FROM agent_proposals WHERE state <> 'waiting' AND decided_at < ?1 LIMIT ?2)`,
+        )
+        .bind(decidedBefore, limit),
+    ]);
+    return expired === undefined ? 0 : changes(expired);
   }
 
   async clearSpentCoordinatorLinks(beforeIso: string, now: string, limit: number): Promise<number> {

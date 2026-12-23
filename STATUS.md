@@ -68,7 +68,8 @@
 
 #### The company's own agent
 
-- Administrators give the company's own AI agent a key of its own under **Settings → Agents** ([ADR 0071](docs/adr/0071-company-agents.md), accepted, first step): it expires, can be replaced or revoked at once, and works only on its own read-only routes. An agent reads the names of subcontractors or, as a separate permission, of engaged workers, with their current dossier papers. It cannot propose or change anything yet; proposals for an administrator to record, and the MCP program that connects an agent, are the next steps and are not built.
+- Administrators give the company's own AI agent a key of its own under **Settings → Agents** ([ADR 0071](docs/adr/0071-company-agents.md), accepted, first two steps): it expires, can be replaced or revoked at once, and works only on its own routes. An agent reads the names of subcontractors or, as a separate permission, of engaged workers, with their current dossier papers.
+- An agent proposes a paper for the dossier and says where it found it. It waits under **More → To review**, with a count on the Overview, until an administrator corrects and records it or rejects it, one at a time; nothing else in Flie reads it before that. The MCP program that connects an agent, and a guide for it, are the next step and are not built; no real agent has been connected.
 
 #### Readiness and safety
 

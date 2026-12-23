@@ -372,6 +372,16 @@ const SECTIONS: readonly {
           FROM dossier_documents WHERE worker_id = ?1 ORDER BY valid_from`,
   },
   {
+    // What the company's agents propose about them and still waits (ADR 0071).
+    name: 'agentProposals',
+    by: 'worker',
+    sql: `SELECT p.id, a.display_name AS agent, p.kind, p.label, p.reference,
+            p.issuing_country AS issuingCountry, p.valid_from AS validFrom,
+            p.valid_until AS validUntil, p.source, p.created_at AS createdAt
+          FROM agent_proposals p JOIN agents a ON a.id = p.agent_id
+          WHERE p.worker_id = ?1 ORDER BY p.created_at`,
+  },
+  {
     // Lending notes about them (BC26, ADR 0047 amendment): the borrowing company, the days and
     // the permission or notice reference the company recorded.
     name: 'lendingNotes',
@@ -743,6 +753,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
+      // What an agent proposed about them (ADR 0071); decided proposals no longer name anyone.
+      this.db.prepare('DELETE FROM agent_proposals WHERE worker_id = ?1').bind(w),
       // Photos of snags they took (BC19, ADR 0040); the snags themselves stay, signed by the label.
       snagPhotos,
       // Photos of ground findings they took (BC27, ADR 0066); the findings stay under the label.
