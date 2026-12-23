@@ -1,0 +1,714 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-67fc010e-d47c-4f7d-bd4d-3b5284a4949e",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1085,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-40ec0ace09328048f9a833ae",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+      "startedAt": "2026-12-23T19:56:26Z",
+      "completedAt": "2026-12-23T20:01:20Z",
+      "assigned": [
+        "lk-20c462d7-0f4b-4a55-8d2d-4d39dd15d0e4",
+        "lk-325bfcf5-c193-43ec-93be-67ae6b3d6ad6",
+        "lk-45f7f24c-4bdf-4846-b338-e05e5fddc21b",
+        "lk-5c93f4ac-a5dc-459c-ba60-3c7f147668f4",
+        "lk-5eb64146-ae50-4668-8dc3-f6dac509f450",
+        "lk-8e3b9b81-9844-4d02-99c1-3e04bd50fd71",
+        "lk-9bec2a04-1cf7-4f3c-aa98-f9dbea41a722",
+        "lk-a1ef41bf-0f96-489a-ba68-5867006e620f",
+        "lk-a7efa27e-7c78-4477-b590-80aabb1616fc",
+        "lk-b3e938dd-5f03-4367-b5a5-b7955d6f06b8",
+        "lk-c3a006e8-ae94-428e-9469-85c41e2e846c",
+        "lk-f574fa51-cbd1-40d1-b654-136d5223491c"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-20c462d7-0f4b-4a55-8d2d-4d39dd15d0e4",
+          "inputSha256": "e4a287a089679264c80ced92e40142e5f2c5e891e14e55247be411d90efcd33a",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Art. 39/1, first subparagraph, 1\u00b0 (show the equipment used, triggered by a request) and 2\u00b0 (carry out each inspection of VLAREM II art. 5.16.3.3, \u00a7 3, 4\u00b0 correctly and interpret the results correctly) are two separate use requirements with different triggers and different compliance facts; the record still joins them, which is the defect for which the compound predecessor was split.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "Split into one record for art. 39/1, first subparagraph, 1\u00b0 (show the equipment on request) and one for 2\u00b0 (correct execution of the inspection and correct interpretation of its results), each with actor evidence e1.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a24c2252bf52bf39e24ac122",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75218895d2230b033e383519",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0cafff3531c292a2941c89a9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the VLAREL decree and its amending decrees (only the archived Codex consolidation was read)."
+          ],
+          "attestation": {
+            "propositionSha256": "e4a287a089679264c80ced92e40142e5f2c5e891e14e55247be411d90efcd33a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "VLAREL art. 39/1 binds recognised airco-energy experts (art. 6, 1\u00b0, f)), natural persons who may be employed by HVAC installation and building-services contractors in Flanders.",
+            "blind": true
+          },
+          "notes": "Quotations match art. 39/1 (vanaf 2026-01-01), the only version in the archived VLAREL text; no future version. Actor, scope (art. 6, 1\u00b0, f)) and reference to VLAREM II art. 5.16.3.3, \u00a7 3, 4\u00b0 checked; content correct, only atomicity blocks."
+        },
+        {
+          "propositionId": "lk-325bfcf5-c193-43ec-93be-67ae6b3d6ad6",
+          "inputSha256": "4455ec2db3f734c9a461fd7a68d5c0e024af5ba70bd65de76750090170a8cd29",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a2f55c5bc4aae5cbaf3e09c5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-74af18caec36e0f8648a9ff1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5e66257c3c50671a5a39ea76",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40af349db8ce4902ccd16f5e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92c93f871f810ae9ca235d5a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-25a282975625d7921b7f5234",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6a50d54d2fddfcefb4c8a905",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ffdbd49b3cf6a7806733f38",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-c3a006e8-ae94-428e-9469-85c41e2e846c": "f5b6f8475ff0a6090e0f729bf998437ea934e5f03b72683c0332778f62ee0226"
+          },
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the VLAREL decree and its amending decrees (only the archived Codex consolidation was read)."
+          ],
+          "attestation": {
+            "propositionSha256": "4455ec2db3f734c9a461fd7a68d5c0e024af5ba70bd65de76750090170a8cd29",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "VLAREL art. 54/1 and art. 55, \u00a7 2/2 bind holders of VLAREL recognitions such as fuel, refrigeration and fire-protection technicians and drilling companies, common in Flemish construction and installation firms.",
+            "blind": true
+          },
+          "notes": "Quotations match art. 55, \u00a7 2/2 (vanaf 2025-01-01 tot 2026-12-31) and the same paragraph in art. 55 vanaf 2027-01-01; thirty-day periods, start on the date the formal notice is sent, suspension until payment and lapse by right are correct. The record rightly says \u00a7 2/2 does not name who sends the notice. No other ACTIVE record states \u00a7 2/2."
+        },
+        {
+          "propositionId": "lk-45f7f24c-4bdf-4846-b338-e05e5fddc21b",
+          "inputSha256": "42a00ca2b94fd0d305bb02ec7949a51d6bc40429d4e0affc40b4de42d591621b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-bc89f6459e3f72dfe019f4ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-845b0f007a8dcbd78183f0e1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-308148606eb1e7f5dcd435ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-092a2bc275e1c228fb9e8f81",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 53/6 version from 1 January 2027: points 7\u00b0 to 10\u00b0, 12\u00b0 and 13\u00b0 unchanged, only 11\u00b0 added"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the VLAREL decree and its amending decrees (only the archived Codex consolidation was read)."
+          ],
+          "attestation": {
+            "propositionSha256": "42a00ca2b94fd0d305bb02ec7949a51d6bc40429d4e0affc40b4de42d591621b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "VLAREL art. 53/6 binds recognised drilling companies (art. 6, 7\u00b0, a)), which carry out boreholes and construction-site dewatering for Belgian construction projects in Flanders.",
+            "blind": true
+          },
+          "notes": "Quotation matches art. 53/6, 8\u00b0 (vanaf 2025-04-08 tot 2026-12-31); same wording in the version from 2027-01-01 (only 11\u00b0 added). Actor, content of the inventory and five-year scope correct."
+        },
+        {
+          "propositionId": "lk-5c93f4ac-a5dc-459c-ba60-3c7f147668f4",
+          "inputSha256": "628c9e20f6b0b20b2b8c9b9b94a4845eecc34292a12365abc8d7401d901f9dbf",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Points 4\u00b0 (keep the inspection data traceably, retain data and reports at least three years for the competent division and the art. 58/2 inspection body) and 5\u00b0 (keep an overview list of the previous calendar year's inspections) are two record-keeping duties with different objects; both are standing record-keeping duties of the same actor without a separate trigger, so joining them is tolerable but a split would be cleaner.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "proposedCorrection": "Optionally split point 5\u00b0 (overview list) from point 4\u00b0 (inspection data and report retention)."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a24c2252bf52bf39e24ac122",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75218895d2230b033e383519",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0cafff3531c292a2941c89a9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the VLAREL decree and its amending decrees (only the archived Codex consolidation was read)."
+          ],
+          "attestation": {
+            "propositionSha256": "628c9e20f6b0b20b2b8c9b9b94a4845eecc34292a12365abc8d7401d901f9dbf",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "VLAREL art. 39/1 binds recognised airco-energy experts (art. 6, 1\u00b0, f)), natural persons who may be employed by HVAC installation and building-services contractors in Flanders.",
+            "blind": true
+          },
+          "notes": "Quotations match art. 39/1 (vanaf 2026-01-01), first subparagraph, 4\u00b0 and 5\u00b0; the three-year minimum, the addressees (bevoegde afdeling, keuringsinstelling of art. 58/2) and the previous-calendar-year scope are correctly stated. No future version in the archive."
+        },
+        {
+          "propositionId": "lk-5eb64146-ae50-4668-8dc3-f6dac509f450",
+          "inputSha256": "451a7cc9735f0f309d680068fc354470b6a4e2331bb75465e737151136b4406b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The limitation says it was not verified whether the 2025 version of arts. 6.5.7.1 and 6.5.7.2 is still in force on 9 December 2026; the VLAREM II codex copies of 10 and 13 December 2026 show the same version (vanaf 2025-01-01) and no future version. The record is already in lifecycle SPLIT (successors lk-48513488 and lk-2d3cfaa0), which resolves its compound structure, so no further split is asked.",
+              "resolution": "OPEN",
+              "proposedCorrection": "No change needed on this historical record; carry the currency check into the successors if they repeat the limitation."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bf6830a23512227aff866b4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad2057b3fb29f367f1e29850",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-da22ed0b9544e428d3702f4d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9133059840163eac5e6d5a88",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78498d83e9de3a3fd789bb48",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-48ead7d927e1c88ddc1ddafc",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the VLAREM II amending decree that introduced the 2025 versions of chapter 6.5."
+          ],
+          "attestation": {
+            "propositionSha256": "451a7cc9735f0f309d680068fc354470b6a4e2331bb75465e737151136b4406b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "VLAREM II chapter 6.5 applies to private heating-oil storage installations that heating installers and renovation contractors in Flanders place, replace and control.",
+            "blind": true
+          },
+          "notes": "Historical record in lifecycle SPLIT. Quotations match VLAREM II arts. 6.5.7.1, 6.5.7.2 and 6.5.5.1, \u00a7 1 (vanaf 2025-01-01); the chapter 6.5 scope in art. 6.5.1.1 (private storage under 5,000 kg heating a building used mainly as a dwelling) is correctly described. The extraction-anomaly note on p-fd31c82a is accurate."
+        },
+        {
+          "propositionId": "lk-8e3b9b81-9844-4d02-99c1-3e04bd50fd71",
+          "inputSha256": "837bb57369c3e49890821a49c776c2605ab3b18684602a5cb13d1f904541b5bb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-bc89f6459e3f72dfe019f4ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-845b0f007a8dcbd78183f0e1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-308148606eb1e7f5dcd435ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-092a2bc275e1c228fb9e8f81",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 53/6 version from 1 January 2027: points 7\u00b0 to 10\u00b0, 12\u00b0 and 13\u00b0 unchanged, only 11\u00b0 added"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the VLAREL decree and its amending decrees (only the archived Codex consolidation was read)."
+          ],
+          "attestation": {
+            "propositionSha256": "837bb57369c3e49890821a49c776c2605ab3b18684602a5cb13d1f904541b5bb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "VLAREL art. 53/6 binds recognised drilling companies (art. 6, 7\u00b0, a)), which carry out boreholes and construction-site dewatering for Belgian construction projects in Flanders.",
+            "blind": true
+          },
+          "notes": "Quotation matches art. 53/6, 9\u00b0 (vanaf 2025-04-08 tot 2026-12-31); same wording from 2027-01-01. \"At least every two months\" (minimaal tweemaandelijks) and DOV format correctly stated."
+        },
+        {
+          "propositionId": "lk-9bec2a04-1cf7-4f3c-aa98-f9dbea41a722",
+          "inputSha256": "59d5b667d9e198770d5f17bd7e5db54d88d64f41a5c3aa446d1640a680a204b5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-bc89f6459e3f72dfe019f4ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-845b0f007a8dcbd78183f0e1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-308148606eb1e7f5dcd435ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-29bcdbf5c41399bc0d098737",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-21a8abe9eb453e638317e326",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c173523186ba029dda012685",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d39c921b1966fad187a5c447",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-284b0a5087c1acc8ee9a0d63",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-052c41a519fa0dac1bcb47a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-092a2bc275e1c228fb9e8f81",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 53/6 version from 1 January 2027: points 7\u00b0 to 10\u00b0, 12\u00b0 and 13\u00b0 unchanged, only 11\u00b0 added"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-8a43afdf-d5d4-459a-b13d-1fb56916d123": "a2477c5551341885ac3fdc8d66442097cc8dc9c7c4cf64fb9707bfb0a52962d5"
+          },
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts of VLAREL and VLAREM II and their amending decrees (only the archived Codex consolidations were read)."
+          ],
+          "attestation": {
+            "propositionSha256": "59d5b667d9e198770d5f17bd7e5db54d88d64f41a5c3aa446d1640a680a204b5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "VLAREL art. 53/6 binds recognised drilling companies (art. 6, 7\u00b0, a)), which carry out boreholes and construction-site dewatering for Belgian construction projects in Flanders.",
+            "blind": true
+          },
+          "notes": "Quotations match VLAREL art. 53/6, 12\u00b0 (both versions) and VLAREM II art. 5.53.6.1.1 and 5.53.6.1.2, \u00a7 2 (vanaf 2025-04-08), which have the same version in the VLAREM II codex copies of 10 and 13 December 2026 with no future version. Third-working-day terms, flow-meter data and the transitional exclusion (permitted or acknowledged before 1 July 2025 and started by 31 December 2026) are correct; the third subparagraph (moved or added meters, art. 5.53.3.3, \u00a7 6) is left to lk-8a43afdf, as stated. Not a duplicate of lk-8a43afdf: this record states the VLAREL recognition use requirement and depends on that record."
+        },
+        {
+          "propositionId": "lk-a1ef41bf-0f96-489a-ba68-5867006e620f",
+          "inputSha256": "b3351814a1f3d04326e42d8e6fa06bba6f8a8d2ccb59f3be48923f862829708b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a24c2252bf52bf39e24ac122",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75218895d2230b033e383519",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0cafff3531c292a2941c89a9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the VLAREL decree and its amending decrees (only the archived Codex consolidation was read)."
+          ],
+          "attestation": {
+            "propositionSha256": "b3351814a1f3d04326e42d8e6fa06bba6f8a8d2ccb59f3be48923f862829708b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "VLAREL art. 39/1 binds recognised airco-energy experts (art. 6, 1\u00b0, f)), natural persons who may be employed by HVAC installation and building-services contractors in Flanders.",
+            "blind": true
+          },
+          "notes": "Quotations match art. 39/1 (vanaf 2026-01-01), first subparagraph, 3\u00b0; the above-70 kW scope, addressee (exploitant van het gebouw) and report content are correct; no deadline is stated beyond \"na iedere keuring\". VLAREM II art. 5.16.3.3, \u00a7 3, 4\u00b0 (version from 1 January 2026, codex copy of 13 December 2026) confirms the five-yearly inspection by a recognised airco-energy expert."
+        },
+        {
+          "propositionId": "lk-a7efa27e-7c78-4477-b590-80aabb1616fc",
+          "inputSha256": "0f84a4c7180cb426bea195b401b5180bad7190b3c6fb0269a25b560d7ff0cd2b",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Art. 53/6, 7\u00b0 contains three separate use requirements: (a) works for classified installations only when the permit or acknowledged notification is available (a precondition limited to ingedeelde inrichtingen), (b) prior notification of the start of all drilling and backfilling works through the DOV web application to the competent division and the department (a notification duty covering all works), and (c) compliance with the applicable environmental conditions. They have different scopes, triggers and compliance facts, as the record's own condition notes; joining them repeats the compound defect for which lk-665d775a was split.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Split into a record for the permit/acknowledgement precondition for works on classified installations, a record for the prior start notification of all drilling and backfilling works through the DOV web application, and (optionally, or as a limitation) the general duty to comply with the applicable environmental conditions.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bc89f6459e3f72dfe019f4ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-845b0f007a8dcbd78183f0e1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-308148606eb1e7f5dcd435ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-092a2bc275e1c228fb9e8f81",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 53/6 version from 1 January 2027: points 7\u00b0 to 10\u00b0, 12\u00b0 and 13\u00b0 unchanged, only 11\u00b0 added"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the VLAREL decree and its amending decrees (only the archived Codex consolidation was read)."
+          ],
+          "attestation": {
+            "propositionSha256": "0f84a4c7180cb426bea195b401b5180bad7190b3c6fb0269a25b560d7ff0cd2b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "VLAREL art. 53/6 binds recognised drilling companies (art. 6, 7\u00b0, a)), which carry out boreholes and construction-site dewatering for Belgian construction projects in Flanders.",
+            "blind": true
+          },
+          "notes": "Quotations match art. 53/6, 7\u00b0 (vanaf 2025-04-08 tot 2026-12-31) and the identical point in the version from 2027-01-01. Content correct; only atomicity blocks."
+        },
+        {
+          "propositionId": "lk-b3e938dd-5f03-4367-b5a5-b7955d6f06b8",
+          "inputSha256": "5765c7ac0099b64db245f8ef38c67aa989d843d2596bb4772b8d5eaedd681097",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-bc89f6459e3f72dfe019f4ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-845b0f007a8dcbd78183f0e1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-308148606eb1e7f5dcd435ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-31a3d9a5f8de656e1954d3e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da69295135ab934e4098902b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d25c71d28919df1e643aaae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-092a2bc275e1c228fb9e8f81",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 53/6 version from 1 January 2027: points 7\u00b0 to 10\u00b0, 12\u00b0 and 13\u00b0 unchanged, only 11\u00b0 added"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts of VLAREL and VLAREM II and their amending decrees (only the archived Codex consolidations were read).",
+            "Code of good practice referred to in VLAREM II art. 5.53.6.6.1 (not needed for the claim)."
+          ],
+          "attestation": {
+            "propositionSha256": "5765c7ac0099b64db245f8ef38c67aa989d843d2596bb4772b8d5eaedd681097",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "VLAREL art. 53/6 binds recognised drilling companies (art. 6, 7\u00b0, a)), which carry out boreholes and construction-site dewatering for Belgian construction projects in Flanders.",
+            "blind": true
+          },
+          "notes": "Quotations match VLAREL art. 53/6, 13\u00b0 (both versions) and VLAREM II art. 5.53.6.6.1 (vanaf 2024-10-06), whose fourth subparagraph is the ten-yearly check and report; same version in the codex copies of 10 and 13 December 2026. The record correctly notes that point 13\u00b0 does not say from which event the two months run, and states the 31 December 2029 transitional first-check date."
+        },
+        {
+          "propositionId": "lk-c3a006e8-ae94-428e-9469-85c41e2e846c",
+          "inputSha256": "f5b6f8475ff0a6090e0f729bf998437ea934e5f03b72683c0332778f62ee0226",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-25a282975625d7921b7f5234",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6a50d54d2fddfcefb4c8a905",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ffdbd49b3cf6a7806733f38",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-671b168c3917a74eae75905a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bf2368ed913f4ad41ded6ba7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-838bfd55a70c736453870119",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-743f7c4bdc979e7b19b4cbf0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-703c7f8145ff1a2b35f861e6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aed38ff61fc47a975f6c7f93",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f18698fe15aea237113d4cd9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f90b682ce7bf7f9a7f62bb52",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-770f04f32997ca5ffa5d9a73",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-22dbcad7970e3eeb73072530",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-895d00158733ce28b7a9a7f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-67247f086065dca14690e3ed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3e94edd49a4a8fa500f0f6fc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3dad9bd69c68bfa71ab9d39d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Indexed fee amounts published on the competent division's website and the health index figures (not archived; the record keeps the amount due unknown).",
+            "Authentic Belgian Official Gazette text of VLAREL and its amending decrees."
+          ],
+          "attestation": {
+            "propositionSha256": "f5b6f8475ff0a6090e0f729bf998437ea934e5f03b72683c0332778f62ee0226",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "VLAREL art. 54/1 and art. 55, \u00a7 2/2 bind holders of VLAREL recognitions such as fuel, refrigeration and fire-protection technicians and drilling companies, common in Flemish construction and installation firms.",
+            "blind": true
+          },
+          "notes": "Checked art. 54/1, \u00a7\u00a7 1 to 6 (vanaf 2025-03-02 tot 2026-12-31 and vanaf 2027-01-01), annex 18, B (both versions), art. 54/2 (vanaf 2013-05-03) and art. 32, \u00a7 2. Base amounts, due dates (31 May, from the year after the proof of recognition or the recognition), \u00a7\u00a7 3, 4, 6\u00b0 and 6 limits, the 2027 change in \u00a7 2, 1\u00b0 and the indexation formula are correctly stated; the base amounts are correctly not presented as the amounts payable. Overlaps on the \u00a7\u00a7 3, 4 and 6 limits with lk-3e88c220 (art. 34, \u00a7 9 proof of payment) but states a different rule, so not a duplicate."
+        },
+        {
+          "propositionId": "lk-f574fa51-cbd1-40d1-b654-136d5223491c",
+          "inputSha256": "73c954e3d031a39547604c2d7e446ebcee5104adf09ddae1632a0c50d9af484d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Art. 58/1, \u00a7 2 joins a discretionary power (\"kan ... op ieder moment onderwerpen aan een controle\") with a mandatory random sample (\"wordt aan een controle onderworpen\"); the action text states both, but the record kind is obligation. Also the limitation that further paragraphs were not read is stale: art. 58/1 has a \u00a7 4 (refrigeration), which concerns another recognition and does not affect \u00a7 2.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Say in the action or a condition that the first sentence is a power and the second a duty of the competent division; replace \"any further paragraphs were not read\" with a note that \u00a7 4 concerns refrigeration technicians and companies."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b45c4a293b17f42b460d83d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-91228dfe74eae1f76ecdf5db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c57a4c977ef2c4e79620047",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-642778fa3541c677c557c503",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3caf20b1616d3c6ce8fc069b",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the VLAREL decree and its amending decrees (only the archived Codex consolidation was read)."
+          ],
+          "attestation": {
+            "propositionSha256": "73c954e3d031a39547604c2d7e446ebcee5104adf09ddae1632a0c50d9af484d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "VLAREL art. 58/1, \u00a7 2 governs supervisory checks on the inspections and reports of airco-energy experts, who may be employees of Flemish HVAC and building-services contractors.",
+            "blind": true
+          },
+          "notes": "Quotations match art. 58/1, \u00a7 2 (vanaf 2024-07-01), the only version archived; art. 58/2 sets the designation conditions for the inspection body of \u00a7 2 (keurder with airco-energy expert recognition, ISO/IEC 17020 type A accreditation)."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 11.8,
+          "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 4.8,
+          "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1"
+        }
+      ],
+      "notes": "Blind initial review against the archived VLAREL and VLAREM II Codex texts (base 4a1764bd; sources and records unchanged on origin/main d976310a)."
+    }
+  },
+  "baseCommit": "78685a883b1301d691d3c67f2d4c93349d6d4bc1",
+  "createdAt": "2026-12-23T20:01:35Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
