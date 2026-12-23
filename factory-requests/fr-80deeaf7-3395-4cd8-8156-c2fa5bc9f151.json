@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-80deeaf7-3395-4cd8-8156-c2fa5bc9f151",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 886,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-3955280f19dc52a41ea6d681",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "startedAt": "2026-12-23T13:17:57Z",
+      "completedAt": "2026-12-23T13:20:36Z",
+      "assigned": [
+        "lk-00da8b81-5828-41d2-98c8-86870c5d83a1"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-00da8b81-5828-41d2-98c8-86870c5d83a1",
+          "inputSha256": "9ba6591a95b3264c28dd3da09ca4d779972e155765e584b6e8b0cb5739697731",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The limitation lists the exclusions of partial rebuilding from 'renovatie' (112\u00b0) and 'ingrijpende energetische renovatie' (50\u00b0), both verified, but not the boundary with 'nieuwbouw' (110\u00b0), whose definition covers erecting a new building or a large new part (over 800 m3 or with at least one dwelling unit) 'al dan niet voorafgegaan door sloopwerken, gedeeltelijke herbouw, herbouw, of het ontmantelen van een gebouw'. Classifying works near the 800 m3 / dwelling-unit boundary needs this neighbouring definition.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add to the third limitation that the definition of nieuwbouw (art. 1.1.1, \u00a7 2, 110\u00b0) refers to new construction 'whether or not preceded by' partial rebuilding, so the boundary between the two categories is set by the respective definitions, not by this item alone.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c3d6289294de78d0e6eb6f2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d10739ff268779d4b7556cf5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-974534895b6a2ab570e698d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a6ed129b25d42fd3032830cf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-13a618f326bae84e2b8c23e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fec35aa385277d88b870c83e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ee9fc4812325e08dc7241f7a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d8f30a5d798ef5271921ad0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-32b153004d516d1908ddfeaf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b0eb01d70159bafe32ace7fe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-45ebfb52dac74f3e4ba5991a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce289a8c65f644aa07002043",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f3e3270558aba6e7250f0ec6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c02d3eb6c9a01c89bac8b503",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fb6c9cafc75113798a9697da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5873610b28245c0d5d6e16fc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e780fc308fad666b0da5cca4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2390aefe683dad093559bc8c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-88287c8ca7f8844a161b441e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-468516ec0598161f706a8331",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-395066559418d9b096c27d53",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 1.1.1, \u00a7 2, 110\u00b0-113\u00b0 (nieuwbouw, ontmantelen, renovatie), version 1545945"
+            }
+          ],
+          "unreadSources": [
+            "Belgian standard / Flemish specifications defining 'beschermd volume' (referenced by Energy Decree art. 1.1.3, 14\u00b0) are not archived; the measurement of the protected volume is unverified.",
+            "Earlier versions of Energiebesluit art. 1.1.1 (before 20 July 2026) are not archived; historical applicability of 46/2\u00b0 not verified."
+          ],
+          "attestation": {
+            "propositionSha256": "9ba6591a95b3264c28dd3da09ca4d779972e155765e584b6e8b0cb5739697731",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The definition classifies building works (partial demolition and rebuilding, renovation) for the Flemish EPB requirements that apply to construction projects carried out by Belgian construction companies in Flanders.",
+            "blind": true
+          },
+          "notes": "Verified against archived Codex JSON (flemish-energy-decree-2010 sha 64caefb8..., versions 1545945 from 2026-07-20 to 2026-12-31 and 1552302 from 2027-01-01: identical 46/2\u00b0 wording; 50\u00b0 and 112\u00b0 exclusions; \u00a7 1 imports decree definitions; \u00a7 2 has no own definition of beschermd volume or wooneenheid) and flemish-energy-decree-2009 (art. 1.1.3, 14\u00b0 and 139\u00b0, version 1547365; art. 11.1.9, \u00a7 1 and the promotor-bouwheer derogation in \u00a7 2, version 1462758; 'usually' in the actor text covers \u00a7 2). No other ACTIVE record on main defines 46/2\u00b0; the 47/2\u00b0, 110\u00b0, 111\u00b0 and 112\u00b0 records are distinct definitions. No DEPENDS_ON/EXCEPTION_TO relationships."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.7
+        }
+      ],
+      "effort": {
+        "toolCalls": 32
+      }
+    }
+  },
+  "baseCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+  "createdAt": "2026-12-23T13:20:52Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
