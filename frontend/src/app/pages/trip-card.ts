@@ -53,6 +53,9 @@ import { CARD_HEAD_STYLES } from '../shared/card-styles';
                 }
               </p>
             }
+            @for (line of inspections(); track line.id) {
+              <p class="small" [class.notice]="line.ended" data-inspection>{{ line.text }}</p>
+            }
             <div class="row-actions">
               <button id="trip-open" type="button" class="btn btn-secondary" (click)="open()">
                 {{ i18n.t('trips.open') }}
@@ -211,6 +214,24 @@ export class TripCard implements OnInit {
   protected readonly vehicle = computed(
     () => this.mine()?.vehicles.find((vehicle) => vehicle.id === this.vehicleId()) ?? null,
   );
+  /**
+   * Until when each held vehicle's inspection certificate is valid, as the office typed it; empty
+   * while the company choice is off or none is recorded (BC45). Advice only: a trip is recorded
+   * either way.
+   */
+  protected readonly inspections = computed(() => {
+    const mine = this.mine();
+    return (mine?.vehicles ?? []).flatMap((vehicle) => {
+      const until = vehicle.inspectionValidUntil ?? null;
+      if (mine === null || until === null) return [];
+      const ended = until < mine.date;
+      const text = this.i18n.t(ended ? 'trips.inspectionEnded' : 'trips.inspectionUntil', {
+        vehicle: vehicle.label,
+        date: this.i18n.formatLocalDate(until),
+      });
+      return [{ id: vehicle.id, ended, text }];
+    });
+  });
   protected readonly sites = computed(
     () =>
       this.day()?.assignments.map((assignment) => ({

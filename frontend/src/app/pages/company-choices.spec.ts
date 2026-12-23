@@ -19,6 +19,7 @@ const DEFAULTS: CompanyChoices = {
   workerMaterials: false,
   workerSignature: false,
   workerDeliveries: false,
+  workerVehiclePapers: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   groundPlansNote: true,
@@ -141,6 +142,7 @@ describe('CompanyChoicesPage', () => {
       'mobilityCount',
       'regionalDust',
       'regionalDewatering',
+      'workerVehiclePapers',
     ]);
     // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
     expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
@@ -156,6 +158,7 @@ describe('CompanyChoicesPage', () => {
       'Each worker’s kilometres of the year, towards the mobility day',
       'Flanders: dust from works in the open air',
       'Flanders: lowering groundwater',
+      'Drivers see until when their vehicle’s inspection certificate is valid (on the mileage card)',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
@@ -201,6 +204,7 @@ describe('CompanyChoicesPage', () => {
       workerMaterials: false,
       workerSignature: true,
       workerDeliveries: false,
+      workerVehiclePapers: false,
       economicNoticeCount: null,
       economicNoticeAdvice: null,
       groundPlansNote: true,

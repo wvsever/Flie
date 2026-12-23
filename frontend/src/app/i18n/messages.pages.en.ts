@@ -2179,6 +2179,8 @@ export const pagesEn = {
   'trips.date': 'Date',
   'trips.purpose': 'Purpose',
   'trips.site': 'Site',
+  'trips.inspectionUntil': '{vehicle}: inspection certificate valid until {date}.',
+  'trips.inspectionEnded': '{vehicle}: inspection certificate ended on {date}. Ask the office.',
   'trips.open': 'Enter a trip',
   'trips.record': 'Record trip',
   'trips.myTrips': 'My trips',
@@ -3402,6 +3404,34 @@ export const pagesEn = {
   'coordination.count.hint':
     'This counts only what is in Flie so far. Raise the figures for work and crews not planned yet.',
   'coordination.count.take': 'Fill in these figures',
+  'coordination.annex.button': 'Show the data for the prior notice',
+  'coordination.annex.title': 'Data for the prior notice (annex II)',
+  'coordination.annex.hint':
+    'The twelve items annex II of the royal decree of 25 January 2001 asks for, with what Flie knows from this card, the site and the project’s chain. Check every line. Flie sends no notice and does not know through which service it is filed today; this has not been checked by a specialist.',
+  'coordination.annex.sentOn': 'Date of the notice',
+  'coordination.annex.address': 'Full address of the site',
+  'coordination.annex.principal': 'Principal(s): name, address, telephone and fax',
+  'coordination.annex.nature': 'Nature of the construction',
+  'coordination.annex.management':
+    'Execution, control and design management: name, address, telephone and fax',
+  'coordination.annex.designCoordinator':
+    'Safety and health coordinator(s) during the design: name, address, telephone and fax',
+  'coordination.annex.coordinator':
+    'Safety and health coordinator(s) during the execution: name, address, telephone and fax',
+  'coordination.annex.startsOn': 'Expected start of the works on the site',
+  'coordination.annex.duration': 'Expected duration of the works on the site',
+  'coordination.annex.peakWorkers': 'Expected maximum number of workers on the site',
+  'coordination.annex.companies':
+    'Planned number of companies and self-employed persons on the site',
+  'coordination.annex.selected': 'Companies already selected',
+  'coordination.annex.days': '{count} working days',
+  'coordination.annex.missing': 'Not known in Flie; fill it in.',
+  'coordination.annex.addContact': 'Add the rest of these details; Flie holds only the name.',
+  'coordination.annex.checkManagement':
+    'The main contractor in the chain. Check whether it is the management meant here, and add the others and the contact details.',
+  'coordination.annex.copy': 'Copy as text',
+  'coordination.annex.copied': 'Copied.',
+  'coordination.annex.copyFailed': 'Copying was refused. Select the list and copy it yourself.',
   'coordination.count.taken': 'Filled in below. Correct them and save.',
   'coordination.save': 'Save',
   'coordination.saved': 'Saved.',
@@ -4434,6 +4464,8 @@ export const pagesEn = {
   'choices.workerScreens.materials': 'Workers book material on work orders',
   'choices.workerScreens.signature': 'Customer signs on the worker’s phone',
   'choices.workerScreens.deliveries': 'Workers record deliveries of material',
+  'choices.workerScreens.vehiclePapers':
+    'Drivers see until when their vehicle’s inspection certificate is valid (on the mileage card)',
   'choices.workerScreens.note':
     'Each is off by default. Switching one off hides it on the phone and refuses nothing: a receipt, trip, request or snag a phone already holds is still accepted, and a worker’s receipts waiting for a decision or rejected and their recent time-off requests stay visible. Supervisors and administrators keep every card.',
   'crewPermits.until': 'until {date}',

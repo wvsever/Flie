@@ -2693,8 +2693,9 @@ async function companyChoices(): Promise<{
     // A worker's receipt form stays short: the office fills in supplier and invoice number.
     workerInvoiceFields: false,
     // The demo company lets its workers do everything the demo guide walks through on the
-    // phone: receipts, time off, snags, trips, material, the customer's signature and deliveries.
-    // A new installation has all of them off (decision of 6 December 2026).
+    // phone: receipts, time off, snags, trips, material, the customer's signature, deliveries and
+    // the driver's note on the vehicle's papers. A new installation has all of them off (decision of
+    // 6 December 2026).
     workerExpenseReceipts: true,
     workerTimeOff: true,
     workerSnags: true,
@@ -2702,6 +2703,8 @@ async function companyChoices(): Promise<{
     workerMaterials: true,
     workerSignature: true,
     workerDeliveries: true,
+    // And drivers read their vehicle's inspection certificate's last day (BC45).
+    workerVehiclePapers: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     weatherListActivity: 'yes',
