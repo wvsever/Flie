@@ -1,0 +1,99 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T12:19:30Z",
+  "executorCommit": "2145c5788e23e1841a3a419af86e560b89a6e557",
+  "requestCommit": "24e3420d27dd4a47d2af7e9bc95b7413fe79f887",
+  "resourceUsage": {
+   "processCpuNanoseconds": 40972155,
+   "processPeakRssBytes": 728506368,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 40972295,
+   "waitedChildCpuNanoseconds": 4227000,
+   "waitedChildPeakRssBytes": 728506368
+  },
+  "runAttempt": "1",
+  "runId": "51330297548",
+  "startedAt": "2026-12-23T12:19:30Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-d1425761-6ac5-4109-b547-ec367514f3a8",
+ "requestSha256": "2116782084f42bc9f8470290d1efbfc7d0795c04781f867b971a454ac038b30e",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "8c6979ba5738b0f3c6b693b990b1033bb8775a3db0f669f8cdf27bcc4f421087",
+   "digestVersion": "2",
+   "executorCommit": "2145c5788e23e1841a3a419af86e560b89a6e557",
+   "mainCommit": "2145c5788e23e1841a3a419af86e560b89a6e557",
+   "propositionDigests": {
+    "lk-0280b608-381a-44f9-8263-d3f05e75555b": "806091edfecb2bba5a1ffb947fb7fd6b126eb72262778dcb6c359ebd1e8b74c3",
+    "lk-0518e1b2-6775-45ab-9074-a2addf7558c1": "cfa1ec1577bb69a3c0fdf70a2ff59136eb6d8e5073afc9f96c0045ae3056c65a",
+    "lk-21aceebc-ee7c-41b2-8599-8c0e826dd155": "ac357fc9a85e6e9e47591c0d2eab13b980c9bd6223b34a4b88e1344ca553c1d0"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "inputSha256": "5447e8abc9ee94aeab15db049039949bfaffa5d63660421fd786f9d6ee064c72",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 5ac7c4f1db20; main is 2145c5788e23",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "8c537623a8a5a256a443924129a61d789e21161853ad4f66746d53e157fd269b",
+    "diagnostics": [],
+    "digest": "806091edfecb2bba5a1ffb947fb7fd6b126eb72262778dcb6c359ebd1e8b74c3",
+    "evidence": [],
+    "propositionId": "lk-0280b608-381a-44f9-8263-d3f05e75555b",
+    "valid": true
+   },
+   {
+    "currentDigest": "6c82ca81cb68b730578a40ff199112d3e7f0a659b89ca0bc37776c1aa52c8466",
+    "diagnostics": [],
+    "digest": "cfa1ec1577bb69a3c0fdf70a2ff59136eb6d8e5073afc9f96c0045ae3056c65a",
+    "evidence": [],
+    "propositionId": "lk-0518e1b2-6775-45ab-9074-a2addf7558c1",
+    "valid": true
+   },
+   {
+    "currentDigest": "a53e82b323355328ab70c557d852a435c5c2df8a38397d5f57f925e9b92aafac",
+    "diagnostics": [],
+    "digest": "ac357fc9a85e6e9e47591c0d2eab13b980c9bd6223b34a4b88e1344ca553c1d0",
+    "evidence": [],
+    "propositionId": "lk-21aceebc-ee7c-41b2-8599-8c0e826dd155",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-im1",
+ "status": "OK"
+}
