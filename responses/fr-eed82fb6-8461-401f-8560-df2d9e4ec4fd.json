@@ -1,0 +1,164 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T12:03:20Z",
+  "executorCommit": "3e1cdcc14b2ea566a6dc81f6a6a054b3481ae2dd",
+  "requestCommit": "ff9374f208cb36d071c211878c4a8f1fd6ff43bd",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1331085250,
+   "processPeakRssBytes": 679878656,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1331085170,
+   "waitedChildCpuNanoseconds": 1509936000,
+   "waitedChildPeakRssBytes": 679878656
+  },
+  "runAttempt": "1",
+  "runId": "51327186470",
+  "startedAt": "2026-12-23T12:03:17Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-eed82fb6-8461-401f-8560-df2d9e4ec4fd",
+ "requestSha256": "f868e898f8e1c769d57d04745735ee44bd5d820b77313fedb23fe8f1dd16be57",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "86fae250b84a00a03284b903343b6bae0f7790455f3961045c618f6953c37107",
+   "digestVersion": "2",
+   "executorCommit": "3e1cdcc14b2ea566a6dc81f6a6a054b3481ae2dd",
+   "mainCommit": "3e1cdcc14b2ea566a6dc81f6a6a054b3481ae2dd",
+   "propositionDigests": {
+    "lk-873324c6-b57f-4bb5-bbf2-4c8f78196032": "f13ea025e5188b7360bc9c36b69743076b82b96c5bf0e8c773236b1e3c6c6e4f"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "a50582460cbd2b6e2682a1a450901bf026bc4e3c73886754b113e082ef75678d",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "6196cce2dcc27c2ffa6759da982929431ab1ff69a6a8feda45fae6a635eac861",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6196cce2dcc2; this record has f13ea025e518",
+      "propositionId": "lk-873324c6-b57f-4bb5-bbf2-4c8f78196032",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f13ea025e5188b7360bc9c36b69743076b82b96c5bf0e8c773236b1e3c6c6e4f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b50d2def93e06e82b41964b0",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7aca8284f01699e612a0c91d",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ae321e69025d5cc91ee3d826",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-873324c6-b57f-4bb5-bbf2-4c8f78196032",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-b26-im1",
+ "status": "OK"
+}
