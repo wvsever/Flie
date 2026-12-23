@@ -2734,6 +2734,16 @@ export const pagesNl: PageMessages = {
   'coordination.risk.explosives': 'Gebruik van springstoffen',
   'coordination.risk.heavy-prefabricated':
     'Montage of demontage van zware geprefabriceerde elementen',
+  'coordination.count.button': 'Tellen uit de planning en de keten',
+  'coordination.count.plan':
+    'Hier gepland van {from} tot en met {to}: {days} werkdagen, hoogstens {peak} mensen tegelijk, {manDays} mandagen.',
+  'coordination.count.noPlan': 'Hier is niets gepland in de 36 weken vanaf {date}.',
+  'coordination.count.chain': 'Aannemers in de keten van het project: {count}.',
+  'coordination.count.noChain': 'In de keten van het project staan geen aannemers.',
+  'coordination.count.hint':
+    'Dit telt alleen wat nu in Flie staat. Verhoog de cijfers voor werk en ploegen die nog niet gepland zijn.',
+  'coordination.count.take': 'Deze cijfers invullen',
+  'coordination.count.taken': 'Hieronder ingevuld. Verbeter ze en sla op.',
   'coordination.save': 'Opslaan',
   'coordination.saved': 'Opgeslagen.',
   'coordination.person': 'Coördinator in Flie (optioneel)',

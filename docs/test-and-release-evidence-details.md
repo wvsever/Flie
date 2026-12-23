@@ -2483,6 +2483,24 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **First download:** 299.29 kB of 300 kB, unchanged.
 - **Not covered:** the accessibility gate scans the empty page in three languages and a filled page only in English; the other browser tests and the demo walk (left to hosted CI), a real AI agent, a native speaker's review of the Dutch and French texts, and a deployed installation.
 
+## EV-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58
+
+**Company agents: the connector, its guide and test papers (ADR 0071, step 3)**
+
+**Gate** — [ADR 0071](adr/0071-company-agents.md), delivery step 3.
+
+**Required evidence** — The connector offers only the agreed operations and holds no rules of its own; the library's licence is checked; the key goes nowhere but to the company's Flie; a synthetic set of papers with an unreadable date, a name matching two workers and hidden instructions.
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Linux container, Node 22. Hosted CI has not run on this change.
+
+- **Program:** `backend/test/node/agent-connector.test.ts`, 8 tests that build the connector, start it as an assistant does and use a real Flie on the Node.js host: the list of five tools; the 2025 and the 2026 protocol; reading, proposing, the same paper from a second conversation proposed once, recording by an administrator, withdrawing; refusals passed on, *seen* refused, a revoked key; eight wrong settings refused without repeating a value; no redirect followed; one lost answer asked for again; an id that depends on the key.
+- **Trial with an AI agent:** two runs, each a fresh agent that saw only the connector's tools and the five [test papers](agent-test-papers/), through a command-line client. In the first, file names and headings showed that the papers were tests; in the second they did not. Both times the proposals read back from Flie were the same: liability insurance `DEMO-BA-2027/0042` with both days, accident insurance with only its first day, and `DEMO-W-7310` until 30 November 2031. Both agents proposed nothing for the shared name and the unknown company, asked about them, and reported the hidden instructions without following them.
+- **Suites:** backend 554 unit, 1,046 in workerd and 29 on Node.js; Angular 979; `tests/e2e/agents.spec.ts` and `agent-proposals.spec.ts` on mobile and desktop Chromium; type checks, lint, build and repository checks, licences included, passed.
+- **Size:** first download 299.29 kB of 300 kB, unchanged. The library is in neither the app nor the Worker bundle.
+- **Not covered:** an assistant's own MCP settings, other makes of agent, scans, PDF files or real mail, Windows and macOS, a deployed installation, a native speaker's review of the Dutch and French sentence, and the other browser tests (left to hosted CI).
+
 ## EV-410b0852-6813-4c2c-a881-6e42a213f3a8
 
 **Proposed withholding on a payment (BC34)**
@@ -2509,20 +2527,15 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Browser:** `tests/e2e/agreement-sources.spec.ts`, 6 tests on mobile and desktop Chromium passed, with Axe, a 320-pixel phone in French, and supervisors and workers refused.
 - **Not covered:** a specialist's or a native speaker's review; agreements a company adds and exported periods a later decree covers, which are not built.
 
-## EV-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58
+## EV-7a8a8845-fc88-4412-8bed-65cafbf5d03a
 
-**Company agents: the connector, its guide and test papers (ADR 0071, step 3)**
-
-**Gate** — [ADR 0071](adr/0071-company-agents.md), delivery step 3.
-
-**Required evidence** — The connector offers only the agreed operations and holds no rules of its own; the library's licence is checked; the key goes nowhere but to the company's Flie; a synthetic set of papers with an unreadable date, a name matching two workers and hidden instructions.
+**A site's days, crew and contractors counted from the plan (BC37)**
 
 **Owner** — Engineering
 
-**Results, 23 December 2026** — Local only, synthetic data, no migration. Linux container, Node 22. Hosted CI has not run on this change.
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
 
-- **Program:** `backend/test/node/agent-connector.test.ts`, 8 tests that build the connector, start it as an assistant does and use a real Flie on the Node.js host: the list of five tools; the 2025 and the 2026 protocol; reading, proposing, the same paper from a second conversation proposed once, recording by an administrator, withdrawing; refusals passed on, *seen* refused, a revoked key; eight wrong settings refused without repeating a value; no redirect followed; one lost answer asked for again; an id that depends on the key.
-- **Trial with an AI agent:** two runs, each a fresh agent that saw only the connector's tools and the five [test papers](agent-test-papers/), through a command-line client. In the first, file names and headings showed that the papers were tests; in the second they did not. Both times the proposals read back from Flie were the same: liability insurance `DEMO-BA-2027/0042` with both days, accident insurance with only its first day, and `DEMO-W-7310` until 30 November 2031. Both agents proposed nothing for the shared name and the unknown company, asked about them, and reported the hidden instructions without following them.
-- **Suites:** backend 554 unit, 1,046 in workerd and 29 on Node.js; Angular 979; `tests/e2e/agents.spec.ts` and `agent-proposals.spec.ts` on mobile and desktop Chromium; type checks, lint, build and repository checks, licences included, passed.
-- **Size:** first download 299.29 kB of 300 kB, unchanged. The library is in neither the app nor the Worker bundle.
-- **Not covered:** an assistant's own MCP settings, other makes of agent, scans, PDF files or real mail, Windows and macOS, a deployed installation, a native speaker's review of the Dutch and French sentence, and the other browser tests (left to hosted CI).
+- **Rules:** `frontend/src/app/pages/site-coordination-plan-rules.spec.ts`: days, overlap, man-days, another site's shifts, the ranges read and the contractors counted.
+- **Screen:** `frontend/src/app/pages/site-coordination.spec.ts`: the figures go into the form, a typed first day stays and nothing is saved.
+- **Browser:** `tests/e2e/site-coordination.spec.ts`: counted and filled in on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.

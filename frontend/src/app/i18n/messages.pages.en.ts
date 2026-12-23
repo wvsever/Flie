@@ -2697,6 +2697,16 @@ export const pagesEn = {
   'coordination.risk.overpressure': 'Work under overpressure',
   'coordination.risk.explosives': 'Use of explosives',
   'coordination.risk.heavy-prefabricated': 'Assembling or dismantling heavy prefabricated elements',
+  'coordination.count.button': 'Count from the plan and the chain',
+  'coordination.count.plan':
+    'Planned here from {from} to {to}: {days} working days, at most {peak} people at the same time, {manDays} man-days.',
+  'coordination.count.noPlan': 'Nothing is planned here in the 36 weeks from {date}.',
+  'coordination.count.chain': 'Contractors in the project’s chain: {count}.',
+  'coordination.count.noChain': 'No contractors are recorded in the project’s chain.',
+  'coordination.count.hint':
+    'This counts only what is in Flie so far. Raise the figures for work and crews not planned yet.',
+  'coordination.count.take': 'Fill in these figures',
+  'coordination.count.taken': 'Filled in below. Correct them and save.',
   'coordination.save': 'Save',
   'coordination.saved': 'Saved.',
   'coordination.person': 'Coordinator in Flie (optional)',

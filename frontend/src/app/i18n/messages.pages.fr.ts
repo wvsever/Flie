@@ -2770,6 +2770,16 @@ export const pagesFr: PageMessages = {
   'coordination.risk.overpressure': 'Travaux en surpression',
   'coordination.risk.explosives': 'Utilisation d’explosifs',
   'coordination.risk.heavy-prefabricated': 'Montage ou démontage d’éléments préfabriqués lourds',
+  'coordination.count.button': 'Compter à partir du planning et de la chaîne',
+  'coordination.count.plan':
+    'Planifié ici du {from} au {to} : {days} jours de travail, au plus {peak} personnes en même temps, {manDays} hommes-jours.',
+  'coordination.count.noPlan': 'Rien n’est planifié ici dans les 36 semaines à partir du {date}.',
+  'coordination.count.chain': 'Entrepreneurs dans la chaîne du projet : {count}.',
+  'coordination.count.noChain': 'Aucun entrepreneur n’est enregistré dans la chaîne du projet.',
+  'coordination.count.hint':
+    'Ceci ne compte que ce qui est déjà dans Flie. Augmentez les chiffres pour les travaux et équipes pas encore planifiés.',
+  'coordination.count.take': 'Reprendre ces chiffres',
+  'coordination.count.taken': 'Repris ci-dessous. Corrigez-les et enregistrez.',
   'coordination.save': 'Enregistrer',
   'coordination.saved': 'Enregistré.',
   'coordination.person': 'Coordinateur dans Flie (facultatif)',
