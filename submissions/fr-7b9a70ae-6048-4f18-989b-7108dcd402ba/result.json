@@ -1,0 +1,653 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d85915f1d03953e2e9375b71",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+  "startedAt": "2026-12-23T11:52:53Z",
+  "completedAt": "2026-12-23T11:59:06Z",
+  "assigned": [
+    "lk-35c4413d-847c-464d-8778-ab117cc303c7",
+    "lk-38c37932-d611-4c88-b6bf-24869964fa10",
+    "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+    "lk-5af706ec-9856-4523-a1bf-4cf1ef270479",
+    "lk-633ae558-f6a1-421a-8aae-fd88e967efba",
+    "lk-6645c996-0e5a-4644-8094-ac2d6e36945d",
+    "lk-78d679ee-5d26-4dcc-a22a-b043401cb703",
+    "lk-8dbbfd3e-71cb-4330-a390-60f34ddc052d",
+    "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-35c4413d-847c-464d-8778-ab117cc303c7",
+      "inputSha256": "1f7416c3b5ae3aae477a585a9e389525a3374c2f3bb6172da324f5e2be0fc173",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a06df09c68ae91f97841662a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c1210063c930ca66967d19e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0f7bcd28a9e9c7482b62694",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Architect Act of 20 February 1939 art. 4 and the Flemish architect-exemption decree of 23 May 2003 were not re-read; the record does not state when an architect is required and only cross-references them."
+      ],
+      "attestation": {
+        "propositionSha256": "1f7416c3b5ae3aae477a585a9e389525a3374c2f3bb6172da324f5e2be0fc173",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction project needing an architect and filed through the omgevingsloket meets this signing rule; art. 155 has one version (from 23 February 2017, no end date) in the archived consolidation.",
+        "blind": false
+      },
+      "notes": "Art. 155 read in full with arts. 151, 154, 156 and 157: three paragraphs match e1-e3; the co-signature exemption is correctly confined to an application. No other active record states art. 155."
+    },
+    {
+      "propositionId": "lk-38c37932-d611-4c88-b6bf-24869964fa10",
+      "inputSha256": "0915d6acc98aa4fe1dd04b2742003d9ef8fdc12fa923127eae80769147ddca6e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins independently amendable rules with different actors and triggers: the authority's publication channels for a decision (art. 56, with the art. 55 definition and the art. 56 second-paragraph derogation, which are carried out by the municipality or competent authority under arts. 60-63), the permit applicant's own decision-poster duty (art. 59, §§ 1-2: when, where, format, thirty days, start-date declaration, with the § 3 derogation for supra-municipal mobile projects) and the evidence duty in disputes (art. 58). The limitation states that it was not split but gives no justification. On the inquiry side the corpus already keeps the channel list (art. 16, lk-6645c996) and the applicant's poster duty (art. 20, lk-094b16cf) in separate records; the decision side should follow the same granularity. The legal content itself matches the archived arts. 55-59.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e5",
+            "e7",
+            "e10",
+            "e11"
+          ],
+          "proposedCorrection": "Keep this record as SPLIT history and create successors: (1) arts. 55-56 (and 57): how a decision on an environmental permit is published, including the art. 56 second-paragraph derogation for exclusively mobile or movable projects; (2) art. 59: the applicant posts the decision poster (cases of § 1, format, ten-day/thirty-day timing, placement, start-date declaration and omgevingsloket entry), with the § 3 derogation and an EXCEPTION_TO or DEPENDS_ON edge to (1); (3) art. 58, either as its own record or as a condition of (2) limited to the applicant.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49140de76a0eb576114d7cfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1456ab2f9d0acc6f1f116d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34daacbefac5f66ac4e0bfd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-695c7afd66b9b0dd91580af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48584a7e0ef0212b76b23898",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-146cd93670e5c1a5c4daf5fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b64babaffd37c626a46f80d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9425d1098d7867277dd750f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54739770439e37284b25866f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e252d849a63cdda8b62a281",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ee4640136bf77d0fc0b5724",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Arts. 61 and 62 (newspaper publication, individual notice) were not re-read for this item; art. 62 is held in lk-b04fef4f."
+      ],
+      "attestation": {
+        "propositionSha256": "0915d6acc98aa4fe1dd04b2742003d9ef8fdc12fa923127eae80769147ddca6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is itself the permit applicant must post the decision poster under art. 59; the publication channels are authority duties.",
+        "blind": false
+      },
+      "notes": "Arts. 54-60 and 63 read in the archived versions (art. 59 from 23 October 2020, no end date); every quotation and the mobile-project derogation are correct. The only blocking point is atomicity."
+    },
+    {
+      "propositionId": "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+      "inputSha256": "8b465086d90d9b1521d2acbeafbca528c5cda23d852bd4c313d378d09b6233ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says it was not verified whether art. 13 is still in force on 9 December 2026, while the archived consolidation (copy of 5 December 2026) holds art. 13 in a single version from 23 October 2020 with no end date and no future version of the government decree; the statement could say that directly, as lk-35c4413d does.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State that the archived consolidation shows the 23 October 2020 version of art. 13 without an end date and lists no future version; amendments after the copy date remain unverified."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69895b3f44ba44374f4103b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c4c9293170448c0da47777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64ee1fc6d2c7fc15b63a0f65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b447d78815d982366734fd74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a39630564231c3c48a68b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce3621ff4b2c0a36eec7c686",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d404a2c2e05d2279ac855364",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c38e20ce50ebd8c9651c9ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4": "053d6a7539136851901eeb7dd61c7a1d4d20f5d31a99cdb612654aff12109331",
+        "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6": "7cb5a9976b5ea76405f127c48737f9fcc21e808accda6bae05753c9291bba51f"
+      },
+      "unreadSources": [
+        "VCRO arts. 4.4.1-4.4.26 named in art. 13, 1°, b), 9) were not read; the record only names them."
+      ],
+      "attestation": {
+        "propositionSha256": "8b465086d90d9b1521d2acbeafbca528c5cda23d852bd4c313d378d09b6233ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction works needing an environmental permit in Flanders follow the simplified or ordinary procedure under this article.",
+        "blind": false
+      },
+      "notes": "Arts. 10, 11 and 13 of the government decree and art. 17 (current version to 2999-12-31, and the future placeholder version) and art. 31 of the decree read; alternatives a)/b), the industrial-area limits and the art. 17 §§ 3-4 exclusions are stated correctly."
+    },
+    {
+      "propositionId": "lk-5af706ec-9856-4523-a1bf-4cf1ef270479",
+      "inputSha256": "24801f72f4aed03e47a25886c22d51e9af5bc3b081d79caa7c07bf869cbf46ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ea88ce358a89afbddf8f88a2",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 145 (acting municipal permit official) has no bearing"
+        },
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e66cd6e0167741ef6015116b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319ec940cf677ae41494fea4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "decree art. 76 is repealed (text \"...\")"
+        },
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a23442e2d54ae00cf79261",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "decree art. 394/2 (nitrogen permit-term extension) has no bearing on digital filing"
+        },
+        {
+          "passageId": "p-9e1a160f714581b77db80b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-229b4b0566810472f3d7fdc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d69ec717258dcd9637287594",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825fd0b2601c75e4fd8f2f5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6677041dea1428e79672609",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc6660a88973b1c7f5d8e525",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6a36b30db567d42a2e1770",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 146 (qualifications of permit officials) has no bearing"
+        },
+        {
+          "passageId": "p-2931f830d6ad47f466890cc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-210790d469a8215ad33e1a72",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 148 (permit register) has no bearing"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e": "7ac71cc125bd883dc731433568bd6366912dd29c6f3f2ce41278f37ce2893132"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "24801f72f4aed03e47a25886c22d51e9af5bc3b081d79caa7c07bf869cbf46ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor or client filing an urban-planning or class 3 notification in Flanders files it digitally under art. 153/1.",
+        "blind": false
+      },
+      "notes": "Art. 153/1 (sole version from 3 November 2020), arts. 147, 152-154 and art. 14/1 of the decree (version from 18 August 2023 and the 3000-01-01 placeholder) read; the French-language exception is correctly marked as resting on the form's reading. lk-c4bc925b is the art. 14/1 record and cross-refers here; lk-865e9157 is MERGED into this record; no active duplicate."
+    },
+    {
+      "propositionId": "lk-633ae558-f6a1-421a-8aae-fd88e967efba",
+      "inputSha256": "fd401a991b876835451070eeefb86a2fb6f1b0ad44748adc46c84e380420bc84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-64ee1fc6d2c7fc15b63a0f65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b447d78815d982366734fd74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f131e4fc86b254a6fdbb8b5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15669fa538a338555791d202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3969f3eee05d7e7949b87027",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c51c4419d192d22f7de07ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52fbbefb001f5f7a602c288b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Arts. 85 and 86 of the decree of 25 April 2014 (individual notice for parcelling adjustments) were not read; the record only refers to them."
+      ],
+      "attestation": {
+        "propositionSha256": "fd401a991b876835451070eeefb86a2fb6f1b0ad44748adc46c84e380420bc84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction project subject to a public inquiry in Flanders triggers this municipal notice to neighbouring owners; the duty lies on the municipality.",
+        "blind": false
+      },
+      "notes": "Art. 23 §§ 1-3 and arts. 16, 18 and 25 read; the cadastral-number qualifier, the third-paragraph exceptions, secure delivery to adjacent owners and the widest-notice rule match the text."
+    },
+    {
+      "propositionId": "lk-6645c996-0e5a-4644-8094-ac2d6e36945d",
+      "inputSha256": "49d11f938c55a82d1497ff07797a9b6306c86de0f2e039aa5aa3bd77ca2097d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'(the ordinary procedure)' is an inference not in art. 16, which applies 'als een openbaar onderzoek moet worden gehouden'.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Drop the parenthesis or mark it as the reviewer's reading."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15669fa538a338555791d202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3969f3eee05d7e7949b87027",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Arts. 21, 22 and 24 (website, newspaper, inspection during the inquiry) were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "49d11f938c55a82d1497ff07797a9b6306c86de0f2e039aa5aa3bd77ca2097d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A permit application for a construction project that needs a public inquiry follows these periods and announcement means.",
+        "blind": false
+      },
+      "notes": "Art. 16 is one article on duration and announcement; kept as one record, with the applicant's poster duty in lk-094b16cf (art. 20). Timing, the fortieth-day rule and the mobile-project derogation match the text."
+    },
+    {
+      "propositionId": "lk-78d679ee-5d26-4dcc-a22a-b043401cb703",
+      "inputSha256": "da6a0e8bff37e0183d98123852d0a27d21b2695ed07e3a8dcfbb0c78881e7877",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation leaves open how the secure delivery of art. 97, § 1 combines with digital filing, but art. 152 of the same decree (version from 1 April 2017, passage p-825fd0b2…) treats electronic exchange via the omgevingsloket or the exchange platform as a secure delivery when it follows that title; this is worth citing.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that under art. 152 electronic exchange via the omgevingsloket counts as a secure delivery, without deciding whether art. 153/1 applies to transfer notifications."
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The record now states an operator's duty from art. 97, § 1 (notify before the transfer, by secure delivery, using the form) but its kind is still 'reference'.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e8"
+          ],
+          "proposedCorrection": "Change kind to 'obligation'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e66cd6e0167741ef6015116b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e39d50677352962150c226ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8349a9db556a545c61a388ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5701eba84a2f7c2c8cbd1188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-432c1e8ea46fc1ea03c6928a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-210d1e485da16de9934cc604",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e3c6766e6d8eddb339fbed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aaaf6ce63de61d159d3d2665",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2f9df86f592152890c7f7ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd9b40a36d01bb02e624818",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 90 (hearing) has no bearing on transfer notification"
+        },
+        {
+          "passageId": "p-b3f44cc1262a6736cc25673b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc73f0c32978fcf91bbbb400",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825fd0b2601c75e4fd8f2f5d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 152: omgevingsloket exchange counts as secure delivery"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-16f9c461-c017-4f9c-95de-f48eee389a6e": "f04d858a8e4912d59e72ec51ef3722363d945b3dc4978674f29d7ab2b582ca78"
+      },
+      "unreadSources": [
+        "Arts. 99-103 and the dossier-fee rules were not read; the record does not rely on them."
+      ],
+      "attestation": {
+        "propositionSha256": "da6a0e8bff37e0183d98123852d0a27d21b2695ed07e3a8dcfbb0c78881e7877",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company taking over a site with a classified installation (for example a dewatering or storage permit) notifies the transfer under art. 97, § 1.",
+        "blind": false
+      },
+      "notes": "Art. 97 (version from 23 October 2020, § 2 repealed), art. 98 and annex 4 (version 1433962 from 24 September 2021) read; form statements are labelled as form text. lk-16f9c461 (decree art. 79) is the parent rule, not a duplicate."
+    },
+    {
+      "propositionId": "lk-8dbbfd3e-71cb-4330-a390-60f34ddc052d",
+      "inputSha256": "018abe480233539cbee6340ee27e88d06d381eb5012704fd80b2984b55c3d631",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 49 adds further mandatory content for decisions granting a permit for greenhouse-gas (BKG) installations, and art. 48, § 3 allows model decisions; neither is mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation noting art. 49 (additional content for BKG installations) and art. 48, § 3."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05ade4ed7b0d7b82fbaef4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4438a8473343096bd3cbd7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a11852eb9cc7740cdedcb95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5895503adb930932c41a466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ae9971ef48fb225f0c9888",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Arts. 99-103 of the decree of 25 April 2014 (lapse periods) were not read; the record states no period."
+      ],
+      "attestation": {
+        "propositionSha256": "018abe480233539cbee6340ee27e88d06d381eb5012704fd80b2984b55c3d631",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every decision on a construction company's permit application in Flanders must carry this minimum content; the duty lies on the competent authority.",
+        "blind": false
+      },
+      "notes": "Art. 48 §§ 1-3 (version from 1 December 2025, sole version) and arts. 42, 47 and 49 read; all thirteen points, 3°/1, 5°/1 and § 2 are rendered correctly."
+    },
+    {
+      "propositionId": "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321",
+      "inputSha256": "3d71f030d9a0323881bcc4191e5f257ae6a33713d77525cd0043953c9fcc325e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The net/gross flow sentence quoted (e6) belongs to R53B question 1 (test and temporary dewatering). Question 3 (permanent dewatering) gives a different rule: net flow for rubrics 53.5.1°, 53.5.3° and 53.11.1°, gross flow for 53.5.2° and 53.11.2°. The condition is correct for what it quotes but could be read as general.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e6"
+          ],
+          "proposedCorrection": "Say that the e6 sentence is the question 1 instruction for test and temporary dewatering, and either add or exclude the question 3 instruction for permanent dewatering."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6f958634064c866f7ee5033",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18764b6c74793145d89df5de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c67ca6956ccf0d47ef6f4fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56635c8b4898ed410d004b82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I/II classification list rubrics 3.8, 53 and 55 not read for this item (the record makes no classification claim); the permit-application forms were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "3d71f030d9a0323881bcc4191e5f257ae6a33713d77525cd0043953c9fcc325e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor notifying a class 3 site dewatering, dewatering-water discharge or borehole in Flanders uses OV-07 with addendum R53B or R55.",
+        "blind": true
+      },
+      "notes": "OV-07 (annex 7, version 1534556 from 1 December 2025) point 3.5 table and addendum R53B and R55 (annex 2, version 1552759 from 3 November 2026) read; routing, the '3' marker rule and the per-rubric question lists match. Related R53B records (lk-3459d0d1, lk-7acab53e and others) cover other questions; no duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 33.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.8
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  },
+  "notes": "Blind attested only for lk-9a75d1f6; the other eight are listed in knownReviewExposure and attested blind false, each still verified against the archived Codex texts of the Omgevingsvergunningsbesluit (e59bf004) and the Omgevingsvergunningsdecreet. Duplicate search run over active propositions on origin/main 6f175e5a; member and dependency digests unchanged from the base commit."
+}
