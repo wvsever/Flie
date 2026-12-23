@@ -1,0 +1,852 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T17:47:56Z",
+  "executorCommit": "98fb66c5563993b4f28f65c13d29b124afebd745",
+  "requestCommit": "bae715145a61131a9d914bcf796651d1ed3ab83f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 4732435997,
+   "processPeakRssBytes": 713023488,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 4732435986,
+   "waitedChildCpuNanoseconds": 1278673000,
+   "waitedChildPeakRssBytes": 713023488
+  },
+  "runAttempt": "1",
+  "runId": "51398167716",
+  "startedAt": "2026-12-23T17:47:50Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-9f830dee-c302-4007-9404-443cb0f28178",
+ "requestSha256": "afe7de3e218111f52b3c6888f577d582b537977ffd4e5491a563eedd49b5ece8",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "c729240ff4c7714823d25d367590706e184cecfab7fc8d46b96c9255659db0bb",
+   "digestVersion": "2",
+   "executorCommit": "98fb66c5563993b4f28f65c13d29b124afebd745",
+   "mainCommit": "98fb66c5563993b4f28f65c13d29b124afebd745",
+   "propositionDigests": {
+    "lk-06319986-d9d2-478e-9801-56031a7073cc": "8990891a3a176e88cbe18bffdfe08e3fbf257361a2877b05ff902ea08391436b",
+    "lk-12a93317-035f-45da-97e2-b21706992adc": "e6c8d36bf486a71ed8ba20f518f5689d38d4b5a8f6ef0f10886c53bed7d5c07f",
+    "lk-3286fe95-48b3-4249-875d-1d57c923554d": "8891da803384f3e7c384f0603576a52cff982aa7e093527f099234369aee0edb",
+    "lk-47371b15-8c5c-471f-9bbb-6e3bedd9fb17": "2a5865b6e5aff1d610a2bc32af679d8805dcf5a4506190f4bd4e143957f300e5",
+    "lk-548d6bf0-d7a2-4387-b677-1254587288a7": "20bb14de5ca36fda107a3eac946c20fdcf1700a2bdeb56effaae285dac97b542",
+    "lk-56b11ba1-2693-472c-b1f0-2b1478bbe8d7": "ba9047bf5dc54f1a38d2a61b479625a896546d81f09bd84c65a2d5918b9e0329",
+    "lk-846e5e0e-67fc-4a53-9eba-8320ae359c37": "b90e5660e211cc98c9d0faaeca7d878e05d322fbd50722e80be68598f2f35277",
+    "lk-95436492-a47d-419d-b285-34ff51bfdea3": "49030bca4c9a32528762a5a422e8e1e6940cf3f3b956505c3ac2529d175bb576",
+    "lk-c9a2b9dc-5a00-4aac-96f6-ca67f22cc222": "886869581c7c47cf5a64065cc48817980c954c2d8acc61e8d270fd3e5e591981",
+    "lk-cc43b985-4ed8-4f02-b8c7-d4ff3bfe4fa7": "b3fc7088031601d76fc9e86c4508769e584c87317a2466888c09f2c153f4821d",
+    "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a": "3b9c43c3475f56286c2b5fe2e402a1a3f10d8a1457cccd51eadb5e41fa3b6788",
+    "lk-fe0bb588-3d85-4855-8405-cecc7ad414fc": "b0b7cfd68d1470b5b36caca8fc6f8a873c6b92b86df5fc04550425fe6006f01c"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "0e2b6a525f7e198c54177dfe26b5fd14f54848f86f3fe67aa18a2e445fff11a0",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b22a63836bd33521b904589efab3ad3b6c86ef4c892bb8b4b8b33841e1049013"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "2bc9410c8c121db9ce7ffcd001b566a6447979a05cde068ee0e67e295f288a04",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2bc9410c8c12; this record has e6c8d36bf486",
+      "propositionId": "lk-12a93317-035f-45da-97e2-b21706992adc",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e6c8d36bf486a71ed8ba20f518f5689d38d4b5a8f6ef0f10886c53bed7d5c07f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ac447c49f46d5cd9ecf1655d",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ac447c49f46d5cd9ecf1655d",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f6c5c56b5ad0e87c27fb7992",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f6c5c56b5ad0e87c27fb7992",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f6c5c56b5ad0e87c27fb7992",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ac447c49f46d5cd9ecf1655d",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3728ec2b5358a99326993861",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-9bd8e2752f934a4d4d173f0c",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-12a93317-035f-45da-97e2-b21706992adc",
+    "valid": true
+   },
+   {
+    "currentDigest": "00d2b203dd8ed3ffe684480436bf0f68af27075a4029b3a6be24b4dec041a0c4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 00d2b203dd8e; this record has 49030bca4c9a",
+      "propositionId": "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "49030bca4c9a32528762a5a422e8e1e6940cf3f3b956505c3ac2529d175bb576",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c09771de859b43a1d18bf4c3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3774d72b41d857155048db51",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3774d72b41d857155048db51",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3774d72b41d857155048db51",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c09771de859b43a1d18bf4c3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-722f4645b7e18f86b191fe31",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-722f4645b7e18f86b191fe31",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-722f4645b7e18f86b191fe31",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3774d72b41d857155048db51",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-3728ec2b5358a99326993861",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-9bd8e2752f934a4d4d173f0c",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+    "valid": true
+   },
+   {
+    "currentDigest": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c6bf5650f3de; this record has 3b9c43c3475f",
+      "propositionId": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3b9c43c3475f56286c2b5fe2e402a1a3f10d8a1457cccd51eadb5e41fa3b6788",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-3728ec2b5358a99326993861",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+    "valid": true
+   },
+   {
+    "currentDigest": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1ffafca19bdb; this record has 8891da803384",
+      "propositionId": "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8891da803384f3e7c384f0603576a52cff982aa7e093527f099234369aee0edb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-df74c2e043eb546b29bc2102",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-35f808d90113ec6067d56a1d",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-df74c2e043eb546b29bc2102",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "8990891a3a176e88cbe18bffdfe08e3fbf257361a2877b05ff902ea08391436b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3728ec2b5358a99326993861",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-06319986-d9d2-478e-9801-56031a7073cc",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "20bb14de5ca36fda107a3eac946c20fdcf1700a2bdeb56effaae285dac97b542",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ac447c49f46d5cd9ecf1655d",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c69e80e0b357dccf5427faa9",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3728ec2b5358a99326993861",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-548d6bf0-d7a2-4387-b677-1254587288a7",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "2a5865b6e5aff1d610a2bc32af679d8805dcf5a4506190f4bd4e143957f300e5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-88df21327b582f3c6df7a416",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-88df21327b582f3c6df7a416",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3728ec2b5358a99326993861",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-47371b15-8c5c-471f-9bbb-6e3bedd9fb17",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "886869581c7c47cf5a64065cc48817980c954c2d8acc61e8d270fd3e5e591981",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-75afc7f5ea0733a8392447ae",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-75afc7f5ea0733a8392447ae",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-75afc7f5ea0733a8392447ae",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c09771de859b43a1d18bf4c3",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3728ec2b5358a99326993861",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c9a2b9dc-5a00-4aac-96f6-ca67f22cc222",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b90e5660e211cc98c9d0faaeca7d878e05d322fbd50722e80be68598f2f35277",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7b942d8ef2f499bf175b2c02",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7b942d8ef2f499bf175b2c02",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7b942d8ef2f499bf175b2c02",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3728ec2b5358a99326993861",
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-846e5e0e-67fc-4a53-9eba-8320ae359c37",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b0b7cfd68d1470b5b36caca8fc6f8a873c6b92b86df5fc04550425fe6006f01c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e01e5c7df24997a8d99795fe",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fe0bb588-3d85-4855-8405-cecc7ad414fc",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b3fc7088031601d76fc9e86c4508769e584c87317a2466888c09f2c153f4821d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e01e5c7df24997a8d99795fe",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-e01e5c7df24997a8d99795fe",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-399ff3d2e901e953c78d07f0",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-399ff3d2e901e953c78d07f0",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-399ff3d2e901e953c78d07f0",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-399ff3d2e901e953c78d07f0",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cc43b985-4ed8-4f02-b8c7-d4ff3bfe4fa7",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ba9047bf5dc54f1a38d2a61b479625a896546d81f09bd84c65a2d5918b9e0329",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-6737430bf320608acbe5bc5b",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e01e5c7df24997a8d99795fe",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-399ff3d2e901e953c78d07f0",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-35f808d90113ec6067d56a1d",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-56b11ba1-2693-472c-b1f0-2b1478bbe8d7",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 12,
+   "valid": 12
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
