@@ -27,7 +27,6 @@ LEGAL_RECORD = re.compile(
     r"lr7-c-acceptance-[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-[0-9]{4}z)?\.json|"
     r"results/[A-Za-z0-9_.-]+\.json|"
     r"assessments/qa-[0-9a-f]{64}\.json|"
-    r"history-reconciliations/hr-[0-9a-f]{64}\.json|"
     r"temporal-attestations/ta-[0-9a-f]{64}\.json|"
     r"history-reconciliations/hr-[0-9a-f]{64}\.json|"
     r"evidence-repairs/er-[0-9a-f]{64}\.json|"
