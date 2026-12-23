@@ -33,3 +33,19 @@ The statutory a/b/c certificate scope is established. The wider statutory d)-onl
 ## Factory evidence
 
 Package lp-33df4f5526c89bdd7cde037a, exclusive claim fence 92. Initial digest be2ea381c1b684ec87b470f84dbae5ba81a133286e21a2186744ee857f772b97; proposed final digest 761dde1ab301093c11a23efdfce3628cc2bea1c1e19720c28de7fe13602cb8be. Request fr-22e8d521-7ae4-4a2b-9a7a-f318c42ad007 returned valid schema, evidence (28/28) and graph, zero errors and warnings on main 68851f0302d5ae81a799ceb3630660978e80fecf. Advisory duplicate check fr-22e8d521-7ae4-4a2b-9a7a-f318c42ad003 returned zero pairs, one skipped bucket; not proof of global uniqueness. Submission request fr-22e8d521-7ae4-4a2b-9a7a-f318c42ad008. Independent review and publication CI are required; this report does not attest those gates. The old unpublished PR draft was technically repaired at faed8368 but is superseded by this substantive improvement upon successful publication.
+
+## Status on 23 December 2026: final review obtained
+
+The digests above are history. The record was improved several more times on 15 and 16 December 2026, and its other rules moved to linked records. On main, the Factory's readiness check, run locally with evidence and graph validation, reports all five as ready:
+
+| Record | What it holds | Current digest | Independent PASS on that digest |
+| --- | --- | --- | --- |
+| [lk-0039a617](../propositions/lk-0039a617-357b-4042-8062-0cc9b51403fe.json) | E21 guidance compared with the binding texts | `1494fbdcacd1b273d23006c3f71d54e25cbadca3cea5b6667d27f0f60c4ac40a` | final reviews [fa](../review/results/lp-2a2a6e02ff5622f3e1601e07-FINAL_REVIEW-run-lr5-opus-w15-fin4-fa.json) and [fb](../review/results/lp-2a2a6e02ff5622f3e1601e07-FINAL_REVIEW-run-lr5-opus-w15-fin4-fb.json) |
+| [lk-7185aca2](../propositions/lk-7185aca2-ee13-4646-99b3-a0a22dd653ab.json) | The employer's binding duty, cases a) to c) | `6336c0804c6eac98fe25756ef06a2f27e2c8c7e5e2941f254b5446277f47fead` | two final reviews |
+| [lk-6bc0cfd3](../propositions/lk-6bc0cfd3-b35e-4f77-9326-6882973de31a.json) | The worker's application, filing by the payment institution, receipt periods | `e71629b67cca4d4370336e55a71e7be7d07259cad284d3d4a44d8fbac64ffb66` | two initial reviews |
+| [lk-59d3fab5](../propositions/lk-59d3fab5-c421-4b53-918b-526ed345cbde.json) | Factors Q and S | `4c601221733934d9f9529501b09aeb411e5fa841d4c795c2743cbca19fbf9184` | two initial reviews |
+| [lk-c099f570](../propositions/lk-c099f570-7b7a-4458-909f-cc1fa10df07f.json) | The same comparison for leaflets E29 and T79 | `4d3913c3c88f4f0c16730468382763e2361db532b4df45d975466930afe7bbb3` | two final reviews |
+
+All these reviews come from separate Opus sessions, which review policy 2.1.0 accepts for P1. No GPT-6.2 or specialist review of these digests is claimed. The session that wrote this section reviewed none of them.
+
+Ready means that the research passed the Factory's review gate. It is not legal validation, does not lift restricted retrieval and authorises no rule in Flie. The three open questions named above stay open: the scope of a d)-only employer duty, the interruption threshold and the receipt period.
