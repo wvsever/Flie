@@ -1,0 +1,543 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-91c75910dacb8510cf9a759c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-imp947"
+  },
+  "baseCommit": "139066c3ebfbeb4de67296d5b8b9b3cf631b372f",
+  "startedAt": "2026-12-23T12:41:01Z",
+  "completedAt": "2026-12-23T12:43:19Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    }
+  ],
+  "assigned": [
+    "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+    "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+    "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666",
+    "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+    "lk-d89a8541-85ce-4798-be44-40a4ed608cc7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+      "inputSha256": "40604bc1bdaf3619d031175ebb884d2ae60fa690bd72e9f2fb084ff56190f5d3",
+      "outputSha256": "f021f4b233d8d25ad152658883fad714542fea057649df0e69509f31f0d92acd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[claude-20261223-rv947 f1] VLAREL art. 57, § 1 (version from 3 May 2013, archived in flemish-vlarel-2010, p-bdb3167304c98d66eb7e1e69), exempts from prior recognition a service provider established in another EEA state or in another Belgian region who has a demonstrable professional qualification giving access there to the profession of technician of VLAREL art. 6, 2°, for the temporary and incidental exercise of that profession. Art. 57, § 2 (p-80e28e756395ad9c5ef71178) requires a prior written declaration with insurance data and the listed documents. Refrigeration technicians are listed in art. 6, 2°, e). The record says that only a recognised technician may do the work and does not mention this exemption, so a company from Brussels, Wallonia or another EEA state would read an absolute recognition duty that the regulation does not impose. Art. 57 names only the technician professions of art. 6, 2°, not the company recognition of art. 6, 7°.",
+          "proposedCorrection": "Add the art. 57 exemption with its conditions (establishment, demonstrable qualification, temporary and incidental exercise, prior written declaration) as an exception with exact quotations, limited to the technician recognition, or link a separate record that states it. Keep unknown whether a given provider's activity is temporary and incidental.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VLAREL art. 57, §§ 1 and 2, is quoted and added as an exception limited to the technician recognition, with establishment, demonstrable qualification, temporary and incidental exercise and the prior written declaration with its documents. What counts as temporary and incidental stays UNKNOWN.",
+          "resolutionEvidence": ["p-bdb3167304c98d66eb7e1e69", "p-80e28e756395ad9c5ef71178"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[claude-20261223-rv947 f2] All four exemptions of art. 6.8.1.1 start with 'Het eerste lid is niet van toepassing': they lift only the technician requirement of the first paragraph. The record lists them as exceptions to the whole rule, including the company recognition of the second paragraph.",
+          "proposedCorrection": "Say that the exceptions concern only the technician requirement, as lk-229f4b3e does for the manufacturer exception.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "resolutionNote": "The four exceptions and the title now say that they lift only the technician requirement of the first paragraph.",
+          "resolutionEvidence": ["p-47b41c6dcc4cef7f7b796aea"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/4",
+          "explanation": "[claude-20261223-rv947 f3] The text here refers the reader to lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd for art. 6.8.1.2. That record is now SPLIT; its active successors are lk-ab06291e-62fb-4c21-a646-8309e070764b, lk-7f2f0cab-1e65-4283-b610-ae50d6195315 and lk-d21f2907-e579-4274-b4ee-6bf044251d45.",
+          "proposedCorrection": "Point the reference to the active successor that states the rule meant.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The reference now names the three active successors and what each states.",
+          "resolutionEvidence": ["p-9d383e2397d2f6602ebad21a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51bbddf11ef40c0360f1cb2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3167304c98d66eb7e1e69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e28e756395ad9c5ef71178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca230b1b45025fe312cb2ee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1.2 from 12 December 2026: competent technician, nominal charge, relative leak loss"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments of the cited articles: not checked."
+      ],
+      "notes": "Each finding was checked again against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+      "inputSha256": "9904470d7adc314f2fdd0a35d3797f688c468ef2e537fe729c7827e8266fbc0c",
+      "outputSha256": "a85c8cd85888f75d8665936ead16371a70e02915ab8d98e867f1c2be6c4d8334",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[claude-20261223-rv947 f1] VLAREL art. 57, § 1 (version from 3 May 2013, archived in flemish-vlarel-2010, p-bdb3167304c98d66eb7e1e69), exempts from prior recognition a service provider established in another EEA state or in another Belgian region who has a demonstrable professional qualification giving access there to the profession of technician of VLAREL art. 6, 2°, for the temporary and incidental exercise of that profession. Art. 57, § 2 (p-80e28e756395ad9c5ef71178) requires a prior written declaration with insurance data and the listed documents. Fire-protection technicians are listed in art. 6, 2°, f). The record says that only a recognised technician may do the work and does not mention this exemption, so a company from Brussels, Wallonia or another EEA state would read an absolute recognition duty that the regulation does not impose. Art. 57 names only the technician professions of art. 6, 2°, not the company recognition of art. 6, 7°.",
+          "proposedCorrection": "Add the art. 57 exemption with its conditions (establishment, demonstrable qualification, temporary and incidental exercise, prior written declaration) as an exception with exact quotations, limited to the technician recognition, or link a separate record that states it. Keep unknown whether a given provider's activity is temporary and incidental.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VLAREL art. 57, §§ 1 and 2, is quoted and added as an exception limited to the technician recognition, with establishment, demonstrable qualification, temporary and incidental exercise and the prior written declaration with its documents. What counts as temporary and incidental stays UNKNOWN.",
+          "resolutionEvidence": ["p-bdb3167304c98d66eb7e1e69", "p-80e28e756395ad9c5ef71178"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9c4db29fbf26b73d8432dc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814a94a09a6922dd4e00b772",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3167304c98d66eb7e1e69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e28e756395ad9c5ef71178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREL art. 32, § 2, 8°, b): recognition by right"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments of the cited articles: not checked."
+      ],
+      "notes": "Each finding was checked again against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666",
+      "inputSha256": "5e8d9a1629f5dec033d354247f4090244a9bbbbafec16ddc00af2a5847b1553d",
+      "outputSha256": "8361536b046b1f061fa08d07cd68f95da574ef9a34f7fc27def2efb42f8775bf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[claude-20261223-rv947 f1] VLAREL art. 57, § 1 (version from 3 May 2013, archived in flemish-vlarel-2010, p-bdb3167304c98d66eb7e1e69), exempts from prior recognition a service provider established in another EEA state or in another Belgian region who has a demonstrable professional qualification giving access there to the profession of technician of VLAREL art. 6, 2°, for the temporary and incidental exercise of that profession. Art. 57, § 2 (p-80e28e756395ad9c5ef71178) requires a prior written declaration with insurance data and the listed documents. Refrigeration technicians are listed in art. 6, 2°, e). The record says that only a recognised technician may do the work and does not mention this exemption, so a company from Brussels, Wallonia or another EEA state would read an absolute recognition duty that the regulation does not impose. Art. 57 names only the technician professions of art. 6, 2°, not the company recognition of art. 6, 7°.",
+          "proposedCorrection": "Add the art. 57 exemption with its conditions (establishment, demonstrable qualification, temporary and incidental exercise, prior written declaration) as an exception with exact quotations, limited to the technician recognition, or link a separate record that states it. Keep unknown whether a given provider's activity is temporary and incidental.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VLAREL art. 57, §§ 1 and 2, is quoted and added as an exception limited to the technician recognition, with establishment, demonstrable qualification, temporary and incidental exercise and the prior written declaration with its documents. What counts as temporary and incidental stays UNKNOWN.",
+          "resolutionEvidence": ["p-bdb3167304c98d66eb7e1e69", "p-80e28e756395ad9c5ef71178"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f42711f05f4679c5faac87a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc02c977cf5ad294cfc2ca20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16c9e0023593f4500d38f76d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3167304c98d66eb7e1e69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e28e756395ad9c5ef71178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8b3578ede7a198e7bdfb3b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.2.2.5bis.3: links the two articles"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments of the cited articles: not checked."
+      ],
+      "notes": "Each finding was checked again against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+      "inputSha256": "f5000b194ec161dfa325a58aafe2e21e2ac7df4c41f47a7c6aa730ebdd25357e",
+      "outputSha256": "a9d7ef6b3dd5d7d3bd4ef80242fa25f29e07f6faf6ce6274a51691bcb725955f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-rv947 f1] § 3, 2° requires maintenance 'volgens de norm EN 378 of een gelijkwaardige code van goede praktijk'. The title and the action state EN 378 alone. That removes a lawful alternative and presents a voluntary standard as the only way to comply.",
+          "proposedCorrection": "Write 'EN 378 or an equivalent code of good practice' in the title and the action.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "resolutionNote": "Title and action now say EN 378 or an equivalent code of good practice.",
+          "resolutionEvidence": ["p-96c670cf8f08b43a3ea7fe58"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[claude-20261223-rv947 f2] Art. 6.8.1.2, fourth subparagraph (p-9d383e2397d2f6602ebad21a), also applies § 3, 1° to 3°, to fixed non-classified installations with fluorinated greenhouse gases or ozone-depleting substances. The limitation only says that they fall under chapter 6.8.",
+          "proposedCorrection": "State the extension and link lk-d21f2907-e579-4274-b4ee-6bf044251d45.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The extension by art. 6.8.1.2, fourth subparagraph, is quoted and stated as a scope condition with the 500 W exclusion; the limitation points to lk-d21f2907-e579-4274-b4ee-6bf044251d45.",
+          "resolutionEvidence": ["p-9d383e2397d2f6602ebad21a"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-rv947 f3] The precautions against escaping refrigerant are a duty of § 3, 2°, not a condition for the other duties.",
+          "proposedCorrection": "Move them to the action.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "resolutionNote": "The precautions moved from the conditions to the action and the title.",
+          "resolutionEvidence": ["p-96c670cf8f08b43a3ea7fe58"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[claude-20261223-rv947 f4] The limitation names only the 5 t CO2-eq threshold for §§ 6 to 8. § 5 also covers installations with 3 kg or more of ozone-depleting substances.",
+          "proposedCorrection": "Add the 3 kg threshold.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation now gives both thresholds of § 5 (3 kg of ozone-depleting substances; 5 t CO2-eq of fluorinated gases) and the exclusion of labelled hermetically sealed installations.",
+          "resolutionEvidence": ["p-407d00c046de4acd9048f66a"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[claude-20261223-rv947 f5] The text here refers the reader to lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd for art. 6.8.1.2. That record is now SPLIT; its active successors are lk-ab06291e-62fb-4c21-a646-8309e070764b, lk-7f2f0cab-1e65-4283-b610-ae50d6195315 and lk-d21f2907-e579-4274-b4ee-6bf044251d45.",
+          "proposedCorrection": "Point the reference to the active successor that states the rule meant.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The reference to the split record is replaced by lk-d21f2907-e579-4274-b4ee-6bf044251d45.",
+          "resolutionEvidence": ["p-9d383e2397d2f6602ebad21a"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[run-lr5-opus-w16-b729-a f1] The precautions against escaping refrigerant in § 3, 2° are an obligation of the operator, not a condition of the other duties; move them to the action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "rootCause": "OTHER",
+          "resolutionNote": "The precautions moved from the conditions to the action.",
+          "resolutionEvidence": ["p-96c670cf8f08b43a3ea7fe58"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[run-lr5-opus-w16-b729-a f2] Art. 6.8.1.2 (version from 26 November 2022) applies § 3, 1° to 3° also to non-classified stationary refrigeration installations and heat pumps with F-gases or ODS (except hermetic systems of 500 W or less); the limitation should say so instead of only pointing to chapter 6.8.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The extension to non-classified installations is quoted and stated.",
+          "resolutionEvidence": ["p-9d383e2397d2f6602ebad21a"]
+        },
+        {
+          "id": "f8",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[run-lr5-opus-w16-b729-b f1] Art. 6.8.1.2 (p-9d383e2397d2f6602ebad21a, same wording in flemish-vlarem-ii-1995-codex-2026-12-13) makes art. 5.16.3.3 § 3, 1°-3°, and §§ 4 to 8 apply also to fixed non-classified refrigeration installations and heat pumps using F-gases or ODS (hermetic systems of 500 W or less excluded). The limitation only says non-classified installations 'fall under chapter 6.8', which a reader can take to mean this paragraph does not reach them; most installations a construction or HVAC company services are non-classified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "In the scope limitation, state that art. 6.8.1.2, fourth paragraph, extends this paragraph to fixed non-classified installations with F-gases or ODS (hermetic systems of 500 W or less excluded), citing p-9d383e2397d2f6602ebad21a.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The extension to non-classified installations and the 500 W exclusion are quoted and stated.",
+          "resolutionEvidence": ["p-9d383e2397d2f6602ebad21a"]
+        },
+        {
+          "id": "f9",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[run-lr5-opus-w16-b729-b f2] § 3, 1° (competent technicians) and 2° (maintenance, examination, leak repair and register) could be amended separately; kept together as one maintenance paragraph with the same operator, which is an acceptable justified non-split, but the justification should be recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a note justifying the non-split, or split 1° from 2°-3°.",
+          "resolutionNote": "A limitation records why § 3, 1° to 3°, stays in one record: same operator and installation, one maintenance paragraph, same examinations, and art. 6.8.1.2 refers to the three points together.",
+          "resolutionEvidence": ["p-96c670cf8f08b43a3ea7fe58", "p-9d383e2397d2f6602ebad21a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 5: scope of §§ 6 to 8"
+        },
+        {
+          "passageId": "p-4ca230b1b45025fe312cb2ee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1.2 from 12 December 2026: competent technician, nominal charge, relative leak loss"
+        },
+        {
+          "passageId": "p-b69f0973f014722afc544290",
+          "outcome": "CONTEXT_ONLY",
+          "note": "rubric 16.3 (first rows) of the classification list: scope of section 5.16.3"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "rubric 16.3, 2°: 5 kW and 200 kW rows"
+        },
+        {
+          "passageId": "p-82e2324f091af20bf5896c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9250e64cd084b951f8e0775",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments of the cited articles: not checked."
+      ],
+      "notes": "Each finding was checked again against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-d89a8541-85ce-4798-be44-40a4ed608cc7",
+      "inputSha256": "5c99500e22410425d92fb6eda33fef1993e7490bf8ad36065a83608e91b96eb6",
+      "outputSha256": "cd9dc43fcaa6af3c473b31b583d8f5b83219196c8ca5cb037d716662c3942d0f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-rv947 f1] Art. 53/7, 8°, requires the company to do what is needed for the recycling, reclamation or destruction 'van gefluoreerde broeikasgassen als een cilinder met dat broeikasgas verwijderd moet worden'. The title and the action state a general duty for 'gases'. The trigger (a cylinder with that gas must be disposed of) and the limit to fluorinated greenhouse gases are missing.",
+          "proposedCorrection": "State the duty only for fluorinated greenhouse gases and only when a cylinder containing that gas must be disposed of.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "resolutionNote": "Successor lk-29ea9932-3392-4318-b95b-95d4acf12d4c states the duty only for fluorinated greenhouse gases and only when a cylinder containing that gas must be disposed of. The original keeps its text as SPLIT, with a note that it states this too broadly.",
+          "resolutionEvidence": ["p-5b20cf43ad91d55180370518"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-rv947 f2] Points 5° to 9° are five duties with their own trigger that can be amended separately.",
+          "proposedCorrection": "Split them, or record why they are kept together.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolutionNote": "Split into one record per duty: lk-888c10a9-06e1-4eb8-9588-5aaf3ae5c2b2 (5°), lk-aadae1ff-9227-46c7-9e8e-b62b49af13da (6° with annex 21), lk-a8dcacc3-07f8-4da1-b071-e05a83298691 (7°), lk-29ea9932-3392-4318-b95b-95d4acf12d4c (8°) and lk-febca227-46b8-43a5-87a1-dba3bbaf7428 (9°).",
+          "resolutionEvidence": ["p-5b20cf43ad91d55180370518"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-rv947 f3] Point 7° requires 'al het mogelijke' to prevent or minimise leaks. 'Prevent or minimise leaks' reads as a duty of result.",
+          "proposedCorrection": "Write that the company does everything possible to prevent or minimise leaks.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "resolutionNote": "Successor lk-a8dcacc3-07f8-4da1-b071-e05a83298691 says 'do everything possible' and notes that this is a duty of effort.",
+          "resolutionEvidence": ["p-5b20cf43ad91d55180370518"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-rv947 f4] The record does not say which annex 21 item applies to which category. The archived rows show the manifold and recovery unit for categories I to III, the two-stage vacuum pump for I and II, and the leak detector for I, II and IV; the column layout of the plain text was not checked against an official table.",
+          "proposedCorrection": "Give the categories per item after checking the original table layout.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8", "e9"],
+          "resolutionNote": "Successor lk-aadae1ff-9227-46c7-9e8e-b62b49af13da quotes the heading row and all 13 rows of annex 21 and gives the categories per item. The columns were compared with the HTML table in the Codex Vlaanderen open data on 23 December 2026 and were the same; that copy is not archived.",
+          "resolutionEvidence": ["p-16e9d3ca9cba3292df37f583", "p-ee93d5869b05ba42c4aeac54"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[run-lr5-opus-w16-51f5-a f1] Five separate duties (5° to 9°) are bundled; same actor and recognition, acceptable but independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one record per duty: lk-888c10a9-06e1-4eb8-9588-5aaf3ae5c2b2 (5°), lk-aadae1ff-9227-46c7-9e8e-b62b49af13da (6° with annex 21), lk-a8dcacc3-07f8-4da1-b071-e05a83298691 (7°), lk-29ea9932-3392-4318-b95b-95d4acf12d4c (8°) and lk-febca227-46b8-43a5-87a1-dba3bbaf7428 (9°).",
+          "resolutionEvidence": ["p-5b20cf43ad91d55180370518"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[run-lr5-opus-w16-51f5-b f1] Five list duties of art. 53/7, 5°-9° (show equipment, equip technicians per annex 21, minimise leaks, arrange recycling, inform staff) are combined; same actor and article, but independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Consider separating the annex 21 equipment duty (6°) from the general duties.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one record per duty: lk-888c10a9-06e1-4eb8-9588-5aaf3ae5c2b2 (5°), lk-aadae1ff-9227-46c7-9e8e-b62b49af13da (6° with annex 21), lk-a8dcacc3-07f8-4da1-b071-e05a83298691 (7°), lk-29ea9932-3392-4318-b95b-95d4acf12d4c (8°) and lk-febca227-46b8-43a5-87a1-dba3bbaf7428 (9°).",
+          "resolutionEvidence": ["p-5b20cf43ad91d55180370518"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16e9d3ca9cba3292df37f583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee93d5869b05ba42c4aeac54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments of the cited articles: not checked."
+      ],
+      "notes": "Each finding was checked again against the archived text before the change.",
+      "successorIds": [
+        "lk-888c10a9-06e1-4eb8-9588-5aaf3ae5c2b2",
+        "lk-aadae1ff-9227-46c7-9e8e-b62b49af13da",
+        "lk-a8dcacc3-07f8-4da1-b071-e05a83298691",
+        "lk-29ea9932-3392-4318-b95b-95d4acf12d4c",
+        "lk-febca227-46b8-43a5-87a1-dba3bbaf7428"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-db5786d1-a2fc-460f-bbfd-b0b66b29fcf3; 10 of 10 valid"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-db5786d1-a2fc-460f-bbfd-b0b66b29fcf3; 10 of 10 valid"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-50f2ea99-4d43-40bc-b20b-a4bbdc8bcf81; 10 of 10 valid"
+    }
+  ],
+  "notes": "Corrections of five records of issue #947 after the independent review of claude-20261223-rv947. This session wrote these revisions and the five new records and may not review them."
+}
