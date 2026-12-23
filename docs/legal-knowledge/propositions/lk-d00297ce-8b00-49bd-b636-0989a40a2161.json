@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d00297ce-8b00-49bd-b636-0989a40a2161",
   "kind": "deadline",
   "title": "Environmental Permit Decree arts. 111 (version from 3 November 2020) and 112: the competent authority checks whether notified acts or an operation are subject to notification and not prohibited, and decides within twenty days if the notification concerns only a third-class operation and within thirty days in other cases, counted from the day after the notification; if no decision is taken and notified in time, the notification is deemed acknowledged; the project may be carried out from the day after service of the acknowledgement (meldingsakte) or after the decision period expires, and the lapse rules of arts. 99 and 101 apply to the acknowledgement",
@@ -117,7 +117,7 @@
       "evidenceIds": ["e4"]
     },
     {
-      "text": "The lapse rules of arts. 99 and 101 apply to the acknowledgement by analogy (art. 112, second paragraph); this covers the whole lapse regime of those articles, and how each lapse ground and suspension applies to a notification was not researched.",
+      "text": "The lapse rules of arts. 99 and 101 apply to the acknowledgement by analogy (art. 112, second paragraph); this covers the whole lapse regime of those articles, and how each lapse ground and suspension applies to a notification was not researched. The art. 99 lapse grounds are stated in lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c and the art. 101 suspension in lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7.",
       "evidenceIds": ["e6"]
     }
   ],
@@ -129,6 +129,7 @@
     "Which urban-development acts require a notification instead of a permit is set by the Flemish Government (VCRO art. 4.2.2 as replaced by art. 297 of this decree) and was not researched here (the consolidated VCRO art. 4.2.2, version from 1 March 2026, is stated in lk-d693286c-20be-4ac9-8075-12d1a990b289); the notification-acts decree of 16 July 2010 is in another research batch.",
     "For Flie: a site record could keep the notification date, the acknowledgement date or the computed end of the decision period as company-entered data; Flie must not treat a notification as acknowledged by itself.",
     "LR5 improvement 2026-12-23: after a GPT-6.2 initial review (gpt62-lr7c-20261220-1724-6f9c) and two blind Opus initial reviews (claude-w25-rev-a and -b), the art. 110 exception now states its trigger (six months from the day after entry into force of the change of the classification list) and authority, the check of art. 111 keeps the text's 'or', the duty to inform within the same period is added, the art. 112 analogy is no longer reduced to the two-year start period, and the main differences of the future placeholder versions are stated.",
+    "LR5 improvement 2026-12-23: after two Opus final reviews (claude-w25-rev-a and -b), the art. 112, second paragraph, lapse analogy now names the records on arts. 99 and 101 with DEPENDS_ON relationships.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -145,5 +146,19 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": null
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c",
+      "evidenceIds": ["e6"],
+      "note": "Art. 112, second paragraph, applies the lapse regime of art. 99, whose lapse grounds are stated in the target, to the acknowledgement by analogy."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7",
+      "evidenceIds": ["e6"],
+      "note": "Art. 112, second paragraph, applies the lapse regime of art. 101, stated in the target, to the acknowledgement by analogy."
+    }
+  ]
 }

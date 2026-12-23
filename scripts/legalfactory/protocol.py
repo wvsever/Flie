@@ -179,7 +179,7 @@ def validate_item(item, phase, where, ctx=None):
             if (not re.fullmatch(r"lf-[a-f0-9]{64}", str(m["observationId"])) or
                     not SHA.fullmatch(str(m["originResultSha256"])) or
                     not SHA.fullmatch(str(m["originFindingSha256"])) or
-                    not re.fullmatch(r"f[1-9]\\d*", str(m["originFindingId"])) or
+                    not re.fullmatch(r"f[1-9]\d*", str(m["originFindingId"])) or
                     m["improvementFindingId"] not in seen):
                 raise ProtocolError(f"{loc}: invalid finding mapping")
             if m["observationId"] in observations:
