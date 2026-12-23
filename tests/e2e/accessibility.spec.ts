@@ -34,6 +34,7 @@ const SCREENS: Readonly<
       '/official-attendance',
       '/vehicles',
       '/trips',
+      '/purchases',
       '/payroll',
       '/payroll/agency-invoices',
       '/payroll/wage-categories',
@@ -52,9 +53,10 @@ const SCREENS: Readonly<
       `/sites/${HARBOUR}/diary`,
       '/obligations',
       '/trips',
+      '/purchases',
     ],
   },
-  worker: { who: /Robin Worker/, paths: ['/', '/trips'] },
+  worker: { who: /Robin Worker/, paths: ['/', '/trips', '/deliveries'] },
 };
 
 async function checkScreen(page: Page, path: string, label: string): Promise<void> {

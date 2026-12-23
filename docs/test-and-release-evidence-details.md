@@ -3012,3 +3012,17 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules and screen:** `claim-statement-rules.spec.ts`, `claim-statement.spec.ts` and `e-invoice.spec.ts` (the reference in the file, on the card, and when it cannot be read).
 - **Browser:** `tests/e2e/public-contract.spec.ts` on desktop and mobile with Axe: an item typed by hand, 20 m above the list, the claim's new amount and the document.
 - **Not covered:** the printed page itself, the e-invoice file with a contract reference against OpenPeppol's validation rules, and a specialist's or a native speaker's review.
+
+
+## EV-a25e5867-0742-4cb4-8672-6d2813033d4c
+
+**Purchase requests, orders and deliveries (BC13)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0121. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/domain/purchases.test.ts` and `backend/test/worker/purchases-api.test.ts`: who may ask, order, record and read; no price for a supervisor or worker; replays, a note number recorded twice, versions, the photo budget, retention (one database call on a night without work); `privacy-api.test.ts` for export and erasure.
+- **Screen:** `purchases.spec.ts` (shared and page), `deliveries.spec.ts` and `site-diary.spec.ts` in `frontend/src/app`.
+- **Browser:** `tests/e2e/purchases.spec.ts`: ten asked, ten ordered, eight recorded offline with a photographed note and counted once, two short on the project, no price in what the worker's phone receives, on desktop and mobile with Axe.
+- **Not covered:** the supplier's invoice, a physical phone, and a native speaker's review of the Dutch and French texts.

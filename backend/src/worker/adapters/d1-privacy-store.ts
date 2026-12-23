@@ -556,6 +556,30 @@ const SECTIONS: readonly {
             JOIN worksites s ON s.id = r.worksite_id LEFT JOIN users d ON d.id = r.decided_by
           WHERE e.submitted_by = ?1 ORDER BY r.receipt_id, r.round`,
   },
+  {
+    // Material the person asked for (BC13, ADR 0086), and how the request ended.
+    name: 'purchaseRequests',
+    by: 'user',
+    sql: `SELECT r.id, s.label AS worksite, r.needed_on AS neededOn, r.note, r.state, r.reason,
+            r.requested_at AS requestedAt,
+            (SELECT group_concat(l.item, '; ') FROM purchase_request_lines l
+              WHERE l.request_id = r.id) AS items
+          FROM purchase_requests r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.requested_by = ?1 ORDER BY r.requested_at`,
+  },
+  {
+    // Deliveries the person recorded, with a link to the photo of the note while it is kept.
+    name: 'purchaseDeliveries',
+    by: 'user',
+    sql: `SELECT d.id, s.label AS worksite, o.supplier_name AS supplierName,
+            d.delivered_on AS deliveredOn, d.note_number AS noteNumber, d.note, d.state,
+            d.withdrawn_reason AS withdrawnReason, d.recorded_at AS recordedAt,
+            CASE WHEN d.object_key IS NOT NULL
+              THEN '/api/v1/purchase-deliveries/' || d.id || '/image' END AS download
+          FROM purchase_deliveries d JOIN purchase_orders o ON o.id = d.order_id
+            JOIN worksites s ON s.id = o.worksite_id
+          WHERE d.recorded_by = ?1 AND d.state <> 'reserved' ORDER BY d.delivered_on, d.recorded_at`,
+  },
 ];
 
 export class D1PrivacyStore implements PrivacyStore, ErasureStore {
@@ -715,6 +739,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM snag_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM ground_finding_photos WHERE uploader_user_id = ?1
+         -- Photos of delivery notes (BC13, ADR 0086).
+         UNION ALL SELECT id, object_key FROM purchase_deliveries
+           WHERE recorded_by = ?1 AND object_key IS NOT NULL
          UNION ALL SELECT id, object_key FROM expense_receipts
            WHERE submitted_by = ?1 AND object_key IS NOT NULL
              -- An approved receipt the company's invoice archive keeps stays (ADR 0045).
@@ -881,6 +908,15 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
              size_bytes = CASE WHEN ${ARCHIVED} THEN size_bytes END,
              sha256 = CASE WHEN ${ARCHIVED} THEN sha256 END
            WHERE submitted_by = ?1`,
+        )
+        .bind(u),
+      // Purchases (BC13, ADR 0086) stay the company's record under the label, without the
+      // person's notes or the photos they took; the quantities still count.
+      this.db.prepare('UPDATE purchase_requests SET note = NULL WHERE requested_by = ?1').bind(u),
+      this.db
+        .prepare(
+          `UPDATE purchase_deliveries SET note = NULL, request_sha256 = NULL, object_key = NULL,
+             content_type = NULL, size_bytes = NULL WHERE recorded_by = ?1`,
         )
         .bind(u),
       // A site coordinator's link to them (BC23, ADR 0046 amendment of 6 December 2026) goes;

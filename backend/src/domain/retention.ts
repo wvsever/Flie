@@ -234,6 +234,10 @@ export const AUDIT_RECORD_TYPES = [
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',
+  // Purchases (BC13, ADR 0086): their events go with them, as an expense receipt's do.
+  'purchase-request',
+  'purchase-order',
+  'purchase-delivery',
   // Withholding checks (BC3, ADR 0045): their events go with them after the chosen years.
   'withholding-check',
   // Payments to counterparties (BC3, ADR 0053 amendment): their events go with them.

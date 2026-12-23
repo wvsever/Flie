@@ -73,6 +73,8 @@ export interface CompanyChoiceValues {
   readonly workerSignature: boolean;
   /** Today shows the company's first-aid card (BC44, ADR 0065 amendment of 23 December 2026). */
   readonly workerFirstAid: boolean;
+  /** Workers record deliveries of ordered material (BC13, ADR 0086). */
+  readonly workerDeliveries: boolean;
   /**
    * The company's own count for the economic-unemployment notice, or null (unknown, the default).
    * Shown as the company's unvalidated value; it changes the page's advice only.
@@ -114,7 +116,7 @@ export interface CompanyChoiceValues {
   readonly weatherListActivity: WeatherListActivity | null;
 }
 
-/** The seven worker-screen choices, in page order; one card on the page holds them. */
+/** The worker-screen choices, in page order; one card on the page holds them. */
 export const WORKER_SCREEN_FIELDS = [
   'workerExpenseReceipts',
   'workerTimeOff',
@@ -123,6 +125,7 @@ export const WORKER_SCREEN_FIELDS = [
   'workerMaterials',
   'workerSignature',
   'workerFirstAid',
+  'workerDeliveries',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 
@@ -137,6 +140,7 @@ export interface WorkerScreens {
   readonly trips: boolean;
   readonly materials: boolean;
   readonly signature: boolean;
+  readonly deliveries: boolean;
 }
 
 export function workerScreens(values: CompanyChoiceValues): WorkerScreens {
@@ -147,6 +151,7 @@ export function workerScreens(values: CompanyChoiceValues): WorkerScreens {
     trips: values.workerTrips,
     materials: values.workerMaterials,
     signature: values.workerSignature,
+    deliveries: values.workerDeliveries,
   };
 }
 
@@ -213,6 +218,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerMaterials: false,
   workerSignature: false,
   workerFirstAid: false,
+  workerDeliveries: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   diaryTemperature: false,

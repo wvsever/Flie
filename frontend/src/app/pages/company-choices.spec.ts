@@ -19,6 +19,7 @@ const DEFAULTS: CompanyChoices = {
   workerMaterials: false,
   workerSignature: false,
   workerFirstAid: false,
+  workerDeliveries: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   groundPlansNote: true,
@@ -145,6 +146,7 @@ describe('CompanyChoicesPage', () => {
       'regionalDust',
       'regionalDewatering',
       'workerFirstAid',
+      'workerDeliveries',
     ]);
     // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
     expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
@@ -160,6 +162,7 @@ describe('CompanyChoicesPage', () => {
       'Flanders: dust from works in the open air',
       'Flanders: lowering groundwater',
       'Workers see a first-aid card',
+      'Workers record deliveries of material',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
@@ -207,6 +210,7 @@ describe('CompanyChoicesPage', () => {
       workerMaterials: false,
       workerSignature: true,
       workerFirstAid: false,
+      workerDeliveries: false,
       economicNoticeCount: null,
       economicNoticeAdvice: null,
       diaryTemperature: true,

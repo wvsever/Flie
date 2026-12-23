@@ -122,6 +122,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Asking RSZ's withholding service | [docs/adr/0081-billretainment-consultation.md](adr/0081-billretainment-consultation.md) |
 | Private-customer contract checks decision | [docs/adr/0087-private-customer-contract-checks.md](adr/0087-private-customer-contract-checks.md) |
 | Weather stops decision | [docs/adr/0091-weather-stops.md](adr/0091-weather-stops.md) |
+| Purchases and deliveries decision | [docs/adr/0086-purchases-and-deliveries.md](adr/0086-purchases-and-deliveries.md) |
 | Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |
 | Welcome record and workstation sheet decision | [docs/adr/0065-welcome-record.md](adr/0065-welcome-record.md) |
 | Prior notice and safety coordination decision | [docs/adr/0046-site-coordination.md](adr/0046-site-coordination.md) |

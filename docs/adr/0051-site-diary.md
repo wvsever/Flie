@@ -51,3 +51,6 @@ Accepted by the agent on 23 December 2026: the owner folded [BC47](../belgian-co
 - **Workers' screens are unchanged.**
 
 No specialist has checked the list, and the Dutch and French texts need a native speaker's review.
+
+
+*23 December 2026:* the diary lists the day's deliveries, read from purchases ([ADR 0086](0086-purchases-and-deliveries.md)), instead of the fixed line that they are not recorded. A list the caller cannot read is still shown as could not be read.

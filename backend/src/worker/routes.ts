@@ -378,6 +378,16 @@ export type RouteId =
   | 'expenseReceipt.resubmit'
   | 'expenseReceipt.image'
   | 'expenseReceipt.decide'
+  // Purchase requests, orders and deliveries (BC13, ADR 0086).
+  | 'purchases.list'
+  | 'purchaseRequests.create'
+  | 'purchaseRequest.decide'
+  | 'purchaseOrders.create'
+  | 'purchaseOrders.expected'
+  | 'purchaseOrder.change'
+  | 'purchaseOrder.deliver'
+  | 'purchaseDelivery.withdraw'
+  | 'purchaseDelivery.image'
   // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
   | 'readyCheck.get'
   // The company's agents (ADR 0071), managed by administrators.
@@ -971,6 +981,16 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/expense-receipts/:id/resubmission',
     methods: { POST: 'expenseReceipt.resubmit' },
   },
+  // Purchase requests, orders and deliveries (BC13, ADR 0086).
+  { path: '/purchases', methods: { GET: 'purchases.list' } },
+  { path: '/purchase-requests', methods: { POST: 'purchaseRequests.create' } },
+  { path: '/purchase-requests/:id/decision', methods: { POST: 'purchaseRequest.decide' } },
+  { path: '/purchase-orders', methods: { POST: 'purchaseOrders.create' } },
+  { path: '/purchase-orders/expected', methods: { GET: 'purchaseOrders.expected' } },
+  { path: '/purchase-orders/:id/state', methods: { POST: 'purchaseOrder.change' } },
+  { path: '/purchase-orders/:id/deliveries', methods: { POST: 'purchaseOrder.deliver' } },
+  { path: '/purchase-deliveries/:id/withdrawal', methods: { POST: 'purchaseDelivery.withdraw' } },
+  { path: '/purchase-deliveries/:id/image', methods: { GET: 'purchaseDelivery.image' } },
   // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
   { path: '/ready-check', methods: { GET: 'readyCheck.get' } },
 ];

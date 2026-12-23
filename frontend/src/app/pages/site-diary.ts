@@ -9,11 +9,12 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type { Assignment, WorkOrder } from '../api/models';
+import type { Assignment, PurchaseList, WorkOrder } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { PageKey } from '../i18n/messages';
 import { formatMoment } from '../shared/crew-messages';
+import { deliveriesOn } from '../shared/purchases';
 import {
   DAY_MEASURES,
   DIARY_NOTE_MAX,
@@ -324,7 +325,15 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
             <ul class="facts">
               <li>{{ photosLine(summary) }}</li>
               <li>{{ snagsLine(summary) }}</li>
-              <li class="muted">{{ i18n.t('diary.deliveries') }}</li>
+              @if (deliveries(); as lines) {
+                @for (line of lines; track $index) {
+                  <li>{{ line }}</li>
+                } @empty {
+                  <li class="muted">{{ i18n.t('diary.noDeliveries') }}</li>
+                }
+              } @else {
+                <li class="muted">{{ i18n.t('diary.deliveriesUnread') }}</li>
+              }
             </ul>
           </section>
         }
@@ -352,6 +361,8 @@ export class SiteDiary implements OnInit {
   protected readonly day = signal('');
   protected readonly diary = signal<SiteDiaryDay | null>(null);
   protected readonly summary = signal<DiarySummary | null>(null);
+  /** What arrived that day, a line each (BC13); null when it could not be read. */
+  protected readonly deliveries = signal<readonly string[] | null>(null);
   protected readonly siteLabel = computed(() => this.diary()?.siteLabel ?? '');
   protected readonly weather = signal<DiaryWeather | null>(null);
   protected readonly note = signal('');
@@ -400,11 +411,12 @@ export class SiteDiary implements OnInit {
     this.error.set(null);
     this.saved.set(false);
     try {
-      const [diary, assignments, orders, snags] = await Promise.all([
+      const [diary, assignments, orders, snags, purchases] = await Promise.all([
         this.api.get<SiteDiaryDay>(`/worksites/${site}/diary?date=${day}`),
         read(this.api.get<{ assignments: Assignment[] }>(`/worksites/${site}/assignments`)),
         read(this.api.get<{ workOrders: WorkOrder[] }>(`/worksites/${site}/work-orders`)),
         read(this.api.get<SiteSnags>(`/worksites/${site}/snags`)),
+        read(this.api.get<PurchaseList>(`/purchases?from=${day}&to=${day}&worksiteId=${site}`)),
       ]);
       const dayOrders = (orders?.workOrders ?? []).filter((order) => order.plannedOn === day);
       const photoLists = await Promise.all(
@@ -425,6 +437,9 @@ export class SiteDiary implements OnInit {
       if (this.day() !== day) return;
       this.diary.set(diary);
       this.showEntry(diary.entry);
+      this.deliveries.set(
+        purchases === null ? null : deliveriesOn(purchases.orders, day, this.i18n),
+      );
       this.summary.set(
         summarize({
           day: diary,

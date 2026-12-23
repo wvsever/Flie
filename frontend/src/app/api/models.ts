@@ -417,6 +417,8 @@ export interface WorkerScreens {
   readonly trips: boolean;
   readonly materials: boolean;
   readonly signature: boolean;
+  /** Absent in a day this phone kept from before the choice existed. */
+  readonly deliveries?: boolean;
 }
 
 export const NO_WORKER_SCREENS: WorkerScreens = {
@@ -426,6 +428,7 @@ export const NO_WORKER_SCREENS: WorkerScreens = {
   trips: false,
   materials: false,
   signature: false,
+  deliveries: false,
 };
 
 export type EventType = 'start' | 'break' | 'resume' | 'stop';
@@ -1639,4 +1642,86 @@ export interface BillableSources {
     readonly billedInOtherUnit: boolean;
   }[];
   readonly progressClaimedCents: number;
+}
+
+/** What is asked for or ordered (BC13, ADR 0086); quantities are thousandths of the unit. */
+export interface PurchaseLine {
+  readonly item: string;
+  readonly quantityThousandths: number;
+  readonly unit: MaterialUnit;
+}
+
+export interface PurchaseRequest {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly projectId: string | null;
+  readonly projectLabel: string | null;
+  readonly workOrderId: string | null;
+  readonly workOrderTitle: string | null;
+  readonly neededOn: string | null;
+  readonly note: string | null;
+  readonly state: 'open' | 'done' | 'declined' | 'withdrawn';
+  readonly requestedByName: string;
+  readonly requestedAt: string;
+  readonly reason: string | null;
+  readonly decidedByName: string | null;
+  readonly decidedAt: string | null;
+  readonly version: number;
+  readonly mine: boolean;
+  readonly lines: readonly PurchaseLine[];
+}
+
+export interface PurchaseDelivery {
+  readonly id: string;
+  readonly orderId: string;
+  readonly deliveredOn: string;
+  readonly noteNumber: string | null;
+  readonly note: string | null;
+  readonly state: 'recorded' | 'withdrawn';
+  readonly hasImage: boolean;
+  readonly mine: boolean;
+  readonly recordedByName: string | null;
+  readonly recordedAt: string;
+  readonly withdrawnReason: string | null;
+  readonly withdrawnByName: string | null;
+  readonly withdrawnAt: string | null;
+  readonly lines: readonly { readonly orderLine: number; readonly quantityThousandths: number }[];
+}
+
+export interface PurchaseOrder {
+  readonly id: string;
+  readonly requestId: string | null;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly projectId: string | null;
+  readonly projectLabel: string | null;
+  readonly workOrderId: string | null;
+  readonly workOrderTitle: string | null;
+  readonly supplierName: string;
+  readonly supplierNumber: string | null;
+  readonly reference: string | null;
+  readonly orderedOn: string;
+  readonly expectedOn: string | null;
+  readonly state: 'ordered' | 'closed' | 'cancelled';
+  readonly orderedByName: string | null;
+  readonly createdAt: string;
+  readonly reason: string | null;
+  readonly closedByName: string | null;
+  readonly closedAt: string | null;
+  readonly version: number;
+  /** `unitPriceCents` is null for everyone but an administrator. */
+  readonly lines: readonly (PurchaseLine & {
+    readonly requestLine: number | null;
+    readonly unitPriceCents: number | null;
+  })[];
+  readonly deliveries: readonly PurchaseDelivery[];
+}
+
+export interface PurchaseList {
+  readonly from: string;
+  readonly to: string;
+  readonly complete: boolean;
+  readonly requests: readonly PurchaseRequest[];
+  readonly orders: readonly PurchaseOrder[];
 }

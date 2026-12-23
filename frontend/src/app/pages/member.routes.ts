@@ -1,0 +1,19 @@
+import type { Routes } from '@angular/router';
+
+/**
+ * Pages every signed-in member may open from Today, loaded together on first use so their routes
+ * stay out of the first download. The server decides what each member sees there.
+ */
+export const MEMBER_ROUTES: Routes = [
+  { path: 'trips', loadComponent: () => import('./trips').then((m) => m.Trips) },
+  // Ground works and utility plans of one work order (BC27, ADR 0066): from the worker's
+  // ground-works order on Today and from the site page's work orders.
+  {
+    path: 'work-orders/:id/ground-works',
+    loadComponent: () => import('./ground-works'),
+  },
+  // Expense receipts by photo (BC14, ADR 0037): from Today's card and the overview.
+  { path: 'expense-receipts', loadComponent: () => import('./expense-receipts') },
+  // Recording a delivery (BC13, ADR 0086): from Today's card and the purchases page.
+  { path: 'deliveries', loadComponent: () => import('./deliveries') },
+];

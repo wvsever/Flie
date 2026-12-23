@@ -931,6 +931,42 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
   },
 };
 
+/** Material asked for, ordered and delivered (BC13, ADR 0086), per demo language. Invented. */
+export const PURCHASES: Record<
+  DemoLanguage,
+  {
+    readonly boards: string;
+    readonly screws: string;
+    readonly pipe: string;
+    readonly insulation: string;
+    readonly boardSupplier: string;
+    readonly pipeSupplier: string;
+    readonly damaged: string;
+    readonly needed: string;
+  }
+> = {
+  nl: {
+    boards: 'Gipsplaat 260 x 120 (demo)',
+    screws: 'Doos gipsplaatschroeven (demo)',
+    pipe: 'Afvoerbuis 110 mm (demo)',
+    insulation: 'Isolatieplaat 10 cm (demo)',
+    boardSupplier: 'Bouwmaterialen Voorbeeld (demo)',
+    pipeSupplier: 'Sanitair Voorbeeld (demo)',
+    damaged: 'Twee platen gebroken, teruggegeven aan de chauffeur (demo)',
+    needed: 'Voor de wanden op de tweede verdieping (demo)',
+  },
+  fr: {
+    boards: 'Plaque de plâtre 260 x 120 (démo)',
+    screws: 'Boîte de vis pour plaques (démo)',
+    pipe: 'Tuyau d’évacuation 110 mm (démo)',
+    insulation: 'Panneau isolant 10 cm (démo)',
+    boardSupplier: 'Matériaux Exemple (démo)',
+    pipeSupplier: 'Sanitaire Exemple (démo)',
+    damaged: 'Deux plaques cassées, rendues au chauffeur (démo)',
+    needed: 'Pour les cloisons du deuxième étage (démo)',
+  },
+};
+
 /**
  * A safety note a supervisor sends to the school site's crew (BC20, ADR 0034), in each demo
  * language. The demo sends it in its own language with a version in the other one, as a person
