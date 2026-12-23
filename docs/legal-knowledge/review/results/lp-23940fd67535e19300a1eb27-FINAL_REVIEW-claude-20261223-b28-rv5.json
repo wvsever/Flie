@@ -1,0 +1,676 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-23940fd67535e19300a1eb27",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-rv5"
+  },
+  "baseCommit": "0c8e041bcc09db9bc4387747bf3a9be47dd17015",
+  "startedAt": "2026-12-23T15:25:35Z",
+  "completedAt": "2026-12-23T15:31:39Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "sourceSha256": "5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab"
+    },
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    }
+  ],
+  "assigned": [
+    "lk-60b54cf4-1f77-4b86-be15-b758bed71af7",
+    "lk-938b197c-c68d-42b8-822b-144ee1d31549",
+    "lk-a9602d90-0e27-4f3e-ac5b-d0d87f79b0e5",
+    "lk-aad3d82c-738f-4ace-b88d-ff5c1d7cc6b6",
+    "lk-b87b7a13-68e8-4060-97e5-a86d497f4c87",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000001",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000002",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000003",
+    "lk-f793ddba-9b96-4760-b439-e4d89770c3f3",
+    "lk-f7af966f-df28-4c88-818f-26be9a448e9b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-60b54cf4-1f77-4b86-be15-b758bed71af7",
+      "inputSha256": "14373d5afeb5cc9a9d6fd84795895a43a1f6c1ed85b0e7bc8d341e1418467e5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "Art. 1, 6° of the decree defines the minister's delegate; for the ADR it names the director-general of the federal road transport directorate, and the archived Flemish version adds the head of the Flemish department. The record does not mention this definition.",
+          "proposedCorrection": "Optionally refer to Art. 1, 6° and the regional difference."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Points 2.2.1 to 2.5."
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Points 1.2.4 to 2.2; point 2.1 limits the regime to UN-marked IBCs."
+        }
+      ],
+      "unreadSources": [
+        "ADR and RID (including chapter 6.5): not archived, not read.",
+        "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not archived, not read; which text applies in each Region stays unknown.",
+        "French text and authentic Gazette text of the royal decree of 28 June 2009: not compared."
+      ],
+      "notes": "Read against the base annex and compared with a text diff to the archived Flemish version: points 2.1 to 2.7 are identical. After my own reading I checked the split findings: the ATOMICITY finding on the parent record is resolved for this step, the rail and Brussels repeals are quoted, and the Art. 2 question is honestly kept as UNKNOWN. Non-triggering case: deficiencies found only at the first check do not lead to withdrawal.",
+      "dependencyDigests": {
+        "lk-aad3d82c-738f-4ace-b88d-ff5c1d7cc6b6": "5cc94c3f66d14cad000742bf4dd459a3d49fb387da46bb6aaa48be4995a1a489",
+        "lk-f793ddba-9b96-4760-b439-e4d89770c3f3": "a52c698f91bbd4bba96856bdc11691241fd7f66049f9b0e3ae5f957a59f444a9"
+      },
+      "attestation": {
+        "propositionSha256": "14373d5afeb5cc9a9d6fd84795895a43a1f6c1ed85b0e7bc8d341e1418467e5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-938b197c-c68d-42b8-822b-144ee1d31549",
+      "inputSha256": "1ea6df9cf294a6e0872346ccea2f4440aba0109d6496b1b75e92f24c3f90128e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/conditions/0/text",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "A footnote to Annex I table 3.3.5 says that the eye damage/irritation labelling may be omitted for a chemical classified for skin corrosion. This does not change the result here, because the entry and table 3.2.5 give the same statement for skin corrosion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2b3ae4700b06d86d9453d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a0d20632333fecef5936a43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex IV introduction."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV: not archived; the consolidated copy states that it is not legally binding."
+      ],
+      "notes": "After my own reading of the Annex IV entry, the Annex I table and Arts. 2(26), 4(4), 22 and 28, I checked the findings answered by the improvement. All three rows of the entry are now quoted and listed; Annex I tables 3.2.5 and 3.3.5 agree. Resolved. Non-triggering case: skin irritation category 2.",
+      "attestation": {
+        "propositionSha256": "1ea6df9cf294a6e0872346ccea2f4440aba0109d6496b1b75e92f24c3f90128e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a9602d90-0e27-4f3e-ac5b-d0d87f79b0e5",
+      "inputSha256": "ed4c08d6a8cef881d980c8f0a97c6adbb6b7abb0673c98f708467930a5fbc70d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "evidenceIds": ["e3", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "Point 2.1, which opens the self-inspection route, speaks of IBCs that carry a UN mark (\"Op de IBC's die van een UN-kenmerk voorzien zijn\"). The quotation of point 2.1 starts after those words and the condition speaks of IBCs in general. The act and its actor stay correct, because point 2.2 itself is worded for IBCs without that qualifier.",
+          "proposedCorrection": "Quote the start of point 2.1 and say \"IBCs that carry a UN mark\" in the condition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Points 2.5 to 3.1.3."
+        }
+      ],
+      "unreadSources": [
+        "ADR and RID (including chapter 6.5): not archived, not read.",
+        "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not archived, not read; which text applies in each Region stays unknown.",
+        "French text and authentic Gazette text of the royal decree of 28 June 2009: not compared."
+      ],
+      "notes": "Read against the base annex and compared with a text diff to the archived Flemish version: points 2.1 to 2.7 are identical. After my own reading I checked the split findings: the ATOMICITY finding on the parent record is resolved for this step, the rail and Brussels repeals are quoted, and the Art. 2 question is honestly kept as UNKNOWN. All three dossier elements are present. Non-triggering case: an owner that has a recognised institution do the inspections.",
+      "dependencyDigests": {
+        "lk-f7af966f-df28-4c88-818f-26be9a448e9b": "5b62e415c15a3cc18340ecc6e4470f6daff3d7367cf2e14871cbc377ec7c2290"
+      },
+      "attestation": {
+        "propositionSha256": "ed4c08d6a8cef881d980c8f0a97c6adbb6b7abb0673c98f708467930a5fbc70d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-aad3d82c-738f-4ace-b88d-ff5c1d7cc6b6",
+      "inputSha256": "5cc94c3f66d14cad000742bf4dd459a3d49fb387da46bb6aaa48be4995a1a489",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Points 2.2.1 to 2.5."
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Points 1.2.4 to 2.2; point 2.1 limits the regime to UN-marked IBCs."
+        }
+      ],
+      "unreadSources": [
+        "ADR and RID (including chapter 6.5): not archived, not read.",
+        "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not archived, not read; which text applies in each Region stays unknown.",
+        "French text and authentic Gazette text of the royal decree of 28 June 2009: not compared."
+      ],
+      "notes": "Read against the base annex and compared with a text diff to the archived Flemish version: points 2.1 to 2.7 are identical. After my own reading I checked the split findings: the ATOMICITY finding on the parent record is resolved for this step, the rail and Brussels repeals are quoted, and the Art. 2 question is honestly kept as UNKNOWN. Non-triggering case: a new visit without deficiencies.",
+      "dependencyDigests": {
+        "lk-b87b7a13-68e8-4060-97e5-a86d497f4c87": "f07b1e6ab324457a78c1a17b492f601cd904b73ec9ebcb767497c81b5aa45eef"
+      },
+      "attestation": {
+        "propositionSha256": "5cc94c3f66d14cad000742bf4dd459a3d49fb387da46bb6aaa48be4995a1a489",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b87b7a13-68e8-4060-97e5-a86d497f4c87",
+      "inputSha256": "f07b1e6ab324457a78c1a17b492f601cd904b73ec9ebcb767497c81b5aa45eef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Points 2.2.1 to 2.5."
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Points 1.2.4 to 2.2; point 2.1 limits the regime to UN-marked IBCs."
+        }
+      ],
+      "unreadSources": [
+        "ADR and RID (including chapter 6.5): not archived, not read.",
+        "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not archived, not read; which text applies in each Region stays unknown.",
+        "French text and authentic Gazette text of the royal decree of 28 June 2009: not compared."
+      ],
+      "notes": "Read against the base annex and compared with a text diff to the archived Flemish version: points 2.1 to 2.7 are identical. After my own reading I checked the split findings: the ATOMICITY finding on the parent record is resolved for this step, the rail and Brussels repeals are quoted, and the Art. 2 question is honestly kept as UNKNOWN. The visit and the notice have one actor and one trigger, so keeping them together is justified. Non-triggering case: a yearly check without deficiencies.",
+      "dependencyDigests": {
+        "lk-f793ddba-9b96-4760-b439-e4d89770c3f3": "a52c698f91bbd4bba96856bdc11691241fd7f66049f9b0e3ae5f957a59f444a9"
+      },
+      "attestation": {
+        "propositionSha256": "f07b1e6ab324457a78c1a17b492f601cd904b73ec9ebcb767497c81b5aa45eef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000001",
+      "inputSha256": "a9c5ee17e5772bc69ded51c769692c7114e903fa1bce738dcf89832f96fb0b2a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4858eb448e92a5557dd8b977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2b3ae4700b06d86d9453d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7335a09750685a3b206c495c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa26902f8ad12e68300d6829",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe3897055308980fe61eea9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex IV introduction."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV: not archived; the consolidated copy states that it is not legally binding."
+      ],
+      "notes": "After my own reading of the Annex IV entry, the Annex I table and Arts. 2(26), 4(4), 22 and 28, I checked the findings answered by the improvement. All three rows of P371 and of P371 + P380 + P375 are quoted; tables 2.13.2, 2.14.2 and 2.17.2 agree. Resolved. Non-triggering case: desensitised explosives categories 1 to 3, which take P370 + P380 + P375.",
+      "attestation": {
+        "propositionSha256": "a9c5ee17e5772bc69ded51c769692c7114e903fa1bce738dcf89832f96fb0b2a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000002",
+      "inputSha256": "7b91a90a8e646bf4482ccbb7ae8ddd695bdb9e322872a9873e73f3a7c1959429",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "Art. 1(2) to (5) excludes certain products from the Regulation, and Arts. 23 and 29 give special labelling rules and exemptions (for example very small packaging). The record names none of them, but it does say that empty arrays do not establish the absence of exceptions.",
+          "proposedCorrection": "Optionally refer to Arts. 1, 23 and 29."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-408b56968f0120fe50c6f5b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea07afca17f0c50500d3a31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV: not archived; the consolidated copy states that it is not legally binding."
+      ],
+      "notes": "After my own reading of the Annex IV entry, the Annex I table and Arts. 2(26), 4(4), 22 and 28, I checked the findings answered by the improvement. The class and category trigger is present; table 3.8.4 agrees. Resolved. Non-triggering case: specific target organ toxicity, single exposure, category 3.",
+      "attestation": {
+        "propositionSha256": "7b91a90a8e646bf4482ccbb7ae8ddd695bdb9e322872a9873e73f3a7c1959429",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000003",
+      "inputSha256": "d468b5671ad472f102c5d628cefef904ec971fe7641eba9fb87eef9c3f4769dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "Art. 1(2) to (5) excludes certain products from the Regulation, and Arts. 23 and 29 give special labelling rules and exemptions (for example very small packaging). The record names none of them, but it does say that empty arrays do not establish the absence of exceptions.",
+          "proposedCorrection": "Optionally refer to Arts. 1, 23 and 29."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/conditions/1/text",
+          "evidenceIds": ["e1", "e5"],
+          "missingSource": "Original table layout (row spans) of Annex IV table 6.3, entry P370 + P378",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN",
+          "explanation": "Follow-up only: read the original table to settle whether the water condition covers all listed classes. The record already bounds this as UNKNOWN."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-258151f0bea1dd32bd5e8320",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "Original table layout (row spans) of Annex IV table 6.3, entry P370 + P378: not archived."
+      ],
+      "notes": "After my own reading of the Annex IV entry, the Annex I table and Arts. 2(26), 4(4), 22 and 28, I checked the findings answered by the improvement. All nine classes match the entry. The duty to specify media holds for every use of the statement, because the Annex IV introduction sends the three dots to column 5. The reach of \"if water increases the risk\" cannot be settled from the archived plain text; the record says so in conditions and limitations and names the missing source, so the SCOPE finding is honestly bounded. Non-triggering case: self-reactive substances type B, which have their own statement P370 + P380 + P375 [+ P378].",
+      "attestation": {
+        "propositionSha256": "d468b5671ad472f102c5d628cefef904ec971fe7641eba9fb87eef9c3f4769dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f793ddba-9b96-4760-b439-e4d89770c3f3",
+      "inputSha256": "a52c698f91bbd4bba96856bdc11691241fd7f66049f9b0e3ae5f957a59f444a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "Point 2.1, which opens the self-inspection route, speaks of IBCs that carry a UN mark (\"Op de IBC's die van een UN-kenmerk voorzien zijn\"). The quotation of point 2.1 starts after those words and the condition speaks of IBCs in general. The act and its actor stay correct, because point 2.2 itself is worded for IBCs without that qualifier.",
+          "proposedCorrection": "Quote the start of point 2.1 and say \"IBCs that carry a UN mark\" in the condition."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "Art. 1, 6° of the decree defines the minister's delegate; for the ADR it names the director-general of the federal road transport directorate, and the archived Flemish version adds the head of the Flemish department. The record does not mention this definition.",
+          "proposedCorrection": "Optionally refer to Art. 1, 6° and the regional difference."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Points 2.5 to 3.1.3."
+        }
+      ],
+      "unreadSources": [
+        "ADR and RID (including chapter 6.5): not archived, not read.",
+        "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not archived, not read; which text applies in each Region stays unknown.",
+        "French text and authentic Gazette text of the royal decree of 28 June 2009: not compared."
+      ],
+      "notes": "Read against the base annex and compared with a text diff to the archived Flemish version: points 2.1 to 2.7 are identical. After my own reading I checked the split findings: the ATOMICITY finding on the parent record is resolved for this step, the rail and Brussels repeals are quoted, and the Art. 2 question is honestly kept as UNKNOWN. Non-triggering case: a dossier that does not show that all conditions of point 2.2 are met.",
+      "dependencyDigests": {
+        "lk-a9602d90-0e27-4f3e-ac5b-d0d87f79b0e5": "ed4c08d6a8cef881d980c8f0a97c6adbb6b7abb0673c98f708467930a5fbc70d"
+      },
+      "attestation": {
+        "propositionSha256": "a52c698f91bbd4bba96856bdc11691241fd7f66049f9b0e3ae5f957a59f444a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f7af966f-df28-4c88-818f-26be9a448e9b",
+      "inputSha256": "5b62e415c15a3cc18340ecc6e4470f6daff3d7367cf2e14871cbc377ec7c2290",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "Point 2.1, which opens the self-inspection route, speaks of IBCs that carry a UN mark (\"Op de IBC's die van een UN-kenmerk voorzien zijn\"). The quotation of point 2.1 starts after those words and the condition speaks of IBCs in general. The act and its actor stay correct, because point 2.2 itself is worded for IBCs without that qualifier.",
+          "proposedCorrection": "Quote the start of point 2.1 and say \"IBCs that carry a UN mark\" in the condition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Points 2.5 to 3.1.3."
+        }
+      ],
+      "unreadSources": [
+        "ADR and RID (including chapter 6.5): not archived, not read.",
+        "Brussels ministerial decree of 13 October 2023 (numac 2023046501): not archived, not read; which text applies in each Region stays unknown.",
+        "French text and authentic Gazette text of the royal decree of 28 June 2009: not compared."
+      ],
+      "notes": "Read against the base annex and compared with a text diff to the archived Flemish version: points 2.1 to 2.7 are identical. After my own reading I checked the split findings: the ATOMICITY finding on the parent record is resolved for this step, the rail and Brussels repeals are quoted, and the Art. 2 question is honestly kept as UNKNOWN. Dependency record on points 2.2.1 to 2.2.3 read; the note that points 2.2.4 and 2.2.5 have no record is correct for the records that cite this source. Non-triggering case: an owner that has a recognised institution do the inspections.",
+      "dependencyDigests": {
+        "lk-1bd5a3d8-2465-4473-808c-daf7e71adea4": "f11a43b57c3188ead27b818b1eca5d270abacb764db9d12b4434da6cee6641a0"
+      },
+      "attestation": {
+        "propositionSha256": "5b62e415c15a3cc18340ecc6e4470f6daff3d7367cf2e14871cbc377ec7c2290",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0c8e041bcc09db9bc4387747bf3a9be47dd17015",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0c8e041bcc09db9bc4387747bf3a9be47dd17015",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.6
+    }
+  ]
+}

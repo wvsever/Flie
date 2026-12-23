@@ -1,0 +1,1128 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cb55f0c451913d425c325ad2",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-rv6"
+  },
+  "baseCommit": "0c8e041bcc09db9bc4387747bf3a9be47dd17015",
+  "startedAt": "2026-12-23T15:25:30Z",
+  "completedAt": "2026-12-23T15:32:14Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    },
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    },
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    },
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    }
+  ],
+  "assigned": [
+    "lk-59b2e0da-0c9d-4ad2-91b5-ade8b4e10007",
+    "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+    "lk-8a7b42c0-0c9d-4ad2-91b5-ade8b4e1000c",
+    "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+    "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+    "lk-b7d3e2a1-e31c-46a9-8db7-d31a6f2c0000",
+    "lk-e8a7b3c1-c7b1-48d3-9a2e-b7c1d9a30000",
+    "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+    "lk-f72ac819-0c9d-4ad2-91b5-ade8b4e10002",
+    "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-59b2e0da-0c9d-4ad2-91b5-ade8b4e10007",
+      "inputSha256": "8311fcda4c945591e82b36078da843a60ec2d735d919015d544fe63fd83b3bd4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 12, first paragraph, lets a driver depart from Articles 6 to 9 as far as needed for the safety of persons, vehicle or load in order to reach a suitable stopping place, and Article 14 lets Member States allow exceptions in exceptional circumstances. Neither is stated or named as unchecked. For the compensation of a weekly rest within three weeks this is remote: Article 12 only covers reaching a stopping place. The core rule is therefore not misleading.",
+          "proposedCorrection": "Name Articles 12 and 14 in the limitation as derogations not stated here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4455dd00a60f7c85e5ad38fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e617ee7b741313f1d1130d7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-031606a623d029d7b553eb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-049ebe81938ca8b78a3398aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c229ad25139764327c724ff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d3da42ac9bc06e3f5ed5c40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7efb6b4113494fa6681bf89a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6316fc95ea0abb21d980d630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": [
+        "AETR agreement, and amendments to Regulation (EC) No 561/2006 after the archived consolidation of 31 December 2024: not read."
+      ],
+      "notes": "The Article 8(7) attachment rule, the two-consecutive-rests timing, the Article 8(6a) case and Belgian Articles 40 and 41 match the archived text; the earlier findings are resolved. Negative scenario: a regular weekly rest of 45 hours triggers no compensation.",
+      "attestation": {
+        "propositionSha256": "8311fcda4c945591e82b36078da843a60ec2d735d919015d544fe63fd83b3bd4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+      "inputSha256": "83d6c73cb4072150931aa7391168377a41ea5b9494ff26c06e8458c2d67490cb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 12, first paragraph (p-09a4cf69ec9516bcb5d89211), is a direct derogation from Article 7: \"mag de bestuurder afwijken van de artikelen 6 tot en met 9, voorzover zulks nodig is om de veiligheid van personen, van het voertuig of van zijn lading te waarborgen\", to reach a suitable stopping place, provided road safety is not put at risk, with the nature and reason noted by hand at the latest on arrival. The record lists its exceptions in detail and lists what it did not check (Articles 2 and 3, AETR, Article 40), but mentions Article 12 nowhere. A lawful drive past 4.5 hours to a stopping place therefore reads as a breach.",
+          "proposedCorrection": "Quote Article 12, first paragraph, and add it as an exception with its three conditions: no danger to road safety, only as far as needed for the safety of persons, vehicle or load to reach a suitable stopping place, and the handwritten note at the latest on arrival. Name Article 14 (exceptions by Member States in exceptional circumstances) in the limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The driving period ends with a \"break\", but the record does not say what counts as one. Article 4(d) (p-5037a783b310e8cc0e78f73a) defines it as a period in which the driver may not drive or do other work and which is used only to rest. Without it, a stop used for loading could be taken for a break.",
+          "proposedCorrection": "Add the Article 4(d) definition with its quotation.",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4f7fe687f7fd7a1768902ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bbf35cc84010e87882d6657",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049ebe81938ca8b78a3398aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6316fc95ea0abb21d980d630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c229ad25139764327c724ff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": [
+        "AETR agreement, and amendments to Regulation (EC) No 561/2006 after the archived consolidation of 31 December 2024: not read."
+      ],
+      "notes": "The earlier findings (split break within the driving period, passenger and multi-manning rules, Article 40 list) are resolved. The Article 12 gap is new."
+    },
+    {
+      "propositionId": "lk-8a7b42c0-0c9d-4ad2-91b5-ade8b4e1000c",
+      "inputSha256": "1e7f0ed373f4572f6de66571846c31739922f24cbaac9e5deca74a7a7756a3ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Machinery\" is a defined term (Article 2(a)), and Article 1(2) excludes products such as weapons, fairground equipment and certain vehicles; Article 3 gives way to more specific directives. The record neither states nor names these limits as unchecked.",
+          "proposedCorrection": "Add to the limitations that Article 1(2) exclusions, the Article 2 definition and Article 3 (more specific directives) must be checked for the product.",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says \"changes operating conditions only by a deliberate act on the designated control\". The text covers only a significant change (\"een belangrijke wijziging\"), and for restart and change allows another device where no hazardous situation results. The body states both correctly.",
+          "proposedCorrection": "Write \"significant changes of operating conditions\" and \"subject to exceptions\" in the title.",
+          "evidenceIds": ["e8", "e9"],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e7ae0c0332a0d8cab440d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a7a32eed2e834f69fb9d999",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fa5409a5c27eec422a932dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf7e10c38af4cbed54665323",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438178ace560d7657e1cf38e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb5f751fd6e265fcc1b69882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62d69c2fe0bee7b26a22ae0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "Point 1.2.3, General principles 2 and 3, the actor and the 20 January 2027 repeal match the archived text; the earlier findings are resolved. Negative scenario: automatic-mode restart without intervention is allowed where it creates no hazardous situation.",
+      "attestation": {
+        "propositionSha256": "1e7f0ed373f4572f6de66571846c31739922f24cbaac9e5deca74a7a7756a3ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+      "inputSha256": "cbd637db699324f0a258410cb308e5a9e10e0ef90a9e415595b998c43bba1b42",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/4",
+          "explanation": "The passages support the text, but some quotations stop before the part that is stated. The Article 11(1) repair-parts quotation (e4) stops before points (a) to (c), and the Article 3(42) quotation (e12) before the specific location and the sources of the rules. The Article 12(2) quotation (e9) stops before the purpose for which the exempted equipment may be used, and the Article 12(15) quotation does not reach the next sentence, which requires the safety rules to be named on the label.",
+          "proposedCorrection": "Extend the quotations to the parts that the text states, from the same passages.",
+          "evidenceIds": ["e4", "e9", "e10", "e12"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a5840cd3e622a298e83846",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/573, other language versions of Annex IV footnote (1) and any later amendment: not archived.",
+        "Commission Implementing Regulation (EU) 2026/2486: not archived; whether it exempts equipment from point 9(b) stays unknown, as the record says."
+      ],
+      "notes": "Point 9(b), its date, the stationary heading and the Article 11 exceptions match the archived text. Footnote (1) is kept as an open reading with its reason. The earlier findings are resolved or bounded. Negative scenario: a 14 kW system is outside point 9(b).",
+      "attestation": {
+        "propositionSha256": "cbd637db699324f0a258410cb308e5a9e10e0ef90a9e415595b998c43bba1b42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+      "inputSha256": "331fb2cd6ae4c4b68e0f094a3e6d9ced59f24354b8c22b9bd3bc714f0c31a608",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/4",
+          "explanation": "The passages support the text, but some quotations stop before the part that is stated. The Article 11(1) repair-parts quotation (e4) stops before points (a) to (c), and the Article 3(42) quotation (e12) before the specific location and the sources of the rules. The Article 12(2) quotation (e9) stops before the purpose for which the exempted equipment may be used, and the Article 12(15) quotation does not reach the next sentence, which requires the safety rules to be named on the label.",
+          "proposedCorrection": "Extend the quotations to the parts that the text states, from the same passages.",
+          "evidenceIds": ["e4", "e9", "e10", "e12"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a5840cd3e622a298e83846",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/573, other language versions of Annex IV footnote (1) and any later amendment: not archived."
+      ],
+      "notes": "Point 9(d), its 2035 date, the contrast with point 8(c) (2032) and the stationary limit match the archived text. Footnote (1) is kept as an open reading. The earlier findings are resolved. Negative scenario: a split system using a refrigerant that is not a fluorinated greenhouse gas is outside point 9(d).",
+      "attestation": {
+        "propositionSha256": "331fb2cd6ae4c4b68e0f094a3e6d9ced59f24354b8c22b9bd3bc714f0c31a608",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b7d3e2a1-e31c-46a9-8db7-d31a6f2c0000",
+      "inputSha256": "26cae76d9d09f6e7d690a9faf8bb8940d97e77cacb5c020c9c2dfd6bbcb62f0c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The class I trigger is correct, but the record does not say what follows when it is not met. Where the listed standards, specifications or schemes exist and are fully applied, Article 32(2) does not require module B with C or module H, and the Article 32(1) procedures, including internal control, stay open. The action (\"must have its conformity ... assessed under Article 32(2) if it falls under class I\") can be read as always requiring them.",
+          "proposedCorrection": "Add that outside the Article 32(2) trigger a class I manufacturer uses one of the Article 32(1) procedures.",
+          "evidenceIds": ["e2", "e10"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a6c54b62d07b449f266d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53564e55618acf4aa73ab60f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dc03ba5e5ffec6f81844187",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18602c49d135914bb55807d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d58d4c99c8b96a7c326aac81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f6585d7606fee7edb887523",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-894343d0dc40025a9fbd70dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Delegated and implementing acts under Regulation (EU) 2024/2847, and any later amendment or corrigendum: not in the archived text.",
+        "Article 7(4) implementing act with the technical descriptions of the categories: not archived."
+      ],
+      "notes": "Class I and II are assigned to Article 32(2) and 32(3), and the Article 32(5) derogation and the dates match the archived text; the earlier findings are resolved. Negative scenario: a product that only integrates an Annex III component is not caught by that fact alone.",
+      "attestation": {
+        "propositionSha256": "26cae76d9d09f6e7d690a9faf8bb8940d97e77cacb5c020c9c2dfd6bbcb62f0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e8a7b3c1-c7b1-48d3-9a2e-b7c1d9a30000",
+      "inputSha256": "a6583ac2aa4cd07b4cea6f773909f493f321fccbb69a3c2dd1b6607095b6b5e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "The title shortens the test to \"with a data connection\". Article 2(1) looks at the intended purpose or reasonably foreseeable use; the action states this in full.",
+          "proposedCorrection": "Write \"whose intended or foreseeable use includes a data connection\".",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aee8b647a6157ac6d41e562c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Delegated and implementing acts under Regulation (EU) 2024/2847, and any later amendment or corrigendum: not in the archived text."
+      ],
+      "notes": "Article 2(1) to (7), the product definition and the dates of Articles 69 and 71 match the archived text; the earlier findings are resolved. Negative scenario: an identical spare part made to the same specifications is not covered.",
+      "attestation": {
+        "propositionSha256": "a6583ac2aa4cd07b4cea6f773909f493f321fccbb69a3c2dd1b6607095b6b5e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+      "inputSha256": "9a088ed705cb11401f3e3628ab340d2db393a2ff03993b913a5e1cbbd66f28d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/4",
+          "explanation": "The passages support the text, but some quotations stop before the part that is stated. The Article 11(1) repair-parts quotation (e4) stops before points (a) to (c), and the Article 3(42) quotation (e12) before the specific location and the sources of the rules. The Article 12(2) quotation (e9) stops before the purpose for which the exempted equipment may be used, and the Article 12(15) quotation does not reach the next sentence, which requires the safety rules to be named on the label.",
+          "proposedCorrection": "Extend the quotations to the parts that the text states, from the same passages.",
+          "evidenceIds": ["e4", "e9", "e10", "e12"],
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/conditions/1/text",
+          "explanation": "The chiller definition is cited as \"Article 3\" without its point. It is Article 3(44).",
+          "proposedCorrection": "Write \"Article 3(44)\".",
+          "evidenceIds": ["e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a5840cd3e622a298e83846",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c80839fd87006e9be3cee09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/573, other language versions of Annex IV footnote (1) and any later amendment: not archived.",
+        "Commission Implementing Regulation (EU) 2026/286: not archived."
+      ],
+      "notes": "Point 7(c), its 2032 date, the earlier point 7(b) step and the stationary limit match the archived text. The earlier findings are resolved. Negative scenario: a 20 kW chiller falls under point 7(d), not 7(c).",
+      "attestation": {
+        "propositionSha256": "9a088ed705cb11401f3e3628ab340d2db393a2ff03993b913a5e1cbbd66f28d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f72ac819-0c9d-4ad2-91b5-ade8b4e10002",
+      "inputSha256": "115605de7b7d5a508e2df7a5624c03b2c60e5b3aad15e3a9d45349a6453493c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b399a48edea1fba954bcc93e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a2c1519d91f97512bc7eb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50de55d9825793d0320e6190",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-033a198a79f41609190697cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bac246b027fe8835a6202f20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c5481ece1662f94d9ef3809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a64c4fd7451e46c5aa055a30",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": [
+        "Delegated and implementing acts under Regulation (EU) 2024/2847, and any later amendment or corrigendum: not in the archived text."
+      ],
+      "notes": "Article 14(8), the Article 14(5) severity test with its stated scope, the 11 September 2026 date and the Article 69(3) extension match the archived text; the earlier findings are resolved. Article 24(3) confirms the limitation on open-source stewards. Negative scenario: a vulnerability without reliable evidence of exploitation does not trigger this duty.",
+      "attestation": {
+        "propositionSha256": "115605de7b7d5a508e2df7a5624c03b2c60e5b3aad15e3a9d45349a6453493c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+      "inputSha256": "a12dd501631702f9a371ea4be60a4abbc522219086e3dd81e9b7f16af76bf72b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The scope turns on \"self-contained\", but the Article 3(38) definition (a complete factory-made system in a suitable frame or casing, to which no gas-containing parts are connected on site) is not given, although the sibling split-system records quote Article 3(39).",
+          "proposedCorrection": "Add the Article 3(38) definition from p-94a5840cd3e622a298e83846.",
+          "evidenceIds": ["e7"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/4/text",
+          "explanation": "The Article 12(2) quotation (e10) stops before the purpose for which the exempted equipment may be used, which the text states. The passage supports it.",
+          "proposedCorrection": "Extend quotation e10 to the purpose clause.",
+          "evidenceIds": ["e10"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94a5840cd3e622a298e83846",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/573, other language versions of Annex IV footnote (1) and any later amendment: not archived."
+      ],
+      "notes": "Point 8(e), its 2030 date, the 750 GWP limit and the residual reading against points 8(a) to 8(d) match the archived text. The earlier findings are resolved. Negative scenario: a 30 kW self-contained unit follows point 8(d) and its 2027 date.",
+      "attestation": {
+        "propositionSha256": "a12dd501631702f9a371ea4be60a4abbc522219086e3dd81e9b7f16af76bf72b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0c8e041bcc09db9bc4387747bf3a9be47dd17015",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0c8e041bcc09db9bc4387747bf3a9be47dd17015",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.0
+    }
+  ],
+  "notes": "Each revision was judged on its own text first; the improvement results and the findings they answered were read afterwards, so blind is false."
+}
