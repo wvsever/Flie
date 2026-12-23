@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9ffc0684-fd0c-4a10-bae5-292064a064e5",
   "kind": "obligation",
   "title": "Environmental expert's certificate for gas installations and stores (VLAREM II art. 5.17.3.1.9 and art. 5.16.1.9): the certificate lists the checks and tests the expert performed, states unambiguously whether the installation meets the sectoral and special permit conditions and whether its layout or use endangers its proper operation, says for any shortcoming whether it may be used, by when it must be remedied and which interim precautions apply, and sets the date of the next examination; the installation may be used only if the certificate shows safe operation or shortcomings are being remedied within the term; the operator keeps each certificate until that of the second following examination is available; any repair, modification or welding on a gas tank subject to expert examinations needs the expert's prior written consent",
@@ -169,6 +169,7 @@
     "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open data converted to plain text. Force (phase-2 follow-up of 2026-12-09): the Codex Vlaanderen consolidation on 9 December 2026 shows the cited versions of art. 5.16.1.9 (from 4 October 2014) and art. 5.17.3.1.9 (from 1 June 2015) as current, with no later or future version; the Official Gazette amending decrees were not read.",
     "Art. 5.17.3.1.9 §§ 2-5 are context passages (p-a9d58308e31938b5d26883c2, p-a42832eb7d0ba2c6af4cd9d1, p-9e2521cb198e07ef999e8b63, p-0431ce45c05a7db852e35005), not assigned to this batch; the parallel paragraphs of art. 5.16.1.9 §§ 2-4 were read. Phase 2: the content and maximum terms of the examinations (art. 5.17.3.1.8, version from 23 February 2017: at least every five years, six for vacuum-insulated tanks, LPG tanks up to 13,000 l external only, internal every twenty years above 13,000 l) are now in lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5; the LPG repair procedure and the expert's consent for modifications and welding (art. 5.17.3.3.12) are in lk-1e041aa8-6be6-4be1-8f17-9cb781c4da8a.",
     "For Flie: the welding consent matters to a contractor's workers: welding on a gas tank subject to expert examination needs the expert's prior written consent. A work order for such a job could ask the office to attach that consent before work starts, as advice and never as a block. Certificates with their next-examination date can be stored as depot documents.",
+    "LR5 improvement 2026-12-23: split into lk-8cfdbb99-3019-4e0e-b5c3-2a3fa7ce6d47 (§ 1, content of the certificate), lk-defbef02-08c4-402a-a104-e3393c5f070f (§ 2, keeping the certificates), lk-a28aba0b-2bb1-4504-b33c-1c80f95545a1 (§ 3, use only on a favourable certificate, with the § 5 transitional rule) and lk-a8468d18-fcb7-4b9b-9cf4-19b9cbaaa9ee (§ 4, the expert's prior written consent for repairs, modifications and welding); this record is kept unchanged as history.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -179,14 +180,15 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "3522bd7364a914288db44f5dfb2233c61d6a206ee6e391a12c361b48de4d171b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the certificate content, the use condition, the keeping of certificates and the expert's prior consent for repairs or welding in art. 5.17.3.1.9 and 5.16.1.9 are quoted exactly, and the quote for the parallel first-examination date in art. 5.17.3.1.9 § 5 was added. The welding consent concerns a contractor's workers on gas tanks."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four rules of arts. 5.17.3.1.9 and 5.16.1.9 with different actors and triggers (content of the expert's certificate, keeping certificates, use only on a favourable certificate, prior written consent for repairs and welding); two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-8ebda56fea8d39c3cbb668f1) asked for the split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-8cfdbb99-3019-4e0e-b5c3-2a3fa7ce6d47",
+      "lk-defbef02-08c4-402a-a104-e3393c5f070f",
+      "lk-a28aba0b-2bb1-4504-b33c-1c80f95545a1",
+      "lk-a8468d18-fcb7-4b9b-9cf4-19b9cbaaa9ee"
+    ]
   }
 }
