@@ -35,3 +35,4 @@
 | [EV-94649886-846b-4392-9a3b-c9d8c06aa7a4](test-and-release-evidence-details.md#ev-94649886-846b-4392-9a3b-c9d8c06aa7a4) | CIaO qualification run (BC33) |
 | [EV-a390a359-9d61-44df-b924-cc607b22c636](test-and-release-evidence-details.md#ev-a390a359-9d61-44df-b924-cc607b22c636) | Company agents: identity, key and separate routes (ADR 0071, step 1) |
 | [EV-c7ce06f1-a245-4b79-86e2-675a239d392f](test-and-release-evidence-details.md#ev-c7ce06f1-a245-4b79-86e2-675a239d392f) | Company agents: proposals and their review (ADR 0071, step 2) |
+| [EV-410b0852-6813-4c2c-a881-6e42a213f3a8](test-and-release-evidence-details.md#ev-410b0852-6813-4c2c-a881-6e42a213f3a8) | Proposed withholding on a payment (BC34) |
