@@ -779,6 +779,10 @@ jobs:
 
       - name: Test LR7 retrieval modes and read-only quality operations
         run: python3 scripts/test-legal-retrieval.py
+
+      - name: Test LR7 scenario audit
+        run: python3 scripts/test-legal-scenario-audit.py
+
       - name: Test legal intelligence acceptance and public admission
         run: |
           python3 scripts/test-legal-acceptance-diagnostics.py
