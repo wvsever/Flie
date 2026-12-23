@@ -1,0 +1,888 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f9482c352b637da5fc806b08",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b26-im3"
+  },
+  "baseCommit": "cc1c190ba67b4a823fef7584514161e626dc92d1",
+  "startedAt": "2026-12-23T16:20:24Z",
+  "completedAt": "2026-12-23T16:29:39Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    }
+  ],
+  "assigned": [
+    "lk-2e4de3c7-8dc6-4f98-bba4-1fb9d8b962a4",
+    "lk-33e253fc-cbd0-4af6-9aa4-c5178a805c80",
+    "lk-534f28e4-cfb4-458f-8aa4-73195ae1b2ce",
+    "lk-6c5dc037-b705-427f-8f03-b11022e533e9",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000008",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000009",
+    "lk-99f839a8-a882-40be-ae63-1b2d08ed4c06",
+    "lk-ac340ba7-0c6e-4dd2-b3c9-1b2adeb7aed8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2e4de3c7-8dc6-4f98-bba4-1fb9d8b962a4",
+      "inputSha256": "fa0a5849f34f1a650358a86a8ff5855abad3b853a0d710d7fc512c40d8534698",
+      "outputSha256": "2f8dad773255d88df8e555a944f290cc99ec6bb1c3be34d1b72a91b950a898bd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Article 53(2) takes a whole class of providers out of this obligation. The record states only that 'a qualifying open-source exception' exists and tells the reader to verify the criteria, while they stand in the same cited passage. The bound evidence e4 quotes only the last sentence (not for systemic-risk models); it does not show that an exception to points (a) and (b) exists, nor its conditions.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the exception: it does not apply to providers of models released under a free and open-source licence that allows access, use, modification and distribution of the model, and whose parameters, including weights, information on model architecture and information on model use are made public; except for general-purpose models with systemic risk. Quote the first sentence of Article 53(2).",
+          "evidenceIds": [
+            "e4"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Confirmed. The exception is stated with its cumulative licence and publication conditions and quotes the first sentence of Article 53(2); the systemic-risk counter-exception stays.",
+          "resolutionEvidence": [
+            "e7",
+            "e4"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 53(1)(b) requires the documentation 'onverminderd de noodzaak om intellectuele-eigendomsrechten en vertrouwelijke bedrijfsinformatie of bedrijfsgeheimen ... te eerbiedigen en te beschermen'. That qualifier on what is disclosed is not recorded.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the qualifier as a condition with its quotation.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Confirmed. The qualifier is recorded as a condition with its quotation.",
+          "resolutionEvidence": [
+            "e6"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "No application date. Article 113(b) makes Chapter V applicable from 2 August 2025; Article 111(3) gives providers of models placed on the market before that date until 2 August 2027.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add both dates with quotations from Articles 113 and 111.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolutionNote": "Confirmed. Both dates are recorded with quotations from Articles 113(b) and 111(3).",
+          "resolutionEvidence": [
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fadc0a40596e164454f75198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74199e71b2caadf1a501b3ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), the amending act itself: not archived; read only as the M1 text of the archived consolidation.",
+        "Authentic Official Journal text of Regulation (EU) 2024/1689 and its corrigenda: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-33e253fc-cbd0-4af6-9aa4-c5178a805c80",
+      "inputSha256": "19021c91887a8d09d40006e0f563312ef3aa9cf92d3926eb1e936b3a4f5f9853",
+      "outputSha256": "c69a8f6b9a9fd8b3df419532cd0c72b5959349ed5f4b112fb908e71e98b01de1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The record names provider and deployer as joint duty holders of one 'ensure' obligation, bound to e1. The quotation does not say that. Article 14(5) sets a requirement on the oversight measures of Article 14(3): those measures must be such that the deployer takes no measure or decision without the double verification. Under Article 14(3) both kinds of measures are identified by the provider (built in, or fit to be implemented by the deployer), and Article 16(a) makes the provider responsible for conformity with Section 2. The deployer is the party whose conduct is restrained; its own duties come from Article 26(1) and (2).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the provider as the party that must ensure conformity (add evidence from Articles 14(3) and 16(a)) and describe the deployer as the party that may not act or decide without the verification; put a separate deployer duty, if wanted, in its own record based on Article 26.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1",
+          "resolutionNote": "Confirmed. The provider is named as the party that must ensure conformity (Articles 14(3) and 16(a)); the deployer is described as the party the measures restrain. The deployer duties of Article 26 are stated as outside the record.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e4",
+            "e1"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action omits that the result is to be achieved through the human oversight measures of Article 14(3) and turns it into a free-standing guarantee of deployer behaviour.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say: 'Design the Article 14(3) oversight measures so that they ensure that the deployer takes no measure or decision on the basis of the identification unless ...'.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f2",
+          "resolutionNote": "Confirmed. The action now says that the oversight measures of Article 14(3) must be such that they ensure the result.",
+          "resolutionEvidence": [
+            "e1",
+            "e7"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'biometric identification', but Annex III, point 1(a), covers only remote biometric identification systems and excludes systems intended solely for biometric verification that a person is who they claim to be. That exclusion matters, for example for one-to-one access or time-clock checks.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Use 'remote biometric identification' in the title and add the verification exclusion with a quotation from Annex III, point 1(a).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolutionNote": "Confirmed. The title, actor and condition say remote biometric identification, with the Article 3(41) definition; the verification exclusion is quoted from Annex III, point 1(a).",
+          "resolutionEvidence": [
+            "e9",
+            "e11",
+            "e10"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record gives no application date; its limitation only says that the dates must be checked. Archived Article 113, point (c), as amended (M1), makes Chapter III, Section 2, applicable from 2 December 2027 for Annex III systems (Article 6(2)). Article 111(2) limits application to systems already on the market or in service before that date to those with significant design changes afterwards, with 2 August 2030 for systems intended for public authorities. The obligation is therefore not yet applicable today.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the application dates and the Article 111(2) transition with quotations from Articles 113 and 111.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolutionNote": "Confirmed. The Article 113(c) date(s) and the Article 111(2) transition are recorded with quotations.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6932832199de00227f990e5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c31354c79407ae58bee5cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7ba3d47d672815bd23ab72c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-840af3984a72d219cbbf746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7703580785ce574fb8a401e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba4b2e26fc3a9074923d25ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), the amending act itself: not archived; read only as the M1 text of the archived consolidation.",
+        "Authentic Official Journal text of Regulation (EU) 2024/1689 and its corrigenda: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-534f28e4-cfb4-458f-8aa4-73195ae1b2ce",
+      "inputSha256": "23261b4bc9ebd35a632ebab7412359aab00e9f55fb84ee0790f51802bb6e6fbc",
+      "outputSha256": "6f48b80152ca32fab71691c1e41de64880f5305876fffc9667b7046fe4b72374",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "The duty in Article 72(2) is to provide 'alle nuttige informatie over producten, zoals' (all useful information on products, such as) the listed items. The action turns the non-exhaustive examples into the whole duty.",
+          "proposedCorrection": "State: provide all useful information on products, for example the national technical rules and administrative procedures, prior authorisation requirements and rules on incorporation, assembly or installation.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The duty is to provide all useful information on products; points (a) to (c) are given as examples.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The second subparagraph of Article 72(2), a separate duty to provide information on the product-related provisions of this Regulation and acts adopted under it, is omitted and not flagged.",
+          "proposedCorrection": "Add it with its quote or record it separately.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The second subparagraph is added with its quotation, in the same record because the actor and paragraph are the same.",
+          "resolutionEvidence": [
+            "e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Article 72(5) extends the duty to products not yet covered by harmonised technical specifications.",
+          "proposedCorrection": "Optionally add Article 72(5).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 72(5) is added with its quotation.",
+          "resolutionEvidence": [
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e9deff50296db605ec5fcbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162dbb1e3f90e1631d43bc9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda and amending acts of Regulation (EU) 2024/3110: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-6c5dc037-b705-427f-8f03-b11022e533e9",
+      "inputSha256": "95ff05ce052ac0fc1b52f25e21b145a99137b91918b034675577828aaeb87545",
+      "outputSha256": "ca0e2175fa7e90e1f70d2b6d102a5b61f5c7a7bb781abcf5c31da1c2a743d15a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "'Applicable datasets' hides the trigger. Article 10(1) as amended applies the paragraph 3 criteria to training, validation and testing datasets of high-risk systems that use techniques involving the training of AI models with data, whenever such datasets are used; Article 10(6) as amended applies paragraphs 2 to 4 only to the testing datasets where no such training technique is used. The record has no condition for either case, and neither title nor action says which datasets are meant, so a reader could apply the rule to all data or, for an untrained system, to more than the testing datasets.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the training, validation and testing datasets in the action; add the Article 10(1) trigger and the Article 10(6) restriction as conditions with quotations.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Confirmed. The action names the training, validation and testing datasets; the Article 10(1) trigger and the Article 10(6) restriction to testing datasets are conditions with quotations.",
+          "resolutionEvidence": [
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Quotation e1 is in the passive and names no duty holder. The provider follows from Article 16(a) (conformity with Section 2), which is not cited.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a quotation from Article 16(a) as evidence for the actor.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Confirmed. The actor now rests on Article 16(a).",
+          "resolutionEvidence": [
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The last sentence of Article 10(3) (the characteristics may be met at the level of individual datasets or of a combination) and 'met het oog op het beoogde doel' are not recorded.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add 'in view of the intended purpose' and the individual-or-combined option.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolutionNote": "Confirmed. \"In view of the intended purpose\" and the individual-or-combined option are recorded.",
+          "resolutionEvidence": [
+            "e1",
+            "e5"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record gives no application date; its limitation only says that the dates must be checked. Archived Article 113, point (c), as amended (M1), makes Chapter III, Section 2, applicable from 2 December 2027 for Annex III systems (Article 6(2)) and 2 August 2028 for Annex I systems (Article 6(1)). Article 111(2) limits application to systems already on the market or in service before that date to those with significant design changes afterwards, with 2 August 2030 for systems intended for public authorities. The obligation is therefore not yet applicable today.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the application dates and the Article 111(2) transition with quotations from Articles 113 and 111.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolutionNote": "Confirmed. Both Article 113(c) dates and the Article 111(2) transition are recorded with quotations.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e646a810cbb6185380a119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c31354c79407ae58bee5cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ec2b25be323a5c69b79e1f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), the amending act itself: not archived; read only as the M1 text of the archived consolidation.",
+        "Authentic Official Journal text of Regulation (EU) 2024/1689 and its corrigenda: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000008",
+      "inputSha256": "1c5a018cbba02050d64e27de3eca06d3d59ee1209cef593a4089a653362e6b46",
+      "outputSha256": "fac46101bf12374c27739093375cd8e14c7d86ccf6bbef88abdf4fde148c1e5a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Point 2.1(a) requires the potential risks posed by the product itself and by every reasonably foreseeable misuse. The action keeps only 'foreseeable misuse risks', so the product's own risks are lost from the required content.",
+          "proposedCorrection": "Write 'the potential risks posed by the product and by any reasonably foreseeable misuse of it'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The action now covers the risks of the product itself and of any reasonably foreseeable misuse.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "Point 2.1 covers transport, installation, de-installation, maintenance, dismantling and demolition; the title names only installation and maintenance and the action does not mention the other phases.",
+          "proposedCorrection": "Name all phases of the point 2.1 heading and quote that heading.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The title and action name all phases and the heading is quoted.",
+          "resolutionEvidence": [
+            "e7"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "explanation": "The condition refers to Article 22 and technical specifications, but the evidence attached to it is Annex IV content only.",
+          "proposedCorrection": "Cite Article 9(1) (products covered by a harmonised technical specification or European technical assessment) and Article 22(6).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The condition now cites Articles 20(1) and 9(1); the duty cites Article 22(6).",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e6"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The cited Annex IV text lists content only and names no actor. The manufacturer's duty follows from Article 22(6) (product accompanied by the Annex IV information when made available) and Article 9(1); neither is cited. The importer must also ensure the information accompanies the product (Article 24(3)).",
+          "proposedCorrection": "Cite Article 9(1) and Article 22(6) for the actor and duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: Annex IV names no actor. The manufacturer duty now rests on Article 22(6); the scope cites Articles 9(1) and 20(1). The importer duty of Article 24(3) is stated as outside the record.",
+          "resolutionEvidence": [
+            "e6",
+            "e9",
+            "p-fc15bd1e9519519555fa95ef"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4165880951fa00a7df63522f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95fbf393b2ba41d0552d96a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-896480c431fec6334b315ba4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5236589dc87ccf647c690b31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc15bd1e9519519555fa95ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing acts under Articles 5(8) and 6(1) of Regulation (EU) 2024/3110: not archived; no product family start date was verified.",
+        "Corrigenda and amending acts of Regulation (EU) 2024/3110: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000009",
+      "inputSha256": "5957fc948979a49e2c77c4554abe938c98682af447adfc0a1c51ca5580c763ec",
+      "outputSha256": "72aa3af91df88ef1e90becb97db17d32062180de139ad6078b9fdcd116d591e2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "In point 2.3(b) inspections and maintenance are those required for safety and durability reasons, and 'where necessary' qualifies only the wear parts and their replacement criteria. The action drops the safety and durability ground and attaches 'where needed to preserve product performance' to the whole list; performance appears only in the heading, which is not quoted.",
+          "proposedCorrection": "State: type and frequency of inspections and maintenance required for safety and durability reasons and, where necessary, the parts subject to wear and their replacement criteria.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The safety and durability ground is stated, \"where necessary\" is tied to the wear parts and their replacement criteria, and the performance aim is taken from the quoted heading.",
+          "resolutionEvidence": [
+            "e2",
+            "e4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The title presents the record as point 2.3, but item 2.3(c), information on what to do in case of product defects or accidents, is missing and not flagged as omitted.",
+          "proposedCorrection": "Add 2.3(c) with its quote, or limit the title to 2.3(a-b) and state the omission.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. Point 2.3(c) is added with its quotation.",
+          "resolutionEvidence": [
+            "e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The cited Annex IV text lists content only and names no actor. The manufacturer's duty follows from Article 22(6) (product accompanied by the Annex IV information when made available) and Article 9(1); neither is cited. The importer must also ensure the information accompanies the product (Article 24(3)).",
+          "proposedCorrection": "Cite Article 9(1) and Article 22(6) for the actor and duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: Annex IV names no actor. The manufacturer duty now rests on Article 22(6); the scope cites Articles 9(1) and 20(1). The importer duty of Article 24(3) is stated as outside the record.",
+          "resolutionEvidence": [
+            "e3",
+            "e7",
+            "p-fc15bd1e9519519555fa95ef"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5236589dc87ccf647c690b31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95fbf393b2ba41d0552d96a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4165880951fa00a7df63522f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0feb32dcce5dee00c22c0c53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc15bd1e9519519555fa95ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing acts under Articles 5(8) and 6(1) of Regulation (EU) 2024/3110: not archived; no product family start date was verified.",
+        "Corrigenda and amending acts of Regulation (EU) 2024/3110: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-99f839a8-a882-40be-ae63-1b2d08ed4c06",
+      "inputSha256": "14a9293acdd8a42a6676b137e0a9c6ce4eb162c5ab7798ec0ab8eac6c2714de9",
+      "outputSha256": "b0c67ab71af3882855f4182eb0f63721ea840bbdc49dd37516eaba99273a4a87",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Two different exceptions are merged and the second is not stated: 'Further law-enforcement exception in article 50(1) must be checked'. Its text is in the same cited passage. Evidence e1 stops before that sentence, so the bound quotation does not support the claim, and the counter-exception for systems available to the public to report a criminal offence is lost.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a second exception with its own quotation: not applicable to AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to appropriate safeguards for third parties, unless those systems are available to the public to report a criminal offence.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Confirmed. The law-enforcement exception, its safeguards and its counter-exception are a separate exception with their own quotation.",
+          "resolutionEvidence": [
+            "e4"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Article 50(5) sets when and how the information is given: clearly and distinguishably, at the latest at the first interaction or exposure, and in line with accessibility requirements. The record omits it. It also gives no application date: Article 50 falls under the general date of 2 August 2026 in Article 113.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the Article 50(5) timing and manner and the application date, each with a quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Confirmed. The timing and manner of Article 50(5) and the general application date are recorded with quotations. Article 111(4) gives a transition for Article 50(2) only, so none is recorded here.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e5",
+            "p-7e5599173ccdfa0a72c39cdf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aec36169b0562a76aa9daf1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), the amending act itself: not archived; read only as the M1 text of the archived consolidation.",
+        "Authentic Official Journal text of Regulation (EU) 2024/1689 and its corrigenda: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-ac340ba7-0c6e-4dd2-b3c9-1b2adeb7aed8",
+      "inputSha256": "48caf56cd06eed2694a7e8252098d6f2bf8118d01a049d3b8b5d6e1e33024f8f",
+      "outputSha256": "03c2d592e41906fbd73aa9aafe517ca01376348c774303d19b66e252f0a4a80e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The prohibited conduct is misstated. Article 5(1)(e) prohibits three acts: placing on the market, putting into service for this specific purpose, and using AI systems that create or expand facial recognition databases through untargeted scraping. The action forbids only creating or expanding such databases 'using' AI systems, that is the use. A supplier who markets such a system without building a database itself does not breach the action as written, although the actor field lists suppliers.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say: 'Do not place on the market, put into service for this specific purpose, or use AI systems that create or expand facial recognition databases through untargeted scraping of facial images from the internet or CCTV footage.'",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1",
+          "resolutionNote": "Confirmed. The action names the three prohibited acts in the terms of point (e).",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "No application date. Article 113(a) as amended makes Chapter II applicable from 2 February 2025; the later date of 2 December 2026 concerns only points (b bis) and (b ter) and paragraphs 1 bis and 1 ter. Unlike the high-risk duties, this prohibition already applies.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the date with a quotation from Article 113(a).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Confirmed. The date is recorded with the quotation of Article 113(a), including the reach of the later date.",
+          "resolutionEvidence": [
+            "e2"
+          ]
+        },
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The caution about high-risk classification (Article 6) has no bearing on an Article 5 prohibition, which does not depend on it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Refer to Articles 2, 3 and 113 only.",
+          "rootCause": "STALE_NOTE",
+          "id": "f3",
+          "resolutionNote": "The high-risk caution is replaced by the statement that the prohibition does not depend on that classification.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cfbacdaedf6038df26a7167",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986d5b3c00a1ccb5f2c614c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f0f39f5e9b62b0e4050c27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), the amending act itself: not archived; read only as the M1 text of the archived consolidation.",
+        "Authentic Official Journal text of Regulation (EU) 2024/1689 and its corrigenda: not archived."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-b45ac20c-8d75-4b0f-a2b9-3590c03c1e55",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-b45ac20c-8d75-4b0f-a2b9-3590c03c1e55",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-1eb31661-a2ac-455b-8e4f-f816da9d66a1",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}
