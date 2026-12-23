@@ -166,3 +166,5 @@ Each entry has its own page. The links below keep older links to this page worki
 **Alternatives considered** — Two full reviews for every dated record; leaving the dates out.
 
 **Owning detail** — [ADR 0058](adr/0058-legal-review-factory.md#amendment--one-review-when-only-a-start-date-is-added-23-december-2026).
+- <a id="d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915"></a>[BC36 with BC4: the owner accepts the Flemish chain check as a company setting](decisions/d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915.md)
+- <a id="d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18"></a>[Whole days not worked because of the weather become a company setting](decisions/d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18.md)

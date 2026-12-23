@@ -37,6 +37,7 @@ const DEFAULTS = {
   accidentYears: 10,
   weatherListActivity: null,
   limosaSeen: false,
+  weatherAbsences: false,
   regionalWalloonSoil: false,
   regionalBrusselsSoil: false,
   regionalFlemishSoil: false,
@@ -46,6 +47,7 @@ const DEFAULTS = {
   federalElectricalCheck: false,
   regionalBrusselsWaste: false,
   regionalEnergyPapers: false,
+  chainCheck: false,
 };
 
 let admin = '';
@@ -85,6 +87,8 @@ describe('company choices (ADR 0045)', () => {
         accidentLog: null,
         weatherList: null,
         limosaSeen: null,
+        chainCheck: null,
+        weatherAbsences: null,
       },
       version: 0,
     });
@@ -207,6 +211,7 @@ describe('company choices (ADR 0045)', () => {
         accidentYears: 10,
         weatherListActivity: null,
         limosaSeen: 0,
+        weatherAbsences: 0,
         regionalWalloonSoil: 0,
         regionalBrusselsSoil: 0,
         regionalFlemishSoil: 0,
@@ -216,6 +221,7 @@ describe('company choices (ADR 0045)', () => {
         federalElectricalCheck: 0,
         regionalBrusselsWaste: 0,
         regionalEnergyPapers: 0,
+        chainCheck: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -247,6 +253,7 @@ describe('company choices (ADR 0045)', () => {
         accidentYears: 10,
         weatherListActivity: null,
         limosaSeen: 0,
+        weatherAbsences: 0,
         regionalWalloonSoil: 0,
         regionalBrusselsSoil: 0,
         regionalFlemishSoil: 0,
@@ -256,6 +263,7 @@ describe('company choices (ADR 0045)', () => {
         federalElectricalCheck: 0,
         regionalBrusselsWaste: 0,
         regionalEnergyPapers: 0,
+        chainCheck: 0,
       },
     ]);
   });

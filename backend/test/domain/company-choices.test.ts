@@ -45,6 +45,7 @@ describe('company choices', () => {
       accidentYears: 10,
       weatherListActivity: null,
       limosaSeen: false,
+      weatherAbsences: false,
       regionalWalloonSoil: false,
       regionalBrusselsSoil: false,
       regionalFlemishSoil: false,
@@ -54,6 +55,7 @@ describe('company choices', () => {
       federalElectricalCheck: false,
       regionalBrusselsWaste: false,
       regionalEnergyPapers: false,
+      chainCheck: false,
     });
   });
 

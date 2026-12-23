@@ -7,13 +7,14 @@ import type {
 } from '../../application/weather-stops-ports';
 import type { LocalDate } from '../../domain/dates';
 import type { TimeRange } from '../../domain/planning';
-import type { StopAction, StopState, StopWeather } from '../../domain/weather-stops';
+import type { StopAction, StopKind, StopState, StopWeather } from '../../domain/weather-stops';
 
 interface Row {
   id: string;
   worksite_id: string;
   site_label: string;
   stop_date: string;
+  kind: StopKind;
   weather: StopWeather;
   stopped_at: string;
   resumed_at: string | null;
@@ -30,7 +31,7 @@ interface Row {
  * One row per stop with its crew as JSON, so a list costs one query. Names, the employer and the
  * staff group are those of the stop's day, read on each request.
  */
-const SELECT = `SELECT t.id, t.worksite_id, s.label AS site_label, t.stop_date, t.weather,
+const SELECT = `SELECT t.id, t.worksite_id, s.label AS site_label, t.stop_date, t.kind, t.weather,
     t.stopped_at, t.resumed_at, t.kept_available, t.withdrawn, t.version, t.recorded_by,
     u.display_name AS recorded_by_name, t.recorded_at,
     (SELECT json_group_array(json_object('workerId', c.worker_id, 'workerName', c.display_name,
@@ -50,6 +51,7 @@ const toStop = (r: Row): WeatherStop => ({
   worksiteId: r.worksite_id,
   siteLabel: r.site_label,
   date: r.stop_date,
+  kind: r.kind,
   weather: r.weather,
   stoppedAt: r.stopped_at,
   resumedAt: r.resumed_at,
@@ -98,14 +100,15 @@ export class D1WeatherStopStore implements WeatherStopStore {
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO weather_stops (id, worksite_id, stop_date, weather, stopped_at,
+            `INSERT INTO weather_stops (id, worksite_id, stop_date, kind, weather, stopped_at,
                kept_available, recorded_by, recorded_at, updated_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?8)`,
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9)`,
           )
           .bind(
             stop.id,
             stop.worksiteId,
             stop.date,
+            stop.kind,
             stop.weather,
             stop.stoppedAt,
             stop.keptAvailable ? 1 : 0,

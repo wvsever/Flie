@@ -12,6 +12,8 @@ import type { SiteDeps } from './sites';
 export interface ChainStore {
   list(projectId: string): Promise<ChainParty[]>;
   get(id: string): Promise<ChainParty | null>;
+  /** The parties the installation's own company hired directly on these projects. */
+  listDirect(projectIds: readonly string[]): Promise<ChainParty[]>;
   /** 'duplicate' when the id exists. */
   create(actorId: string, party: ChainParty, now: string): Promise<'created' | 'duplicate'>;
   /** False when the stored version no longer matches. */

@@ -3953,6 +3953,11 @@ export const pagesEn = {
   'ready.code.posted-without':
     'posted to Belgium, with no current {kinds} recorded. Ask your adviser whether one applies, and record the reference in the dossier.',
   // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.chain-check':
+    'your direct subcontractor “{name}” has no day recorded for {parts}. Ask for this before the work starts and record the day in the project’s chain (Act of 30 April 1999, Flemish art. 12/4, § 1; Flemish government decree of 7 December 2018, arts. 79/1 to 79/3). Advice only, not validated by a specialist.',
+  'ready.chain.statement': 'its written statement',
+  'ready.chain.documents': 'its documents about workers from outside the EU',
+  'ready.openChain': 'Open the chain on Sites',
   'ready.code.limosa-missing':
     'posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt, the L-1 document, before the first day, and record its reference in the dossier. If none is shown before work starts, your company reports this person’s identity data itself: in the social security portal, under Limosa, the report the RSZ instructions name “ontbreken van formulier L-1” (missing L-1 form).',
   'ready.code.limosa-own':
@@ -5658,12 +5663,25 @@ export const pagesEn = {
     'Someone chosen was not planned, assigned or recorded at this site that day.',
   'weatherStop.error.beforeStop': 'Work resumes after it stopped. Check the time.',
   'weatherStop.error.noCrew': 'Nobody was planned or recorded at this site that day.',
+  'weatherStop.kind': 'What happened',
+  'weatherStop.kind.stopped': 'The work had started and was stopped',
+  'weatherStop.kind.told-not-to-come': 'The crew was told not to come',
+  'weatherStop.kind.could-not-start': 'The crew arrived and could not start',
+  'weatherStop.day.told-not-to-come': 'told not to come',
+  'weatherStop.day.could-not-start': 'arrived, could not start',
+  'weatherStop.crewAbsent': 'Who did not work',
+  'weatherStop.recordAbsent': 'Record the day',
+  'weatherStop.absentWorked': 'time was recorded that day, check',
+  'weatherStop.absentHint':
+    'A day on which someone was told not to come or could not start is recorded as a whole day, without hours lost. Flie does not decide whether that day is paid or is temporary unemployment, and sends no notice to the RVA.',
+  'weatherStop.error.choiceOff':
+    'Your company no longer records these days (Settings, Company choices).',
   'weatherMonth.title': 'Hours lost to weather stops',
   'weatherMonth.intro': 'Per worker and month, from the stops recorded on site.',
   'weatherMonth.total': '{hours} hours lost',
   'weatherMonth.none': 'No weather stops recorded in this month.',
   'weatherMonth.note':
-    'These are days on which work had started and was then stopped. Days on which nobody could start are not in this list. Flie sends nothing to the RVA or the construction fund.',
+    'Hours lost are for days on which work had started and was then stopped. Days on which someone was told not to come or could not start are listed without hours, if your company records them (Settings, Company choices). Flie sends nothing to the RVA or the construction fund.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Invoices',
   'invoices.hint':
@@ -6357,6 +6375,25 @@ export const pagesEn = {
     'One day per posted worker, never the receipt or its number. Administrators record it in the dossier. A recorded day takes the Limosa question off the dossier, the ready-to-start check and the site’s papers, also for that site’s supervisor. The day is in the worker’s data export. If you choose No later, recorded days are hidden, not deleted.',
   'choices.limosaSeen.law':
     'A worker posted to Belgium must show the Limosa receipt before starting; if they cannot, the company they work for reports their identity data itself (Programme Act (I) of 27 December 2006, art. 141). Recording the day changes nothing about that duty, and Flie sends nothing to an authority. Not validated by a specialist.',
+  'choices.chainCheck.title': 'Flemish subcontractors: statement and documents',
+  'choices.chainCheck.question':
+    'Should the ready-to-start check name a direct subcontractor in Flanders whose statement or documents have no day recorded?',
+  'choices.chainCheck.on': 'Yes: show it as an open question',
+  'choices.chainCheck.off': 'No: leave it out of the check',
+  'choices.chainCheck.shown': 'What is shown',
+  'choices.chainCheck.what':
+    'On a day with work planned on a Flemish site, administrators see each company you hired directly on that project whose contract covers the day. The documents are named only where a declaration of works appears to be required. Supervisors and workers do not see it, and nothing new is recorded.',
+  'choices.chainCheck.law':
+    'In Flanders, whoever hires a contractor or subcontractor needs its written statement that it employs no one staying illegally, and in construction works under the declaration of works also asks for documents about its workers from outside the EU (Act of 30 April 1999, Flemish art. 12/4, § 1; Flemish government decree of 7 December 2018, arts. 79/1 to 79/3). Leaving the note out does not change that. Not validated by a specialist.',
+  'choices.weatherAbsences.title': 'Weather: told not to come or could not start',
+  'choices.weatherAbsences.question':
+    'Do you want to record who did not work a whole day because of the weather?',
+  'choices.weatherAbsences.on': 'Yes: record it on the site’s weather page',
+  'choices.weatherAbsences.off': 'No: record only work that had started and was stopped',
+  'choices.weatherAbsences.what':
+    'Per worker and day: the site, the kind of weather, the planned times, and whether the worker was told not to come or arrived and could not start. Never a reason about the person. The site’s supervisor and administrators record and see it, and administrators see it in the month list; it does not go into the payroll file. The days are in the worker’s data export and are deleted with the plan. If you choose No later, recorded days are hidden, not deleted.',
+  'choices.weatherAbsences.law':
+    'The difference can matter for the day’s wage and for temporary unemployment (Act of 3 July 1978, arts. 27 and 50; royal decree of 16 December 1981, art. 1bis). Flie decides neither and sends nothing to the RVA. Not validated by a specialist.',
   'choices.economic.title': 'Economic unemployment: which days count for the notice',
   'choices.economic.question':
     'Which count of the four working days does your company apply to the notice of a full suspension?',

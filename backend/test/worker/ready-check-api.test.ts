@@ -593,6 +593,85 @@ describe('the ready-to-start check reads the ground works planned that day', () 
       );
   });
 
+  // BC36, ADR 0031 amendment: for administrators, while the company's choice is on.
+  it('names direct subcontractors in Flanders with nothing recorded, only while switched on', async () => {
+    const site = await env.DB.prepare('SELECT project_id FROM worksites WHERE id = ?')
+      .bind(SITE.harbour)
+      .first<{ project_id: string }>();
+    await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE id = ?")
+      .bind(SITE.harbour)
+      .run();
+    const add = async (body: Record<string, unknown>): Promise<string> => {
+      const response = await post(`/projects/${site?.project_id ?? ''}/chain`, {
+        id: crypto.randomUUID(),
+        ...body,
+      });
+      expect(response.status, await response.clone().text()).toBe(201);
+      return (await json<{ party: { id: string } }>(response)).party.id;
+    };
+    const client = await add({ role: 'client', name: 'Owner (synthetic)' });
+    const own = await add({
+      role: 'main-contractor',
+      parentId: client,
+      name: 'Own (synthetic)',
+      ownCompany: true,
+    });
+    const hire = (name: string, over: Record<string, unknown> = {}, parentId = own) =>
+      add({ role: 'subcontractor', parentId, name, ...over });
+    const open = await hire('Open (synthetic)');
+    await hire('Deeper (synthetic)', {}, open);
+    await hire('Ended (synthetic)', { endsOn: addDays(today(), -1) });
+    await hire('Later (synthetic)', { startsOn: addDays(today(), 9) });
+    const days = async (id: string, set: string) =>
+      env.DB.prepare(`UPDATE project_chain_parties SET ${set} WHERE id = ?`).bind(id).run();
+    const asked = await hire('Asked (synthetic)');
+    await days(asked, "statement_received_on = '2026-01-05', evidence_asked_on = '2026-01-05'");
+    const settled = await hire('Settled (synthetic)');
+    await days(
+      settled,
+      "statement_received_on = '2026-01-05', evidence_reported_on = '2026-01-06'",
+    );
+    await plan(ROBIN, SITE.harbour);
+    await publish();
+
+    interface WithChain {
+      chainChecks?: Record<string, unknown>[];
+    }
+    expect(await json<WithChain>(await read(admin))).not.toHaveProperty('chainChecks');
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const choose = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, chainCheck: true },
+    });
+    expect(choose.status, await choose.clone().text()).toBe(200);
+    expect((await json<WithChain>(await read(admin))).chainChecks).toEqual([
+      {
+        partyId: asked,
+        name: 'Asked (synthetic)',
+        worksiteIds: [SITE.harbour],
+        statementReceived: true,
+        documentsSettled: false,
+      },
+      {
+        partyId: open,
+        name: 'Open (synthetic)',
+        worksiteIds: [SITE.harbour],
+        statementReceived: false,
+        documentsSettled: false,
+      },
+    ]);
+    // The chain is the office's to read.
+    const crew = await read(supervisor);
+    expect(crew.status).toBe(200);
+    expect(await crew.text()).not.toContain('chainChecks');
+    // Only sites in Flanders.
+    await env.DB.prepare("UPDATE worksites SET region = 'wallonia' WHERE id = ?")
+      .bind(SITE.harbour)
+      .run();
+    expect((await json<WithChain>(await read(admin))).chainChecks).toEqual([]);
+  });
+
   it("carries the day a Limosa receipt was seen only while the company's choice is on", async () => {
     await env.DB.prepare(
       "UPDATE engagements SET posting_status = 'posted', limosa_seen_on = '2026-01-05' WHERE worker_id = ?",
