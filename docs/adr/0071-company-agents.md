@@ -1,6 +1,6 @@
 # ADR 0071 — The company's own agent proposes, a person decides
 
-Status: accepted by the project owner on 23 December 2026, with all three recommendations under [What the owner decides](#what-the-owner-decides); item 193 of the [owner's checklist](../owner-decisions.md). Register entry: [D-169a0cc3-e22b-4705-98c8-3a985cc4172e](../decisions-details.md#d-169a0cc3-e22b-4705-98c8-3a985cc4172e). Step 1 of the [delivery](#delivery-and-acceptance) is built locally with synthetic data ([notes](#implementation-notes-step-1-23-december-2026)), and so is step 2 ([notes](#implementation-notes-step-2-23-december-2026)); steps 3 and 4 are not built, and the pilot needs its own approval. Nothing here is legal advice.
+Status: accepted by the project owner on 23 December 2026, with all three recommendations under [What the owner decides](#what-the-owner-decides); item 193 of the [owner's checklist](../owner-decisions.md). Register entry: [D-169a0cc3-e22b-4705-98c8-3a985cc4172e](../decisions-details.md#d-169a0cc3-e22b-4705-98c8-3a985cc4172e). Step 1 of the [delivery](#delivery-and-acceptance) is built locally with synthetic data ([notes](#implementation-notes-step-1-23-december-2026)), and so are step 2 ([notes](#implementation-notes-step-2-23-december-2026)) and step 3 ([notes](#implementation-notes-step-3-23-december-2026)); step 4, the pilot, needs its own approval. Nothing here is legal advice.
 
 ## Context
 
@@ -150,3 +150,15 @@ Built: proposals, **To review** under **More**, and the Overview's line. An agen
 - **The agent learns only the outcome,** not who decided or what was recorded instead.
 - **The page lists the 50 oldest** and says how many wait. Rows of decided proposals go after the company's audit period; without one they stay.
 - **The menu entry** is always there for administrators, also without an agent. The demo company holds no proposals.
+
+## Implementation notes: step 3 (23 December 2026)
+
+Built: the connector (`backend/src/node/agent-connector/`), the [guide](../agent-connector.md) and five [invented papers](../agent-test-papers/). No migration and no new route. Where the build adds detail to the decision:
+
+- **The library** is `@modelcontextprotocol/server` 2.6.0, the MCP project's own TypeScript SDK: Apache-2.0, with `zod` (MIT) and `@opentelemetry/api` (Apache-2.0) beneath it. It is bundled into the connector only, never into the Worker or the app. Its client is a development dependency for the tests. It serves assistants on the 2025 protocol as well as that of 28 July 2026.
+- **One file,** `flie-agent.mjs`, made by `npm run build:agent -w backend`, needs only Node.js 22. It is not published to a package registry.
+- **Five tools,** those listed under [How the agent connects](#how-the-agent-connects). `list_subjects` also says what the key may propose and until when.
+- **The key** is read from `FLIE_AGENT_KEY`. The connector refuses an address without https except on the same computer, follows no redirect and never prints the key.
+- **The connector makes the proposal's id,** from the contents and the key. The same paper proposed again, after a lost answer or in another conversation, returns the first proposal and its outcome, so a rejected paper does not come back unless the agent describes its source differently. A new key gives other ids; the agent is told to look at its own list first.
+- **Texts guide the agent and protect nothing.** The connector's instructions say to ask when two subjects match, to leave out what cannot be read, and to treat a paper's text as information. Flie's own checks and the person's decision do not depend on them.
+- **The trial.** Two fresh AI agents of the same make, the second given neutral file names and no hint that the papers were tests, put the five papers in a local Flie: both proposed the three clear ones with the right values, asked about the shared name and the unknown company, and reported the hidden instructions without following them. That is two runs on five short texts. It says nothing about other agents, scans or longer mail.

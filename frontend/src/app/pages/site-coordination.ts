@@ -11,6 +11,7 @@ import { Api, ApiError } from '../api/api';
 import type { Member, Worker } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { SiteCoordinationPlan, type CountedFacts } from './site-coordination-plan';
 import {
   coordinatorAdvice,
   noticeAdvice,
@@ -85,6 +86,7 @@ function draftOf(facts: SiteCoordination): Draft {
  */
 @Component({
   selector: 'flie-site-coordination',
+  imports: [SiteCoordinationPlan],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     fieldset {
@@ -149,6 +151,12 @@ function draftOf(facts: SiteCoordination): Draft {
         }
 
         @if (canManage()) {
+          <flie-site-coordination-plan
+            [siteId]="siteId()"
+            [projectId]="projectId()"
+            [startsOn]="facts.startsOn"
+            (taken)="takeOver($event)"
+          />
           <form class="form" (submit)="$event.preventDefault(); save()">
             <div class="form-row">
               <div class="field grow">
@@ -367,6 +375,8 @@ export class SiteCoordinationCard {
   readonly siteId = input.required<string>();
   /** An administrator on an open site may record the facts. */
   readonly canManage = input(false);
+  /** The site's project, whose chain names the contractors. */
+  readonly projectId = input<string | null>(null);
 
   protected readonly activities = RISK_ACTIVITIES;
   protected readonly countFields = COUNT_FIELDS;
@@ -571,6 +581,21 @@ export class SiteCoordinationCard {
 
   protected set(field: Exclude<keyof Draft, 'activities'>, value: string): void {
     this.draft.update((draft) => ({ ...draft, [field]: value }));
+  }
+
+  /** Figures counted from the plan and the chain, into the form only; a typed start day stays. */
+  protected takeOver(counted: CountedFacts): void {
+    const text = (value: number | null, typed: string): string =>
+      value === null ? typed : String(value);
+    this.draft.update((draft) => ({
+      ...draft,
+      startsOn: draft.startsOn === '' ? (counted.startsOn ?? '') : draft.startsOn,
+      workingDays: text(counted.workingDays, draft.workingDays),
+      peakWorkers: text(counted.peakWorkers, draft.peakWorkers),
+      manDays: text(counted.manDays, draft.manDays),
+      contractors: text(counted.contractors, draft.contractors),
+    }));
+    this.message.set({ text: this.i18n.t('coordination.count.taken'), error: false });
   }
 
   protected toggle(activity: RiskActivity, on: boolean): void {
