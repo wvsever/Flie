@@ -1,4 +1,6 @@
 import {
+  answersEndOn,
+  confirmStartBy,
   isKlipWorkingDay,
   KLIP_EARLIEST_WORKING_DAYS,
   requestedTooEarly,
@@ -82,5 +84,19 @@ describe('requestedTooEarly', () => {
     expect(requestedTooEarly('flanders', before(45), null)).toBe(false);
     for (const region of ['wallonia', 'brussels', null, undefined] as const)
       expect(requestedTooEarly(region, before(45), planned)).toBe(false);
+  });
+});
+
+// ADR 0090: royal decree of 21 September 1988, art. 4.
+describe('the dates near a transport pipeline', () => {
+  it('ends the operators’ answer period fifteen working days after the notice', () => {
+    expect(answersEndOn('2027-03-01')).toBe('2027-03-22'); // three weeks, Monday to Monday
+    expect(answersEndOn('2027-03-22')).toBe('2027-04-13'); // Easter Monday, 29 March, left out
+  });
+
+  it('asks for the confirmation at least three working days before the planned day', () => {
+    expect(confirmStartBy('2026-12-10')).toBe('2026-12-07'); // Thursday: Monday
+    expect(confirmStartBy('2026-12-14')).toBe('2026-12-09'); // Monday: Wednesday
+    expect(confirmStartBy('2027-01-04')).toBe('2026-12-29'); // New Year's Day left out
   });
 });

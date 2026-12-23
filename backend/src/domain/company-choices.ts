@@ -72,6 +72,11 @@ export interface CompanyChoiceValues {
   readonly economicNoticeCount: EconomicNoticeCount | null;
   /** On whose advice the count was chosen, where given. */
   readonly economicNoticeAdvice: ChoiceAdvice | null;
+  /**
+   * Whether the ready-to-start check notes planned ground works with no plans recorded as received
+   * (ADR 0069). On by default, as accepted on 16 December 2026; each company may switch it off.
+   */
+  readonly groundPlansNote: boolean;
 }
 
 /** The six worker-screen choices, in page order; one card on the page holds them. */
@@ -115,7 +120,8 @@ export type ChoiceCard =
   | 'invoiceArchive'
   | 'workerInvoiceFields'
   | 'workerScreens'
-  | 'economicNotice';
+  | 'economicNotice'
+  | 'groundPlansNote';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -125,6 +131,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'workerInvoiceFields',
   'workerScreens',
   'economicNotice',
+  'groundPlansNote',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -156,6 +163,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerSignature: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
+  groundPlansNote: true,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -169,6 +177,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     workerInvoiceFields: null,
     workerScreens: null,
     economicNotice: null,
+    groundPlansNote: null,
   },
   version: 0,
 };
@@ -177,8 +186,8 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `paymentYears`, `workerInvoiceFields`, a worker-screen choice or the economic-unemployment count,
- * from a page saved before that choice existed, keeps the current value; null clears the count to
+ * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the economic-unemployment count or
+ * `groundPlansNote`, from a page saved before that choice existed, keeps the current value; null clears the count to
  * unknown.
  */
 export function readChoiceValues(
@@ -230,6 +239,8 @@ export function readChoiceValues(
     'economicNoticeAdvice' in body ? body['economicNoticeAdvice'] : current.economicNoticeAdvice;
   if (advice !== null && !(CHOICE_ADVICES as readonly unknown[]).includes(advice))
     return { ok: false, field: 'economicNoticeAdvice' };
+  const groundPlansNote = body['groundPlansNote'] ?? current.groundPlansNote;
+  if (typeof groundPlansNote !== 'boolean') return { ok: false, field: 'groundPlansNote' };
   return {
     ok: true,
     values: {
@@ -244,6 +255,7 @@ export function readChoiceValues(
       economicNoticeCount: count as EconomicNoticeCount | null,
       // An adviser without a count says nothing: unknown stays without one.
       economicNoticeAdvice: count === null ? null : (advice as ChoiceAdvice | null),
+      groundPlansNote,
     },
   };
 }
@@ -272,6 +284,7 @@ export function changedCards(
     before.economicNoticeAdvice !== after.economicNoticeAdvice
   )
     changed.push('economicNotice');
+  if (before.groundPlansNote !== after.groundPlansNote) changed.push('groundPlansNote');
   return changed;
 }
 

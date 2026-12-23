@@ -2652,6 +2652,44 @@ export const pagesNl: PageMessages = {
   'groundWorks.error.future': 'Die dag of dat uur moet nog komen. Leg vast wat gebeurd is.',
   'groundWorks.error.before-request':
     'De plannen kunnen niet ontvangen zijn voor ze aangevraagd werden.',
+  'groundWorks.error.before-notice':
+    'De vervoerders kunnen niet antwoorden voor ze verwittigd werden.',
+  'groundWorks.pipeline.near':
+    'Werken binnen 15 meter van een vervoerleiding (zoals gas onder hoge druk of olie)',
+  'groundWorks.pipeline.hint':
+    'Vul in wat je bedrijf gedaan heeft. Flie contacteert geen vervoerder of meldpunt en zegt niet of het werk mag starten.',
+  'groundWorks.pipeline.notifiedOn': 'Vervoerders verwittigd op',
+  'groundWorks.pipeline.answeredOn': 'Antwoord van alle vervoerders ontvangen op',
+  'groundWorks.pipeline.confirmedOn': 'Start telefonisch bevestigd op',
+  'groundWorks.pipeline.findingsOn': 'Document van vaststelling ondertekend op',
+  'groundWorks.pipeline.answersEnd':
+    'De vervoerders hebben vijftien werkdagen om te antwoorden: tot {date}.',
+  'groundWorks.pipeline.confirmBy':
+    'Bevestig de start telefonisch aan de vervoerders, uiterlijk op {date}: minstens drie werkdagen vóór de geplande dag.',
+  'groundWorks.pipeline.count':
+    'Koninklijk besluit van 21 september 1988, art. 4. Het besluit zegt niet wat een werkdag is; Flie telt zaterdagen, zondagen en feestdagen niet mee. Niet gevalideerd door een specialist.',
+  'groundWorks.pipeline.title': 'Bij een vervoerleiding',
+  'groundWorks.pipeline.onSite':
+    'Het document van vaststelling, ondertekend door de vervoerder en de aannemer, moet altijd op de werf te raadplegen zijn. Laat de markering van de leiding staan.',
+  'groundWorks.pipeline.source':
+    'Koninklijk besluit van 21 september 1988, art. 5. Vraag het document aan het kantoor. Niet gevalideerd door een specialist.',
+  'groundWorks.gas.near': 'Werken bij een distributieleiding voor aardgas in Vlaanderen',
+  'groundWorks.gas.title': 'Bij een gasleiding (Vlaanderen)',
+  'groundWorks.gas.plans':
+    'Start niet voor de KLIP-plannen er zijn, en houd ze op de werf zolang het werk duurt (art. 42 en 46).',
+  'groundWorks.gas.brief': 'Wie graaft, kent deze stappen vóór de eerste sleuf (art. 47).',
+  'groundWorks.gas.trench':
+    'Bepaal de juiste ligging met proefsleuven, alleen met handwerktuigen gegraven (art. 42).',
+  'groundWorks.gas.machines':
+    'Graaf niet machinaal vlak naast de leiding als ze daardoor beschadigd kan raken, tenzij er een aangepaste bescherming is (art. 48, § 5).',
+  'groundWorks.gas.mismatch':
+    'De plannen kloppen niet met wat je ziet: verwittig meteen de distributienetbeheerder (art. 43).',
+  'groundWorks.gas.unknown':
+    'Je vindt een leiding die niet op de plannen staat: de beheerders in de zone worden gecontacteerd om ze te herkennen (art. 44).',
+  'groundWorks.gas.damage':
+    'Elke schade, ook aan de bekleding: verwittig meteen de distributienetbeheerder (art. 50 en 53).',
+  'groundWorks.gas.source':
+    'Besluit van de Vlaamse Regering van 29 mei 2026 over aardgasdistributie, hoofdstuk 8, van kracht sinds 26 juli 2026. Een selectie, niet de volledige tekst. Niet gevalideerd door een specialist.',
   'groundWorks.walloon':
     'Wallonië: wie de werken uitvoert, verwittigt uiterlijk binnen 24 uur de bouwheer (maître de l’ouvrage), de coördinator-piloot en de houder van de vergunning voor de uitvoering van de werf, wanneer een installatie gevonden wordt die niet op de documenten staat of niet op de aangegeven plaats ligt (decreet van 30 april 2009, art. 34, § 1, van kracht sinds 1 april 2018). Geldt voor werven onder, op of boven wegen en waterlopen. Niet gevalideerd door een specialist.',
   'groundWorks.receivedAt':
@@ -3189,6 +3227,14 @@ export const pagesNl: PageMessages = {
     'Grondwerken gepland op {site}, geen plannen geregistreerd als ontvangen. In Vlaanderen mogen grondwerken pas starten nadat de KLIP-plannen ontvangen zijn (KLIP-decreet, art. 11, § 2, minstens sinds 1 januari 2016 van kracht). Manuele grondwerken en overmacht vragen geen planaanvraag (art. 8); Flie beslist dat niet. Niet gevalideerd door een specialist.',
   'ready.code.ground-region-unknown':
     'Grondwerken gepland op {site}; het gewest van de werf is niet geregistreerd. In Vlaanderen starten grondwerken pas nadat de KLIP-plannen ontvangen zijn (KLIP-decreet, art. 11, § 2). Niet gevalideerd door een specialist.',
+  'ready.code.pipeline-steps':
+    'Werken bij een vervoerleiding op {site}, gepland op {date}. Niet geregistreerd: {steps}.',
+  'ready.pipeline.answers': 'het antwoord van alle vervoerders',
+  'ready.pipeline.confirmation': 'de telefonische bevestiging van de start',
+  'ready.pipeline.findings': 'het ondertekende document van vaststelling',
+  'ready.pipeline.by': 'Bel de vervoerders uiterlijk op {date}.',
+  'ready.pipeline.source':
+    'Koninklijk besluit van 21 september 1988, art. 4 en 5. Dringende herstellingen en werken voor een vervoerder of netbeheerder volgen andere stappen; Flie beslist niet welke. Niet gevalideerd door een specialist.',
   'ready.openWorkers': 'Medewerkers openen',
   'ready.openDossier': 'Het dossier openen',
   // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
@@ -4572,6 +4618,13 @@ export const pagesNl: PageMessages = {
   'econDays.cancel': 'Annuleren',
   'econDays.noticeSaved': 'Kennisgeving opgeslagen.',
   'econDays.noticeRemoved': 'Kennisgeving verwijderd.',
+  'choices.groundPlans.title': 'Grondwerken zonder leidingplannen',
+  'choices.groundPlans.question':
+    'Moet de controle vóór de start melden dat er in Vlaanderen grondwerken gepland zijn zonder plannen die als ontvangen geregistreerd zijn?',
+  'choices.groundPlans.on': 'Ja: toon het als advies',
+  'choices.groundPlans.off': 'Nee: laat het weg uit de controle',
+  'choices.groundPlans.law':
+    'In Vlaanderen mogen grondwerken pas starten nadat de KLIP-plannen ontvangen zijn (KLIP-decreet, art. 11, § 2). De melding weglaten verandert niets aan die plicht. Niet gevalideerd door een specialist.',
   'choices.economic.title': 'Economische werkloosheid: welke dagen tellen voor de kennisgeving',
   'choices.economic.question':
     'Welke telling van de vier werkdagen past je onderneming toe op de kennisgeving van een volledige schorsing?',

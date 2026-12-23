@@ -3689,7 +3689,7 @@ async function groundWorks(): Promise<{ findings: number; told: number }> {
  * site's supervisor recorded a gas pipe not on the plans: the office and the supervisor see the
  * 24-hour note on it; the worker's screens show nothing new. Invented reference, no photos.
  */
-async function groundWorksNotes(): Promise<{ klip: boolean; walloon: boolean }> {
+async function groundWorksNotes(): Promise<{ klip: boolean; pipeline: boolean; walloon: boolean }> {
   const content = GROUND_WORKS[language];
   interface Order {
     readonly id: string;
@@ -3707,6 +3707,25 @@ async function groundWorksNotes(): Promise<{ klip: boolean; walloon: boolean }> 
     klipReference: 'DEMO-KLIP-0002',
     requestedOn: addDays(today, -3),
     plansReceivedOn: null,
+  });
+  // Near a transport pipeline (ADR 0090): the operators answered, the start is not confirmed yet.
+  const pipeline = (
+    await api<{ workOrder: Order }>('admin', 'POST', `/worksites/${siteIds.ghent}/work-orders`, {
+      id: randomUUID(),
+      title: content.pipelineTitle,
+      plannedOn: addDays(today, 1),
+    })
+  ).workOrder;
+  await api('admin', 'PUT', `/work-orders/${pipeline.id}/ground-works`, {
+    version: 0,
+    flagged: true,
+    klipReference: 'DEMO-KLIP-0003',
+    requestedOn: addDays(today, -28),
+    plansReceivedOn: addDays(today, -21),
+    nearPipeline: true,
+    operatorsNotifiedOn: addDays(today, -21),
+    operatorsAnsweredOn: addDays(today, -7),
+    nearGas: true,
   });
   const walloon = (
     await api<{ workOrder: Order }>('admin', 'POST', `/worksites/${siteIds.namur}/work-orders`, {
@@ -3731,6 +3750,7 @@ async function groundWorksNotes(): Promise<{ klip: boolean; walloon: boolean }> 
   });
   const check = await api<{
     groundWorks: { workOrderId: string; region: string | null; plansReceived: boolean }[];
+    pipelineWorks: { workOrderId: string; answered: boolean; startConfirmed: boolean }[];
   }>('admin', 'GET', `/ready-check?date=${addDays(today, 1)}`);
   const page = await api<{ workOrder: { region?: string | null }; findings: unknown[] }>(
     'sup2',
@@ -3741,6 +3761,9 @@ async function groundWorksNotes(): Promise<{ klip: boolean; walloon: boolean }> 
     klip: check.groundWorks.some(
       (entry) =>
         entry.workOrderId === klip.id && entry.region === 'flanders' && !entry.plansReceived,
+    ),
+    pipeline: check.pipelineWorks.some(
+      (entry) => entry.workOrderId === pipeline.id && entry.answered && !entry.startConfirmed,
     ),
     walloon: page.workOrder.region === 'wallonia' && page.findings.length === 1,
   };
@@ -3901,6 +3924,10 @@ const DATE_COLUMNS = new Set([
   // Ground works and utility plans (BC27, ADR 0066): the office's request and receipt days.
   'requested_on',
   'plans_received_on',
+  'operators_notified_on',
+  'operators_answered_on',
+  'start_confirmed_on',
+  'findings_signed_on',
   // Invoices (B3): the issue and due dates. The number keeps the year it was given in.
   'issued_on',
   'due_on',
@@ -4508,7 +4535,7 @@ async function main(): Promise<void> {
       ],
       [
         'ground works at the Gent flats tomorrow with no plans received, and a Walloon finding (ADR 0069)',
-        groundNotes.klip && groundNotes.walloon,
+        groundNotes.klip && groundNotes.pipeline && groundNotes.walloon,
       ],
       ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       ['site diary notes on the two last working days at the Mechelen flats', diaryEntries === 2],

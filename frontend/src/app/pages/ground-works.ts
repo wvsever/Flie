@@ -26,6 +26,7 @@ import {
   isFindingFor,
   KLIP_REFERENCE_MAX,
   localNow,
+  specialWorks,
   OFFSET_CM_MAX,
   TOLD_WHOM_MAX,
   withQueuedFindings,
@@ -35,10 +36,12 @@ import {
   type Installation,
   type ShownFinding,
   type Situation,
+  type SpecialWorks,
 } from '../shared/ground-works';
 import { resizeForUpload } from '../shared/photo-resize';
 import { shiftDays } from '../shared/today';
 import { requestedTooEarly, walloonNotice } from './ground-works-notes';
+import { GroundSpecialFields, GroundSpecialSteps, PIPELINE_DAYS } from './ground-works-special';
 
 const KNOWN_REASONS = new Set([
   'stale-version',
@@ -47,6 +50,7 @@ const KNOWN_REASONS = new Set([
   'too-many-photos',
   'future',
   'before-request',
+  'before-notice',
 ]);
 
 /** A problem reason as a message: this page's own wording, or the app's. */
@@ -66,7 +70,7 @@ function reasonKey(status: number, reason: string | null): MessageKey {
  */
 @Component({
   selector: 'flie-ground-works',
-  imports: [RouterLink],
+  imports: [RouterLink, GroundSpecialFields, GroundSpecialSteps],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .gw-finding {
@@ -221,6 +225,13 @@ function reasonKey(status: number, reason: string | null): MessageKey {
                 @if (early()) {
                   <p class="notice small" role="note">{{ i18n.t('groundWorks.early') }}</p>
                 }
+                <flie-ground-special-fields
+                  [value]="special()"
+                  (valueChange)="special.set($event)"
+                  [today]="today()"
+                  [plannedOn]="p.workOrder.plannedOn"
+                  [region]="p.workOrder.region ?? null"
+                />
                 <button type="submit" class="btn btn-primary" [disabled]="busy()">
                   {{ i18n.t('groundWorks.save') }}
                 </button>
@@ -233,6 +244,12 @@ function reasonKey(status: number, reason: string | null): MessageKey {
                 <dd>{{ dateOr(r.requestedOn) }}</dd>
                 <dt>{{ i18n.t('groundWorks.plansReceivedOn') }}</dt>
                 <dd>{{ dateOr(r.plansReceivedOn) }}</dd>
+                @if (r.nearPipeline) {
+                  @for (day of pipelineDays; track day.field) {
+                    <dt>{{ i18n.t(day.label) }}</dt>
+                    <dd>{{ dateOr(r[day.field] ?? null) }}</dd>
+                  }
+                }
               </dl>
             }
             @if (p.record; as r) {
@@ -243,6 +260,9 @@ function reasonKey(status: number, reason: string | null): MessageKey {
               </p>
             }
           </section>
+        }
+        @if (p.record?.flagged) {
+          <flie-ground-special-steps [works]="recorded()" />
         }
       }
 
@@ -517,6 +537,7 @@ export default class GroundWorksPageComponent implements OnInit, OnDestroy {
   protected readonly toldWhomMax = TOLD_WHOM_MAX;
   protected readonly offsetMax = OFFSET_CM_MAX;
   protected readonly installations = INSTALLATIONS;
+  protected readonly pipelineDays = PIPELINE_DAYS;
 
   protected readonly page = signal<GroundWorksPage | null>(null);
   protected readonly loaded = signal(false);
@@ -529,6 +550,10 @@ export default class GroundWorksPageComponent implements OnInit, OnDestroy {
   protected readonly reference = signal('');
   protected readonly requestedOn = signal('');
   protected readonly plansReceivedOn = signal('');
+  /** Near a transport pipeline or a gas pipe (ADR 0090), as typed. */
+  protected readonly special = signal<SpecialWorks>(specialWorks(null));
+  /** The same as last saved: what the crew reads. */
+  protected readonly recorded = computed(() => specialWorks(this.page()?.record ?? null));
 
   // A new finding.
   protected readonly installation = signal<Installation>('unknown');
@@ -660,6 +685,7 @@ export default class GroundWorksPageComponent implements OnInit, OnDestroy {
     this.reference.set(record?.klipReference ?? '');
     this.requestedOn.set(record?.requestedOn ?? '');
     this.plansReceivedOn.set(record?.plansReceivedOn ?? '');
+    this.special.set(specialWorks(record));
   }
 
   /**
@@ -696,6 +722,7 @@ export default class GroundWorksPageComponent implements OnInit, OnDestroy {
           klipReference: this.reference().trim() === '' ? null : this.reference().trim(),
           requestedOn: this.requestedOn() === '' ? null : this.requestedOn(),
           plansReceivedOn: this.plansReceivedOn() === '' ? null : this.plansReceivedOn(),
+          ...this.special(),
         },
       );
       this.page.update((p) => (p === null ? p : { ...p, record: saved }));

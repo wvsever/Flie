@@ -104,6 +104,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Obligation inventory and coverage matrix decision | [docs/adr/0072-obligation-inventory.md](adr/0072-obligation-inventory.md) |
 | Proposed withholding on a payment decision | [docs/adr/0073-proposed-withholding.md](adr/0073-proposed-withholding.md) |
 | Risk assessments and toolbox talks per site decision | [docs/adr/0089-site-safety-records.md](adr/0089-site-safety-records.md) |
+| Works near a transport pipeline or a gas pipe decision | [docs/adr/0090-works-near-pipelines.md](adr/0090-works-near-pipelines.md) |
 | Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Dust rules on Flemish sites decision | [docs/adr/0075-flemish-dust-rules.md](adr/0075-flemish-dust-rules.md) |
 | Private-customer contract checks decision | [docs/adr/0087-private-customer-contract-checks.md](adr/0087-private-customer-contract-checks.md) |
