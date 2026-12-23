@@ -2693,3 +2693,42 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules and screens:** `ground-works-notes.spec.ts`, `ready-check-rules.spec.ts`, `ground-works.spec.ts` and `company-choices.spec.ts`: the two worked-out dates, the line on each day, and the note switched off.
 - **Browser:** `tests/e2e/ground-works.spec.ts`: the line appears and clears, the assigned worker reads the steps, and the note is switched off and on, on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-12622b48-a8cd-4b67-a1cd-3fb171fb511c
+
+**Flemish statement and documents per direct contract (BC36 with BC4)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0142. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/domain/chain.test.ts` and `chain-api.test.ts`: the days and their refusals, none for the client, kept by another change, refused for a supervisor, and an audit without days.
+- **Screen:** `frontend/src/app/pages/project-chain.spec.ts`: only for a direct contract on a Flemish site, one tap per step, and the letter per language with and without the documents.
+- **Browser:** `tests/e2e/chain-statement.spec.ts`: the letter alone when printing, a refused and a corrected day, on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-78c1a700-cb82-4e6a-92ca-92f779da7a26
+
+**The day a Limosa receipt was seen, as a company choice (BC36 with BC4)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0146. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/limosa-seen-api.test.ts` and `ready-check-api.test.ts`: refused and hidden while the choice is off, administrators and posted workers only, no day to come, cleared when no longer posted, export and erasure, and an audit without the day.
+- **Screen:** `dossier-rules.spec.ts`, `dossier.spec.ts` and `company-choices.spec.ts` under `frontend/src/app/pages/`: the question goes, and returns when a recorded declaration has ended since.
+- **Browser:** `tests/e2e/limosa-seen.spec.ts`: off, on, one tap and cleared, on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c
+
+**GIPOD on Flemish permits and the lines on signs for the crew (BC16)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0143. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/domain/site-permits.test.ts` and `backend/test/worker/site-permits-api.test.ts`: the fields and their refusals, kept by another change, never in the crew's answer or the audit trail, and the site's region in the crew's answer.
+- **Screen:** `site-permit-rules.spec.ts`, `site-permits.spec.ts` and `crew-permits.spec.ts` under `frontend/src/app/pages/`: Flanders only and never another kind; the lines by kind and region, and none from 1 June 2027.
+- **Browser:** `tests/e2e/site-permits.spec.ts`: recorded by the office and read by the crew, on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.

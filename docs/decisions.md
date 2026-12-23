@@ -126,3 +126,4 @@
 | [D-0cf2a34e-8154-45de-aa4c-571959003a1e](decisions-details.md#d-0cf2a34e-8154-45de-aa4c-571959003a1e) | BC30, first slice: a shipped list of the PC 124 collective agreements behind Flie's figures, checked against the saved texts |
 | [D-4a08e122-f78b-4614-8c07-c063a3cdf607](decisions-details.md#d-4a08e122-f78b-4614-8c07-c063a3cdf607) | The owner accepts the Flemish dust rules (VLAREM II, chapter 6.12) on Flemish sites, for the office and supervisors, as advice only |
 | [D-75489898-6fb7-4381-b1e6-c61d8d14176a](decisions-details.md#d-75489898-6fb7-4381-b1e6-c61d8d14176a) | BC27: records and advice for works near a transport pipeline, text for works near a gas pipe, and a company choice for the note on utility plans |
+| [D-4ee3c467-462d-4681-9ef7-06ae1665eaee](decisions-details.md#d-4ee3c467-462d-4681-9ef7-06ae1665eaee) | BC36 with BC4: the days a direct subcontractor's Flemish statement and documents were received, and a letter that asks for them |

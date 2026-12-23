@@ -77,6 +77,11 @@ export interface CompanyChoiceValues {
    * (ADR 0069). On by default, as accepted on 16 December 2026; each company may switch it off.
    */
   readonly groundPlansNote: boolean;
+  /**
+   * Whether administrators record, per posted worker, the day they saw the Limosa receipt (ADR
+   * 0031 amendment of 23 December 2026). Off by default: nothing is recorded or shown.
+   */
+  readonly limosaSeen: boolean;
 }
 
 /** The six worker-screen choices, in page order; one card on the page holds them. */
@@ -121,7 +126,8 @@ export type ChoiceCard =
   | 'workerInvoiceFields'
   | 'workerScreens'
   | 'economicNotice'
-  | 'groundPlansNote';
+  | 'groundPlansNote'
+  | 'limosaSeen';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -132,6 +138,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'workerScreens',
   'economicNotice',
   'groundPlansNote',
+  'limosaSeen',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -164,6 +171,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   groundPlansNote: true,
+  limosaSeen: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -178,6 +186,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     workerScreens: null,
     economicNotice: null,
     groundPlansNote: null,
+    limosaSeen: null,
   },
   version: 0,
 };
@@ -186,9 +195,9 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the economic-unemployment count or
- * `groundPlansNote`, from a page saved before that choice existed, keeps the current value; null clears the count to
- * unknown.
+ * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the economic-unemployment count,
+ * `groundPlansNote` or `limosaSeen`, from a page saved before that choice existed, keeps the
+ * current value; null clears the count to unknown.
  */
 export function readChoiceValues(
   body: Readonly<Record<string, unknown>>,
@@ -241,6 +250,8 @@ export function readChoiceValues(
     return { ok: false, field: 'economicNoticeAdvice' };
   const groundPlansNote = body['groundPlansNote'] ?? current.groundPlansNote;
   if (typeof groundPlansNote !== 'boolean') return { ok: false, field: 'groundPlansNote' };
+  const limosaSeen = body['limosaSeen'] ?? current.limosaSeen;
+  if (typeof limosaSeen !== 'boolean') return { ok: false, field: 'limosaSeen' };
   return {
     ok: true,
     values: {
@@ -256,6 +267,7 @@ export function readChoiceValues(
       // An adviser without a count says nothing: unknown stays without one.
       economicNoticeAdvice: count === null ? null : (advice as ChoiceAdvice | null),
       groundPlansNote,
+      limosaSeen,
     },
   };
 }
@@ -285,6 +297,7 @@ export function changedCards(
   )
     changed.push('economicNotice');
   if (before.groundPlansNote !== after.groundPlansNote) changed.push('groundPlansNote');
+  if (before.limosaSeen !== after.limosaSeen) changed.push('limosaSeen');
   return changed;
 }
 

@@ -157,6 +157,7 @@ const COLUMNS: Readonly<Record<Table, Readonly<Record<string, string>>>> = {
     postingStatus: 'posting_status',
     postingNote: 'posting_note',
     workerCategory: 'worker_category',
+    limosaSeenOn: 'limosa_seen_on',
   },
   projects: {
     label: 'label',
@@ -434,7 +435,12 @@ export class D1SiteStore implements SiteStore {
       actorId,
       'engagements',
       id,
-      { postingStatus: posting.status, postingNote: posting.note },
+      {
+        postingStatus: posting.status,
+        postingNote: posting.note,
+        // The day a Limosa receipt was seen belongs to a posting (ADR 0031 amendment).
+        ...(posting.status === 'posted' ? {} : { limosaSeenOn: null }),
+      },
       version,
       now,
     );

@@ -35,6 +35,10 @@ export interface SitePermit {
   readonly noticePostedOn: string | null;
   readonly startLetterSentOn: string | null;
   readonly mustStartBy: string | null;
+  /** What the office typed about GIPOD, for a Flemish site (ADR 0036, 23 December 2026). */
+  readonly gipodReference: string | null;
+  readonly gipodRequestedOn: string | null;
+  readonly gipodEnteredOn: string | null;
   readonly version: number;
 }
 
@@ -42,7 +46,10 @@ export interface SitePermit {
 export type CrewSitePermit = Pick<
   SitePermit,
   'id' | 'worksiteId' | 'kind' | 'label' | 'reference' | 'validFrom' | 'validUntil' | 'conditions'
->;
+> & {
+  /** The site's recorded region; absent from a copy this phone kept before it was sent. */
+  readonly region?: SiteRegion | null;
+};
 
 export interface SitePermitAnswer {
   readonly permits: readonly SitePermit[];
@@ -200,4 +207,27 @@ export function signallingNotes(
     if (after) add(place === 'flanders' ? 'flanders-from' : 'brussels-from');
   }
   return notes;
+}
+
+/** Whether the GIPOD fields are asked for: a permit on the road of a site in Flanders. */
+export function asksGipod(kind: SitePermitKind, region: SiteRegion | null): boolean {
+  return region === 'flanders' && kind !== 'other';
+}
+
+export type CrewSignNote = 'signs' | 'container';
+
+/**
+ * What the crew reads about the signs beside a parking ban, a road closure or a container (ADR
+ * 0036 amendment of 23 December 2026): the Road Code, art. 78, and the ministerial decree of
+ * 7 May 1999, for sites recorded in Flanders or Brussels until 31 May 2027. Elsewhere, from
+ * 1 June 2027 and with no region recorded, nothing.
+ */
+export function crewSignNotes(
+  permit: Pick<CrewSitePermit, 'kind' | 'region'>,
+  today: string,
+): CrewSignNote[] {
+  if (today >= ROAD_CODES_IN_FORCE) return [];
+  if (permit.region !== 'flanders' && permit.region !== 'brussels') return [];
+  if (permit.kind === 'container') return ['signs', 'container'];
+  return permit.kind === 'parking-ban' || permit.kind === 'road-closure' ? ['signs'] : [];
 }

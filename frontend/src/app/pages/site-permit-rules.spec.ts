@@ -1,4 +1,6 @@
 import {
+  asksGipod,
+  crewSignNotes,
   endingSoon,
   permitGaps,
   permitState,
@@ -21,6 +23,9 @@ const permit = (overrides: Partial<SitePermit>): SitePermit => ({
   noticePostedOn: null,
   startLetterSentOn: null,
   mustStartBy: null,
+  gipodReference: null,
+  gipodRequestedOn: null,
+  gipodEnteredOn: null,
   version: 1,
   ...overrides,
 });
@@ -135,5 +140,29 @@ describe('signalling notes (ADR 0036 update of 6 December 2026)', () => {
       'wallonia',
       'wallonia-from',
     ]);
+  });
+});
+
+describe('GIPOD and the signs beside a road permit (ADR 0036 amendment of 23 December 2026)', () => {
+  it('asks for GIPOD only for a permit on the road in Flanders', () => {
+    expect(asksGipod('scaffold', 'flanders')).toBe(true);
+    expect(asksGipod('other', 'flanders')).toBe(false);
+    expect(asksGipod('scaffold', 'brussels')).toBe(false);
+    expect(asksGipod('scaffold', null)).toBe(false);
+  });
+
+  it('gives the crew the lines on signs until 31 May 2027, in Flanders and Brussels only', () => {
+    const last = '2027-05-31';
+    expect(crewSignNotes({ kind: 'container', region: 'flanders' }, last)).toEqual([
+      'signs',
+      'container',
+    ]);
+    expect(crewSignNotes({ kind: 'road-closure', region: 'brussels' }, last)).toEqual(['signs']);
+    expect(crewSignNotes({ kind: 'parking-ban', region: 'flanders' }, last)).toEqual(['signs']);
+    expect(crewSignNotes({ kind: 'parking-ban', region: 'flanders' }, '2027-06-01')).toEqual([]);
+    expect(crewSignNotes({ kind: 'container', region: 'wallonia' }, last)).toEqual([]);
+    expect(crewSignNotes({ kind: 'container', region: null }, last)).toEqual([]);
+    expect(crewSignNotes({ kind: 'container' }, last)).toEqual([]);
+    expect(crewSignNotes({ kind: 'crane', region: 'flanders' }, last)).toEqual([]);
   });
 });

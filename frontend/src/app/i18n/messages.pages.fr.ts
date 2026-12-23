@@ -1134,6 +1134,32 @@ export const pagesFr: PageMessages = {
   'chain.recordClauseFor': 'Enregistrer la clause d’instructions pour {name}',
   'chain.clauseHint':
     'Donner des instructions aux travailleurs d’un autre employeur n’est permis que si un contrat écrit entre les deux entreprises les détermine expressément et en détail ; les obligations en matière de bien-être au travail, comme les consignes de sécurité, sont exceptées (loi du 24 juillet 1987, art. 31). Cochez la clause sur un contrat auquel votre entreprise est partie, et un message à l’équipe adressé aux travailleurs de cette entreprise n’affiche plus la remarque. Flie ne lit aucun contrat et ne décide rien ; ceci n’a pas été vérifié par un spécialiste.',
+  'chain.statement.title': 'Déclaration et documents (Flandre)',
+  'chain.statement.none': 'Déclaration et documents (Flandre) : rien d’enregistré.',
+  'chain.statement.statementReceivedOn': 'Déclaration reçue',
+  'chain.statement.evidenceAskedOn': 'Documents demandés',
+  'chain.statement.evidenceCompleteOn': 'Documents complets',
+  'chain.statement.evidenceReportedOn': 'Documents manquants signalés',
+  'chain.statement.today': '{step} : aujourd’hui',
+  'chain.statement.todayFor': '{step} : aujourd’hui, pour {name}',
+  'chain.statement.edit': 'Modifier les jours',
+  'chain.statement.editFor': 'Modifier les jours pour {name}',
+  'chain.statement.hint':
+    'Flandre : une entreprise qui fait appel à un entrepreneur a besoin de sa déclaration écrite qu’il n’occupe pas de ressortissants de pays tiers en séjour illégal. Si les travaux de cet entrepreneur relèvent de la déclaration de travaux, l’entreprise demande aussi des documents et signale les documents manquants à l’Inspection sociale flamande (loi du 30 avril 1999, art. 12/4, § 1er flamand ; arrêté du 7 décembre 2018, art. 79/1 à 79/3). N’enregistrez que les jours : Flie ne conserve aucun document, nom ou nationalité, ne signale rien et ne décide pas de ce qui s’applique. Les autorités flamandes conseillent de conserver les documents cinq ans ; la loi permet dix ans au plus. Non validé par un spécialiste.',
+  'chain.request.open': 'Lettre pour les demander',
+  'chain.request.openFor': 'Lettre pour demander la déclaration et les documents à {name}',
+  'chain.request.language': 'Langue de la lettre',
+  'chain.request.nl': 'Néerlandais',
+  'chain.request.fr': 'Français',
+  'chain.request.en': 'Anglais',
+  'chain.request.documents':
+    'Demander aussi les documents (travaux soumis à la déclaration de travaux)',
+  'chain.request.hint':
+    'Flie n’envoie rien. Imprimez la lettre ou enregistrez-la en PDF et envoyez-la vous-même. Le texte n’a pas été validé par un spécialiste.',
+  'chain.request.print': 'Imprimer ou enregistrer en PDF',
+  'chain.refused.future': 'Ce jour est encore à venir. Enregistrez ce qui a eu lieu.',
+  'chain.refused.before-asked':
+    'Des documents manquants ne peuvent pas être signalés avant le jour où ils ont été demandés.',
   'chain.recordDeclaration': 'Enregistrer la déclaration',
   'chain.add': 'Ajouter une entreprise',
   'chain.role': 'Rôle',
@@ -2643,6 +2669,11 @@ export const pagesFr: PageMessages = {
   'dossier.cancel': 'Annuler',
   'dossier.askAdviser':
     'Détaché en Belgique, sans {kinds} valable renseigné. Une déclaration Limosa est due avant le début du travail d’un travailleur détaché, sauf dispense, et votre entreprise doit signaler un travailleur qui ne peut pas montrer l’accusé de réception (le formulaire L-1). Pour un A1, demandez à votre conseiller.',
+  'dossier.limosaSeen': 'Récépissé Limosa vu le',
+  'dossier.limosaToday': 'Vu aujourd’hui',
+  'dossier.limosaOf': 'Récépissé Limosa de {name}',
+  'dossier.limosaHint':
+    'Seul le jour est conservé, pas le récépissé. Si la déclaration prend fin et que le travail continue, demandez le nouveau récépissé.',
   'dossier.noWorkers':
     'Personne ne travaille pour cette entreprise aujourd’hui ni ne commence dans les 30 jours.',
   'dossier.noRule':
@@ -2693,6 +2724,9 @@ export const pagesFr: PageMessages = {
   'dossier.refused.too-many-documents':
     'Au plus 20 documents par travailleur ou entreprise. Retirez-en un d’abord.',
   'dossier.refused.stale-version': 'Quelqu’un a modifié ceci entre-temps ; c’est relu.',
+  'dossier.refused.future': 'Ce jour est encore à venir.',
+  'dossier.refused.choice-off':
+    'Le choix de votre entreprise d’enregistrer ceci est désactivé sous Paramètres, Choix de l’entreprise.',
   'dossier.refused.withdrawn': 'Ce document a été retiré.',
   'dossier.refused.label': 'Donnez un nom au document.',
   'dossier.refused.validFrom': 'Indiquez le premier jour de validité.',
@@ -3239,6 +3273,18 @@ export const pagesFr: PageMessages = {
   'sitePermits.noticePostedShown': 'avis affiché le {date}',
   'sitePermits.startLetterShown': 'lettre de début envoyée le {date}',
   'sitePermits.mustStartShown': 'commencer au plus tard le {date}',
+  'sitePermits.gipodReference': 'Référence GIPOD',
+  'sitePermits.gipodReferenceHint':
+    'Flandre : le numéro que GIPOD a donné aux travaux ou à l’occupation de la voie publique. Flie ne demande rien à GIPOD.',
+  'sitePermits.gipodRequestedOn': 'Demande de projet introduite dans GIPOD le',
+  'sitePermits.gipodRequestedHint':
+    'Flandre, depuis le 23 juillet 2026 : pour des travaux de plus de 50 m², au plus tard soixante jours avant le début prévu, sauf si une réunion de coordination a eu lieu au plus tard six mois avant le début (décret GIPOD du 4 avril 2014, art. 11/1).',
+  'sitePermits.gipodEnteredOn': 'Introduit dans GIPOD le',
+  'sitePermits.gipodEnteredHint':
+    'Flandre : les travaux de plus d’un jour qui demandent une autorisation de signalisation et occupent une bande de circulation, modifient un sens unique, ferment une rue ou créent une déviation, au plus tard quatre semaines avant le début prévu. Terrassements sur la voie publique : quatre semaines avant si plus de 3 m² ou 10 mètres sont ouverts ou forés, le jour ouvrable précédent pour les plus petits, deux ou six mois avant pour les plus grands (catégorie 1), et au plus tard le premier jour ouvrable après le début s’ils sont urgents (arrêté du 9 décembre 2016, art. 3/1, 3/4 et 3/7). Depuis le 23 juillet 2026, les travaux de plus de 50 m² sur une infrastructure physique y sont aussi introduits (décret GIPOD, art. 9, § 1/1). C’est la personne qui fait exécuter les travaux qui les introduit, ou une personne qu’elle désigne.',
+  'sitePermits.gipodReferenceShown': 'GIPOD {reference}',
+  'sitePermits.gipodRequestedShown': 'demande de projet introduite dans GIPOD le {date}',
+  'sitePermits.gipodEnteredShown': 'introduit dans GIPOD le {date}',
   'sitePermits.editDates': 'Dates de suivi',
   'sitePermits.editDatesOne': 'Dates de suivi de « {name} »',
   'sitePermits.saveDates': 'Enregistrer les dates',
@@ -3256,6 +3302,10 @@ export const pagesFr: PageMessages = {
   'sitePermits.signalling.about':
     'Une lecture par IA des textes régionaux, pas un avis juridique. Cet enregistrement n’est pas l’autorisation elle-même.',
   'crewPermits.title': 'Autorisations pour ce chantier',
+  'crewPermits.signs':
+    'Signalisation, jusqu’au 31 mai 2027 : gardez l’autorisation sur le lieu des travaux et montrez-la à toute demande d’une autorité. Le travail ne commence qu’une fois les panneaux en place, et ils sont retirés dès qu’il est terminé (arrêté ministériel du 7 mai 1999, art. 1.2.1, 1.2.2 et 1.5.1 ; code de la route, art. 78). Non validé par un spécialiste.',
+  'crewPermits.container':
+    'Conteneur sur la voie publique : bandes rouges et blanches à l’avant et à l’arrière, un panneau D1 avec un feu clignotant jaune-orange du côté où passe la circulation, et le nom et le numéro de téléphone du responsable de la signalisation (même arrêté, art. 8).',
   'crewPermits.notThePermit':
     'Recopiées par le bureau pour que vous connaissiez les conditions. Cet écran n’est ni l’autorisation, ni son dossier, ni une copie certifiée conforme ; demandez l’autorisation elle-même au bureau.',
   'crewPermits.note':
@@ -4436,6 +4486,16 @@ export const pagesFr: PageMessages = {
   'choices.groundPlans.off': 'Non : ne pas l’inclure dans la vérification',
   'choices.groundPlans.law':
     'En Flandre, les terrassements ne peuvent commencer qu’après la réception des plans KLIP (décret KLIP, art. 11, § 2). Retirer ce signalement ne change rien à cette obligation. Non validé par un spécialiste.',
+  'choices.limosaSeen.title': 'Récépissé Limosa vu',
+  'choices.limosaSeen.question':
+    'Voulez-vous enregistrer, pour chaque travailleur détaché en Belgique, le jour où vous avez vu le récépissé Limosa ?',
+  'choices.limosaSeen.on': 'Oui : enregistrer le jour dans le dossier',
+  'choices.limosaSeen.off': 'Non : ne rien enregistrer',
+  'choices.limosaSeen.recorded': 'Ce qui est enregistré',
+  'choices.limosaSeen.what':
+    'Un jour par travailleur détaché, jamais le récépissé ni son numéro. Les administrateurs l’indiquent dans le dossier. Un jour enregistré retire la question Limosa du dossier, de la vérification avant le début et des documents du chantier, y compris pour le chef de ce chantier. Le jour figure dans l’export des données du travailleur. Si vous choisissez Non plus tard, les jours sont masqués, pas supprimés.',
+  'choices.limosaSeen.law':
+    'Un travailleur détaché en Belgique doit montrer le récépissé Limosa avant de commencer ; s’il ne le peut pas, l’entreprise pour laquelle il travaille déclare elle-même ses données d’identification (loi-programme (I) du 27 décembre 2006, art. 141). Enregistrer le jour ne change rien à cette obligation et Flie n’envoie rien à une autorité. Non validé par un spécialiste.',
   'choices.economic.title': 'Chômage économique : quels jours comptent pour l’avertissement',
   'choices.economic.question':
     'Quel calcul des quatre jours ouvrables votre entreprise applique-t-elle à l’avertissement d’une suspension complète ?',

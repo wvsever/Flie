@@ -131,6 +131,7 @@ import {
   addDocument,
   readDossier,
   readSiteDossier,
+  setLimosaSeen,
   setPosting,
   updateDocument,
   type DossierDeps,
@@ -704,6 +705,7 @@ const SITE_HANDLERS = {
     (value) => value,
   ),
   'engagement.posting.set': siteMutation((c, b) => setPosting(c.sites, c.actor, id(c), b)),
+  'engagement.limosaSeen.set': siteMutation((c, b) => setLimosaSeen(c.sites, c.actor, id(c), b)),
   'agencyInvoices.get': siteRead(
     (c) => readAgencyWeek(c.sites, c.actor, c.url.searchParams.get('week')),
     (value) => value,
@@ -3028,6 +3030,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     expenseReceipts: new D1ExpenseReceiptStore(env.DB),
     chain: new D1ChainStore(env.DB),
     dossier: new D1DossierStore(env.DB),
+    choices: new D1CompanyChoicesStore(env.DB),
     agencyInvoices: new D1AgencyInvoiceStore(env.DB),
     invoices: new D1InvoiceStore(env.DB),
     taxCodes: new D1TaxCodeStore(env.DB),

@@ -39,13 +39,18 @@ const party = (over: Partial<ChainParty>): ChainParty => ({
   ...over,
 });
 
-async function render(parties: ChainParty[], project: Project = PROJECT) {
+async function render(
+  parties: ChainParty[],
+  project: Project = PROJECT,
+  flemishSites: readonly string[] = [],
+) {
   TestBed.configureTestingModule({
     providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
   });
   const http = TestBed.inject(HttpTestingController);
   const fixture = TestBed.createComponent(ProjectChain);
   fixture.componentRef.setInput('project', project);
+  fixture.componentRef.setInput('flemishSites', flemishSites);
   const read: (readonly ChainParty[])[] = [];
   fixture.componentInstance.chainRead.subscribe((value) => read.push(value));
   fixture.detectChanges();
@@ -289,5 +294,75 @@ describe('ProjectChain', () => {
     });
     await settle(fixture);
     expect(text()).toContain('Instructions clause: recorded (20 Nov 2026 · Contract SYN-7).');
+  });
+
+  // BC36 with BC4, ADR 0031 amendment of 23 December 2026.
+  const HIRED = [
+    party({}),
+    party({
+      id: 'm',
+      parentId: 'c',
+      role: 'main-contractor',
+      name: 'Synthetic Builders',
+      ownCompany: true,
+    }),
+    party({
+      id: 'r',
+      parentId: 'm',
+      role: 'subcontractor',
+      name: 'Roofing',
+      startsOn: '2026-11-02',
+    }),
+    party({ id: 'd', parentId: 'r', role: 'subcontractor', name: 'Deeper' }),
+  ];
+
+  it('asks for the Flemish statement only of a company hired directly, on a Flemish site', async () => {
+    const { root } = await render(HIRED);
+    expect(root.querySelector('flie-chain-statement')).toBeNull();
+    expect(root.textContent).not.toContain('12/4');
+    TestBed.resetTestingModule();
+    const flemish = await render(HIRED, PROJECT, ['Harbour 12']);
+    expect(flemish.root.querySelectorAll('flie-chain-statement')).toHaveLength(1);
+    expect(flemish.text()).toContain('Statement and documents (Flanders): nothing recorded.');
+    expect(flemish.text()).toContain('Not validated by a specialist.');
+  });
+
+  it('records a step with one tap, and offers a report only once documents were asked for', async () => {
+    const { fixture, http, button, text } = await render(HIRED, PROJECT, ['Harbour 12']);
+    expect(button('Missing documents reported: today')).toBeUndefined();
+    button('Documents asked for: today')?.click();
+    await settle(fixture);
+    const request = http.expectOne('/api/v1/chain-parties/r');
+    const body = request.request.body as Record<string, unknown>;
+    expect(Object.keys(body).sort()).toEqual(['evidenceAskedOn', 'version']);
+    request.flush({});
+    await settle(fixture);
+    http.expectOne('/api/v1/projects/p1/chain').flush({
+      parties: HIRED.map((p) => (p.id === 'r' ? { ...p, evidenceAskedOn: '2026-12-10' } : p)),
+    });
+    await settle(fixture);
+    expect(text()).toContain('Documents asked for 10 Dec 2026');
+    expect(button('Missing documents reported: today')).toBeDefined();
+    expect(button('Documents complete: today')).toBeDefined();
+  });
+
+  it('writes the letter in the chosen language, with the documents only when ticked', async () => {
+    const { fixture, root, button } = await render(HIRED, PROJECT, ['Harbour 12']);
+    button('Letter to ask for them')?.click();
+    await settle(fixture);
+    const letter = () =>
+      root.querySelector('.chain-request')?.textContent.replace(/\s+/g, ' ') ?? '';
+    expect(letter()).toContain('Sites in the Flemish Region: Harbour 12');
+    expect(letter()).toContain('Start of your works: 2 November 2026');
+    expect(letter()).toContain('proof of legal residence');
+    const language = root.querySelector<HTMLSelectElement>('select[name=requestLanguage]');
+    if (language === null) throw new Error('no language');
+    language.value = 'nl';
+    language.dispatchEvent(new Event('change'));
+    root.querySelector<HTMLInputElement>('input[name=requestDocuments]')?.click();
+    await settle(fixture);
+    expect(root.querySelector('.chain-request')?.getAttribute('lang')).toBe('nl');
+    expect(letter()).toContain('Wij verklaren dat wij geen illegaal verblijvende');
+    expect(letter()).not.toContain('Limosa');
   });
 });

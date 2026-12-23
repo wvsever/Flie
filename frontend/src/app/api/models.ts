@@ -190,6 +190,9 @@ export interface DossierAnswer {
     readonly projectId: string;
     readonly projectLabel: string;
   }[];
+  /** The day each Limosa receipt was seen; null or absent while the company's choice is off. */
+  readonly limosaSeen?:
+    readonly { readonly engagementId: string; readonly seenOn: string }[] | null;
 }
 
 /**
@@ -215,6 +218,8 @@ export interface SiteDossierMember {
     readonly startsOn: string;
     readonly endsOn: string | null;
     readonly postingStatus: PostingStatus;
+    /** The day the company saw the Limosa receipt, only while its choice is on. */
+    readonly limosaSeenOn?: string;
   } | null;
 }
 
@@ -655,6 +660,11 @@ export interface ChainParty {
   readonly instructionsClause: boolean;
   readonly instructionsClauseOn: string | null;
   readonly instructionsClauseReference: string | null;
+  /** Days received from a direct contractor on a Flemish project (ADR 0031); absent from an older server. */
+  readonly statementReceivedOn?: string | null;
+  readonly evidenceAskedOn?: string | null;
+  readonly evidenceCompleteOn?: string | null;
+  readonly evidenceReportedOn?: string | null;
   readonly version: number;
 }
 

@@ -45,3 +45,6 @@
 | [EV-d1937b1d-90b4-4aed-a0c2-7981ef2217c7](test-and-release-evidence-details.md#ev-d1937b1d-90b4-4aed-a0c2-7981ef2217c7) | Dust rules on Flemish sites (BC39) |
 | [EV-ca2b2707-b677-463c-97bd-7ff3b85dff69](test-and-release-evidence-details.md#ev-ca2b2707-b677-463c-97bd-7ff3b85dff69) | Reading Catena and comparing it with the chain (BC33) |
 | [EV-24a86d49-8e62-444f-a570-ac0e40d17ba3](test-and-release-evidence-details.md#ev-24a86d49-8e62-444f-a570-ac0e40d17ba3) | Works near a transport pipeline or a gas pipe (BC27) |
+| [EV-12622b48-a8cd-4b67-a1cd-3fb171fb511c](test-and-release-evidence-details.md#ev-12622b48-a8cd-4b67-a1cd-3fb171fb511c) | Flemish statement and documents per direct contract (BC36 with BC4) |
+| [EV-78c1a700-cb82-4e6a-92ca-92f779da7a26](test-and-release-evidence-details.md#ev-78c1a700-cb82-4e6a-92ca-92f779da7a26) | The day a Limosa receipt was seen, as a company choice (BC36 with BC4) |
+| [EV-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c](test-and-release-evidence-details.md#ev-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c) | GIPOD on Flemish permits and the lines on signs for the crew (BC16) |

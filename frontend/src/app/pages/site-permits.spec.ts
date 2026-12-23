@@ -22,6 +22,9 @@ const CONTAINER: SitePermit = {
   noticePostedOn: null,
   startLetterSentOn: null,
   mustStartBy: null,
+  gipodReference: null,
+  gipodRequestedOn: null,
+  gipodEnteredOn: null,
   version: 1,
 };
 
@@ -215,6 +218,78 @@ describe('SitePermits', () => {
     expect(text()).toContain('notice posted on');
     expect(text()).toContain('must start by');
     expect(text()).not.toContain('start letter sent on');
+  });
+});
+
+describe('GIPOD on a Flemish site', () => {
+  it('asks for the reference and days only in Flanders and for a permit on the road', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(SitePermits);
+    fixture.componentRef.setInput('siteId', 's1');
+    fixture.componentRef.setInput('canManage', true);
+    fixture.componentRef.setInput('region', 'brussels');
+    fixture.detectChanges();
+    const answer = { permits: [CONTAINER], reminderDays: 14 };
+    http.expectOne('/api/v1/site-permits?worksiteId=s1').flush(answer);
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('#permit-gipodReference')).toBeNull();
+
+    fixture.componentRef.setInput('region', 'flanders');
+    await settle(fixture);
+    expect(root.querySelector('#permit-gipodReference')).not.toBeNull();
+    expect(root.textContent).toContain('sixty days before the planned start');
+    const kind = root.querySelector<HTMLSelectElement>('#permit-kind');
+    if (kind === null) throw new Error('no kind');
+    kind.value = 'other';
+    kind.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    expect(root.querySelector('#permit-gipodReference')).toBeNull();
+
+    root
+      .querySelector<HTMLButtonElement>(
+        'button[aria-label="Follow-up dates of “Container on the public road”"]',
+      )
+      ?.click();
+    await settle(fixture);
+    for (const [id, value] of [
+      ['#gipodReference-p1', 'SYNTH-GIPOD-0001'],
+      ['#gipodEnteredOn-p1', '2026-11-02'],
+    ] as const) {
+      const input = root.querySelector<HTMLInputElement>(id);
+      if (input === null) throw new Error(id);
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+    }
+    await settle(fixture);
+    root.querySelector<HTMLButtonElement>('.row-actions button[type="submit"]')?.click();
+    const request = http.expectOne({ method: 'PATCH', url: '/api/v1/site-permits/p1' });
+    expect(request.request.body).toEqual({
+      noticePostedOn: null,
+      startLetterSentOn: null,
+      mustStartBy: null,
+      gipodReference: 'SYNTH-GIPOD-0001',
+      gipodRequestedOn: null,
+      gipodEnteredOn: '2026-11-02',
+      version: 1,
+    });
+    const saved = {
+      ...CONTAINER,
+      gipodReference: 'SYNTH-GIPOD-0001',
+      gipodEnteredOn: '2026-11-02',
+      version: 2,
+    };
+    request.flush(saved);
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/site-permits?worksiteId=s1')
+      .flush({ permits: [saved], reminderDays: 14 });
+    await settle(fixture);
+    expect(root.textContent).toContain('GIPOD SYNTH-GIPOD-0001 · entered in GIPOD on');
+    expect(root.textContent).not.toContain('project request entered in GIPOD on');
   });
 });
 

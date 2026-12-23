@@ -39,7 +39,7 @@ import { HOME_COUNTRY, type SiteRegion, type Worksite } from '../domain/sites';
 import { effectiveEvents } from '../domain/time';
 import { addDays, weekStart } from '../domain/timesheets';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
-import type { DossierStore } from './dossier';
+import { limosaSeenDays, type DossierStore } from './dossier';
 import type { GroundWorksStore, PipelineWorks } from './ground-works-ports';
 import type { Actor } from './identity-ports';
 import type { PlanningStore } from './planning-ports';
@@ -96,6 +96,11 @@ export interface ReadyWorker {
      * started as domestic.
      */
     readonly ownCompany: boolean;
+    /**
+     * The day the company saw this posted worker's Limosa receipt; absent when none is recorded
+     * or the company's choice is off (ADR 0031 amendment of 23 December 2026).
+     */
+    readonly limosaSeenOn?: string;
   }[];
 }
 
@@ -435,12 +440,13 @@ export async function readyCheckInputs(
   const agencyIds = covering
     .filter((engagement) => agencies.has(engagement.employerId))
     .map((engagement) => engagement.id);
-  const [welcomes, sheets, orders, pipelines, choices] = await Promise.all([
+  const [welcomes, sheets, orders, pipelines, choices, seen] = await Promise.all([
     deps.welcome.forEngagements(coveringIds),
     admin ? deps.welcome.sheets(agencyIds) : Promise.resolve([]),
     deps.workOrders.listPlannedOn(date),
     deps.groundWorks.pipelineWorks(date, addDays(date, PIPELINE_LOOKAHEAD_DAYS)),
     currentChoices(deps.choices),
+    limosaSeenDays(deps),
   ]);
 
   // BC27, ADR 0069: the day's marked orders in the caller's scope, with their site's region.
@@ -501,12 +507,16 @@ export async function readyCheckInputs(
         active: worker.active,
         engagements: engagements
           .filter((engagement) => engagement.workerId === worker.id && isActiveOn(engagement, date))
-          .map((engagement) => ({
-            startsOn: engagement.startsOn,
-            endsOn: engagement.endsOn,
-            postingStatus: engagement.postingStatus ?? 'unknown',
-            ownCompany: own.has(engagement.employerId),
-          })),
+          .map((engagement) => {
+            const seenOn = seen?.get(engagement.id);
+            return {
+              startsOn: engagement.startsOn,
+              endsOn: engagement.endsOn,
+              postingStatus: engagement.postingStatus ?? 'unknown',
+              ownCompany: own.has(engagement.employerId),
+              ...(seenOn === undefined ? {} : { limosaSeenOn: seenOn }),
+            };
+          }),
       })),
     documents: documents.flatMap((document) =>
       document.workerId !== null && workerIds.has(document.workerId) && KINDS.has(document.kind)

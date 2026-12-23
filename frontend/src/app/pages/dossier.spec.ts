@@ -85,7 +85,7 @@ async function render(dossier: DossierAnswer, extra: Extra = {}) {
   const fixture = TestBed.createComponent(Dossier);
   fixture.detectChanges();
   await settle(fixture);
-  const answer = () => {
+  const answer = (dossierNow: DossierAnswer = dossier) => {
     http.expectOne('/api/v1/employers').flush({ employers: [OWN, SUB] });
     http.expectOne('/api/v1/workers').flush({
       workers: extra.workers ?? [
@@ -93,7 +93,7 @@ async function render(dossier: DossierAnswer, extra: Extra = {}) {
         worker('w2', 'Sam (synthetic)', OWN.id, 'unknown'),
       ],
     });
-    http.expectOne('/api/v1/dossier').flush(dossier);
+    http.expectOne('/api/v1/dossier').flush(dossierNow);
     http.expectOne('/api/v1/safety').flush({
       qualifications: [],
       requirements: [],
@@ -371,5 +371,38 @@ describe('Dossier', () => {
     expect(link?.getAttribute('href')).toBe(
       '/withholding-checks?number=0876.543.270&name=Roofing%20(synthetic)&project=p1',
     );
+  });
+
+  it('records the day a Limosa receipt was seen for a posted worker, only while switched on', async () => {
+    const off = await render({ documents: [], onwardSubcontracting: [], limosaSeen: null });
+    expect(off.root.querySelector('input[name="limosaSeenOn"]')).toBeNull();
+    TestBed.resetTestingModule();
+
+    const { fixture, http, root, text, answer } = await render({
+      documents: [],
+      onwardSubcontracting: [],
+      limosaSeen: [],
+    });
+    // One posted worker, so one field.
+    expect(root.querySelectorAll('input[name="limosaSeenOn"]')).toHaveLength(1);
+    expect(text()).toContain('with no current Limosa');
+    [...root.querySelectorAll('button')]
+      .find((button) => button.textContent.trim() === 'Seen today')
+      ?.click();
+    const request = http.expectOne('/api/v1/engagements/g-w1/limosa-seen');
+    const { seenOn } = request.request.body as { seenOn: string };
+    expect(request.request.body).toEqual({ version: 3, seenOn });
+    expect(seenOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    request.flush({ engagementId: 'g-w1', seenOn, version: 4 });
+    await settle(fixture);
+    answer({
+      documents: [],
+      onwardSubcontracting: [],
+      limosaSeen: [{ engagementId: 'g-w1', seenOn }],
+    });
+    await settle(fixture);
+    expect(root.querySelector<HTMLInputElement>('input[name="limosaSeenOn"]')?.value).toBe(seenOn);
+    expect(text()).not.toContain('with no current Limosa');
+    expect(text()).toContain('with no current A1');
   });
 });
