@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f09f529188b832531b196dc3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:33:51Z",
+  "completedAt": "2026-12-23T18:48:33Z",
+  "assigned": [
+    "lk-37e9d586-bb62-4535-84c5-998610ba3c5e",
+    "lk-44311a43-16ed-4519-bd6e-ccdd6460d09f",
+    "lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee",
+    "lk-9eb4fc78-583d-4c17-87bb-2ff364c97ac6",
+    "lk-c2687d0a-492a-4e32-97b2-782ba483e9da",
+    "lk-dc8a2a02-aa06-4e78-a633-7ba36b355ddf",
+    "lk-e13cab2c-e8ed-4448-8753-ad2bcf503c93"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8806 propositions (worktree at main cd757a12c779 with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8806 records, 2812 edges, 0 errors, 0 dependency cycles, 25 warnings (unresolved references elsewhere)"
+    },
+    {
+      "command": "validate.proposition fr-7769e3f2-4381-4914-80c4-397c6f4d5fd1, fr-ce91a32b-0082-469b-9c76-4e0b2979b54a, fr-b3b5fe62-a25a-4749-86f1-048f1a4841d1, fr-a7e1a002-5594-4906-b9b0-0715dcfaf440 and validate.history fr-77cd0a30-d1cd-4cdc-a28a-8a9e25c0322b, fr-c4ac4a98-ecdd-43ae-936d-a8adfea543a9, fr-9f3c48a2-4fc1-45bb-a5a2-128cb7a88374, fr-909c30df-4d13-429a-a071-fd75322773a2",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for all 36 records in four batches at main 66d99d7c8e5a (expectedDigests matched); history requires an IMPROVEMENT chain from the starting digests; 29 new successor records"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37e9d586-bb62-4535-84c5-998610ba3c5e",
+      "inputSha256": "c72b3d06f1481d5cdfc8d98b2dd4bde89ee9ec52f180538c9cc165517c69500c",
+      "outputSha256": "ef2b5995c405c564bd7bc0e3d364a24e688ad514c5fd96bc572d2665b4368159",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says VCRO art. 4.2.3 was not read, but the VCRO Codex consolidation is archived (vcro-codex, art. 4.2.3, version from 1 March 2026) and its second paragraph excludes from the permit-free list acts needing an EIA, an appropriate assessment or a mobility study, which confirms art. 1.5. The Codex versions of arts. 1.2 to 1.6 have no end date and no future version, so the 'not verified in force' caveat can be narrowed.",
+          "proposedCorrection": "Cite VCRO art. 4.2.3, second paragraph (p-0b1ebeed58d3a71c17d879b1) for art. 1.5 and narrow the currency limitation to what remains unverified.",
+          "resolutionNote": "Added VCRO art. 4.2.3, second paragraph (archived vcro-codex, Codex version from 1 March 2026, p-0b1ebeed58d3a71c17d879b1) as evidence e14 for the art. 1.5 exclusion; limitation 2 now says art. 4.2.3 was read and only art. 4.4.1, § 3, and the water-policy definitions were not; limitation 0 records that the archived Codex consolidation lists arts. 1.2 to 1.6 with no end date and no future article version.",
+          "resolutionEvidence": [
+            "p-0b1ebeed58d3a71c17d879b1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b1ebeed58d3a71c17d879b1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Evidence and currency limitation only; the legal statement is unchanged."
+    },
+    {
+      "propositionId": "lk-44311a43-16ed-4519-bd6e-ccdd6460d09f",
+      "inputSha256": "7320403ffc4cf425d869c2b1a3f3b139de6c22a6ad7ed34c7751f601e3acaa11",
+      "outputSha256": "2cbb899253bc6dd2b741035ab89feb5c09d4aefeeda181badd9236190af13944",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins seven separate exemptions of art. 2.1 (5 fences in side and rear garden, 6 gates and open fences, 7 closed front-garden fences, 8 non-covered constructions, 9 front-garden access and driveway, 10 small garden constructions, 11 detached outbuildings). Each covers a different act (distinct trigger) with its own limits; they are amended separately (item 8 alone by the decree of 6 February 2026; items 6, 8, 9 and 11 by different amending decrees), and art. 2.2 attaches the 30 m radius and the vulnerable-area bar to different subsets. Under the protocol's atomicity probe a distinct trigger or independently amendable consequence gets its own record. The shared actor and dwelling do not make it one rule. The same split was applied to art. 2.1, 8°/1, 14° and 15° (lk-35b1e930 into three records). The legal content was checked and is otherwise correct against art. 2.1 (Codex version from 5 September 2026) and art. 2.2.",
+          "proposedCorrection": "Mark this record SPLIT and create successors that each carry their own art. 2.2 conditions: (a) fences, gates and open fences (items 5 to 7, with the 30 m radius only for item 5 and the definition of open fence), or one record per item; (b) non-covered constructions (item 8, with the 1 March 2026 heat-pump exclusion, the swimming-pool overflow, the 30 m radius and the vulnerable-area bar); (c) front-garden access and driveway (item 9, with the ditch-covering exception); (d) small garden constructions (item 10); (e) detached outbuildings and carports (item 11, with the 40 m2 per property total, the definition of property, the 30 m radius and the vulnerable-area bar).",
+          "resolutionNote": "Split per the reviewer's grouping into lk-21e600f4, lk-066c797f, lk-47bf749a, lk-e963c2fa, lk-6de3eaea: items 5° to 7° (fences, gates, open fences; 30 m radius only for item 5°, open-fence definition), 8° (non-covered constructions, heat-pump exclusion from 1 March 2026, pool overflow, radius, vulnerable-area bar), 9° (driveway with the road-ditch exception), 10° (small garden constructions, outside the radius list) and 11° (outbuildings and carports, 40 m² per property with the property definition, radius, vulnerable-area bar). Each successor carries only the art. 2.2 conditions that its item is named in. The other blind review accepted the grouping, but review-protocol ATOMICITY gives a distinct trigger or independently amendable consequence its own record; art. 2.2, 1° and 5°, name different subsets of these items, which supports the split.",
+          "resolutionEvidence": [
+            "p-db62df27f549c3d1595f9a97",
+            "p-2c42d51a7592efffe0efb834",
+            "p-cc97b77cfc8a04a3df02d513",
+            "p-198352833445d4dccfdc8429"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The cross-reference to art. 2.1, 8°/1 says the above-ground parts of heat pumps and air conditioners must be at least 2 m from the boundary; the text also allows placement against an existing party wall (\"ingeplant tot op twee meter van de perceelsgrens of tot tegen een bestaande scheidingsmuur\").",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e11",
+            "e12"
+          ],
+          "proposedCorrection": "Write \"at least 2 m from the boundary or against an existing party wall\" or drop the paraphrase and refer only to lk-35b1e930-5f1d-48d5-9bd7-472391689055.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Art. 2.1, 8°/1 reads 'ingeplant tot op twee meter van de perceelsgrens of tot tegen een bestaande scheidingsmuur'. The original's cross-reference and the item 8° successor now state the party-wall alternative and point to the active item 8°/1 record lk-e489ebb4 instead of the split lk-35b1e930.",
+          "resolutionEvidence": [
+            "p-db62df27f549c3d1595f9a97"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into five successors by item group; the original keeps its text (cross-reference corrected) and history.",
+      "successorIds": [
+        "lk-21e600f4-8555-4b25-b593-7dc30712ca3a",
+        "lk-066c797f-b3a8-4191-98f5-20db1a5a77a1",
+        "lk-47bf749a-49b6-4c09-8f06-f17ebaf9013b",
+        "lk-e963c2fa-5587-4ba4-b16a-d2f8170b0c7a",
+        "lk-6de3eaea-96eb-485b-ad8a-5be9359918e4"
+      ]
+    },
+    {
+      "propositionId": "lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee",
+      "inputSha256": "5d3d19e64dc14d2d79b9d81438fa8fd1f2ed30ee8532ec64c7615cfb0ade9537",
+      "outputSha256": "22b87b5d35f1b7416ca4dfbd879c93665a9f97502b66dc032c283580109f75fe",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] 'Spatially vulnerable area' is defined in VCRO art. 1.1.2, 10 (archived, version from 20 August 2026). It includes park areas, which is why art. 7.2, 2, excepts them. The record cites no definition.",
+          "proposedCorrection": "Add VCRO art. 1.1.2, 10 (p-261f462533f1b4e97905c671) as evidence for the term, or state that the definition comes from the VCRO.",
+          "resolutionNote": "Added the VCRO art. 1.1.2, 10°, definition of 'ruimtelijk kwetsbare gebieden' (archived vcro-codex, version from 20 August 2026) as evidence e6 and e7 for the first condition, stated as context for that codex and as a reading for this decree. The reviewer's passage p-261f462533f1b4e97905c671 holds art. 1.1.2, 1° to 8°/1; item 10° is in the following range p-cbd7e860d2a5a3d63def2606, which is cited.",
+          "resolutionEvidence": [
+            "p-cbd7e860d2a5a3d63def2606"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cbd7e860d2a5a3d63def2606",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Definition context added; the four conditions are unchanged."
+    },
+    {
+      "propositionId": "lk-9eb4fc78-583d-4c17-87bb-2ff364c97ac6",
+      "inputSha256": "8dc3f25a5460d6a1b947cefe30d1184df37086ebad955af9feabd875d17cd4ce",
+      "outputSha256": "263dee61128f03e96fd5bd1b0685199441acbef946f4e25a2e3e0fe6c6395193",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins nine separate exemptions of art. 12.1 for different placements (1 inside buildings, 2 on façades, 3 on industrial-area buildings, 4 on permitted masts, 5 on high-voltage pylons, 6 on lighting poles, 7 stability and safety works, 8 ground-based installations with the volume steps, 9 public domain). Each has its own trigger and its own quantitative limits, and they were amended separately (items 2, 4, 5, 8 and 9 by different amending decrees). Under the atomicity probe these are independently amendable consequences and need their own records. The shared actor and installation type do not make one rule. The content is otherwise correct against art. 12.1 (Justel and Codex version from 22 November 2018), including the open boundary at exactly 35 m.",
+          "proposedCorrection": "Mark this record SPLIT and create successors by placement: (a) inside buildings and on the outside of buildings (items 1 and 2, or one each); (b) on buildings in industrial areas (item 3); (c) on existing permitted masts and high-voltage pylons (items 4 and 5, or one each); (d) on lighting poles on public domain (item 6); (e) stability and safety works (item 7); (f) ground-based installations with the volume steps (item 8); (g) installations on public domain (item 9). Each keeps the companion limits of arts. 1.2 to 1.6.",
+          "resolutionNote": "Split per the reviewer's grouping into lk-52495d4d, lk-d4da926b, lk-1f1e515b, lk-05958d50, lk-ae39479f, lk-b3886c9d, lk-e8b2b658: items 1° and 2°, 3° (with the art. 1.1, 5°, industrial-area definition), 4° and 5°, 6°, 7°, 8° (volume steps, open boundary at exactly 35 m kept) and 9°. The other blind review accepted the grouping, but review-protocol ATOMICITY gives each distinct trigger its own record; each item of art. 12.1 has its own placement and limits.",
+          "resolutionEvidence": [
+            "p-605c949c5f9e5c928b77d09d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 12.1, 6°, covers installations on existing lighting poles on public domain \"met inbegrip van de vervanging ervan\" (including replacement of the poles); the condition and the title omit the replacement, and the title omits \"or above the existing infrastructure\".",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4"
+          ],
+          "proposedCorrection": "State that item 6° includes replacing the lighting pole and that the installation may rise at most 5 m above the luminaire or the existing infrastructure.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. 12.1, 6°, reads 'met inbegrip van de vervanging ervan ... niet meer dan vijf meter boven de verlichtingsarmatuur of boven de bestaande infrastructuur'. The item 6° successor lk-05958d50 states both the replacement of the poles and 'or above the existing infrastructure' in its title and condition.",
+          "resolutionEvidence": [
+            "p-605c949c5f9e5c928b77d09d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into seven successors by placement; the original keeps its text and history.",
+      "successorIds": [
+        "lk-52495d4d-b9db-4f9c-bd54-aa40debd297c",
+        "lk-d4da926b-a5be-4480-bd88-693b88f7b245",
+        "lk-1f1e515b-dc76-407a-9758-62b3e375cf47",
+        "lk-05958d50-a124-4502-a274-812a6716cd4c",
+        "lk-ae39479f-c452-4f12-aaac-051af9a4e1cf",
+        "lk-b3886c9d-e8ae-4823-b619-c427d6c15873",
+        "lk-e8b2b658-d673-4602-a78f-e30df5ae7e6b"
+      ]
+    },
+    {
+      "propositionId": "lk-c2687d0a-492a-4e32-97b2-782ba483e9da",
+      "inputSha256": "5097857cdfbf3d5e1d72250decbbb95db62304cb2f4fae4e978fbd99c070aa82",
+      "outputSha256": "8b29b2b15d7766989aaf1c385fb50fd435e1a7097904b51741ee94b1f450e984",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 8.2, 5, excludes spatially vulnerable areas except park areas. The term is defined in VCRO art. 1.1.2, 10 (archived), which the record does not cite. The opening words 'al dan niet omheinde' (fenced or not) of art. 8.1 are also not stated.",
+          "proposedCorrection": "Cite VCRO art. 1.1.2, 10 (p-261f462533f1b4e97905c671) for the term and add 'whether or not fenced' to the site description.",
+          "resolutionNote": "Added the VCRO art. 1.1.2, 10°, definition (p-cbd7e860d2a5a3d63def2606; the reviewer's p-261f… holds only items 1° to 8°/1) as evidence e9 and e10 for the second condition, and 'fenced or not' (al dan niet omheinde, art. 8.1 opening words) to the title and the site-list condition.",
+          "resolutionEvidence": [
+            "p-cbd7e860d2a5a3d63def2606",
+            "p-f52c36f1694baf6daa770830"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The title introduces the site categories with \"listed sites such as\", which reads as an open list, while art. 8.1 is exhaustive (as the third condition correctly says); the title also leaves out that recreation grounds may be public or not and that sites may be fenced or not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "proposedCorrection": "Replace \"listed sites such as\" by \"the following sites (exhaustive list):\" and write \"public or private recreation grounds\".",
+          "rootCause": "OTHER",
+          "resolutionNote": "Title now reads 'only the following sites, whether or not fenced:' with the full art. 8.1 list, and 'recreation grounds, public or not' (al dan niet openbare terreinen voor recreatie); the site-list condition says the same.",
+          "resolutionEvidence": [
+            "p-f52c36f1694baf6daa770830"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f52c36f1694baf6daa770830",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b1acf7eddd53505303ef8b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbd7e860d2a5a3d63def2606",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Wording and definition context; the exemption and its conditions are unchanged."
+    },
+    {
+      "propositionId": "lk-dc8a2a02-aa06-4e78-a633-7ba36b355ddf",
+      "inputSha256": "37ddd9eeb9e73b58274e86b741dbc168c8f926ee42a460585ba1c36572451bd0",
+      "outputSha256": "0f1762524766c8b8540aad63e535f5947c67bdd2423c9b109845d19120f25d26",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins seven separate felling exemptions of art. 6.1 with different triggers and actors: 1 trees near permitted buildings (land owner), 2 acute danger with the mayor's prior written consent, 3 felling in an approved management plan, 4 agroforestry after 1 June 2012, 5 felling by or at the request of the pipeline or network operator, 6 felling by or at the request of the railway manager, 7 felling on public domain with replanting. The record itself says the seven items are separate cases with their own conditions. A distinct actor or trigger gets its own record under the atomicity probe. Items 2, 6 and the tall-tree definition were amended separately (2016, 2024, 2026). The content is otherwise correct against art. 6.1 (Justel and Codex version from 1 March 2026).",
+          "proposedCorrection": "Mark this record SPLIT and create one successor per case (items 1 to 7). Each carries the tall-tree definition of art. 6.1, second paragraph, its own conditions and actor, and the relevant amendment date: item 2 wording from 1 March 2026, item 6 and the definition from 24 August 2024.",
+          "resolutionNote": "Split into one successor per item of art. 6.1 (lk-f5370e3d, lk-d9a429e8, lk-bcc17fcf, lk-37cb372c, lk-bcaa8a46, lk-efd47405, lk-5daba718), each with the tall-tree definition of the second paragraph and its 24 August 2024 date, its own actor and conditions, and the 1 March 2026 date for item 2° and the 24 August 2024 date for item 6°. The other blind review accepted the grouping, but the seven items have different triggers and actors (mayor's consent, management plan, agroforestry, network operator, railway manager, public domain), which review-protocol ATOMICITY assigns to separate records.",
+          "resolutionEvidence": [
+            "p-a849d529521069655837167a",
+            "p-b230a92c460bcded3c909a33"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into seven successors, one per item; the original keeps its text and history.",
+      "successorIds": [
+        "lk-f5370e3d-d059-4017-be9b-d9c588017642",
+        "lk-d9a429e8-1621-4a38-8bf5-905d9dded3e2",
+        "lk-bcc17fcf-ae68-457b-9ca0-db36a1a367c6",
+        "lk-37cb372c-0554-4b59-9651-c1fc3e6b0210",
+        "lk-bcaa8a46-2b3d-4b19-be6b-36e92857ac77",
+        "lk-efd47405-3c7e-4e83-81dd-2fffca92889f",
+        "lk-5daba718-34eb-4ff9-8255-959e4361ede2"
+      ]
+    },
+    {
+      "propositionId": "lk-e13cab2c-e8ed-4448-8753-ad2bcf503c93",
+      "inputSha256": "2bedb5ae6bebfaf33bb51ccf9882a7d77e06315bf4e7fa543f567d01e3f1292c",
+      "outputSha256": "53e4eef3d4b02b3674148683be6b9c4f51e24285440865eab7064a82f4b56871",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins eleven separate public-domain exemptions of art. 10 (1 new pavements up to 300 m2, 2 changes to existing pavements, 3 traffic-calming works, 4 customary underground constructions and utility connections, 5 customary appurtenances, 6 covered cycle sheds, 8 urgent water-management works, 13 charging infrastructure, 14 weirs, 15 solar panels on motorway or railway verges, 16 replacement of bridges and tunnels). They have different triggers, limits and actors (watercourse manager, road manager), and they were amended separately: items 1, 2, 4, 13 and 14 from 1 January 2025; items 6, 15 and 16 from 1 March 2026. Under the atomicity probe each needs its own record. The shared place (public domain) does not make one rule. The content is otherwise correct against art. 10 (Justel and Codex version from 1 March 2026).",
+          "proposedCorrection": "Mark this record SPLIT and create successors per item or per tightly related group: (a) new pavements (1); (b) changes to existing pavements with the permeability exception (2); (c) traffic-calming works (3); (d) customary underground constructions, connections and appurtenances (4 and 5); (e) covered cycle sheds (6); (f) urgent water-management works (8); (g) charging infrastructure (13); (h) weirs in non-navigable watercourses (14); (i) solar panels on verges (15, with the vulnerable-area bar); (j) replacement of bridges and tunnels (16). Each successor keeps its own amendment date.",
+          "resolutionNote": "Split per the reviewer's grouping into lk-9214f558, lk-fd967c51, lk-986ac01e, lk-27de0adf, lk-37266f26, lk-98971afd, lk-22df8b82, lk-ce1a3fe0, lk-bbe9fc67, lk-40d064fa: items 1°, 2° (permeability exception), 3°, 4° and 5°, 6°, 8°, 13°, 14° (watercourse manager), 15° (road manager, vulnerable-area bar without park exception) and 16°, each with the date its footnote marker gives (1 January 2025 for (5), 1 March 2026 for (6)). The other blind review accepted the grouping, but these items have different triggers, limits and actors, which review-protocol ATOMICITY assigns to separate records.",
+          "resolutionEvidence": [
+            "p-768bbeec3c015f9fc1e3feaf",
+            "p-d8980cd901f08830c10c119d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into ten successors; the original keeps its text and history.",
+      "successorIds": [
+        "lk-9214f558-c222-4ede-8c17-1455dd1f06da",
+        "lk-fd967c51-b2ef-42fc-8552-d8fd70f9b79e",
+        "lk-986ac01e-8dc7-4eee-9d9d-9f428497eb0a",
+        "lk-27de0adf-6522-4fbf-8fc8-fd8e856ae2ae",
+        "lk-37266f26-5470-481e-8120-7c63d2521295",
+        "lk-98971afd-d8af-4139-b69a-864df5b1baa1",
+        "lk-22df8b82-6cba-4e30-8224-e28cde55b19d",
+        "lk-ce1a3fe0-ac98-414a-abb3-9a49f2d7da90",
+        "lk-bbe9fc67-e4dd-4dfc-a3f0-6ff528c2bb59",
+        "lk-40d064fa-8b6c-4c87-bdad-ad49fbd2c958"
+      ]
+    }
+  ]
+}
