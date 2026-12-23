@@ -1,0 +1,719 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a0793d1eb193d30c9520beae",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "startedAt": "2026-12-23T19:35:10Z",
+  "completedAt": "2026-12-23T19:40:33Z",
+  "assigned": [
+    "lk-09a08bb2-cde2-4c9a-91d3-90748c1431fc",
+    "lk-14d90f9c-9ca3-4b6c-b81a-0a012871f629",
+    "lk-31105b5f-97f2-48f5-9989-508c98358603",
+    "lk-5cb29e42-124c-4ef4-899c-b6c470d6435c",
+    "lk-95220654-65ed-435f-b1b4-10bc24898c5b",
+    "lk-9687da64-ae9e-4823-94de-00db19164500",
+    "lk-9a1f8d1e-6507-4be7-8660-15b6f56ec75b",
+    "lk-a9f9a4c4-b327-4670-9376-573b92dccd36",
+    "lk-c4b6dacc-6651-4e26-862d-7fed9a767213",
+    "lk-d71fec97-9eef-4a31-9333-ad3ec7217bed",
+    "lk-f3f2224c-8f44-43e0-95c0-668922f60975",
+    "lk-ff296563-b15a-468c-93a0-5ddc0f158072"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09a08bb2-cde2-4c9a-91d3-90748c1431fc",
+      "inputSha256": "9c2909132c7a99a20e514a5a69b69b1aee25484e86dfdf8e7927e83531ce18a4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8ec21e11a4ba8fa5d05b60e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734d9dc076b33c99e85c211a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3757e6f797170f40884a2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-423e269bbe29bc276653c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b54b1d97a35ba5f336799e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the decrees that gave the cited article versions their current wording: not archived as separate sources and not read; force on 23 December 2026 rests on the archived Codex Vlaanderen copy of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "9c2909132c7a99a20e514a5a69b69b1aee25484e86dfdf8e7927e83531ce18a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a rubric 17 store of dangerous liquids with a directly buried metal tank at its depot is the operator addressed; classification of a given tank and the location in a water-catchment or protection zone were not determined.",
+        "blind": true
+      },
+      "notes": "Read the full art. 5.17.4.2.4 in the archived Codex Vlaanderen copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, versions in force) and in flemish-vlarem-ii-1995; wording matches the quotations; no later or future version of the article in either archive. Also read art. 5.17.4.1.1 (scope of section 5.17.4), art. 5.17.4.2.1, and the transitional arts. 5.17.4.2.11-5.17.4.2.12 (corrosivity study for existing tanks, separate records), and the amending decree of 6 September 2024 art. 33 (flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06, in force 1 January 2025), which changed only §§ 1-2 of art. 5.17.4.2.4; §§ 3-4 are correctly stated. Single rule (study and its cathodic-protection consequence). No duplicate ACTIVE record found; lk-17f651a4 is the parallel art. 5.6.1.2.4 rule."
+    },
+    {
+      "propositionId": "lk-14d90f9c-9ca3-4b6c-b81a-0a012871f629",
+      "inputSha256": "54b8d09888396217f8b30c5e2300789acfff0ba84fd398fb96063967ebd30b1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The condition says the gas groups are those of art. 5.17.3.1.1, § 4, recorded in lk-d71fec97-9eef-4a31-9333-ad3ec7217bed, but the record has no relationship to that definition record; the link is stated only in prose.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a DEPENDS_ON relationship to lk-d71fec97-9eef-4a31-9333-ad3ec7217bed (the § 4 gas-group definition) with the § 2 evidence.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the decrees that gave the cited article versions their current wording: not archived as separate sources and not read; force on 23 December 2026 rests on the archived Codex Vlaanderen copy of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "54b8d09888396217f8b30c5e2300789acfff0ba84fd398fb96063967ebd30b1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that keeps gas cylinders or gas tanks at a depot classified under rubric 17.1.2 is the operator addressed; whether a given depot is so classified depends on its classification and permit, which was not determined.",
+        "blind": true
+      },
+      "notes": "Read the full art. 5.17.3.1.1 in the archived Codex Vlaanderen copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, versions in force) and in flemish-vlarem-ii-1995; wording matches the quotations; no later or future version of the article in either archive. Scope § 1 (rubric 17.1.2) verified; § 2 text and list correct. No duplicate ACTIVE record; the rubric 16 rule is lk-ff296563."
+    },
+    {
+      "propositionId": "lk-31105b5f-97f2-48f5-9989-508c98358603",
+      "inputSha256": "12a5807d8a01c23126d4dd60493064f241e62608efc6a91deb18fbfc5b29a4c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the decrees that gave the cited article versions their current wording: not archived as separate sources and not read; force on 23 December 2026 rests on the archived Codex Vlaanderen copy of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "12a5807d8a01c23126d4dd60493064f241e62608efc6a91deb18fbfc5b29a4c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that keeps gas cylinders or gas tanks at a depot classified under rubric 17.1.2 is the operator addressed; whether a given depot is so classified depends on its classification and permit, which was not determined.",
+        "blind": true
+      },
+      "notes": "Read the full art. 5.17.3.1.1 in the archived Codex Vlaanderen copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, versions in force) and in flemish-vlarem-ii-1995; wording matches the quotations; no later or future version of the article in either archive. § 3, 2° a)-c) correctly stated. No duplicate ACTIVE record; the rubric 16 rule is lk-c4b6dacc."
+    },
+    {
+      "propositionId": "lk-5cb29e42-124c-4ef4-899c-b6c470d6435c",
+      "inputSha256": "90e74c47dc04bf3c1148f1c58a40b600f611e5f2aee6faef35e3e88074ed8d22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03cd36195be82a15be08adba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b54299f3a1384df8e298e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a4f36a89da3dc27650bd2b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-385c504f999146238ee2d67e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the decrees that gave the cited article versions their current wording: not archived as separate sources and not read; force on 23 December 2026 rests on the archived Codex Vlaanderen copy of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "90e74c47dc04bf3c1148f1c58a40b600f611e5f2aee6faef35e3e88074ed8d22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a gas installation classified under rubric 16 at a depot or site is the operator addressed; whether a given installation is so classified depends on its classification and permit, which was not determined.",
+        "blind": true
+      },
+      "notes": "Read the full art. 5.16.1.1 in the archived Codex Vlaanderen copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, versions in force) and in flemish-vlarem-ii-1995; wording matches the quotations; no later or future version of the article in either archive. § 4 groups and precedence correctly stated; scope § 1 (chapter 5.16, rubric 16). No duplicate ACTIVE record; the section 5.17.3 ranking is lk-d71fec97 (different scope)."
+    },
+    {
+      "propositionId": "lk-95220654-65ed-435f-b1b4-10bc24898c5b",
+      "inputSha256": "64239104dacf29630f7e94ff605a40d324a7661c4004fc64dc97bae0b806683a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-14d90f9c-9ca3-4b6c-b81a-0a012871f629",
+        "lk-f3f2224c-8f44-43e0-95c0-668922f60975",
+        "lk-31105b5f-97f2-48f5-9989-508c98358603",
+        "lk-d71fec97-9eef-4a31-9333-ad3ec7217bed",
+        "lk-ff296563-b15a-468c-93a0-5ddc0f158072",
+        "lk-9a1f8d1e-6507-4be7-8660-15b6f56ec75b",
+        "lk-c4b6dacc-6651-4e26-862d-7fed9a767213",
+        "lk-5cb29e42-124c-4ef4-899c-b6c470d6435c"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins arts. 5.17.3.1.1 §§ 2-4 (section 5.17.3, rubric 17.1.2) and 5.16.1.1 §§ 2-4 (chapter 5.16, rubric 16) and, within them, a filling restriction, a designated-store prohibition, a contact-precaution duty and a gas-group definition: separately amendable rules with different scopes.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Already carried out: the record carries lifecycle SPLIT with these successorIds and each successor has a SPLIT_FROM edge; the successors together cover every rule of this record and were checked against the binding text. The record is retained unchanged as history and must not be used as an active rule.",
+          "resolutionEvidence": [
+            "e1"
+          ],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03cd36195be82a15be08adba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b54299f3a1384df8e298e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a4f36a89da3dc27650bd2b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the decrees that gave the cited article versions their current wording: not archived as separate sources and not read; force on 23 December 2026 rests on the archived Codex Vlaanderen copy of 13 December 2026."
+      ],
+      "notes": "Non-blind (listed in knownReviewExposure). Reviewed as a retained SPLIT original: wording checked against arts. 5.16.1.1 and 5.17.3.1.1 in flemish-vlarem-ii-1995-codex-2026-12-13; the eight successors are complete. Its force note (9 December 2026) is historical."
+    },
+    {
+      "propositionId": "lk-9687da64-ae9e-4823-94de-00db19164500",
+      "inputSha256": "124ba56aebbfb30698bf095bee223fa8bda06d08b4348a4ee84e892f77766b2e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-a9f9a4c4-b327-4670-9376-573b92dccd36",
+        "lk-1a09fe1a-8469-4dd5-ba5a-cc2121272061",
+        "lk-2a2ec3bb-21c1-4cd6-a826-690aed2ac880",
+        "lk-ab02b18e-26d3-464d-bf29-b13336dd2db0",
+        "lk-a2f8abd3-ea81-4516-bff3-d9dde7111ffe",
+        "lk-169e594d-cc8a-4908-941b-5ad39ef1b6bc"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins six separately amendable duties of arts. 5.16.4.4.4, § 10, 1° and 5.16.4.4.7, §§ 3-5 with different addressees and triggers, and narrows art. 5.16.4.4.4, § 10, 1° to non-public stations although it applies to every station.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Already carried out: the record carries lifecycle SPLIT with these successorIds and each successor has a SPLIT_FROM edge; the successors together cover every rule of this record and were checked against the binding text. The record is retained unchanged as history and must not be used as an active rule.",
+          "resolutionEvidence": [
+            "e1"
+          ],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39f6e29b94064e38ba433c82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2d1d8c775ca62b624c7325b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8706b666de4ce7238ac660b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f50a3374425bce14aea75a4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21a789b4f2f0ea78fa7f8745",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a3bd49f96fdb3952fc362ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b117a3c631a218be58e4879",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca42a605987291f637c72337",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the decrees that gave the cited article versions their current wording: not archived as separate sources and not read; force on 23 December 2026 rests on the archived Codex Vlaanderen copy of 13 December 2026."
+      ],
+      "notes": "Non-blind (listed in knownReviewExposure). Reviewed as a retained SPLIT original: wording checked against arts. 5.16.4.4.4 and 5.16.4.4.7 in flemish-vlarem-ii-1995-codex-2026-12-13; the six successors listed in its lifecycle cover its content (only lk-a9f9a4c4 is in this package; the others were checked by title only). Its force note (9 December 2026) is historical."
+    },
+    {
+      "propositionId": "lk-9a1f8d1e-6507-4be7-8660-15b6f56ec75b",
+      "inputSha256": "bb9939289613589474263afcb551e00d16c0332485344810121822f77da1fca4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03cd36195be82a15be08adba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b54299f3a1384df8e298e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a4f36a89da3dc27650bd2b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the decrees that gave the cited article versions their current wording: not archived as separate sources and not read; force on 23 December 2026 rests on the archived Codex Vlaanderen copy of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "bb9939289613589474263afcb551e00d16c0332485344810121822f77da1fca4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a gas installation classified under rubric 16 at a depot or site is the operator addressed; whether a given installation is so classified depends on its classification and permit, which was not determined.",
+        "blind": true
+      },
+      "notes": "Read the full art. 5.16.1.1 in the archived Codex Vlaanderen copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, versions in force) and in flemish-vlarem-ii-1995; wording matches the quotations; no later or future version of the article in either archive. § 3, 1° correctly stated. No duplicate ACTIVE record; the rubric 17.1.2 rule is lk-f3f2224c."
+    },
+    {
+      "propositionId": "lk-a9f9a4c4-b327-4670-9376-573b92dccd36",
+      "inputSha256": "0a4ddc111277d2adccac9e521eff488f8cc341b674e6f90c8286f2acc66d9df0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-91e4a53edf58877bccedbf7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfbd5fd105541ce3b7eddf1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-861fbce53df2bee411a98e35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39f6e29b94064e38ba433c82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2d1d8c775ca62b624c7325b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8706b666de4ce7238ac660b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aa8ed764fc42c9522e1b621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efef336957444a5005b069c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the decrees that gave the cited article versions their current wording: not archived as separate sources and not read; force on 23 December 2026 rests on the archived Codex Vlaanderen copy of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "0a4ddc111277d2adccac9e521eff488f8cc341b674e6f90c8286f2acc66d9df0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company with its own non-public LPG fuelling point for its vehicles is the addressed operator; whether the point is classified and whether the permit deviates under art. 5.16.4.4.0, 6° was not determined.",
+        "blind": true
+      },
+      "notes": "Read the full arts. 5.16.4.4.0, 5.16.4.4.4 and 5.16.4.4.7 (both copies, identical wording) in flemish-vlarem-ii-1995-codex-2026-12-13 and flemish-vlarem-ii-1995, and the subsection heading (subsection 5.16.4.4, LPG refuelling stations for motor vehicles). § 10, 1° and the no-control-cabin rule, and the permit derogation of art. 5.16.4.4.0, 6°, are correctly stated. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-c4b6dacc-6651-4e26-862d-7fed9a767213",
+      "inputSha256": "4160858f58566a90249f725c3139cea417098d275201c1d8cbc8aa7a51e2c552",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03cd36195be82a15be08adba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b54299f3a1384df8e298e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a4f36a89da3dc27650bd2b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the decrees that gave the cited article versions their current wording: not archived as separate sources and not read; force on 23 December 2026 rests on the archived Codex Vlaanderen copy of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "4160858f58566a90249f725c3139cea417098d275201c1d8cbc8aa7a51e2c552",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a gas installation classified under rubric 16 at a depot or site is the operator addressed; whether a given installation is so classified depends on its classification and permit, which was not determined.",
+        "blind": true
+      },
+      "notes": "Read the full art. 5.16.1.1 in the archived Codex Vlaanderen copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, versions in force) and in flemish-vlarem-ii-1995; wording matches the quotations; no later or future version of the article in either archive. § 3, 2° a)-c) correctly stated. No duplicate ACTIVE record; the rubric 17.1.2 rule is lk-31105b5f."
+    },
+    {
+      "propositionId": "lk-d71fec97-9eef-4a31-9333-ad3ec7217bed",
+      "inputSha256": "d7fadb08c45818a00d18cd7217327de003129df4a5e10fbe4406210c875ff7cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the decrees that gave the cited article versions their current wording: not archived as separate sources and not read; force on 23 December 2026 rests on the archived Codex Vlaanderen copy of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "d7fadb08c45818a00d18cd7217327de003129df4a5e10fbe4406210c875ff7cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that keeps gas cylinders or gas tanks at a depot classified under rubric 17.1.2 is the operator addressed; whether a given depot is so classified depends on its classification and permit, which was not determined.",
+        "blind": true
+      },
+      "notes": "Read the full art. 5.17.3.1.1 in the archived Codex Vlaanderen copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, versions in force) and in flemish-vlarem-ii-1995; wording matches the quotations; no later or future version of the article in either archive. § 4 groups and precedence correctly stated (group 4 wording differs slightly from art. 5.16.1.1, § 4, without change of meaning). No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-f3f2224c-8f44-43e0-95c0-668922f60975",
+      "inputSha256": "e817a202208ae8445b45233ac179246a898706005d7a205b61610c74ff59188f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the decrees that gave the cited article versions their current wording: not archived as separate sources and not read; force on 23 December 2026 rests on the archived Codex Vlaanderen copy of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "e817a202208ae8445b45233ac179246a898706005d7a205b61610c74ff59188f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that keeps gas cylinders or gas tanks at a depot classified under rubric 17.1.2 is the operator addressed; whether a given depot is so classified depends on its classification and permit, which was not determined.",
+        "blind": true
+      },
+      "notes": "Read the full art. 5.17.3.1.1 in the archived Codex Vlaanderen copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, versions in force) and in flemish-vlarem-ii-1995; wording matches the quotations; no later or future version of the article in either archive. § 3, 1° correctly stated. No duplicate ACTIVE record; the rubric 16 rule is lk-9a1f8d1e."
+    },
+    {
+      "propositionId": "lk-ff296563-b15a-468c-93a0-5ddc0f158072",
+      "inputSha256": "df536559e9f3ca539cfb2da5068da179a635bab1ba99f2a29fe67a7ce41098b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The condition says the gas groups are those of art. 5.16.1.1, § 4, recorded in lk-5cb29e42-124c-4ef4-899c-b6c470d6435c, but the record has no relationship to that definition record; the link is stated only in prose.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a DEPENDS_ON relationship to lk-5cb29e42-124c-4ef4-899c-b6c470d6435c (the § 4 gas-group definition) with the § 2 evidence.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03cd36195be82a15be08adba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b54299f3a1384df8e298e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the decrees that gave the cited article versions their current wording: not archived as separate sources and not read; force on 23 December 2026 rests on the archived Codex Vlaanderen copy of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "df536559e9f3ca539cfb2da5068da179a635bab1ba99f2a29fe67a7ce41098b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a gas installation classified under rubric 16 at a depot or site is the operator addressed; whether a given installation is so classified depends on its classification and permit, which was not determined.",
+        "blind": true
+      },
+      "notes": "Read the full art. 5.16.1.1 in the archived Codex Vlaanderen copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, versions in force) and in flemish-vlarem-ii-1995; wording matches the quotations; no later or future version of the article in either archive. § 2 text and list correct. No duplicate ACTIVE record; the rubric 17.1.2 rule is lk-14d90f9c."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.0
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "notes": "Blind for all members except the two SPLIT originals listed in knownReviewExposure. Binding text read locally in legal-sources (Codex Vlaanderen copies of VLAREM II and the 6 September 2024 amending decree); no Factory source requests were needed."
+}
