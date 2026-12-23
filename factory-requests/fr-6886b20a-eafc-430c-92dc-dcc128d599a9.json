@@ -1,0 +1,2688 @@
+{
+ "schemaVersion": "1.0.0",
+ "requestId": "fr-6886b20a-eafc-430c-92dc-dcc128d599a9",
+ "sessionId": "claude-20261223-impunb",
+ "operation": "submit.result",
+ "parameters": {
+  "fence": 1021,
+  "result": {
+   "schemaVersion": "1.1.0",
+   "protocolVersion": "1.1.0",
+   "policyVersion": "2.1.0",
+   "packageId": "lp-075c471d2743f85500e84792",
+   "phase": "IMPROVEMENT",
+   "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-impunb"
+   },
+   "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+   "startedAt": "2026-12-23T18:15:00Z",
+   "completedAt": "2026-12-23T18:38:04Z",
+   "sourceSnapshot": [
+    {
+     "sourceId": "civil-code-book-7-act-2026",
+     "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+    },
+    {
+     "sourceId": "social-penal-code-2010",
+     "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    }
+   ],
+   "assigned": [
+    "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b",
+    "lk-f6ac47c3-f0e8-47d1-99aa-ce85ef635101",
+    "lk-f9547b27-8111-4f15-b752-f041d732adba",
+    "lk-fb78d612-27a7-4af7-adea-575cf340fdf1"
+   ],
+   "items": [
+    {
+     "propositionId": "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b",
+     "inputSha256": "9aba73bf5c3b34a2bb9b0bb7b8b0944ddf8e031e42f312ae7b4c767923cd5ca3",
+     "outputSha256": "d355a4a60bb6c472afe698d9cf6380a6a8011599671b4f4fae03f38dc7d3bbb9",
+     "digestVersion": "2",
+     "changeKind": "SUBSTANTIVE",
+     "disposition": "SPLIT",
+     "findings": [
+      {
+       "code": "CONDITIONS",
+       "explanation": "Article 100/14(1) restricts information rights only insofar as GDPR Article 14(5)(d) cannot be invoked in the specific case. That condition is missing. The four articles distinguish information, access, rectification and restriction rights; access is postponed/limited, not stated as excluded. Paragraph 2 also covers preparatory work, specified services handling prosecution files and harm to criminal-investigation secrecy or personal safety. Paragraph 3 requires receipt acknowledgment, complaint/judicial-remedy notice, factual/legal reasons available to the DPA, extension notice within one month, immediate notification on lifting restrictions, and express judicial authorization for disclosure of information collected under judicial instructions. Restoration after judicial phase may also depend on an administrative fine decision. Article 23 GDPR requires necessity, proportionality and fundamental-rights safeguards. The record compresses materially different conditions and omits safeguards; it correctly does not confer an employer exemption.",
+       "id": "f1",
+       "missingSource": "Authentic 2018 and 2023 amending acts and later changes; current listed controllers, GDPR Article 23 case-specific necessity/proportionality and any applicable case law; verified current wording and controller/request facts.",
+       "path": "/conditions",
+       "proposedCorrection": "Split the four right-specific statutory derogations and procedural safeguards, bind exact paragraphs and GDPR Articles 14(5)(d),23, model listed controllers, permitted purposes and narrow necessity assessment, and preserve the distinction between preparatory one-year limit and restriction duration. Do not model this as employer refusal authority.",
+       "resolution": "RESOLVED",
+       "severity": "MAJOR",
+       "resolutionNote": "Split by right. Each record states its own power, the harm test with preparatory work, secrecy and safety, the duties of the data protection officer, the restoration of the rights and the retention limit. Art. 100/14 states the condition of art. 14(5)(d), and access is not described as excluded. Art. 23 of the Regulation is named in a limitation as not examined.",
+       "resolutionEvidence": [
+        "p-35cc91203df1c3730eb7aa5e",
+        "p-c5b65155fefc4b90e60de39b",
+        "p-fba491291268853f372377d1",
+        "p-833bfbf2ee87a691ff9d4faf",
+        "p-b712e8e9e4a96f5b9cedcbad",
+        "p-fb94f78a464022bd32754c20",
+        "p-2d7870e25fbe4b2dd60df952",
+        "p-a2ba7eb2253918492b933d0c",
+        "p-4353836d43fedffa3eba085d",
+        "p-f467f07497c2f726acfccbc4",
+        "p-f09fd321a6eb0d18622cb78b",
+        "p-cdd63c81e2a442560113aab4"
+       ]
+      },
+      {
+       "code": "COVERAGE",
+       "explanation": "The article 100/14 GDPR 14(5)(d) gateway, acknowledgment, complaint and judicial remedies, reasons made available to DPA, judicial-information express authorization and possible administrative fine decision are omitted.",
+       "id": "f2",
+       "path": "/conditions",
+       "proposedCorrection": "Preserve each safeguard with article-specific binding and distinguish the separate retention provisions.",
+       "resolution": "RESOLVED",
+       "severity": "MAJOR",
+       "resolutionNote": "The condition of art. 14(5)(d), the confirmation of receipt, the complaint and appeal, the reasons kept for the Authority, the authorisation of the judicial authorities and the decision on an administrative fine are stated with quotations.",
+       "resolutionEvidence": [
+        "p-35cc91203df1c3730eb7aa5e",
+        "p-c5b65155fefc4b90e60de39b",
+        "p-fba491291268853f372377d1",
+        "p-833bfbf2ee87a691ff9d4faf",
+        "p-b712e8e9e4a96f5b9cedcbad",
+        "p-fb94f78a464022bd32754c20",
+        "p-2d7870e25fbe4b2dd60df952",
+        "p-a2ba7eb2253918492b933d0c",
+        "p-4353836d43fedffa3eba085d",
+        "p-f467f07497c2f726acfccbc4",
+        "p-f09fd321a6eb0d18622cb78b",
+        "p-cdd63c81e2a442560113aab4"
+       ]
+      },
+      {
+       "code": "ATOMICITY",
+       "explanation": "Four different rights, several actors and procedural safeguards are combined.",
+       "id": "f3",
+       "path": "/action",
+       "proposedCorrection": "Split by statutory article, right, and independently amendable procedural safeguard.",
+       "resolution": "RESOLVED",
+       "severity": "MAJOR",
+       "resolutionNote": "Split into four records, one for each article and right.",
+       "resolutionEvidence": [
+        "p-35cc91203df1c3730eb7aa5e",
+        "p-c5b65155fefc4b90e60de39b",
+        "p-fba491291268853f372377d1",
+        "p-833bfbf2ee87a691ff9d4faf",
+        "p-b712e8e9e4a96f5b9cedcbad",
+        "p-fb94f78a464022bd32754c20",
+        "p-2d7870e25fbe4b2dd60df952",
+        "p-a2ba7eb2253918492b933d0c",
+        "p-4353836d43fedffa3eba085d",
+        "p-f467f07497c2f726acfccbc4",
+        "p-f09fd321a6eb0d18622cb78b",
+        "p-cdd63c81e2a442560113aab4"
+       ]
+      },
+      {
+       "code": "CURRENCY",
+       "explanation": "Authentic current Social Penal Code and GDPR amendment chain through 2026-12-21; current registry intervals unknown. Archive footnotes show insertion of Articles 100/14-17 by Act of 5 September 2018 effective 10 September 2018 and amendments by Act of 13 May 2023 effective 22 June 2023; latest authentic legal force and later changes not independently verified.",
+       "id": "f4",
+       "missingSource": "Authentic current Social Penal Code and GDPR amendment chain through 2026-12-21; current registry intervals unknown.",
+       "path": "/limitations/0",
+       "proposedCorrection": "Verify authentic current version, application and transition before operational use.",
+       "resolution": "BOUNDED",
+       "severity": "MAJOR",
+       "resolutionNote": "The insertion in 2018 and the amendment in 2023 are quoted from the footnotes. A limitation says that the amending Acts and changes after the archived consolidation were not read, so the current text stays unverified beyond that copy.",
+       "resolutionEvidence": [
+        "p-35cc91203df1c3730eb7aa5e",
+        "p-c5b65155fefc4b90e60de39b",
+        "p-fba491291268853f372377d1",
+        "p-833bfbf2ee87a691ff9d4faf",
+        "p-b712e8e9e4a96f5b9cedcbad",
+        "p-fb94f78a464022bd32754c20",
+        "p-2d7870e25fbe4b2dd60df952",
+        "p-a2ba7eb2253918492b933d0c",
+        "p-4353836d43fedffa3eba085d",
+        "p-f467f07497c2f726acfccbc4",
+        "p-f09fd321a6eb0d18622cb78b",
+        "p-cdd63c81e2a442560113aab4"
+       ]
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-35cc91203df1c3730eb7aa5e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-fb94f78a464022bd32754c20",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-f09fd321a6eb0d18622cb78b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-713da5a7a92f16fee0278c0a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c5b65155fefc4b90e60de39b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-fba491291268853f372377d1",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-a2ba7eb2253918492b933d0c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2d7870e25fbe4b2dd60df952",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-cdd63c81e2a442560113aab4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-28a869820e5092b1495bd5f1",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-11a2dc6dbc9b1fd65e6ddeee",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-699213a143fc8b48af97ad9a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-4353836d43fedffa3eba085d",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-833bfbf2ee87a691ff9d4faf",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b712e8e9e4a96f5b9cedcbad",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-f467f07497c2f726acfccbc4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-625f20fd330ce7c43e7d963f",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-ca5c3a6c23dd9864bf223f67",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2c9274340d5d4490480358f1",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9a97a2a57c6689745849a4f9",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [
+      "Authentic 2018 and 2023 amending acts and later changes; current listed controllers, GDPR Article 23 case-specific necessity/proportionality and any applicable case law; verified current wording and controller/request facts.",
+      "Authentic current Social Penal Code and GDPR amendment chain through 2026-12-21; current registry intervals unknown.",
+      "Complete semantic comparison against current proposition corpus",
+      "Corpus-wide semantic duplicate search beyond this package",
+      "Exhaustive semantic corpus comparison",
+      "GDPR articles 13–18 and 23 and article 14(5)(d) full authoritative text, listed controllers' enabling instruments, original 2018/2023 Gazette acts and post-archive amendments; no conclusion about full EU-law compatibility.",
+      "Verification of subsequent amendments and complete authoritative version chain through 2026-12-20",
+      "Verify each full article and distinct article-specific effects, authentic 2018 and 2023 amendments and later currency; quote complete harm and restoration provisions, GDPR Art.89 and 14(5)(d)."
+     ],
+     "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: social-penal-code-2010 (p-35cc91203df1c3730eb7aa5e, p-fb94f78a464022bd32754c20, p-f09fd321a6eb0d18622cb78b, p-713da5a7a92f16fee0278c0a, p-c5b65155fefc4b90e60de39b, p-fba491291268853f372377d1, p-a2ba7eb2253918492b933d0c, p-2d7870e25fbe4b2dd60df952, p-cdd63c81e2a442560113aab4, p-28a869820e5092b1495bd5f1, p-11a2dc6dbc9b1fd65e6ddeee, p-699213a143fc8b48af97ad9a, p-4353836d43fedffa3eba085d, p-833bfbf2ee87a691ff9d4faf, p-b712e8e9e4a96f5b9cedcbad, p-f467f07497c2f726acfccbc4, p-625f20fd330ce7c43e7d963f, p-ca5c3a6c23dd9864bf223f67, p-2c9274340d5d4490480358f1, p-9a97a2a57c6689745849a4f9). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+     "successorIds": [
+      "lk-fd221473-003b-4b93-94df-b2f41cba2335",
+      "lk-b0aa5fc0-cd70-448e-a121-892a1e8b5999",
+      "lk-47e5f1d1-961f-4368-ba82-e7910eb1ec7f",
+      "lk-9e4453b1-824d-4005-96a9-d600ae3eb6c5"
+     ],
+     "findingMappings": [
+      {
+       "observationId": "lf-4dc2e35650ef6cdf055b217232b893ed1601c990f9dad003f572e3bcd5bfaff7",
+       "originResultReference": "docs/legal-knowledge/review/results/lp-0f9e8019308c60758ba6ad10-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+       "originResultSha256": "d7bb9664ec6164425b76b69ae3bf90cfa0ebcccf6051fdca9c195e267c3c6b75",
+       "originFindingId": "f1",
+       "originFindingSha256": "20bcfcee8e434e53bb19ade6dd2cff0098942f01ffdf5121ca9fb56a87c2c32e",
+       "improvementFindingId": "f1"
+      },
+      {
+       "observationId": "lf-657d0f32857c5fac4fc4c520ff29296e08bebe477c31192ef69060e8b47b45da",
+       "originResultReference": "docs/legal-knowledge/review/results/lp-de5e2fa24fd273e174c1e21b-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+       "originResultSha256": "862647d0027442cb0c25880e27e6b3cdaba07141dce1b5dd0fbc320663215f0a",
+       "originFindingId": "f2",
+       "originFindingSha256": "c5c9cfce88f241ba64081d615441398db9b9955f5e0d5b4c784998416b6a417e",
+       "improvementFindingId": "f2"
+      },
+      {
+       "observationId": "lf-7cff55dfc60d6657a655d0b7278bc258b34cd9731207f547f699d2e755e4ad4d",
+       "originResultReference": "docs/legal-knowledge/review/results/lp-de5e2fa24fd273e174c1e21b-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+       "originResultSha256": "862647d0027442cb0c25880e27e6b3cdaba07141dce1b5dd0fbc320663215f0a",
+       "originFindingId": "f1",
+       "originFindingSha256": "decac52af9ced171799d75b59df0c65796210ef139568c1c44cb31b820eedba8",
+       "improvementFindingId": "f3"
+      },
+      {
+       "observationId": "lf-d3c4d6afd9f92b57b714d4e9cf3f3686ffd97baa09f58978f8dc7aa846e44315",
+       "originResultReference": "docs/legal-knowledge/review/results/lp-0f9e8019308c60758ba6ad10-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+       "originResultSha256": "d7bb9664ec6164425b76b69ae3bf90cfa0ebcccf6051fdca9c195e267c3c6b75",
+       "originFindingId": "f2",
+       "originFindingSha256": "9784f0c3e2f52b2170fa6614ee02d9db6f15260c6f4a3b7ff2d45d243f91c67d",
+       "improvementFindingId": "f4"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-f6ac47c3-f0e8-47d1-99aa-ce85ef635101",
+     "inputSha256": "279f429c444098a178dde1fd01020b0a76b891c3cbf5aeaa16211f239fbf4335",
+     "outputSha256": "17bfc12555fa08a8b25640cd03bbed94082b73c41a9ecb803f15e93dad44c8e2",
+     "digestVersion": "2",
+     "changeKind": "SUBSTANTIVE",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "code": "CURRENCY",
+       "explanation": "Authentic Belgian Official Gazette enactment and amending acts through 2026-12-21; registry validity intervals unset. Justel archive lists Acts of 27 August and 19 October 2026 modifying Article 2; verify exact effects. Not an operational rule. Archived Act of 22 July 2026, published 23 September 2026: Article 50 gives general commencement 1 September 2027, except Articles 6, 8, 11, 14 and 15. Article 49 preserves earlier rules for future effects of earlier acts/facts and later acts/facts relating to earlier obligations unless parties agree otherwise. Authentic amendment chain and actual contract date not established.",
+       "id": "f1",
+       "missingSource": "Authentic Belgian Official Gazette enactment and amending acts through 2026-12-21; registry validity intervals unset. Justel archive lists Acts of 27 August and 19 October 2026 modifying Article 2; verify exact effects. Not an operational rule.",
+       "path": "/limitations/0",
+       "proposedCorrection": "Verify authentic current version, application and transition before operational use.",
+       "resolution": "RESOLVED",
+       "severity": "MAJOR",
+       "resolutionNote": "The timing now states the start on 1 September 2027 (art. 50) and the transitional rule (art. 49) with quotations. The two later amending Acts were not read, which a limitation says.",
+       "resolutionEvidence": [
+        "p-390e0805b7582151bd7f8986",
+        "p-a1b1b703e0b194d9db44abbe",
+        "p-da7fd04b0ab41bd3c847781a",
+        "p-9b050d20d4c883a5b70e6267"
+       ]
+      },
+      {
+       "code": "CONDITIONS",
+       "explanation": "The rebuttable one-year presumption for single/separate deliveries, period presumption for continuous supply and technical incompatibility plus clear precontractual disclosure exception are supported. Article 7.2.49(2) also requires consumer cooperation only to the extent reasonably possible and necessary, by least intrusive technically available means. If consumer fails to cooperate AND undertaking clearly disclosed that requirement before contract formation, consumer bears proof of defect at statutory times. This material distinct burden-shifting condition is only flagged in limitations, not modeled. Article 7.2.50 warranty periods are distinct from proof presumptions.",
+       "id": "f2",
+       "missingSource": "Actual delivery/contract type, defect timing and facts establishing clear prior disclosure and proportionate cooperation, authentic amended text.",
+       "path": "/exceptions",
+       "proposedCorrection": "Include rebuttability, separate proof-presumption timing from warranty period, encode the distinct cooperation and burden-shift conditions, and prevent invasive diagnostics.",
+       "resolution": "RESOLVED",
+       "severity": "MAJOR",
+       "resolutionNote": "The duty of the consumer to cooperate, its limits and the shift of the burden of proof after clear prior information are stated with quotations.",
+       "resolutionEvidence": [
+        "p-390e0805b7582151bd7f8986",
+        "p-a1b1b703e0b194d9db44abbe",
+        "p-da7fd04b0ab41bd3c847781a",
+        "p-9b050d20d4c883a5b70e6267"
+       ]
+      },
+      {
+       "code": "CONDITIONS",
+       "explanation": "§2 requires consumer cooperation only to extent reasonably possible and necessary, by least intrusive technically available means. Failure after clear precontractual disclosure shifts burden to consumer; omitted.",
+       "id": "f3",
+       "path": "/conditions",
+       "proposedCorrection": "Include cooperation and burden shift as separate conditional rule; verify current predecessor and future commencement.",
+       "resolution": "RESOLVED",
+       "severity": "MAJOR",
+       "resolutionNote": "The duty of the consumer to cooperate, its limits and the shift of the burden of proof after clear prior information are stated with quotations.",
+       "resolutionEvidence": [
+        "p-390e0805b7582151bd7f8986",
+        "p-a1b1b703e0b194d9db44abbe",
+        "p-da7fd04b0ab41bd3c847781a",
+        "p-9b050d20d4c883a5b70e6267"
+       ]
+      },
+      {
+       "code": "COVERAGE",
+       "explanation": "Material failure-to-cooperate and prior-disclosure burden shift is omitted; the presumption is rebuttable, not a guarantee duration.",
+       "id": "f4",
+       "path": "/exceptions",
+       "proposedCorrection": "Add exact §2 cooperation conditions, burden shift and distinguish article 7.2.50 guarantee from presumption.",
+       "resolution": "RESOLVED",
+       "severity": "MAJOR",
+       "resolutionNote": "The shift of the burden of proof is an exception with its quotation; title and action say that the presumption is rebuttable, and a limitation separates it from the guarantee period.",
+       "resolutionEvidence": [
+        "p-390e0805b7582151bd7f8986",
+        "p-a1b1b703e0b194d9db44abbe",
+        "p-da7fd04b0ab41bd3c847781a",
+        "p-9b050d20d4c883a5b70e6267"
+       ]
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-390e0805b7582151bd7f8986",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-a1b1b703e0b194d9db44abbe",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-da7fd04b0ab41bd3c847781a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9b050d20d4c883a5b70e6267",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [
+      "Act 22 July 2026 arts. 49-50, predecessor law and digital-contract scope; full applicability facts",
+      "Actual delivery/contract type, defect timing and facts establishing clear prior disclosure and proportionate cooperation, authentic amended text.",
+      "Authentic Act NUMAC 2026005775, arts.49-50 commencement/transition, art.7.2.38-39 scope, predecessor law and current amendments.",
+      "Authentic Belgian Official Gazette enactment and amending acts through 2026-12-21; registry validity intervals unset. Justel archive lists Acts of 27 August and 19 October 2026 modifying Article 2; verify exact effects. Not an operational rule.",
+      "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established.",
+      "Complete linked conformity rules and authentic current enactment; facts of technical compatibility and disclosure.",
+      "Complete semantic comparison against current proposition corpus",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate check.",
+      "Corpus-wide semantic duplicate review",
+      "Corpus-wide semantic duplicate search beyond this package",
+      "Current amendment chain and relevant conformity and consumer contract provisions",
+      "Verification of subsequent amendments and complete authoritative version chain through 2026-12-20"
+     ],
+     "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: civil-code-book-7-act-2026 (p-390e0805b7582151bd7f8986, p-a1b1b703e0b194d9db44abbe, p-da7fd04b0ab41bd3c847781a, p-9b050d20d4c883a5b70e6267). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+     "findingMappings": [
+      {
+       "observationId": "lf-2c035a524bd4daed5d45f2de31373889626e94712aba3810f7bb54f6e7f92d70",
+       "originResultReference": "docs/legal-knowledge/review/results/lp-0f9e8019308c60758ba6ad10-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+       "originResultSha256": "d7bb9664ec6164425b76b69ae3bf90cfa0ebcccf6051fdca9c195e267c3c6b75",
+       "originFindingId": "f2",
+       "originFindingSha256": "c020d011622d347235b7f8354eac07ce3785c9e0e2d2f4b8ce0432497d639bd9",
+       "improvementFindingId": "f1"
+      },
+      {
+       "observationId": "lf-3b41986dff0e96229f74e93876801cf57f8d21893d1c7436abe2ce8529269d7d",
+       "originResultReference": "docs/legal-knowledge/review/results/lp-0f9e8019308c60758ba6ad10-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+       "originResultSha256": "d7bb9664ec6164425b76b69ae3bf90cfa0ebcccf6051fdca9c195e267c3c6b75",
+       "originFindingId": "f1",
+       "originFindingSha256": "14cb8c406e64401f5bce99b22156220e01a2a59c6dd8924bff42cc67ce632adb",
+       "improvementFindingId": "f2"
+      },
+      {
+       "observationId": "lf-7f32d1e8df3a42b04a6f76e416a0f28a8308d02c401245bf1a8701a0e05aa435",
+       "originResultReference": "docs/legal-knowledge/review/results/lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+       "originResultSha256": "f8dd6183ab555c5bfff54e3f6e317a027b88ff6d3fc2a154f28b57e66c92d05b",
+       "originFindingId": "f1",
+       "originFindingSha256": "14498ea295ecb7a231a06947b3818dc63fbfb9659bebde0be73398acf9e09f2e",
+       "improvementFindingId": "f3"
+      },
+      {
+       "observationId": "lf-7ff318d075bab6b5efd77e1fe42e1f2aac9de09c7719623de78327d6b980d010",
+       "originResultReference": "docs/legal-knowledge/review/results/lp-de5e2fa24fd273e174c1e21b-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+       "originResultSha256": "862647d0027442cb0c25880e27e6b3cdaba07141dce1b5dd0fbc320663215f0a",
+       "originFindingId": "f1",
+       "originFindingSha256": "8ff33ac817c89306e063a910c35d381dbcb226d1532a8b663787d28acc72ab0d",
+       "improvementFindingId": "f4"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-f9547b27-8111-4f15-b752-f041d732adba",
+     "inputSha256": "7e0a77714f2ddcb69ec5130d5211e3650ff052e0ef14e313887736da6dd45c2e",
+     "outputSha256": "e614f40c310f281dfefd091979773c54281914e21721e576af54f2e8452e4206",
+     "digestVersion": "2",
+     "changeKind": "SUBSTANTIVE",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "code": "CURRENCY",
+       "explanation": "Future amendment is not operative now; record omits exact entry into force and transitional scope, with only a limitation to verify.",
+       "id": "f1",
+       "path": "/timing",
+       "proposedCorrection": "Cite authentic commencement provisions and predecessor regime before classifying legal force.",
+       "resolution": "RESOLVED",
+       "severity": "MAJOR",
+       "resolutionNote": "The timing states the start on 1 September 2027 with quotations of arts. 21 and 50. Whether the transitional rule of art. 49 covers art. 21 is stated as UNKNOWN.",
+       "resolutionEvidence": [
+        "p-9ce86beda78f17f9b5f64360",
+        "p-a1b1b703e0b194d9db44abbe",
+        "p-da7fd04b0ab41bd3c847781a"
+       ]
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-9ce86beda78f17f9b5f64360",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-a1b1b703e0b194d9db44abbe",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-da7fd04b0ab41bd3c847781a",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [
+      "Act 22 July 2026 arts. 49-50 and exact amended Civil Code article 5.80 and predecessor Companies and Associations Code art. 1:10",
+      "Authentic Act NUMAC 2026005775 commencement arts.49-50, Civil Code art.5.80 and predecessor Companies and Associations Code art.1:10.",
+      "Authentic Belgian Official Gazette enactment and amending acts through 2026-12-21; registry validity intervals unset. Justel archive lists Acts of 27 August and 19 October 2026 modifying Article 2; verify exact effects. Not an operational rule.",
+      "Authentic current Companies and Associations Code Article 1:10, amending chain, contribution/ownership transfer agreement and any mandatory limits.",
+      "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established.",
+      "Complete semantic comparison against current proposition corpus",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate check.",
+      "Corpus-wide semantic duplicate review",
+      "Corpus-wide semantic duplicate search beyond this package",
+      "Current amendment chain and Civil Code article 5.80 full risk allocation",
+      "Full current Companies and Associations Code article 1:10 and adjacent paragraphs, authentic amendment/version history and transitional treatment of non-Book-7 amended provisions.",
+      "Verification of subsequent amendments and complete authoritative version chain through 2026-12-20"
+     ],
+     "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: civil-code-book-7-act-2026 (p-9ce86beda78f17f9b5f64360, p-a1b1b703e0b194d9db44abbe, p-da7fd04b0ab41bd3c847781a). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+     "findingMappings": [
+      {
+       "observationId": "lf-16f59878dd056379e3a624f59853edcf38eaced2e6d1aca19547444bb799eb52",
+       "originResultReference": "docs/legal-knowledge/review/results/lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+       "originResultSha256": "f8dd6183ab555c5bfff54e3f6e317a027b88ff6d3fc2a154f28b57e66c92d05b",
+       "originFindingId": "f2",
+       "originFindingSha256": "234112acfbbe0100cfe23aa9f2f524e0c72deff1daeddaea2b9f3aed81c4dc53",
+       "improvementFindingId": "f1"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-fb78d612-27a7-4af7-adea-575cf340fdf1",
+     "inputSha256": "7f481afb4a426bc9086e3c4adec5c247b7aac1a5d07c9e6bb3300fdcf7b3175f",
+     "outputSha256": "b471f3864f3189c1a259e2e29ee9bc123738e13d2a2ffd9915df57d49bd971e8",
+     "digestVersion": "2",
+     "changeKind": "SUBSTANTIVE",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "code": "SCOPE",
+       "explanation": "Needs covered consumer digital-product contract and dissolution conditions, not every termination or GDPR portability request; future commencement not verified in structured timing.",
+       "id": "f1",
+       "path": "/conditions",
+       "proposedCorrection": "Resolve scope, dissolution triggers and commencement; preserve contextual/future restriction.",
+       "resolution": "RESOLVED",
+       "severity": "MAJOR",
+       "resolutionNote": "The condition limits the duty to contracts dissolved under arts. 7.2.57 and 7.2.62, the relation to data portability is a limitation and the timing gives the start on 1 September 2027.",
+       "resolutionEvidence": [
+        "p-6d4cf7182e8a0e67d6a90262",
+        "p-1d0d7be70e3c4138c56aacae",
+        "p-40c9d47f5349a42df7fb80f4",
+        "p-a1b1b703e0b194d9db44abbe",
+        "p-da7fd04b0ab41bd3c847781a",
+        "p-9b050d20d4c883a5b70e6267"
+       ]
+      },
+      {
+       "code": "EVIDENCE",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5"
+       ],
+       "explanation": "e1 omits express cross-reference to exceptions 1-3. Jointly generated content exception 4 applies to continued use, not to retrieval; the record leaves that distinction only in limitation.",
+       "id": "f2",
+       "path": "/action/text",
+       "proposedCorrection": "Quote full retrieval predicate and distinguish continued-use vs retrieval exceptions and personal data rights.",
+       "resolution": "RESOLVED",
+       "severity": "MAJOR",
+       "resolutionNote": "The quotation now includes the reference to cases 1° to 3°, and case 4° is explained separately as concerning only further use.",
+       "resolutionEvidence": [
+        "p-6d4cf7182e8a0e67d6a90262",
+        "p-1d0d7be70e3c4138c56aacae",
+        "p-40c9d47f5349a42df7fb80f4",
+        "p-a1b1b703e0b194d9db44abbe",
+        "p-da7fd04b0ab41bd3c847781a",
+        "p-9b050d20d4c883a5b70e6267"
+       ]
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-6d4cf7182e8a0e67d6a90262",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1d0d7be70e3c4138c56aacae",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-40c9d47f5349a42df7fb80f4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-a1b1b703e0b194d9db44abbe",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-da7fd04b0ab41bd3c847781a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9b050d20d4c883a5b70e6267",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [
+      "Act 22 July 2026 arts. 49-50, predecessor digital-content law, art. 7.2.57 dissolution triggers and exact contract facts",
+      "Actual consumer contract, valid dissolution, content classification and retrieval facts; authentic current text and readable original.",
+      "Authentic Act NUMAC 2026005775, arts.49-50, arts.7.2.38-39 and 7.2.57/62, current predecessor and GDPR interaction.",
+      "Authentic Belgian Official Gazette enactment and amending acts through 2026-12-21; registry validity intervals unset. Justel archive lists Acts of 27 August and 19 October 2026 modifying Article 2; verify exact effects. Not an operational rule.",
+      "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established.",
+      "Complete semantic comparison against current proposition corpus",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate check.",
+      "Corpus-wide semantic duplicate review",
+      "Corpus-wide semantic duplicate search beyond this package",
+      "Current amendment chain and full consumer dissolution scope",
+      "Full linked GDPR rules for personal data and actual covered service facts, authentic readable enactment and later amendments.",
+      "Verification of subsequent amendments and complete authoritative version chain through 2026-12-20"
+     ],
+     "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: civil-code-book-7-act-2026 (p-6d4cf7182e8a0e67d6a90262, p-1d0d7be70e3c4138c56aacae, p-40c9d47f5349a42df7fb80f4, p-a1b1b703e0b194d9db44abbe, p-da7fd04b0ab41bd3c847781a, p-9b050d20d4c883a5b70e6267). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+     "findingMappings": [
+      {
+       "observationId": "lf-4b6abf006716ff4788ebe4e4ed5fcf39c6e5d895acae2189de4a724eb2cc77a6",
+       "originResultReference": "docs/legal-knowledge/review/results/lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+       "originResultSha256": "f8dd6183ab555c5bfff54e3f6e317a027b88ff6d3fc2a154f28b57e66c92d05b",
+       "originFindingId": "f2",
+       "originFindingSha256": "1738fcd2141809899696bd5841d081adf1d33e450b6a9bf99731324cebd567d0",
+       "improvementFindingId": "f1"
+      },
+      {
+       "observationId": "lf-9878b9c8047840dd9c3d19519f89198a1dd3ab5224de48cd90b608b5ca5ad9a0",
+       "originResultReference": "docs/legal-knowledge/review/results/lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+       "originResultSha256": "f8dd6183ab555c5bfff54e3f6e317a027b88ff6d3fc2a154f28b57e66c92d05b",
+       "originFindingId": "f1",
+       "originFindingSha256": "6668c83a9b84123a4e0dbba2ceaf33a1b69a2f129e3f96ea0fc9660b2baba667",
+       "improvementFindingId": "f2"
+      }
+     ]
+    }
+   ],
+   "blocked": [],
+   "checks": [
+    {
+     "command": "Factory validate.proposition (schema, evidence)",
+     "result": "PASS",
+     "kind": "EVIDENCE",
+     "detail": "fr-9284ce80-59d6-4895-a23d-c39a2508ad8f, fr-dd5818fc-d8ea-4353-9b13-8cd42665f56b, fr-fcec2d54-5daa-4893-beae-62edebb5ce13, fr-5e0c1b20-da41-408f-95c0-1141b72bc509, fr-38b4af43-4b88-4c2d-aa72-413480833d52; all 8 records of this package valid"
+    },
+    {
+     "command": "Factory validate.proposition (graph)",
+     "result": "PASS",
+     "kind": "GRAPH",
+     "detail": "fr-9284ce80-59d6-4895-a23d-c39a2508ad8f, fr-dd5818fc-d8ea-4353-9b13-8cd42665f56b, fr-fcec2d54-5daa-4893-beae-62edebb5ce13, fr-5e0c1b20-da41-408f-95c0-1141b72bc509, fr-38b4af43-4b88-4c2d-aa72-413480833d52; all 8 records of this package valid"
+    },
+    {
+     "command": "Factory validate.history",
+     "result": "PASS",
+     "kind": "OTHER",
+     "detail": "fr-d96680e2-d5df-42d5-bd3e-f704f506c49e, fr-eef87fc3-e078-48ad-b160-7839435f02dc, fr-d1796309-9f46-4c6c-aee5-0a37b8badf2d, fr-aab91e02-f2f8-4799-8637-d53860ccccae, fr-24d236d8-cbc9-45dd-bb1f-6a3d315ecd74; all 8 records of this package valid"
+    }
+   ],
+   "notes": "Corrections by a session that wrote these revisions and may not review them.",
+   "remediationClaim": {
+    "fence": 1021,
+    "findingTargetsSha256": "1ece1ac03a6a6f2c828ab9bb6b327ed8ecade041b4d55b9ba44304d61993e917"
+   }
+  },
+  "propositions": {
+   "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b",
+    "kind": "exception",
+    "title": "Social Penal Code, articles 100/14 to 100/17: restriction of GDPR data-subject rights during inspection controls",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-35cc91203df1c3730eb7aa5e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ingeroepen, kan het recht op informatie worden uitgesteld, beperkt of uitgesloten voor wat betreft verwerkingen"
+     },
+     {
+      "id": "e2",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fb94f78a464022bd32754c20",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zekerheid te waarborgen, kan het recht op inzage van de hem betreffende persoonsgegevens geheel of"
+     },
+     {
+      "id": "e3",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-f09fd321a6eb0d18622cb78b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zekerheid te waarborgen, kan het recht op rectificatie worden uitgesteld, beperkt of uitgesloten voor wat betreft"
+     },
+     {
+      "id": "e4",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-713da5a7a92f16fee0278c0a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zekerheid te waarborgen, kan het recht op beperking van de verwerking worden uitgesteld, beperkt of"
+     },
+     {
+      "id": "e5",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-c5b65155fefc4b90e60de39b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 2. Deze afwijkingen gelden gedurende de periode waarin de betrokkene het voorwerp uitmaakt van een"
+     },
+     {
+      "id": "e6",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-c5b65155fefc4b90e60de39b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze afwijkingen gelden voor zover de toepassing van dit recht nadelig zou zijn voor de controle, het"
+     },
+     {
+      "id": "e7",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-c5b65155fefc4b90e60de39b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "dan één jaar vanaf de ontvangst van een verzoek betreffende het meedelen van de te verstrekken informatie"
+     },
+     {
+      "id": "e8",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-c5b65155fefc4b90e60de39b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De beperking bedoeld in § 1, eerste lid, heeft geen betrekking op gegevens die los staan van het voorwerp van"
+     },
+     {
+      "id": "e9",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fba491291268853f372377d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "schriftelijk, onverwijld, en in ieder geval binnen één maand na de ontvangst van het verzoek, over iedere"
+     },
+     {
+      "id": "e10",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fba491291268853f372377d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "van het aantal verzoeken kan die termijn indien nodig met nog eens twee maanden worden verlengd. De"
+     },
+     {
+      "id": "e11",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fba491291268853f372377d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De functionaris voor gegevensbescherming van de verwerkingsverantwoordelijke licht de betrokkene in over"
+     },
+     {
+      "id": "e12",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-a2ba7eb2253918492b933d0c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "uitzonderingsregel onmiddellijk opgeheven na de afsluiting van de controle of van het onderzoek. De functionaris"
+     },
+     {
+      "id": "e13",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-2d7870e25fbe4b2dd60df952",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vanaf de ontvangst van het verzoek dat is ingediend met toepassing van artikel 15."
+     },
+     {
+      "id": "e14",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-cdd63c81e2a442560113aab4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "16 van de algemene verordening gegevensbescherming niet van toepassing is, mag niet meer bedragen dan één"
+     },
+     {
+      "id": "e15",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-28a869820e5092b1495bd5f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de algemene verordening gegevensbescherming niet van toepassing is, mag niet meer bedragen dan één jaar"
+     },
+     {
+      "id": "e16",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-11a2dc6dbc9b1fd65e6ddeee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in kennis van deze verlenging en van de redenen voor het uitstel."
+     },
+     {
+      "id": "e17",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-699213a143fc8b48af97ad9a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "persoonsgegevens alsook van de redenen voor deze weigering of beperking. Die informatie over de weigering of"
+     },
+     {
+      "id": "e18",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-a2ba7eb2253918492b933d0c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wanneer de verstrekking daarvan één van de doelstellingen genoemd in § 1, tweede lid, zou ondermijnen."
+     },
+     {
+      "id": "e19",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-4353836d43fedffa3eba085d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een dossier wordt overgemaakt aan de gerechtelijke overheid, worden de rechten van de betrokkene"
+     },
+     {
+      "id": "e20",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-4353836d43fedffa3eba085d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "pas hersteld na machtiging door de gerechtelijke overheid of nadat de gerechtelijke fase is beëindigd en, in"
+     },
+     {
+      "id": "e21",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-4353836d43fedffa3eba085d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij W 2018-09-05/01, art. 63, 030; Inwerkingtreding : 10-09-2018>"
+     },
+     {
+      "id": "e22",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-c5b65155fefc4b90e60de39b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De duur van de voorbereidende werkzaamheden, bedoeld in § 2, tweede lid, gedurende dewelke de artikelen 13"
+     },
+     {
+      "id": "e23",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fb94f78a464022bd32754c20",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gedeeltelijk worden uitgesteld en beperkt voor wat betreft verwerkingen van persoonsgegevens waarvan hetzij"
+     }
+    ],
+    "actor": {
+     "text": "The inspection services acting as controller of personal data processed for controls, and data subjects under control or investigation.",
+     "evidenceIds": [
+      "e1",
+      "e5"
+     ]
+    },
+    "action": {
+     "text": "The rights to information, rectification and restriction of processing under the GDPR may be postponed, limited or excluded, and the right of access wholly or partly postponed and limited, for processing of which the social inspection services or the other services listed in the articles are controller, to safeguard the general-interest objectives of social security.",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e23",
+      "e3",
+      "e4"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The derogations apply while the data subject is under control or investigation and only insofar as exercising the right would harm the control; they do not cover data unrelated to its subject.",
+      "evidenceIds": [
+       "e5",
+       "e6",
+       "e8"
+      ]
+     },
+     {
+      "text": "The data protection officer informs the data subject in writing, without delay and in any case within one month of receipt of the request, of any refusal or limitation and of the reasons. That term can be extended by two months where needed, and the information may be omitted where giving it would undermine one of the objectives named in § 1.",
+      "evidenceIds": [
+       "e9",
+       "e10",
+       "e11",
+       "e17",
+       "e18"
+      ]
+     },
+     {
+      "text": "The exception is lifted immediately after the control or investigation is closed. Where a file is passed to the judicial authorities, the rights are restored only after their authorisation or after the judicial phase has ended (quoted for article 100/15); where it is passed to the administration or institution that decides on the findings, only after that decision (read, not quoted).",
+      "evidenceIds": [
+       "e12",
+       "e19",
+       "e20"
+      ]
+     }
+    ],
+    "exceptions": [],
+    "timing": [
+     {
+      "text": "The one-year limit concerns the preparatory work: its duration, during which the right is not applied, may not exceed one year from receipt of the request (articles 100/14 to 100/17). The limit is stated for the preparatory work, not for the control or investigation as such. The controller informs the data subject of an extension of the reply term and of the reasons.",
+      "evidenceIds": [
+       "e7",
+       "e22",
+       "e13",
+       "e14",
+       "e15",
+       "e16"
+      ]
+     },
+     {
+      "text": "Article 100/15 was inserted by the Act of 5 September 2018, in force 10 September 2018 (the parallel footnotes of articles 100/14, 100/16 and 100/17 were not quoted).",
+      "evidenceIds": [
+       "e21"
+      ]
+     }
+    ],
+    "quantities": [],
+    "limitations": [
+     "Research package rq-d0510305b69673578cec356754f1222b (p-11a2dc6dbc9b1fd65e6ddeee, p-28a869820e5092b1495bd5f1, p-2d7870e25fbe4b2dd60df952, p-35cc91203df1c3730eb7aa5e, p-699213a143fc8b48af97ad9a, p-713da5a7a92f16fee0278c0a, p-a2ba7eb2253918492b933d0c, p-c5b65155fefc4b90e60de39b, p-cdd63c81e2a442560113aab4, p-f09fd321a6eb0d18622cb78b, p-fb94f78a464022bd32754c20, p-fba491291268853f372377d1). Context passages outside the package: p-4353836d43fedffa3eba085d.",
+     "Statutory dates come from the Justel amendment footnotes as extracted; they were not checked against the Belgian Official Gazette.",
+     "These restrictions apply to the inspection services as controller, not to a company running Flie; they do not allow an employer to refuse a worker's access request. Flie relevance: background for the privacy register only. The exact article boundaries of each passage were not mapped.",
+     "Source: Justel consolidated Dutch text of the Social Penal Code (Act of 6 June 2010, Gazette 1 July 2010, in force 1 July 2011), amendments published up to 1 June 2026 processed, PDF dated 10 September 2026; legislation. The French and German texts, the Gazette originals of the amending acts and later amendments were not checked. The PDF is extracted line by line; quotes are fragments of single extracted lines and keep amendment markers such as '[1 ...]1' as extracted.",
+     "Research proposition rejected by Opus; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+     "Split on 23 December 2026 into lk-fd221473-003b-4b93-94df-b2f41cba2335 (the right to information (art. 100/14)); lk-b0aa5fc0-cd70-448e-a121-892a1e8b5999 (the right of access (art. 100/15)); lk-47e5f1d1-961f-4368-ba82-e7910eb1ec7f (the right to rectification (art. 100/16)); lk-9e4453b1-824d-4005-96a9-d600ae3eb6c5 (the right to restriction of processing (art. 100/17)). This record keeps its original text, evidence and history and is no longer the current statement; use the successors."
+    ],
+    "secondOpinions": [
+     {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+     }
+    ],
+    "review": null,
+    "lifecycle": {
+     "state": "SPLIT",
+     "reason": "Arts. 100/14 to 100/17 each restrict a different right, with their own wording. Successors: lk-fd221473-003b-4b93-94df-b2f41cba2335 (the right to information (art. 100/14)); lk-b0aa5fc0-cd70-448e-a121-892a1e8b5999 (the right of access (art. 100/15)); lk-47e5f1d1-961f-4368-ba82-e7910eb1ec7f (the right to rectification (art. 100/16)); lk-9e4453b1-824d-4005-96a9-d600ae3eb6c5 (the right to restriction of processing (art. 100/17)).",
+     "successorIds": [
+      "lk-fd221473-003b-4b93-94df-b2f41cba2335",
+      "lk-b0aa5fc0-cd70-448e-a121-892a1e8b5999",
+      "lk-47e5f1d1-961f-4368-ba82-e7910eb1ec7f",
+      "lk-9e4453b1-824d-4005-96a9-d600ae3eb6c5"
+     ]
+    }
+   },
+   "lk-fd221473-003b-4b93-94df-b2f41cba2335": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-fd221473-003b-4b93-94df-b2f41cba2335",
+    "kind": "exception",
+    "title": "Social Penal Code, art. 100/14: the right to information can be postponed, limited or excluded during social inspections",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-35cc91203df1c3730eb7aa5e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "om de doelstellingen van algemeen belang van\nde sociale zekerheid te waarborgen, en voor zover artikel 14, § 5, d), in het specifieke geval niet kan worden\ningeroepen, kan het recht op informatie worden uitgesteld, beperkt of uitgesloten"
+     },
+     {
+      "id": "e2",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-35cc91203df1c3730eb7aa5e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in het eerste lid bedoelde verwerkingen zijn deze die de voorbereiding, de organisatie, het beheer en de\nopvolging van de door de in het eerste lid bedoelde diensten gevoerde onderzoeken, met inbegrip van de\nprocedures voor de eventuele toepassing van een administratieve geldboete of administratieve sanctie door de"
+     },
+     {
+      "id": "e3",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-c5b65155fefc4b90e60de39b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gedurende de periode waarin de betrokkene het voorwerp uitmaakt van een\ncontrole of een onderzoek of de daarmee verband houdende voorbereidende werkzaamheden uitgevoerd door\nde voormelde inspectiediensten in het kader van de uitvoering van hun wettelijke opdrachten"
+     },
+     {
+      "id": "e4",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-c5b65155fefc4b90e60de39b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze afwijkingen gelden voor zover de toepassing van dit recht nadelig zou zijn voor de controle, het\nonderzoek of de voorbereidende werkzaamheden of het geheim van het strafonderzoek of de veiligheid van\npersonen dreigt te schenden."
+     },
+     {
+      "id": "e5",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fba491291268853f372377d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 3. Bij ontvangst van een verzoek betreffende het meedelen van de te verstrekken informatie bedoeld in § 2,\nderde lid, bevestigt de functionaris voor gegevensbescherming van de verwerkingsverantwoordelijke de\nontvangst hiervan."
+     },
+     {
+      "id": "e6",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fba491291268853f372377d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De functionaris voor gegevensbescherming van de verwerkingsverantwoordelijke vermeldt de feitelijke of\njuridische redenen waarop zijn beslissing steunt. Deze inlichtingen worden ter beschikking gesteld van de\nGegevensbeschermingsautoriteit."
+     },
+     {
+      "id": "e7",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fba491291268853f372377d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De functionaris voor gegevensbescherming van de verwerkingsverantwoordelijke licht de betrokkene in over\nde mogelijkheid om klacht in te dienen bij de Gegevensbeschermingsautoriteit en om een beroep in rechte in te\nstellen."
+     },
+     {
+      "id": "e8",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-833bfbf2ee87a691ff9d4faf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "uitzonderingsregel onmiddellijk opgeheven na de afsluiting van de controle of van het onderzoek."
+     },
+     {
+      "id": "e9",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-833bfbf2ee87a691ff9d4faf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een dossier wordt overgemaakt aan de gerechtelijke overheid, worden de rechten van de betrokkene\npas hersteld na machtiging door de gerechtelijke overheid of nadat de gerechtelijke fase is beëindigd en, in\nvoorkomend geval, nadat de bevoegde dienst voor administratieve geldboeten een beslissing heeft genomen."
+     },
+     {
+      "id": "e10",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-833bfbf2ee87a691ff9d4faf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Evenwel mogen inlichtingen die werden ingewonnen tijdens de uitoefening van plichten voorgeschreven door de\nrechterlijke overheid slechts worden meegedeeld mits uitdrukkelijke machtiging van deze laatste."
+     },
+     {
+      "id": "e11",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-833bfbf2ee87a691ff9d4faf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een dossier wordt overgemaakt aan de administratie waarvan de inspectiedienst afhangt, of aan de\nbevoegde instelling om over de bevindingen van het onderzoek te beslissen, worden de rechten van de\nbetrokkene pas hersteld nadat de bevoegde administratie of instelling heeft beslist over het resultaat van het\nonderzoek.]1"
+     },
+     {
+      "id": "e12",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-c5b65155fefc4b90e60de39b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De beperking bedoeld in § 1, eerste lid, heeft geen betrekking op gegevens die los staan van het voorwerp van\nhet onderzoek dat of van de controle die de weigering of beperking van informatie rechtvaardigt."
+     },
+     {
+      "id": "e13",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fba491291268853f372377d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan achterwege worden gelaten wanneer de verstrekking daarvan één van de"
+     },
+     {
+      "id": "e14",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fba491291268853f372377d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "schriftelijk, onverwijld, en in ieder geval binnen één maand na de ontvangst van het verzoek, over iedere\nweigering of beperking van informatie, alsook over de redenen voor deze weigering of beperking."
+     },
+     {
+      "id": "e15",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fba491291268853f372377d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan die termijn indien nodig met nog eens twee maanden worden verlengd. De\nverwerkingsverantwoordelijke stelt de betrokkene binnen één maand na ontvangst van het verzoek in kennis van\ndeze verlenging en van de redenen van het uitstel."
+     },
+     {
+      "id": "e16",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-c5b65155fefc4b90e60de39b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De duur van de voorbereidende werkzaamheden, bedoeld in § 2, tweede lid, gedurende dewelke de artikelen 13\nen 14 van de algemene verordening gegevensbescherming niet van toepassing zijn, mag niet meer bedragen\ndan één jaar vanaf de ontvangst van een verzoek betreffende het meedelen van de te verstrekken informatie\nmet toepassing van deze artikelen 13 en 14."
+     },
+     {
+      "id": "e17",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-833bfbf2ee87a691ff9d4faf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij W 2018-09-05/01, art. 61, 030; Inwerkingtreding : 10-09-2018>"
+     },
+     {
+      "id": "e18",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-833bfbf2ee87a691ff9d4faf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<W 2023-05-13/17, art. 33, 060; Inwerkingtreding : 22-06-2023>"
+     },
+     {
+      "id": "e19",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-b712e8e9e4a96f5b9cedcbad",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met een maximale bewaartermijn die [2 vijf jaar]2\nna de definitieve beëindiging van de rechterlijke, administratieve en buitengerechtelijke procedures en beroepen\ndie voortvloeien uit de beperking van de rechten van de betrokkene bedoeld in het eerste lid niet mag\noverschrijden."
+     }
+    ],
+    "actor": {
+     "text": "The social inspection services and the other services listed in § 1, as controllers of the personal data.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "May postpone, limit or exclude the right to information of arts. 13 and 14 of the General Data Protection Regulation, to safeguard the general-interest objectives of social security.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The processing serves the preparation, organisation, management and follow-up of investigations by these services, including procedures for an administrative fine or sanction.",
+      "evidenceIds": [
+       "e2"
+      ]
+     },
+     {
+      "text": "This is possible only insofar as art. 14(5)(d) of that Regulation cannot be invoked in the specific case.",
+      "evidenceIds": [
+       "e1"
+      ]
+     },
+     {
+      "text": "The derogation applies while the person is under control or investigation or related preparatory work, and while the listed services handle the documents to bring proceedings.",
+      "evidenceIds": [
+       "e3"
+      ]
+     },
+     {
+      "text": "It applies only insofar as using the right would harm the control, the investigation or the preparatory work, or threatens to breach the secrecy of the criminal investigation or the safety of persons.",
+      "evidenceIds": [
+       "e4"
+      ]
+     },
+     {
+      "text": "The data protection officer of the controller confirms receipt of the request, gives the factual or legal reasons, keeps them available for the Data Protection Authority, and informs the person of the possibility of a complaint to that Authority and an appeal to a court.",
+      "evidenceIds": [
+       "e5",
+       "e6",
+       "e7"
+      ]
+     },
+     {
+      "text": "The exception is lifted at once after the control or investigation is closed, except in the two cases of transfer below.",
+      "evidenceIds": [
+       "e8"
+      ]
+     },
+     {
+      "text": "If the file goes to the judicial authorities, the rights are restored only after their authorisation or after the judicial phase has ended and, where applicable, after the service for administrative fines has decided. Information gathered on the instructions of the judicial authorities may be disclosed only with their express authorisation.",
+      "evidenceIds": [
+       "e9",
+       "e10"
+      ]
+     },
+     {
+      "text": "If the file goes to the administration or institution that decides on the findings, the rights are restored only after that decision.",
+      "evidenceIds": [
+       "e11"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "The derogation does not cover data unrelated to the subject of the investigation or control that justifies it.",
+      "evidenceIds": [
+       "e12"
+      ]
+     },
+     {
+      "text": "The information about a refusal or limitation may be omitted if giving it would undermine one of the objectives named in § 1, second paragraph.",
+      "evidenceIds": [
+       "e13"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "The data protection officer informs the person in writing of a refusal or limitation and its reasons, without delay and at the latest one month after receipt of the request. That period can be extended by two months where needed; the controller informs the person of the extension and its reasons within one month after receipt.",
+      "evidenceIds": [
+       "e14",
+       "e15"
+      ]
+     },
+     {
+      "text": "The preparatory work during which the right is not applied may last at most one year from receipt of the request. This limit is stated for the preparatory work only.",
+      "evidenceIds": [
+       "e16"
+      ]
+     },
+     {
+      "text": "Inserted from 10 September 2018 and amended from 22 June 2023 according to the publisher.",
+      "evidenceIds": [
+       "e17",
+       "e18"
+      ]
+     }
+    ],
+    "quantities": [
+     {
+      "text": "Data resulting from the derogation are kept no longer than necessary and at most five years after the final end of the proceedings and appeals. Exceptions apply to archiving, research and statistics.",
+      "evidenceIds": [
+       "e19"
+      ]
+     }
+    ],
+    "limitations": [
+     "Art. 23 of the General Data Protection Regulation sets its own requirements for such restrictions, including necessity and proportionality. They were not examined for this record, and whether a restriction is justified in a given case is UNKNOWN.",
+     "These rules apply to the inspection services as controllers. They do not allow an employer to refuse a request of a worker.",
+     "Read in the archived Justel consolidation of the Social Penal Code, PDF dated 10 September 2026, with amendments published up to 1 June 2026. The Gazette texts of the amending Acts, the French and German texts and later amendments were not read.",
+     "Split on 23 December 2026 from lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b; this record states only the right to information (art. 100/14).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Atomic successor: the right to information (art. 100/14)."
+     }
+    ],
+    "review": null
+   },
+   "lk-b0aa5fc0-cd70-448e-a121-892a1e8b5999": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-b0aa5fc0-cd70-448e-a121-892a1e8b5999",
+    "kind": "exception",
+    "title": "Social Penal Code, art. 100/15: the right of access can be wholly or partly postponed and limited during social inspections",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fb94f78a464022bd32754c20",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "om de doelstellingen van algemeen belang van de sociale\nzekerheid te waarborgen, kan het recht op inzage van de hem betreffende persoonsgegevens geheel of\ngedeeltelijk worden uitgesteld en beperkt"
+     },
+     {
+      "id": "e2",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-fb94f78a464022bd32754c20",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in het eerste lid bedoelde verwerkingen zijn deze die de voorbereiding, de organisatie, het beheer en de\nopvolging van de door de in het eerste lid bedoelde diensten gevoerde onderzoeken, met inbegrip van de\nprocedures voor de eventuele toepassing van een administratieve geldboete of administratieve sanctie door de"
+     },
+     {
+      "id": "e3",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-2d7870e25fbe4b2dd60df952",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gedurende de periode waarin de betrokkene het voorwerp uitmaakt van een\ncontrole of een onderzoek of de daarmee verband houdende voorbereidende werkzaamheden uitgevoerd door\nde voormelde inspectiediensten in het kader van de uitvoering van hun wettelijke opdrachten"
+     },
+     {
+      "id": "e4",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-2d7870e25fbe4b2dd60df952",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze afwijkingen gelden voor zover de toepassing van dit recht nadelig zou zijn voor de controle, het\nonderzoek of de voorbereidende werkzaamheden of het geheim van het strafonderzoek of de veiligheid van\npersonen dreigt te schenden."
+     },
+     {
+      "id": "e5",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-a2ba7eb2253918492b933d0c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 3. Bij ontvangst van een verzoek tot inzage bevestigt de functionaris voor de gegevensbescherming van de\nverwerkingsverantwoordelijke de ontvangst hiervan."
+     },
+     {
+      "id": "e6",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-a2ba7eb2253918492b933d0c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De functionaris voor gegevensbescherming van de verwerkingsverantwoordelijke vermeldt de feitelijke of\njuridische redenen waarop zijn beslissing steunt. Deze inlichtingen worden ter beschikking gesteld van de\nGegevensbeschermingsautoriteit."
+     },
+     {
+      "id": "e7",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-a2ba7eb2253918492b933d0c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De functionaris voor gegevensbescherming van de verwerkingsverantwoordelijke licht de betrokkene in over\nde mogelijkheid om klacht in te dienen bij de Gegevensbeschermingsautoriteit en om een beroep in rechte in te\nstellen."
+     },
+     {
+      "id": "e8",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-a2ba7eb2253918492b933d0c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer één van de voormelde inspectiediensten gebruik heeft gemaakt van de uitzondering bepaald bij § 1,\neerste lid, en met uitzondering van de situaties bedoeld in het zesde en zevende lid van paragraaf 3, wordt de"
+     },
+     {
+      "id": "e9",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-4353836d43fedffa3eba085d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een dossier wordt overgemaakt aan de gerechtelijke overheid, worden de rechten van de betrokkene\npas hersteld na machtiging door de gerechtelijke overheid of nadat de gerechtelijke fase is beëindigd en, in\nvoorkomend geval, nadat de bevoegde dienst voor administratieve geldboeten een beslissing heeft genomen."
+     },
+     {
+      "id": "e10",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-4353836d43fedffa3eba085d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Evenwel mogen inlichtingen die werden ingewonnen tijdens de uitoefening van plichten voorgeschreven door de\nrechterlijke overheid slechts worden meegedeeld mits uitdrukkelijke machtiging van deze laatste."
+     },
+     {
+      "id": "e11",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-4353836d43fedffa3eba085d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een dossier wordt overgemaakt aan de administratie waarvan de inspectiedienst afhangt, of aan de\nbevoegde instelling om over de bevindingen van het onderzoek te beslissen, worden de rechten van de\nbetrokkene pas hersteld nadat de bevoegde administratie of instelling heeft beslist over het resultaat van het\nonderzoek.]1"
+     },
+     {
+      "id": "e12",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-2d7870e25fbe4b2dd60df952",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De beperking bedoeld in § 1, eerste lid, heeft geen betrekking op de gegevens die los staan van het voorwerp\nvan het onderzoek dat of van de controle die de weigering of beperking van inzage rechtvaardigt."
+     },
+     {
+      "id": "e13",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-a2ba7eb2253918492b933d0c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan achterwege worden gelaten\nwanneer de verstrekking daarvan één van de doelstellingen genoemd in § 1, tweede lid, zou ondermijnen."
+     },
+     {
+      "id": "e14",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-a2ba7eb2253918492b933d0c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "schriftelijk, onverwijld, en in ieder geval binnen één maand na de ontvangst van het verzoek, over iedere\nweigering of beperking van zijn recht op inzage van de hem betreffende gegevens alsook van de redenen voor\ndeze weigering of beperking."
+     },
+     {
+      "id": "e15",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-a2ba7eb2253918492b933d0c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan die termijn indien nodig met\nnog eens twee maanden worden verlengd. De verwerkingsverantwoordelijke stelt de betrokkene binnen één\nmaand na ontvangst van het verzoek in kennis van deze verlenging en van de redenen van het uitstel."
+     },
+     {
+      "id": "e16",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-2d7870e25fbe4b2dd60df952",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De duur van de voorbereidende werkzaamheden, bedoeld in § 2, tweede lid, gedurende dewelke artikel 15 van\nde algemene verordening gegevensbescherming niet van toepassing is, mag niet meer bedragen dan één jaar\nvanaf de ontvangst van het verzoek dat is ingediend met toepassing van artikel 15."
+     },
+     {
+      "id": "e17",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-4353836d43fedffa3eba085d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij W 2018-09-05/01, art. 63, 030; Inwerkingtreding : 10-09-2018>"
+     },
+     {
+      "id": "e18",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-4353836d43fedffa3eba085d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<W 2023-05-13/17, art. 34, 060; Inwerkingtreding : 22-06-2023>"
+     },
+     {
+      "id": "e19",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-f467f07497c2f726acfccbc4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met een maximale bewaartermijn die [2 vijf jaar]2\nna de definitieve beëindiging van de rechterlijke, administratieve en buitengerechtelijke procedures en beroepen\ndie voortvloeien uit de beperking van de rechten van de betrokkene bedoeld in het eerste lid niet mag\noverschrijden."
+     }
+    ],
+    "actor": {
+     "text": "The social inspection services and the other services listed in § 1, as controllers of the personal data.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "May wholly or partly postpone and limit the right of access of art. 15 of the General Data Protection Regulation, to safeguard the general-interest objectives of social security.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The processing serves the preparation, organisation, management and follow-up of investigations by these services, including procedures for an administrative fine or sanction.",
+      "evidenceIds": [
+       "e2"
+      ]
+     },
+     {
+      "text": "The derogation applies while the person is under control or investigation or related preparatory work, and while the listed services handle the documents to bring proceedings.",
+      "evidenceIds": [
+       "e3"
+      ]
+     },
+     {
+      "text": "It applies only insofar as using the right would harm the control, the investigation or the preparatory work, or threatens to breach the secrecy of the criminal investigation or the safety of persons.",
+      "evidenceIds": [
+       "e4"
+      ]
+     },
+     {
+      "text": "The data protection officer of the controller confirms receipt of the request, gives the factual or legal reasons, keeps them available for the Data Protection Authority, and informs the person of the possibility of a complaint to that Authority and an appeal to a court.",
+      "evidenceIds": [
+       "e5",
+       "e6",
+       "e7"
+      ]
+     },
+     {
+      "text": "The exception is lifted at once after the control or investigation is closed, except in the two cases of transfer below.",
+      "evidenceIds": [
+       "e8"
+      ]
+     },
+     {
+      "text": "If the file goes to the judicial authorities, the rights are restored only after their authorisation or after the judicial phase has ended and, where applicable, after the service for administrative fines has decided. Information gathered on the instructions of the judicial authorities may be disclosed only with their express authorisation.",
+      "evidenceIds": [
+       "e9",
+       "e10"
+      ]
+     },
+     {
+      "text": "If the file goes to the administration or institution that decides on the findings, the rights are restored only after that decision.",
+      "evidenceIds": [
+       "e11"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "The derogation does not cover data unrelated to the subject of the investigation or control that justifies it.",
+      "evidenceIds": [
+       "e12"
+      ]
+     },
+     {
+      "text": "The information about a refusal or limitation may be omitted if giving it would undermine one of the objectives named in § 1, second paragraph.",
+      "evidenceIds": [
+       "e13"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "The data protection officer informs the person in writing of a refusal or limitation and its reasons, without delay and at the latest one month after receipt of the request. That period can be extended by two months where needed; the controller informs the person of the extension and its reasons within one month after receipt.",
+      "evidenceIds": [
+       "e14",
+       "e15"
+      ]
+     },
+     {
+      "text": "The preparatory work during which the right is not applied may last at most one year from receipt of the request. This limit is stated for the preparatory work only.",
+      "evidenceIds": [
+       "e16"
+      ]
+     },
+     {
+      "text": "Inserted from 10 September 2018 and amended from 22 June 2023 according to the publisher.",
+      "evidenceIds": [
+       "e17",
+       "e18"
+      ]
+     }
+    ],
+    "quantities": [
+     {
+      "text": "Data resulting from the derogation are kept no longer than necessary and at most five years after the final end of the proceedings and appeals. Exceptions apply to archiving, research and statistics.",
+      "evidenceIds": [
+       "e19"
+      ]
+     }
+    ],
+    "limitations": [
+     "Art. 23 of the General Data Protection Regulation sets its own requirements for such restrictions, including necessity and proportionality. They were not examined for this record, and whether a restriction is justified in a given case is UNKNOWN.",
+     "These rules apply to the inspection services as controllers. They do not allow an employer to refuse a request of a worker.",
+     "Read in the archived Justel consolidation of the Social Penal Code, PDF dated 10 September 2026, with amendments published up to 1 June 2026. The Gazette texts of the amending Acts, the French and German texts and later amendments were not read.",
+     "Split on 23 December 2026 from lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b; this record states only the right of access (art. 100/15).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Atomic successor: the right of access (art. 100/15)."
+     }
+    ],
+    "review": null
+   },
+   "lk-47e5f1d1-961f-4368-ba82-e7910eb1ec7f": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-47e5f1d1-961f-4368-ba82-e7910eb1ec7f",
+    "kind": "exception",
+    "title": "Social Penal Code, art. 100/16: the right to rectification can be postponed, limited or excluded during social inspections",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-f09fd321a6eb0d18622cb78b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "om de doelstellingen van algemeen belang van de sociale\nzekerheid te waarborgen, kan het recht op rectificatie worden uitgesteld, beperkt of uitgesloten"
+     },
+     {
+      "id": "e2",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-f09fd321a6eb0d18622cb78b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in het eerste lid bedoelde verwerkingen zijn deze die de voorbereiding, de organisatie, het beheer en de\nopvolging van de door de in het eerste lid bedoelde diensten gevoerde onderzoeken, met inbegrip van de\nprocedures voor de eventuele toepassing van een administratieve geldboete of administratieve sanctie door de"
+     },
+     {
+      "id": "e3",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-cdd63c81e2a442560113aab4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gedurende de periode waarin de betrokkene het voorwerp uitmaakt van een controle\nof een onderzoek of de daarmee verband houdende voorbereidende werkzaamheden uitgevoerd door de\nvoormelde inspectiediensten in het kader van de uitvoering van hun wettelijke opdrachten"
+     },
+     {
+      "id": "e4",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-cdd63c81e2a442560113aab4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze afwijking geldt voor zover de toepassing van dit recht nadelig zou zijn voor de controle, het onderzoek,\nde voorbereidende werkzaamheden of het geheim van het strafonderzoek of de veiligheid van personen dreigt te\nschenden."
+     },
+     {
+      "id": "e5",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-11a2dc6dbc9b1fd65e6ddeee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 3. Bij ontvangst van een verzoek tot rectificatie bevestigt de functionaris voor de gegevensbescherming van\nde verwerkingsverantwoordelijke de ontvangst hiervan."
+     },
+     {
+      "id": "e6",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-11a2dc6dbc9b1fd65e6ddeee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De functionaris voor gegevensbescherming van de verwerkingsverantwoordelijke vermeldt de feitelijke of\njuridische redenen waarop zijn beslissing steunt. Deze inlichtingen worden ter beschikking gesteld van de\nGegevensbeschermingsautoriteit."
+     },
+     {
+      "id": "e7",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-11a2dc6dbc9b1fd65e6ddeee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De functionaris voor gegevensbescherming van de verwerkingsverantwoordelijke licht de betrokkene in over\nde mogelijkheid om klacht in te dienen bij de Gegevensbeschermingsautoriteit en om een beroep in rechte in te\nstellen."
+     },
+     {
+      "id": "e8",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-11a2dc6dbc9b1fd65e6ddeee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer één van de voormelde inspectiediensten gebruik heeft gemaakt van de uitzondering bepaald bij § 1,\neerste lid, en met uitzondering van de situaties bedoeld in het zesde en zevende lid van paragraaf 3, wordt de"
+     },
+     {
+      "id": "e9",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-625f20fd330ce7c43e7d963f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een dossier wordt overgemaakt aan de gerechtelijke overheid, worden de rechten van de betrokkene\npas hersteld na machtiging door de gerechtelijke overheid of nadat de gerechtelijke fase is beëindigd en, in\nvoorkomend geval, nadat de bevoegde dienst voor administratieve geldboeten een beslissing heeft genomen."
+     },
+     {
+      "id": "e10",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-625f20fd330ce7c43e7d963f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Evenwel mogen inlichtingen die werden ingewonnen tijdens de uitoefening van plichten voorgeschreven door de\nrechterlijke overheid slechts worden meegedeeld mits uitdrukkelijke machtiging van deze laatste."
+     },
+     {
+      "id": "e11",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-625f20fd330ce7c43e7d963f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een dossier wordt overgemaakt aan de administratie waarvan de inspectiedienst afhangt, of aan de\nbevoegde instelling om over de bevindingen van het onderzoek te beslissen, worden de rechten van de\nbetrokkene pas hersteld nadat de bevoegde administratie of instelling heeft beslist over het resultaat van het\nonderzoek.]1"
+     },
+     {
+      "id": "e12",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-cdd63c81e2a442560113aab4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De beperking bedoeld in § 1, eerste lid, heeft geen betrekking op de gegevens die losstaan van het doel van het\nonderzoek dat of van de controle die de weigering of beperking van rectificatie rechtvaardigt."
+     },
+     {
+      "id": "e13",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-11a2dc6dbc9b1fd65e6ddeee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan achterwege worden gelaten wanneer de verstrekking daarvan één\nvan de doelstellingen genoemd in § 1, tweede lid, zou ondermijnen."
+     },
+     {
+      "id": "e14",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-11a2dc6dbc9b1fd65e6ddeee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "schriftelijk, onverwijld, en in ieder geval binnen één maand na de ontvangst van het verzoek, over iedere\nweigering of beperking van zijn recht op rectificatie alsook van de redenen voor deze weigering of beperking."
+     },
+     {
+      "id": "e15",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-11a2dc6dbc9b1fd65e6ddeee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan die termijn indien nodig met nog eens twee maanden worden\nverlengd. De verwerkingsverantwoordelijke stelt de betrokkene binnen één maand na ontvangst van het verzoek\nin kennis van deze verlenging en van de redenen voor het uitstel."
+     },
+     {
+      "id": "e16",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-cdd63c81e2a442560113aab4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De duur van de voorbereidende werkzaamheden, bedoeld in paragraaf 2, tweede lid, gedurende dewelke artikel\n16 van de algemene verordening gegevensbescherming niet van toepassing is, mag niet meer bedragen dan één\njaar vanaf de ontvangst van het verzoek dat is ingediend met toepassing van dit artikel 16."
+     },
+     {
+      "id": "e17",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-625f20fd330ce7c43e7d963f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij W 2018-09-05/01, art. 65, 030; Inwerkingtreding : 10-09-2018>"
+     },
+     {
+      "id": "e18",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-625f20fd330ce7c43e7d963f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<W 2023-05-13/17, art. 35, 060; Inwerkingtreding : 22-06-2023>"
+     },
+     {
+      "id": "e19",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-ca5c3a6c23dd9864bf223f67",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met een maximale bewaartermijn die [2 vijf jaar]2\nna de definitieve beëindiging van de rechterlijke, administratieve en buitengerechtelijke procedures en beroepen\ndie voortvloeien uit de beperking van de rechten van de betrokkene bedoeld in het eerste lid niet mag\noverschrijden."
+     }
+    ],
+    "actor": {
+     "text": "The social inspection services and the other services listed in § 1, as controllers of the personal data.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "May postpone, limit or exclude the right to rectification of art. 16 of the General Data Protection Regulation, to safeguard the general-interest objectives of social security.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The processing serves the preparation, organisation, management and follow-up of investigations by these services, including procedures for an administrative fine or sanction.",
+      "evidenceIds": [
+       "e2"
+      ]
+     },
+     {
+      "text": "The derogation applies while the person is under control or investigation or related preparatory work, and while the listed services handle the documents to bring proceedings.",
+      "evidenceIds": [
+       "e3"
+      ]
+     },
+     {
+      "text": "It applies only insofar as using the right would harm the control, the investigation or the preparatory work, or threatens to breach the secrecy of the criminal investigation or the safety of persons.",
+      "evidenceIds": [
+       "e4"
+      ]
+     },
+     {
+      "text": "The data protection officer of the controller confirms receipt of the request, gives the factual or legal reasons, keeps them available for the Data Protection Authority, and informs the person of the possibility of a complaint to that Authority and an appeal to a court.",
+      "evidenceIds": [
+       "e5",
+       "e6",
+       "e7"
+      ]
+     },
+     {
+      "text": "The exception is lifted at once after the control or investigation is closed, except in the two cases of transfer below.",
+      "evidenceIds": [
+       "e8"
+      ]
+     },
+     {
+      "text": "If the file goes to the judicial authorities, the rights are restored only after their authorisation or after the judicial phase has ended and, where applicable, after the service for administrative fines has decided. Information gathered on the instructions of the judicial authorities may be disclosed only with their express authorisation.",
+      "evidenceIds": [
+       "e9",
+       "e10"
+      ]
+     },
+     {
+      "text": "If the file goes to the administration or institution that decides on the findings, the rights are restored only after that decision.",
+      "evidenceIds": [
+       "e11"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "The derogation does not cover data unrelated to the subject of the investigation or control that justifies it.",
+      "evidenceIds": [
+       "e12"
+      ]
+     },
+     {
+      "text": "The information about a refusal or limitation may be omitted if giving it would undermine one of the objectives named in § 1, second paragraph.",
+      "evidenceIds": [
+       "e13"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "The data protection officer informs the person in writing of a refusal or limitation and its reasons, without delay and at the latest one month after receipt of the request. That period can be extended by two months where needed; the controller informs the person of the extension and its reasons within one month after receipt.",
+      "evidenceIds": [
+       "e14",
+       "e15"
+      ]
+     },
+     {
+      "text": "The preparatory work during which the right is not applied may last at most one year from receipt of the request. This limit is stated for the preparatory work only.",
+      "evidenceIds": [
+       "e16"
+      ]
+     },
+     {
+      "text": "Inserted from 10 September 2018 and amended from 22 June 2023 according to the publisher.",
+      "evidenceIds": [
+       "e17",
+       "e18"
+      ]
+     }
+    ],
+    "quantities": [
+     {
+      "text": "Data resulting from the derogation are kept no longer than necessary and at most five years after the final end of the proceedings and appeals. Exceptions apply to archiving, research and statistics.",
+      "evidenceIds": [
+       "e19"
+      ]
+     }
+    ],
+    "limitations": [
+     "Art. 23 of the General Data Protection Regulation sets its own requirements for such restrictions, including necessity and proportionality. They were not examined for this record, and whether a restriction is justified in a given case is UNKNOWN.",
+     "These rules apply to the inspection services as controllers. They do not allow an employer to refuse a request of a worker.",
+     "Read in the archived Justel consolidation of the Social Penal Code, PDF dated 10 September 2026, with amendments published up to 1 June 2026. The Gazette texts of the amending Acts, the French and German texts and later amendments were not read.",
+     "Split on 23 December 2026 from lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b; this record states only the right to rectification (art. 100/16).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Atomic successor: the right to rectification (art. 100/16)."
+     }
+    ],
+    "review": null
+   },
+   "lk-9e4453b1-824d-4005-96a9-d600ae3eb6c5": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-9e4453b1-824d-4005-96a9-d600ae3eb6c5",
+    "kind": "exception",
+    "title": "Social Penal Code, art. 100/17: the right to restriction of processing can be postponed, limited or excluded during social inspections",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-713da5a7a92f16fee0278c0a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "om de doelstellingen van algemeen belang van de sociale\nzekerheid te waarborgen, kan het recht op beperking van de verwerking worden uitgesteld, beperkt of\nuitgesloten, voor wat betreft"
+     },
+     {
+      "id": "e2",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-713da5a7a92f16fee0278c0a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in het eerste lid bedoelde verwerkingen zijn deze die de voorbereiding, de organisatie, het beheer en de\nopvolging van de door de in het eerste lid bedoelde diensten gevoerde onderzoeken, met inbegrip van de\nprocedures voor de eventuele toepassing van een administratieve geldboete of administratieve sanctie door de"
+     },
+     {
+      "id": "e3",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-28a869820e5092b1495bd5f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gedurende de periode waarin de betrokkene het voorwerp uitmaakt van een controle\nof een onderzoek of de daarmee verband houdende voorbereidende werkzaamheden uitgevoerd door de\nvoormelde inspectiediensten in het kader van de uitvoering van hun wettelijke opdrachten"
+     },
+     {
+      "id": "e4",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-28a869820e5092b1495bd5f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze afwijking geldt voor zover de toepassing van dit recht nadelig zou zijn voor de controle, het onderzoek of\nde voorbereidende werkzaamheden of het geheim van het strafonderzoek of de veiligheid van personen dreigt te\nschenden."
+     },
+     {
+      "id": "e5",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-699213a143fc8b48af97ad9a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 3. Bij ontvangst van een verzoek tot beperking van de verwerking bevestigt de functionaris voor de\ngegevensbescherming van de verwerkingsverantwoordelijke de ontvangst hiervan."
+     },
+     {
+      "id": "e6",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-699213a143fc8b48af97ad9a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De functionaris voor gegevensbescherming van de verwerkingsverantwoordelijke vermeldt de feitelijke of\njuridische redenen waarop zijn beslissing steunt. Deze inlichtingen worden ter beschikking gesteld van de\nGegevensbeschermingsautoriteit."
+     },
+     {
+      "id": "e7",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-699213a143fc8b48af97ad9a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De functionaris voor gegevensbescherming van de verwerkingsverantwoordelijke licht de betrokkene in over\nde mogelijkheid om klacht in te dienen bij de Gegevensbeschermingsautoriteit en om een beroep in rechte in te\nstellen."
+     },
+     {
+      "id": "e8",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-2c9274340d5d4490480358f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "uitzonderingsregel onmiddellijk opgeheven na de afsluiting van de controle of van het onderzoek."
+     },
+     {
+      "id": "e9",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-2c9274340d5d4490480358f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een dossier wordt overgemaakt aan de gerechtelijke overheid, worden de rechten van de betrokkene\npas hersteld na machtiging door de gerechtelijke overheid of nadat de gerechtelijke fase is beëindigd en, in\nvoorkomend geval, nadat de bevoegde dienst voor administratieve geldboeten een beslissing heeft genomen."
+     },
+     {
+      "id": "e10",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-2c9274340d5d4490480358f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Evenwel mogen inlichtingen die werden ingewonnen tijdens de uitoefening van plichten voorgeschreven door de\nrechterlijke overheid slechts worden meegedeeld mits uitdrukkelijke machtiging van deze laatste."
+     },
+     {
+      "id": "e11",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-2c9274340d5d4490480358f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een dossier wordt overgemaakt aan de administratie waarvan de inspectiedienst afhangt, of aan de\nbevoegde instelling om over de bevindingen van het onderzoek te beslissen, worden de rechten pas hersteld\nnadat de bevoegde administratie of instelling heeft beslist over het resultaat van het onderzoek.]1"
+     },
+     {
+      "id": "e12",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-28a869820e5092b1495bd5f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De beperking bedoeld in § 1, eerste lid, heeft geen betrekking op de gegevens die losstaan van het voorwerp\nvan het onderzoek dat of van de controle die de weigering van de beperking van de verwerking rechtvaardigt."
+     },
+     {
+      "id": "e13",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-699213a143fc8b48af97ad9a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan achterwege worden gelaten wanneer de verstrekking daarvan één van de doelstellingen genoemd\nin § 1, tweede lid, zou ondermijnen."
+     },
+     {
+      "id": "e14",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-699213a143fc8b48af97ad9a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "schriftelijk, onverwijld, en in ieder geval binnen één maand na de ontvangst van het verzoek, over iedere\nweigering of beperking van zijn recht op beperking van de verwerking van de hem betreffende\npersoonsgegevens alsook van de redenen voor deze weigering of beperking."
+     },
+     {
+      "id": "e15",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-699213a143fc8b48af97ad9a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan die termijn indien nodig met nog eens twee maanden worden verlengd. De\nverwerkingsverantwoordelijke stelt de betrokkene binnen één maand na ontvangst van het verzoek in kennis van\ndeze verlenging en van de redenen voor het uitstel."
+     },
+     {
+      "id": "e16",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-28a869820e5092b1495bd5f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De duur van de voorbereidende werkzaamheden, bedoeld in § 2, tweede lid, gedurende dewelke artikel 18 van\nde algemene verordening gegevensbescherming niet van toepassing is, mag niet meer bedragen dan één jaar\nvanaf de ontvangst van het verzoek dat is ingediend in toepassing van dit artikel 18."
+     },
+     {
+      "id": "e17",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-2c9274340d5d4490480358f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij W 2018-09-05/01, art. 67, 030; Inwerkingtreding : 10-09-2018>"
+     },
+     {
+      "id": "e18",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-2c9274340d5d4490480358f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<W 2023-05-13/17, art. 36, 060; Inwerkingtreding : 22-06-2023>"
+     },
+     {
+      "id": "e19",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-9a97a2a57c6689745849a4f9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met een maximale bewaartermijn die [2 vijf jaar]2 na de\ndefinitieve beëindiging van de rechterlijke, administratieve en buitengerechtelijke procedures en beroepen die\nvoortvloeien uit de beperking van de rechten van de betrokkene bedoeld in het eerste lid niet mag overschrijden."
+     }
+    ],
+    "actor": {
+     "text": "The social inspection services and the other services listed in § 1, as controllers of the personal data.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "May postpone, limit or exclude the right to restriction of processing of art. 18 of the General Data Protection Regulation, to safeguard the general-interest objectives of social security.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The processing serves the preparation, organisation, management and follow-up of investigations by these services, including procedures for an administrative fine or sanction.",
+      "evidenceIds": [
+       "e2"
+      ]
+     },
+     {
+      "text": "The derogation applies while the person is under control or investigation or related preparatory work, and while the listed services handle the documents to bring proceedings.",
+      "evidenceIds": [
+       "e3"
+      ]
+     },
+     {
+      "text": "It applies only insofar as using the right would harm the control, the investigation or the preparatory work, or threatens to breach the secrecy of the criminal investigation or the safety of persons.",
+      "evidenceIds": [
+       "e4"
+      ]
+     },
+     {
+      "text": "The data protection officer of the controller confirms receipt of the request, gives the factual or legal reasons, keeps them available for the Data Protection Authority, and informs the person of the possibility of a complaint to that Authority and an appeal to a court.",
+      "evidenceIds": [
+       "e5",
+       "e6",
+       "e7"
+      ]
+     },
+     {
+      "text": "The exception is lifted at once after the control or investigation is closed, except in the two cases of transfer below.",
+      "evidenceIds": [
+       "e8"
+      ]
+     },
+     {
+      "text": "If the file goes to the judicial authorities, the rights are restored only after their authorisation or after the judicial phase has ended and, where applicable, after the service for administrative fines has decided. Information gathered on the instructions of the judicial authorities may be disclosed only with their express authorisation.",
+      "evidenceIds": [
+       "e9",
+       "e10"
+      ]
+     },
+     {
+      "text": "If the file goes to the administration or institution that decides on the findings, the rights are restored only after that decision.",
+      "evidenceIds": [
+       "e11"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "The derogation does not cover data unrelated to the subject of the investigation or control that justifies it.",
+      "evidenceIds": [
+       "e12"
+      ]
+     },
+     {
+      "text": "The information about a refusal or limitation may be omitted if giving it would undermine one of the objectives named in § 1, second paragraph.",
+      "evidenceIds": [
+       "e13"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "The data protection officer informs the person in writing of a refusal or limitation and its reasons, without delay and at the latest one month after receipt of the request. That period can be extended by two months where needed; the controller informs the person of the extension and its reasons within one month after receipt.",
+      "evidenceIds": [
+       "e14",
+       "e15"
+      ]
+     },
+     {
+      "text": "The preparatory work during which the right is not applied may last at most one year from receipt of the request. This limit is stated for the preparatory work only.",
+      "evidenceIds": [
+       "e16"
+      ]
+     },
+     {
+      "text": "Inserted from 10 September 2018 and amended from 22 June 2023 according to the publisher.",
+      "evidenceIds": [
+       "e17",
+       "e18"
+      ]
+     }
+    ],
+    "quantities": [
+     {
+      "text": "Data resulting from the derogation are kept no longer than necessary and at most five years after the final end of the proceedings and appeals. Exceptions apply to archiving, research and statistics.",
+      "evidenceIds": [
+       "e19"
+      ]
+     }
+    ],
+    "limitations": [
+     "Art. 23 of the General Data Protection Regulation sets its own requirements for such restrictions, including necessity and proportionality. They were not examined for this record, and whether a restriction is justified in a given case is UNKNOWN.",
+     "These rules apply to the inspection services as controllers. They do not allow an employer to refuse a request of a worker.",
+     "Read in the archived Justel consolidation of the Social Penal Code, PDF dated 10 September 2026, with amendments published up to 1 June 2026. The Gazette texts of the amending Acts, the French and German texts and later amendments were not read.",
+     "Split on 23 December 2026 from lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b; this record states only the right to restriction of processing (art. 100/17).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Atomic successor: the right to restriction of processing (art. 100/17)."
+     }
+    ],
+    "review": null
+   },
+   "lk-f6ac47c3-f0e8-47d1-99aa-ce85ef635101": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-f6ac47c3-f0e8-47d1-99aa-ce85ef635101",
+    "kind": "deadline",
+    "title": "Book 7: rebuttable presumption that a defect in a digital product existed at delivery (Civil Code art. 7.2.49, from 1 September 2027)",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-600e2dda-9c52-4d23-9743-554e20fddcca"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-390e0805b7582151bd7f8986",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het conformiteitsgebrek bij een contract tot levering van een digitaal product dat een enkele levering of een reeks afzonderlijke leveringen omvat, dat binnen een jaar vanaf de levering aan het licht komt, wordt vermoed, tot bewijs van het tegendeel, te hebben bestaan bij de levering."
+     },
+     {
+      "id": "e2",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-390e0805b7582151bd7f8986",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij continue levering gedurende een bepaalde periode is het vermoeden van toepassing gedurende deze periode."
+     },
+     {
+      "id": "e3",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-390e0805b7582151bd7f8986",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Om na te gaan of de oorzaak van een conformiteitsgebrek van het digitale product toe te schrijven is aan de digitale omgeving van de consument op de tijdstippen bepaald in paragraaf 1, werkt de consument samen met de onderneming, voor zover dit redelijkerwijze mogelijk en noodzakelijk is. De medewerkingsplicht wordt beperkt tot de technisch beschikbare middelen die voor de consument het minst ingrijpend zijn."
+     },
+     {
+      "id": "e4",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-390e0805b7582151bd7f8986",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het vermoeden bedoeld in paragraaf 1, is niet van toepassing wanneer de onderneming aantoont dat de digitale omgeving van de consument niet compatibel is met de technische vereisten van het digitale product en de onderneming de consument voor de contractsluiting op duidelijke en begrijpelijke wijze op de hoogte heeft gesteld van deze vereisten."
+     },
+     {
+      "id": "e5",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-390e0805b7582151bd7f8986",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als de consument verzuimt samen te werken en als de onderneming de consument voor de contractsluiting op duidelijke en begrijpelijke wijze van deze vereiste op de hoogte heeft gesteld, draagt de consument de bewijslast van het bestaan van het conformiteitsgebrek op de tijdstippen bepaald in paragraaf 1."
+     },
+     {
+      "id": "e6",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-a1b1b703e0b194d9db44abbe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze wet treedt in werking op de eerste dag van de twaalfde maand na die waarin ze is bekendgemaakt in het Belgisch Staatsblad."
+     },
+     {
+      "id": "e7",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-da7fd04b0ab41bd3c847781a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Publicatie: 23 september 2026"
+     },
+     {
+      "id": "e8",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-9b050d20d4c883a5b70e6267",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van boek 7 van het Burgerlijk Wetboek zijn van toepassing op alle rechtshandelingen en rechtsfeiten die hebben plaatsgevonden na de inwerkingtreding van deze wet.\nTenzij partijen anders zijn overeengekomen, zijn die bepalingen niet van toepassing en blijven de vorige regels van toepassing:\n1° op de toekomstige gevolgen van rechtshandelingen en rechtsfeiten die hebben plaatsgevonden voor de inwerkingtreding van deze wet;\n2° in afwijking van het eerste lid, op rechtshandelingen en rechtsfeiten die hebben plaatsgevonden na de inwerkingtreding van deze wet die betrekking hebben op een verbintenis ontstaan uit een rechtshandeling die of een rechtsfeit dat heeft plaatsgevonden voor de inwerkingtreding van deze wet."
+     }
+    ],
+    "actor": {
+     "text": "The undertaking that supplied a digital product to a consumer.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "Must rebut the presumption that a lack of conformity that comes to light within one year from delivery existed at delivery, for a single delivery or a series of separate deliveries.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "For continuous supply over a period the presumption applies during that period.",
+      "evidenceIds": [
+       "e2"
+      ]
+     },
+     {
+      "text": "To find out whether the cause lies in the digital environment of the consumer, the consumer cooperates with the undertaking in so far as this is reasonably possible and necessary, limited to the technically available means that are least intrusive for the consumer.",
+      "evidenceIds": [
+       "e3"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "The presumption does not apply if the undertaking shows that the digital environment of the consumer is not compatible with the technical requirements of the product and that it informed the consumer of those requirements in a clear and comprehensible way before the contract was concluded.",
+      "evidenceIds": [
+       "e4"
+      ]
+     },
+     {
+      "text": "If the consumer fails to cooperate and the undertaking informed the consumer clearly and comprehensibly of that requirement before the contract was concluded, the consumer bears the burden of proof that the lack of conformity existed at the times of § 1.",
+      "evidenceIds": [
+       "e5"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "In force from 1 September 2027: the first day of the twelfth month after the month of publication, 23 September 2026 (art. 50). Book 7 applies to legal acts and facts after that date. Unless the parties agree otherwise, the earlier rules continue to apply to the future effects of earlier acts and facts and to later acts and facts that relate to an obligation from an earlier act or fact (art. 49).",
+      "evidenceIds": [
+       "e6",
+       "e7",
+       "e8"
+      ]
+     }
+    ],
+    "quantities": [
+     {
+      "text": "One year from delivery.",
+      "evidenceIds": [
+       "e1"
+      ]
+     }
+    ],
+    "limitations": [
+     "Act of 22 July 2026 with Book 7 of the Civil Code (numac 2026005775), read in the archived Justel copy. According to that copy the Acts of 27 August and 19 October 2026 changed only art. 2 of the Act, which contains the text of Book 7. The text here is the consolidated text of that copy; the two amending Acts themselves were not read.",
+     "The rules that apply before 1 September 2027 were not examined for this record and stay UNKNOWN here.",
+     "This is a rule on the burden of proof, not a guarantee period. Art. 7.2.50 sets the guarantee periods and is not covered here.",
+     "The contracts excluded by art. 7.2.40 fall outside these rules.",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "review": null,
+    "authorityType": "LEGISLATION"
+   },
+   "lk-f9547b27-8111-4f15-b752-f041d732adba": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-f9547b27-8111-4f15-b752-f041d732adba",
+    "kind": "amendment",
+    "title": "Companies and Associations Code art. 1:10, § 1 (new text, from 1 September 2027): the company bears the risk of property contributed in ownership, unless otherwise agreed",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-600e2dda-9c52-4d23-9743-554e20fddcca"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-9ce86beda78f17f9b5f64360",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In artikel 1:10 van het Wetboek van vennootschappen en verenigingen, gewijzigd bij de wet van 28 april 2022, wordt paragraaf 1 als volgt vervangen:\n\" § 1. Tenzij anders is overeengekomen, draagt de vennootschap overeenkomstig artikel 5.80 van het Burgerlijk Wetboek het risico van het goed dat het voorwerp is van een inbreng in eigendom.\"."
+     },
+     {
+      "id": "e2",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-a1b1b703e0b194d9db44abbe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze wet treedt in werking op de eerste dag van de twaalfde maand na die waarin ze is bekendgemaakt in het Belgisch Staatsblad."
+     },
+     {
+      "id": "e3",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-a1b1b703e0b194d9db44abbe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van het eerste lid treden de artikelen 6, 8, 11, 14 en 15 in werking de tiende dag na de bekendmaking van deze wet in het Belgisch Staatsblad."
+     },
+     {
+      "id": "e4",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-da7fd04b0ab41bd3c847781a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Publicatie: 23 september 2026"
+     }
+    ],
+    "actor": {
+     "text": "The company that receives a contribution in ownership.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "Bears the risk of the contributed property in accordance with art. 5.80 of the Civil Code.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "conditions": [],
+    "exceptions": [
+     {
+      "text": "The parties may agree otherwise.",
+      "evidenceIds": [
+       "e1"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "In force from 1 September 2027. Art. 21 of the Act of 22 July 2026 replaces art. 1:10, § 1, and is not among the articles that start earlier (art. 50).",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ]
+     }
+    ],
+    "quantities": [],
+    "limitations": [
+     "Act of 22 July 2026 (numac 2026005775), art. 21, read in the archived Justel copy. The article amends the Companies and Associations Code; it is not a rule of Book 7 of the Civil Code.",
+     "The transitional rule of art. 49 speaks of the provisions of Book 7. Whether it also covers art. 21 is UNKNOWN.",
+     "The wording of art. 1:10 that applies until 31 August 2027 was not read and stays UNKNOWN.",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "review": null,
+    "authorityType": "LEGISLATION"
+   },
+   "lk-fb78d612-27a7-4af7-adea-575cf340fdf1": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-fb78d612-27a7-4af7-adea-575cf340fdf1",
+    "kind": "obligation",
+    "title": "Book 7: after dissolution the undertaking makes content other than personal data available to the consumer on request (Civil Code art. 7.2.59, § 5, from 1 September 2027)",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-600e2dda-9c52-4d23-9743-554e20fddcca"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-6d4cf7182e8a0e67d6a90262",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Behalve in de situaties bedoeld in het tweede lid, 1° tot 3°, maakt de onderneming op verzoek van de consument alle andere inhoud dan persoonsgegevens beschikbaar die de consument bij het gebruik van het door de onderneming geleverde digitale product had verstrekt of gecreëerd."
+     },
+     {
+      "id": "e2",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-6d4cf7182e8a0e67d6a90262",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij ontbinding betaalt de onderneming de consument alle in het kader van het contract ontvangen bedragen terug."
+     },
+     {
+      "id": "e3",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-6d4cf7182e8a0e67d6a90262",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De consument heeft het recht die digitale inhoud kosteloos op te vragen binnen een redelijke termijn, in een gangbaar en machinaal leesbaar gegevensformaat en zonder belemmeringen door de onderneming."
+     },
+     {
+      "id": "e4",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-1d0d7be70e3c4138c56aacae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 1. Bij een conformiteitsgebrek heeft de consument in tweede instantie recht op prijsvermindering of ontbinding, enkel in de volgende gevallen:\n1° de onderneming heeft het goed niet overeenkomstig artikel 7.2.54 tot 7.2.56 hersteld of vervangen of heeft geweigerd dit te doen;\n2° een conformiteitsgebrek blijft bestaan ondanks de poging van de onderneming tot herstelling of vervanging;\n3° een conformiteitsgebrek is zo ernstig dat de prijsvermindering of de ontbinding onmiddellijk gerechtvaardigd zijn; of\n4° uit de omstandigheden of een verklaring van de onderneming duidelijk blijkt dat zij niet binnen een redelijke termijn of zonder ernstige overlast voor de consument het goed zal herstellen of vervangen."
+     },
+     {
+      "id": "e5",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-40c9d47f5349a42df7fb80f4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 3. Als de consument het contract ontbindt overeenkomstig paragraaf 2, is artikel 7.2.59 van overeenkomstige toepassing."
+     },
+     {
+      "id": "e6",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-6d4cf7182e8a0e67d6a90262",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De onderneming ziet af van het gebruik van andere inhoud dan persoonsgegevens die de consument had verstrekt of gecreëerd bij het gebruik van het geleverde digitale product, behalve als die inhoud:\n1° geen nut heeft buiten de context van het geleverde digitale product;\n2° alleen verband houdt met de activiteit van de consument bij het gebruik van het geleverde digitale product;\n3° door de onderneming met andere gegevens is samengevoegd en niet of alleen met bovenmatige inspanningen kan worden ontvlochten; of\n4° door de consument en anderen gezamenlijk is gegenereerd, en andere consumenten die inhoud kunnen blijven gebruiken."
+     },
+     {
+      "id": "e7",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-a1b1b703e0b194d9db44abbe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze wet treedt in werking op de eerste dag van de twaalfde maand na die waarin ze is bekendgemaakt in het Belgisch Staatsblad."
+     },
+     {
+      "id": "e8",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-da7fd04b0ab41bd3c847781a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Publicatie: 23 september 2026"
+     },
+     {
+      "id": "e9",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-9b050d20d4c883a5b70e6267",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van boek 7 van het Burgerlijk Wetboek zijn van toepassing op alle rechtshandelingen en rechtsfeiten die hebben plaatsgevonden na de inwerkingtreding van deze wet.\nTenzij partijen anders zijn overeengekomen, zijn die bepalingen niet van toepassing en blijven de vorige regels van toepassing:\n1° op de toekomstige gevolgen van rechtshandelingen en rechtsfeiten die hebben plaatsgevonden voor de inwerkingtreding van deze wet;\n2° in afwijking van het eerste lid, op rechtshandelingen en rechtsfeiten die hebben plaatsgevonden na de inwerkingtreding van deze wet die betrekking hebben op een verbintenis ontstaan uit een rechtshandeling die of een rechtsfeit dat heeft plaatsgevonden voor de inwerkingtreding van deze wet."
+     }
+    ],
+    "actor": {
+     "text": "The undertaking that supplied a digital product under a contract that the consumer dissolved.",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ]
+    },
+    "action": {
+     "text": "On request makes available to the consumer all content other than personal data that the consumer provided or created when using the digital product. The consumer may obtain it free of charge, within a reasonable time, in a commonly used and machine-readable format and without hindrance.",
+     "evidenceIds": [
+      "e1",
+      "e3"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The contract for the digital product was dissolved; dissolution is a remedy for lack of conformity under art. 7.2.57 and applies by analogy after a change under art. 7.2.62, § 2.",
+      "evidenceIds": [
+       "e4",
+       "e5"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "There is no such duty for content that 1° has no use outside the context of the digital product; 2° relates only to the activity of the consumer when using it; or 3° was combined with other data by the undertaking and cannot be separated, or only with disproportionate effort.",
+      "evidenceIds": [
+       "e1",
+       "e6"
+      ]
+     },
+     {
+      "text": "Content generated jointly by the consumer and others (4°) must still be made available on request. Case 4° only allows the undertaking to go on using that content where other consumers can continue to use it.",
+      "evidenceIds": [
+       "e6",
+       "e1"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "In force from 1 September 2027: the first day of the twelfth month after the month of publication, 23 September 2026 (art. 50). Book 7 applies to legal acts and facts after that date. Unless the parties agree otherwise, the earlier rules continue to apply to the future effects of earlier acts and facts and to later acts and facts that relate to an obligation from an earlier act or fact (art. 49).",
+      "evidenceIds": [
+       "e7",
+       "e8",
+       "e9"
+      ]
+     }
+    ],
+    "quantities": [],
+    "limitations": [
+     "Act of 22 July 2026 with Book 7 of the Civil Code (numac 2026005775), read in the archived Justel copy. According to that copy the Acts of 27 August and 19 October 2026 changed only art. 2 of the Act, which contains the text of Book 7. The text here is the consolidated text of that copy; the two amending Acts themselves were not read.",
+     "The rules that apply before 1 September 2027 were not examined for this record and stay UNKNOWN here.",
+     "Personal data follow the General Data Protection Regulation, which has its own right to portability.",
+     "The contracts excluded by art. 7.2.40 fall outside these rules.",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "review": null,
+    "authorityType": "LEGISLATION"
+   }
+  }
+ },
+ "baseCommit": "66d99d7c8e5ac9277415bebe8be21f564031ab0b",
+ "createdAt": "2026-12-23T18:38:05Z",
+ "actor": {
+  "family": "Opus"
+ }
+}
