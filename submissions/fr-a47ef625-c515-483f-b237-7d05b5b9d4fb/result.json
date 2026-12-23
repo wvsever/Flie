@@ -1,0 +1,593 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8b87a5b6375810d5dfcfca4e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "139066c3ebfbeb4de67296d5b8b9b3cf631b372f",
+  "startedAt": "2026-12-23T12:35:31Z",
+  "completedAt": "2026-12-23T12:42:24Z",
+  "assigned": [
+    "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+    "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+    "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+    "lk-7c49be52-b2ac-41c1-a4ea-802e398bcdc5",
+    "lk-8a055ea1-2ee8-48ae-8c96-f060c69b3ba8",
+    "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+    "lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+      "inputSha256": "08980f0f6bf06b7f7a59a4c31174e291b2d48a6c7bb4cd828bfe4304b2dd39bc",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e8",
+            "e12"
+          ],
+          "explanation": "True duplicate: the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), each read with art. 4.4, state the same exemptions of chapter 4 of the vrijstellingsbesluit, and also the delimited-seaport values that this record leaves out. Checked against arts. 4.1 to 4.4 of the archived Justel text (updates to 26 November 2026; points 4.1, 5°, 4.2, 4° and 4.3, 5° as replaced from 1 March 2026), whose wording this record otherwise reproduces correctly.",
+          "proposedCorrection": "Merge into the three atomic records: keep lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3); mark this record MERGED with MERGED_FROM back-edges on the kept records.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record joins three separate exemptions (arts. 4.1, 4.2 and 4.3), each with its own conditions; the merge into the atomic records resolves this.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c05ab76186f3e24bedc530ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-236bb62c07b42eac8ea5d508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d9f5c361efa5e4b5b131b6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9d51ed3810aca06b209473a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e586142a503bf3c9bab36661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d1597d3f5001aec0d828a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8480e827bb4a07e1d8e9a372",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ea61b9b53b4a54371e22903",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "08980f0f6bf06b7f7a59a4c31174e291b2d48a6c7bb4cd828bfe4304b2dd39bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Exemptions for constructions, paving and buildings on a company's own site in an industrial area in Flanders apply to construction companies' yards and to works they carry out for industrial clients.",
+        "blind": false
+      },
+      "notes": "Content verified against arts. 4.1-4.4 (Justel, chapter 4 not amended by the decrees of 10 July or 16 October 2026). Disposition is MERGE only because the atomic successors already exist and are ACTIVE."
+    },
+    {
+      "propositionId": "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+      "inputSha256": "8b96822fc29e8f5c6ec9a30501f6e083556c0faa7ec4062a9b36ccb21d6f2cb4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "evidenceIds": [
+            "e5",
+            "e17",
+            "e7",
+            "e16"
+          ],
+          "explanation": "The record joins three rules with different actors and triggers: (1) GIPOD decree art. 16, §§ 1-2: the administrative fine of EUR 100-10,000 on a person after a sixth breach, with its cumulative conditions, one-year limit and notification; (2) implementing decree art. 5, second paragraph: on every established breach the designated agency staff member puts the person on notice by registered letter with a period to comply (actor: agency staff; trigger: each breach, not the sixth); (3) implementing decree art. 5, fifth paragraph: payment within thirty days after the decision becomes final (trigger: final decision). The record itself states that it should be read as separate rules. The binding texts read in the archived Codex consolidations (art. 16 version from 10 May 2021; art. 5 version from 1 January 2017) are otherwise reproduced accurately, as are the no-fine rules of arts. 3/1, 3/4 and 3/6 (versions from 13 November 2022).",
+          "proposedCorrection": "Split into: (a) the fine rule of decree art. 16, §§ 1-2 with the exception of implementing arts. 3/1, 3/4 and 3/6 and the amount criteria of implementing art. 5; (b) the agency's notice of default by registered letter on each established breach (implementing art. 5, second paragraph); (c) the thirty-day payment term after the decision becomes final (implementing art. 5, fifth paragraph). Mark this record SPLIT with successor links.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "evidenceIds": [
+            "e16"
+          ],
+          "explanation": "Implementing art. 5 says 'Als de betrokkene niet in beroep gaat, is dat binnen de termijn van dertig dagen vanaf de datum van de afgifte op de post ...'; the sentence is elliptic and could also be read as fixing when the decision becomes final rather than the payment period. The record's reading is plausible but should be marked as an interpretation.",
+          "proposedCorrection": "Quote the sentence and note that the record reads it as the payment period when no appeal is lodged.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa0ae0fafc468d2499bd6c48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06f83c8ee913496b1538646d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2b0b16fbbbc1179e8356b10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29a04919abea69b89f1778e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce8f9b9236a6225b330dcae6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7ea911ef6c876803c389bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ba41ae5ca58bcb867915458",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-220effd103562ed007ae41cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ecd975e8673189c934d48e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d887c9cd3ff24e849571945",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffbc8ce116323716dfd7c969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9124e3d03ffe1aaa5b927841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f45ac8d16b95d36e5603d47f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-911b23bc18cecff24535c2fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb7df2ba234f5c50c9c3969c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7508b6b71c7fb2c750d6f1c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b319cc7cf0416d53eb20f55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4485e513dc3cafe28391e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45121a5109f35855d9d13502",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8b96822fc29e8f5c6ec9a30501f6e083556c0faa7ec4062a9b36ccb21d6f2cb4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that open the public road for earthworks or works are initiators bound by GIPOD decree arts. 8 to 13, so the fine regime applies to them.",
+        "blind": true
+      },
+      "notes": "The KLIP/GIPOD amendment decree of 30 January 2026 (archived Justel) was read: it amends only art. 1, 1° of the implementing decree and the KLIP fee decree, not art. 5 or the decree's art. 16. No other ACTIVE record states this fine rule."
+    },
+    {
+      "propositionId": "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+      "inputSha256": "2143af694a9406a5769cdc4dd47766a16703672e7f9717f5e863d2a657a15e4e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record covers the three paragraphs of art. 17 (custody report and copy; keeping, return and suspension of return; disposal after ninety days). These are successive stages of one custody procedure for the same goods and the same custodian, each depending on the previous one, so the binding text does not require a split; separate records per paragraph would only be an editorial improvement.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f835b318c6f78e5c1cc394f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50262597b9939577d1552427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cda132b27b724c7d918d11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76aea3365bdd8ad7183fccf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12346bfad00a80e84e5d5947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Kaderdecreet Vlaamse Handhaving art. 71 (archived Codex consolidation, flemish-enforcement-framework-decree-2023-codex) was not re-read in this review; the record's limitation quoting art. 71, § 1, second paragraph was not independently verified."
+      ],
+      "attestation": {
+        "propositionSha256": "2143af694a9406a5769cdc4dd47766a16703672e7f9717f5e863d2a657a15e4e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Equipment or materials of a construction company can be removed and stored during ex officio execution of a spatial-planning or environmental restoration or security decision on its site.",
+        "blind": false
+      },
+      "notes": "Verified against art. 17 §§ 1-3 and art. 25, 3° of the archived Codex text (single version of each from 1 April 2026): actors, the copy recipients, the suspension rule and its limitation to storage costs where no right holder is the offender or an art. 71 § 2 holder, the sale-first order, the disproportionate-cost exception, the reasonable-efforts duty and the fourteen-day bar with its hazardous/perishable exception are all stated correctly. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-7c49be52-b2ac-41c1-a4ea-802e398bcdc5",
+      "inputSha256": "285ccf032e003f809a56fcade75d0a0e370d593ce486cab2279b4a6254810cb7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e8"
+          ],
+          "explanation": "The record joins three independent exemptions of chapter 13 of the vrijstellingsbesluit: art. 13.1 (demolishing or removing installations or constructions covered by the decree, no conditions of its own), art. 13.2, first paragraph (complete demolition of free-standing structures, subject to the four requirements) and art. 13.2, second paragraph (complete or partial demolition of pavements not in the heritage inventory). Each applies on its own with different conditions, so the record has to state in its conditions which requirement belongs to which exemption; separate records are needed for one rule per record. The wording, volume thresholds ('groter dan' 1000 m³, 5000 m³, 250 m³), the single-family-house exception and the heritage-area addition from 24 August 2024 match the archived Justel text (updates to 26 November 2026).",
+          "proposedCorrection": "Split into three records: art. 13.1; art. 13.2, first paragraph, with its four requirements; art. 13.2, second paragraph (pavements). Mark this record SPLIT with successor links.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3775510372d460760d7d5e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efc534bfca2b33939fbe954b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0887e8391b47c67ebce7d3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b71a12493a95ced571d2f1a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "285ccf032e003f809a56fcade75d0a0e370d593ce486cab2279b4a6254810cb7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Demolition contractors and construction companies carry out the demolitions that these exemptions cover.",
+        "blind": false
+      },
+      "notes": "Art. 13.3 (pylons and masts) correctly left out. No other ACTIVE record states these exemptions."
+    },
+    {
+      "propositionId": "lk-8a055ea1-2ee8-48ae-8c96-f060c69b3ba8",
+      "inputSha256": "8734073521e3af2c4ba9b95f01eac4a7c15eea470277bbe770aae648136c0c8c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "Addendum B25 of annex 2 to the Omgevingsvergunningsbesluit contains two separate requirements with different triggers and consequences: question 1 (every project: state whether it lies in a flood-prone area and, if so, motivate how this is taken into account) and question 2 (only works in a watercourse bed without authorisation or within the five-metre easement zone along an unnavigable watercourse: add detailed plans for the watercourse manager's authorisation or advice, with the separate request under the notification procedure). The record admits that it joins two form questions with different triggers. One rule per record requires separate records.",
+          "proposedCorrection": "Split into (a) the flood-prone-area statement and motivation of B25, question 1, and (b) the detailed-plans requirement for watercourse works of B25, question 2, with the notification-procedure statement as its condition. Mark this record SPLIT with successor links.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived Codex consolidation holds later partial versions of annex 2 from 3 November 2026 (for example the version containing addendum E3), which refer to the addendum as 'addendum B25 Water'; the B25 text itself appears only in the version from 1 December 2025, with no end date. The limitation should say this instead of only 'not verified', and the successor records should state that the B25 wording may have been renamed or changed from 3 November 2026.",
+          "proposedCorrection": "Add to the limitation that annex 2 has partial versions from 3 November 2026 that call the addendum 'B25 Water' and that whether its wording changed is not established from the archive.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2049b53d8cd3f5477dfc1d31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05e9afb5583136f27dcc912b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-550ecbbf195299025ac43477",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending decree that produced the 3 November 2026 versions of annex 2 to the Omgevingsvergunningsbesluit (not identified in the archive); needed to know whether addendum B25 was replaced."
+      ],
+      "attestation": {
+        "propositionSha256": "8734073521e3af2c4ba9b95f01eac4a7c15eea470277bbe770aae648136c0c8c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies file or prepare environmental permit applications and notifications for urban-development works, including works near watercourses and in flood-prone areas.",
+        "blind": true
+      },
+      "notes": "Quotations match annex 2 (version from 1 December 2025) of the archived Codex consolidation. The form is an annex to the decree; the statement that no authorisation can be obtained under the notification procedure summarises other rules (Act of 28 December 1967), as the record's limitation says. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+      "inputSha256": "2da513a3753be69861615891e61c944b7f8af01fd1671e6782307ec282405f71",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e5"
+          ],
+          "explanation": "The repeals of art. 20 take effect with the decree's entry into force under art. 25, 3°, so commencement and repeal form one amendment rule; but the action also states that art. 25, 1° brings most chapters of the decree of 26 April 2024 into force, which is a separate effect on another instrument and is not in the title. Moving it to its own record or to a limitation would make the record cleaner.",
+          "proposedCorrection": "Drop the art. 25, 1° commencement of the decree of 26 April 2024 from the action (keep it as a limitation or a separate record).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 20 repeals six instruments (points 1° to 6°); the title names three as if the list were complete. The limitation mentions points 3°, 5° and 6°, so the claim is not wrong, but the title should say 'among others'.",
+          "proposedCorrection": "Say in the title that the three named decrees are among the six instruments repealed by art. 20.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9821ac0879adc3b2676e99bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76aea3365bdd8ad7183fccf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12346bfad00a80e84e5d5947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a64b06cce5c7f02009f9a9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2da513a3753be69861615891e61c944b7f8af01fd1671e6782307ec282405f71",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The repeal of the stop-order fine decree and of the environmental and spatial-planning enforcement decrees changes the enforcement rules that apply to construction sites in Flanders from 1 April 2026.",
+        "blind": false
+      },
+      "notes": "Verified against arts. 20, 21-25 of the archived Codex text (single versions from 1 April 2026; art. 18 from 29 July 2025, the day after the Gazette of 28 July 2025). No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2",
+      "inputSha256": "02e967ef9657adaf38c583c0a583a68e2ac45d8a5cb734f4d94ff851230705d5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e9"
+          ],
+          "explanation": "The record joins five independent exemptions of art. 2.1 (1° underground constructions, 2° façade and roof works, 2/1° external insulation, 3° solar panels and water heaters, 4° interior renovations). Each point has its own conditions and exceptions: the architect condition applies only to 2° and 4°, the building-line limit only to 2/1°, the plan exception only to 1°, the art. 2.2, 6° heritage exclusion only to 2°, 2/1° and 3°, c) and d), while art. 2.2, 1° to 3° apply to all. The corpus already holds per-point records for other points of the same article (for example 8°/1, 14° and 15°). The text read in the archived Justel consolidation (points as replaced from 1 March 2026; architect sentence added by art. 14 of the decree of 10 July 2026, version from 5 September 2026, art. 19 giving earlier effect only to arts. 1, 11, 12, 13 and 16, 2°) is otherwise stated correctly.",
+          "proposedCorrection": "Split into one record per point (2.1, 1°; 2°; 2/1°; 3°; 4°), each read with the applicable conditions of art. 2.2 and, for 2° and 4°, the architect condition and its timing. Mark this record SPLIT with successor links.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f00e2a788c2e6ac134a12140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ec7e2272857d66f9ddc5c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54638ea71939790ebb0e894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1ceaf5104b91dd7644a623a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71edb344e542537ab763445b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2dda6a8509d14dfed9e7f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f15c4b9fc86725c1d9fe40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241d78e420519f38a6642a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c31a0b43a5a54e9b870430c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "02e967ef9657adaf38c583c0a583a68e2ac45d8a5cb734f4d94ff851230705d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies carry out renovation, insulation, solar and underground works at dwellings that these exemptions cover.",
+        "blind": false
+      },
+      "notes": "The pending annulment actions against arts. 14 and 15 of the decree of 10 July 2026 appear in the Codex commentary of the archived amendment decree and are correctly stated as unresolved. No duplicate ACTIVE record found (lk-4018dec9 covers only the March-September 2026 period of points 2° and 4°)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 139066c3ebfbeb4de67296d5b8b9b3cf631b372f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 139066c3ebfbeb4de67296d5b8b9b3cf631b372f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.0
+    }
+  ],
+  "notes": "Blind FINAL_REVIEW against the archived texts at base commit (Justel vrijstellingsbesluit text to 26 November 2026, Codex GIPOD decree and implementing decree, Codex Omgevingshandhavingsbesluit, Codex Omgevingsvergunningsbesluit annex 2). Members in knownReviewExposure are attested blind false."
+}
