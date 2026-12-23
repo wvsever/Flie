@@ -241,7 +241,8 @@ class DeploymentGate(unittest.TestCase):
         for filename in ("demo-refresh.yml", "deploy.yml"):
             workflow = (HERE.parent / "workflows" / filename).read_text()
             predicates.extend(re.findall(r"--jq '([^'\n]*group_by\(\.check_suite\.id\)[^'\n]*)'", workflow))
-        self.assertEqual(len(predicates), 3)
+        # demo-refresh: trigger suite, candidate commit, merged PR head of a reused verdict; deploy: revision.
+        self.assertEqual(len(predicates), 4)
         self.assertEqual(len(set(predicates)), 1)
         names = ("Lint, test, build, smoke and browser tests",
                  "Static and repository checks", "Build, smoke and operational rehearsals")
@@ -264,6 +265,30 @@ class DeploymentGate(unittest.TestCase):
                 actual = subprocess.check_output(
                     ["jq", "-r", predicate], input=json.dumps({"check_runs": checks}), text=True).strip()
                 self.assertEqual(actual, expected)
+
+    def test_demo_refresh_accepts_reused_verdict_only_with_marker(self):
+        workflow = (HERE.parent / "workflows" / "demo-refresh.yml").read_text()
+        reused = re.findall(r"REUSED_CI='([^'\n]*)'", workflow)
+        self.assertEqual(len(reused), 1)
+        self.assertIn('.parents[1].sha', workflow)
+
+        def check(name, suite=1, app=15368, conclusion="success"):
+            return {"name": name, "app": {"id": app}, "conclusion": conclusion,
+                    "check_suite": {"id": suite}}
+
+        aggregate, marker = "Lint, test, build, smoke and browser tests", "Reuse merge-queue CI result"
+        cases = [
+            ([check(aggregate), check(marker)], "reused"),
+            ([check(aggregate)], "missing"),
+            ([check(marker)], "missing"),
+            ([check(aggregate), check(marker, suite=2)], "missing"),
+            ([check(aggregate), check(marker, app=999)], "missing"),
+            ([check(aggregate), check(marker, conclusion="skipped")], "missing"),
+        ]
+        for checks, expected in cases:
+            actual = subprocess.check_output(
+                ["jq", "-r", reused[0]], input=json.dumps({"check_runs": checks}), text=True).strip()
+            self.assertEqual(actual, expected)
 
 
 if __name__ == "__main__":
