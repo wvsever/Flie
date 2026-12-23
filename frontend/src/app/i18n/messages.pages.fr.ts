@@ -2444,6 +2444,45 @@ export const pagesFr: PageMessages = {
     "Ce jour ou cette heure est encore à venir. Enregistrez ce qui s'est passé.",
   'groundWorks.error.before-request':
     "Les plans ne peuvent pas être reçus avant d'avoir été demandés.",
+  'groundWorks.error.before-notice':
+    'Les transporteurs ne peuvent pas répondre avant d’avoir été avertis.',
+  'groundWorks.pipeline.near':
+    'Travaux à moins de 15 mètres d’une canalisation de transport (par exemple gaz à haute pression ou pétrole)',
+  'groundWorks.pipeline.hint':
+    'Indiquez ce que votre entreprise a fait. Flie ne contacte aucun transporteur ni point de contact et ne dit pas si le travail peut commencer.',
+  'groundWorks.pipeline.notifiedOn': 'Transporteurs avertis le',
+  'groundWorks.pipeline.answeredOn': 'Réponses de tous les transporteurs reçues le',
+  'groundWorks.pipeline.confirmedOn': 'Début confirmé par téléphone le',
+  'groundWorks.pipeline.findingsOn': 'Document de constatation signé le',
+  'groundWorks.pipeline.answersEnd':
+    'Les transporteurs ont quinze jours ouvrables pour répondre : jusqu’au {date}.',
+  'groundWorks.pipeline.confirmBy':
+    'Confirmez le début aux transporteurs par téléphone au plus tard le {date} : au moins trois jours ouvrables avant le jour prévu.',
+  'groundWorks.pipeline.count':
+    'Arrêté royal du 21 septembre 1988, art. 4. L’arrêté ne définit pas le jour ouvrable ; Flie ne compte ni les samedis, ni les dimanches, ni les jours fériés. Non validé par un spécialiste.',
+  'groundWorks.pipeline.title': 'Près d’une canalisation de transport',
+  'groundWorks.pipeline.onSite':
+    'Le document de constatation, signé par le transporteur et l’entrepreneur, doit pouvoir être consulté à tout moment sur le chantier. Laissez en place le marquage de la canalisation.',
+  'groundWorks.pipeline.source':
+    'Arrêté royal du 21 septembre 1988, art. 5. Demandez le document au bureau. Non validé par un spécialiste.',
+  'groundWorks.gas.near': 'Travaux près d’une conduite de distribution de gaz naturel en Flandre',
+  'groundWorks.gas.title': 'Près d’une conduite de gaz (Flandre)',
+  'groundWorks.gas.plans':
+    'Ne commencez pas avant l’arrivée des plans KLIP, et gardez-les sur le chantier pendant toute la durée des travaux (art. 42 et 46).',
+  'groundWorks.gas.brief':
+    'Ceux qui creusent connaissent ces étapes avant la première tranchée (art. 47).',
+  'groundWorks.gas.trench':
+    'Déterminez l’emplacement exact par des tranchées d’essai, creusées uniquement avec des outils à main (art. 42).',
+  'groundWorks.gas.machines':
+    'Pas de terrassement mécanique tout près de la conduite s’il risque de l’endommager, sauf avec une protection adaptée (art. 48, § 5).',
+  'groundWorks.gas.mismatch':
+    'Les plans ne correspondent pas à ce que vous voyez : avertissez tout de suite le gestionnaire du réseau de gaz (art. 43).',
+  'groundWorks.gas.unknown':
+    'Vous trouvez une conduite absente des plans : les gestionnaires de la zone sont contactés pour l’identifier (art. 44).',
+  'groundWorks.gas.damage':
+    'Tout dégât, même au revêtement : avertissez tout de suite le gestionnaire du réseau de gaz (art. 50 et 53).',
+  'groundWorks.gas.source':
+    'Arrêté du Gouvernement flamand du 29 mai 2026 sur la distribution de gaz naturel, chapitre 8, en vigueur depuis le 26 juillet 2026. Une sélection, pas le texte complet. Non validé par un spécialiste.',
   'groundWorks.walloon':
     'Wallonie : la personne qui exécute les travaux en avise, au plus tard dans les 24 heures, le maître de l’ouvrage, le coordinateur-pilote et le bénéficiaire de l’autorisation d’exécution de chantier lorsqu’elle découvre une installation non renseignée sur les documents ou absente de l’endroit indiqué (décret du 30 avril 2009, art. 34, § 1er, en vigueur depuis le 1er avril 2018). S’applique aux chantiers sous, sur ou au-dessus des voiries ou des cours d’eau. Non validé par un spécialiste.',
   'groundWorks.receivedAt':
@@ -2913,6 +2952,14 @@ export const pagesFr: PageMessages = {
     'Terrassements prévus sur {site}, aucun plan enregistré comme reçu. En Flandre, les terrassements ne peuvent commencer qu’après la réception des plans KLIP (décret KLIP, art. 11, § 2, en vigueur au moins depuis le 1er janvier 2016). Les travaux manuels et la force majeure ne demandent pas de demande de plans (art. 8) ; Flie n’en décide pas. Non validé par un spécialiste.',
   'ready.code.ground-region-unknown':
     'Terrassements prévus sur {site} ; la région du chantier n’est pas enregistrée. En Flandre, les terrassements ne commencent qu’après la réception des plans KLIP (décret KLIP, art. 11, § 2). Non validé par un spécialiste.',
+  'ready.code.pipeline-steps':
+    'Travaux près d’une canalisation de transport sur {site}, prévus le {date}. Non enregistré : {steps}.',
+  'ready.pipeline.answers': 'les réponses de tous les transporteurs',
+  'ready.pipeline.confirmation': 'la confirmation du début par téléphone',
+  'ready.pipeline.findings': 'le document de constatation signé',
+  'ready.pipeline.by': 'Téléphonez aux transporteurs au plus tard le {date}.',
+  'ready.pipeline.source':
+    'Arrêté royal du 21 septembre 1988, art. 4 et 5. Les réparations urgentes et les travaux pour un transporteur ou un gestionnaire de réseau suivent d’autres étapes ; Flie ne décide pas lesquelles. Non validé par un spécialiste.',
   'ready.openWorkers': 'Ouvrir Ouvriers',
   'ready.openDossier': 'Ouvrir le dossier',
   // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
@@ -4293,6 +4340,13 @@ export const pagesFr: PageMessages = {
   'econDays.cancel': 'Annuler',
   'econDays.noticeSaved': 'Notification enregistrée.',
   'econDays.noticeRemoved': 'Notification supprimée.',
+  'choices.groundPlans.title': 'Terrassements sans plans des impétrants',
+  'choices.groundPlans.question':
+    'La vérification avant le début doit-elle signaler des terrassements prévus en Flandre sans plans enregistrés comme reçus ?',
+  'choices.groundPlans.on': 'Oui : l’afficher comme conseil',
+  'choices.groundPlans.off': 'Non : ne pas l’inclure dans la vérification',
+  'choices.groundPlans.law':
+    'En Flandre, les terrassements ne peuvent commencer qu’après la réception des plans KLIP (décret KLIP, art. 11, § 2). Retirer ce signalement ne change rien à cette obligation. Non validé par un spécialiste.',
   'choices.economic.title': 'Chômage économique : quels jours comptent pour l’avertissement',
   'choices.economic.question':
     'Quel calcul des quatre jours ouvrables votre entreprise applique-t-elle à l’avertissement d’une suspension complète ?',

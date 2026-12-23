@@ -321,6 +321,23 @@ export class ReadyCheckSection {
       case 'ground-plans-missing':
       case 'ground-region-unknown':
         return this.i18n.t(`ready.code.${item.code}`, { site: item.site ?? '' });
+      // BC27, ADR 0090: what has no day recorded, and the last day to phone where that is open.
+      case 'pipeline-steps': {
+        const steps = item.steps ?? [];
+        const text = this.i18n.t('ready.code.pipeline-steps', {
+          site: item.site ?? '',
+          date: this.i18n.formatLocalDate(item.plannedOn ?? ''),
+          steps: new Intl.ListFormat(this.i18n.locale(), { type: 'conjunction' }).format(
+            steps.map((step) => this.i18n.t(`ready.pipeline.${step}`)),
+          ),
+        });
+        const by = steps.includes('confirmation')
+          ? ` ${this.i18n.t('ready.pipeline.by', {
+              date: this.i18n.formatLocalDate(item.confirmBy ?? ''),
+            })}`
+          : '';
+        return `${text}${by} ${this.i18n.t('ready.pipeline.source')}`;
+      }
       case 'safety-missing':
         return this.i18n.t('ready.code.safety-missing', {
           site: item.site ?? '',

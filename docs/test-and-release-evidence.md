@@ -41,3 +41,4 @@
 | [EV-7a8a8845-fc88-4412-8bed-65cafbf5d03a](test-and-release-evidence-details.md#ev-7a8a8845-fc88-4412-8bed-65cafbf5d03a) | A site's days, crew and contractors counted from the plan (BC37) |
 | [EV-79d10605-3a1e-4def-93d1-18f79265b83a](test-and-release-evidence-details.md#ev-79d10605-3a1e-4def-93d1-18f79265b83a) | What an invoice must state (BC38) |
 | [EV-d02f4257-51e8-49d7-8dca-2c06d89a39a5](test-and-release-evidence-details.md#ev-d02f4257-51e8-49d7-8dca-2c06d89a39a5) | Ten-year insurance and contractor recognition in the dossier (BC36) |
+| [EV-24a86d49-8e62-444f-a570-ac0e40d17ba3](test-and-release-evidence-details.md#ev-24a86d49-8e62-444f-a570-ac0e40d17ba3) | Works near a transport pipeline or a gas pipe (BC27) |

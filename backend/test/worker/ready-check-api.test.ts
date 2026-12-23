@@ -512,4 +512,52 @@ describe('the ready-to-start check reads the ground works planned that day', () 
     expect(text).not.toContain(SITE.yard);
     expect((await read(employee)).status).toBe(403);
   });
+
+  // ADR 0090: near a transport pipeline, from the checked day to two weeks later.
+  it('gives the coming orders near a transport pipeline in scope, as steps and never days', async () => {
+    const near = { nearPipeline: true, operatorsNotifiedOn: addDays(today(), -20) };
+    const soon = await order(SITE.harbour, 'Soon (synthetic)', addDays(today(), 4));
+    const elsewhere = await order(SITE.yard, 'Elsewhere (synthetic)');
+    const far = await order(SITE.harbour, 'Far (synthetic)', addDays(today(), 40));
+    const plain = await order(SITE.harbour, 'Plain (synthetic)');
+    await mark(soon, { ...near, operatorsAnsweredOn: today() });
+    await mark(elsewhere, near);
+    await mark(far, near);
+    await mark(plain, {});
+    interface Pipeline {
+      workOrderId: string;
+    }
+    const office = await json<{ pipelineWorks: Pipeline[] }>(await read(admin));
+    expect(office.pipelineWorks.map((entry) => entry.workOrderId)).toEqual([elsewhere, soon]);
+    expect(office.pipelineWorks[1]).toEqual({
+      workOrderId: soon,
+      title: 'Soon (synthetic)',
+      worksiteId: SITE.harbour,
+      worksiteLabel: expect.any(String) as string,
+      country: 'BE',
+      plannedOn: addDays(today(), 4),
+      answered: true,
+      startConfirmed: false,
+      findingsSigned: false,
+    });
+    const crew = await json<{ pipelineWorks: Pipeline[] }>(await read(supervisor));
+    expect(crew.pipelineWorks.map((entry) => entry.workOrderId)).toEqual([soon]);
+  });
+
+  it("follows the company's choice about the note on plans, on until switched off", async () => {
+    expect((await json<{ groundPlansNote: boolean }>(await read(admin))).groundPlansNote).toBe(
+      true,
+    );
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, groundPlansNote: false },
+    });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+    for (const reader of [admin, supervisor])
+      expect((await json<{ groundPlansNote: boolean }>(await read(reader))).groundPlansNote).toBe(
+        false,
+      );
+  });
 });

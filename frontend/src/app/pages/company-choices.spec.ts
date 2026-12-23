@@ -20,6 +20,7 @@ const DEFAULTS: CompanyChoices = {
   workerSignature: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
+  groundPlansNote: true,
   changes: {
     subcontractorCounting: null,
     agencyAttendance: null,
@@ -29,6 +30,7 @@ const DEFAULTS: CompanyChoices = {
     workerInvoiceFields: null,
     workerScreens: null,
     economicNotice: null,
+    groundPlansNote: null,
   },
   version: 0,
 };
@@ -97,6 +99,7 @@ describe('CompanyChoicesPage', () => {
       'Receipts: supplier and invoice number from workers',
       'What a worker’s phone shows',
       'Economic unemployment: which days count for the notice',
+      'Ground works without utility plans',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -175,6 +178,7 @@ describe('CompanyChoicesPage', () => {
       workerSignature: true,
       economicNoticeCount: null,
       economicNoticeAdvice: null,
+      groundPlansNote: true,
       version: 0,
     });
     request.flush({
@@ -233,6 +237,19 @@ describe('CompanyChoicesPage', () => {
     expect(root.querySelector<HTMLSelectElement>('#economic-advice')?.value).toBe(
       'social-secretariat',
     );
+  });
+
+  it('switches the note on ground works without plans off', async () => {
+    await render();
+    expect(radio('groundPlansNote', 'true').checked).toBe(true);
+    radio('groundPlansNote', 'false').click();
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    expect(request.request.body).toMatchObject({ groundPlansNote: false });
+    request.flush({ ...DEFAULTS, groundPlansNote: false, version: 1 });
+    await settle(fixture);
+    expect(radio('groundPlansNote', 'false').checked).toBe(true);
   });
 
   it('does not save a period outside 1 to 30 years', async () => {

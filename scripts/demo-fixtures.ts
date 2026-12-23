@@ -853,6 +853,8 @@ export const GROUND_WORKS: Record<
     /** ADR 0069: an order at the Namur offices, with a finding the office sees the 24-hour note on. */
     readonly walloonTitle: string;
     readonly walloonNote: string;
+    /** ADR 0090: an order at the Gent flats near a transport pipeline, planned for tomorrow. */
+    readonly pipelineTitle: string;
   }
 > = {
   nl: {
@@ -865,6 +867,7 @@ export const GROUND_WORKS: Record<
     klipTitle: 'Sleuf voor de nieuwe elektriciteitsaansluiting',
     walloonTitle: 'Uitgraving voor de regenwaterput',
     walloonNote: 'Gasleiding op 70 cm diepte, niet op de plannen. Werk stilgelegd.',
+    pipelineTitle: 'Rioolaansluiting graven langs de leidingstrook',
   },
   fr: {
     title: 'Tranchée pour l’évacuation vers la rue',
@@ -876,6 +879,7 @@ export const GROUND_WORKS: Record<
     klipTitle: 'Tranchée pour le nouveau raccordement électrique',
     walloonTitle: 'Fouille pour la citerne d’eau de pluie',
     walloonNote: 'Conduite de gaz à 70 cm de profondeur, absente des plans. Travail arrêté.',
+    pipelineTitle: 'Raccordement à l’égout le long de la canalisation de transport',
   },
 };
 

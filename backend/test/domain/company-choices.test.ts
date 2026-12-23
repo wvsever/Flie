@@ -31,7 +31,21 @@ describe('company choices', () => {
       // No legal instrument defines the notice's working days: unknown until the company chooses.
       economicNoticeCount: null,
       economicNoticeAdvice: null,
+      // Accepted by the owner on 16 December 2026; a company may switch it off.
+      groundPlansNote: true,
     });
+  });
+
+  it('keeps the choice about the note on plans when a body leaves it out', () => {
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['groundPlansNote'];
+    const off = { ...DEFAULT_CHOICES, groundPlansNote: false };
+    expect(readChoiceValues(older, off)).toEqual({ ok: true, values: off });
+    expect(readChoiceValues({ ...older, groundPlansNote: 0 })).toEqual({
+      ok: false,
+      field: 'groundPlansNote',
+    });
+    expect(changedCards(DEFAULT_CHOICES, off)).toEqual(['groundPlansNote']);
   });
 
   it('keeps the current worker-screen choices when a body leaves them out, as one card', () => {
