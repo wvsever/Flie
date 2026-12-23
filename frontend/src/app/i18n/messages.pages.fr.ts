@@ -2106,7 +2106,7 @@ export const pagesFr: PageMessages = {
   'agents.create': 'Créer l’agent',
   'agents.key': 'Clé de {name}',
   'agents.keyReady':
-    'Copiez cette clé maintenant et conservez-la là où votre agent lit ses secrets. Flie ne l’affiche qu’une seule fois.',
+    'Copiez cette clé maintenant et conservez-la là où votre agent lit ses secrets. Flie ne l’affiche qu’une seule fois. Le fichier docs/agent-connector.md du dépôt de Flie explique comment connecter votre agent (en anglais).',
   'agents.copy': 'Copier la clé',
   'agents.keyLost':
     'L’agent existe, mais sa clé ne peut plus être affichée. Donnez-lui une nouvelle clé.',
