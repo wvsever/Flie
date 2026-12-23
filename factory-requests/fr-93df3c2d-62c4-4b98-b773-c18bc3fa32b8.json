@@ -1,0 +1,755 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-93df3c2d-62c4-4b98-b773-c18bc3fa32b8",
+  "sessionId": "claude-20261223-b29-rv2",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 754,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a5894a9283bafbdbeeadbacc",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b29-rv2"
+      },
+      "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+      "startedAt": "2026-12-23T10:52:40Z",
+      "completedAt": "2026-12-23T10:57:15Z",
+      "assigned": [
+        "lk-1d823eb7-a39d-4c72-9b56-8e21d4f9a007",
+        "lk-59b2e0da-0c9d-4ad2-91b5-ade8b4e10007",
+        "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+        "lk-a2d8c3f1-a6c2-48f1-9bd3-d1e7a3b20003",
+        "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007",
+        "lk-b72a98d1-73d2-48b6-9fa1-fc7ab2e10007",
+        "lk-b745e90c-a39d-4c72-9b56-8e21d4f9a009",
+        "lk-c39f11a7-e25a-4b13-8c40-8df9b31c0009",
+        "lk-f5c2a876-a39d-4c72-9b56-8e21d4f9a008",
+        "lk-f6a28e30-a16b-46c8-8d3f-7c9e24b10003"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1d823eb7-a39d-4c72-9b56-8e21d4f9a007",
+          "inputSha256": "1195ebb9e3bdb51206e9f4e2dde750b2f86db0c569b33a5ec65a816065e8504d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "The record says only 'subject to exclusions'. The exclusion written for this very band is Article 3(h bis): vehicles above 2.5 and up to 3.5 tonnes used for goods on own account (not for hire or reward) where driving is not the person's main activity. Many construction company vans would fall under it.",
+              "proposedCorrection": "Add Article 3(h bis) as an exception and link lk-c8a9d1f6-a6c2-48f1-9bd3-d1e7a3b20001.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "Article 2(2) and (3) also limit the territory: transport within the Union or between the Union, Switzerland and the EEA; for journeys partly outside, the AETR applies instead. The record only points to Articles 2-3 and the AETR in a limitation.",
+              "proposedCorrection": "State the Article 2(2)-(3) territorial condition.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-aad2f7fedae942cb597b69da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e60dff5f537b72c9c446f65b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6569e28506651d81ff2aa429",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-37b581470751bfb978f8e885",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+          ],
+          "notes": "Negative scenario: a Belgian-only trip with a 3.0 tonne van is outside this limb, as is a combination of exactly 2.5 tonnes.",
+          "attestation": {
+            "propositionSha256": "1195ebb9e3bdb51206e9f4e2dde750b2f86db0c569b33a5ec65a816065e8504d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-59b2e0da-0c9d-4ad2-91b5-ade8b4e10007",
+          "inputSha256": "8dc281b847924fdab38f9bc0ba61ff1f91e3731b34acaffca56b10d859a0ae61",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Article 8(7), directly after the quoted text in the same passage, requires that compensatory rest is taken attached to another rest period of at least nine hours. The record gives only equivalence, en bloc and the deadline, so a stand-alone compensation block would look compliant. No other record on this source covers Article 8(7).",
+              "proposedCorrection": "Quote Article 8(7) and add the condition: the compensation is attached to another rest period of at least nine hours.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "explanation": "The second paragraph of Article 8(6 ter) sets a different timing where two reduced weekly rests are taken consecutively under Article 8(6), third subparagraph (international goods transport): the next weekly rest must be preceded by a rest compensating both. The record presents the end of the third following week as the only deadline.",
+              "proposedCorrection": "Quote the second paragraph and add this special case.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "resolution": "OPEN",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "Two narrower variations are not mentioned: Article 8(6 bis)(b)(ii) counts the three weeks from the end of the derogation period for occasional passenger transport, and Art. 41 of the Belgian Royal Decree of 17 October 2016 waives compensation for charitable truck runs.",
+              "proposedCorrection": "Mention both as out-of-scope variations or link them.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f4",
+              "resolution": "OPEN",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The limitation only says to check national derogations. The archive already holds the Belgian implementation: Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0) disapplies Articles 5 to 9 for listed transport, including vehicles used in connection with sewerage, flood protection, water, gas or electricity services and road maintenance (letter f).",
+              "proposedCorrection": "Name and link Art. 40 of the Royal Decree of 17 October 2016 as the Belgian derogation list for Articles 5 to 9.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e617ee7b741313f1d1130d7b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4455dd00a60f7c85e5ad38fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-031606a623d029d7b553eb17",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2cf6e18a7d42caaa88f745d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3d3da42ac9bc06e3f5ed5c40",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75afb259de943532efa038d0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+          ]
+        },
+        {
+          "propositionId": "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+          "inputSha256": "88069e51e0c4828517bd3661869ae6ba8b7854debcaca662d215cb6349ce9f82",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/evidence/1/quote",
+              "explanation": "The quotation of the split break stops before its operative condition: both parts must be inserted during the driving period in such a way that the first paragraph is complied with. The record instead ties both e1 and e2 to timing 'After 4.5 hours of driving', which reads as if the 15 minute part could follow the 4.5 hours. The word 'qualifying' does not tell the reader what qualifies.",
+              "proposedCorrection": "Extend e2 to 'die elk zodanig tijdens de periode worden ingelast, dat aan de bepalingen van de eerste alinea wordt voldaan' and state that both parts must fall within the driving period so that the 4.5 hour limit is respected.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "The passenger and multi-manning provisions are left as 'require review' although they stand in the same cited article: occasional passenger transport may use two breaks of at least 15 minutes each, and a multi-manned driver may take the 45 minutes in the moving vehicle if not assisting the driver.",
+              "proposedCorrection": "Replace the open note by these two rules with their quotations, or link separate records.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "STALE_NOTE"
+            },
+            {
+              "id": "f3",
+              "resolution": "OPEN",
+              "code": "ATOMICITY",
+              "severity": "INFO",
+              "path": "/timing/0",
+              "explanation": "The 4.5 hours is accumulated driving time (Article 4(q)), not elapsed time.",
+              "proposedCorrection": "Mention that the driving period may be interrupted and is cumulative.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f4",
+              "resolution": "OPEN",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The limitation only says to check national derogations. The archive already holds the Belgian implementation: Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0) disapplies Articles 5 to 9 for listed transport, including vehicles used in connection with sewerage, flood protection, water, gas or electricity services and road maintenance (letter f).",
+              "proposedCorrection": "Name and link Art. 40 of the Royal Decree of 17 October 2016 as the Belgian derogation list for Articles 5 to 9.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6bbf35cc84010e87882d6657",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5037a783b310e8cc0e78f73a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6d594c922620a5b29238f4c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-049ebe81938ca8b78a3398aa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4f7fe687f7fd7a1768902ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75afb259de943532efa038d0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+          ]
+        },
+        {
+          "propositionId": "lk-a2d8c3f1-a6c2-48f1-9bd3-d1e7a3b20003",
+          "inputSha256": "8ebcec193decd8afd31cc874bc02349cfd416669b0d8fe2799a21c59a09cfdb9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "The definition governs the break duty in Article 7, whose record (lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b) is not linked. Article 7 also permits a multi-manned driver to take the break in a moving vehicle if not assisting.",
+              "proposedCorrection": "Consider a DEFINES relation to the Article 7 record.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5037a783b310e8cc0e78f73a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-37b581470751bfb978f8e885",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2cf6e18a7d42caaa88f745d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6bbf35cc84010e87882d6657",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8d96c1641e3841350bc57929",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+          ],
+          "notes": "Negative scenario: a pause during which the driver loads the vehicle is not a break. Article 4(d) read with the definition of 'andere werkzaamheden' in 4(e).",
+          "attestation": {
+            "propositionSha256": "8ebcec193decd8afd31cc874bc02349cfd416669b0d8fe2799a21c59a09cfdb9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007",
+          "inputSha256": "1854553cae4c1c13e9f71c6b2c46e675f3088e5b908ea50cb6bff1ecedb95be5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "explanation": "The derogations are flagged but not stated, although they are in the same passage: Article 8(5) gives multi-manned drivers 30 hours for a new daily rest of at least 9 hours, and Article 8(2 bis) allows up to 25 hours under conditions in occasional passenger transport.",
+              "proposedCorrection": "Move the two derogations to /exceptions with their quotations.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "STALE_NOTE"
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The 24 hours run from the END of the previous daily or weekly rest; the action omits 'end of'.",
+              "proposedCorrection": "Write 'within 24 hours after the end of the previous daily or weekly rest'.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f3",
+              "resolution": "OPEN",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The limitation only says to check national derogations. The archive already holds the Belgian implementation: Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0) disapplies Articles 5 to 9 for listed transport, including vehicles used in connection with sewerage, flood protection, water, gas or electricity services and road maintenance (letter f).",
+              "proposedCorrection": "Name and link Art. 40 of the Royal Decree of 17 October 2016 as the Belgian derogation list for Articles 5 to 9.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-049ebe81938ca8b78a3398aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6bbf35cc84010e87882d6657",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4455dd00a60f7c85e5ad38fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2cf6e18a7d42caaa88f745d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8d96c1641e3841350bc57929",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-09a4cf69ec9516bcb5d89211",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75afb259de943532efa038d0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+          ],
+          "notes": "Negative scenario: a multi-manned driver falls under the 30 hour rule of Article 8(5) instead; the record flags that derogation. Not blind: earlier review note seen in the raw file.",
+          "attestation": {
+            "propositionSha256": "1854553cae4c1c13e9f71c6b2c46e675f3088e5b908ea50cb6bff1ecedb95be5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-b72a98d1-73d2-48b6-9fa1-fc7ab2e10007",
+          "inputSha256": "b4d1ebb76494d9617ba349aefef44a7382745983684d6f5a8a1c3535d27fb830",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "The addressee is the Member State. For a company the practical side is Article 20: the driver keeps the written evidence of a sanction or proceeding.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fe02e3bd2085c3b741d9608b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c4e0ba37c246db2f8ff62221",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6dc1967ce4e34520ac468825",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+          ],
+          "notes": "Negative scenario: a sanction for an infringement committed abroad for which no sanction has yet been imposed stays possible (Article 19(2)).",
+          "attestation": {
+            "propositionSha256": "b4d1ebb76494d9617ba349aefef44a7382745983684d6f5a8a1c3535d27fb830",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b745e90c-a39d-4c72-9b56-8e21d4f9a009",
+          "inputSha256": "b7490098f92bdf7785eb0ee9aa8c914cd389bd5462537e7d103d8e9608e1a1f5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "Article 12 also permits deviation from Article 6(1): to reach a suitable stopping place, and in exceptional circumstances one hour (or two hours after a 30 minute break) to reach home or the operating centre, with compensation. The record does not mention Article 12.",
+              "proposedCorrection": "Reference Article 12 as a further derogation.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "'Week' and 'daily driving time' are defined terms: Monday 00.00 to Sunday 24.00 (Article 4(i)) and accumulated driving between two daily rests, or a daily and a weekly rest (Article 4(k)), not a calendar day.",
+              "proposedCorrection": "Add both definitions.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "resolution": "OPEN",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The limitation only says to check national derogations. The archive already holds the Belgian implementation: Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0) disapplies Articles 5 to 9 for listed transport, including vehicles used in connection with sewerage, flood protection, water, gas or electricity services and road maintenance (letter f).",
+              "proposedCorrection": "Name and link Art. 40 of the Royal Decree of 17 October 2016 as the Belgian derogation list for Articles 5 to 9.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d4f7fe687f7fd7a1768902ed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-692f602701e8a677534ade7b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6bbf35cc84010e87882d6657",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2cf6e18a7d42caaa88f745d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6d594c922620a5b29238f4c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-09a4cf69ec9516bcb5d89211",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75afb259de943532efa038d0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+          ],
+          "notes": "Negative scenario: a third ten-hour day in the same Monday-Sunday week is not covered by the extension. Not blind: earlier review note seen in the raw file.",
+          "attestation": {
+            "propositionSha256": "b7490098f92bdf7785eb0ee9aa8c914cd389bd5462537e7d103d8e9608e1a1f5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-c39f11a7-e25a-4b13-8c40-8df9b31c0009",
+          "inputSha256": "dca8ae0667408c883fd37c379fa7df4dfbbac6d513626cc89aa191e3c53b7d92",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "The later paragraphs of Article 12 (extension by one or two hours to return home or to the base, a parallel handwritten record and compensation before the end of the third week) are separate rules and no record on this source covers them. The title correctly limits this record to safe stopping.",
+              "proposedCorrection": "Consider a separate record for Article 12, second to fifth paragraphs.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-09a4cf69ec9516bcb5d89211",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a694eb58040964469d49c634",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bc58449cd239f4a6ffd73dcd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+          ],
+          "notes": "Negative scenario: the first-paragraph duty does not arise for a planned overrun that is not needed to protect persons, vehicle or load.",
+          "attestation": {
+            "propositionSha256": "dca8ae0667408c883fd37c379fa7df4dfbbac6d513626cc89aa191e3c53b7d92",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f5c2a876-a39d-4c72-9b56-8e21d4f9a008",
+          "inputSha256": "f2f801f383e91d6652971d42cfd8f8313ad6e02771656c236562b59112f49b1b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The Dutch wording ('en die enkel binnen een straal van 100 km ... worden geleverd') can be read as attaching the 100 km limit to delivered goods only, while its position after both limbs supports applying it to both. The record applies it to both (the stricter reading) and only tells the reader to consult the authentic text.",
+              "proposedCorrection": "State the ambiguity explicitly and settle it by comparing another official language version.",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "rootCause": "TRANSLATION"
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "ACTOR",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Article 3 excludes road transport by certain vehicles, not a driver as such.",
+              "proposedCorrection": "Name the transport operation or vehicle use as the subject.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6569e28506651d81ff2aa429",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aad2f7fedae942cb597b69da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-37b581470751bfb978f8e885",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read.",
+            "Other official language versions of Article 3(a bis): not archived, so the reach of the 100 km clause could not be compared."
+          ],
+          "notes": "Negative scenario: the same van driven by someone whose main activity is driving is not exempt. Not blind: earlier review notes seen in the raw file.",
+          "attestation": {
+            "propositionSha256": "f2f801f383e91d6652971d42cfd8f8313ad6e02771656c236562b59112f49b1b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-f6a28e30-a16b-46c8-8d3f-7c9e24b10003",
+          "inputSha256": "b00287fb11957d021be5451055b30d3b8c1689a0c3a48d68377a9478dccbeaf1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The rule covers driving to AND from the in-scope vehicle, and requires that the vehicle is neither at the home nor at the normal operating centre. The title mentions only driving to it, and 'away from home or normal operating centre' could be read as either one.",
+              "proposedCorrection": "Title: 'Driving an out-of-scope vehicle to or from an in-scope vehicle'. Action: 'located neither at the driver's home nor at the employer's operating centre where the driver is normally based'.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8d96c1641e3841350bc57929",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b4c562f964167e98419e6f45",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce5e81358f8ce5add6295ef0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5037a783b310e8cc0e78f73a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4f7fe687f7fd7a1768902ed",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+          ],
+          "notes": "Negative scenario: if the in-scope vehicle stands at the driver's home or normal operating centre, Article 9(3) does not apply.",
+          "attestation": {
+            "propositionSha256": "b00287fb11957d021be5451055b30d3b8c1689a0c3a48d68377a9478dccbeaf1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-driving-times-regulation-561-2006",
+          "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+        },
+        {
+          "sourceId": "tachograph-royal-decree-2016",
+          "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.6
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.7
+        }
+      ],
+      "notes": "Four records (lk-59b2e0da, lk-f5c2a876, lk-a83c907e, lk-b745e90c) are not attested blind: their raw repository files, which contain earlier review notes, were opened before the assessment. The other six were read only through the blind bundle. Only the Dutch consolidated text of 31 December 2024 is archived; EUR-Lex states that consolidated texts are not authentic."
+    }
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "createdAt": "2026-12-23T10:57:16Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
