@@ -61,6 +61,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/joint-committee',
     loadComponent: () => import('./joint-committees').then((m) => m.JointCommittees),
   },
+  // The collective agreements behind Flie's figures (BC30, ADR 0074), linked from Settings.
+  {
+    path: 'settings/agreements',
+    loadComponent: () => import('./agreement-sources').then((m) => m.AgreementSources),
+  },
   // Permit expiry reminders by e-mail (BC16, ADR 0052), linked from the permit reminder card
   // on Settings.
   {

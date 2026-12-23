@@ -102,6 +102,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Crews abroad decision | [docs/adr/0048-crews-abroad.md](adr/0048-crews-abroad.md) |
 | Obligation inventory and coverage matrix decision | [docs/adr/0072-obligation-inventory.md](adr/0072-obligation-inventory.md) |
 | Proposed withholding on a payment decision | [docs/adr/0073-proposed-withholding.md](adr/0073-proposed-withholding.md) |
+| Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |
 | Welcome record and workstation sheet decision | [docs/adr/0065-welcome-record.md](adr/0065-welcome-record.md) |
 | Prior notice and safety coordination decision | [docs/adr/0046-site-coordination.md](adr/0046-site-coordination.md) |
