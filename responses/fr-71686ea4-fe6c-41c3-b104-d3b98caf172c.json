@@ -1,0 +1,723 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T15:33:46Z",
+  "executorCommit": "90fa90b41db8d55a91e36da3f8accff13f53785b",
+  "requestCommit": "55b759562d6859049f1a43db87cb267c43290a53",
+  "resourceUsage": {
+   "processCpuNanoseconds": 5470086795,
+   "processPeakRssBytes": 702808064,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 5470070591,
+   "waitedChildCpuNanoseconds": 1479179000,
+   "waitedChildPeakRssBytes": 702808064
+  },
+  "runAttempt": "1",
+  "runId": "51369989163",
+  "startedAt": "2026-12-23T15:33:39Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-71686ea4-fe6c-41c3-b104-d3b98caf172c",
+ "requestSha256": "500f68eb1fff7fde05fb62fc9fd06fbbbf2e920314429a2af62bb6597d9e43b8",
+ "result": {
+  "allValid": false,
+  "binding": {
+   "bindingSha256": "93dfaffa5510218df943b1e11af2a67d5fb51e83f79cb093fb44617a4446324e",
+   "digestVersion": "2",
+   "executorCommit": "90fa90b41db8d55a91e36da3f8accff13f53785b",
+   "mainCommit": "90fa90b41db8d55a91e36da3f8accff13f53785b",
+   "propositionDigests": {
+    "lk-3ed6e565-9afb-42a1-b521-72f1701a990e": "0c81c97ee6f452d69c838bad304598b53d8b54bbc1015687d7a18b39dbaa475e",
+    "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14": "e6b19bc76735e2a0f0c50017303b49edce9338b6dd218b9568cf2424ae2f8139",
+    "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53": "7b78bb334f38d0ca60cb77586e4da6cb71708b86844f6a0f1ea2b01314f3d7fc",
+    "lk-ee0fc065-f7c6-4374-b213-3473425c2152": "e6d19c85daf6d8920b6d611a2625ee09d2e5b10d55e134e85bfaf108fd6ee647"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "f92e3e92c69f0e6bd65f606d4adab6488a78e924853e08221f4bcb3443f21708",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "81d289320b70c30f71d7d3719e65c5d7b9b8deca436f31d6c6351d5712119d4c",
+    "diagnostics": [
+     {
+      "action": "the first 112 of 386 characters match; the quotation has ' a) alleenstaande gebouwen met een totale bruikbare vloeropp' where the passage has '\\na) alleenstaande gebouwen met een totale bruikbare vloeropp'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e11",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-33f5f7bab4c49d41e140256f",
+      "propositionId": "lk-ee0fc065-f7c6-4374-b213-3473425c2152",
+      "severity": "ERROR",
+      "sourceId": "flemish-energy-decree-2009"
+     },
+     {
+      "action": "the first 16 of 123 characters match; the quotation has ' f) ...; g) gebouwen van een landbouwbedrijf die niet voor b' where the passage has '\\nf) ...;\\ng) gebouwen van een landbouwbedrijf die niet voor b'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e12",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-f172cd927ed50343734f4904",
+      "propositionId": "lk-ee0fc065-f7c6-4374-b213-3473425c2152",
+      "severity": "ERROR",
+      "sourceId": "flemish-energy-decree-2009"
+     },
+     {
+      "action": "the first 115 of 432 characters match; the quotation has ' a) eenheden in tijdelijke gebouwen die in principe niet lan' where the passage has '\\na) eenheden in tijdelijke gebouwen die in principe niet lan'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e17",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-529d425bbe28251596643a74",
+      "propositionId": "lk-ee0fc065-f7c6-4374-b213-3473425c2152",
+      "severity": "ERROR",
+      "sourceId": "flemish-energy-decree-2010"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 81d289320b70; this record has e6d19c85daf6",
+      "propositionId": "lk-ee0fc065-f7c6-4374-b213-3473425c2152",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e6d19c85daf6d8920b6d611a2625ee09d2e5b10d55e134e85bfaf108fd6ee647",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9029adc7906211d792be0e1e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9029adc7906211d792be0e1e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-974cd1eed331f1ce55f05175",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6df54e1ef4e62e035f3994f9",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-dcd8987b16a1590b828e8b33",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-8cff50bdb412c4ab927f21eb",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3c52a5fee879fb6b434a3fe6",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e172165596d972044ecf078b",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c3d6289294de78d0e6eb6f2d",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-33f5f7bab4c49d41e140256f",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": false
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-f172cd927ed50343734f4904",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": false
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-07e151715ad38b7d0955e0bc",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f002a876d900b5412126e615",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-f002a876d900b5412126e615",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-a6ed129b25d42fd3032830cf",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-529d425bbe28251596643a74",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": false
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-00fe90f3698c193dcca0fcde",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ee0fc065-f7c6-4374-b213-3473425c2152",
+    "valid": false
+   },
+   {
+    "currentDigest": "6919aa91b7cffcfe36fa4be53a27d44aa38a132ee2dcdd0e96f5dd52af649fbf",
+    "diagnostics": [
+     {
+      "action": "the first 112 of 386 characters match; the quotation has ' a) alleenstaande gebouwen met een totale bruikbare vloeropp' where the passage has '\\na) alleenstaande gebouwen met een totale bruikbare vloeropp'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e8",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-33f5f7bab4c49d41e140256f",
+      "propositionId": "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+      "severity": "ERROR",
+      "sourceId": "flemish-energy-decree-2009"
+     },
+     {
+      "action": "the first 16 of 123 characters match; the quotation has ' f) ...; g) gebouwen van een landbouwbedrijf die niet voor b' where the passage has '\\nf) ...;\\ng) gebouwen van een landbouwbedrijf die niet voor b'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e9",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-f172cd927ed50343734f4904",
+      "propositionId": "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+      "severity": "ERROR",
+      "sourceId": "flemish-energy-decree-2009"
+     },
+     {
+      "action": "the first 115 of 432 characters match; the quotation has ' a) eenheden in tijdelijke gebouwen die in principe niet lan' where the passage has '\\na) eenheden in tijdelijke gebouwen die in principe niet lan'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e14",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-529d425bbe28251596643a74",
+      "propositionId": "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+      "severity": "ERROR",
+      "sourceId": "flemish-energy-decree-2010"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6919aa91b7cf; this record has 7b78bb334f38",
+      "propositionId": "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7b78bb334f38d0ca60cb77586e4da6cb71708b86844f6a0f1ea2b01314f3d7fc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-94d196b9d5115e006507d200",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9029adc7906211d792be0e1e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-dcd8987b16a1590b828e8b33",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3c52a5fee879fb6b434a3fe6",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e172165596d972044ecf078b",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c3d6289294de78d0e6eb6f2d",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-33f5f7bab4c49d41e140256f",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": false
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f172cd927ed50343734f4904",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": false
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-07e151715ad38b7d0955e0bc",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f002a876d900b5412126e615",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-f002a876d900b5412126e615",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-a6ed129b25d42fd3032830cf",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-529d425bbe28251596643a74",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": false
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-8cff50bdb412c4ab927f21eb",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-00fe90f3698c193dcca0fcde",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+    "valid": false
+   },
+   {
+    "currentDigest": "d508e0f27ae9016d69da758d5b167819a783347e1127f6ec30bcb17e35a83e98",
+    "diagnostics": [
+     {
+      "action": "the first 112 of 386 characters match; the quotation has ' a) alleenstaande gebouwen met een totale bruikbare vloeropp' where the passage has '\\na) alleenstaande gebouwen met een totale bruikbare vloeropp'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e11",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-33f5f7bab4c49d41e140256f",
+      "propositionId": "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+      "severity": "ERROR",
+      "sourceId": "flemish-energy-decree-2009"
+     },
+     {
+      "action": "the first 16 of 123 characters match; the quotation has ' f) ...; g) gebouwen van een landbouwbedrijf die niet voor b' where the passage has '\\nf) ...;\\ng) gebouwen van een landbouwbedrijf die niet voor b'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e12",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-f172cd927ed50343734f4904",
+      "propositionId": "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+      "severity": "ERROR",
+      "sourceId": "flemish-energy-decree-2009"
+     },
+     {
+      "action": "the first 115 of 432 characters match; the quotation has ' a) eenheden in tijdelijke gebouwen die in principe niet lan' where the passage has '\\na) eenheden in tijdelijke gebouwen die in principe niet lan'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e17",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-529d425bbe28251596643a74",
+      "propositionId": "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+      "severity": "ERROR",
+      "sourceId": "flemish-energy-decree-2010"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d508e0f27ae9; this record has e6b19bc76735",
+      "propositionId": "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e6b19bc76735e2a0f0c50017303b49edce9338b6dd218b9568cf2424ae2f8139",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9029adc7906211d792be0e1e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9029adc7906211d792be0e1e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-974cd1eed331f1ce55f05175",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6df54e1ef4e62e035f3994f9",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-dcd8987b16a1590b828e8b33",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-8cff50bdb412c4ab927f21eb",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3c52a5fee879fb6b434a3fe6",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e172165596d972044ecf078b",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c3d6289294de78d0e6eb6f2d",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-33f5f7bab4c49d41e140256f",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": false
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-f172cd927ed50343734f4904",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": false
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-07e151715ad38b7d0955e0bc",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f002a876d900b5412126e615",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-f002a876d900b5412126e615",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-a6ed129b25d42fd3032830cf",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-529d425bbe28251596643a74",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": false
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-00fe90f3698c193dcca0fcde",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+    "valid": false
+   },
+   {
+    "currentDigest": "23b41c3dd391d0144b53712e5213288e99123f1fd5370a1e498ca0285132aba9",
+    "diagnostics": [
+     {
+      "action": "the first 112 of 386 characters match; the quotation has ' a) alleenstaande gebouwen met een totale bruikbare vloeropp' where the passage has '\\na) alleenstaande gebouwen met een totale bruikbare vloeropp'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e15",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-33f5f7bab4c49d41e140256f",
+      "propositionId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+      "severity": "ERROR",
+      "sourceId": "flemish-energy-decree-2009"
+     },
+     {
+      "action": "the first 16 of 123 characters match; the quotation has ' f) ...; g) gebouwen van een landbouwbedrijf die niet voor b' where the passage has '\\nf) ...;\\ng) gebouwen van een landbouwbedrijf die niet voor b'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e16",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-f172cd927ed50343734f4904",
+      "propositionId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+      "severity": "ERROR",
+      "sourceId": "flemish-energy-decree-2009"
+     },
+     {
+      "action": "the first 115 of 432 characters match; the quotation has ' a) eenheden in tijdelijke gebouwen die in principe niet lan' where the passage has '\\na) eenheden in tijdelijke gebouwen die in principe niet lan'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e21",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-529d425bbe28251596643a74",
+      "propositionId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+      "severity": "ERROR",
+      "sourceId": "flemish-energy-decree-2010"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 23b41c3dd391; this record has 0c81c97ee6f4",
+      "propositionId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0c81c97ee6f452d69c838bad304598b53d8b54bbc1015687d7a18b39dbaa475e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9029adc7906211d792be0e1e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9029adc7906211d792be0e1e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9029adc7906211d792be0e1e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9029adc7906211d792be0e1e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-974cd1eed331f1ce55f05175",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-dcd8987b16a1590b828e8b33",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8cff50bdb412c4ab927f21eb",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3c52a5fee879fb6b434a3fe6",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e172165596d972044ecf078b",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6df54e1ef4e62e035f3994f9",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-c3d6289294de78d0e6eb6f2d",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-33f5f7bab4c49d41e140256f",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": false
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f172cd927ed50343734f4904",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": false
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-07e151715ad38b7d0955e0bc",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f002a876d900b5412126e615",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f002a876d900b5412126e615",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-a6ed129b25d42fd3032830cf",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-529d425bbe28251596643a74",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": false
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-00fe90f3698c193dcca0fcde",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+    "valid": false
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4,
+    "QUOTE_NOT_IN_PASSAGE": 12
+   },
+   "bySeverity": {
+    "ERROR": 12,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 4,
+   "records": 4,
+   "valid": 0
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-im11",
+ "status": "OK"
+}
