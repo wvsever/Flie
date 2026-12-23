@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-1e8faa83-6ac6-4a1b-a60b-da1d89989f88",
+  "sessionId": "claude-20261223-rev875",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 810,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-15c937f2a58a5efb271bdd3c",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-rev875"
+      },
+      "baseCommit": "a6e52ca9f271bd012e63cb070922e967ca7250ec",
+      "startedAt": "2026-12-23T11:27:04Z",
+      "completedAt": "2026-12-23T11:29:39Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-air-quality-decree-2026-10-01",
+          "sourceSha256": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f"
+        },
+        {
+          "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+          "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+          "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+        }
+      ],
+      "assigned": [
+        "lk-0ef33276-41d0-40ab-91b7-fd31debe5504",
+        "lk-40607c35-6cd6-4774-9450-860dff434c8e"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0ef33276-41d0-40ab-91b7-fd31debe5504",
+          "inputSha256": "a19aec49ea2b8c36c92d66ecb504286e656fbce07e1b42b0ab4af0ed27f4ba31",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The limitation says that the enforcement decree of 23 May 2025 is not archived and that annex 3 was not read. It is archived now. Its annex 3, art. 1 in the version from 11 December 2026 reads \"titel III titel IX van het decreet van 5 april 1995\" in point 1° and sets the competence of restoration authorities.",
+              "proposedCorrection": "If the record is ever revised, replace this limitation with the archived annex text.",
+              "rootCause": "The enforcement decree was archived after the record was written.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Art. 41 only adds a title to a list that sets the competence of restoration authorities. lk-a2bb7b4e already states that list as it reads from 11 December 2026.",
+              "proposedCorrection": "Keep the rejection.",
+              "rootCause": "The amending provision has no separate content for a company.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-045547985e3d7e305a6b281d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-35b37ef3347d954bf1d65541",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Enforcement decree annex 3, art. 1, version from 11 December 2026"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "a19aec49ea2b8c36c92d66ecb504286e656fbce07e1b42b0ab4af0ed27f4ba31",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Fresh review after the missing annex became available. The insertion and its date are confirmed. The authentic Belgian Official Gazette page and later corrections or amendments were not verified.",
+          "unreadSources": [
+            "The authentic Belgian Official Gazette page and later corrections or amendments were not verified.",
+            "Title IX of the DABM was not read for this narrow record."
+          ]
+        },
+        {
+          "propositionId": "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+          "inputSha256": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "The values are ambient air standards for zones. They are not emission, site or workplace limits, as the record itself says.",
+              "proposedCorrection": "Keep the rejection and the warning against comparing site measurements.",
+              "rootCause": "The standards address the assessment of ambient air by the authorities.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The limitation leaves the order of the 2030 daily rows open. The separate Justel rendering of the same decree has the same rows: PM2.5 25 µg/m³ and PM10 45 µg/m³, each at most 18 times a calendar year. All values in the record agree with both renderings.",
+              "proposedCorrection": "If the record is ever revised, mention the second rendering. Keep the advice to read the official annex.",
+              "rootCause": "Only one flattened rendering had been compared.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b6421ecf9b4749c9fd9549ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-851fce94a7bf3246faa99108",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-34ff4f1999c948f908f13343",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-045547985e3d7e305a6b281d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b8c9b1ab66197682e0e280e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Justel rendering of annex 1, table 1"
+            },
+            {
+              "passageId": "p-bc4cc69ded4a1e3280a5ed36",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Justel rendering of annex 1, table 2"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Fresh review with a second publisher rendering of the tables. The authentic Belgian Official Gazette page and later corrections or amendments were not verified.",
+          "unreadSources": [
+            "The authentic Belgian Official Gazette page and later corrections or amendments were not verified.",
+            "Possible postponement of attainment dates was not checked."
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at a6e52ca9f271bd012e63cb070922e967ca7250ec",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.3
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at a6e52ca9f271bd012e63cb070922e967ca7250ec",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.9
+        }
+      ],
+      "notes": "Independent, non-blind review for issue #875. The reviewer saw the earlier dispositions and wrote the reconciliation of two of these records in another session today."
+    }
+  },
+  "baseCommit": "a6e52ca9f271bd012e63cb070922e967ca7250ec",
+  "createdAt": "2026-12-23T11:29:41Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
