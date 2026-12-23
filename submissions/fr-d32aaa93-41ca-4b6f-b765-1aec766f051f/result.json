@@ -1,0 +1,474 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ef90ee0fd811ad5888c52c45",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b26-rv3"
+  },
+  "baseCommit": "17cd333691538bcebad1934853008c08c438099a",
+  "startedAt": "2026-12-23T12:27:29Z",
+  "completedAt": "2026-12-23T12:37:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    },
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-1f61bce9-8e17-4bcc-a84a-7718ab7ce0d4",
+    "lk-86528e30-034f-40e3-91b6-8ccea68cf8ea",
+    "lk-d79877b2-90cf-4e27-a8bc-b3272a854925",
+    "lk-de944847-848f-4f34-9630-0632961e3cc5",
+    "lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1f61bce9-8e17-4bcc-a84a-7718ab7ce0d4",
+      "inputSha256": "848c83fee38c0d3db796c63b0d5d09980249545a5b43aac15223c3fbe1417575",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The limitation still names an earlier review by a model family. It is process history, not a legal limitation, and belongs in the review history.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Drop the reviewer reference at the next substantive revision.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 2(2)-(9): other exclusions and savings."
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 2(1): addressees."
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 3 definitions 1-8."
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 113: application dates."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689 and amending Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), including recitals: not found as separate files in legal-sources/. The archive holds only the informative Dutch consolidation of 27 July 2026, which marks the cited provision ▼B (original text)."
+      ],
+      "notes": "Article 2(10) read whole. Actor (natural-person deployers), subject (deployer obligations) and condition (purely personal, non-professional use) are entailed; the exclusion does not reach provider or other operator obligations and the record does not claim it does. The deployer definition in Article 3(4) is consistent. Negative scenario: an employee using an AI system for work is outside the exclusion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "848c83fee38c0d3db796c63b0d5d09980249545a5b43aac15223c3fbe1417575",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 113(a) (▼M1) applies Chapters I and II from 2 February 2025, except Article 5(1)(b bis), (b ter), (1 bis) and (1 ter). Article 2(10) is in Chapter I. Bounded to the archived consolidation of 27 July 2026; later amendments were not checked, and no case-specific applicability is attested.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-86528e30-034f-40e3-91b6-8ccea68cf8ea",
+      "inputSha256": "924891ac8bf304d4857c2fa76092daa5729467b518388931fb4cc73174a3e557",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The condition does not say who is evaluated or classified. Article 5(1)(c) concerns natural persons or groups of persons. The quotation carries this, and the second condition speaks only of adverse treatment, so the effect is a loss of precision rather than a wrong rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Evaluation or classification of natural persons or groups of persons over a certain period based on their social behaviour or known, inferred or predicted personal or personality characteristics."
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The limitation still names an earlier review by a model family. It is process history, not a legal limitation, and belongs in the review history.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Drop the reviewer reference at the next substantive revision.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-986d5b3c00a1ccb5f2c614c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cfbacdaedf6038df26a7167",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 5(1)(d)-(h): no exception to point (c)."
+        },
+        {
+          "passageId": "p-b9e53df5285f5a68bf6e9da3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 2(12) does not exempt systems under Article 5."
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 2 exclusions."
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83059fe26d5bf1956c357bfb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 3 definitions of placing on the market and putting into service."
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 113: application dates."
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 111: transition is without prejudice to Article 5."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689 and amending Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), including recitals: not found as separate files in legal-sources/. The archive holds only the informative Dutch consolidation of 27 July 2026, which marks the cited provision ▼B (original text)."
+      ],
+      "notes": "Prohibited acts, the basis of scoring and the alternative results (i)/(ii) are entailed; 'een of beide' is correctly read as either. The rest of Article 5 was read in the archived text and contains no derogation for point (c). General exclusions in Article 2 (for example military use, scientific research) remain and the limitations point to Article 2. Negative scenario: evaluation without either adverse-treatment result is not caught by this point.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "924891ac8bf304d4857c2fa76092daa5729467b518388931fb4cc73174a3e557",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 113(a) (▼M1) applies Chapters I and II from 2 February 2025, except Article 5(1)(b bis), (b ter), (1 bis) and (1 ter). Article 5(1)(c) is in Chapter II and is not among the points with a later date. Bounded to the archived consolidation of 27 July 2026; later amendments were not checked, and no case-specific applicability is attested.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d79877b2-90cf-4e27-a8bc-b3272a854925",
+      "inputSha256": "061a918c7ff862af686984b60be22dabbb121802a35bccc87ebfb9e1c2089f7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The text says the Regulation does not preclude ('belet niet') such rules; it is a savings clause, not a grant of competence. 'May' can be read as conferring a power. It also omits that the rules are laws, regulations or administrative provisions. The title and kind 'reference' keep the meaning recognisable.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "The Regulation does not preclude the Union or Member States from maintaining or introducing laws, regulations or administrative provisions more favourable to workers as regards employer use of AI systems, or from encouraging or allowing more favourable collective agreements."
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The limitation still names an earlier review by a model family. It is process history, not a legal limitation, and belongs in the review history.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Drop the reviewer reference at the next substantive revision.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 2(2)-(9): other exclusions and savings."
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 2(1): addressees."
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 3 definitions 1-8."
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 113: application dates."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689 and amending Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), including recitals: not found as separate files in legal-sources/. The archive holds only the informative Dutch consolidation of 27 July 2026, which marks the cited provision ▼B (original text)."
+      ],
+      "notes": "Article 2(11) read whole. Addressees, subject and both limbs (legislation; collective agreements) are entailed. The record does not claim that any Belgian rule or CAO of this kind exists; none was checked. Negative scenario: a rule less favourable to workers is not covered.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "061a918c7ff862af686984b60be22dabbb121802a35bccc87ebfb9e1c2089f7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 113(a) (▼M1) applies Chapters I and II from 2 February 2025, except Article 5(1)(b bis), (b ter), (1 bis) and (1 ter). Article 2(11) is in Chapter I. Bounded to the archived consolidation of 27 July 2026; later amendments were not checked, and no case-specific applicability is attested.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-de944847-848f-4f34-9630-0632961e3cc5",
+      "inputSha256": "22dde9285859d8a163349394ae3c1664096f3309c267911fc51d5bcbb13fcba0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Article 2(12) excludes the AI systems themselves; it does not name releasers as its addressee. The action text states the object correctly, so the actor field is only an imprecise label.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "AI systems released under free and open-source licences (no specific actor named in Article 2(12))."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The text ties both limbs to being placed on the market or put into service ('in de handel ... of in gebruik ... als AI-systemen met een hoog risico of als een AI-systeem dat onder artikel 5 of artikel 50 valt'). The record attaches this only to the high-risk limb.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "The exclusion does not cover systems placed on the market or put into service as high-risk AI systems or as an AI system falling under Article 5 or Article 50.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The limitation still names an earlier review by a model family. It is process history, not a legal limitation, and belongs in the review history.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Drop the reviewer reference at the next substantive revision.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 2(2)-(9): other exclusions and savings."
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 2(1): addressees."
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 3 definitions 1-8."
+        },
+        {
+          "passageId": "p-83059fe26d5bf1956c357bfb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 3 definitions of placing on the market and putting into service."
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 113: application dates."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689 and amending Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026), including recitals: not found as separate files in legal-sources/. The archive holds only the informative Dutch consolidation of 27 July 2026, which marks the cited provision ▼B (original text)."
+      ],
+      "notes": "Exclusion and its counter-exceptions are entailed. General-purpose AI models released under open licences have separate rules and are not claimed here. Negative scenario: an open-source system put into service as a high-risk system is not excluded. No classification of Flie is made.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "22dde9285859d8a163349394ae3c1664096f3309c267911fc51d5bcbb13fcba0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 113(a) (▼M1) applies Chapters I and II from 2 February 2025, except Article 5(1)(b bis), (b ter), (1 bis) and (1 ter). Article 2(12) is in Chapter I. Bounded to the archived consolidation of 27 July 2026; later amendments were not checked, and no case-specific applicability is attested.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039",
+      "inputSha256": "eb577a72a04f591cb361248b4ec7de8accbf965c71a58dd40cb5627dc2fd485d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/0/quote",
+          "explanation": "The quotations hold only the object ('een overeenkomstig bijlage II opgesteld veiligheidsinformatieblad:') and the point (c) trigger. No quotation contains the supplier, the duty verb 'verstrekt' or the recipient 'de afnemer', yet /actor and /action cite e1 and e2 for exactly those claims. The introductory sentence of Article 31(1) in the same passage does support them.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Extend e1 to the whole introductory sentence of Article 31(1) in p-2c07e7517fbd8b506c025bb2, copied exactly with its ►M3 ◄ markers: from 'De leverancier van een stof of' to 'opgesteld veiligheidsinformatieblad:'.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 31(4) lifts the duty for dangerous substances or mixtures offered or sold to the general public with sufficient information, unless a downstream user or distributor asks for the sheet. The record does not mention it. Whether 'gevaarlijke stoffen' includes a substance listed only on the point (c) ground is not settled by the text read.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Record Article 31(4) (p-a3c7d6537782822f2fabb8b0) as a possible exception, and keep its application to point (c) substances explicitly unresolved.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "'On the stated grounds' does not state a ground. The condition should itself say that the listing is for reasons other than those in points (a) and (b).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "The substance is included in the list established under Article 59(1) for reasons other than those in Article 31(1)(a) and (b)."
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Article 3 defines the recipient of a substance or mixture as a downstream user or distributor who is supplied with it, so consumers are not recipients. Article 31(8) requires the sheet free of charge no later than the date of first supply. Neither is stated.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Optionally name the recipient as defined in Article 3 and link the timing rule of Article 31(8)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 31(3)(b)-(6), including the general-public exception in (4)."
+        },
+        {
+          "passageId": "p-24609967f83c1cfcca4b56ac",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Article 30."
+        },
+        {
+          "passageId": "p-7d95b8eb8cf9320e142e1339",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 59: the candidate list."
+        },
+        {
+          "passageId": "p-2e4a24c202e00d56f870bdd5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 3: supplier and recipient."
+        },
+        {
+          "passageId": "p-a07f77b8a62028b95d18ec41",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 2(1)-(3) exclusions."
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 2: scope exclusions."
+        },
+        {
+          "passageId": "p-b1dde55bfca38f7c8047a24c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 2: scope exclusions."
+        }
+      ],
+      "unreadSources": [
+        "ECHA Candidate List under Article 59(10): published on the Agency's website and not consulted; needed only to decide whether a given substance is listed."
+      ],
+      "notes": "The legal rule itself is read correctly: point (c) is an alternative trigger and covers substances, not mixtures, which Article 31(3)(b) treats separately. Main correction is evidential.",
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 17cd333691538bcebad1934853008c08c438099a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 17cd333691538bcebad1934853008c08c438099a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.7
+    }
+  ],
+  "notes": "blind is false for the four AI Act records because the bundle lists them under knownReviewExposure. No other session's findings were opened before or during this review."
+}
