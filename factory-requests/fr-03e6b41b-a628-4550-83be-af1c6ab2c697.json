@@ -1,0 +1,490 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-03e6b41b-a628-4550-83be-af1c6ab2c697",
+  "sessionId": "claude-20261223-b26-rv5",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1051,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-ab3f29f568486bcaa1767fb9",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b26-rv5"
+      },
+      "baseCommit": "66d99d7c8e5ac9277415bebe8be21f564031ab0b",
+      "startedAt": "2026-12-23T18:45:43Z",
+      "completedAt": "2026-12-23T18:48:43Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-cyber-resilience-act-2024-2847",
+          "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+        },
+        {
+          "sourceId": "eu-machinery-directive-2006-42",
+          "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+        },
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        {
+          "sourceId": "eu-reach-regulation-1907-2006",
+          "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+        },
+        {
+          "sourceId": "eu-regulation-2017-1151",
+          "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        }
+      ],
+      "assigned": [
+        "lk-03c3850a-79e4-437e-bb3d-23c42d7f0580",
+        "lk-5596f916-b0d7-4e74-a871-537807035b73",
+        "lk-727c97a5-36e0-40e1-921a-10185950f5ec",
+        "lk-9db02e7c-0c9d-4ad2-91b5-ade8b4e1000f",
+        "lk-b3c7f2a9-c7b1-48d3-9a2e-b7c1d9a30004",
+        "lk-fe431b8c-a39d-4c72-9b56-8e21d4f9a005"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-03c3850a-79e4-437e-bb3d-23c42d7f0580",
+          "inputSha256": "20f7cedc091f95135db756f899c79f1a3b95c90c4683331017e57f9aae3a99ed",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-0f7cef38ac2831358a42b610",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f4427e67485e037aa0792851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b196152b124e0262551535e7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eed0b9c2e83f3cc98f37b5e9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-65f2623ec3dc20d2a28e8910",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c36173b0c84fdfb4754a2c3a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2025/1988 (authentic text and recitals): not in the archive.",
+            "Annex XVII entries 68 and 79 and Annex I to Regulation (EU) 2019/1021 were not examined for the scope of their own restrictions."
+          ],
+          "notes": "Entry 82, paragraphs 1 to 11, and Article 67(1) read. Threshold, date, PFAS and foam definitions, the paragraph 2 exclusions with the paragraph 3 counting rule, and the dates of paragraphs 4 to 6 match. The effect of derogations ending before 23 October 2030 is kept UNKNOWN. Negative scenario: foam with a proven sum of all PFAS below 1 mg/l. Earlier findings and the improvement were read only after my own reading; the earlier CRITICAL/MAJOR findings are resolved or honestly bounded in this revision.",
+          "attestation": {
+            "propositionSha256": "20f7cedc091f95135db756f899c79f1a3b95c90c4683331017e57f9aae3a99ed",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-5596f916-b0d7-4e74-a871-537807035b73",
+          "inputSha256": "1dd3c3a6e19b57348f5610136d0208fefd3e0fc9b8faea6b002ea59ffd6a946c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The permission is a derogation from paragraph 1 only. Paragraph 2 takes PFOS, PFOA and PFHxS (Regulation (EU) 2019/1021), C9-C14 PFCAs (entry 68) and PFHxA (entry 79) out of paragraph 1, so paragraph 6(b) gives no permission for foam restricted by those other rules. The record does not say so itself; the linked prohibition record lk-03c3850a-79e4-437e-bb3d-23c42d7f0580 states the exclusions, and the action does say \"by derogation from paragraph 1\".",
+              "proposedCorrection": "Add a limitation: the derogation does not lift restrictions under Regulation (EU) 2019/1021 or entries 68 and 79 (paragraph 2 of entry 82).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0f7cef38ac2831358a42b610",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f4427e67485e037aa0792851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b196152b124e0262551535e7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eed0b9c2e83f3cc98f37b5e9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2025/1988 (authentic text and recitals): not in the archive."
+          ],
+          "notes": "Paragraphs 1, 5, 6, 7, 9 and 11 of entry 82 and the dependency lk-03c3850a-79e4-437e-bb3d-23c42d7f0580 at its bound digest were read. The end date is inclusive and later than the start of the prohibition, so the derogation has a real effect from 23 October to 31 December 2030. The unclear reach of paragraph 7 is kept UNKNOWN. Negative scenario: placing an extinguisher on the market follows paragraph 5, not this record. Earlier findings and the improvement were read only after my own reading; the earlier CRITICAL/MAJOR findings are resolved or honestly bounded in this revision.",
+          "dependencyDigests": {
+            "lk-03c3850a-79e4-437e-bb3d-23c42d7f0580": "20f7cedc091f95135db756f899c79f1a3b95c90c4683331017e57f9aae3a99ed"
+          },
+          "attestation": {
+            "propositionSha256": "1dd3c3a6e19b57348f5610136d0208fefd3e0fc9b8faea6b002ea59ffd6a946c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-727c97a5-36e0-40e1-921a-10185950f5ec",
+          "inputSha256": "1b9044815e42ae6a13e7bf0a9c8512e59204f91bf392fc01b50410ce0f2abf6e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-bd691e957b30648241956734",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-996a23a89e00c37f411096f2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9d81a102e5e0534b926929ea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0f270d7a385fcfce0eed7259",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6192dfe80d87899647d750d8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-acc1197a59fabf9ac5d9600a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ffb731bdea3d0162a2aa3dc6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4d016f486689a8bbd6c8f7e8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ba025f0ff1b593b79910a2cd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1474ec327ef1874fe7de8636",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex XI to Regulation (EU) 2017/1151 before Regulation (EU) 2023/443 (old point 2.3.3): not in the archive.",
+            "UN Regulation No 154 (point 6.8.2, table 4A; Annex C5): not in the archive."
+          ],
+          "notes": "The explanatory note, the current Annex XI (points 1 to 4 and the start of Appendix 1) and the amendment list were read. Annex XI has no point 2.3.3, and table 4A is claimed only for the deficiency provisions, as point 3.2 says. Which numerical limits apply is kept UNKNOWN. Negative scenario: \"Euro 6-1\", with provisional limit values, is a different OBD standard. Earlier findings and the improvement were read only after my own reading; the earlier CRITICAL/MAJOR findings are resolved or honestly bounded in this revision.",
+          "attestation": {
+            "propositionSha256": "1b9044815e42ae6a13e7bf0a9c8512e59204f91bf392fc01b50410ce0f2abf6e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-9db02e7c-0c9d-4ad2-91b5-ade8b4e1000f",
+          "inputSha256": "7110d9271048fbba3d9b2ada7c25004ab5dbb97365dfd7665540d088f6300437",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e4"
+              ],
+              "explanation": "Article 5(1), quoted in e4, sets the moment: the manufacturer or authorised representative must ensure conformity before the machinery is placed on the market and/or put into service. The timing entries give only the repeal and the transition. The duty is recognisable as a design and construction duty, so its content is not wrong, but the moment by which it must be met is not stated.",
+              "proposedCorrection": "Add timing: \"Before the machinery is placed on the market and/or put into service (Article 5(1))\", evidence e4.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0ac57ddd7dffb7bcd0f7ed3c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-05c46cf3ffe33895b5a4a6fe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ade0229d07a57ae0aa090f7e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cf7e10c38af4cbed54665323",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-438178ace560d7657e1cf38e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-43266a902fd890552970d989",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-62d69c2fe0bee7b26a22ae0a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b7f77a2ad009a379beb969b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58f086783b2cfe1429105f78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab77056e3d31317fb839b4f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-675aef8eeba53e2d08597e00",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC: not in the archive (no Belgian source there refers to the Directive number)."
+          ],
+          "notes": "Point 1.4.2.2 read in full with its neighbours, general principles 2 and 3 of Annex I, Article 5(1)(a) and Regulation (EU) 2023/1230 Articles 51, 52 and 54. Interlocking and guard locking are correctly distinguished and the trigger for guard locking is exact. Negative scenario: a fixed guard under point 1.4.2.1 is not covered. Earlier findings and the improvement were read only after my own reading; the earlier CRITICAL/MAJOR findings are resolved or honestly bounded in this revision.",
+          "attestation": {
+            "propositionSha256": "7110d9271048fbba3d9b2ada7c25004ab5dbb97365dfd7665540d088f6300437",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-b3c7f2a9-c7b1-48d3-9a2e-b7c1d9a30004",
+          "inputSha256": "aeb834297048e5d0aa890607c5cca36a27436627999725904531b594bbba360b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-cae60e611a5cfc2f0bb48843",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-025f9c0332917d7a8d92208c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-033a198a79f41609190697cb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-90b34054b794b3e4673b4c87",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce4a6f566c1dcc4e210af04e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-932661a36c657c87d0cd444c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b488b4dd223d28584ceeb1e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3ea3848bfd46c583fe14ae28",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-527f15ce20b8758644038fb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba1646247e866b97c7381d0d",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text, the two corrigenda as separate documents, and delegated and implementing acts under Regulation (EU) 2024/2847: not in the archive; the informational consolidation of 20 November 2024 was read."
+          ],
+          "notes": "Article 13(22), (24) and (25), Annex I Part II point 1, and Articles 69 and 71 read. The power, its purpose, the prior ADCO decision and the category limit match; the record does not claim a duty to comply. Negative scenario: without an ADCO decision for the category, Article 13(25) supports no request. Earlier findings and the improvement were read only after my own reading; the earlier CRITICAL/MAJOR findings are resolved or honestly bounded in this revision.",
+          "attestation": {
+            "propositionSha256": "aeb834297048e5d0aa890607c5cca36a27436627999725904531b594bbba360b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-fe431b8c-a39d-4c72-9b56-8e21d4f9a005",
+          "inputSha256": "26bbf718c6b6d4de4956e6ef8360b0374666b38a514e2041d0acaaa3a43f0903",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-527f15ce20b8758644038fb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba1646247e866b97c7381d0d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b488b4dd223d28584ceeb1e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6750d9992e113273747a6a66",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b6516009617b218514f78b9a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c2c7843493d81204bde08b6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-024cd3fb60c54c8281103724",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a64c4fd7451e46c5aa055a30",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-de99a811566a62f4972ad1f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d5b0479adce21af9418bb085",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bac246b027fe8835a6202f20",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3ea3848bfd46c583fe14ae28",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-90b34054b794b3e4673b4c87",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce4a6f566c1dcc4e210af04e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text, the two corrigenda as separate documents, and delegated and implementing acts under Regulation (EU) 2024/2847: not in the archive; the informational consolidation of 20 November 2024 was read."
+          ],
+          "notes": "Articles 3(13), 3(30), 14(1) to (3), 24(3), 69 and 71 read. The rule, the Article 14 derogation, the steward limits and the three application dates match. Negative scenario: a product first placed on the market on or after 11 December 2027 is outside the transition. Earlier findings and the improvement were read only after my own reading; the earlier CRITICAL/MAJOR findings are resolved or honestly bounded in this revision.",
+          "attestation": {
+            "propositionSha256": "26bbf718c6b6d4de4956e6ef8360b0374666b38a514e2041d0acaaa3a43f0903",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 66d99d7c8e5ac9277415bebe8be21f564031ab0b",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 66d99d7c8e5ac9277415bebe8be21f564031ab0b",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.4
+        }
+      ],
+      "notes": "Final review of the revisions of 2026-12-23. blind is false: the improvement notes in the records and, after my own reading, the earlier findings were read."
+    }
+  },
+  "baseCommit": "68a7125be3ece7b95a01fce71785737ab09f55e9",
+  "createdAt": "2026-12-23T18:48:44Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
