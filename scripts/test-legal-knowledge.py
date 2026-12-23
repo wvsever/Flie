@@ -39,6 +39,16 @@ class KnowledgeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             knowledge.validate_candidate(corrupted, d, p)
 
+    def test_corrected_encoding_changes_no_candidate(self):
+        d, p = fixture("De premie is v\ufffd\ufffdr 5 dagen verplicht, zie artikel 12.")
+        before = list(knowledge.extract(d))
+        p["historicalText"], p["text"] = p["text"], "De premie is v\u00f3\u00f3r 5 dagen verplicht, zie artikel 12."
+        self.assertEqual(list(knowledge.extract(d)), before)
+        for c in before:
+            knowledge.validate_candidate(c, d, p)
+        del p["historicalText"]
+        self.assertNotEqual(list(knowledge.extract(d)), before)
+
     def test_no_invented_signal_and_version_bound_identity(self):
         d, p = fixture("Unrelated text.")
         self.assertEqual(list(knowledge.extract(d)), [])

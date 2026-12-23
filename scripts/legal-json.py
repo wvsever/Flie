@@ -144,7 +144,8 @@ def make_document(root, source, metadata, expected, fingerprint):
     passages = []
     for row in rows:
         segment = blocks[row["firstBlock"] - 1:row["lastBlock"]]
-        passages.append({**row, "text": "\n".join(b.text for b in segment),
+        text, historical = index.passage_texts(blocks, row)
+        passages.append({**row, "text": text, **({"historicalText": historical} if historical != text else {}),
                          "blocks": [{"ordinal": n, "text": b.text, "locator": b.where,
                                      "page": b.page, "line": b.line, "article": b.article,
                                      "versionId": b.version, "versionStart": b.start,
@@ -170,7 +171,7 @@ def validate(document, source, metadata, expected, fingerprint):
         raise ValueError("passage count mismatch")
     seen, ordinal = set(), 1
     for passage, row in zip(document["passages"], expected):
-        if {k: v for k, v in passage.items() if k not in ("text", "blocks")} != row:
+        if {k: v for k, v in passage.items() if k not in ("text", "historicalText", "blocks")} != row:
             raise ValueError("passage index mismatch")
         if passage["id"] in seen or passage["firstBlock"] != ordinal:
             raise ValueError("duplicate or discontinuous passage")

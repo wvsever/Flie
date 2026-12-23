@@ -90,10 +90,18 @@ def candidate_id(passage_id, kind, lang, start, end):
     return "k-" + digest(encoded([VERSION, passage_id, kind, lang, start, end]))[:32]
 
 
+def signal_text(passage):
+    """The text signals are matched on: the first extraction's where an HTML encoding was corrected since.
+
+    Candidate and research package IDs bind these offsets, so published assignments do not change
+    with the correction. Researchers read the corrected `text` of the passage."""
+    return passage.get("historicalText", passage["text"])
+
+
 def extract(document):
-    """Emit exact Unicode-codepoint spans from normalized passage text."""
+    """Emit exact Unicode-codepoint spans from the text signals are matched on."""
     for passage in document["passages"]:
-        text = passage["text"]
+        text = signal_text(passage)
         for kind, lang, pattern in RULES:
             for match in pattern.finditer(text):
                 start, end = match.span()
@@ -117,7 +125,7 @@ def extract(document):
 
 
 def validate_candidate(candidate, document, passage):
-    text = passage["text"]
+    text = signal_text(passage)
     start, end = candidate["start"], candidate["end"]
     left, right = candidate["contextStart"], candidate["contextEnd"]
     if not 0 <= left <= start < end <= right <= len(text):
