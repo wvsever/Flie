@@ -1100,7 +1100,7 @@
               },
               "propositions": {
                 "type": "object",
-                "description": "IMPROVEMENT only: corrected records keyed by ID, exactly those whose outputSha256 differs from inputSha256",
+                "description": "IMPROVEMENT only: records keyed by ID, exactly those whose outputSha256 differs from inputSha256, the successorIds not yet in main (review null, no secondOpinions) and the records they replace",
                 "additionalProperties": {
                   "$ref": "../../proposition.schema.json"
                 }

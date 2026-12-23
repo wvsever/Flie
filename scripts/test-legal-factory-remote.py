@@ -5228,6 +5228,80 @@ class SubmissionTest(Fixture):
             package["packageId"], "IMPROVEMENT", SESSION_A, [mismatch])}))
         self.assertEqual(missing["status"], "INVALID")
 
+    def split(self, ex, n=1, successors=(101, 102), title=None):
+        """(package, fence, parent, successor records, item) of a synthetic split of record n."""
+        package, fence = self.claim(ex, [n], "IMPROVER")
+        ids = [pid(s) for s in successors]
+        parent = dict(prop(n, title), lifecycle={"state": "SPLIT", "reason": "synthetic", "successorIds": ids})
+        new = {pid(s): dict(prop(s), relationships=[{"type": "SPLIT_FROM", "target": pid(n), "evidenceIds": ["e1"]}])
+               for s in successors}
+        it = dict(item(n, self.digest(n), "SPLIT"), outputSha256=DIGEST(parent), successorIds=ids)
+        return package, fence, parent, new, it
+
+    def submit_split(self, ex, package, fence, it, propositions):
+        return self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "IMPROVEMENT", SESSION_A, [it]), "propositions": propositions}))
+
+    def test_split_is_staged_and_published_with_its_successors(self):
+        ex = self.runner()
+        package, fence, parent, new, it = self.split(ex)
+        submitted = self.submit_split(ex, package, fence, it, {pid(1): parent, **new})
+        self.assertEqual(submitted["status"], "OK", submitted["errors"])
+        self.assertEqual(submitted["result"]["corrections"], sorted([pid(1), *new]))
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [submitted["requestId"]]})["result"]
+        for ident, record in {pid(1): parent, **new}.items():
+            shown = json.loads(git(self.origin, "show", f"{published['branch']}:{queue.PROP_DIR}/{ident}.json"))
+            self.assertEqual(shown, record)
+        git(self.seed, "fetch", "--quiet", "origin", published["branch"])
+        git(self.seed, "merge", "--quiet", "--ff-only", "FETCH_HEAD")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        later = self.runner()
+        self.ok(later, "claims.complete", {"packageId": package["packageId"], "fence": fence})
+        review, review_fence = self.claim(later, [101], "REVIEWER", SESSION_A)
+        own = self.send(later, self.request("submit.result", {"fence": review_fence, "result": result(
+            review["packageId"], "INITIAL_REVIEW", SESSION_A, [item(101, DIGEST(new[pid(101)]))])}))
+        self.assertEqual(own["errors"][0]["code"], "SELF_REVIEW")  # the writer never reviews its own successor
+
+    def test_split_parent_may_also_change_its_digest(self):
+        ex = self.runner()
+        package, fence, parent, new, it = self.split(ex, title="corrected claim")
+        self.assertNotEqual(it["outputSha256"], it["inputSha256"])
+        submitted = self.submit_split(ex, package, fence, it, {pid(1): parent, **new})
+        self.assertEqual(submitted["status"], "OK", submitted["errors"])
+
+    def test_split_successors_are_checked(self):
+        ex = self.runner()
+        package, fence, parent, new, it = self.split(ex)
+        everything = {pid(1): parent, **new}
+        for absent in (pid(1), pid(102)):  # the replaced record or one of its successors
+            missing = {k: v for k, v in everything.items() if k != absent}
+            self.assertEqual(self.submit_split(ex, package, fence, it, missing)["status"], "INVALID")
+        self.assertEqual(self.submit_split(ex, package, fence, it, {**everything, pid(103): prop(103)})["status"],
+                         "INVALID")  # a record that no item names
+        for forged in ({"review": {"decision": "RESEARCH_REVIEWED"}}, {"secondOpinions": []}):
+            reviewed = {**everything, pid(102): {**new[pid(102)], **forged}}
+            self.assertEqual(self.submit_split(ex, package, fence, it, reviewed)["errors"][0]["code"],
+                             "INVALID_PARAMETER")
+        no_edge = self.submit_split(ex, package, fence, it, {**everything, pid(102): prop(102)})
+        self.assertEqual(no_edge["errors"][0]["code"], "PROPOSITION_INVALID")
+        bad_quote = {**everything, pid(102): dict(new[pid(102)], title="BAD quotation")}
+        self.assertEqual(self.submit_split(ex, package, fence, it, bad_quote)["errors"][0]["code"],
+                         "PROPOSITION_INVALID")
+        self.assertEqual(ex.store.list("submissions"), [])
+
+    def test_publication_never_overwrites_a_record_with_a_successor(self):
+        ex = self.runner()
+        package, fence, parent, new, it = self.split(ex)
+        submitted = self.submit_split(ex, package, fence, it, {pid(1): parent, **new})
+        self.assertEqual(submitted["status"], "OK", submitted["errors"])
+        write_json(self.seed / queue.PROP_DIR / f"{pid(102)}.json", prop(102, "created by someone else"))
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "concurrent record")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        refused = self.send(self.runner(), self.request("publish.prepare", {
+            "submissionRequestIds": [submitted["requestId"]]}))
+        self.assertEqual(refused["errors"][0]["code"], "SUCCESSOR_EXISTS")
+
     def test_publication_and_self_review(self):
         ex = self.runner()
         _, fence, corrected, submitted = self.improve(ex, 1, "corrected claim")
