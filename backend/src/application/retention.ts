@@ -144,6 +144,7 @@ export async function sweepOldTime(
     timesheets: 0,
     approvals: 0,
     agencyInvoiceLines: 0,
+    travelDays: 0,
     auditEvents: 0,
   };
   let blockedWorkers = 0;

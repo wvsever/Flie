@@ -1883,4 +1883,4 @@ This generalises how the Check in and out at work start date is already handled 
 
 **Affected tickets** — BC35, BC5.
 
-**Owning detail** — [ADR 0077](adr/0077-wage-categories.md) for the wage category; daily travel is not built yet.
+**Owning detail** — [ADR 0077](adr/0077-wage-categories.md) for the wage category, and its amendment for daily travel.

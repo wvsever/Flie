@@ -193,6 +193,10 @@ export type RouteId =
   | 'wageCategories.list'
   | 'wageCategories.add'
   | 'wageCategory.remove'
+  // Daily travel per worker (BC35, ADR 0077 amendment).
+  | 'travelDays.list'
+  | 'travelDays.add'
+  | 'travelDay.remove'
   | 'payrollPolicy.get'
   // Company choices (ADR 0045).
   | 'companyChoices.get'
@@ -733,6 +737,11 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'wageCategories.list', POST: 'wageCategories.add' },
   },
   { path: '/payroll/wage-categories/:id', methods: { DELETE: 'wageCategory.remove' } },
+  {
+    path: '/payroll/travel-days',
+    methods: { GET: 'travelDays.list', POST: 'travelDays.add' },
+  },
+  { path: '/payroll/travel-days/:id', methods: { DELETE: 'travelDay.remove' } },
   {
     path: '/company-choices',
     methods: { GET: 'companyChoices.get', PUT: 'companyChoices.update' },

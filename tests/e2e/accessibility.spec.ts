@@ -37,6 +37,7 @@ const SCREENS: Readonly<
       '/payroll',
       '/payroll/agency-invoices',
       '/payroll/wage-categories',
+      '/payroll/travel-days',
       '/official-identifiers',
     ],
   },

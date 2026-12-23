@@ -1,6 +1,6 @@
 # ADR 0077 — Wage categories in the payroll file
 
-Status: accepted by the project owner on 23 December 2026, who chose to record each manual worker's wage category and daily travel for the payroll export ([D-9fc9849c-d9fa-4585-934b-ae6dfa26d495](../decisions-details.md#d-9fc9849c-d9fa-4585-934b-ae6dfa26d495)). This ADR covers the wage category; daily travel follows. Built locally with synthetic data; nothing is deployed.
+Status: accepted by the project owner on 23 December 2026, who chose to record each manual worker's wage category and daily travel for the payroll export ([D-9fc9849c-d9fa-4585-934b-ae6dfa26d495](../decisions-details.md#d-9fc9849c-d9fa-4585-934b-ae6dfa26d495)). This ADR covers the wage category, and its amendment daily travel. Built locally with synthetic data; nothing is deployed.
 
 ## Context
 
@@ -22,10 +22,27 @@ A payroll office that reads the file by position sees two more columns at the en
 
 The nightly clean-up now also deletes a former worker's overtime and Saturday agreements ([ADR 0044](0044-working-time-advice.md)). Before, such an agreement stopped the deletion of that worker with a database error.
 
-Not in this slice: daily travel, sector allowances, dated minimum wages, a reminder when a starter's term ends, and the change of category as an adjustment after a week was exported. Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
+Not in this slice: daily travel (see the amendment), sector allowances, dated minimum wages, a reminder when a starter's term ends, and the change of category as an adjustment after a week was exported. Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 
 - **A field on the engagement.** An engagement can last years while the category changes; a dated value keeps the history.
 - **Suggesting a category from the trade.** The employer alone decides it, and the articles depend on skill and experience Flie does not know.
 - **Columns only when a category is recorded.** The file's shape would then change from week to week.
+
+## Amendment, 23 December 2026: daily travel
+
+Accepted by the owner with the wage category ([D-9fc9849c-d9fa-4585-934b-ae6dfa26d495](../decisions-details.md#d-9fc9849c-d9fa-4585-934b-ae6dfa26d495)): the role and the day's total kilometres, never a location. Built locally with synthetic data.
+
+The travel agreement of 30 September 2019 (156421/CO/124) pays by means of travel and by the kilometres really travelled that day (arts. 3 to 6), and asks for a written monthly detail per day (art. 9).
+
+- **A total per worker, day and role** (`travel_days`, migration 0111), in tenths of a kilometre up to 2,000 km. Each role is one rule of the agreement: train (art. 5, § 2), own transport and passenger (§ 3), driving alone at the employer's request (§ 4), driving staff (§ 5), driving a company vehicle otherwise without staff (§ 6) and bicycle (art. 6). A mixed trip has one total per role, because art. 4 calculates the train apart from the rest.
+- **Administrators only**, on **Payroll export → Daily travel per worker** (`/payroll/travel-days`), lazily loaded, one month at a time. A future day is refused, because only kilometres really travelled count. A mistake is removed and recorded again.
+- **A file of its own.** The month downloads as a CSV: one line per worker, day and role, with the article and the day's total. The payroll file has a line per day *and kind of hours*, so a day with two kinds would have counted the kilometres twice.
+- **One note, no amount.** A day under 10 km says that the mobility allowance starts at 10 km a day (art. 5, § 1). A day on which someone drove staff or cycled gets no such note, because § 5 and art. 6 set their own rule. Flie shows no rate and works out no allowance.
+- **Kilometres are typed, never taken from a trip or a location.** A vehicle trip ([ADR 0021](0021-vehicles-and-mileage.md)) says what a vehicle drove, not what a passenger is owed.
+- **Privacy.** The audit names the worker and the date, not the role or the distance. The days are in the person's data export (`travelDays`), deleted on erasure, and deleted with the approved time records of their week ([ADR 0012](0012-record-retention.md)).
+
+Not built: the 28,500 km a year that gives a mobility day (item 37, still open), the two parts of art. 7, rates and allowances, entry by a crew leader or for a whole crew at once, and a check against vehicle trips.
+
+Alternatives considered: columns in the payroll file (kilometres counted twice); one role per day (a train and bus trip could not be recorded).

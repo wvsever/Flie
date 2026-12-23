@@ -6796,6 +6796,61 @@ paths:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /payroll/travel-days:
+    get:
+      operationId: listTravelDays
+      summary: The daily travel recorded for one month (administrators, BC35).
+      description: >-
+        How each worker travelled and the day's kilometres, there and back. No address, route or
+        amount.
+      parameters:
+        - name: month
+          in: query
+          required: true
+          schema: { type: string, pattern: '^\d{4}-(0[1-9]|1[0-2])$' }
+      responses:
+        '200':
+          description: The month's travel, by date and worker.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [month, days]
+                properties:
+                  month: { type: string }
+                  days:
+                    type: array
+                    items: { $ref: '#/components/schemas/TravelDay' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addTravelDay
+      summary: Record a worker's travel on one day (administrators, BC35).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for
+        other content is 409 mutation-reused. A second total for the same worker, day and role is
+        409 role-taken: remove the first one to correct it. A future day is refused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TravelDay' }
+      responses:
+        '200': { description: A replay of the same value. }
+        '201': { description: Added. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /payroll/travel-days/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeTravelDay
+      summary: Remove a recorded day of travel (administrators, BC35).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /payroll/week:
     get:
       operationId: payrollWeek
@@ -10419,6 +10474,26 @@ components:
       description: >-
         PC 124 agreement of 12 June 2014 on worker categories, arts. 4 to 9; foreman is the meestergast of art.
         13. Null states no category from this date.
+    TravelDay:
+      type: object
+      required: [id, workerId, date, role, kilometres]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        date: { type: string, format: date }
+        role:
+          type: string
+          enum: [train, own, passenger, driver-alone, driver-staff, driver-other, bicycle]
+          description: >-
+            The rule of the PC 124 travel agreement of 30 September 2019 that fits: train art. 5,
+            § 2; own and passenger § 3; driver-alone § 4; driver-staff § 5; driver-other § 6;
+            bicycle art. 6.
+        kilometres:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 2000
+          multipleOf: 0.1
+          description: The day's total for the role, there and back.
     WorkerWageCategory:
       type: object
       required: [id, workerId, category, crewLeader, startsOn]

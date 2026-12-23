@@ -15,4 +15,9 @@ export default [
     path: 'wage-categories',
     loadComponent: () => import('./wage-categories').then((m) => m.WageCategories),
   },
+  // Each worker's daily travel (BC35, ADR 0077 amendment).
+  {
+    path: 'travel-days',
+    loadComponent: () => import('./travel-days').then((m) => m.TravelDays),
+  },
 ] satisfies Routes;

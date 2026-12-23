@@ -1819,6 +1819,7 @@ export const pagesFr: PageMessages = {
     'Les minutes restent sur le jour où elles ont été prestées. Les heures qu’un travailleur prend en repos compensatoire sont payées lorsque le repos est accordé (arrêté royal n° 213, art. 7) ; votre secrétariat social l’applique. Pour les heures du samedi, le supplément de 50 % est payé au moment où elles sont prestées.',
   'payroll.periodEmpty': 'Pas encore d’heures ni de congés approuvés dans cette période.',
   'payroll.wageLink': 'Catégorie salariale par travailleur',
+  'payroll.travelLink': 'Déplacements journaliers par travailleur',
   'payroll.withoutWage':
     'Aucune catégorie salariale enregistrée certains jours pour : {names}. Leurs lignes restent dans le fichier avec une colonne wage_category vide.',
   'payroll.withoutWageLink': 'Enregistrer les catégories',
@@ -3465,6 +3466,53 @@ export const pagesFr: PageMessages = {
     'Organise et dirige plusieurs équipes. Le salaire horaire dépasse d’au moins 20 % celui de la catégorie IV (art. 13).',
   'wageCategories.hint.none':
     'À partir de cette date, le fichier de paie n’indique aucune catégorie pour le travailleur, par exemple après un passage à un travail de bureau.',
+  'travelDays.title': 'Déplacements journaliers',
+  'travelDays.intro':
+    'Enregistrez comment chaque ouvrier d’un employeur de la construction (CP 124) s’est déplacé et combien de kilomètres ce jour-là, aller et retour. Le mois se télécharge en fichier pour le secrétariat social. Flie ne conserve aucune adresse et ne calcule aucune indemnité.',
+  'travelDays.addTitle': 'Enregistrer un jour',
+  'travelDays.date': 'Jour',
+  'travelDays.role': 'Mode de déplacement',
+  'travelDays.km': 'Kilomètres ce jour-là',
+  'travelDays.kmHint':
+    'Le total réellement parcouru, aller et retour, avec une décimale au plus. Pour le train : les kilomètres de la carte-train. Enregistrez un trajet mixte séparément par mode de déplacement.',
+  'travelDays.badKm':
+    'Indiquez les kilomètres par un nombre jusqu’à 2 000, avec une décimale au plus.',
+  'travelDays.listTitle': 'Enregistrés',
+  'travelDays.month': 'Mois',
+  'travelDays.monthTotal': '{km} km ce mois',
+  'travelDays.dayTotal': '{date} : {km} km',
+  'travelDays.short':
+    'Moins de 10 km ce jour-là : l’indemnité de mobilité commence à 10 km par jour (art. 5 § 1).',
+  'travelDays.value': '{role}, {km} km',
+  'travelDays.on': '{value}, le {date}',
+  'travelDays.empty': 'Aucun déplacement enregistré pour ce mois.',
+  'travelDays.download': 'Télécharger ce mois (CSV)',
+  'travelDays.roleTaken':
+    'Ce travailleur a déjà des kilomètres pour ce jour et ce mode de déplacement. Supprimez-les d’abord pour les corriger.',
+  'travelDays.future':
+    'Choisissez aujourd’hui ou un jour passé : seuls les kilomètres réellement parcourus comptent.',
+  'travelDays.source':
+    'Source : convention collective de travail du 30 septembre 2019 sur les frais de déplacement (156421/CO/124), modifiée en 2023 et 2026. Les descriptions sont abrégées et n’ont pas été validées par un spécialiste.',
+  'travelDays.role.passenger': 'Passager d’un véhicule de l’entreprise',
+  'travelDays.role.driver-staff': 'A conduit du personnel avec un véhicule de l’entreprise',
+  'travelDays.role.driver-alone': 'A conduit seul à la demande de l’employeur',
+  'travelDays.role.driver-other': 'A conduit autrement un véhicule de l’entreprise sans personnel',
+  'travelDays.role.own': 'Transport propre, hors train',
+  'travelDays.role.train': 'Train',
+  'travelDays.role.bicycle': 'Vélo',
+  'travelDays.hint.passenger':
+    'Transporté jusqu’au chantier et retour ; le tarif passager ({article}).',
+  'travelDays.hint.driver-staff':
+    'A conduit du personnel en dehors des heures de travail avec un véhicule de l’employeur. Le tarif chauffeur vaut pour tout le trajet, y compris la partie parcourue seul ({article}).',
+  'travelDays.hint.driver-alone':
+    'S’est rendu seul au chantier avec un véhicule de l’entreprise à la demande de l’employeur, un transport collectif n’étant pas possible ({article}).',
+  'travelDays.hint.driver-other':
+    'N’a pas conduit de personnel, et ce n’était pas à la demande de l’employeur ou un transport collectif était possible ; le tarif passager ({article}).',
+  'travelDays.hint.own':
+    'Par leurs propres moyens autres que le train, comme la voiture ou le bus ({article}).',
+  'travelDays.hint.train': 'Les kilomètres de la carte-train ou du site de la SNCB ({article}).',
+  'travelDays.hint.bicycle':
+    'Une indemnité vélo remplace les frais de déplacement et l’indemnité de mobilité ({article}).',
   'withholding.title': 'Contrôles de retenue',
   'withholding.hint':
     'Enregistrez ce que le service officiel de l’obligation de retenue a indiqué pour une entreprise que vous payez. Un contrôle n’est jamais modifié : enregistrez-en un nouveau pour corriger une erreur.',

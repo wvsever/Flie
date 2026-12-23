@@ -488,7 +488,7 @@ Record company and engagement, contract scope and actual work, necessary Limosa/
 
 **PC 124 payroll and mobility**
 
-**Status** — Partly implemented: administrators record each manual worker's wage category from a date, and the payroll file repeats it on each line ([ADR 0077](adr/0077-wage-categories.md), accepted by the owner; evidence [EV-c264880e-6c51-44f6-b009-4540e7b62d52](test-and-release-evidence-details.md#ev-c264880e-6c51-44f6-b009-4540e7b62d52)). Daily travel, allowances and dated minimum wages are not built.
+**Status** — Partly implemented: administrators record each manual worker's wage category from a date, and the payroll file repeats it on each line ([ADR 0077](adr/0077-wage-categories.md), accepted by the owner; evidence [EV-c264880e-6c51-44f6-b009-4540e7b62d52](test-and-release-evidence-details.md#ev-c264880e-6c51-44f6-b009-4540e7b62d52)). They also record each worker's daily travel, as role and kilometres, and download a month of it (same ADR, amendment; evidence [EV-df8ce0a5-deea-48d9-ae93-8461ae808c0c](test-and-release-evidence-details.md#ev-df8ce0a5-deea-48d9-ae93-8461ae808c0c)). Allowances, the 28,500 km count and dated minimum wages are not built.
 
 Effective-dated joint committee, CBA and provider mappings; approved hours, overtime/rest/holiday/absence, trips with mode, actual km and driver/passengers, separate travel and mobility allowances. Export payroll-ready values; do not replace payroll calculation.
 

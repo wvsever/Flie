@@ -1764,6 +1764,7 @@ export const pagesEn = {
     'Minutes stay on the day they were worked. Hours a worker takes as catch-up rest are paid when the rest is granted (royal decree no. 213, art. 7); your payroll office applies this. For Saturday hours the 50% supplement is still paid when the hours are worked.',
   'payroll.periodEmpty': 'No approved hours or leave in this period yet.',
   'payroll.wageLink': 'Wage categories per worker',
+  'payroll.travelLink': 'Daily travel per worker',
   'payroll.withoutWage':
     'No wage category recorded on some days for: {names}. Their lines stay in the file with an empty wage_category column.',
   'payroll.withoutWageLink': 'Record categories',
@@ -3375,6 +3376,51 @@ export const pagesEn = {
     'Organises and leads several crews. The hourly wage is at least 20% above category IV (art. 13).',
   'wageCategories.hint.none':
     'From this date the payroll file shows no category for the worker, for example after a move to office work.',
+  'travelDays.title': 'Daily travel',
+  'travelDays.intro':
+    'Record how each manual worker of a construction employer (PC 124) travelled and how many kilometres that day, there and back. The month downloads as a file for the payroll office. Flie stores no address and works out no allowance.',
+  'travelDays.addTitle': 'Record a day',
+  'travelDays.date': 'Day',
+  'travelDays.role': 'How they travelled',
+  'travelDays.km': 'Kilometres that day',
+  'travelDays.kmHint':
+    'The total really travelled, there and back, with at most one decimal. For the train, the kilometres on the train ticket. Record a mixed trip once per way of travelling.',
+  'travelDays.badKm': 'Enter the kilometres as a number up to 2,000, with at most one decimal.',
+  'travelDays.listTitle': 'Recorded',
+  'travelDays.month': 'Month',
+  'travelDays.monthTotal': '{km} km this month',
+  'travelDays.dayTotal': '{date}: {km} km',
+  'travelDays.short':
+    'Under 10 km that day: the mobility allowance starts at 10 km a day (art. 5 § 1).',
+  'travelDays.value': '{role}, {km} km',
+  'travelDays.on': '{value}, on {date}',
+  'travelDays.empty': 'No travel recorded for this month.',
+  'travelDays.download': 'Download this month (CSV)',
+  'travelDays.roleTaken':
+    'This worker already has kilometres for that day and way of travelling. Remove them first to correct them.',
+  'travelDays.future': 'Choose today or an earlier day: only kilometres really travelled count.',
+  'travelDays.source':
+    'Source: collective agreement of 30 September 2019 on travel costs (156421/CO/124), as changed in 2023 and 2026. The descriptions are shortened and have not been validated by a specialist.',
+  'travelDays.role.passenger': 'Passenger in a company vehicle',
+  'travelDays.role.driver-staff': 'Drove staff in a company vehicle',
+  'travelDays.role.driver-alone': 'Drove alone at the employer’s request',
+  'travelDays.role.driver-other': 'Drove a company vehicle without staff, otherwise',
+  'travelDays.role.own': 'Own transport, not the train',
+  'travelDays.role.train': 'Train',
+  'travelDays.role.bicycle': 'Bicycle',
+  'travelDays.hint.passenger': 'Carried to the site and back; the passenger rate ({article}).',
+  'travelDays.hint.driver-staff':
+    'Drove staff outside working hours in the employer’s vehicle. The driver’s rate counts for the whole trip, also the part driven alone ({article}).',
+  'travelDays.hint.driver-alone':
+    'Went to the site alone in a company vehicle at the employer’s request, when shared transport was not possible ({article}).',
+  'travelDays.hint.driver-other':
+    'Carried no staff, and it was not at the employer’s request or shared transport was possible; the passenger rate ({article}).',
+  'travelDays.hint.own':
+    'By their own means other than the train, such as a car or bus ({article}).',
+  'travelDays.hint.train':
+    'The kilometres on the train ticket or on the railway’s website ({article}).',
+  'travelDays.hint.bicycle':
+    'A bicycle allowance replaces the travel costs and the mobility allowance ({article}).',
   'withholding.title': 'Withholding checks',
   'withholding.hint':
     'Record what the official withholding-obligation service reported for a company you pay. Checks are never changed: record a new one to correct a mistake.',

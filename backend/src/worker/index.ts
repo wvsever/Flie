@@ -181,6 +181,8 @@ import { D1CounterpartyPaymentStore } from './adapters/d1-counterparty-payment-s
 import * as workingTimeArrangements from '../application/working-time-arrangements';
 import * as wageCategories from '../application/wage-categories';
 import { D1WageCategoryStore } from './adapters/d1-wage-category-store';
+import * as travelDays from '../application/travel-days';
+import { D1TravelDayStore } from './adapters/d1-travel-day-store';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
 import * as workRulesHours from '../application/work-rules-hours';
 import { D1WorkRulesHoursStore } from './adapters/d1-work-rules-hours-store';
@@ -1834,6 +1836,33 @@ const WAGE_CATEGORY_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Daily travel per worker (BC35, ADR 0077 amendment). */
+function travelDayDeps(c: Context): travelDays.TravelDayDeps {
+  return {
+    travel: new D1TravelDayStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+  };
+}
+
+const TRAVEL_DAY_HANDLERS = {
+  'travelDays.list': siteRead(
+    (c) => travelDays.listTravelDays(travelDayDeps(c), c.actor, c.url.searchParams.get('month')),
+    (value) => value,
+  ),
+  'travelDays.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await travelDays.addTravelDay(travelDayDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'travelDay.remove': siteRead(
+    (c) => travelDays.removeTravelDay(travelDayDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** The hours the company's work rules state, from a date (BC41, ADR 0063). */
 function workRulesDeps(c: Context): workRulesHours.WorkRulesHoursDeps {
   return { workRules: new D1WorkRulesHoursStore(c.env.DB), clock: c.sites.clock };
@@ -2945,6 +2974,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
   ...WAGE_CATEGORY_HANDLERS,
+  ...TRAVEL_DAY_HANDLERS,
   ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,

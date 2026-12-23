@@ -2676,3 +2676,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screens:** `wage-categories.spec.ts` and `payroll.spec.ts`: the category that counts on a day, crew leaders, no crew mark for a foreman, the two last columns, and who has no category.
 - **Browser:** `tests/e2e/wage-categories.spec.ts`: recorded, refused twice for one date and removed, with Axe, on desktop and mobile; supervisors and workers refused.
 - **Not covered:** a payroll provider's import of the two columns; a specialist's or a native speaker's review.
+
+## EV-df8ce0a5-deea-48d9-ae93-8461ae808c0c
+
+**Daily travel per worker (BC35)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0111. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/travel-days-api.test.ts`: a mixed trip, one month at a time, a repeated request, a total already there, an audit without role or distance, refused values, a future day and refused roles. The privacy, erasure and retention tests cover the export and both deletions.
+- **Screen and file:** `travel-days.spec.ts`: reading kilometres, exact sums, the note under 10 km, the CSV's lines, recording and removing.
+- **Browser:** `tests/e2e/travel-days.spec.ts`: recorded, downloaded and removed, with Axe, on desktop and mobile; supervisors and workers refused.
+- **Not covered:** a payroll provider's import of the file; a specialist's or a native speaker's review.

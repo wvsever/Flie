@@ -72,6 +72,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'working-time-arrangement':
     'SELECT 1 FROM working_time_arrangements r WHERE r.id = a.resource_id',
   'wage-category': 'SELECT 1 FROM wage_categories r WHERE r.id = a.resource_id',
+  'travel-day': 'SELECT 1 FROM travel_days r WHERE r.id = a.resource_id',
   'work-rules-hours': 'SELECT 1 FROM work_rules_hours r WHERE r.id = a.resource_id',
   snag: 'SELECT 1 FROM snags r WHERE r.id = a.resource_id',
   'snag-link': 'SELECT 1 FROM snag_links r WHERE r.id = a.resource_id',
@@ -125,6 +126,7 @@ const WORKER_HAS_OLD = (worker: string): string => `(
   OR EXISTS (SELECT 1 FROM absences t WHERE t.worker_id = ${worker} AND t.absence_date < ?1)
   OR EXISTS (SELECT 1 FROM absence_requests t WHERE t.worker_id = ${worker} AND t.first_date < ?1)
   OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = ${worker} AND t.week_start < ?1)
+  OR EXISTS (SELECT 1 FROM travel_days t WHERE t.worker_id = ${worker} AND t.travel_date < ?1)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = ${worker} AND t.planned_on < ?1))`;
 const SITE_HAS_OLD = (site: string): string => `(
   EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = ${site} AND t.occurred_at < ?2)
@@ -149,8 +151,10 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM crew_message_recipients t WHERE t.worker_id = w.id)
   -- Economic-unemployment notices (BC42 Part B) go under plan retention first.
   OR EXISTS (SELECT 1 FROM economic_unemployment_notice_workers t WHERE t.worker_id = w.id)
-  -- Agency invoice lines (BC15) go with the worker's time under time-record retention.
-  OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = w.id))`;
+  -- Agency invoice lines (BC15) and daily travel (BC35) go with the worker's time under
+  -- time-record retention.
+  OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM travel_days t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
@@ -782,7 +786,8 @@ export class D1RetentionStore implements RetentionStore {
            AND (EXISTS (SELECT 1 FROM time_events e WHERE e.worker_id = w.id AND e.occurred_at < ?1)
             OR EXISTS (SELECT 1 FROM time_adjustments a WHERE a.worker_id = w.id AND a.occurred_at < ?1)
             OR EXISTS (SELECT 1 FROM timesheets t WHERE t.worker_id = w.id AND t.week_start < ?2 AND t.state = 'approved')
-            OR EXISTS (SELECT 1 FROM agency_invoice_lines l WHERE l.worker_id = w.id AND l.week_start < ?2))
+            OR EXISTS (SELECT 1 FROM agency_invoice_lines l WHERE l.worker_id = w.id AND l.week_start < ?2)
+            OR EXISTS (SELECT 1 FROM travel_days d WHERE d.worker_id = w.id AND d.travel_date < ?2))
          ORDER BY random() LIMIT ?3`,
       )
       .bind(beforeIso, firstKeptWeek, limit, crypto.randomUUID(), TIME_WORKER_WINDOW)
@@ -847,6 +852,8 @@ export class D1RetentionStore implements RetentionStore {
     // Agency invoice lines (BC15, ADR 0038) of the weeks that go: the hours an invoice listed.
     const oldInvoiceLines =
       'SELECT id FROM agency_invoice_lines WHERE worker_id = ?1 AND week_start < ?3';
+    // Daily travel of the same weeks (BC35, ADR 0077).
+    const oldTravel = 'SELECT id FROM travel_days WHERE worker_id = ?1 AND travel_date < ?3';
     // Children first, for the foreign keys; every statement is bounded by this one worker.
     const results = await this.db.batch([
       this.db
@@ -855,7 +862,8 @@ export class D1RetentionStore implements RetentionStore {
              (resource_type = 'time-event' AND resource_id IN (${deletedEvents}))
              OR (resource_type = 'worker-time' AND resource_id = ?1 AND json_extract(metadata, '$.occurredAt') < ?4)
              OR (resource_type = 'timesheet' AND resource_id IN (SELECT ?1 || '/' || week_start FROM (${approvedWeeks})))
-             OR (resource_type = 'agency-invoice-line' AND resource_id IN (${oldInvoiceLines}))`,
+             OR (resource_type = 'agency-invoice-line' AND resource_id IN (${oldInvoiceLines}))
+             OR (resource_type = 'travel-day' AND resource_id IN (${oldTravel}))`,
         )
         .bind(workerId, through, beforeWeek, beforeWeekIso),
       this.db
@@ -883,8 +891,11 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare('DELETE FROM agency_invoice_lines WHERE worker_id = ?1 AND week_start < ?3')
         .bind(workerId, through, beforeWeek),
+      this.db
+        .prepare('DELETE FROM travel_days WHERE worker_id = ?1 AND travel_date < ?3')
+        .bind(workerId, through, beforeWeek),
     ]);
-    const [audit, corrections, adjustments, events, approvals, timesheets, invoiceLines] =
+    const [audit, corrections, adjustments, events, approvals, timesheets, invoiceLines, travel] =
       results.map(changes);
     return {
       auditEvents: audit ?? 0,
@@ -894,6 +905,7 @@ export class D1RetentionStore implements RetentionStore {
       approvals: approvals ?? 0,
       timesheets: timesheets ?? 0,
       agencyInvoiceLines: invoiceLines ?? 0,
+      travelDays: travel ?? 0,
     };
   }
 

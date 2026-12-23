@@ -1439,6 +1439,30 @@ async function wageCategories(): Promise<void> {
 }
 
 /**
+ * Last week's travel of the same two (BC35, ADR 0077 amendment): the first drove the other in the
+ * van on Monday and Tuesday, and on Wednesday the Gent worker came by train and bus.
+ */
+async function travelDays(): Promise<void> {
+  const driver = workerOf('e1');
+  const rider = workerOf(SATURDAY_WORK.key);
+  for (const [workerId, day, role, kilometres] of [
+    [driver, 0, 'driver-staff', 74],
+    [rider, 0, 'passenger', 62.5],
+    [driver, 1, 'driver-staff', 74],
+    [rider, 1, 'passenger', 62.5],
+    [rider, 2, 'train', 58],
+    [rider, 2, 'own', 6.4],
+  ] as const)
+    await api('admin', 'POST', '/payroll/travel-days', {
+      id: randomUUID(),
+      workerId,
+      date: addDays(lastWeek, day),
+      role,
+      kilometres,
+    });
+}
+
+/**
  * The social secretariat uses the construction committee for manual workers from 1 January of
  * this year (BC29, ADR 0050). Nothing is recorded for other staff, so the page says they are
  * normally under 200 and the social secretariat confirms it.
@@ -3756,6 +3780,8 @@ const DATE_COLUMNS = new Set([
   'absence_date',
   'from_date',
   'trip_date',
+  // Daily travel (BC35).
+  'travel_date',
   // Expense receipts (BC14): the day of the expense.
   'spent_on',
   'paid_on',
@@ -4009,6 +4035,7 @@ async function main(): Promise<void> {
     await catchUpRest();
     await workingTimeArrangements();
     await wageCategories();
+    await travelDays();
     await jointCommittee();
     const economicDays = await economicUnemployment();
     await workRulesHours();

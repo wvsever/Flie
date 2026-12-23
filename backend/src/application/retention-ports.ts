@@ -168,6 +168,8 @@ export interface DeletedTime {
   readonly approvals: number;
   /** Agency invoice lines of the weeks that went (BC15, ADR 0038). */
   readonly agencyInvoiceLines: number;
+  /** Daily travel of the weeks that went (BC35, ADR 0077). */
+  readonly travelDays: number;
   readonly auditEvents: number;
 }
 

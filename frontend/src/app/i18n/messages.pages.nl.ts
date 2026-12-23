@@ -1790,6 +1790,7 @@ export const pagesNl: PageMessages = {
     'Minuten blijven op de dag waarop ze gewerkt zijn. Uren die een werknemer als inhaalrust neemt, worden betaald wanneer de rust wordt toegekend (koninklijk besluit nr. 213, art. 7); je loonbureau past dat toe. Voor zaterdagen wordt de toeslag van 50% toch betaald wanneer de uren gepresteerd worden.',
   'payroll.periodEmpty': 'Nog geen goedgekeurde uren of verlof in deze periode.',
   'payroll.wageLink': 'Looncategorie per werknemer',
+  'payroll.travelLink': 'Dagelijkse verplaatsingen per werknemer',
   'payroll.withoutWage':
     'Op sommige dagen geen looncategorie vastgelegd voor: {names}. Hun lijnen blijven in het bestand met een lege kolom wage_category.',
   'payroll.withoutWageLink': 'Categorieën vastleggen',
@@ -3430,6 +3431,53 @@ export const pagesNl: PageMessages = {
     'Organiseert en leidt verschillende ploegen. Het uurloon ligt minstens 20% boven categorie IV (art. 13).',
   'wageCategories.hint.none':
     'Vanaf deze datum toont het loonbestand geen categorie voor de werknemer, bijvoorbeeld na een overstap naar kantoorwerk.',
+  'travelDays.title': 'Dagelijkse verplaatsingen',
+  'travelDays.intro':
+    'Leg vast hoe elke arbeider van een bouwwerkgever (PC 124) zich verplaatste en hoeveel kilometer die dag, heen en terug. De maand is te downloaden als bestand voor het loonsecretariaat. Flie bewaart geen adres en berekent geen vergoeding.',
+  'travelDays.addTitle': 'Een dag vastleggen',
+  'travelDays.date': 'Dag',
+  'travelDays.role': 'Hoe ze zich verplaatsten',
+  'travelDays.km': 'Kilometer die dag',
+  'travelDays.kmHint':
+    'Het werkelijk afgelegde totaal, heen en terug, met hoogstens één decimaal. Voor de trein: de kilometers op de treinkaart. Leg een gemengde rit per vervoerswijze apart vast.',
+  'travelDays.badKm': 'Vul de kilometers in als een getal tot 2.000, met hoogstens één decimaal.',
+  'travelDays.listTitle': 'Vastgelegd',
+  'travelDays.month': 'Maand',
+  'travelDays.monthTotal': '{km} km deze maand',
+  'travelDays.dayTotal': '{date}: {km} km',
+  'travelDays.short':
+    'Minder dan 10 km die dag: de mobiliteitsvergoeding begint bij 10 km per dag (art. 5 § 1).',
+  'travelDays.value': '{role}, {km} km',
+  'travelDays.on': '{value}, op {date}',
+  'travelDays.empty': 'Geen verplaatsingen vastgelegd voor deze maand.',
+  'travelDays.download': 'Deze maand downloaden (CSV)',
+  'travelDays.roleTaken':
+    'Deze werknemer heeft al kilometers voor die dag en vervoerswijze. Verwijder die eerst om ze te verbeteren.',
+  'travelDays.future':
+    'Kies vandaag of een vroegere dag: alleen werkelijk afgelegde kilometers tellen.',
+  'travelDays.source':
+    'Bron: collectieve arbeidsovereenkomst van 30 september 2019 over de reiskosten (156421/CO/124), gewijzigd in 2023 en 2026. De omschrijvingen zijn ingekort en niet door een specialist gevalideerd.',
+  'travelDays.role.passenger': 'Passagier in een bedrijfsvoertuig',
+  'travelDays.role.driver-staff': 'Vervoerde personeel met een bedrijfsvoertuig',
+  'travelDays.role.driver-alone': 'Reed alleen op vraag van de werkgever',
+  'travelDays.role.driver-other': 'Reed anders met een bedrijfsvoertuig zonder personeel',
+  'travelDays.role.own': 'Eigen vervoer, niet de trein',
+  'travelDays.role.train': 'Trein',
+  'travelDays.role.bicycle': 'Fiets',
+  'travelDays.hint.passenger':
+    'Meegereden naar de werf en terug; het tarief voor passagiers ({article}).',
+  'travelDays.hint.driver-staff':
+    'Vervoerde personeel buiten de werkuren met een voertuig van de werkgever. Het tarief voor de chauffeur geldt voor de hele rit, ook het deel alleen ({article}).',
+  'travelDays.hint.driver-alone':
+    'Ging alleen naar de werf met een bedrijfsvoertuig op vraag van de werkgever, toen collectief vervoer niet mogelijk was ({article}).',
+  'travelDays.hint.driver-other':
+    'Vervoerde geen personeel, en het was niet op vraag van de werkgever of collectief vervoer was mogelijk; het tarief voor passagiers ({article}).',
+  'travelDays.hint.own':
+    'Op eigen kracht met een ander vervoermiddel dan de trein, zoals auto of bus ({article}).',
+  'travelDays.hint.train':
+    'De kilometers op de treinkaart of op de website van de NMBS ({article}).',
+  'travelDays.hint.bicycle':
+    'Een fietsvergoeding vervangt de reiskosten en de mobiliteitsvergoeding ({article}).',
   'withholding.title': 'Controles inhoudingsplicht',
   'withholding.hint':
     'Leg vast wat de officiële dienst voor de inhoudingsplicht meldde voor een bedrijf dat je betaalt. Controles worden nooit gewijzigd: leg een nieuwe vast om een fout recht te zetten.',

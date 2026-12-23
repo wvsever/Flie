@@ -56,7 +56,8 @@ import { PayrollMappingEditor } from './payroll-mapping';
           <a routerLink="agency-invoices" [queryParams]="{ week: week() }">{{
             i18n.t('payroll.agencyLink')
           }}</a>
-          · <a routerLink="wage-categories">{{ i18n.t('payroll.wageLink') }}</a>
+          · <a routerLink="wage-categories">{{ i18n.t('payroll.wageLink') }}</a> ·
+          <a routerLink="travel-days">{{ i18n.t('payroll.travelLink') }}</a>
         </p>
       </header>
 
