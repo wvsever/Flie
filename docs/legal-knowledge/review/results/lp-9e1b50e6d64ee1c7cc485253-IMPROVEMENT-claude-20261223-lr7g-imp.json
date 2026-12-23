@@ -1,0 +1,419 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9e1b50e6d64ee1c7cc485253",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "78685a883b1301d691d3c67f2d4c93349d6d4bc1",
+  "startedAt": "2026-12-23T19:59:30Z",
+  "completedAt": "2026-12-23T20:08:12Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-17915250-6cd2-41f4-b088-a46d43abdce1",
+    "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+    "lk-caf31c2d-6a7b-4016-8ec8-32297bebc4b7",
+    "lk-d5db7dd0-bca5-4dee-ba8f-707ea9123bae"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17915250-6cd2-41f4-b088-a46d43abdce1",
+      "inputSha256": "ed8e25b885b9d2cbe118acbc5aba6a327399617fc25bab8c8872011d9998a746",
+      "outputSha256": "fc7005eee73c110e50d0a4564a93ca84ef558f76a521736c37bba940348c279d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Accelerated-transfer security is an independently applicable permission with different actors and legal basis, not an exception to the first-paragraph assumption rule.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split: the security of the accelerated procedure is lk-0bff06c6-9cdf-44dd-8f9b-eeaa3700451a, with its own actors and condition; the three routes for taking over the duties are lk-dd477420-44e1-4085-8ac1-1c6a67433987.",
+          "resolutionEvidence": [
+            "p-3bee78df6ed9bf8b52ad72cb",
+            "p-65e8bf9e35721e3e66d14632",
+            "p-d76d07c7466737d8f38e671d"
+          ],
+          "proposedCorrection": "Split the second paragraph into its own linked proposition, preserving mutual consent and underlying applicability; link Article 148 separately."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Article 147 final paragraph in p-3bee78df6ed9bf8b52ad72cb states that the acquirer and the transferor or third party must notify mutual consent when the transferor or third party provides accelerated-transfer financial security. The structured exception names the possible provider but leaves the required participants in notification unidentified.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-0bff06c6-9cdf-44dd-8f9b-eeaa3700451a names the acquirer and the transferor or third party as the persons who notify, quoted from the last sentence of art. 147.",
+          "resolutionEvidence": [
+            "p-3bee78df6ed9bf8b52ad72cb",
+            "p-65e8bf9e35721e3e66d14632",
+            "p-d76d07c7466737d8f38e671d"
+          ],
+          "proposedCorrection": "Specify that the acquirer and the transferor or third-party security provider notify their mutual consent, under Soil Decree Article 115 section 4, item 2; retain the distinct three assumption routes."
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art 147 distinguishes three routes for assuming execution: buyer with consent, legally valid title to cause transfer with copy notified to OVAM, third party with consent. Accelerated transfer security is a separate rule under Art 115 §4(2), requiring buyer and transferor or third party to notify mutual consent; generic consent wording omits this distinction. Art 148 has a specific public-sale resolutory condition and 45-day deadline. Current Bodemdecreet Art 102 includes co-ownership and exemption routes; Art 115 has a future end marker contingent on government commencement, not an actual known date. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-dd477420-44e1-4085-8ac1-1c6a67433987 states each route with its own condition and gives art. 148 on public sale, with the 45 days, as an exception. The Soil Decree duties are referred to, not restated.",
+          "resolutionEvidence": [
+            "p-3bee78df6ed9bf8b52ad72cb",
+            "p-65e8bf9e35721e3e66d14632",
+            "p-d76d07c7466737d8f38e671d"
+          ],
+          "proposedCorrection": "Split ordinary assumption and accelerated security; state precise notifying actors, title, written scope and Art 148 public-sale conditions. Bind underlying Arts 102–112, 114–115 and exceptions before execution."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e8bf9e35721e3e66d14632",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d76d07c7466737d8f38e671d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette publication and complete amendment/commencement history for the archived VLAREBO provision have not been independently reconciled; Codex version metadata alone is not a legal applicability attestation.",
+        "Authentic current Bodemdecreet Arts 102–115, implementing and transitional provisions, current transfer facts and security conditions.",
+        "Authentic publication and amendment/version chain; complete linked context not established.",
+        "Authoritative current enactment/amendment and application history; corpus-wide semantic uniqueness not established.",
+        "Complete Soil Decree Articles 102 to 112 and 115 procedure, exemptions, recognition of valid title and applicable notification details.",
+        "Complete transfer and exemption chain, including articles 102-115 and implementing rules, and transaction facts.",
+        "Complete underlying definitions, Articles 12/23 and 115 procedure, authentic version chain and actual transfer facts.",
+        "Corpus-wide semantic comparison.",
+        "Corpus-wide semantic duplicate and overlap verification.",
+        "Corpus-wide semantic duplicate search",
+        "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments.",
+        "Full corpus semantic comparison"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. The unread list keeps the earlier wording of each open source gap; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-765a41fdef72854f60b4f539a19d6fa543dff91208ed4fcbe3c4066de2bd97a0",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+          "originResultSha256": "5c44e0fed104e137d08daa466b22ca11ac37bb2503fc04e81f0ce5d4a0830b7e",
+          "originFindingId": "f1",
+          "originFindingSha256": "ab0f8d14c712ebcdc4fe0b6d989cef028a88d9dcbc42e2acae24b6f65ee70ddd",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-b98a4e51062926ffbf31f18eeacd93e34e377fe61d35fdf618cb71acecffb5b1",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-8d217216d4cb2447c96da10a-INITIAL_REVIEW-chatgpt-20261220-1724-lr7c-8e26e.json",
+          "originResultSha256": "416e0c544a58ffd8a91536bafa0d28053ee9bbd37bb87c7e07cf8c3285d4d234",
+          "originFindingId": "f1",
+          "originFindingSha256": "118eb6e660ec67b87e9bfc9668cd43630b845f7a298fd6dde46bfbfef5587958",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-fcb34fe9a33d391c0c96a24c54713716dd17ce8a919463f530cdab5054b15bc0",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+          "originResultSha256": "ad3f60ce603d0e0e4176354c0a67a09a1c62ffbceb17f5014ce87236d4a0852b",
+          "originFindingId": "f1",
+          "originFindingSha256": "67af30c945b652abe6aaa2cdcd571a20abc645c053f14d9406dede6c7a7ba28d",
+          "improvementFindingId": "f3"
+        }
+      ],
+      "successorIds": [
+        "lk-dd477420-44e1-4085-8ac1-1c6a67433987",
+        "lk-0bff06c6-9cdf-44dd-8f9b-eeaa3700451a"
+      ]
+    },
+    {
+      "propositionId": "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+      "inputSha256": "969f05ea1866decd9d80beb9dd651cabc6be08ce02173b4a5d802e9fb8dffe0d",
+      "outputSha256": "06df2b28d08cde9b40c9c47d9fd5b30c345bf1cdf7c7f733ce1c4d37962d7f6a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 2.5.7 defines large enterprise as any entity carrying on economic activity within EU law regardless of legal form, and confirms the alternative employee versus combined turnover and balance-sheet thresholds. Audits must be independent and cost-effective, by recognized auditors under Chapter 1 and meet Annex 2.3 criteria. The management-system exception requires independent certification under relevant publicly available standards and a qualifying audit. These conditions are not fully structured; 2016 first deadline is historical and 2018 amended definition/exemption is not proof of present EU/regional audit scope.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Entity definition, audit quality, annex 2.3 criterion, certification conditions and the 2016 and 2018 start dates added with quotations. The unverified transposition of the recast directive is stated in the limitations.",
+          "resolutionEvidence": ["p-18c42f0ca0528422d5005130", "p-6d6ae1fdcf9f148cff21d883"],
+          "proposedCorrection": "Add entity definition, audit quality and Annex 2.3 conditions, exact certification exception and time-version distinction; verify current Brussels implementation and later EU energy-efficiency regime before scheduling audits."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18c42f0ca0528422d5005130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d6ae1fdcf9f148cff21d883",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Annex 2.3, Chapter 1 recognized auditors, current EU and Brussels energy audit scope and transitional rules.",
+        "Corpus-wide canonical comparison.",
+        "Current Brussels transposition of Directive (EU) 2023/1791, Annex 2.3, recognised auditor criteria and amendment chain",
+        "Current Brussels transposition of EU energy efficiency recast, complete amendment chain, Annex 2.3 and approved auditor rules and operative exemption context.",
+        "Current authentic CoBrACE and relevant amendment/commencement chain, applicable implementing measures and original language evidence.",
+        "Exhaustive semantic overlap comparison not completed",
+        "Full relevant proposition comparison"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. The unread list keeps the earlier wording of each open source gap; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-446c82c30b040a5f06ab53064f5ad4404b900d13cf85a2c9d296b87191afa622",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json",
+          "originResultSha256": "cc6335a089176ede46c1e93b7734b173076d1e3911fd6b91ae43b239e8818630",
+          "originFindingId": "f1",
+          "originFindingSha256": "d292b54dbca5a7f496e3da8efb6f9ec9ab368df5744c1b0a26fbea9de9f780a1",
+          "improvementFindingId": "f1"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d5db7dd0-bca5-4dee-ba8f-707ea9123bae",
+      "inputSha256": "1bef6519cfb29e3e8abd97ff1986efde1b1cee9bc90445897e36a6278ea34d59",
+      "outputSha256": "ec8a8c9ebcfe9f7c14a8dcb489d74f5252d8b19186ec616e95639d2eb5015243",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "French inserted §3 explicitly refers to expiration of the permit and its extension, unlike Dutch wording; operative ordinance not checked.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The French text of the ordinance is not archived. lk-0bbbee60-3d35-464b-b883-64106c39d2f8 quotes the Dutch wording, says that the French wording may differ and chooses no reading.",
+          "resolutionEvidence": [
+            "p-9c63b938fd01460c91772054",
+            "p-9548939a016bd318fac66902",
+            "p-c4e081732cb1019a5445fade",
+            "p-2959f57087e412cacb45f3bd",
+            "p-cc6b6b5e6ab53b9cbd7c32c8",
+            "p-8230b467ff4b6eb6a6b4466e",
+            "p-e429e9799c94a226938d932b",
+            "p-5369be22c8aada4a914f7689",
+            "p-97c4c86e8bb8712b1f6f278e",
+            "p-4f38ddc269d0f31c37a106d9",
+            "p-7815f896f8bb96b4612a6ecf"
+          ],
+          "proposedCorrection": "Verify authentic versions and current consolidated Art. 13ter before asserting exact renewal trigger."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The cited Article 13ter text is a historical amendment to the permits ordinance. CoBrACE Article 2.3.52 §1 covers new car parks and existing car parks with at least three excess spaces; §3 excludes several exclusive uses, including dwellings and public parking, and the separate Article 2.3.54 §4 derogation requires sufficient justification and an independent assessment for more than ten additional places. These material scope conditions are not bound to the operative rule. Article 13ter §3 concerns existing previously granted spaces; tax due dates and zone-specific liable persons are governed by Articles 2.3.55–56. The tax is not a universal penalty on any parking space.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into giving up spaces (lk-6e6bba0c-c7b6-4e82-baac-59dde68d66f6), keeping them, including the derogation and its impact assessment (lk-0bbbee60-3d35-464b-b883-64106c39d2f8), and the charge (lk-478cb13e-325a-4d0c-8934-898d5b272530). Each record says that the current consolidated ordinance was not verified.",
+          "resolutionEvidence": [
+            "p-9c63b938fd01460c91772054",
+            "p-9548939a016bd318fac66902",
+            "p-c4e081732cb1019a5445fade",
+            "p-2959f57087e412cacb45f3bd",
+            "p-cc6b6b5e6ab53b9cbd7c32c8",
+            "p-8230b467ff4b6eb6a6b4466e",
+            "p-e429e9799c94a226938d932b",
+            "p-5369be22c8aada4a914f7689",
+            "p-97c4c86e8bb8712b1f6f278e",
+            "p-4f38ddc269d0f31c37a106d9",
+            "p-7815f896f8bb96b4612a6ecf"
+          ],
+          "proposedCorrection": "Split renunciation, extension/new permit, derogation and annual tax; include scope thresholds/exclusions, justification and impact assessment, existing previously authorized spaces and zone/timing conditions. Verify consolidated amended ordinance, commencement and current indexation."
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Scope exclusions and minimum three excess spaces for existing car parks are material.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of art. 2.3.52, § 1, with the minimum of three excess spaces, and the exclusions of § 3 are stated and quoted in lk-6e6bba0c-c7b6-4e82-baac-59dde68d66f6, lk-0bbbee60-3d35-464b-b883-64106c39d2f8 and lk-478cb13e-325a-4d0c-8934-898d5b272530.",
+          "resolutionEvidence": [
+            "p-9c63b938fd01460c91772054",
+            "p-9548939a016bd318fac66902",
+            "p-c4e081732cb1019a5445fade",
+            "p-2959f57087e412cacb45f3bd",
+            "p-cc6b6b5e6ab53b9cbd7c32c8",
+            "p-8230b467ff4b6eb6a6b4466e",
+            "p-e429e9799c94a226938d932b",
+            "p-5369be22c8aada4a914f7689",
+            "p-97c4c86e8bb8712b1f6f278e",
+            "p-4f38ddc269d0f31c37a106d9",
+            "p-7815f896f8bb96b4612a6ecf"
+          ],
+          "proposedCorrection": "Bind Art. 2.3.52 scope and exclusions; distinguish authorised derogations, zone and floor area."
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "First-year base amounts and indexation alone omit cumulative 10% yearly increase for 15 years, doubled/tripled charge for specified unlawful parking, and joint debtor rules.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-478cb13e-325a-4d0c-8934-898d5b272530 adds the cumulative yearly 10 % during 15 years, the doubled and tripled charge and joint liability. Indexed amounts stay out.",
+          "resolutionEvidence": [
+            "p-9c63b938fd01460c91772054",
+            "p-9548939a016bd318fac66902",
+            "p-c4e081732cb1019a5445fade",
+            "p-2959f57087e412cacb45f3bd",
+            "p-cc6b6b5e6ab53b9cbd7c32c8",
+            "p-8230b467ff4b6eb6a6b4466e",
+            "p-e429e9799c94a226938d932b",
+            "p-5369be22c8aada4a914f7689",
+            "p-97c4c86e8bb8712b1f6f278e",
+            "p-4f38ddc269d0f31c37a106d9",
+            "p-7815f896f8bb96b4612a6ecf"
+          ],
+          "proposedCorrection": "Separate tax calculation, lawful continuation and unlawful-space enforcement; leave current indexed amounts unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c63b938fd01460c91772054",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9548939a016bd318fac66902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4e081732cb1019a5445fade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2959f57087e412cacb45f3bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e429e9799c94a226938d932b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5369be22c8aada4a914f7689",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97c4c86e8bb8712b1f6f278e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f38ddc269d0f31c37a106d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7815f896f8bb96b4612a6ecf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated environmental-permits ordinance of 5 June 1997 including arts. 7bis, 13ter and 62, current CoBrACE parking tax and amendments",
+        "Corpus-wide canonical comparison.",
+        "Current 1997 environmental permits ordinance Articles 7bis, 13ter, 62 and 2014 commencement decree; current zone boundaries and tax rules.",
+        "Current authentic CoBrACE and relevant amendment/commencement chain, applicable implementing measures and original language evidence.",
+        "Current consolidated 1997 permits ordinance Arts. 7bis, 13ter, 62 and 63, authentic amendment/commencement instruments and current index values; resolution of French/Dutch §3 wording.",
+        "Exhaustive semantic overlap comparison not completed",
+        "Full relevant proposition comparison"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. The unread list keeps the earlier wording of each open source gap; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-135c284e4bd13426c37602c49921e5499eab8eae2f54fc449bfff9400b19bcec",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-c45e6a1295243086116e8d02-INITIAL_REVIEW-chatgpt-20261220-1731-8c4f.json",
+          "originResultSha256": "2cd2ed675adc66a70f8adeaba822040e49029e4043916ce2a3693e8461909802",
+          "originFindingId": "f3",
+          "originFindingSha256": "589aa40610b199ee2ff9a168571f0b0674aa55be591ad7e8b5def112a348a737",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-1a0563b35f732a9b3fcb0413ad30c3c5c6a4cae0f06c796929e1a092af62b718",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json",
+          "originResultSha256": "cc6335a089176ede46c1e93b7734b173076d1e3911fd6b91ae43b239e8818630",
+          "originFindingId": "f1",
+          "originFindingSha256": "37600fc93db3f6e5e2cc9cba653879f50b8384e8fd273ef06d461f872c4c9ea4",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-db3bf36899262dc2fdec7d2b51ad12bbfdd6a5c0bd68bc089ff2b074940f1083",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-c45e6a1295243086116e8d02-INITIAL_REVIEW-chatgpt-20261220-1731-8c4f.json",
+          "originResultSha256": "2cd2ed675adc66a70f8adeaba822040e49029e4043916ce2a3693e8461909802",
+          "originFindingId": "f1",
+          "originFindingSha256": "2afb1eb72046c07ef059b145412046fbf238aa1cd9cf3553151c45ec6f9ccd84",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-f123c3100893da33d215f382ee94ceb63fa29343176857b30650789155c5221f",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-c45e6a1295243086116e8d02-INITIAL_REVIEW-chatgpt-20261220-1731-8c4f.json",
+          "originResultSha256": "2cd2ed675adc66a70f8adeaba822040e49029e4043916ce2a3693e8461909802",
+          "originFindingId": "f2",
+          "originFindingSha256": "9b7d5eaa8d30ce5ed9c76edce378f9840f0911c772544f3c8d88231e5740ef79",
+          "improvementFindingId": "f4"
+        }
+      ],
+      "successorIds": [
+        "lk-6e6bba0c-c7b6-4e82-baac-59dde68d66f6",
+        "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+        "lk-478cb13e-325a-4d0c-8934-898d5b272530"
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-caf31c2d-6a7b-4016-8ec8-32297bebc4b7",
+      "inputSha256": "e4f987d30afaacd0db6545cb251ea6d16f08e9b67f0a9ece641a8dc143117412",
+      "reason": "The record duplicates lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad, which states VLAREM II art. 6.11.1 from the same passage with all nine exceptions. A merge needs a MERGED_FROM link in that active record, which is outside this remediation package, so the merge cannot be submitted here. Correcting the text in place would keep a duplicate. It stays REJECTED."
+    }
+  ],
+  "checks": [
+    {
+      "command": "validate.proposition fr-5ed0a515-6142-4af1-9515-4ecaf618f34c and validate.history fr-4436c164-fb71-478d-8957-1bacd4e21503",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "remediationClaim": {
+    "fence": 1124,
+    "findingTargetsSha256": "01c9df5ca2299920fa1d687d53c487b96c3279626feaafe7cd2410f44d84aa8a"
+  },
+  "notes": "LR7-D corrections of rejected records after the published explanations of reviewer disagreement (PR 1340). The records need new independent reviews."
+}
