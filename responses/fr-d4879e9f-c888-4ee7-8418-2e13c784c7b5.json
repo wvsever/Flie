@@ -1,0 +1,87 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T12:29:26Z",
+  "executorCommit": "17cd333691538bcebad1934853008c08c438099a",
+  "requestCommit": "2936fda40fb96d10bdecc7cafbdf181dc3ab9ac0",
+  "resourceUsage": {
+   "processCpuNanoseconds": 15466589,
+   "processPeakRssBytes": 47656960,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 15466219,
+   "waitedChildCpuNanoseconds": 102255000,
+   "waitedChildPeakRssBytes": 47656960
+  },
+  "runAttempt": "1",
+  "runId": "51332245315",
+  "startedAt": "2026-12-23T12:29:25Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-d4879e9f-c888-4ee7-8418-2e13c784c7b5",
+ "requestSha256": "d3cc021a3ad36b9576b804c7989394f42e64f9e0a54a4db69f4c99830a9efd6b",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-23T16:27:27Z",
+     "fence": 861,
+     "packageId": "lp-ef90ee0fd811ad5888c52c45",
+     "role": "REVIEWER",
+     "session": "claude-20261223-b26-rv3",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 744,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 1,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 1,
+     "COMPLETE": 394,
+     "IMPROVING": 0,
+     "QUEUED": 348,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 861
+   },
+   "membersBlocked": 66,
+   "membersCompleted": 3822,
+   "revision": 1378,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 1,
+    "COMPLETE": 395,
+    "IMPROVING": 0,
+    "QUEUED": 464,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-im8",
+ "status": "OK"
+}
