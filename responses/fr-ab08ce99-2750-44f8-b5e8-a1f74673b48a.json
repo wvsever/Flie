@@ -1,0 +1,926 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T12:52:15Z",
+  "executorCommit": "56a5c23ed92ccc2aa02ac7e5b3a6c6eea587f048",
+  "requestCommit": "ee6b288b1a3b940fb46cee752816d78d868d1135",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1070179467,
+   "processPeakRssBytes": 679534592,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1070179107,
+   "waitedChildCpuNanoseconds": 1343600000,
+   "waitedChildPeakRssBytes": 679534592
+  },
+  "runAttempt": "1",
+  "runId": "51336276373",
+  "startedAt": "2026-12-23T12:52:12Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-ab08ce99-2750-44f8-b5e8-a1f74673b48a",
+ "requestSha256": "70822b10d48b1370f455bd519feadeecb7ef7a73af44fe493ba8e5c6df997767",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "554c8dfdaa00ed7efa25958cac3a3917661dc242a59e973e519623b53728fab1",
+   "digestVersion": "2",
+   "executorCommit": "56a5c23ed92ccc2aa02ac7e5b3a6c6eea587f048",
+   "mainCommit": "56a5c23ed92ccc2aa02ac7e5b3a6c6eea587f048",
+   "propositionDigests": {
+    "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005": "cbd637db699324f0a258410cb308e5a9e10e0ef90a9e415595b998c43bba1b42",
+    "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007": "331fb2cd6ae4c4b68e0f094a3e6d9ced59f24354b8c22b9bd3bc714f0c31a608",
+    "lk-b7d3e2a1-e31c-46a9-8db7-d31a6f2c0000": "26cae76d9d09f6e7d690a9faf8bb8940d97e77cacb5c020c9c2dfd6bbcb62f0c",
+    "lk-e8a7b3c1-c7b1-48d3-9a2e-b7c1d9a30000": "a6583ac2aa4cd07b4cea6f773909f493f321fccbb69a3c2dd1b6607095b6b5e9",
+    "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006": "9a088ed705cb11401f3e3628ab340d2db393a2ff03993b913a5e1cbbd66f28d2",
+    "lk-f72ac819-0c9d-4ad2-91b5-ade8b4e10002": "115605de7b7d5a508e2df7a5624c03b2c60e5b3aad15e3a9d45349a6453493c9",
+    "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b": "a12dd501631702f9a371ea4be60a4abbc522219086e3dd81e9b7f16af76bf72b"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "d6cede706e7027a10d4c678af78ee7fa86f23e2a6a547097b6b9b62442df122b",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "6ea57ac5f068256e19f0d4b9289a0ffddbe5979b02a2b9ab61320e4de5fc51fc",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6ea57ac5f068; this record has cbd637db6993",
+      "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "cbd637db699324f0a258410cb308e5a9e10e0ef90a9e415595b998c43bba1b42",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-751c2ba6c5c0a785af812f11",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-751c2ba6c5c0a785af812f11",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d86417ec4d5d718aa243d0c4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2ac496983029ac0ca5674d0f",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2f0fca0f4b54f5ff5442746b",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-746bc4119f4312cbc71dfbb0",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-a78c1685ac2239c6e6427d12",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f763ed612c1144db7bea341e",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f763ed612c1144db7bea341e",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-746bc4119f4312cbc71dfbb0",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+    "valid": true
+   },
+   {
+    "currentDigest": "9dc1be44397493fbd50111ebdcbc29682dfab55bd3759c5bf162571cf930dfe3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9dc1be443974; this record has 331fb2cd6ae4",
+      "propositionId": "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "331fb2cd6ae4c4b68e0f094a3e6d9ced59f24354b8c22b9bd3bc714f0c31a608",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-751c2ba6c5c0a785af812f11",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-751c2ba6c5c0a785af812f11",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d86417ec4d5d718aa243d0c4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2ac496983029ac0ca5674d0f",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2f0fca0f4b54f5ff5442746b",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-746bc4119f4312cbc71dfbb0",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-a78c1685ac2239c6e6427d12",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f763ed612c1144db7bea341e",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f763ed612c1144db7bea341e",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-746bc4119f4312cbc71dfbb0",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+    "valid": true
+   },
+   {
+    "currentDigest": "fb318b7d1aca83cdd3276ece800fa268491619322a60a0807cfed0375c618373",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fb318b7d1aca; this record has 9a088ed705cb",
+      "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9a088ed705cb11401f3e3628ab340d2db393a2ff03993b913a5e1cbbd66f28d2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d86417ec4d5d718aa243d0c4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2ac496983029ac0ca5674d0f",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2f0fca0f4b54f5ff5442746b",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-746bc4119f4312cbc71dfbb0",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e8c5f27562e6df05f06534a0",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-e8c5f27562e6df05f06534a0",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f763ed612c1144db7bea341e",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f763ed612c1144db7bea341e",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-746bc4119f4312cbc71dfbb0",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-e8c5f27562e6df05f06534a0",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-e8c5f27562e6df05f06534a0",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+    "valid": true
+   },
+   {
+    "currentDigest": "a31147968ddf9c5d811f4bacd240c3d5ff432122637129dbd7170639f4af3b81",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a31147968ddf; this record has a12dd5016317",
+      "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a12dd501631702f9a371ea4be60a4abbc522219086e3dd81e9b7f16af76bf72b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a78c1685ac2239c6e6427d12",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d86417ec4d5d718aa243d0c4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2ac496983029ac0ca5674d0f",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f763ed612c1144db7bea341e",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f763ed612c1144db7bea341e",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-2f0fca0f4b54f5ff5442746b",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-746bc4119f4312cbc71dfbb0",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+    "valid": true
+   },
+   {
+    "currentDigest": "4028a0f29ee67e808cf7afb3ef72f3e648941d2fab3caf3694017ec4f0b77ae3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4028a0f29ee6; this record has 26cae76d9d09",
+      "propositionId": "lk-b7d3e2a1-e31c-46a9-8db7-d31a6f2c0000",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "26cae76d9d09f6e7d690a9faf8bb8940d97e77cacb5c020c9c2dfd6bbcb62f0c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-53564e55618acf4aa73ab60f",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d58d4c99c8b96a7c326aac81",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d58d4c99c8b96a7c326aac81",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d58d4c99c8b96a7c326aac81",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d58d4c99c8b96a7c326aac81",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1f6585d7606fee7edb887523",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1f6585d7606fee7edb887523",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1f6585d7606fee7edb887523",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1f6585d7606fee7edb887523",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d58d4c99c8b96a7c326aac81",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b7d3e2a1-e31c-46a9-8db7-d31a6f2c0000",
+    "valid": true
+   },
+   {
+    "currentDigest": "cfbdfc37d62125ad80856d0eb6791559ee701648425bbc5774a9c650a1797c33",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cfbdfc37d621; this record has a6583ac2aa4c",
+      "propositionId": "lk-e8a7b3c1-c7b1-48d3-9a2e-b7c1d9a30000",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a6583ac2aa4cd07b4cea6f773909f493f321fccbb69a3c2dd1b6607095b6b5e9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-06e14e157108e240e7387bd8",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-06e14e157108e240e7387bd8",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-06e14e157108e240e7387bd8",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-6750d9992e113273747a6a66",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e8a7b3c1-c7b1-48d3-9a2e-b7c1d9a30000",
+    "valid": true
+   },
+   {
+    "currentDigest": "cde446a0076cb183a0b37232d09b6b18655343054ac3545d9b0164a0bdc1dfbc",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cde446a0076c; this record has 115605de7b7d",
+      "propositionId": "lk-f72ac819-0c9d-4ad2-91b5-ade8b4e10002",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "115605de7b7d5a508e2df7a5624c03b2c60e5b3aad15e3a9d45349a6453493c9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d9a2c1519d91f97512bc7eb3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d9a2c1519d91f97512bc7eb3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bac246b027fe8835a6202f20",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f72ac819-0c9d-4ad2-91b5-ade8b4e10002",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 7
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 7,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 7,
+   "valid": 7
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-b29-im1",
+ "status": "OK"
+}
