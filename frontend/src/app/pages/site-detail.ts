@@ -29,6 +29,7 @@ import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
 import { SiteDossierCard } from './site-dossier';
 import { hasDustRules, SiteDustCard } from './site-dust';
+import { SitePublicContractCard } from './site-public-contract';
 import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
 import { SiteCoordinationCard } from './site-coordination';
@@ -49,6 +50,7 @@ import { localToday } from '../shared/today';
     SiteDeclarations,
     SiteDossierCard,
     SiteDustCard,
+    SitePublicContractCard,
     SiteCrewMessages,
     SiteQr,
     SiteRegionCard,
@@ -150,6 +152,8 @@ import { localToday } from '../shared/today';
             [projectId]="site.projectId"
             [canManage]="admin() && site.state === 'active'"
           />
+
+          <flie-site-public-contract [siteId]="site.id" [projectId]="site.projectId" />
 
           <flie-site-dust [site]="site" />
 

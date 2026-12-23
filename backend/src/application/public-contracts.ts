@@ -3,6 +3,7 @@
  * are stored with a version and an audit event; no rule on the server reads them, nothing is
  * refused because a deadline passed and nothing is sent to an authority.
  */
+import { localDateIn } from '../domain/dates';
 import {
   CLAIMS_PER_CONTRACT,
   readPublicClaim,
@@ -32,8 +33,9 @@ export interface PublicContractStore {
 
 export interface PublicContractDeps {
   readonly contracts: PublicContractStore;
-  readonly store: Pick<SiteStore, 'getProject'>;
+  readonly store: Pick<SiteStore, 'getProject' | 'getWorksite' | 'worksiteIdsForUser'>;
   readonly clock: { now(): string };
+  readonly companyTimeZone: () => Promise<string>;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -76,6 +78,51 @@ export async function getPublicContract(
   if (!allowed.ok) return allowed;
   const contract = await deps.contracts.contract(projectId);
   return ok({ contract, claims: contract === null ? [] : await deps.contracts.claims(projectId) });
+}
+
+/** What a site's supervisor may read: the days, never an amount, the reference or the guarantee. */
+export interface SitePublicContract {
+  readonly contract: Pick<
+    PublicContract,
+    'authority' | 'processingDays' | 'warrantyMonths' | 'completedOn' | 'provisionalOn' | 'finalOn'
+  > | null;
+  readonly claims: readonly Omit<PublicClaim, 'id' | 'projectId' | 'amountCents' | 'version'>[];
+}
+
+/** For administrators and the site's supervisors today; another site is "not found". */
+export async function getSitePublicContract(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<SitePublicContract>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const site = UUID.test(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
+  if (site === null) return fail({ kind: 'not-found' });
+  if (!admin) {
+    const today = localDateIn(new Date(deps.clock.now()), await deps.companyTimeZone());
+    const supervised = await deps.store.worksiteIdsForUser(actor.userId, today, 'supervisor');
+    if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
+  }
+  const contract = site.projectId === null ? null : await deps.contracts.contract(site.projectId);
+  if (contract === null) return ok({ contract: null, claims: [] });
+  const { authority, processingDays, warrantyMonths, completedOn, provisionalOn, finalOn } =
+    contract;
+  return ok({
+    contract: { authority, processingDays, warrantyMonths, completedOn, provisionalOn, finalOn },
+    claims: (await deps.contracts.claims(contract.projectId)).map(
+      ({ label, receivedOn, recordOn, invoiceOn, suspendedDays, paidOn }) => ({
+        label,
+        receivedOn,
+        recordOn,
+        invoiceOn,
+        suspendedDays,
+        paidOn,
+      }),
+    ),
+  });
 }
 
 /** Marks a project as a public contract (version 0) or changes its terms (the version read). */

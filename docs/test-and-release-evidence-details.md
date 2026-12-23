@@ -2761,6 +2761,7 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 - **Periods:** `frontend/src/app/pages/public-contract-rules.spec.ts`: the ticket's example (record on 20 March, invoice due 25 March, sent on 27 March, payment due 3 April, late by one day on 4 April), suspensions, the guarantee by halves, the warranty and the e-invoice advice.
 - **Server:** `backend/test/worker/public-contracts-api.test.ts`: roles, bounds, day order, versions, a replayed claim and undoing the marking; `retention-ended-api.test.ts`: deletion with the project.
+- **Supervisor:** the same file and `site-public-contract.spec.ts`: days without amounts, only for the supervisor's own site.
 - **Screen:** `frontend/src/app/pages/project-public-contract.spec.ts`; `tests/e2e/public-contract.spec.ts` on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review, and whether a period ending on a weekend or holiday runs on.
 

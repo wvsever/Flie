@@ -50,6 +50,7 @@ export type RouteId =
   | 'project.publicContract.get'
   | 'project.publicContract.save'
   | 'project.publicContract.remove'
+  | 'worksite.publicContract.get'
   | 'publicClaim.save'
   | 'publicClaim.remove'
   | 'project.recognitions.list'
@@ -537,6 +538,7 @@ const ROUTES: readonly RouteDefinition[] = [
       DELETE: 'project.publicContract.remove',
     },
   },
+  { path: '/worksites/:id/public-contract', methods: { GET: 'worksite.publicContract.get' } },
   // Contractor recognitions (BC31, ADR 0083).
   { path: '/projects/:id/recognitions', methods: { GET: 'project.recognitions.list' } },
   {

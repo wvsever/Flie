@@ -1896,6 +1896,7 @@ function publicContractDeps(c: Context): publicContracts.PublicContractDeps {
     contracts: new D1PublicContractStore(c.env.DB),
     store: c.sites.store,
     clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
   };
 }
 
@@ -1909,6 +1910,10 @@ const PUBLIC_CONTRACT_HANDLERS = {
   ),
   'project.publicContract.remove': siteRead(
     (c) => publicContracts.removePublicContract(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.publicContract.get': siteRead(
+    (c) => publicContracts.getSitePublicContract(publicContractDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'publicClaim.save': siteMutation((c, b) =>

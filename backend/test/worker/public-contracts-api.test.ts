@@ -161,4 +161,45 @@ describe('public contracts', () => {
     ).toBe(404);
     expect((await put(claimPath(id), facts({ projectId: unknown }))).status).toBe(404);
   });
+
+  it('gives a site’s supervisor the days, without amounts, and nobody else', async () => {
+    const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+    const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+    await env.DB.prepare('UPDATE worksites SET project_id = ? WHERE id = ?')
+      .bind(PROJECT, SITE)
+      .run();
+    const [supervisor, worker] = await Promise.all([
+      signIn(DEMO.supervisor),
+      signIn(DEMO.employee),
+    ]);
+    const site = (id: string, cookie: string) =>
+      call(`/api/v1/worksites/${id}/public-contract`, { cookie });
+    expect(await json(await site(SITE, supervisor))).toEqual({ contract: null, claims: [] });
+    await put(PATH, terms());
+    await put(claimPath(crypto.randomUUID()), facts());
+    for (const cookie of [supervisor, admin])
+      expect(await json(await site(SITE, cookie))).toEqual({
+        contract: {
+          authority: 'Town of Example (synthetic)',
+          processingDays: 30,
+          warrantyMonths: 12,
+          completedOn: null,
+          provisionalOn: null,
+          finalOn: null,
+        },
+        claims: [
+          {
+            label: '1',
+            receivedOn: '2026-03-02',
+            recordOn: null,
+            invoiceOn: null,
+            suspendedDays: 0,
+            paidOn: null,
+          },
+        ],
+      });
+    expect((await site(YARD, supervisor)).status).toBe(404);
+    expect((await site(SITE, worker)).status).toBe(403);
+    expect((await call(`/api/v1/worksites/${SITE}/public-contract`)).status).toBe(401);
+  });
 });

@@ -1200,6 +1200,56 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/public-contract:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSitePublicContract
+      summary: The days of the public works contract behind a site, without amounts (BC25, ADR 0082).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. The contract is null
+        when the site has no project or its project is not marked.
+      responses:
+        '200':
+          description: The authority and the days.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [contract, claims]
+                properties:
+                  contract:
+                    type: [object, 'null']
+                    required:
+                      [
+                        authority,
+                        processingDays,
+                        warrantyMonths,
+                        completedOn,
+                        provisionalOn,
+                        finalOn,
+                      ]
+                    properties:
+                      authority: { type: string }
+                      processingDays: { type: integer, enum: [30, 60] }
+                      warrantyMonths: { type: integer }
+                      completedOn: { type: [string, 'null'], format: date }
+                      provisionalOn: { type: [string, 'null'], format: date }
+                      finalOn: { type: [string, 'null'], format: date }
+                  claims:
+                    type: array
+                    items:
+                      type: object
+                      required: [label, receivedOn, recordOn, invoiceOn, suspendedDays, paidOn]
+                      properties:
+                        label: { type: string }
+                        receivedOn: { type: string, format: date }
+                        recordOn: { type: [string, 'null'], format: date }
+                        invoiceOn: { type: [string, 'null'], format: date }
+                        suspendedDays: { type: integer }
+                        paidOn: { type: [string, 'null'], format: date }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/recognitions:
     parameters:
       - $ref: '#/components/parameters/Id'

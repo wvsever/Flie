@@ -18,13 +18,12 @@ import { afterPaint, holdFocus } from '../shared/focus';
 import { amountText, parseAmountCents, parseRateBasisPoints } from '../shared/quotations';
 import { localToday } from '../shared/today';
 import {
-  acceptancePeriods,
-  claimPeriods,
   eInvoice,
   guaranteeOf,
   type PublicClaim,
   type PublicContract,
 } from './public-contract-rules';
+import { acceptanceLines, claimLines } from './public-contract-text';
 import { CATEGORY_CODES } from './recognition-rules';
 
 type Facts = Readonly<Record<string, string | number | null>>;
@@ -290,20 +289,7 @@ export class ProjectPublicContract {
             : t('publicContract.dueFirst', { first, second }),
         );
     }
-    const { provisionalBy, warrantyEnds, finalFrom } = acceptancePeriods(contract);
-    if (provisionalBy !== null)
-      lines.push(t('publicContract.provisionalBy', { day: this.day(provisionalBy) }));
-    if (contract.provisionalOn !== null)
-      lines.push(t('publicContract.provisional', { day: this.day(contract.provisionalOn) }));
-    if (warrantyEnds !== null && finalFrom !== null && contract.finalOn === null)
-      lines.push(
-        t('publicContract.warrantyEnds', {
-          day: this.day(warrantyEnds),
-          from: this.day(finalFrom),
-        }),
-      );
-    if (contract.finalOn !== null)
-      lines.push(t('publicContract.final', { day: this.day(contract.finalOn) }));
+    lines.push(...acceptanceLines(contract, this.i18n));
     lines.push(t(`publicContract.eInvoice.${eInvoice(contract)}`));
     return lines;
   });
@@ -311,36 +297,14 @@ export class ProjectPublicContract {
   protected readonly claimLines = computed(() => {
     const contract = this.contract();
     if (contract === null) return [];
-    return this.claims().map((claim) => {
-      const periods = claimPeriods(claim, contract.processingDays, this.today());
-      const t = this.i18n.t.bind(this.i18n);
-      const lines = [t('publicContract.received', { day: this.day(claim.receivedOn) })];
-      if (claim.invoiceOn !== null)
-        lines.push(t('publicContract.invoiced', { day: this.day(claim.invoiceOn) }));
-      else if (periods.invoiceDue !== null && claim.paidOn === null)
-        lines.push(t('publicContract.invoiceDue', { day: this.day(periods.invoiceDue) }));
-      else if (claim.paidOn === null) lines.push(t('publicContract.waitingRecord'));
-      if (periods.invoiceLateDays > 0)
-        lines.push(t('publicContract.invoiceLate', { count: periods.invoiceLateDays }));
-      if (claim.paidOn !== null)
-        lines.push(t('publicContract.paid', { day: this.day(claim.paidOn) }));
-      lines.push(
-        t(periods.suspended ? 'publicContract.payBySuspended' : 'publicContract.payBy', {
-          day: this.day(periods.payBy),
-        }),
-      );
-      const late = periods.lateDays > 0;
-      if (late) lines.push(t('publicContract.lateBy', { count: periods.lateDays }));
-      return { claim, lines, late };
-    });
+    return this.claims().map((claim) => ({
+      claim,
+      ...claimLines(claim, contract.processingDays, this.today(), this.i18n),
+    }));
   });
 
   protected euro(cents: number): string {
     return formatEuro(cents, this.i18n.locale());
-  }
-
-  private day(date: string): string {
-    return this.i18n.formatLocalDate(date);
   }
 
   /** Several projects can be open at once, so an id names its project. */

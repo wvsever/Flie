@@ -71,7 +71,7 @@ export interface ClaimPeriods {
 }
 
 export function claimPeriods(
-  claim: PublicClaim,
+  claim: Pick<PublicClaim, 'receivedOn' | 'recordOn' | 'invoiceOn' | 'suspendedDays' | 'paidOn'>,
   processingDays: number,
   today: string,
 ): ClaimPeriods {
