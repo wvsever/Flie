@@ -48,3 +48,4 @@
 | [EV-df8ce0a5-deea-48d9-ae93-8461ae808c0c](test-and-release-evidence-details.md#ev-df8ce0a5-deea-48d9-ae93-8461ae808c0c) | Daily travel per worker (BC35) |
 | [EV-728ff552-4b77-4fe6-a6ae-a09846faf25b](test-and-release-evidence-details.md#ev-728ff552-4b77-4fe6-a6ae-a09846faf25b) | Certificate checklist per project (BC40) |
 | [EV-f39a1703-5352-4abb-9585-7ed54dee8607](test-and-release-evidence-details.md#ev-f39a1703-5352-4abb-9585-7ed54dee8607) | Withheld amounts saved with a payment (BC34) |
+| [EV-57a833d5-461a-41f1-9569-fd033dfb90a6](test-and-release-evidence-details.md#ev-57a833d5-461a-41f1-9569-fd033dfb90a6) | Invoices received from suppliers (BC38) |

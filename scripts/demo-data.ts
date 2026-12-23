@@ -2498,6 +2498,65 @@ async function withholdingChecks(): Promise<{
 }
 
 /**
+ * Invoices received from suppliers (BC38, ADR 0080): the roofer's, linked to the project whose
+ * chain holds it, and the facade company's invoice and credit note, still without a project.
+ * Invented numbers and amounts; the VAT is under reverse charge.
+ */
+async function supplierInvoices(): Promise<{ recorded: number; linked: number }> {
+  const daysAgo = (days: number): string =>
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+      new Date(now - days * 86_400_000),
+    );
+  const { counterparties } = await api<{
+    counterparties: { companyNumber: string; name: string; projectIds: string[] }[];
+  }>('admin', 'GET', '/withholding-checks');
+  const roofer = counterparties.find((company) => company.companyNumber === '0876543270');
+  const facades = { companyNumber: '0203040596', supplierName: text.withholdingFacades };
+  const documents = [
+    {
+      kind: 'invoice',
+      companyNumber: '0876543270',
+      supplierName: roofer?.name ?? 'Roofing (demo)',
+      number: 'SYNTH-DAK-0002',
+      issuedOn: daysAgo(14),
+      dueOn: daysAgo(-16),
+      netCents: 482_000,
+      projectId: roofer?.projectIds[0] ?? null,
+    },
+    {
+      kind: 'invoice',
+      ...facades,
+      number: 'SYNTH-GEVEL-0001',
+      issuedOn: daysAgo(35),
+      dueOn: daysAgo(5),
+      netCents: 393_000,
+    },
+    {
+      kind: 'credit-note',
+      ...facades,
+      number: 'SYNTH-GEVEL-C001',
+      issuedOn: daysAgo(9),
+      netCents: 25_000,
+    },
+  ];
+  for (const document of documents)
+    await api('admin', 'POST', '/supplier-invoices', {
+      id: randomUUID(),
+      vatCents: 0,
+      ...document,
+    });
+  const { invoices } = await api<{ invoices: { projectId: string | null }[] }>(
+    'admin',
+    'GET',
+    '/supplier-invoices',
+  );
+  return {
+    recorded: invoices.length,
+    linked: invoices.filter((invoice) => invoice.projectId !== null).length,
+  };
+}
+
+/**
  * Payments recorded by hand (BC3, ADR 0053 amendment): to the roofer today, resting on this
  * morning's check, and eleven days ago with a typing mistake corrected, when the service had given
  * no answer; to the facade company twenty days ago, after a check that reported an obligation.
@@ -4074,6 +4133,7 @@ async function main(): Promise<void> {
     const quoted = await quotation();
     const withholding = await withholdingChecks();
     const paid = await counterpartyPayments();
+    const received = await supplierInvoices();
     const choices = await companyChoices();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
     const checkRetention = await api<{ deletable: number[] }>(
@@ -4457,6 +4517,10 @@ async function main(): Promise<void> {
       [
         'three payments to counterparties recorded by hand, one corrected',
         paid.payments === 3 && paid.corrected === 1,
+      ],
+      [
+        'three documents received from suppliers, one linked to a project',
+        received.recorded === 3 && received.linked === 1,
       ],
       [
         'a company choice away from its default: evidence asked on every withholding check',

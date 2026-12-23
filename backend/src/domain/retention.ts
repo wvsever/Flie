@@ -231,6 +231,8 @@ export const AUDIT_RECORD_TYPES = [
   'withholding-check',
   // Payments to counterparties (BC3, ADR 0053 amendment): their events go with them.
   'counterparty-payment',
+  // Invoices received from suppliers (BC38, ADR 0080), likewise.
+  'supplier-invoice',
   // Working-time arrangements (BC22, ADR 0044): their events go once the arrangement is removed
   // and the audit period has passed.
   'working-time-arrangement',

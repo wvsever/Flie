@@ -8405,6 +8405,91 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /supplier-invoices:
+    get:
+      operationId: listSupplierInvoices
+      summary: Invoices and credit notes received from suppliers (administrators, BC38, ADR 0080).
+      description: >-
+        The main facts as an administrator recorded them, latest document day first, at most 1000
+        (truncated says older ones were left out), and the years they are kept, the same as for
+        payments. Flie keeps no copy of the document and approves, books or pays nothing.
+      responses:
+        '200':
+          description: The recorded documents.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invoices, truncated, years]
+                properties:
+                  invoices:
+                    type: array
+                    items: { $ref: '#/components/schemas/SupplierInvoice' }
+                  truncated: { type: boolean }
+                  years: { type: integer, minimum: 1, maximum: 30 }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: recordSupplierInvoice
+      summary: Record a received invoice or credit note once (administrators, BC38).
+      description: >-
+        The browser chooses the id; the same id and facts replay with 200, and an id reused for
+        other content is 409 mutation-reused. The same supplier, kind, date and number is 409
+        already-recorded. Amounts are positive on a credit note too.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                [id, kind, companyNumber, supplierName, number, issuedOn, netCents, vatCents]
+              properties:
+                id: { type: string, format: uuid }
+                kind: { type: string, enum: [invoice, credit-note] }
+                companyNumber: { type: string }
+                supplierName: { type: string, minLength: 1, maxLength: 160 }
+                number: { type: string, minLength: 1, maxLength: 60 }
+                issuedOn: { type: string, format: date }
+                dueOn: { type: [string, 'null'], format: date }
+                netCents: { type: integer, minimum: 0, maximum: 10000000000 }
+                vatCents: { type: integer, minimum: 0, maximum: 10000000000 }
+                projectId: { type: [string, 'null'], format: uuid }
+      responses:
+        '200': { description: A replay of the same document. }
+        '201': { description: Recorded. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /supplier-invoices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeSupplierInvoice
+      summary: Remove a recorded document (administrators, BC38).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /supplier-invoices/{id}/project:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: linkSupplierInvoice
+      summary: Link a recorded document to a project, or to none (administrators, BC38).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [projectId]
+              properties:
+                projectId: { type: [string, 'null'], format: uuid }
+      responses:
+        '200': { description: The project it is now linked to. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /withholding-check-retention:
     get:
       operationId: previewWithholdingCheckRetention
@@ -12437,6 +12522,37 @@ components:
         attempts: { type: integer, minimum: 1 }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
+    SupplierInvoice:
+      type: object
+      description: A document received from a supplier, by its main facts (BC38, ADR 0080).
+      required:
+        [
+          id,
+          kind,
+          companyNumber,
+          supplierName,
+          number,
+          issuedOn,
+          dueOn,
+          netCents,
+          vatCents,
+          projectId,
+          recordedBy,
+          recordedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [invoice, credit-note] }
+        companyNumber: { type: string, pattern: '^[01][0-9]{9}$' }
+        supplierName: { type: string }
+        number: { type: string }
+        issuedOn: { type: string, format: date }
+        dueOn: { type: [string, 'null'], format: date }
+        netCents: { type: integer }
+        vatCents: { type: integer }
+        projectId: { type: [string, 'null'], format: uuid }
+        recordedBy: { type: string }
+        recordedAt: { type: string, format: date-time }
     WithheldAmounts:
       type: object
       description: >-

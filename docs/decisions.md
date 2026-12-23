@@ -127,3 +127,4 @@
 | [D-4a08e122-f78b-4614-8c07-c063a3cdf607](decisions-details.md#d-4a08e122-f78b-4614-8c07-c063a3cdf607) | The owner accepts the Flemish dust rules (VLAREM II, chapter 6.12) on Flemish sites, for the office and supervisors, as advice only |
 | [D-9fc9849c-d9fa-4585-934b-ae6dfa26d495](decisions-details.md#d-9fc9849c-d9fa-4585-934b-ae6dfa26d495) | The owner accepts recording wage category and daily travel per worker for payroll (ADR 0077) |
 | [D-64ee91a8-7d57-4d91-80e5-b8815ac028c8](decisions-details.md#d-64ee91a8-7d57-4d91-80e5-b8815ac028c8) | BC40, first slice: a checklist per project of the certificates others issue, by reference (ADR 0079) |
+| [D-6d79312d-1fae-4e12-889b-41d46bdd405a](decisions-details.md#d-6d79312d-1fae-4e12-889b-41d46bdd405a) | BC38: received invoices, read from their file in the browser and recorded once by their main facts (ADR 0080) |

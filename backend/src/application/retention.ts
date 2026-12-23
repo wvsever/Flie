@@ -213,6 +213,8 @@ export const TRIPS_PER_SWEEP = 100;
 export const WITHHOLDING_CHECKS_PER_SWEEP = 100;
 /** Payments to counterparties deleted per run, each with its few revisions and audit events. */
 export const COUNTERPARTY_PAYMENTS_PER_SWEEP = 50;
+/** Suppliers' invoices deleted per run, each with its few audit events (BC38). */
+export const SUPPLIER_INVOICES_PER_SWEEP = 100;
 /** Lending notes deleted per run, each with its few audit events (BC26). */
 export const LENDING_NOTES_PER_SWEEP = 100;
 
@@ -337,6 +339,11 @@ export async function sweepOldRecords(
     checkCutoffDay(today, counterpartyPaymentYears),
     COUNTERPARTY_PAYMENTS_PER_SWEEP,
   );
+  // Suppliers' invoices by their day, past the same years as payments (ADR 0080).
+  const supplierInvoices = await deps.retention.deleteOldSupplierInvoices(
+    checkCutoffDay(today, counterpartyPaymentYears),
+    SUPPLIER_INVOICES_PER_SWEEP,
+  );
   // Withholding checks consulted before 1 January of the year that many years back. A project
   // archived before the ended-record cutoff that only a deleted check still named goes on a later
   // night, like everything else the ended records wait for.
@@ -354,6 +361,7 @@ export async function sweepOldRecords(
     if (
       withholdingChecks.checks === 0 &&
       counterpartyPayments.payments === 0 &&
+      supplierInvoices.invoices === 0 &&
       lendingNotes.notes === 0
     )
       return null;
@@ -367,6 +375,7 @@ export async function sweepOldRecords(
       audit: null,
       withholdingChecks,
       counterpartyPayments,
+      supplierInvoices,
       lendingNotes,
       years: { ...years, withholdingCheckYears, counterpartyPaymentYears },
     };
@@ -421,6 +430,7 @@ export async function sweepOldRecords(
     audit,
     withholdingChecks,
     counterpartyPayments,
+    supplierInvoices,
     lendingNotes,
     years: { ...years, withholdingCheckYears, counterpartyPaymentYears },
   };

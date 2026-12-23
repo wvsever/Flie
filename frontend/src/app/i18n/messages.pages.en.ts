@@ -3820,6 +3820,71 @@ export const pagesEn = {
   'inventory.back': 'Back to Obligations',
   // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
   'withholding.payments': 'Payments you recorded, with the check behind each',
+  // Invoices received from suppliers (BC38, ADR 0080).
+  'withholding.supplierInvoices': 'Invoices you received from suppliers',
+  'supplierInvoices.title': 'Supplier invoices',
+  'supplierInvoices.hint':
+    'Record an invoice or credit note you received, link it to a project and start its payment from here.',
+  'supplierInvoices.never':
+    'Flie keeps the main facts only. Keep the invoice itself in your accounting. Flie does not approve, book or pay it, and does not say it is valid.',
+  'supplierInvoices.addTitle': 'Record an invoice',
+  'supplierInvoices.file': 'Invoice file (optional)',
+  'supplierInvoices.fileHint':
+    'The XML file of a structured invoice, as you receive it over Peppol. It is read on this device and not sent. Without a file, fill in the fields.',
+  'supplierInvoices.addressedTo':
+    'Addressed to: {name}, {number}. Check that this is your company.',
+  'supplierInvoices.missing':
+    'Not found in the file: {list}. An invoice must state these (royal decree no. 1, art. 5, § 1). Consider asking the supplier for a corrected one.',
+  'supplierInvoices.missing.number': 'number',
+  'supplierInvoices.missing.date': 'date',
+  'supplierInvoices.missing.supplier': 'supplier’s name and address',
+  'supplierInvoices.missing.supplier-vat-number': 'supplier’s VAT number',
+  'supplierInvoices.missing.customer': 'your name and address',
+  'supplierInvoices.missing.customer-vat-number': 'your VAT number',
+  'supplierInvoices.missing.description': 'description of what was delivered',
+  'supplierInvoices.missing.amounts': 'amounts without VAT and of the VAT',
+  'supplierInvoices.missing.earlier-invoice': 'the invoice this credit note corrects',
+  'supplierInvoices.totalsDiffer':
+    'The amounts in the file do not add up to its total. Compare them with the invoice.',
+  'supplierInvoices.payable':
+    'The file asks {amount}, which is not its total. An advance may have been deducted.',
+  'supplierInvoices.kind': 'Document',
+  'supplierInvoices.kind.invoice': 'Invoice',
+  'supplierInvoices.kind.credit-note': 'Credit note',
+  'supplierInvoices.supplier': 'Supplier',
+  'supplierInvoices.companyNumber': 'Belgian company number',
+  'supplierInvoices.number': 'Number',
+  'supplierInvoices.issuedOn': 'Date',
+  'supplierInvoices.dueOn': 'Due date (optional)',
+  'supplierInvoices.net': 'Amount without VAT (€)',
+  'supplierInvoices.vat': 'VAT on it (€)',
+  'supplierInvoices.project': 'Project',
+  'supplierInvoices.projectOf': 'Project of {number}',
+  'supplierInvoices.noProject': 'No project yet',
+  'supplierInvoices.save': 'Save',
+  'supplierInvoices.saved': '{number} saved.',
+  'supplierInvoices.alreadyRecorded':
+    'This document is already recorded: same supplier, number and date.',
+  'supplierInvoices.listTitle': 'Recorded',
+  'supplierInvoices.none': 'Nothing recorded yet.',
+  'supplierInvoices.truncated': 'Only the 1,000 latest are shown.',
+  'supplierInvoices.due': 'due {day}',
+  'supplierInvoices.amounts': '{net} without VAT, {vat} VAT',
+  'supplierInvoices.keptUntil': 'kept until the end of {year}',
+  'supplierInvoices.notKnown': 'Not in a project’s chain and never checked.',
+  'supplierInvoices.pay': 'Before you pay',
+  'supplierInvoices.payNamed': 'Before you pay {number}',
+  'supplierInvoices.remove': 'Remove',
+  'supplierInvoices.removeNamed': 'Remove {number}',
+  'supplierInvoices.confirm': 'Remove {number}? This cannot be undone.',
+  'supplierInvoices.removed': '{number} removed.',
+  'supplierInvoices.linked': 'Project of {number} saved.',
+  'supplierInvoices.problem.not-xml':
+    'This is not an XML file Flie can read. A PDF cannot be read: fill in the fields.',
+  'supplierInvoices.problem.not-an-invoice':
+    'This XML file is not an invoice or credit note in the format used on Peppol (UBL).',
+  'supplierInvoices.problem.not-euro': 'Only documents in euro can be recorded.',
+  'supplierInvoices.problem.too-large': 'This file is too large to read (25 MB at most).',
   'payments.title': 'Payments to companies',
   'payments.hint':
     'Record what your company paid a company, by hand. Each payment keeps the withholding check that counted on that day: the latest one made on or before it.',

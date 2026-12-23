@@ -6,12 +6,14 @@ import {
   input,
   linkedSignal,
   type WritableSignal,
+  type OnInit,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { PaymentDrafts } from '../shared/payment-draft';
+import { InvoicePrefills } from '../shared/payment-prefill';
 import { localToday } from '../shared/today';
 import { formatMoney, parseCents, plainAmount } from './invoice-rules';
 import {
@@ -243,10 +245,11 @@ type Texts = Readonly<Partial<Record<Regime, string>>>;
     </form>
   `,
 })
-export class WithholdingProposal {
+export class WithholdingProposal implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly router = inject(Router);
   private readonly drafts = inject(PaymentDrafts);
+  private readonly prefills = inject(InvoicePrefills);
   private readonly company = inject(CompanyProfile);
   readonly companyNumber = input.required<string>();
   readonly companyName = input.required<string>();
@@ -274,6 +277,17 @@ export class WithholdingProposal {
   /** Another company starts empty: one company's invoice never carries over to the next. */
   private perCompany<T>(initial: () => T): WritableSignal<T> {
     return linkedSignal({ source: () => this.companyNumber(), computation: initial });
+  }
+
+  /** A supplier's document the office came from fills in its amounts, as one full payment. */
+  ngOnInit(): void {
+    const document = this.prefills.take(this.companyNumber());
+    if (document === null) return;
+    this.kind.set(document.kind);
+    this.reference.set(document.number);
+    this.invoice.set(plainAmount(document.netCents));
+    this.payment.set(plainAmount(document.netCents));
+    this.vat.set(plainAmount(document.vatCents));
   }
 
   private readonly vatCents = computed(() => parseCents(this.vat()));

@@ -18,6 +18,7 @@ import type {
   DeletedLendingNotes,
   DeletedWithholdingChecks,
   DeletedCounterpartyPayments,
+  DeletedSupplierInvoices,
   DeletedPlans,
   DeletedTime,
   DeletedWorkOrders,
@@ -80,6 +81,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
   'counterparty-payment': 'SELECT 1 FROM counterparty_payments r WHERE r.id = a.resource_id',
+  'supplier-invoice': 'SELECT 1 FROM supplier_invoices r WHERE r.id = a.resource_id',
   'vehicle-paper': 'SELECT 1 FROM vehicle_papers r WHERE r.id = a.resource_id',
   'lending-note': 'SELECT 1 FROM lending_notes r WHERE r.id = a.resource_id',
   'welcome-record': 'SELECT 1 FROM welcome_records r WHERE r.id = a.resource_id',
@@ -1417,6 +1419,24 @@ export class D1RetentionStore implements RetentionStore {
       entries: changes(entries),
       auditEvents: changes(auditEvents),
     };
+  }
+
+  async deleteOldSupplierInvoices(
+    beforeDay: LocalDate,
+    limit: number,
+  ): Promise<DeletedSupplierInvoices> {
+    const old = `SELECT i.id FROM supplier_invoices i
+      WHERE i.issued_on < ?1 ORDER BY i.issued_on, i.id LIMIT ?2`;
+    const [auditEvents, invoices] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'supplier-invoice'
+             AND resource_id IN (${old})`,
+        )
+        .bind(beforeDay, limit),
+      this.db.prepare(`DELETE FROM supplier_invoices WHERE id IN (${old})`).bind(beforeDay, limit),
+    ]);
+    return { invoices: changes(invoices), auditEvents: changes(auditEvents) };
   }
 
   async deleteOldLendingNotes(beforeDay: string, limit: number): Promise<DeletedLendingNotes> {

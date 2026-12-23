@@ -2715,3 +2715,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screens and file:** `counterparty-payments.spec.ts` and `withholding-proposal.spec.ts`: entered by hand, carried over from the proposal once and only for the same company, prefilled in a correction, and in the CSV.
 - **Browser:** `tests/e2e/withholding-checks.spec.ts`: from the proposal to the saved payment, on desktop and mobile.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-57a833d5-461a-41f1-9569-fd033dfb90a6
+
+**Invoices received from suppliers (BC38)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0115. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/supplier-invoices-api.test.ts`: recorded once, a repeated request, the same document refused, refused values, project linked and gone, removal, refused roles, an audit without content and the nightly deletion.
+- **Reading and screen:** `supplier-invoice-file.spec.ts` and `supplier-invoices.spec.ts`: facts, missing particulars, totals and refused files; nothing sent before saving; the step to the payment.
+- **Browser:** `tests/e2e/supplier-invoices.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a file from a real access point or accounting package; a specialist's or a native speaker's review.

@@ -3926,6 +3926,71 @@ export const pagesFr: PageMessages = {
   'inventory.back': 'Retour aux obligations',
   // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
   'withholding.payments': 'Paiements enregistrés, avec le contrôle derrière chacun',
+  // Invoices received from suppliers (BC38, ADR 0080).
+  'withholding.supplierInvoices': 'Factures reçues de vos fournisseurs',
+  'supplierInvoices.title': 'Factures des fournisseurs',
+  'supplierInvoices.hint':
+    'Enregistrez une facture ou une note de crédit reçue, liez-la à un projet et préparez son paiement à partir d’ici.',
+  'supplierInvoices.never':
+    'Flie ne conserve que les données principales. Conservez la facture elle-même dans votre comptabilité. Flie ne l’approuve pas, ne la comptabilise pas, ne la paie pas et ne dit pas qu’elle est valable.',
+  'supplierInvoices.addTitle': 'Enregistrer une facture',
+  'supplierInvoices.file': 'Fichier de la facture (facultatif)',
+  'supplierInvoices.fileHint':
+    'Le fichier XML d’une facture structurée, tel que vous le recevez par Peppol. Il est lu sur cet appareil et n’est pas envoyé. Sans fichier, remplissez les champs.',
+  'supplierInvoices.addressedTo':
+    'Adressée à : {name}, {number}. Vérifiez que c’est votre entreprise.',
+  'supplierInvoices.missing':
+    'Introuvable dans le fichier : {list}. Une facture doit le mentionner (arrêté royal n° 1, art. 5, § 1er). Demandez au besoin une facture corrigée au fournisseur.',
+  'supplierInvoices.missing.number': 'numéro',
+  'supplierInvoices.missing.date': 'date',
+  'supplierInvoices.missing.supplier': 'nom et adresse du fournisseur',
+  'supplierInvoices.missing.supplier-vat-number': 'numéro de TVA du fournisseur',
+  'supplierInvoices.missing.customer': 'vos nom et adresse',
+  'supplierInvoices.missing.customer-vat-number': 'votre numéro de TVA',
+  'supplierInvoices.missing.description': 'description de ce qui a été fourni',
+  'supplierInvoices.missing.amounts': 'montants hors TVA et de la TVA',
+  'supplierInvoices.missing.earlier-invoice': 'la facture que cette note de crédit corrige',
+  'supplierInvoices.totalsDiffer':
+    'Les montants du fichier ne correspondent pas à son total. Comparez-les avec la facture.',
+  'supplierInvoices.payable':
+    'Le fichier demande {amount}, ce qui n’est pas son total. Un acompte a peut-être été déduit.',
+  'supplierInvoices.kind': 'Document',
+  'supplierInvoices.kind.invoice': 'Facture',
+  'supplierInvoices.kind.credit-note': 'Note de crédit',
+  'supplierInvoices.supplier': 'Fournisseur',
+  'supplierInvoices.companyNumber': 'Numéro d’entreprise belge',
+  'supplierInvoices.number': 'Numéro',
+  'supplierInvoices.issuedOn': 'Date',
+  'supplierInvoices.dueOn': 'Échéance (facultatif)',
+  'supplierInvoices.net': 'Montant hors TVA (€)',
+  'supplierInvoices.vat': 'TVA (€)',
+  'supplierInvoices.project': 'Projet',
+  'supplierInvoices.projectOf': 'Projet de {number}',
+  'supplierInvoices.noProject': 'Pas encore de projet',
+  'supplierInvoices.save': 'Enregistrer',
+  'supplierInvoices.saved': '{number} enregistrée.',
+  'supplierInvoices.alreadyRecorded':
+    'Ce document est déjà enregistré : mêmes fournisseur, numéro et date.',
+  'supplierInvoices.listTitle': 'Enregistrées',
+  'supplierInvoices.none': 'Rien d’enregistré pour l’instant.',
+  'supplierInvoices.truncated': 'Seules les 1 000 plus récentes sont affichées.',
+  'supplierInvoices.due': 'échéance le {day}',
+  'supplierInvoices.amounts': '{net} hors TVA, {vat} de TVA',
+  'supplierInvoices.keptUntil': 'conservée jusque fin {year}',
+  'supplierInvoices.notKnown': 'Dans la chaîne d’aucun projet et jamais contrôlé.',
+  'supplierInvoices.pay': 'Avant de payer',
+  'supplierInvoices.payNamed': 'Avant de payer {number}',
+  'supplierInvoices.remove': 'Supprimer',
+  'supplierInvoices.removeNamed': 'Supprimer {number}',
+  'supplierInvoices.confirm': 'Supprimer {number} ? Cette action est irréversible.',
+  'supplierInvoices.removed': '{number} supprimée.',
+  'supplierInvoices.linked': 'Projet de {number} enregistré.',
+  'supplierInvoices.problem.not-xml':
+    'Ce n’est pas un fichier XML lisible par Flie. Un PDF ne peut pas être lu : remplissez les champs.',
+  'supplierInvoices.problem.not-an-invoice':
+    'Ce fichier XML n’est pas une facture ou note de crédit au format utilisé sur Peppol (UBL).',
+  'supplierInvoices.problem.not-euro': 'Seuls les documents en euros peuvent être enregistrés.',
+  'supplierInvoices.problem.too-large': 'Ce fichier est trop volumineux (25 Mo au maximum).',
   'payments.title': 'Paiements à des entreprises',
   'payments.hint':
     'Enregistrez à la main ce que votre entreprise a payé à une autre. Chaque paiement garde le contrôle de retenue qui comptait ce jour-là : le dernier fait ce jour ou avant.',

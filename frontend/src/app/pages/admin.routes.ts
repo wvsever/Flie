@@ -34,6 +34,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'withholding-checks/payments',
     loadComponent: () => import('./counterparty-payments').then((m) => m.CounterpartyPaymentsPage),
   },
+  // Invoices received from suppliers (BC38, ADR 0080), linked from the withholding checks.
+  {
+    path: 'withholding-checks/supplier-invoices',
+    loadComponent: () => import('./supplier-invoices').then((m) => m.SupplierInvoicesPage),
+  },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   // Itemised quotations (B1, ADR 0067); one quotation is linked from the list.
   { path: 'quotations', loadComponent: () => import('./quotations').then((m) => m.Quotations) },

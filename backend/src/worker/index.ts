@@ -176,6 +176,8 @@ import * as siteCoordination from '../application/site-coordination';
 import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
+import * as supplierInvoices from '../application/supplier-invoices';
+import { D1SupplierInvoiceStore } from './adapters/d1-supplier-invoice-store';
 import * as counterpartyPayments from '../application/counterparty-payments';
 import { D1CounterpartyPaymentStore } from './adapters/d1-counterparty-payment-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
@@ -1782,6 +1784,39 @@ const COUNTERPARTY_PAYMENT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Invoices received from suppliers (BC38, ADR 0080). */
+function supplierInvoiceDeps(c: Context): supplierInvoices.SupplierInvoiceDeps {
+  return {
+    supplierInvoices: new D1SupplierInvoiceStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    years: new D1RetentionStore(c.env.DB),
+  };
+}
+
+const SUPPLIER_INVOICE_HANDLERS = {
+  'supplierInvoices.list': siteRead(
+    (c) => supplierInvoices.listSupplierInvoices(supplierInvoiceDeps(c), c.actor),
+    (value) => value,
+  ),
+  'supplierInvoices.record': (c) =>
+    withJson(c, async (body) => {
+      const result = await supplierInvoices.recordSupplierInvoice(
+        supplierInvoiceDeps(c),
+        c.actor,
+        body,
+      );
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'supplierInvoice.link': siteMutation((c, b) =>
+    supplierInvoices.linkSupplierInvoice(supplierInvoiceDeps(c), c.actor, id(c), b),
+  ),
+  'supplierInvoice.remove': siteRead(
+    (c) => supplierInvoices.removeSupplierInvoice(supplierInvoiceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Working-time arrangements (BC22, ADR 0044 amendment of 6 December 2026). */
 function arrangementDeps(c: Context): workingTimeArrangements.ArrangementDeps {
   return {
@@ -3005,6 +3040,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_COORDINATION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
+  ...SUPPLIER_INVOICE_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
   ...WAGE_CATEGORY_HANDLERS,
   ...TRAVEL_DAY_HANDLERS,

@@ -372,6 +372,8 @@ Exchange invoices over Peppol through an access-point provider the company choos
 
 **Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — The invoice particulars, the rounding rule and the fines for a late or defective invoice are now read ([REG-019a5498-2f02-43db-8529-6529811af2ee](regulations-details.md#reg-019a5498-2f02-43db-8529-6529811af2ee)). For a structured invoice the rounding rules of the format's standards are the legal rule since 1 January 2026 (royal decree no. 8, art. 1, fourth paragraph); those rules themselves are not saved and must be read in the Peppol specification first. A correction to a structured invoice is, by inference from the royal decree of 17 December 2025, itself structured. Proposed, not built: Settings may show fines A, B and C of royal decree no. 44 as sourced information, never as a prediction.
 
+**Status** — Partly implemented: received invoices only, done locally with synthetic data on 23 December 2026 ([ADR 0080](adr/0080-supplier-invoices.md), accepted by the agent). An administrator opens the file, Flie keeps its main facts once, and a person links the project. Nothing is exchanged over Peppol.
+
 **Delivery tickets** [B4](commercial-and-hosting-options.md#ticket-b4). [Specification](commercial-and-hosting-options.md).
 
 **Acceptance scenario** — Use provider sandboxes, synthetic parties and duplicate callbacks. A supplier invoice received twice is booked once and stays unallocated until a person confirms its project. An invoice to a private customer can be sent as a PDF. The earlier line "an invoice to a Belgian business cannot be sent as a PDF alone" is withdrawn, as in [B4](commercial-and-hosting-options.md#ticket-b4): for business customers the default is Peppol, an ordinary invoice is still due where the recipient cannot receive a structured one for technical reasons, and what Flie shows or refuses is the owner's to decide before B4 is built. A scanned payment QR never marks an invoice paid by itself. Test failed delivery, rejected document, partial payment and refund. No payment card data in Flie.
@@ -540,7 +542,7 @@ Record applicable basic safety training, exemptions, qualifications, toolbox tal
 
 **Digital handover and regional project obligations**
 
-**Status** — Partly implemented: only the Flemish dust rules on a site page, locally, 23 December 2026 ([ADR 0075](adr/0075-flemish-dust-rules.md), accepted by the owner; evidence [EV-d1937b1d-90b4-4aed-a0c2-7981ef2217c7](test-and-release-evidence-details.md#ev-d1937b1d-90b4-4aed-a0c2-7981ef2217c7)).
+**Status** — Partly implemented, locally, 23 December 2026: the Flemish dust rules on a site page ([ADR 0075](adr/0075-flemish-dust-rules.md), accepted by the owner) and a certificate checklist per project ([ADR 0079](adr/0079-project-certificates.md), accepted by the agent; evidence [EV-d1937b1d-90b4-4aed-a0c2-7981ef2217c7](test-and-release-evidence-details.md#ev-d1937b1d-90b4-4aed-a0c2-7981ef2217c7)).
 
 Track applicable contract/insurance/permit conditions, defects and acceptance, PID documents, utility plans, asbestos and waste evidence, EPB/PEB by region. Export structured dossier and revision history.
 

@@ -315,6 +315,11 @@ export type RouteId =
   | 'counterpartyPayments.record'
   | 'counterpartyPayments.deleteCompany'
   | 'counterpartyPaymentRetention.preview'
+  // Invoices received from suppliers (BC38, ADR 0080).
+  | 'supplierInvoices.list'
+  | 'supplierInvoices.record'
+  | 'supplierInvoice.link'
+  | 'supplierInvoice.remove'
   // Expense receipts by photo (BC14, ADR 0037).
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
@@ -811,6 +816,13 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/counterparty-payment-retention',
     methods: { GET: 'counterpartyPaymentRetention.preview' },
   },
+  // Invoices received from suppliers (BC38, ADR 0080). Only the linked project ever changes.
+  {
+    path: '/supplier-invoices',
+    methods: { GET: 'supplierInvoices.list', POST: 'supplierInvoices.record' },
+  },
+  { path: '/supplier-invoices/:id', methods: { DELETE: 'supplierInvoice.remove' } },
+  { path: '/supplier-invoices/:id/project', methods: { PUT: 'supplierInvoice.link' } },
   // Expense receipts by photo (BC14, ADR 0037).
   {
     path: '/expense-receipts',

@@ -3,6 +3,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { PaymentDrafts } from '../shared/payment-draft';
+import { InvoicePrefills } from '../shared/payment-prefill';
 import { settle } from '../testing/settle';
 import { WithholdingProposal } from './withholding-proposal';
 
@@ -51,6 +52,29 @@ describe('WithholdingProposal (BC34, ADR 0073)', () => {
     expect(text('[data-line="rsz"]')).toContain('35% without VAT. Act of 27 June 1969, art. 30bis');
     // Below 7,143 euro no certificate is asked.
     expect(root.querySelector('#certificate-debt-rsz')).toBeNull();
+  });
+
+  it('starts with the amounts of the supplier’s document the office came from', async () => {
+    TestBed.inject(InvoicePrefills).put({
+      companyNumber: '0417497106',
+      kind: 'invoice',
+      number: 'SYNTH-9',
+      netCents: 100_000,
+      vatCents: 21_000,
+    });
+    const opened = TestBed.createComponent(WithholdingProposal);
+    opened.componentRef.setInput('companyNumber', '0417497106');
+    opened.componentRef.setInput('companyName', 'Facades Example (synthetic)');
+    opened.componentRef.setInput('paymentDay', '2026-12-23');
+    opened.componentRef.setInput('checkedAt', '2026-12-23T08:00:00.000Z');
+    await settle(opened);
+    const page = opened.nativeElement as HTMLElement;
+    expect(
+      ['reference', 'invoice', 'payment', 'vat'].map(
+        (id) => page.querySelector<HTMLInputElement>(`#proposal-${id}`)?.value,
+      ),
+    ).toEqual(['SYNTH-9', '1000.00', '1000.00', '210.00']);
+    opened.destroy();
   });
 
   it('takes the confirmed amounts to the payments page, but not for a later day', async () => {
