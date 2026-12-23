@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1.0",
   "id": "lk-b3c7f2a9-c7b1-48d3-9a2e-b7c1d9a30004",
-  "kind": "definition",
-  "title": "CRA software dependency assessment SBOM request",
+  "kind": "reference",
+  "title": "CRA Article 13(25): for a Union-wide dependency assessment decided by the ADCO, market surveillance authorities may ask manufacturers of the product categories concerned for their software bills of materials",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-08eb28ef-900f-4ffa-bde0-51784be06bad"],
   "evidence": [
@@ -15,6 +15,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Daartoe kunnen markttoezichtautoriteiten fabrikanten van dergelijke categorieën producten met digitale elementen verzoeken de desbetreffende softwarestuklijsten als bedoeld in deel II, punt 1, van bijlage I te verstrekken."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-025f9c0332917d7a8d92208c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Om te beoordelen of de lidstaten en de Unie als geheel afhankelijk zijn van softwarecomponenten en met name van componenten die als vrije en opensourcesoftware kunnen worden aangemerkt, kan de ADCO besluiten een EU-brede afhankelijkheidsbeoordeling uit te voeren voor specifieke categorieën producten met digitale elementen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-ce4a6f566c1dcc4e210af04e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kwetsbaarheden en componenten in producten met digitale elementen vaststellen en documenteren, onder meer door een softwarestuklijst op te stellen in een algemeen gebruikt en machineleesbaar formaat waarin ten minste de afhankelijkheden van de producten op het hoogste niveau worden aangegeven;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening is van toepassing met ingang van 11 december 2027."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 14 is evenwel van toepassing met ingang van 11 september 2026, en hoofdstuk IV (de artikelen 35 tot en met 51) is van toepassing met ingang van 11 juni 2026."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor producten met digitale elementen die vóór 11 december 2027 in de handel zijn gebracht, gelden de vereisten van deze verordening alleen indien die producten vanaf die datum ingrijpend worden gewijzigd."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van lid 2 van dit artikel zijn de in artikel 14 vastgestelde verplichtingen van toepassing op alle producten met digitale elementen die binnen het toepassingsgebied van deze verordening vallen en die vóór 11 december 2027 in de handel zijn gebracht."
     }
   ],
   "actor": {
@@ -22,25 +82,37 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "May request relevant software bills of materials from manufacturers of specified digital product categories for ADCO EU-wide dependency assessment.",
-    "evidenceIds": ["e1"]
+    "text": "May ask manufacturers of the categories of products with digital elements for which the ADCO has decided to carry out a Union-wide dependency assessment to provide the relevant software bills of materials referred to in Annex I, Part II, point 1.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The administrative cooperation group (ADCO) has decided to carry out a Union-wide dependency assessment for the specific category of products with digital elements concerned. The purpose is to assess how far the Member States and the Union as a whole depend on software components, in particular free and open-source components.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The request serves that assessment and goes to manufacturers of products in that category.",
+      "evidenceIds": ["e2", "e1"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The Regulation applies from 11 December 2027 (Article 71(2)). Article 13(25) is not among the provisions that apply earlier (Article 14 from 11 September 2026; Chapter IV from 11 June 2026).",
+      "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "Products placed on the market before 11 December 2027 are covered only if they are substantially modified from that date (Article 69(2)). The derogation in Article 69(3) concerns only the Article 14 obligations.",
+      "evidenceIds": ["e6", "e7"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Verify product scope, operator role, Article 71 application dates, applicable delegated acts and transitional provisions.",
+    "The provision is a discretionary power of the authority; the record type \"reference\" is used because there is no type for a power. Article 13(25) does not itself say that the manufacturer must comply with the request, nor when. The general duty to provide information on a reasoned request is in Article 13(22) and is not covered here.",
+    "No ADCO decision to carry out such an assessment was found in the archive; whether one exists is UNKNOWN.",
+    "The scope and exclusions of Article 2 are not modelled here. Whether a given product is covered, or who is its manufacturer, is not decided; that includes Flie.",
+    "Read in the archived Dutch consolidated text, which is for information only; the authentic Official Journal text, corrigenda, delegated and implementing acts and later amendments are not archived. The English wording is a translation.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-08eb28ef-900f-4ffa-bde0-51784be06bad",
-    "propositionSha256": "3666eb78f68a70c812c922702ebb1a54b4b9d974c79b538b3df57d4a6b7b740a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 13(25) of the Cyber Resilience Act was read and is stated correctly as a power of market surveillance authorities after an ADCO decision. It matters only if the register's assessment found the project to be a manufacturer of a category so assessed."
-  }
+  "review": null
 }
