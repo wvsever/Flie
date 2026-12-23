@@ -2638,3 +2638,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules and screens:** `ground-works-notes.spec.ts`, `ready-check-rules.spec.ts`, `ground-works.spec.ts` and `company-choices.spec.ts`: the two worked-out dates, the line on each day, and the note switched off.
 - **Browser:** `tests/e2e/ground-works.spec.ts`: the line appears and clears, the assigned worker reads the steps, and the note is switched off and on, on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-12622b48-a8cd-4b67-a1cd-3fb171fb511c
+
+**Flemish statement and documents per direct contract (BC36 with BC4)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0142. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/domain/chain.test.ts` and `chain-api.test.ts`: the days and their refusals, none for the client, kept by another change, refused for a supervisor, and an audit without days.
+- **Screen:** `frontend/src/app/pages/project-chain.spec.ts`: only for a direct contract on a Flemish site, one tap per step, and the letter per language with and without the documents.
+- **Browser:** `tests/e2e/chain-statement.spec.ts`: the letter alone when printing, a refused and a corrected day, on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.

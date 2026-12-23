@@ -165,6 +165,7 @@ describe('the instructions clause on a contract in the chain', () => {
       role: 'subcontractor',
       declarationStatus: 'not-declared',
       instructionsClause: true,
+      statement: { received: false, asked: false, complete: false, reported: false },
       version: roofer.version + 1,
     });
 

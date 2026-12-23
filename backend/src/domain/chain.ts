@@ -40,6 +40,15 @@ export interface ChainParty {
   readonly instructionsClause: boolean;
   readonly instructionsClauseOn: LocalDate | null;
   readonly instructionsClauseReference: string | null;
+  /**
+   * What the company received from a company it hired directly on a Flemish project (ADR 0031
+   * amendment of 23 December 2026): the written statement, and the documents asked for, complete
+   * or reported missing. Days only; null for the client.
+   */
+  readonly statementReceivedOn: LocalDate | null;
+  readonly evidenceAskedOn: LocalDate | null;
+  readonly evidenceCompleteOn: LocalDate | null;
+  readonly evidenceReportedOn: LocalDate | null;
   readonly version: number;
 }
 
@@ -68,9 +77,11 @@ const text = (raw: unknown, max: number): string | null | undefined => {
 /**
  * Reads a party's fields over what is stored (`current`, absent for a new party). A field left
  * out keeps its value; null clears an optional one. The server checks the chain separately.
+ * `today` is the latest day a statement or its documents can have been received.
  */
 export function readParty(
   body: Readonly<Record<string, unknown>>,
+  today: LocalDate,
   current?: Fields,
 ): { readonly ok: true; readonly fields: Fields } | ({ readonly ok: false } & Problem) {
   const bad = (field: string, reason: string): { ok: false } & Problem => ({
@@ -148,8 +159,11 @@ export function readParty(
         instructionsClause: false,
         instructionsClauseOn: null,
         instructionsClauseReference: null,
+        ...NO_STATEMENT,
       },
     };
+  const statement = readStatement(body, today, current);
+  if (!statement.ok) return statement;
   const clause = readClause(body, current);
   if (!clause.ok) return clause;
   const status = body['declarationStatus'] ?? current?.declarationStatus ?? 'not-declared';
@@ -198,8 +212,50 @@ export function readParty(
       declaredOn: declarationStatus === 'declared' ? declaredOn : null,
       declarationNote: declarationStatus === 'not-required' ? note : null,
       ...clause.fields,
+      ...statement.fields,
     },
   };
+}
+
+type StatementFields = Pick<
+  ChainParty,
+  'statementReceivedOn' | 'evidenceAskedOn' | 'evidenceCompleteOn' | 'evidenceReportedOn'
+>;
+const NO_STATEMENT: StatementFields = {
+  statementReceivedOn: null,
+  evidenceAskedOn: null,
+  evidenceCompleteOn: null,
+  evidenceReportedOn: null,
+};
+
+/**
+ * Reads the days of the statement and the documents over what is stored. None lies in the future,
+ * and documents are not reported missing before the day they were asked for. Every day is
+ * optional: documents can arrive without a recorded request.
+ */
+function readStatement(
+  body: Readonly<Record<string, unknown>>,
+  today: LocalDate,
+  current?: StatementFields,
+): { readonly ok: true; readonly fields: StatementFields } | ({ readonly ok: false } & Problem) {
+  const fields: { -readonly [K in keyof StatementFields]: StatementFields[K] } = {
+    ...NO_STATEMENT,
+  };
+  for (const field of Object.keys(NO_STATEMENT) as (keyof StatementFields)[]) {
+    const raw = body[field];
+    if (raw === undefined) fields[field] = current?.[field] ?? null;
+    else if (raw === null || raw === '') fields[field] = null;
+    else if (!isLocalDate(raw)) return { ok: false, field, reason: 'date' };
+    else if (raw > today) return { ok: false, field, reason: 'future' };
+    else fields[field] = raw;
+  }
+  if (
+    fields.evidenceAskedOn !== null &&
+    fields.evidenceReportedOn !== null &&
+    fields.evidenceReportedOn < fields.evidenceAskedOn
+  )
+    return { ok: false, field: 'evidenceReportedOn', reason: 'before-asked' };
+  return { ok: true, fields };
 }
 
 type ClauseFields = Pick<

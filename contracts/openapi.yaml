@@ -9648,6 +9648,17 @@ components:
         instructionsClauseOn:
           { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         instructionsClauseReference: { type: [string, 'null'], maxLength: 40 }
+        statementReceivedOn:
+          oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+          description: >-
+            Day the company received this direct contractor's written statement (Act of 30 April 1999, Flemish
+            art. 12/4, § 1; ADR 0031 amendment of 23 December 2026). This day and the three below are optional,
+            never in the future, and ignored for the client.
+        evidenceAskedOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        evidenceCompleteOn:
+          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        evidenceReportedOn:
+          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
     DossierDocumentInput:
       type: object
       properties:
@@ -9938,6 +9949,10 @@ components:
           instructionsClause,
           instructionsClauseOn,
           instructionsClauseReference,
+          statementReceivedOn,
+          evidenceAskedOn,
+          evidenceCompleteOn,
+          evidenceReportedOn,
           version,
         ]
       properties:
@@ -9963,6 +9978,10 @@ components:
           description: What an administrator recorded (art. 31); false for the client. Flie reads no contract.
         instructionsClauseOn: { type: [string, 'null'] }
         instructionsClauseReference: { type: [string, 'null'] }
+        statementReceivedOn: { type: [string, 'null'] }
+        evidenceAskedOn: { type: [string, 'null'] }
+        evidenceCompleteOn: { type: [string, 'null'] }
+        evidenceReportedOn: { type: [string, 'null'] }
         version: { type: integer, minimum: 1 }
     MaterialUnit:
       type: string

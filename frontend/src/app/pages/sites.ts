@@ -179,6 +179,7 @@ import { SitePermitReminder } from './site-permit-reminder';
                       />
                       <flie-project-chain
                         [project]="project"
+                        [flemishSites]="flemishSites().get(project.id) ?? []"
                         (chainRead)="scope.useChain($event)"
                       />
                     }
@@ -241,6 +242,17 @@ export class Sites implements OnInit {
     this.projects.set(projectList.projects);
     this.loaded.set(true);
   }
+
+  /** Per project, its active sites recorded as in Flanders (ADR 0031 amendment). */
+  protected readonly flemishSites = computed(() => {
+    const byProject = new Map<string, string[]>();
+    for (const site of this.worksites()) {
+      if (site.projectId === null || site.region !== 'flanders' || site.state !== 'active')
+        continue;
+      byProject.set(site.projectId, [...(byProject.get(site.projectId) ?? []), site.label]);
+    }
+    return byProject;
+  });
 
   protected projectLabel(site: Worksite): string | null {
     return this.projects().find((project) => project.id === site.projectId)?.label ?? null;

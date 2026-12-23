@@ -1081,6 +1081,32 @@ export const pagesFr: PageMessages = {
   'chain.recordClauseFor': 'Enregistrer la clause d’instructions pour {name}',
   'chain.clauseHint':
     'Donner des instructions aux travailleurs d’un autre employeur n’est permis que si un contrat écrit entre les deux entreprises les détermine expressément et en détail ; les obligations en matière de bien-être au travail, comme les consignes de sécurité, sont exceptées (loi du 24 juillet 1987, art. 31). Cochez la clause sur un contrat auquel votre entreprise est partie, et un message à l’équipe adressé aux travailleurs de cette entreprise n’affiche plus la remarque. Flie ne lit aucun contrat et ne décide rien ; ceci n’a pas été vérifié par un spécialiste.',
+  'chain.statement.title': 'Déclaration et documents (Flandre)',
+  'chain.statement.none': 'Déclaration et documents (Flandre) : rien d’enregistré.',
+  'chain.statement.statementReceivedOn': 'Déclaration reçue',
+  'chain.statement.evidenceAskedOn': 'Documents demandés',
+  'chain.statement.evidenceCompleteOn': 'Documents complets',
+  'chain.statement.evidenceReportedOn': 'Documents manquants signalés',
+  'chain.statement.today': '{step} : aujourd’hui',
+  'chain.statement.todayFor': '{step} : aujourd’hui, pour {name}',
+  'chain.statement.edit': 'Modifier les jours',
+  'chain.statement.editFor': 'Modifier les jours pour {name}',
+  'chain.statement.hint':
+    'Flandre : une entreprise qui fait appel à un entrepreneur a besoin de sa déclaration écrite qu’il n’occupe pas de ressortissants de pays tiers en séjour illégal. Si les travaux de cet entrepreneur relèvent de la déclaration de travaux, l’entreprise demande aussi des documents et signale les documents manquants à l’Inspection sociale flamande (loi du 30 avril 1999, art. 12/4, § 1er flamand ; arrêté du 7 décembre 2018, art. 79/1 à 79/3). N’enregistrez que les jours : Flie ne conserve aucun document, nom ou nationalité, ne signale rien et ne décide pas de ce qui s’applique. Les autorités flamandes conseillent de conserver les documents cinq ans ; la loi permet dix ans au plus. Non validé par un spécialiste.',
+  'chain.request.open': 'Lettre pour les demander',
+  'chain.request.openFor': 'Lettre pour demander la déclaration et les documents à {name}',
+  'chain.request.language': 'Langue de la lettre',
+  'chain.request.nl': 'Néerlandais',
+  'chain.request.fr': 'Français',
+  'chain.request.en': 'Anglais',
+  'chain.request.documents':
+    'Demander aussi les documents (travaux soumis à la déclaration de travaux)',
+  'chain.request.hint':
+    'Flie n’envoie rien. Imprimez la lettre ou enregistrez-la en PDF et envoyez-la vous-même. Le texte n’a pas été validé par un spécialiste.',
+  'chain.request.print': 'Imprimer ou enregistrer en PDF',
+  'chain.refused.future': 'Ce jour est encore à venir. Enregistrez ce qui a eu lieu.',
+  'chain.refused.before-asked':
+    'Des documents manquants ne peuvent pas être signalés avant le jour où ils ont été demandés.',
   'chain.recordDeclaration': 'Enregistrer la déclaration',
   'chain.add': 'Ajouter une entreprise',
   'chain.role': 'Rôle',

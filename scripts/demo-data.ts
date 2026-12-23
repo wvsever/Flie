@@ -2159,7 +2159,8 @@ const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
  * company's reference and contract (ADR 0030 amendment of 4 December 2026). The electrician's
  * contract records the art. 31 instructions clause (BC26, ADR 0047 amendment of 7 December
  * 2026), so a crew message in Mechelen or Gent shows no note, while one in Brugge, whose project
- * has no chain, does. Synthetic company numbers and references only; nothing is sent anywhere.
+ * has no chain, does. The roofer's Flemish statement and documents are recorded as received, the
+ * electrician's not yet (ADR 0031 amendment of 23 December 2026). Synthetic company numbers and references only; nothing is sent anywhere.
  */
 async function projectChain(): Promise<number> {
   const path = `/projects/${projectIds.flats}/chain`;
@@ -2188,6 +2189,11 @@ async function projectChain(): Promise<number> {
     declarationStatus: 'declared',
     declarationReference: 'SYNTH30B00001',
     declaredOn: weeks[0],
+    // Flanders: statement and documents received (ADR 0031 amendment of 23 December 2026).
+    startsOn: weeks[0],
+    statementReceivedOn: weeks[0],
+    evidenceAskedOn: weeks[0],
+    evidenceCompleteOn: weeks[1],
   });
   await add({
     role: 'subcontractor',
@@ -3796,6 +3802,10 @@ const DATE_COLUMNS = new Set([
   'declared_on',
   // The day a contract's art. 31 instructions clause was signed (BC26).
   'instructions_clause_on',
+  'statement_received_on',
+  'evidence_asked_on',
+  'evidence_complete_on',
+  'evidence_reported_on',
   // Crew messages (BC20).
   'message_date',
   // A new worker's welcome and an agency worker's workstation sheet (BC44).

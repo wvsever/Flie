@@ -655,6 +655,11 @@ export interface ChainParty {
   readonly instructionsClause: boolean;
   readonly instructionsClauseOn: string | null;
   readonly instructionsClauseReference: string | null;
+  /** Days received from a direct contractor on a Flemish project (ADR 0031); absent from an older server. */
+  readonly statementReceivedOn?: string | null;
+  readonly evidenceAskedOn?: string | null;
+  readonly evidenceCompleteOn?: string | null;
+  readonly evidenceReportedOn?: string | null;
   readonly version: number;
 }
 
