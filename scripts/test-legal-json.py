@@ -37,6 +37,18 @@ class LegalJsonTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 export.validate(result, source, meta, rows, "test")
 
+    def test_corrected_encoding_exports_the_first_extraction_beside_the_text(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            source, meta, rows = self.fixture(root, "sample.html",
+                b"<meta charset='iso-8859-1'><p>Art. 1. Priv\xe9.</p><table><tr><td>\xa7 2</td></tr></table>")
+            result = export.make_document(root, source, meta, rows, "test")
+            self.assertEqual(result["passages"][0]["text"], "Art. 1. Priv\u00e9.\n\u00a7 2")
+            self.assertEqual(result["passages"][0]["historicalText"], "Art. 1. Priv\ufffd.\n\ufffd 2")
+            self.assertEqual(result["supplemental"]["tables"][0]["rows"][0][0]["text"], "\u00a7 2")
+            source, meta, rows = self.fixture(root, "sample.html", b"<p>Art. 1. Example.</p>")
+            self.assertNotIn("historicalText", export.make_document(root, source, meta, rows, "test")["passages"][0])
+
     def test_native_publisher_versions(self):
         raw = json.dumps({"Inhoud": {"ArtikelVersies": [{"ArtikelVersie": {
             "ArtikelNummer": "2", "Id": 10, "Tekst": "<p>Example</p>", "StartDatum": "2026-01-01"}}],
