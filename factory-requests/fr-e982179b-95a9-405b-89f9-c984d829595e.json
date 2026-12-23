@@ -1,0 +1,373 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-e982179b-95a9-405b-89f9-c984d829595e",
+  "sessionId": "claude-20261223-lr7g-fr-h",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1053,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-cc6de0ad544882be3b2eb14b",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-lr7g-fr-h"
+      },
+      "baseCommit": "2a10d55ebc3b579145ce228243c513d4cce33320",
+      "startedAt": "2026-12-23T18:59:37Z",
+      "completedAt": "2026-12-23T19:05:37Z",
+      "assigned": [
+        "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+          "inputSha256": "e82abaf477a4b651ad80ea52b529c1469fba16d47c84b5af942f7a30d4d9e1d9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "Part (3) says the employer is responsible for giving its workers a registration means, without Welfare Act art. 31octies (p-47634b600e5998c07f35c260): the attendance-registration duties that this section places on the employer are borne by the user for temporary agency workers. For a construction company that hires agency workers this changes who bears the duty. Not blocking: the text given is literally correct, and the linked record lk-8d0d007c-fcb1-432b-9199-299fdf755dfe states the rule.",
+              "proposedCorrection": "Add, with a quotation of art. 31octies: for temporary agency workers, the attendance-registration duties that the section places on the employer are borne by the user (Welfare Act art. 31octies)."
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/2/text",
+              "resolution": "OPEN",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e38",
+                "e39",
+                "e40",
+                "e41"
+              ],
+              "explanation": "The sanctions summary leaves out Social Penal Code art. 132, 9° (level 3 for the project supervision in charge of the execution, among others for a breach of art. 31sexies § 2, second paragraph), although actor part (3) names that person as a duty-bearer. For the employer (11°) it names only art. 31sexies § 2, first paragraph, without 'among others', while the item also covers the third paragraph and § 3. Not blocking: what is stated is correct and lk-2551526e-3b3f-4686-8dfe-486144fecdae, linked in the limitations, covers art. 132.",
+              "proposedCorrection": "Add the project supervision in charge of the execution (9°) and write 'for a breach of, among others, art. 31sexies § 2, first paragraph (11°)'."
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "Part (2) drops 'onmiddellijk' (immediately) and the limit to the persons of art. 31bis § 1, first paragraph, from art. 31sexies § 1. Both are stated in the dependency lk-47f4364c-db3f-4846-b262-8988321a843c.",
+              "proposedCorrection": "Write: each person of art. 31bis § 1, first paragraph, presenting at the site registers immediately, at each arrival and departure."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-28c919c227d4b4a905e3c395",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f45c7903d3e138bf58d2fab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-53b2450c31c8663d5ce8efed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47597634d45b168bbc6e784a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b279b0d240c651b857093dd1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4617b88c54dead12f42851db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-234af3c95525b1b18e73b4d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6175793e8ece9fa4d3e1ed76",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-939b2b9a6f9b9447edfb94ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-adde38ff67dfbc2ddda3fed0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c43acfdf6305fef06f305ec1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0eec6baacefd0a3f7f8bf0aa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cc1ac5656cb7c8a297212a25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-976cc57040869f2d6e6edf55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd595d3102647f417149f456",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f023fc84b0818ad77c1bd57",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e01b3160d1def5dbaedfc178",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58e4d2110def396fa7989b29",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63a3770dc547214198422e5d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79e9124f888cb4daa6157adf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee8fc2c1e72eb88af9e1a09f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee04b3b8141936e8c30f75e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4285dc389eb540e669b39235",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d037e9c12335499c2a8986ae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0641e6d451465f0caf204963",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1bf8629313e90e92cfb2937d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-11c7b10b1ca25d1f0689c960",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-21f732a0a8e2cc773b8ef4da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f6c14bf57f398e5839c4c493",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8919dc1c0c81555db9cadb4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e9bd7ac6be1801242e271d9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd58771d2eff8f8c5d5849a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-339778fe3192c901481f11f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d03fc06e3dd6188a0260f476",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fee3bfac3d569f2235fc79c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-57fe24a02968b59a674e9171",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b44acee27e44d941da2e6c1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a2801dc268be09cbf4422a3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-08e7192b9c52777d0f568d10",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b4bdfe12e05e792dfd89132c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7fc486dba6e7deb19aa02d81",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8022941ba2ffba6aede46692",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-14bea87936127c0c5b783a42",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f4204a25ab33f47b40264dd8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-487602b358727ca124d4c4dc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-66c5e3de4728d1292c11773a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-621a99075fc591780ef6e9cc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b1d77c0e52bdc7abce03cc72",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c642a0746a68a49f06dbb14",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-003709fc1eb89b6a2cc393ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8fab7e6a3a2eb27b5c68cf8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7743446fb593545aa5cde4f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47634b600e5998c07f35c260",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-47f4364c-db3f-4846-b262-8988321a843c": "00d8ab1134de3f8b2aa76cf561749b540228ce048669a32d5f1455c5b607cdea"
+          },
+          "unreadSources": [
+            "Royal decree of 11 February 2014 in consolidated form (who delivers the registration means for other persons under art. 31sexies § 2, third paragraph): not read in this review; only the amending decree of 16 September 2026 was read."
+          ],
+          "attestation": {
+            "propositionSha256": "e82abaf477a4b651ad80ea52b529c1469fba16d47c84b5af942f7a30d4d9e1d9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Welfare Act art. 31bis applies the section to employers, workers and self-employed persons active as contractor or subcontractor on sites with works of EUR 500,000 or more excluding VAT, which covers Belgian construction companies.",
+            "blind": true
+          },
+          "notes": "All quotations support the claims, preparatory and guidance readings are labelled as not law, and the start date follows the royal decree of 16 September 2026, art. 8. Also read or searched in the archive: the memorandum on the chapter and the Penal Code articles, the minister's introduction in doc 56-1378/024, the June 2026 erratum (does not touch arts. 124 to 131), the Beswic article, HRPBW advice 281, Council of State advice 79.084/16 and DPA advices 24/2026 and 142/2026 (word search on responsibility, no other reading found). Web check on 23 December 2026: search results, a Partena article and the government communication of 18 July 2026; no legal instrument moving the date to 1 April 2027 was found, only the RSZ announcement."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 14.8,
+          "detail": "run by the remote factory executor at 2a10d55ebc3b579145ce228243c513d4cce33320"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 6.0,
+          "detail": "run by the remote factory executor at 2a10d55ebc3b579145ce228243c513d4cce33320"
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+          "sourceSha256": "2e40852b69f8cd1faf0b91100ace71667e1f24a6175f00c1171b094e4c97600b"
+        },
+        {
+          "sourceId": "chamber-doc-56-1378-024-report-social-affairs-arts-116-129",
+          "sourceSha256": "518455ad8e3786f20e456346fa7100f63461ab3d08182a15137d3a8cb502f8f7"
+        },
+        {
+          "sourceId": "liantis-checkinatwork-postponement-2026-09-11",
+          "sourceSha256": "04fdfcd8f74411e5784e799027b9bea5c7803e3d3a2fd41fac19ee7bec3f0bd7"
+        },
+        {
+          "sourceId": "nar-advice-2465-attendance-registration",
+          "sourceSha256": "7e2f88f747051ae8a9c4305a39c23df7db767a4020584c117fecd97b1462d956"
+        },
+        {
+          "sourceId": "programme-act-2026",
+          "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd"
+        },
+        {
+          "sourceId": "royal-decree-2026-09-16",
+          "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35"
+        },
+        {
+          "sourceId": "rsz-ciao-employer-page",
+          "sourceSha256": "d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283"
+        },
+        {
+          "sourceId": "rsz-ciao-who",
+          "sourceSha256": "8fa165604a80d66cd2a6a30d686f729a64e047c8ce77892175d184c323a605df"
+        },
+        {
+          "sourceId": "social-penal-code-2010",
+          "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+        },
+        {
+          "sourceId": "welfare-act-1996",
+          "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a"
+        }
+      ]
+    }
+  },
+  "baseCommit": "2a10d55ebc3b579145ce228243c513d4cce33320",
+  "createdAt": "2026-12-23T19:05:38Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
