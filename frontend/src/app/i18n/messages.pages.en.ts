@@ -2738,6 +2738,29 @@ export const pagesEn = {
   'coordination.person.hint':
     'Only when the coordinator is already a worker or member in Flie. The site’s supervisor sees the name, to know whom to contact. Erasing the person removes the link; the company stays.',
   'coordination.person.contact': 'Coordinator to contact on site: {name}.',
+  'siteDust.title': 'Dust on site (Flanders)',
+  'siteDust.scope':
+    'For building, demolition and infrastructure works in the open air carried out by a contractor.',
+  'siteDust.oneOf':
+    'When crushing, sandblasting, polishing, grinding, drilling, milling, sawing or demolishing, take at least one of these measures, as far as safety allows. This does not apply when the works on the site last less than a day in total (art. 6.12.3).',
+  'siteDust.screen': 'Screen off the work with cloths or sheets',
+  'siteDust.mist': 'Mist the place where the work is done',
+  'siteDust.wet': 'Wet the material at the equipment that makes the dust',
+  'siteDust.extract':
+    'Use direct dust extraction on breakers, polishers, grinding discs, drills, milling machines and sanders',
+  'siteDust.more': 'Other dust rules',
+  'siteDust.low': 'Keep dust from the works as low as possible.',
+  'siteDust.demolition':
+    'Demolition in dry weather, or in wind that visibly spreads dust: mist or wet as far as safety allows, except for demolition that lasts less than a day.',
+  'siteDust.speed':
+    'Vehicles drive at most 20 km/h on a building site. On road works: at most 30 km/h from 3,500 kg gross weight, and at most 40 km/h below that.',
+  'siteDust.equipment':
+    'Maintain and check equipment that makes or removes dust, and replace dust filters in time.',
+  'siteDust.instructions':
+    'Give your own staff and the staff of others procedures and instructions for dusty work and for moving, loading and unloading dusty materials, with the relevant points of annex 6.12.',
+  'siteDust.article': '(art. {articles})',
+  'siteDust.source':
+    'VLAREM II, chapter 6.12, binding on contractors since 1 January 2017, as read on 23 December 2026. Not validated by a specialist. Flie records nothing here and blocks nothing.',
   'siteDossier.title': 'Papers on file',
   'siteDossier.hint':
     'The office keeps the dossier. References and copies are not shown here. Ask the office to record or correct a paper.',

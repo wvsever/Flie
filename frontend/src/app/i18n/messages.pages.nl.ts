@@ -2775,6 +2775,29 @@ export const pagesNl: PageMessages = {
   'coordination.person.hint':
     'Alleen als de coördinator al een werknemer of gebruiker in Flie is. De werfleider ziet de naam, om te weten wie te contacteren. Wie de persoon wist, verwijdert de koppeling; het bedrijf blijft.',
   'coordination.person.contact': 'Te contacteren coördinator op de werf: {name}.',
+  'siteDust.title': 'Stof op de werf (Vlaanderen)',
+  'siteDust.scope':
+    'Voor bouw-, sloop- en infrastructuurwerken in openlucht die een aannemer uitvoert.',
+  'siteDust.oneOf':
+    'Neem bij breken, zandstralen, polijsten, slijpen, boren, frezen, zagen of slopen minstens een van deze maatregelen, voor zover de veiligheid het toelaat. Dit geldt niet als de werken op de werf in totaal minder dan een dag duren (art. 6.12.3).',
+  'siteDust.screen': 'Scherm de plaats van het werk af met doeken of zeilen',
+  'siteDust.mist': 'Benevel de plaats waar gewerkt wordt',
+  'siteDust.wet': 'Bevochtig ter hoogte van het toestel dat stof maakt',
+  'siteDust.extract':
+    'Gebruik rechtstreekse stofafzuiging op breekhamers, polijstmachines, slijpschijven, boormachines, freesmachines en schuurmachines',
+  'siteDust.more': 'Andere stofregels',
+  'siteDust.low': 'Houd het stof van de werken zo laag mogelijk.',
+  'siteDust.demolition':
+    'Slopen bij droog weer, of bij wind die zichtbaar stof verspreidt: vernevel of bevochtig voor zover de veiligheid het toelaat, behalve bij sloopwerk dat minder dan een dag duurt.',
+  'siteDust.speed':
+    'Voertuigen rijden op een bouwwerf hoogstens 20 km/u. Bij wegwerkzaamheden: hoogstens 30 km/u vanaf 3.500 kg brutogewicht en hoogstens 40 km/u daaronder.',
+  'siteDust.equipment':
+    'Onderhoud en controleer installaties die stof veroorzaken of beperken, en vervang stoffilters op tijd.',
+  'siteDust.instructions':
+    'Geef het eigen personeel en dat van derden procedures en instructies voor stoffig werk en voor het vervoeren, laden en lossen van stuivende stoffen, met de relevante punten uit bijlage 6.12.',
+  'siteDust.article': '(art. {articles})',
+  'siteDust.source':
+    'VLAREM II, hoofdstuk 6.12, verplicht voor aannemers sinds 1 januari 2017, zoals gelezen op 23 december 2026. Niet gevalideerd door een specialist. Flie legt hier niets vast en blokkeert niets.',
   'siteDossier.title': 'Papieren in het dossier',
   'siteDossier.hint':
     'Het kantoor houdt het dossier bij. Referenties en kopieën worden hier niet getoond. Vraag het kantoor om een document in te vullen of te verbeteren.',

@@ -2811,6 +2811,29 @@ export const pagesFr: PageMessages = {
   'coordination.person.hint':
     'Seulement si le coordinateur est déjà un travailleur ou un membre dans Flie. Le chef de chantier voit le nom, pour savoir qui contacter. Effacer la personne retire le lien ; l’entreprise reste.',
   'coordination.person.contact': 'Coordinateur à contacter sur le chantier : {name}.',
+  'siteDust.title': 'Poussière sur le chantier (Flandre)',
+  'siteDust.scope':
+    'Pour les travaux de construction, de démolition et d’infrastructure en plein air exécutés par un entrepreneur.',
+  'siteDust.oneOf':
+    'Pour concasser, sabler, polir, meuler, forer, fraiser, scier ou démolir, prenez au moins une de ces mesures, pour autant que la sécurité le permette. Cela ne vaut pas si les travaux du chantier durent moins d’un jour au total (art. 6.12.3).',
+  'siteDust.screen': 'Isoler l’endroit des travaux avec des toiles ou des bâches',
+  'siteDust.mist': 'Brumiser l’endroit des travaux',
+  'siteDust.wet': 'Humidifier à hauteur de l’appareil qui produit la poussière',
+  'siteDust.extract':
+    'Utiliser une aspiration directe sur les marteaux-piqueurs, polisseuses, disques à meuler, foreuses, fraiseuses et ponceuses',
+  'siteDust.more': 'Autres règles sur la poussière',
+  'siteDust.low': 'Limitez autant que possible la poussière des travaux.',
+  'siteDust.demolition':
+    'Démolition par temps sec, ou par un vent qui répand visiblement la poussière : brumisez ou humidifiez pour autant que la sécurité le permette, sauf si la démolition dure moins d’un jour.',
+  'siteDust.speed':
+    'Les véhicules roulent à 20 km/h au plus sur un chantier de construction. Pour les travaux routiers : 30 km/h au plus à partir de 3 500 kg de poids brut et 40 km/h au plus en dessous.',
+  'siteDust.equipment':
+    'Entretenez et contrôlez les installations qui produisent ou réduisent la poussière, et remplacez les filtres à temps.',
+  'siteDust.instructions':
+    'Donnez à votre personnel et à celui des tiers des procédures et des instructions pour les travaux poussiéreux et pour le transport, le chargement et le déchargement de matières pulvérulentes, avec les points utiles de l’annexe 6.12.',
+  'siteDust.article': '(art. {articles})',
+  'siteDust.source':
+    'VLAREM II, chapitre 6.12, obligatoire pour les entrepreneurs depuis le 1er janvier 2017, tel que lu le 23 décembre 2026. Non validé par un spécialiste. Flie n’enregistre rien ici et ne bloque rien.',
   'siteDossier.title': 'Documents au dossier',
   'siteDossier.hint':
     'Le bureau tient le dossier. Les références et les copies ne sont pas affichées ici. Demandez au bureau d’enregistrer ou de corriger un document.',

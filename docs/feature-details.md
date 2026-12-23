@@ -538,13 +538,15 @@ Record applicable basic safety training, exemptions, qualifications, toolbox tal
 
 **Digital handover and regional project obligations**
 
-**Status** — Planned (P2); no implementation evidence.
+**Status** — Partly implemented: only the Flemish dust rules on a site page, locally, 23 December 2026 ([ADR 0075](adr/0075-flemish-dust-rules.md), accepted by the owner; evidence [EV-d1937b1d-90b4-4aed-a0c2-7981ef2217c7](test-and-release-evidence-details.md#ev-d1937b1d-90b4-4aed-a0c2-7981ef2217c7)).
 
 Track applicable contract/insurance/permit conditions, defects and acceptance, PID documents, utility plans, asbestos and waste evidence, EPB/PEB by region. Export structured dossier and revision history.
 
 **Note, 6 December 2026** ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)) — The gas references in the handover dossier ([BC40](belgian-construction-plan.md#ticket-bc40)) now have a legal source in two regions ([REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46](regulations-details.md#reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46)). Flanders, from 26 July 2026: the network user submits a conformity certificate before a new or partly new installation is put into use (decree of 29 May 2026, art. 72). Wallonia: the installer's attestation with a diagram, validated by an accredited body unless a habilitated installer made the installation (technical regulation of 12 July 2007, art. 98, § 3). Proposed, not built: the checklist cites these two articles. Brussels stays unknown.
 
-**Delivery tickets** [BC9](belgian-construction-plan.md#ticket-bc9).
+**Dust rules, 23 December 2026** — A site recorded in Flanders shows administrators and supervisors the dust measures and speed limits of VLAREM II, chapter 6.12, as advice with its source ([ADR 0075](adr/0075-flemish-dust-rules.md), built locally).
+
+**Delivery tickets** [BC9](belgian-construction-plan.md#ticket-bc9), [BC39](belgian-construction-plan.md#ticket-bc39).
 
 **Acceptance scenario** — Flemish, Brussels and Walloon examples, unknown scope, phased handover, expired permit and file authorisation.
 

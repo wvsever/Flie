@@ -2584,3 +2584,15 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screens:** `work-rules-hours.spec.ts`: the form is filled in without names and without saving. `plan-work-rules.spec.ts`: a day below the minimum.
 - **Browser:** `tests/e2e/work-rules-hours.spec.ts` on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-d1937b1d-90b4-4aed-a0c2-7981ef2217c7
+
+**Dust rules on Flemish sites (BC39)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Screen:** `frontend/src/app/pages/site-dust.spec.ts`: the measures, limits and source on an active Flemish site; nothing for another region, no region or an archived site; nothing to fill in.
+- **Browser:** `tests/e2e/site-dust.spec.ts`: a supervisor reads the card on a Flemish site, with Axe; it is absent when the site is Walloon.
+- **Not covered:** a specialist's or a native speaker's review.
