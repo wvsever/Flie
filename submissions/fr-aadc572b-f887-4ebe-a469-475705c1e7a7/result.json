@@ -1,0 +1,799 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b893c6bb9c0660ab3ca3195c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-rv2"
+  },
+  "baseCommit": "ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+  "startedAt": "2026-12-23T11:03:00Z",
+  "completedAt": "2026-12-23T11:06:39Z",
+  "assigned": [
+    "lk-0759ebc5-0d68-498e-bcb7-0221d7de1144",
+    "lk-13bb9a03-628c-4571-96ae-7a29c3788bd8",
+    "lk-3386ab91-d2ae-4a2a-a9db-5183ee4b6c66",
+    "lk-7745a3f9-2388-42fb-9c31-fbbd745b99db",
+    "lk-a04364a2-b974-4cea-bb55-3d9d1128e961",
+    "lk-a51811ca-af35-4f11-8be3-53421237e655",
+    "lk-bb354aa1-b5b0-4b8a-8f40-4f69c4e8fb38",
+    "lk-c1199f17-3760-4e31-bd8e-80f8403dc965",
+    "lk-c7bd5101-97ad-4b13-990e-46c633696aba",
+    "lk-d0937c1c-9f4f-4d86-b1a5-391a5ef4a38c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-13bb9a03-628c-4571-96ae-7a29c3788bd8",
+      "inputSha256": "df2ea8edfa09ac8df9c9bacc2995d884be0bf5ff5458d6535767908bb8c11764",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The duty is stated for every manufacturer without operative limits. Article 20(1) confines all Chapter III duties to products covered by a harmonised technical specification or CE-marked on the basis of a European technical assessment. Article 95(9) makes the Chapter I-III requirements and obligations of economic operators apply to a product family or category only from one year after adoption of the relevant Article 5(8) or 6(1) implementing act (or a later date set in it), with voluntary earlier use. Both texts are in the archive; the limitation only says that they \"require separate verification\", so the record reads as a duty already binding for every product.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an evidence-bound condition for Article 20(1) (passage p-03b40845f39c9fa6a288216c) and an evidence-bound timing entry for Article 95(9) (passage p-a0e7fd422e46bd34110ee851), including voluntary early application. Keep the product-specific start date unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The language rule is part of what the manufacturer must do, not a prerequisite for the duty. Stored as a condition, it can be evaluated as a trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Move the language requirement into the action, keeping the order: language determined by the Member State, otherwise one that users easily understand."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95fbf393b2ba41d0552d96a8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 9"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 20(1) scope"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 95(9) activation"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes were not excluded.",
+        "Product-family implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is held in the archive, so no product-specific start date could be read.",
+        "Delegated acts under Articles 22(8), 22(9) and 75(1) of Regulation (EU) 2024/3110: none found in the archive, so their existence, content and entry into force are unknown."
+      ],
+      "notes": "Action and language alternatives match the quotation. The Belgian language determination is not part of the archived evidence and was not checked."
+    },
+    {
+      "propositionId": "lk-0759ebc5-0d68-498e-bcb7-0221d7de1144",
+      "inputSha256": "c3c15ecdd03f2ca543e7f73bf12076828253dfcbb23db523d87302ada36beca0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 76(4) exempts products covered by the Article 14 exemption from the obligation to offer a digital product passport. The record leaves this to \"verify ... exemptions\" in a condition and cites e1, which says nothing about exemptions. For bespoke construction elements this decides whether the duty applies.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the Article 76(4) exception with exact evidence (passage p-32ffde030c717707203b6f99) or relate the record to lk-33a8d6ac-8a09-4e16-a1fc-89a8deac9d3e.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The duty is stated for every manufacturer without operative limits. Article 20(1) confines all Chapter III duties to products covered by a harmonised technical specification or CE-marked on the basis of a European technical assessment. Article 95(9) makes the Chapter I-III requirements and obligations of economic operators apply to a product family or category only from one year after adoption of the relevant Article 5(8) or 6(1) implementing act (or a later date set in it), with voluntary earlier use. Both texts are in the archive; the limitation only says that they \"require separate verification\", so the record reads as a duty already binding for every product.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an evidence-bound condition for Article 20(1) (passage p-03b40845f39c9fa6a288216c) and an evidence-bound timing entry for Article 95(9) (passage p-a0e7fd422e46bd34110ee851), including voluntary early application. Keep the product-specific start date unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The condition is a work instruction (\"Verify the actual entry into force ...\"), not a legal prerequisite. The prerequisite is that the Article 75(1) delegated act has entered into force.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State the prerequisite as a condition and move the unverified date to the limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca0b2b5c209728695bbf2364",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 75"
+        },
+        {
+          "passageId": "p-9f2e520caaf4f4752866a3d3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 76"
+        },
+        {
+          "passageId": "p-32ffde030c717707203b6f99",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 76(4)"
+        },
+        {
+          "passageId": "p-479f7d3b1359e68a87205541",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 20(1) scope"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 95(9) activation"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes were not excluded.",
+        "Product-family implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is held in the archive, so no product-specific start date could be read.",
+        "Delegated acts under Articles 22(8), 22(9) and 75(1) of Regulation (EU) 2024/3110: none found in the archive, so their existence, content and entry into force are unknown."
+      ],
+      "notes": "The 18-month period and its starting event match the quotation."
+    },
+    {
+      "propositionId": "lk-3386ab91-d2ae-4a2a-a9db-5183ee4b6c66",
+      "inputSha256": "83dd825df6790467207b6c649a4828d4a325a69744f4727792e9ba12532e44c1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "\"Unavailable spare parts\" misstates the object. The text concerns specific spare parts that are \"niet algemeen beschikbaar\" (not generally available on the market). Parts obtainable through limited channels are included; \"unavailable\" excludes them and is contradictory with a duty to offer.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Write \"specific spare parts that are not generally available on the market, for the products the manufacturer places on the market\".",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "\"Ten years after the last product ...\" can be read as a point in time. The obligation applies during a period of ten years after that placing on the market.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Write \"for a period of ten years after ...\"."
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The delegated-act condition already prevents a universal reading, but Article 20(1) scope and Article 95(9) product-family activation also apply and are recorded only as items to verify.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add both with evidence, as in the corrected Article 25 and 26 records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 20(1) scope"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 95(9) activation"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes were not excluded.",
+        "Product-family implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is held in the archive, so no product-specific start date could be read.",
+        "Delegated acts under Articles 22(8), 22(9) and 75(1) of Regulation (EU) 2024/3110: none found in the archive, so their existence, content and entry into force are unknown."
+      ],
+      "notes": "Article 22(8) empowers the Commission; the duty exists only once a delegated act imposes it, and the record says so. No such act is held in the archive."
+    },
+    {
+      "propositionId": "lk-7745a3f9-2388-42fb-9c31-fbbd745b99db",
+      "inputSha256": "3f2610c6d44dabd14fd4e88a5dfde748027349b35a7fcbbe3467c4d8c0cc3e48",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The duty is stated for every manufacturer without operative limits. Article 20(1) confines all Chapter III duties to products covered by a harmonised technical specification or CE-marked on the basis of a European technical assessment. Article 95(9) makes the Chapter I-III requirements and obligations of economic operators apply to a product family or category only from one year after adoption of the relevant Article 5(8) or 6(1) implementing act (or a later date set in it), with voluntary earlier use. Both texts are in the archive; the limitation only says that they \"require separate verification\", so the record reads as a duty already binding for every product.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an evidence-bound condition for Article 20(1) (passage p-03b40845f39c9fa6a288216c) and an evidence-bound timing entry for Article 95(9) (passage p-a0e7fd422e46bd34110ee851), including voluntary early application. Keep the product-specific start date unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title refers to Article 24 as a whole and to \"importer non-compliance\"; the record covers only the paragraph 1 rule. The verification duties in paragraphs 2 and 3 and the stop and corrective duties in paragraphs 5 and 8 are not covered or mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Title for example \"CPR Article 24(1): importers place only compliant products on the market\" and state that paragraphs 2 to 9 are not covered."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc15bd1e9519519555fa95ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3354b6acd775a90c590c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eda4c6eea7433151e5a475c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e020d608720c08c66aa47db",
+          "outcome": "CONTEXT_ONLY",
+          "note": "definition of importer"
+        },
+        {
+          "passageId": "p-d1512e4a32292b17e4d355bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 20(1) scope"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 95(9) activation"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes were not excluded.",
+        "Product-family implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is held in the archive, so no product-specific start date could be read.",
+        "Delegated acts under Articles 22(8), 22(9) and 75(1) of Regulation (EU) 2024/3110: none found in the archive, so their existence, content and entry into force are unknown."
+      ]
+    },
+    {
+      "propositionId": "lk-a04364a2-b974-4cea-bb55-3d9d1128e961",
+      "inputSha256": "4e2080fc2933166bf5d3917cbf23655a98d5f7d90dfb1609d58a5f585e315620",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Regulatory applicability assessor\" is not in the quoted definition, although e1 is cited for it. A definition addresses nobody; it applies to everyone who reads the Regulation (Article 3, opening words).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Mark the actor as not specified by the text, for example \"none stated (definition for the purposes of the Regulation)\"."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The definition covers incorporation \"in construction works or parts thereof\"; the last words are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add \"or parts thereof\"."
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The definition itself applies from 7 January 2025 under Article 96, ahead of the general date; it is not an operator obligation, so the Article 95(9) reminder has little bearing here.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d280928a2a8c580ab0ff56da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b42960d84f0e265c4c0031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6e992fbe69df93d9286223",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes were not excluded.",
+        "Product-family implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is held in the archive, so no product-specific start date could be read.",
+        "Delegated acts under Articles 22(8), 22(9) and 75(1) of Regulation (EU) 2024/3110: none found in the archive, so their existence, content and entry into force are unknown."
+      ],
+      "notes": "Physical item or kit, 3D printing, supply to site, permanent incorporation and the exclusion of items first integrated into a kit or other product match the text. Negative scenario: formwork removed after the pour is not intended to remain in the works and falls outside the definition.",
+      "attestation": {
+        "propositionSha256": "4e2080fc2933166bf5d3917cbf23655a98d5f7d90dfb1609d58a5f585e315620",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d0937c1c-9f4f-4d86-b1a5-391a5ef4a38c",
+      "inputSha256": "c44cba00e31c64e59966f07d33a82e1628f12495f99214138f6cfe39e257e763",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Regulatory applicability assessor\" is not in the quoted definition, although e1 is cited for it. A definition addresses nobody; it applies to everyone who reads the Regulation (Article 3, opening words).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Mark the actor as not specified by the text, for example \"none stated (definition for the purposes of the Regulation)\"."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The definition says part of the works \"or parts thereof\"; those words are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add \"or parts thereof\"."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d280928a2a8c580ab0ff56da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b42960d84f0e265c4c0031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6e992fbe69df93d9286223",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes were not excluded.",
+        "Product-family implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is held in the archive, so no product-specific start date could be read.",
+        "Delegated acts under Articles 22(8), 22(9) and 75(1) of Regulation (EU) 2024/3110: none found in the archive, so their existence, content and entry into force are unknown."
+      ],
+      "notes": "The intention test and the reference point (after completion of the construction or renovation process) match the text.",
+      "attestation": {
+        "propositionSha256": "c44cba00e31c64e59966f07d33a82e1628f12495f99214138f6cfe39e257e763",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bb354aa1-b5b0-4b8a-8f40-4f69c4e8fb38",
+      "inputSha256": "5d8ed66e999a6a51e65bbd3c5d3842b524c5e5d02fca2f7be11f34a8b81eeef5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The definition is attributed to a \"Digital product passport system participant\". The quotation contains no such limit, and Article 3 defines terms for the whole Regulation. The term is also used outside the passport system: Article 16(2)(f) (link to the declaration on a website) and Article 18(2) (information next to the CE marking). The actor therefore narrows the definition without support.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Remove the passport limitation; mark the actor as not specified and the definition as applying throughout the Regulation.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6408277dac016b3d4a0500f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e020d608720c08c66aa47db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68917095a03f269d5fddb656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8901699a91abd21595c31ecf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-479f7d3b1359e68a87205541",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes were not excluded.",
+        "Product-family implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is held in the archive, so no product-specific start date could be read.",
+        "Delegated acts under Articles 22(8), 22(9) and 75(1) of Regulation (EU) 2024/3110: none found in the archive, so their existence, content and entry into force are unknown."
+      ],
+      "notes": "The substance of the definition matches the quotation."
+    },
+    {
+      "propositionId": "lk-c1199f17-3760-4e31-bd8e-80f8403dc965",
+      "inputSha256": "abca580e0304baa71f9a0cda579b5e1b4440f0cada79457604c0a90029d1c793",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "\"Delegated acts under the listed provisions\" is not self-contained, because the record never lists the provisions in its claims. Which delegated acts count is the core of the definition: only those under Articles 7(1), 9(3) and 10(2). Acts under other empowerments, such as performance classes under Article 5(5) (the archived Delegated Regulations 2026/331 and 2026/557), are not included, whereas an act under Article 10(2) (2026/1310) is. The term also controls Article 20(1).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name Articles 7(1), 9(3) and 10(2) in the action.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Regulatory applicability assessor\" is not in the quoted definition, although e1 is cited for it. A definition addresses nobody; it applies to everyone who reads the Regulation (Article 3, opening words).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Mark the actor as not specified by the text, for example \"none stated (definition for the purposes of the Regulation)\"."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6408277dac016b3d4a0500f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e020d608720c08c66aa47db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68917095a03f269d5fddb656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-320a8505a42e5bb00e5bee08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes were not excluded.",
+        "Product-family implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is held in the archive, so no product-specific start date could be read.",
+        "Delegated acts under Articles 22(8), 22(9) and 75(1) of Regulation (EU) 2024/3110: none found in the archive, so their existence, content and entry into force are unknown."
+      ],
+      "notes": "The legal bases of Delegated Regulations 2026/331, 2026/557 and 2026/1310 were read in their preambles in the archive."
+    },
+    {
+      "propositionId": "lk-c7bd5101-97ad-4b13-990e-46c633696aba",
+      "inputSha256": "4ac6372672cc5e6002ba776e30231c98a3ea7bbba29a6033871695e2ae4de8e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action contrasts the two definitions without naming which is which, so the reader must rely on the order in the title. The comparison with all other products made for other customers applies to both definitions, but the wording can be read as applying only to the second.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Name the terms: \"individually manufactured\" (Article 3(37)): the production process must be adapted; \"custom-made\" (Article 3(39)): dimensions or material differ; both compared with all other products made for other customers."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Two definitions share one record. This is acceptable because its purpose is to distinguish two alternatives that Article 14(a) uses together, but the reason is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "State the reason for keeping them together, or split."
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Manufacturer or applicability assessor\" is not in the quoted definition, although e1 is cited for it. A definition addresses nobody; it applies to everyone who reads the Regulation (Article 3, opening words).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Mark the actor as not specified by the text, for example \"none stated (definition for the purposes of the Regulation)\"."
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The statement on Articles 14 and 61 is correct according to those articles, but the cited definitions do not support it.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Cite Article 14(a)(i)-(iv) and Article 61(1)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6408277dac016b3d4a0500f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e020d608720c08c66aa47db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68917095a03f269d5fddb656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72d6e65c487b00ab20cc3034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes were not excluded.",
+        "Product-family implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is held in the archive, so no product-specific start date could be read.",
+        "Delegated acts under Articles 22(8), 22(9) and 75(1) of Regulation (EU) 2024/3110: none found in the archive, so their existence, content and entry into force are unknown."
+      ],
+      "notes": "Article 14(a) requires four further cumulative conditions, and Article 61(1) builds on them, so the caution in the condition is correct.",
+      "attestation": {
+        "propositionSha256": "4ac6372672cc5e6002ba776e30231c98a3ea7bbba29a6033871695e2ae4de8e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a51811ca-af35-4f11-8be3-53421237e655",
+      "inputSha256": "3eab9e6694c83ad7e99488f75f0dacb210cc7f90ac3977f05933595e22a88d5d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The group wording is shortened to \"operators under common control or organisational structure\". The text refers to operators that are part of the same group of undertakings, under the joint control of a natural or legal person, or under the same organisational structure.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add \"part of the same group of undertakings\"."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Manufacturer or applicability assessor\" is not in the quoted definition, although e1 is cited for it. A definition addresses nobody; it applies to everyone who reads the Regulation (Article 3, opening words).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Mark the actor as not specified by the text, for example \"none stated (definition for the purposes of the Regulation)\"."
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The caution about Article 14 is correct according to Article 14(a), but the cited definition does not support it.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Cite Article 14(a) and (b)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6408277dac016b3d4a0500f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e020d608720c08c66aa47db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68917095a03f269d5fddb656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72d6e65c487b00ab20cc3034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes were not excluded.",
+        "Product-family implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is held in the archive, so no product-specific start date could be read.",
+        "Delegated acts under Articles 22(8), 22(9) and 75(1) of Regulation (EU) 2024/3110: none found in the archive, so their existence, content and entry into force are unknown."
+      ],
+      "notes": "The three negative elements are correctly cumulative (neither, nor, nor). Negative scenario: a mainly automated line is not non-series, even if it produces a single custom item.",
+      "attestation": {
+        "propositionSha256": "3eab9e6694c83ad7e99488f75f0dacb210cc7f90ac3977f05933595e22a88d5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.8
+    }
+  ]
+}
