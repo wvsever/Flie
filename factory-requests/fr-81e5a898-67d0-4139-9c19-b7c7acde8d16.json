@@ -1,0 +1,2593 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-81e5a898-67d0-4139-9c19-b7c7acde8d16",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1026,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-4f75f627b03606281e951b1e",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp"
+      },
+      "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+      "startedAt": "2026-12-23T18:33:47Z",
+      "completedAt": "2026-12-23T18:51:20Z",
+      "assigned": [
+        "lk-068d02ac-5c02-4f9d-af5b-e961067fa6bb",
+        "lk-0790c314-d81f-4c19-b221-5fb807f4d6c4",
+        "lk-0a12c7f7-44c2-42e4-8313-388173041193",
+        "lk-0ae9b6ff-3720-4935-afc6-59c61b06b9fd",
+        "lk-0cac25e5-5765-4383-a931-2466db01d502",
+        "lk-0d239501-5d3b-41e2-be46-0388dfc76d6c",
+        "lk-10255010-6550-492b-b523-c8ef9d908bce",
+        "lk-cc9c7408-40f0-431c-a80c-49ac19bc691b",
+        "lk-d504a903-dbd9-4052-98d0-78575e0a1e94"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-068d02ac-5c02-4f9d-af5b-e961067fa6bb",
+          "inputSha256": "010bc18204bd36271a38199824f56c396af0baa03bd18005d7268e08b0010bf8",
+          "outputSha256": "e1768228e54d4c53a66eb64ab8d7cef742b29c4fca4dcf55583e7fa719c42554",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "MINOR",
+              "path": "/quantities/0",
+              "explanation": "[Opus a f1] Annex 5.28, chapter II, \u00a7 1 lists three minimum service lives: 20 years for concrete, steel or timber constructions, 10 years for inner liner foils and 10 years for 'overige constructies'; the record omits the third category.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "Add '10 years for other constructions (10 jaar voor overige constructies)' to the quantities, with a quote.",
+              "rootCause": "EXTRACTION",
+              "resolutionNote": "Verified: annex 5.28, chapter II, \u00a7 1 lists '10 jaar voor overige constructies' (p-e7ab73393f9f0c9301736f07); added as evidence e14 and to title and quantities.",
+              "resolutionEvidence": [
+                "e14",
+                "p-e7ab73393f9f0c9301736f07"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus a f2] Art. 5.28.4.3, \u00a7 2, last paragraph, says that for installations permitted before 1 October 2019 the \u00a7 2 obligations apply from 1 October 2022; the record does not mention it (date passed, so not material today).",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Optionally note the 1 October 2022 transitional date for stores of other liquid fertilisers permitted before 1 October 2019.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified: art. 5.28.4.3, \u00a7 2, last paragraph: 'Voor inrichtingen die voor 1 oktober 2019 vergund zijn, gelden deze verplichtingen vanaf 1 oktober 2022.' (p-b1a32f77de84946d0b901a41); added as timing with evidence e15.",
+              "resolutionEvidence": [
+                "e15",
+                "p-b1a32f77de84946d0b901a41"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "QUANTITY",
+              "severity": "MINOR",
+              "path": "/quantities/0",
+              "explanation": "[Opus b f1] Annex 5.28, chapter II, \u00a7 1 lists a third minimum service life, '10 jaar voor overige constructies', which the quantities and the e1-e3 quotes leave out.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add 'and 10 years for other constructions' with a quote of that line of passage p-e7ab73393f9f0c9301736f07.",
+              "rootCause": "MISREAD_TEXT",
+              "resolutionNote": "Same as Opus a f1: third service life (10 years for other constructions) added with evidence e14.",
+              "resolutionEvidence": [
+                "e14",
+                "p-e7ab73393f9f0c9301736f07"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e7ab73393f9f0c9301736f07",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b1a32f77de84946d0b901a41",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Added the third minimum service life and the 1 October 2022 transitional date from the archived passages; nothing else changed."
+        },
+        {
+          "propositionId": "lk-0790c314-d81f-4c19-b221-5fb807f4d6c4",
+          "inputSha256": "18b81f4a53995ee905545914688ece6e3920a0d185e31146caac68a6d135ec03",
+          "outputSha256": "3c2e518a579d5085de757273faed835653d0723005a390fd42aece1b5ebc1358",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "explanation": "[Opus a f1] The record combines the scope rule of section 5.17.4 (art. 5.17.4.1.1 and 5.17.4.1.2: rubric 17, CLP pictograms, transport exception) with the classification thresholds and classes of annex 1 rubrics 17.3.2.1.1, 6.4 and 17.4. These are independently amendable rules from a different instrument part, and the rubric 17.3.2.1.1 and 6.4 thresholds are already stated by the ACTIVE records lk-220d70e6-d147-496a-839b-95f0be4b5c32 and lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56, so this part duplicates them.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e9",
+                "e10",
+                "e11",
+                "e12",
+                "e13"
+              ],
+              "proposedCorrection": "Keep this record to art. 5.17.4.1.1 and 5.17.4.1.2 (scope, pictogram rule, transport exception and its port/quay/rail-yard counter-exception). Remove the classification quantities and the rubric 6.4 redirection from the title, conditions and quantities, and point to lk-220d70e6-d147-496a-839b-95f0be4b5c32 (rubric 17.3.2.1.1) and lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56 (rubric 6.4); move the rubric 17.4 class 3 band to its own record if none exists.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Verified that the classification thresholds (rubrics 17.3.2.1.1, 6.4, 17.4) and the rubric 17 note are annex 1 rules held by ACTIVE records lk-220d70e6 (17.3.2.1.1 and the GHS02 note), lk-894d0923 (6.4) and lk-b0457a31 (17.4). The record is narrowed to art. 5.17.4.1.1-5.17.4.1.2: evidence e9-e13, the second condition and the quantities are removed and a limitation cross-references those records. Not SPLIT or MERGED: the remaining scope rule is held by no other record.",
+              "resolutionEvidence": [
+                "p-bed215324516fc36b4f4ceb3",
+                "p-256c0827eccaf30608e03f3f",
+                "p-87ff9921f54b4ffc71c6d2eb"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "[Opus a f2] Art. 5.17.4.1.2, \u00a7 2 takes short-term transport-linked storage out of 'de voorschriften van dit reglement' (the whole regulation), not only out of section 5.17.4; the record's wording 'the rules' is acceptable but could say so.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e5"
+              ],
+              "proposedCorrection": "Say that such storage is not subject to the provisions of VLAREM II as a whole (art. 5.17.4.1.2, \u00a7 2).",
+              "rootCause": "OTHER",
+              "resolutionNote": "Verified: art. 5.17.4.1.2, \u00a7 2 says the storage 'is niet onderworpen aan de voorschriften van dit reglement' (p-87ff9921f54b4ffc71c6d2eb); title and exception now say it is outside VLAREM II as a whole.",
+              "resolutionEvidence": [
+                "e5",
+                "p-87ff9921f54b4ffc71c6d2eb"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "explanation": "[Opus b f1] Besides the scope rule of arts. 5.17.4.1.1-5.17.4.1.2, the record restates the classification thresholds of annex 1 rubrics 17.3.2.1.1, 6.4 and 17.4 and the rubric 17 note on liquid fuels without GHS02 (e9-e13). These are separate rules of a separate part of the instrument and are already stated by ACTIVE records lk-220d70e6-d147-496a-839b-95f0be4b5c32 (17.3.2.1.1), lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56 and lk-6305034e-fb96-4463-b7ee-8eb6f5ce0925 (6.4 and the GHS02 note) and lk-b0457a31-1546-4395-9b54-bfe2aa08497f (17.4), so the record is compound and partly duplicates them.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e9",
+                "e10",
+                "e11",
+                "e12",
+                "e13"
+              ],
+              "proposedCorrection": "Keep the record to the scope of section 5.17.4 (art. 5.17.4.1.1), the pictogram rule and the transport exclusion with its port/quay/rail-yard counter-exception (art. 5.17.4.1.2), and the art. 1.1.2 liquid groups if needed; remove the classification-list quantities, the second condition and evidence e9-e13 from the title and body and point to the rubric records named here.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Same as Opus a f1; narrowed to the scope rule; lk-6305034e (named by Opus b) is SPLIT, so the cross-reference names the ACTIVE records lk-220d70e6, lk-894d0923 and lk-b0457a31.",
+              "resolutionEvidence": [
+                "p-bed215324516fc36b4f4ceb3",
+                "p-87ff9921f54b4ffc71c6d2eb"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "explanation": "[Opus b f2] Rubric 17.4 covers stores of dangerous liquids and solids 'in verpakkingen met een inhoudsvermogen van maximaal 30 liter of 30 kilogram' with a maximum storage between 50 and 5000 kg or l; the record states 'small stores of dangerous liquids and solids between 50 kg or 50 l and 5,000 kg or 5,000 l ... are class 3' without the packaging limit, which overgeneralises the class 3 threshold to bulk storage.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e13"
+              ],
+              "proposedCorrection": "Remove the rubric 17.4 statement with the other classification thresholds (f1); if it is kept, state the packaging limit of at most 30 l or 30 kg per packaging.",
+              "rootCause": "OVERGENERALISED",
+              "resolutionNote": "The unbounded rubric 17.4 statement is removed with the other thresholds; the cross-referenced lk-b0457a31 states the packaging limit of at most 30 l or 30 kg, as in rubric 17.4 ('in verpakkingen met een inhoudsvermogen van maximaal 30 liter of 30 kilogram', p-5a57bc352109346f6caef774).",
+              "resolutionEvidence": [
+                "p-5a57bc352109346f6caef774"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bed215324516fc36b4f4ceb3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-256c0827eccaf30608e03f3f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eebc543041c06a7aaa448dce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a57bc352109346f6caef774",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Narrowed to the scope rule of art. 5.17.4.1.1 and 5.17.4.1.2 with a cross-reference to the ACTIVE classification-list records; transport exception worded as the text has it."
+        },
+        {
+          "propositionId": "lk-0a12c7f7-44c2-42e4-8313-388173041193",
+          "inputSha256": "e94934208eabb5cc87356e2cff926e639cdc3036b11049060bc3000d97ae0723",
+          "outputSha256": "99380c9924efc3316e0d340e139ecb51067ac9ae45468057a9fa5b5e90a909eb",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "explanation": "[Opus a f1] The record is pinned to the art. 1.1.2 version 'vanaf 2026-11-03 tot 2026-12-10', which is no longer in force, and its limitation says the archive holds no later consolidated version and that the later wording was not read. The archive now holds the version from 12 December 2026 with no end date (flemish-vlarem-ii-art-1-1-2-2026-12-12, Codex version 1533300), the one-day version of 11 December 2026 (flemish-vlarem-ii-art-1-1-2-2026-12-11) and the codex copy of 13 December 2026 (art. 1.1.2 listed '12/12/2026 - ...'). I read the definition of 'code van goede praktijk', the list a. to g. with its order of precedence, and the sentence on application to other parts in those texts: the wording is identical. As it stands the record presents a current definition as expired and its limitation is stale.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "proposedCorrection": "Re-cite the definition from the version of art. 1.1.2 in force from 12 December 2026 (flemish-vlarem-ii-art-1-1-2-2026-12-12, version 1533300, open end), state that the wording is unchanged since 3 November 2026 (including the one-day version of 11 December 2026), update the title and timing accordingly, and replace the stale limitation.",
+              "rootCause": "STALE_VERSION",
+              "resolutionNote": "Verified: art. 1.1.2 version 1533300 from 12 December 2026 (p-58d80095f69d3ade95b76b0f, no end date; Codex copy of 13 December 2026 lists '1.1.2. (12/12/2026 - ...)', p-3d6b4aa71f0dd4ed70bda150) has the same definition, list a.-g., precedence clause and application sentence as the version of 3 November-10 December 2026 (p-48da6d7684e6d9148a1ac489) and the one-day version of 11 December 2026 (p-76a7a2a34d7223c2ee3944f3). Evidence re-cited (e5-e7), title, timing and first limitation updated.",
+              "resolutionEvidence": [
+                "e5",
+                "e6",
+                "e7",
+                "p-58d80095f69d3ade95b76b0f",
+                "p-76a7a2a34d7223c2ee3944f3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "[Opus b f1] The record is bound to the art. 1.1.2 version that ended on 10 December 2026 and says the later consolidated version was not read. The archive now holds it: the Codex consolidation of 13 December 2026 shows art. 1.1.2 from 12 December 2026 with the 'code van goede praktijk' definition, its list a-g and the precedence clause word for word unchanged (passage p-60c08c22d6f7ea1d47f31e3d); the same version is saved as flemish-vlarem-ii-art-1-1-2-2026-12-12.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add evidence from the current version (from 12 December 2026) and update the title, timing and first limitation to say the definition continues unchanged from 11 December 2026.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "Same as Opus a f1: evidence now from the version from 12 December 2026; stale limitation replaced.",
+              "resolutionEvidence": [
+                "e5",
+                "e6",
+                "e7",
+                "p-58d80095f69d3ade95b76b0f"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-58d80095f69d3ade95b76b0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-48da6d7684e6d9148a1ac489",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76a7a2a34d7223c2ee3944f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3d6b4aa71f0dd4ed70bda150",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Re-cited from the current version of art. 1.1.2 (12 December 2026); wording compared with the two earlier versions."
+        },
+        {
+          "propositionId": "lk-0ae9b6ff-3720-4935-afc6-59c61b06b9fd",
+          "inputSha256": "7c6d3c6b91f764f95da9d7c20f5d9500cc3455f8df8d95e9e7eca552d172710b",
+          "outputSha256": "441fcddbca6b8b2e117947e75217e62e08df7d607105ac08423ea54e5e4cb366",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus a f1] Art. 5.16.4.4.10, \u00a7 2 (and the general condition of art. 5.16.4.4.0, 6\u00b0) lets the environmental permit impose conditions that derogate from the subsection for refuelling motor vehicles that stay within the company and are refuelled on site with LPG. That is the typical case of a construction company's own LPG refuelling point, and the record lists only the anchoring alternative as an exception.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add the exception: for refuelling vehicles that stay within the company and are refuelled there with LPG, the environmental permit may impose conditions departing from these rules (art. 5.16.4.4.10, \u00a7 2; art. 5.16.4.4.0, 6\u00b0), with a quote.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified: art. 5.16.4.4.10, \u00a7 2 (p-a04747077dacd459c98c6ed1) lets the permit impose conditions departing from 'onderhavige afdeling' for company vehicles refuelled on site with LPG; art. 5.16.4.4.0, 6\u00b0 (p-856abbf196f87981d9073c1f) says the same for 'deze subafdeling'. Added as an exception with evidence e9 and e10.",
+              "resolutionEvidence": [
+                "e9",
+                "e10",
+                "p-a04747077dacd459c98c6ed1",
+                "p-856abbf196f87981d9073c1f"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus a f2] Section 5.16.4 applies to installations of subrubric 16.4 and not to loading and unloading of tank trucks, tank wagons and loading vessels (art. 5.16.4.1.1); the record does not state this scope.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "State the subrubric 16.4 scope and the loading/unloading exclusion of art. 5.16.4.1.1.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified: art. 5.16.4.1.1 (p-f3480a381e2960978446f584) applies section 5.16.4 to subrubric 16.4 and not to loading and unloading of tank trucks, tank wagons and loading vessels; added as a condition (e11, e12). The archived heading gives no start date ('(vanaf )'); recorded in a limitation.",
+              "resolutionEvidence": [
+                "e11",
+                "e12",
+                "p-f3480a381e2960978446f584"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "[Opus a f3] The record bundles eleven points of \u00a7 1 (installation, distances, inspection, fencing, decommissioning); points 10\u00b0 and 11\u00b0 are also restated in art. 5.16.4.4.0, 2\u00b0 and 3\u00b0. Acceptable as one article paragraph, but splitting the decommissioning duty would ease amendment tracking.",
+              "resolution": "DISMISSED",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "\u00a7 1 is one list of conditions for one installation type with the same actor and trigger ('beantwoorden ... aan de volgende voorwaarden', p-e791fc1461d7638bbbc49cf2); the reviewer calls it acceptable. The overlap of 10\u00b0 and 11\u00b0 with art. 5.16.4.4.0, 2\u00b0 and 3\u00b0 is now noted in a limitation.",
+              "resolutionEvidence": [
+                "p-e791fc1461d7638bbbc49cf2",
+                "p-856abbf196f87981d9073c1f"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus b f1] Art. 5.16.4.4.10 \u00a7 2 (and art. 5.16.4.4.0, 6\u00b0, for the whole subsection) allows the environmental permit to impose conditions that depart from these rules for refuelling motor vehicles that stay within the company and are refuelled there with LPG. The record states the \u00a7 1 conditions as absolute and omits this derogation, which matters for a contractor's own LPG refuelling point.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add an exception quoting \u00a7 2 (passage p-a04747077dacd459c98c6ed1): for company vehicles refuelled on site with LPG, the permit may set conditions that depart from this section.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Same as Opus a f1; exception added quoting \u00a7 2 and art. 5.16.4.4.0, 6\u00b0.",
+              "resolutionEvidence": [
+                "e9",
+                "e10",
+                "p-a04747077dacd459c98c6ed1"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "[Opus b f2] The exception 'Other anchoring methods giving an equivalent guarantee are allowed' cites e4, but the e4 quote stops before 'indien andere methoden van verankering een gelijkwaardige waarborg verzekeren zijn deze eveneens toegelaten'.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e4"
+              ],
+              "proposedCorrection": "Extend the e4 quote or add a quote covering the alternative-anchoring clause.",
+              "rootCause": "EXTRACTION",
+              "resolutionNote": "e4 now quotes point 5\u00b0 to its end, including 'indien andere methoden van verankering een gelijkwaardige waarborg verzekeren zijn deze eveneens toegelaten' (p-e791fc1461d7638bbbc49cf2).",
+              "resolutionEvidence": [
+                "e4",
+                "p-e791fc1461d7638bbbc49cf2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e791fc1461d7638bbbc49cf2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a04747077dacd459c98c6ed1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-856abbf196f87981d9073c1f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f3480a381e2960978446f584",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Added the permit derogation for on-site LPG refuelling of company vehicles and the section scope; e4 extended to the alternative-anchoring clause."
+        },
+        {
+          "propositionId": "lk-0cac25e5-5765-4383-a931-2466db01d502",
+          "inputSha256": "b76b49df703ed78c135965a90cdd9a879eb68376911541810280c27e7d1207b9",
+          "outputSha256": "b5acb6ca79d7a61dde238373a73744d3af810c1c0a51319b8a915b196b3ca41f",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "[Opus b f1] The limitation leaves open whether construction dewatering is covered. Under art. 5.53.4.1 \u00a7 1 section 5.53.4 applies only to first-class activities of rubrics 53.5.2\u00b0, c), 53.6, 53.7, 53.8 and 53.12; dewatering technically needed for works is rubric 53.2 in the classification list (version from 3 November 2026), which is not listed.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e4"
+              ],
+              "proposedCorrection": "State that construction dewatering under rubric 53.2 falls outside section 5.53.4 and therefore outside this duty.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified: rubric 53.2 is 'bemaling die technisch noodzakelijk is voor de verwezenlijking van werken of de aanleg van nutsvoorzieningen' (p-616080d736b9a0de54f47319, version 1553171 from 3 November 2026) and art. 5.53.4.1, \u00a7 1 (p-e5105981344cd985ee9aa7db) lists only 53.5.2\u00b0, c), 53.6, 53.7, 53.8 and 53.12; added as an exception (e5) and the open limitation replaced.",
+              "resolutionEvidence": [
+                "e4",
+                "e5",
+                "p-616080d736b9a0de54f47319",
+                "p-e5105981344cd985ee9aa7db"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f3e18bb2072c720a89cd0738",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5105981344cd985ee9aa7db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-616080d736b9a0de54f47319",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c71c1ef07d662b2559e980e2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Construction dewatering under rubric 53.2 recorded as outside section 5.53.4."
+        },
+        {
+          "propositionId": "lk-0d239501-5d3b-41e2-be46-0388dfc76d6c",
+          "inputSha256": "55ce0e64231e309d641376c9c160946518bbfc20711c32b699f6d52f5b953e78",
+          "outputSha256": "7d15beedb4784ea772ff7f785357b5c3f8d5051e0a5fd0baa8880b89fb939783",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "explanation": "[GPT-6.2 p1020 f1] The actual cited text and a second non-authentic consolidation both show mg/Nm\u00ae rather than the claimed cubic-metre unit. The likely correction is not an authenticated unit.",
+              "proposedCorrection": "Acquire the Belgian Gazette publication of the 16 May 2014 inserting decree and verify the unit; until then preserve unknown rather than asserting the unit in the title.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified: the archived text reads '10 mg/Nm\u00ae' (p-b9df34378171a26e81b9b36d); the Gazette is not archived. The title no longer asserts mg/Nm\u00b3 and states the unit as archived with the evident reading unconfirmed; quantities and limitation already said so.",
+              "resolutionEvidence": [
+                "e6",
+                "p-b9df34378171a26e81b9b36d"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[GPT-6.2 p1020 f2] Article 4.4.7.2.1 permits operator classification for persistently different or unlisted substance properties; the examples do not establish unconditional category. Article 4.4.7.2.3 expressly covers 2.4\u20132.9, not 2.2bis.",
+              "proposedCorrection": "Link classification context, bound examples to their actual properties and do not import 2.3 thresholds into 2.2bis.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified: art. 4.4.7.2.1 (p-4a670db8708e3fb17d08efb8) lets the operator determine another category for a listed substance whose properties on site consistently differ, or for an unlisted one; added as an exception (e13, e14) and the annex condition bounded. Art. 4.4.7.2.3 (p-43a2c3799b69fe5f7930a825) names only 'Artikel 4.4.7.2.4 tot en met 4.4.7.2.9'; the limitation now says so and that its thresholds are not a condition of this rule. The record imported no 4.4.7.2.3 threshold.",
+              "resolutionEvidence": [
+                "e13",
+                "e14",
+                "p-4a670db8708e3fb17d08efb8",
+                "p-43a2c3799b69fe5f7930a825"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "[Opus a f1] Art. 4.4.7.2.1, third paragraph, lets the operator determine a different dust category where a listed substance's properties during its stay on site consistently put it in another category, or for unlisted substances; the record's statement that silos of the listed products 'fall under the rule' is slightly too absolute.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e3"
+              ],
+              "proposedCorrection": "Add that the annex category can be displaced by the operator's own documented determination under art. 4.4.7.2.1, third paragraph.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Same as GPT f2 (first part): operator determination under art. 4.4.7.2.1, third paragraph, added.",
+              "resolutionEvidence": [
+                "e13",
+                "e14"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "[Opus b f1] Art. 4.4.7.2.1 lets the operator itself set the dust category, with reasons, when a listed substance's properties on site consistently put it in another category or the substance is not listed; the annex 4.4.7.1 listing is therefore not conclusive for a given silo.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e3"
+              ],
+              "proposedCorrection": "Add that the operator determines the category under art. 4.4.7.2.1 where the annex listing does not fit.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Same as GPT f2 (first part): operator determination under art. 4.4.7.2.1 added; annex listing stated as not conclusive.",
+              "resolutionEvidence": [
+                "e13",
+                "e14"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b9df34378171a26e81b9b36d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4a670db8708e3fb17d08efb8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-43a2c3799b69fe5f7930a825",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Title keeps the unit as archived; operator category determination added; art. 4.4.7.2.3 limitation corrected."
+        },
+        {
+          "propositionId": "lk-10255010-6550-492b-b523-c8ef9d908bce",
+          "inputSha256": "39d240f714bae972861fad1120254ec53eea255d0747682b86fdea3972e78cb0",
+          "outputSha256": "8b37007a6ec9460ff4d79cf2f5bf78ebcfcc5a1737e1acd50adbe1d45547b29e",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "[Opus a f1] The limitation says force on 9 December 2026 was not verified; the codex copy of 13 December 2026 lists 'Rubriek 19 tot 20.5. (03/11/2026 - ...)' open-ended with the same rubric 19.6 rows.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Update the limitation: the 3 November 2026 version is still shown as current in the codex of 13 December 2026.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "Verified: the Codex copy of 13 December 2026 lists 'Rubriek 19 tot 20.5. (03/11/2026 - ...)' (p-163d5435da6cc55abca26505); limitation updated.",
+              "resolutionEvidence": [
+                "p-163d5435da6cc55abca26505"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus b f1] Rubric 19.6 classifies any store of wood and similar products whoever operates it; naming only carpentry, timber-frame or roofing companies narrows the actor.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Describe the actor as the operator of a store of wood, bark, reed, flax, straw or similar products (for example a carpentry, timber-frame or roofing company).",
+              "rootCause": "OVERGENERALISED",
+              "resolutionNote": "Rubric 19.6 classifies 'opslagplaatsen van hout ...' whoever operates them (p-ab56b748e24d114362314115); actor is now the operator of such a store, trades given as examples.",
+              "resolutionEvidence": [
+                "e2",
+                "p-ab56b748e24d114362314115"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ab56b748e24d114362314115",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bc87d190ff4073343abfa7d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-163d5435da6cc55abca26505",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Actor broadened to any operator of such a store; force limitation updated."
+        },
+        {
+          "propositionId": "lk-cc9c7408-40f0-431c-a80c-49ac19bc691b",
+          "inputSha256": "ddd1c0f63800f64ef4bbb554e9bdcf8c69925967fff9cc3ad8703f8029d31064",
+          "outputSha256": "52495d1733123dccbed397f60ed1fb2718bbe33ac8e0daa184b39a3068adac1d",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "[Opus a f1] The archive holds the decree of 6 September 2024 (flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06): its art. 71 (in force 31 December 2024) replaces '2025' by '2027' in art. 90 of the decree of 24 June 2022, postponing the GPS duty (introduced by the VLAREM train 2019) to 1 January 2027; its explanatory note says the minister may set an earlier date. The record's limitation says the amending decree was not identified.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Name the postponement (art. 71 of the decree of 6 September 2024 amending art. 90 of the decree of 24 June 2022) and note that, per the explanatory note, the minister could set an earlier date; the codex shows no earlier date.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified: art. 71 of the decree of 6 September 2024 (p-a75eb364186f783cfa3ba105) replaces '2025' by '2027' in art. 90 of the decree of 24 June 2022, in force 31 December 2024 under art. 72 (p-9277940993c007a797e02c9a). Added as timing (e5, e6). The earlier ministerial date is stated only as the explanatory note's statement (p-9429062fc8e659bc1f674a4c), not as law; the 2022 decree is not archived.",
+              "resolutionEvidence": [
+                "e5",
+                "e6",
+                "p-a75eb364186f783cfa3ba105",
+                "p-9277940993c007a797e02c9a"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "[Opus b f1] The limitation says the inserting decree and any transition were not checked, but the archive holds art. 71 of the Flemish government decree of 6 September 2024, which in art. 90 of the decree of 24 June 2022 replaces the year 2025 by 2027; its report to the government explains this as postponing the GPS duty, with the minister still able to set an earlier commencement date. The Codex start date of 1 January 2027 agrees.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Name the commencement chain (art. 90 of the decree of 24 June 2022 as amended by art. 71 of the decree of 6 September 2024) and note that the commencement may be set earlier by the minister; the report itself is not law.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Same as Opus a f1: commencement chain named; the report is cited as explanation only.",
+              "resolutionEvidence": [
+                "e5",
+                "e6",
+                "p-a75eb364186f783cfa3ba105"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "[Opus b, lp-6a98 f1] The archived amending decree of 6 September 2024 (art. 71, in force 31 December 2024) replaces '2025' by '2027' in art. 90 of the decree of 24 June 2022 (VLAREM train), which governs the entry into force of point 11\u00b0; its explanatory text says the minister may set an earlier date. The limitation says the amending decree is unnamed and not checked.",
+              "proposedCorrection": "Name the insertion via the VLAREM train and the postponement by art. 71 of the decree of 6 September 2024, and note that a ministerial decree could set an earlier date (none archived; the Codex shows 1 January 2027).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same as Opus a f1 of lp-9997; the note's 'Vlarem-trein 2019' is reported but the inserting decree is not archived, so it is not named as law.",
+              "resolutionEvidence": [
+                "e5",
+                "e6",
+                "p-a75eb364186f783cfa3ba105"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-092a2bc275e1c228fb9e8f81",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a75eb364186f783cfa3ba105",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9277940993c007a797e02c9a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9429062fc8e659bc1f674a4c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Commencement chain (art. 71 of the decree of 6 September 2024) added; explanatory note used as non-binding context only."
+        },
+        {
+          "propositionId": "lk-d504a903-dbd9-4052-98d0-78575e0a1e94",
+          "inputSha256": "d039b3cb0735474048c40dbe6498bf506a4043280c0eee73bdd0a8c92a5f027e",
+          "outputSha256": "f7071469027f4c2973993a7e26d11bb6d952bdb23945c323da15ae7b7d934ad3",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus a f1] VLAREL art. 41 contains two independently amendable rules: the continuing-training duty of \u00a7\u00a7 1-2 (obligation, thirty hours a year, credit for the supplementary course) and the conflict-of-interest bar of \u00a7 3 (prohibition on using the recognition for a client with the listed links). The record joins them under kind prohibition.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "proposedCorrection": "Split into (1) the training obligation of art. 41 \u00a7\u00a7 1-2 and (2) the prohibition of art. 41 \u00a7 3, both with the end date 31 December 2026.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Verified art. 41 \u00a7\u00a7 1-2 (p-fdac1d6257da55cc3161f15a, p-04860d613f02cc62d8c15e96) and \u00a7 3 (p-24139afa5fda34afe0bffdc9). Split into lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f (obligation, \u00a7\u00a7 1-2) and lk-c25a0221-8219-47d1-a83f-4a8a194fa779 (prohibition, \u00a7 3), both ending 31 December 2026.",
+              "resolutionEvidence": [
+                "p-fdac1d6257da55cc3161f15a",
+                "p-04860d613f02cc62d8c15e96",
+                "p-24139afa5fda34afe0bffdc9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus a f2] Art. 41 \u00a7 1 also says seminars and study days count only if their content concerns environmental issues in general; the record omits this condition.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Add the condition on seminars and study days to the training record.",
+              "rootCause": "EXTRACTION",
+              "resolutionNote": "Verified \u00a7 1: 'Seminaries, studiedagen en dergelijke komen alleen in aanmerking als de inhoud van de bijscholing betrekking heeft op de leefmilieuproblematiek in het algemeen.' Added as a condition of successor lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f.",
+              "resolutionEvidence": [
+                "p-fdac1d6257da55cc3161f15a"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus b f1] The record combines two different rules of VLAREL art. 41: the continuing-training obligation of \u00a7\u00a7 1-2 (at least thirty hours a year, credit for the supplementary course) and the prohibition of \u00a7 3 on using the recognition where management, family, financial or control links exist with the client. They differ in modality, condition and trigger, while the record is typed as one prohibition.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "proposedCorrection": "Split into an obligation record (art. 41 \u00a7\u00a7 1-2) and a prohibition record (art. 41 \u00a7 3), both bounded to 31 December 2026.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Same as Opus a f1: split into lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f and lk-c25a0221-8219-47d1-a83f-4a8a194fa779.",
+              "resolutionEvidence": [
+                "p-fdac1d6257da55cc3161f15a",
+                "p-24139afa5fda34afe0bffdc9"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/evidence/5",
+              "explanation": "[Opus b f2] Evidence e10 quotes the art. 6 version that ended on 10 December 2026; the limitation says the version from 11 to 31 December 2026 keeps the same wording, but the evidence is not bound to it.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e10"
+              ],
+              "proposedCorrection": "Cite art. 6, 3\u00b0, a) from the version from 11 December 2026 (passage p-9b5e68cee2f72f0f9e49c5c4).",
+              "rootCause": "STALE_VERSION",
+              "resolutionNote": "Both successors cite art. 6, 3\u00b0, a) from the version from 11 to 31 December 2026 (p-9b5e68cee2f72f0f9e49c5c4); the historical original keeps its evidence.",
+              "resolutionEvidence": [
+                "p-9b5e68cee2f72f0f9e49c5c4"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus b f3] Art. 41 \u00a7 1 also says seminars and study days count only when their content concerns environmental issues in general; the record leaves this out.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Add the condition on qualifying seminars to the training record.",
+              "rootCause": "MISREAD_TEXT",
+              "resolutionNote": "Same as Opus a f2: seminar condition in lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f.",
+              "resolutionEvidence": [
+                "p-fdac1d6257da55cc3161f15a"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-efaba3f47c17a52d8a6294cc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fdac1d6257da55cc3161f15a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-04860d613f02cc62d8c15e96",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-24139afa5fda34afe0bffdc9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Compound record split into the training duty (\u00a7\u00a7 1-2) and the conflict-of-interest prohibition (\u00a7 3); original kept as SPLIT for history.",
+          "successorIds": [
+            "lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f",
+            "lk-c25a0221-8219-47d1-a83f-4a8a194fa779"
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 8779 propositions; ENDS_SOON warnings for the two successors (wording ends 31 December 2026), existing NOT_YET_IN_FORCE for lk-cc9c7408 and ENDED for the SPLIT original"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "8779 records, 0 errors, 0 cycles"
+        },
+        {
+          "command": "validate.proposition fr-ed453d11-5556-483a-ab5c-7208b4d5779c",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "schema, archived evidence and graph valid for every corrected and new record"
+        },
+        {
+          "command": "validate.history fr-5b1560ab-7cce-4677-8b70-0d66b0e78b06",
+          "result": "PASS",
+          "kind": "OTHER",
+          "detail": "only the required improvement chain is noted, which this result supplies"
+        }
+      ]
+    },
+    "propositions": {
+      "lk-068d02ac-5c02-4f9d-af5b-e961067fa6bb": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-068d02ac-5c02-4f9d-af5b-e961067fa6bb",
+        "kind": "obligation",
+        "title": "VLAREM II annex 5.28 (version from 1 October 2019), chapter II, binding through art. 5.28.2.3, \u00a7 2, a) and art. 5.28.4.3, \u00a7 2, 1\u00b0: manure silo minimum service life and construction materials (at least 20 years for concrete, steel or timber constructions, 10 years for inner liner foils and 10 years for other constructions)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e7ab73393f9f0c9301736f07",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "De constructie van een mestsilo of delen ervan moet, bij normaal gebruik, blijven voldoen aan de hierbij gestelde eisen gedurende ten minste:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e7ab73393f9f0c9301736f07",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "20 jaar voor betonnen, stalen of houten constructies;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e7ab73393f9f0c9301736f07",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "10 jaar voor folieconstructies voor binnenafdichtingsfolies;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-fa528671d80c0aea1ba92a92",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Aansluitingen tussen stalen silowanden en de funderingsconstructie respectievelijk de grondplaat van de silo moeten zodanig zijn uitgevoerd dat de mestdichtheid van de aansluiting is verzekerd."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-614fecf30a5997f318af63b7",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Houtconstructies moeten al de gewenste waarborgen bieden van stevigheid, stabiliteit en dichtheid en moeten voldoende beschermd zijn tegen aantasting door insekten, schimmels, weersinvloeden enz."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-95a7e2c043f2baf999519251",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Het foliemateriaal voor de toepassing van de binnenafdichting van een mestsilo moet voldoen aan de voorwaarden zoals bepaald in hoofdstuk III van deze bijlage."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-f1cbfa6394d242593c42f759",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Indien een ander materiaal dan hierboven werd beschreven, wordt aangewend voor de constructie van een mestsilo dient de degelijkheid van de voorgestelde uitvoering door een studie van deskundigen te worden aangetoond."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b4ee10c1565793dd75f466db",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "De bepalingen van deze afdeling zijn van toepassing op de inrichtingen bedoeld in de sub-rubriek 28.2 van de indelingslijst"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c073a1522e039932ae74d02a",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Opslagplaatsen voor mengmest moeten voldoen aan volgende"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c073a1522e039932ae74d02a",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "De opslagplaats moet worden uitgevoerd overeenkomstig de regels van goed vakman-schap zoals beschreven in bijlage 5.28. bij dit besluit (hoofdstuk 1 voor de mestkelder, hoofdstuk 2 voor de mestsilo of hoofdstuk 3 voor het foliebassin of de mestzak."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b1a32f77de84946d0b901a41",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Opslagplaatsen voor andere vloeibare meststoffen voldoen aan al de volgende voorwaarden"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b1a32f77de84946d0b901a41",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "de bodem, de wanden en de kanaalverbindingen met andere opslagruimten worden gebouwd uit duurzame en degelijke materialen volgens de regels van goed vakmanschap, vermeld in bijlage 5.28, hoofdstuk 1, 2 of 3, onder de controle van een architect, een ingenieur-architect, een burgerlijk bouwkundig ingenieur, een industrieel ingenieur bouwkunde, een landbouwkundig ingenieur of een bio-ingenieur"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b4ee10c1565793dd75f466db",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "met uitzondering van de opslagplaatsen van dierlijke mest die zijn gehecht aan een inrichting als bedoeld in de subrubrieken 9.3, 9.4, 9.5, 9.6, 9.7 en 9.8 van de indelingslijst"
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "versionId": "",
+            "passageId": "p-e7ab73393f9f0c9301736f07",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "10 jaar voor overige constructies."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "versionId": "",
+            "passageId": "p-b1a32f77de84946d0b901a41",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Voor inrichtingen die voor 1 oktober 2019 vergund zijn, gelden deze verplichtingen vanaf 1 oktober 2022."
+          }
+        ],
+        "actor": {
+          "text": "The operator of a slurry store in a classified animal-manure installation (subrubric 28.2) or of a store for other liquid fertilisers (rubric 28.4), who must have the store built to these rules of good workmanship; the designer and builder carry them out.",
+          "evidenceIds": [
+            "e8",
+            "e10",
+            "e12"
+          ]
+        },
+        "action": {
+          "text": "Design the silo to keep meeting the requirements for the minimum service life, keep steel and timber connections manure-tight and protected, and use liner foil meeting chapter III.",
+          "evidenceIds": [
+            "e1",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The rules bind through art. 5.28.2.3, \u00a7 2, a) for slurry stores of installations in subrubric 28.2, and through art. 5.28.4.3, \u00a7 2, 1\u00b0 for stores of other liquid fertilisers (rubric 28.4), which are built under the control of an architect or one of the listed engineers.",
+            "evidenceIds": [
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Other materials are allowed if an expert study demonstrates the design is sound.",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "Section 5.28.2 does not apply to animal-manure stores attached to an installation of subrubrics 9.3 to 9.8 of the classification list (art. 5.28.2.1, \u00a7 1), so art. 5.28.2.3 does not make the annex binding for those stores.",
+            "evidenceIds": [
+              "e13"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "For installations permitted before 1 October 2019, the obligations of art. 5.28.4.3, \u00a7 2 (stores of other liquid fertilisers) apply from 1 October 2022.",
+            "evidenceIds": [
+              "e15"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "At least 20 years for concrete, steel or timber constructions; 10 years for foil constructions for inner liner foils; 10 years for other constructions.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e14"
+            ]
+          }
+        ],
+        "limitations": [
+          "How the annex binds: annex 5.28 has no force of its own. Art. 5.28.2.3, \u00a7 2, a) (version from 1 October 2019) requires every slurry store (opslagplaats voor mengmest) of an installation in subrubric 28.2 (storage of animal manure, art. 5.28.2.1, \u00a7 1) to be built according to the rules of good workmanship of annex 5.28 (chapter 1 manure cellar, chapter 2 manure silo, chapter 3 foil basin or manure bag); art. 5.28.4.3, \u00a7 2, 1\u00b0 does the same for stores of other liquid fertilisers (rubric 28.4), built under the control of an architect or one of the engineers it lists. Chapters I to III are therefore binding conditions on the operator of those stores, not a recommendation; a) names no alternative code, and departures rest on the annex's own expert-study clauses or on the environmental permit. Art. 5.28.2.3, \u00a7 9 applies only \u00a7 2, b) to f) to slurry stores that already existed (from 1 January 1998), so a) and the annex do not reach those by that route. A contractor is bound only through the operator's order; the text sets no duty on the builder as such.",
+          "Scope gap, added on review: art. 5.28.2.1, \u00a7 1 takes animal-manure stores attached to an installation of subrubrics 9.3 to 9.8 (rubric 9, governed by chapter 5.9; the rubric text was not read here) out of section 5.28.2, so art. 5.28.2.3 does not make annex 5.28 binding for them. For those stores art. 5.9.2.3, \u00a7 2 (version from 23 February 2017 in the saved copy) still refers to 'bijlage 5.9., hoofdstuk 1 of 2', an annex the saved copy shows as repealed on 1 October 2019. Whether annex 5.28 binds for manure stores attached to such an installation is not settled by the saved texts and is a question for a human.",
+          "Read in the Codex copy of VLAREM II (`flemish-vlarem-ii-1995`, SHA-256 1acee144\u2026), which holds the article versions in force on 6 December 2026. Its table of contents lists annex 5.28 and arts. 5.28.2.1, 5.28.2.3 and 5.28.4.3 with no end date, and the saved VLAREM II amendment decrees of 12 September 2025 and 1 October 2026 do not touch them. Future article versions that Codex lists but the copy leaves out were not checked one by one. Verify the authentic Gazette text, the classification rubric and any permit-specific conditions before use.",
+          "LR5 improvement 2026-12-23: after two blind Opus reviews (claude-w25-rev-a and -b), the third minimum service life of annex 5.28, chapter II, \u00a7 1 (10 years for other constructions) and the transitional date of art. 5.28.4.3, \u00a7 2, last paragraph (1 October 2022 for installations permitted before 1 October 2019) were added from the same archived passages.",
+          "Research proposition reviewed by Fable against the saved texts, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+        ],
+        "review": null,
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+          }
+        ]
+      },
+      "lk-0790c314-d81f-4c19-b221-5fb807f4d6c4": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-0790c314-d81f-4c19-b221-5fb807f4d6c4",
+        "kind": "definition",
+        "title": "Scope of the VLAREM II rules on stores of dangerous solids and liquids (art. 5.17.4.1.1 and 5.17.4.1.2): section 5.17.4 applies to installations of rubric 17 in so far as they concern dangerous solids or liquids; all CLP hazard pictograms of a product count, but for liquid fuels only pictogram GHS02; short-term storage linked to transport by road, rail, inland or sea waterways or air, including loading, unloading and transfer in ports, on quays or in rail yards, is not subject to the provisions of VLAREM II, unless the products are kept in stores in ports, along quays or in rail yards intended for regular short-term storage",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-bed215324516fc36b4f4ceb3",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op de inrichtingen vermeld in rubriek 17 van de indelingslijst voor zover het gevaarlijke vaste stoffen of vloeistoffen betreffen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-bed215324516fc36b4f4ceb3",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "ART. 5.17.4.1.1. (vanaf 2015-06-01)"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-aacda7fe0e35fb1c8d864038",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "ART. 5.17.4.1.2. (vanaf 2015-06-01)"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-256c0827eccaf30608e03f3f",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "\u00a71. Voor de toepassing van deze afdeling moet rekening worden gehouden met alle gevarenpictogrammen waardoor een gevaarlijk product gekenmerkt wordt volgens de CLP-verordening. Voor de vloeibare brandstoffen dient enkel rekening gehouden met het gevarenpictogram GHS02."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "\u00a72. De kortstondige opslag samenhangend met het vervoer over de weg, per spoor, over binnenwateren of zeewateren of door de lucht, met inbegrip van laden en lossen en de overbrenging naar of van een andere tak van vervoer in havens, op kaden of in spoorwegemplacementen is niet onderworpen aan de voorschriften van dit reglement."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "dan zijn deze opslagplaatsen wel onderworpen aan de voorschriften van dit besluit."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+            "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+            "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+            "versionId": "1533300",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "- \u201cgevaarlijke vloeistoffen van groep 1\u201d: ontvlambare vloeistoffen van gevarencategorie 1, 2 en 3 volgens de CLP-verordening met een vlampunt lager dan 55 \u00b0C;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+            "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+            "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+            "versionId": "1533300",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "b) vloeibare brandstoffen en petroleumproducten gekenmerkt door gevarenpictogram GHS02 volgens de CLP-verordening met een vlampunt gelijk aan of hoger dan 55 \u00b0C;"
+          }
+        ],
+        "actor": {
+          "text": "The operator of an installation of rubric 17 that stores dangerous solids or liquids.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Applies section 5.17.4 to the storage, taking into account every CLP hazard pictogram of the product, and only GHS02 for liquid fuels.",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Group 1 liquids are flammable liquids of CLP categories 1-3 with a flash point below 55 \u00b0C; group 2 includes liquid fuels and petroleum products marked GHS02 with a flash point of 55 \u00b0C or more (definitions of art. 1.1.2).",
+            "evidenceIds": [
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Short-term storage linked to transport by road, rail, waterway or air, including loading, unloading and transfer in ports, on quays or in rail yards, is not subject to the provisions of the regulation (VLAREM II as a whole, 'de voorschriften van dit reglement'), not only of section 5.17.4.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "Stores in ports, along quays or in rail yards intended for regular short-term storage of such products remain subject to the rules.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Article versions recorded as in force from 1 June 2015.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Research packages rq-945dde36ae829df9afa1fb0ad0b2cccd, rq-96ec6cf8900651f4fed0b67f95dd046e (flemish-vlarem-ii-1995). Assigned passages p-256c0827eccaf30608e03f3f, p-aacda7fe0e35fb1c8d864038, p-bed215324516fc36b4f4ceb3; context passages p-87ff9921f54b4ffc71c6d2eb, p-e8ce2e1eb0d0e72cd9d78dae.",
+          "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open data converted to plain text. Force (phase-2 follow-up of 2026-12-09): the Codex Vlaanderen consolidation on 9 December 2026 shows the cited versions of art. 5.17.4.1.1 and 5.17.4.1.2 (from 1 June 2015) as current, with no later or future version; the Official Gazette decrees that produced those article versions are not archived and were not read. Of the saved later amending decrees (industrial emissions and air quality, both of 1 October 2026; waste gas in the chemical sector, 12 September 2025), none amends these articles (checked 10 December 2026; in chapter 5.17 the last one changes only subsection 5.17.4.5, from 12 December 2026). Art. 1.1.2 is the one cited article with later versions: see the limitation on the liquid groups.",
+          "The liquid groups come from the definitions of art. 1.1.2 (passage p-7fe55cd0474f3b2d6fe48c65 of the version from 12 December 2026, flemish-vlarem-ii-art-1-1-2-2026-12-12): group 1 is flammable liquids of CLP hazard categories 1-3 with a flash point below 55 \u00b0C; group 2 is flammable liquids of category 3 marked only with GHS02 and liquid fuels and petroleum products marked with GHS02, in both cases with a flash point of 55 \u00b0C or more (diesel and heating oil normally, but the classification follows the product's label and safety data sheet); group 3 is other liquids with at least one hazard pictogram. The follow-up of 10 December 2026 compared the saved versions of art. 1.1.2 for 11 December 2026 only and from 12 December 2026 word for word with the version from 3 November 2026: they change only the air-quality definitions (chapter 2.5), the fugitive VOC definitions (section 4.4.6) and a typo, and leave the liquid-group and gas definitions unchanged.",
+          "Section 5.17.4 has later versions of several articles (2017, 2019, 2025 and 6 December 2026). The 2025 inspection regime for above-ground tanks (art. 5.17.4.3.16 to 5.17.4.3.18) is now proposed in lk-9ade937a-2bd6-4335-a24d-b09763fd62d7. Art. 5.17.4.1.8 and 5.17.4.1.10 are served as '...' by Codex itself (p-5cd1d5ecaa13933becc6429d, p-67783ff8494ce5fe1851413a) and cannot be read from the archive. The other later articles (for example 5.17.4.1.3, 5.17.4.1.4, 5.17.4.1.6, 5.17.4.1.9, 5.17.4.1.12, 5.17.4.1.13, 5.17.4.1.15 to 5.17.4.1.18, 5.17.4.1.21 and the 2025 articles of subsection 5.17.4.2) are in the archive but were not proposed in this batch.",
+          "Whether a fuel tank on a construction site (for machines) counts as short-term storage linked to transport was not researched; the transport exception reads as limited to transport and transhipment.",
+          "Which rubric applies to a given diesel or fuel product follows its label and safety data sheet (GHS02 or not); under the rubric 17 note of the classification list, liquid fuels without GHS02 are classified in rubric 6.4 instead of rubric 17.3, and so fall outside section 5.17.4. Flie must not conclude that a particular depot is or is not classified.",
+          "For Flie: a company that keeps diesel, heating oil or other labelled liquids at its depot or on a site may operate a rubric 17 or 6.4 installation once the classification thresholds are reached; Flie can at most record the storage, its classification as typed by the office and the related certificates and checks, and show these conditions as advice. Flie must not decide that a storage is classified or complies.",
+          "LR5 improvement 2026-12-23: two blind Opus reviews (claude-w25-rev-a and -b) found that this record also restated the classification thresholds of annex 1 (rubrics 17.3.2.1.1, 6.4 and 17.4) and the rubric 17 note on liquid fuels without GHS02, which are separate rules of another part of the instrument already held by ACTIVE records, and that the rubric 17.4 band was stated without its packaging limit. The record is narrowed to the scope rule of art. 5.17.4.1.1 and 5.17.4.1.2; the classification list is in lk-220d70e6-d147-496a-839b-95f0be4b5c32 (rubric 17.3.2.1.1, with the rubric 17 note on liquid fuels without GHS02), lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56 (rubric 6.4) and lk-b0457a31-1546-4395-9b54-bfe2aa08497f (rubric 17.4, packagings of at most 30 l or 30 kg). The transport exception is worded as the text has it: such storage is not subject to 'de voorschriften van dit reglement'.",
+          "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+          "Art. 1.1.2 is quoted from its version from 12 December 2026 (Codex article version 1533300, saved as flemish-vlarem-ii-art-1-1-2-2026-12-12, no end date when read on 10 December 2026). The follow-up of 10 December 2026 compared it word for word with the version from 3 November to 10 December 2026 (in flemish-vlarem-ii-1995) and with the version for 11 December 2026 only (flemish-vlarem-ii-art-1-1-2-2026-12-11): the definitions quoted here read the same in all three. The version of 11 December 2026 replaces only the air-quality definitions under \"Luchtverontreiniging: milieukwaliteitsnormen en beleidstaken (deel 2)\" (decree of 1 October 2026 on air quality); the version from 12 December 2026 also changes the fugitive-VOC definitions (section 4.4.6) and corrects the hyphenation typo \"uitge-voerd\" in the definition of \"locatie\". The one-day version of 11 December 2026 is not quoted separately; until 12 December 2026 the quoted version is not yet in force, and the wording that applies up to then is the same. Amending decrees (read on 10 December 2026): the version from 3 November 2026 comes from art. 2 of the decree of 1 October 2026 on industrial emissions, the version of 11 December 2026 from the decree of 1 October 2026 on air quality, and the version from 12 December 2026 from art. 2, 4\u00b0 to 14\u00b0, of the decree of 12 September 2025 on waste gas in the chemical sector (put in force on 12 December 2026 by its art. 100); none of them changes the definitions of the liquid groups."
+        ],
+        "review": null
+      },
+      "lk-0a12c7f7-44c2-42e4-8313-388173041193": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-0a12c7f7-44c2-42e4-8313-388173041193",
+        "kind": "definition",
+        "title": "VLAREM II art. 1.1.2, general definitions (version from 12 December 2026, Codex version 1533300; wording unchanged since 3 November 2026): a 'code of good practice' is the written, publicly accessible rules on building, transporting, placing, operating, maintaining and dismantling an installation or part of it, including product standards and generally accepted rules of good workmanship; in any case these include, in this order of precedence where they conflict, Belgian laws, decrees and orders, Belgian standards, CEN standards, VITO standards, ISO standards, rules of recognised inspection bodies or recognised environmental experts, and rules of manufacturers or distributors",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+            "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+            "passageId": "p-58d80095f69d3ade95b76b0f",
+            "versionId": "1533300",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "- \"code van goede praktijk\": geschreven en publiek toegankelijke regels met betrekking tot de bouw, het transport, het plaatsen, het uitbaten, het onderhouden en het eventueel ontmantelen van een inrichting of een onderdeel ervan, met inbegrip van de toepasselijke productnormen en de bij de betrokken beroepscategorie\u00ebn algemeen aanvaarde regels van goed vakmanschap."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+            "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+            "passageId": "p-58d80095f69d3ade95b76b0f",
+            "versionId": "1533300",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "Worden in elk geval beschouwd als code van goede praktijk:\na. de toepasselijke bepalingen in de Belgische wetten, decreten en besluiten,\nb. de Belgische normen,\nc. de normen uitgegeven door het Comit\u00e9 Europ\u00e9en de Normalisation (C.E.N.),\nd. de normen uitgegeven door de Vlaamse Instelling voor Technologisch Onderzoek (VITO),\ne. de normen uitgegeven door de International Organisation for Standardisation (I.S.O.),\nf. de regels uitgegeven door de erkende controle-instellingen of de milieudeskundigen, erkend in de toepasselijke disciplines,\ng. de regels uitgegeven door de constructeurs of verdelers van installaties of onderdelen ervan;\nin geval van onderlinge tegenstrijdigheden is bovenvermelde volgorde bepalend;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+            "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+            "passageId": "p-58d80095f69d3ade95b76b0f",
+            "versionId": "1533300",
+            "versionStart": "2026-12-12",
+            "versionEnd": "",
+            "quote": "Deze zijn thematisch gerangschikt in functie van de betrokken tekstonderdelen, maar zijn - behoudens afwijkende bepaling - eveneens van toepassing op dezelfde termen en begrippen in andere tekstonderdelen."
+          }
+        ],
+        "actor": {
+          "text": "Operators and installers who must build, place, maintain or inspect a classified installation (for example a tank or bund) according to a 'code of good practice' under VLAREM II.",
+          "evidenceIds": [
+            "e5",
+            "e7"
+          ]
+        },
+        "action": {
+          "text": "Identify the applicable code of good practice as the written, publicly accessible rules on building, transport, placing, operating, maintaining and dismantling the installation, including product standards and accepted rules of good workmanship, and apply the listed sources in the stated order of precedence when they conflict.",
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The listed sources always count as a code of good practice: (a) applicable Belgian laws, decrees and orders, (b) Belgian standards, (c) CEN standards, (d) VITO standards, (e) ISO standards, (f) rules of recognised inspection bodies or recognised environmental experts, (g) rules of manufacturers or distributors.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The definitions apply throughout the order unless a provision states otherwise.",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The definition is cited from the version of art. 1.1.2 in force from 12 December 2026 (Codex version 1533300, no end date in the archived copy).",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read in the archived Codex Vlaanderen article version of art. 1.1.2 from 12 December 2026 (flemish-vlarem-ii-art-1-1-2-2026-12-12, version 1533300, no end date), whose definition of 'code van goede praktijk', list a. to g. with the order of precedence and the sentence on application to other parts of the text were compared word for word with the version from 3 November to 10 December 2026 (flemish-vlarem-ii-1995, SHA-256 1acee144\u2026) and with the one-day version of 11 December 2026 (flemish-vlarem-ii-art-1-1-2-2026-12-11, version 1553446): the wording is identical. The table of contents of the Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 1.1.2 as '12/12/2026 - ...'. The amending decrees of 1 October 2026 (air quality) and 12 September 2025 (waste gas, chemical sector) change other definitions only. Later amendments and the Belgian Official Gazette text were not verified.",
+          "The list is not exhaustive ('in elk geval'); which code applies to a given tank, pipe or installation is set in the sectoral articles and the permit. Flie should not pick a standard on the company's behalf.",
+          "LR5 improvement 2026-12-23: two blind Opus reviews (claude-w25-rev-a and -b) found the record bound to the version of art. 1.1.2 that ended on 10 December 2026 (flemish-vlarem-ii-1995, passage p-48da6d7684e6d9148a1ac489) with a stale limitation. The definition is now cited only from the version from 12 December 2026 (e5 to e7; e6 also quotes points f. and g. and the precedence clause in full); the quotations of the earlier version, whose wording is identical, were replaced, and title, timing and the first limitation are updated.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Claude Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-0ae9b6ff-3720-4935-afc6-59c61b06b9fd": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-0ae9b6ff-3720-4935-afc6-59c61b06b9fd",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.16.4.4.10 \u00a7 1 (buried LPG tanks and underground pipes at motor-fuel refuelling stations): installed, coated and cathodically protected per a code of good practice; 5 m minimum horizontal distance from openings of dwellings and of work rooms not under the open-fire ban, public roads, neighbouring property and sewers; coating checked by a recognised environmental expert after placing and before covering with a 50 cm layer of inert, non-combustible sieved material; cathodic protection checked at least yearly; a wire-mesh fence at least 2 m high at least 1 m from the tank with no vehicles inside; the tank is removed or made gas-free (e.g. filled with sand) when finally taken out of service",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e791fc1461d7638bbbc49cf2",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Met behoud van de toepassing van subafdeling 5.17.3.3 beantwoorden de ingegraven houders of ondergrondse leidingen die vloeibaar gemaakte petroleumgassen bevatten en aangewend worden in bevoorradingsstations voor motorbrandstof aan de volgende voorwaarden:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e791fc1461d7638bbbc49cf2",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "2\u00b0 de minimumafstand in horizontale projectie gemeten, die de houders, de kranen, de kleppen, de pompen en de vulopeningen van die houders moet scheiden van elke opening van een woonlokaal, van elke opening van een werklokaal dat niet onderworpen is aan het open vuurverbod, van elke openbare weg, van elke naburige eigendom en van riolen, bedraagt 5 m;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e791fc1461d7638bbbc49cf2",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "in elk geval dient de houder voor\u00adzien van een bekle\u00adding en van een kathodische bescher\u00adming;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e791fc1461d7638bbbc49cf2",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "5\u00b0 de houder wordt verankerd in een onvervormbare funde\u00adring aange\u00adbracht op de bodem van de uitgra\u00adving; nadat de houder in de uitgraving is ge\u00adplaatst en alvo\u00adrens hij wordt bedekt gaat een erkend milieudes\u00adkundige na of de bekle\u00adding van de houder nog in goede staat verkeert en de di\u00eblek\u00adtri\u00adsche weer\u00adstand tenminste gelijk is aan deze die door de bevoegde deskundige goedge\u00adkeurd is; indien dit niet het geval is, wordt de oor\u00adzaak opgespoord en verholpen, waar\u00adna de di\u00eblektrische weer\u00adstand opnieuw gemeten wordt; de houder wordt bedekt met een 50 cm dikke laag inerte en onbrandbare ge\u00adzeefde materia\u00adlen; in\u00addien andere methoden van ver\u00adankering een gelijk\u00adwaardige waarborg verzeke\u00adren zijn deze eveneens toegelaten;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e791fc1461d7638bbbc49cf2",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "8\u00b0 de erkende milieudeskundige gaat tenminste een\u00admaal per jaar na of de kathodische bescher\u00adming nog aan de in sub 4\u00b0 gestel\u00adde eisen vol\u00addoet;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e791fc1461d7638bbbc49cf2",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "10\u00b0 op tenminste 1 m afstand van de houder wordt een hekwerk uit metaal\u00addraad\u00advlecht\u00adwerk met een mini\u00admum\u00adhoogte van 2 m aange\u00adbracht; het is verbo\u00adden binnen deze omhei\u00adning motorvoer\u00adtuigen binnen te laten;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e791fc1461d7638bbbc49cf2",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "11\u00b0 de exploitant is verplicht de houder te verwijde\u00adren, wanneer deze definitief buiten dienst gesteld wordt of de nodige maatregelen te nemen om te voorkomen dat gas in de houder aanwezig blijft, bijvoor\u00adbeeld door de houder op te vullen met zand."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e791fc1461d7638bbbc49cf2",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "1\u00b0 de installatie, de bekleding, de kathodische be\u00adscher\u00adming en de uitrus\u00adting van ingegraven houders worden uitgevoerd vol\u00adgens een code van goede prak\u00adtijk;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "versionId": "",
+            "passageId": "p-a04747077dacd459c98c6ed1",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "\u00a7 2. In de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit kunnen voor het bevoor\u00adraden van motorvoertui\u00adgen die binnen het bedrijf blijven en die ter plaatse met LPG worden bevoorraad, voor\u00adwaar\u00adden worden opgelegd die afwijken van de bepa\u00adlin\u00adgen van onder\u00adhavige afdeling."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "versionId": "",
+            "passageId": "p-856abbf196f87981d9073c1f",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "6\u00b0 in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit kunnen voor het bevoorraden van motorvoertuigen die binnen het bedrijf blijven en die ter plaatse met lpg worden bevoorraad, voorwaarden worden opgelegd die afwijken van deze subafdeling."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "versionId": "",
+            "passageId": "p-f3480a381e2960978446f584",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bepalingen van deze afdeling zijn van toepassing op de inrichtingen bedoeld in subru-briek 16.4 van de indelingslijst."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "versionId": "",
+            "passageId": "p-f3480a381e2960978446f584",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze bepalingen zijn niet van toepassing op het laden en lossen van tankwagens, tankwagons en laadketels."
+          }
+        ],
+        "actor": {
+          "text": "Operator of a motor-fuel refuelling station with buried LPG tanks or underground LPG pipes, an installation of subrubric 16.4 of the classification list to which section 5.16.4 applies (and, in practice, whoever installs or removes them).",
+          "evidenceIds": [
+            "e1",
+            "e7",
+            "e11"
+          ]
+        },
+        "action": {
+          "text": "Install buried tanks and underground pipes with coating and cathodic protection, keep the minimum distances, have the coating checked before covering and the protection checked yearly, fence the tank, and remove the tank or prevent gas remaining in it when it is finally taken out of service.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies without prejudice to subsection 5.17.3.3.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Section 5.16.4 applies to installations of subrubric 16.4 of the classification list; it does not apply to the loading and unloading of tank trucks, tank wagons and loading vessels (art. 5.16.4.1.1).",
+            "evidenceIds": [
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Other anchoring methods giving an equivalent guarantee are allowed.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "For refuelling motor vehicles that stay within the company and are refuelled there with LPG, the environmental permit may impose conditions that depart from the provisions of section 5.16.4 (art. 5.16.4.4.10, \u00a7 2) and of subsection 5.16.4.4 (art. 5.16.4.4.0, 6\u00b0), so the \u00a7 1 conditions are not absolute for a company's own LPG refuelling point.",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Coating check after the tank is placed in the excavation and before it is covered.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Cathodic protection checked at least once a year.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "Removal or gas-freeing when the tank is definitively taken out of service.",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "5 m minimum horizontal distance.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "50 cm cover of inert, non-combustible sieved material.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Fence at least 2 m high, at least 1 m from the tank.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived VLAREM II consolidation (Codex Vlaanderen open data) as plain text; the article header shows '(vanaf 2019-10-01)' but the archive records no effective dates and holds several historical versions. Force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
+          "Points 3\u00b0, 4\u00b0, 6\u00b0, 7\u00b0 and 9\u00b0 (soil survey for the corrosion advice, dielectric resistance of at least 3 kV/mm, polarisation potential of -850 mV or -950 mV, electrical insulation, approval certificate contents) were read but are only summarised here; read the full passage. Subsection 5.17.3.3 (outside this batch) was not checked.",
+          "The passage does not say whether a contractor removing or filling a decommissioned tank needs other permits, soil investigations or waste handling; those questions were not researched.",
+          "LR5 improvement 2026-12-23: two blind Opus reviews (claude-w25-rev-a and -b) found the permit derogation for company vehicles refuelled on site with LPG (art. 5.16.4.4.10, \u00a7 2; art. 5.16.4.4.0, 6\u00b0) and the scope of section 5.16.4 (art. 5.16.4.1.1: subrubric 16.4, not the loading and unloading of tank trucks, tank wagons and loading vessels) missing; both are added, and the e4 quotation is extended to the alternative-anchoring clause. The archived Codex text gives no start date for the cited version of art. 5.16.4.1.1 (heading '(vanaf )', and '(... - ...)' in the table of contents of the Codex copy of 13 December 2026); art. 5.16.4.4.0 and 5.16.4.4.10 are listed there as '(01/10/2019 - ...)'. Points 10\u00b0 and 11\u00b0 of \u00a7 1 are also restated in art. 5.16.4.4.0, 2\u00b0 and 3\u00b0; \u00a7 1 is kept as one record because it is one list of conditions with the same actor and trigger.",
+          "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company's installation is classified, which class or rubric applies, or that it complies. Empty arrays do not establish the absence of conditions or exceptions."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-0cac25e5-5765-4383-a931-2466db01d502": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-0cac25e5-5765-4383-a931-2466db01d502",
+        "kind": "deadline",
+        "title": "Data after drilling a large groundwater extraction (VLAREM II art. 5.53.4.8, wording from 24 June 2021): at the latest ninety days after drilling, re-drilling, constructing, modifying or rebuilding a groundwater extraction or extraction unit with a permitted volume of more than 30,000 m3 a year, the operator sends data, including the quality of the pumped groundwater, to the VMM entity competent for groundwater advice; from 1,000,000 m3 a year a pumping-test report is added",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-f3e18bb2072c720a89cd0738",
+            "versionId": "",
+            "versionStart": "2021-06-24",
+            "versionEnd": "",
+            "quote": "Ten laatste negentig dagen na het boren respectievelijk het herboren of de aanleg, wij\u00adziging of verbouwing van een grondwaterwinning of grondwater\u00adwinningseenheid, waarvan het vergunde volume meer dan 30.000 m3 per jaar bedraagt, be\u00adzorgt de exploitant de volgende gegevens aan de entiteit van de Vlaamse Milieumaatschappij die bevoegd is voor grondwateradvisering:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-f3e18bb2072c720a89cd0738",
+            "versionId": "",
+            "versionStart": "2021-06-24",
+            "versionEnd": "",
+            "quote": "7\u00b0 de kwaliteit van het opgepompte grondwater aan de hand van de analyseresultaten bedoeld in artikel 5.53.4.5. \u00a7 1;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-f3e18bb2072c720a89cd0738",
+            "versionId": "",
+            "versionStart": "2021-06-24",
+            "versionEnd": "",
+            "quote": "10\u00b0 vanaf een vergund debiet van 1.000.000 m3 per jaar, het verslag van een deskundig uitgevoerde pomp\u00adproef;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e5105981344cd985ee9aa7db",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "\u00a7 1. Deze afdeling is alleen van toepassing op activiteiten die in de eerste klasse ingedeeld zijn van rubriek 53.5.2\u00b0, c), 53.6, 53.7, 53.8 en 53.12."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "53.2. | bemaling die technisch noodzakelijk is voor de verwezenlijking van werken of de aanleg van nutsvoorzieningen"
+          }
+        ],
+        "actor": {
+          "text": "The operator of a groundwater extraction or groundwater extraction unit (rubric 53).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Send the listed data to the entity of the Flemish Environment Agency competent for groundwater advice, including the quality of the pumped groundwater based on the analyses of art. 5.53.4.5 \u00a7 1.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Section 5.53.4, which contains this article, applies only to activities classified in the first class of rubrics 53.5.2\u00b0, c), 53.6, 53.7, 53.8 and 53.12.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The permitted volume exceeds 30,000 m3 a year.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Triggered by drilling or re-drilling, or by the construction, modification or rebuilding of the extraction or extraction unit.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Dewatering technically needed to carry out works or lay utilities is rubric 53.2 of the classification list (version from 3 November 2026), which art. 5.53.4.1, \u00a7 1 does not list, so section 5.53.4 and this duty do not apply to it.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "At the latest ninety days after the drilling, re-drilling, construction, modification or rebuilding.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Threshold of more than 30,000 m3 a year of permitted volume.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "From a permitted flow of 1,000,000 m3 a year, the report of an expertly performed pumping test is also sent.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Items 1\u00b0 to 6\u00b0, 8\u00b0, 9\u00b0 and 11\u00b0 are shown as '...' (repealed or not reproduced) in the archived text; the full list of data in force must be checked in the official text.",
+          "Construction dewatering: dewatering technically needed to carry out works or lay utilities is rubric 53.2 of the classification list (annex 1, rubrics 46 to 56.2, version from 3 November 2026 to 25 September 2027, Codex version 1553171), and art. 5.53.4.1, \u00a7 1 limits section 5.53.4 to first-class activities of rubrics 53.5.2\u00b0, c), 53.6, 53.7, 53.8 and 53.12, so this duty does not reach a rubric 53.2 dewatering. Whether a particular pumping is rubric 53.2 or another rubric follows from the site's permit or notification and was not verified; the classification-list version from 26 September 2027 was not compared.",
+          "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144\u2026), plain text without version IDs; the article heading gives the start date of the archived wording. Whether this wording is still in force on the date of use, and later amendments, were not verified against the Belgian Official Gazette.",
+          "LR5 improvement 2026-12-23: after a blind Opus review (claude-w25-rev-b) the open question whether construction dewatering is covered is answered from the texts: rubric 53.2 is not among the rubrics of art. 5.53.4.1, \u00a7 1.",
+          "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions or exceptions, and applicability to a given company, site or installation (classification in the VLAREM I list, permit conditions) was not checked."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+          },
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-0d239501-5d3b-41e2-be46-0388dfc76d6c": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-0d239501-5d3b-41e2-be46-0388dfc76d6c",
+        "kind": "threshold",
+        "title": "Flemish VLAREM II art. 4.4.7.2.2bis (non-channelled dust emissions): silos for dusty substances of dust category SC1 (dust-sensitive, not wettable) or SC2 (dust-sensitive, wettable) are fitted with a dust removal installation, with a dust emission limit value of 10 mg/Nm followed by a character shown as '\u00ae' in the archived text (evidently mg/Nm\u00b3, not confirmed against the Belgian Official Gazette); for installations permitted before 1 July 2014 this applies from 1 July 2017",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b9df34378171a26e81b9b36d",
+            "versionId": "",
+            "versionStart": "2014-10-02",
+            "versionEnd": "",
+            "quote": "Silo's voor de opslag van stuivende stoffen van stuifcategorie SC1 en SC2 worden uitgerust met een stofverwijderingsinstallatie."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b9df34378171a26e81b9b36d",
+            "versionId": "",
+            "versionStart": "2014-10-02",
+            "versionEnd": "",
+            "quote": "Voor installaties vergund voor 1 juli 2014, geldt deze bepaling vanaf 1 juli 2017."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-4a670db8708e3fb17d08efb8",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "1\u00b0 SC1 : stuifgevoelig, niet bevochtigbaar;\n2\u00b0 SC2 : stuifgevoelig, wel bevochtigbaar;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b9df34378171a26e81b9b36d",
+            "versionId": "",
+            "versionStart": "2014-10-02",
+            "versionEnd": "",
+            "quote": "ART. 4.4.7.2.2bis. (vanaf 2014-10-02)"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-87fd1d1174fb9dab07442b57",
+            "versionId": "",
+            "versionStart": "2013-04-19",
+            "versionEnd": "",
+            "quote": "\u00a7 1. De exploitant neemt maatregelen om de stofemissies die afkomstig zijn van de opslag van stuivende stoffen en van installaties waarbij stuivende stoffen worden getransporteerd of behandeld, zo laag mogelijk te houden."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b9df34378171a26e81b9b36d",
+            "versionId": "",
+            "versionStart": "2014-10-02",
+            "versionEnd": "",
+            "quote": "Er geldt een emissiegrenswaarde voor stof van 10 mg/Nm"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-fd355f6b8c5aa3b9e6eca6b0",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Bijlage 4.4.7.1. - Indeling stuifgevoelige stoffen in stuifgevoeligheidscategorie\u00ebn als vermeld in artikel 4.4.7.2.1"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-dfa05101451144b877e58355",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Cement | vochtgehalte 0,3 % | SC1 | 5)"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-bba69c450484a67ccd845958",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Gips | | SC1"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-d088c7e86d113785730a343c",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Vliegas | vochtgehalte < 1 % | SC2 | 4) 5)"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-aae6ff484820d53a326d2261",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "| grof zand (waaronder beton-, metsel- en filterzand voor de betonmortel en betonproductenindustrie) | SC2"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b95b106c96f5ee35348b7ce6",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Grof toeslagmateriaal voor de betonmortel en betonproductenindustrie (waaronder grind, lytag, kalksteen, lava, granulaat) | | SC3"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "versionId": "",
+            "passageId": "p-4a670db8708e3fb17d08efb8",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Vanaf 1 januari 2014 bepaalt de exploitant zelf de stuifcategorie op basis van de indeling van vergelijkbare stoffen in bijlage 4.4.7.1 wat betreft de stuifgevoeligheid of op basis van een specifiek daarvoor ontwikkelde test als :\n1\u00b0 een stof ingedeeld is in de tabel van bijlage 4.4.7.1, maar de fysicochemische eigenschappen gedurende haar verblijftijd op het bedrijfsterrein voortdurend van die aard zijn dat ze in een andere stuifcategorie thuishoort."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "versionId": "",
+            "passageId": "p-4a670db8708e3fb17d08efb8",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "2\u00b0 de stof niet in de tabel van bijlage 4.4.7.1 is ingedeeld."
+          }
+        ],
+        "actor": {
+          "text": "The operator of a classified installation with silos storing SC1 or SC2 dusty substances.",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Fits the silos with a dust removal installation meeting the dust emission limit value.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies to silos storing dusty substances of dust category SC1 or SC2.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          },
+          {
+            "text": "Annex 4.4.7.1 (version from 1 October 2019) places cement (moisture 0.3 %) and gypsum in SC1 and fly ash (moisture < 1 %) and coarse sand for concrete, masonry and filter use in SC2, and coarse aggregate for concrete (gravel, limestone, granulate) in SC3; silos of SC1 or SC2 products fall under the rule unless the operator determines another category under art. 4.4.7.2.1.",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Since 1 January 2014 the operator itself determines the dust category, on the basis of comparable substances in annex 4.4.7.1 or a test developed for it, where a listed substance's physico-chemical properties during its stay on the site consistently place it in another category, or where the substance is not listed; the operator records the category and its reasons for the supervising authority (art. 4.4.7.2.1). The annex listing is therefore not conclusive for a given silo.",
+            "evidenceIds": [
+              "e13",
+              "e14"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "For installations permitted before 1 July 2014, the rule applies from 1 July 2017.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Dust emission limit value 10 mg/Nm\u00b3 (the source shows 'mg/Nm\u00ae'; the quote stops before that character; see the limitations).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "limitations": [
+          "Research package rq-294c1b34fbdcf3b344f145678c4f00bc (flemish-vlarem-ii-1995). Assigned passage p-b9df34378171a26e81b9b36d; context passages p-4a670db8708e3fb17d08efb8 (art. 4.4.7.2.1, version from 1 October 2019, dust categories) and p-87fd1d1174fb9dab07442b57 (art. 4.4.7.1.1 \u00a7 1).",
+          "Source: VLAREM II (Flemish government decree of 1 June 1995, numac 1995035883), Codex Vlaanderen open-data copy converted to plain text; the passages carry no version ID. Force check (phase-2 follow-up of 9 December 2026): Codex Vlaanderen's consolidation of 9 December 2026 shows art. 4.4.7.1.1 (version from 19 April 2013), art. 4.4.7.2.1 (version from 1 October 2019) and art. 4.4.7.2.2bis (version from 2 October 2014) as the current versions, with no later or announced future version. Annex 4.4.7.1 is cited in its version from 1 October 2019, also current on that date. A consolidation is not the Official Gazette: the Gazette texts of the amending decrees were not read.",
+          "Unit (phase-2 follow-up): the character after 'mg/Nm' is U+00AE ('\u00ae') in Codex Vlaanderen itself, both in the consolidated article (WetgevingArtikelVersie 1250473, read on 9 December 2026) and in Codex's copy of the inserting provision (art. 4.1.2.4 of the Flemish government decree of 16 May 2014, 'titel III van het VLAREM', Belgian Official Gazette 22 September 2014, p. 74170, numac 2014035934); it is not an error of Flie's conversion. The Gazette original could not be read (the Gazette site answered with a bot challenge). VLAREM II writes every comparable limit as 'mg/Nm\u00b3' or 'mg/Nm3' and the same character appears once more, in an NOx limit, so 'mg/Nm\u00b3' is the evident reading, but it stays unconfirmed against the Gazette; the quote stops before the character. Section 4.4.7 applies to classified installations; whether a mobile cement silo on a construction site is part of a classified installation was not verified (art. 5.30.0.1 \u00a7 2 excludes concrete and mortar mixers and works-linked mineral treatment from chapter 5.30, and rubric 30.3 classifies mortar and concrete plants by installed power, see lk-3fb1fca0-c83b-4973-b17f-a0b3e3e941bf).",
+          "Art. 4.4.7.2.3 (version from 23 February 2017; the passage index labels the text range p-43a2c3799b69fe5f7930a825 'Art. 4.4.7.2.4' mechanically) limits only arts. 4.4.7.2.4 to 4.4.7.2.9 to installations with more than 5,000 m2 of storage area or more than 70,000 tonnes a year of transhipment, unless the permit provides otherwise; by its terms it does not limit art. 4.4.7.2.2bis, and its thresholds are not a condition of this rule. The scope record is lk-5123126d-fcac-4e8b-bc2e-dffc8ee28213.",
+          "For Flie: no measurement belongs in Flie; a company that runs a classified depot with silos could record the permit condition as its own data.",
+          "LR5 improvement 2026-12-23: after a GPT-6.2 review (chatgpt-p1020-20261214-2105) and two blind Opus reviews (claude-w25-rev-a and -b), the title no longer states the unit as mg/Nm\u00b3 but as the archived text shows it (the reading mg/Nm\u00b3 stays unconfirmed), the operator's own determination of the dust category under art. 4.4.7.2.1, third paragraph, is added as an exception to the annex listing, and the limitation on art. 4.4.7.2.3 now states that it names only arts. 4.4.7.2.4 to 4.4.7.2.9.",
+          "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null
+      },
+      "lk-10255010-6550-492b-b523-c8ef9d908bce": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-10255010-6550-492b-b523-c8ef9d908bce",
+        "kind": "threshold",
+        "title": "VLAREM II annex 1, classification list, rubric 19.6 (version from 3 November 2026): a store of wood, bark, reed, flax, straw or similar products is, wholly in an industrial area, class 3 above 40 m\u00b3 up to 400 m\u00b3 indoors or above 200 m\u00b3 up to 1600 m\u00b3 outdoors and class 2 above those; partly or wholly in another area, class 3 above 40 m\u00b3 up to 200 m\u00b3 indoors or above 200 m\u00b3 up to 800 m\u00b3 outdoors and class 2 above those",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-37bd316972335af936c808b0",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "Art. Rubriek 19 tot 20.5. (vanaf 2026-11-03)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-ab56b748e24d114362314115",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "19.6. | opslagplaatsen van hout (hout, houtschors, riet, vlas (houtachtig gedeelte), stro of soortgelijke producten), met uitzondering van de opslagplaatsen, vermeld in rubriek 48, met een capaciteit van:\n1\u00b0 | als de inrichting volledig is gelegen in een industriegebied:\na) | meer dan 40 m3 tot en met 400 m3 in een lokaal | 3\nb) | meer dan 200 m\u00b3 tot en met 1600 m3 in openlucht | 3\nc) | meer dan 400 m3 in een lokaal | 2 | T\nd) | meer dan 1600 m3 in openlucht | 2 | T"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-ab56b748e24d114362314115",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "2\u00b0 | als de inrichting volledig of gedeeltelijk is gelegen in een ander gebied dan industriegebied:\na) | meer dan 40 m3 tot en met 200 m3 in een lokaal | 3"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-bc87d190ff4073343abfa7d3",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "b) | meer dan 200 m\u00b3 tot en met 800 m3 in openlucht | 3\nc) | meer dan 200 m3 in een lokaal | 2 | T\nd) | meer dan 800 m3 in openlucht | 2 | T"
+          }
+        ],
+        "actor": {
+          "text": "The operator of a store of wood, bark, reed, flax (woody part), straw or similar products, for example a carpentry, timber-frame or roofing company storing them at its yard or workshop.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Classifies the wood store under rubric 19.6 by volume, indoor or outdoor storage and the area it lies in.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Wholly in an industrial area: indoors above 40 m\u00b3 up to 400 m\u00b3 class 3 and above 400 m\u00b3 class 2; outdoors above 200 m\u00b3 up to 1600 m\u00b3 class 3 and above 1600 m\u00b3 class 2.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Wholly or partly in another area: indoors above 40 m\u00b3 up to 200 m\u00b3 class 3 and above 200 m\u00b3 class 2; outdoors above 200 m\u00b3 up to 800 m\u00b3 class 3 and above 800 m\u00b3 class 2.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Stores listed in rubric 48 are excluded.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Rubric block in its version from 3 November 2026.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "40, 200, 400, 800 and 1600 m\u00b3.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144\u2026); the rubric block is headed 'Art. Rubriek 19 tot 20.5. (vanaf 2026-11-03)'. The table of contents of the later Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) still lists 'Rubriek 19 tot 20.5. (03/11/2026 - ...)' with no end date or later version. Later amendments and the authentic annex in the Belgian Official Gazette were not verified.",
+          "The classification list (annex 1 to VLAREM II, 'BIJLAGE 1. INDELINGSLIJST') is extracted as table rows separated by '|' (rubric | description | class | remarks | coordinator | environmental management system | VLAREBO); the passage index mechanically labels these rows 'Art. 5.59.1.2 \u00a73', which is an extraction artefact and not the legal locator. Empty cells and row breaks were read from the extraction and must be checked in the authentic annex.",
+          "The rubric 19 title exception for processing wood linked to actual building or demolition works (lk-ad1da95c-\u2026) concerns processing, not storage at a yard; whether a stock on a building site is a 'store' was not addressed. The 2\u00b0 rows run across two passages; the split was joined by reading both.",
+          "Whether a classified installation of class 1 or 2 needs an environmental permit and one of class 3 a notification follows from the decree of 25 April 2014 and DABM, not from this passage; the class shown here is not by itself proof of permit status, and an existing permit may set other conditions.",
+          "LR5 improvement 2026-12-23: after two blind Opus reviews (claude-w25-rev-a and -b), the actor is the operator of any such store (the rubric does not depend on the trade), and the force limitation records the Codex listing of 13 December 2026.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Claude Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-cc9c7408-40f0-431c-a80c-49ac19bc691b": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-cc9c7408-40f0-431c-a80c-49ac19bc691b",
+        "kind": "amendment",
+        "title": "VLAREL art. 53/6, 11\u00b0 (future version from 1 January 2027): a recognised drilling company may only carry out works with equipment whose essential motor-driven parts have a GPS tracking system that sends information autonomously, wirelessly and instantly to the Databank Ondergrond Vlaanderen; the minister may set further rules on its operation, on which equipment must be fitted, and on the position, type-of-activity and operation data to be sent; the version in force until 31 December 2026 has no point 11\u00b0",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-092a2bc275e1c228fb9e8f81",
+            "versionId": "",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "ART. 53/6. (vanaf 2027-01-01)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-092a2bc275e1c228fb9e8f81",
+            "versionId": "",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "11\u00b0 voert alleen werken uit met materieel waarvan de essenti\u00eble motorisch aangedreven onderdelen voorzien zijn van een gps-volgsysteem dat autonoom, draadloos en ogenblikkelijk informatie doorstuurt naar de Databank Ondergrond Vlaanderen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-092a2bc275e1c228fb9e8f81",
+            "versionId": "",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "De minister kan nadere regels vastleggen met betrekking tot de goede werking van het gps-volgsysteem. De minister kan eveneens nadere regels vastleggen met betrekking tot het met een gps-volgsysteem uit te rusten materieel, de informatie over de positie, het type activiteit en de werking van het materieel, die doorgestuurd moet worden en de wijze waarop;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-092a2bc275e1c228fb9e8f81",
+            "versionId": "",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "Het erkende boorbedrijf, vermeld in artikel 6, 7\u00b0, a) :"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+            "versionId": "",
+            "versionEnd": "",
+            "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7",
+            "passageId": "p-a75eb364186f783cfa3ba105",
+            "versionStart": "2024-12-31",
+            "quote": "wordt het jaartal \u201c2025\u201d vervangen door het jaartal \u201c2027\u201d."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+            "versionId": "",
+            "versionEnd": "",
+            "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7",
+            "passageId": "p-9277940993c007a797e02c9a",
+            "versionStart": "2025-01-01",
+            "quote": "Dit besluit treedt in werking op 1 januari 2025, met uitzondering van artikel 71, dat in werking treedt op 31 december 2024."
+          }
+        ],
+        "actor": {
+          "text": "A recognised drilling company (art. 6, 7\u00b0, a)).",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Carry out works only with equipment whose essential motor-driven parts are fitted with a GPS tracking system sending information autonomously, wirelessly and instantly to the Databank Ondergrond Vlaanderen.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The minister may set further rules on the proper working of the GPS system, the equipment to be fitted, and the position, type-of-activity and operation data to be sent and how.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Applies from 1 January 2027 (future version in the archived consolidation).",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Art. 71 of the Flemish government decree of 6 September 2024 (in force 31 December 2024) replaces the year 2025 by 2027 in art. 90 of the Flemish government decree of 24 June 2022; the Codex consolidation shows point 11\u00b0 from 1 January 2027.",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Commencement: art. 71 of the Flemish government decree of 6 September 2024 (flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06, in force 31 December 2024 under its art. 72) replaces the year 2025 by 2027 in art. 90 of the Flemish government decree of 24 June 2022. That decree, which according to the explanatory note on art. 71 inserted the GPS duty (passage p-9429062fc8e659bc1f674a4c, the government's explanation, not law), is not archived, so the text of its art. 90 was not read. The explanatory note says that the commencement of the GPS duty is postponed and that the minister remains competent to set an earlier commencement by ministerial decree; no such ministerial decree is archived, and the Codex consolidation shows point 11\u00b0 from 1 January 2027. Whether ministerial rules under the last paragraph apply was not checked.",
+          "This is tracking of drilling equipment sent to a government database, not employee location tracking; Flie should not take on or relay such data (Flie keeps no continuous location tracking). A drilling company's own GPS system is outside Flie.",
+          "The point 11\u00b0 text was read only in the future version; its gap in the current version (points 10\u00b0 then 12\u00b0) is consistent with a numbering reserved for it.",
+          "Archived Codex Vlaanderen consolidation of VLAREL (decree of the Flemish Government of 19 November 2010, source flemish-vlarel-2010, SHA-256 a93b4ad3\u2026), plain text without version IDs; the article heading in the passage gives the start (and, where shown, end) date of the cited wording. Later amendments and the authentic text in the Belgian Official Gazette were not checked.",
+          "Predecessor wording (checked 10 December 2026 in the same saved Codex copy): the art. 53/6 version in force from 8 April 2025 to 31 December 2026 (passage p-845b0f007a8dcbd78183f0e1, quoted in lk-e258fab1-61b2-4dd3-997f-cbb327f247f1, lk-665d775a-17cd-46af-8a23-a553b05a875a and lk-8f0471c2-10cd-4495-aada-9e140a4ccad0) goes from point 10\u00b0 to point 12\u00b0 and has no point 11\u00b0.",
+          "LR5 improvement 2026-12-23: after blind Opus reviews (claude-w25-rev-a and -b of package lp-9997e2b4af810e2582d09fb6, claude-w25-rev-b of lp-6a98f951f92a63f3366e6dcf), the commencement chain (art. 71 of the decree of 6 September 2024 amending art. 90 of the decree of 24 June 2022) is named, with the possible earlier ministerial commencement taken from the explanatory note only.",
+          "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, worker or installation is covered, that anyone holds a valid recognition, or that anyone complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-d504a903-dbd9-4052-98d0-78575e0a1e94": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-d504a903-dbd9-4052-98d0-78575e0a1e94",
+        "kind": "prohibition",
+        "title": "VLAREL art. 41 (recognised environmental coordinator, wording from 5 September 2016 to 31 December 2026): a recognised environmental coordinator (art. 6, 3\u00b0, a)) keeps up with environmental science, technology and law through at least thirty hours of continuing training per calendar year, less the hours of the supplementary coordinator course followed that year, and may not use the recognition where it holds a management mandate or function at the client, the client holds one at the coordinator, they are related up to the third degree in the direct line or the fourth degree collaterally, there are financial ties, or the coordinator is controlled or managed by the client",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-efaba3f47c17a52d8a6294cc",
+            "versionId": "",
+            "versionStart": "2016-09-05",
+            "versionEnd": "2026-12-31",
+            "quote": "ART. 41. (vanaf 2016-09-05 tot 2026-12-31)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-fdac1d6257da55cc3161f15a",
+            "versionId": "",
+            "versionStart": "2016-09-05",
+            "versionEnd": "2026-12-31",
+            "quote": "De erkende milieuco\u00f6rdinator, vermeld in artikel 6, 3\u00b0, a), schoolt zich permanent bij inzake milieuwetenschappen, inclusief milieutechnologie en recht"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-fdac1d6257da55cc3161f15a",
+            "versionId": "",
+            "versionStart": "2016-09-05",
+            "versionEnd": "2026-12-31",
+            "quote": "De bijscholing van de milieuco\u00f6rdinator bedraagt ten minste dertig uur per kalenderjaar."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-04860d613f02cc62d8c15e96",
+            "versionId": "",
+            "versionStart": "2016-09-05",
+            "versionEnd": "2026-12-31",
+            "quote": "De milieuco\u00f6rdinator is evenwel vrijgesteld van het volgen van de bijscholing in een bepaald kalenderjaar voor het aantal uren dat hij in datzelfde kalenderjaar de aanvullende vorming volgt"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-24139afa5fda34afe0bffdc9",
+            "versionId": "",
+            "versionStart": "2016-09-05",
+            "versionEnd": "2026-12-31",
+            "quote": "De erkende milieuco\u00f6rdinator mag zijn erkenning niet gebruiken als :\n1\u00b0 hij, in rechte of in feite, bestuursmandaten opneemt of bestuursfuncties uitoefent bij de opdrachtgever;\n2\u00b0 de opdrachtgever, zelf of met een tussenpersoon, in rechte of in feite bestuursmandaten opneemt of bestuursfuncties uitoefent bij de erkende persoon;\n3\u00b0 hij bloed- of aanverwant in de rechte lijn tot en met de derde graad en in de zijlijn tot en met de vierde graad is met de opdrachtgever;\n4\u00b0 er financi\u00eble banden zijn tussen hem en de opdrachtgever;\n5\u00b0 hij rechtstreeks of onrechtstreeks, geheel of gedeeltelijk, gecontroleerd of beheerd wordt door de opdrachtgever."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-249bc6a48b44d16b96006a10",
+            "versionId": "",
+            "versionStart": "2026-01-01",
+            "versionEnd": "2026-12-10",
+            "quote": "a) milieuco\u00f6rdinatoren als vermeld in artikel 4.1.9.1.2, \u00a7 2, 2\u00b0, d), van titel II van het VLAREM;"
+          }
+        ],
+        "actor": {
+          "text": "An environmental coordinator recognised under VLAREL art. 6, 3\u00b0, a).",
+          "evidenceIds": [
+            "e2",
+            "e10"
+          ]
+        },
+        "action": {
+          "text": "Follows at least thirty hours of continuing training per calendar year and may not use the recognition for a client with which it has the listed management, family, financial or control links.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e5"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Hours spent in the same calendar year on the supplementary coordinator course count against the training duty.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Art. 41 applies until 31 December 2026.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "At least thirty hours per calendar year.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: VLAREL (Flemish Government decree of 19 November 2010, Numac 2011035078), Codex Vlaanderen consolidated text archived on 9 December 2026 (SHA-256 a93b4ad3\u20268bb27f), plain text without version IDs; each article heading gives the start (and, where shown, the end) date of the archived wording. Amendments after the archive date and the authentic Belgian Official Gazette text were not checked.",
+          "This confirms in the VLAREL text itself the removal of the coordinator category from 1 January 2027 studied in lk-35be9e40-1970-4c6e-a3ec-f18ab11a9fde. From 3 November 2026 VLAREM II itself requires thirty hours of yearly training of every environmental coordinator and sets appointment rules (lk-9aa831af-7eb8-420f-aa47-0d41a7c38b0a, lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a, lk-54e86423-4b08-4c9b-a9a5-90af63d196be); after 31 December 2026 those VLAREM II rules, not VLAREL, govern.",
+          "For a construction company with a classified installation (for example a crushing and screening installation marked A or B) that uses an external recognised coordinator, the conflict list applies only until 31 December 2026. Art. 18 (conditions: master or bachelor degree and the first- or second-level course certificate), art. 32, \u00a7 2, 15\u00b0 (recognition by law) and transitional arts. 94, 96 and 97 (all ending 31 December 2026) were read but not restated.",
+          "Part B reading (recognitions a construction company hires or meets rather than holds): the duty rests on the recognised laboratory or expert, not on the company that hires it. Flie may record the name, recognition number and report the company enters and show the company's own unvalidated entry, but must not mark a laboratory or expert as recognised, compliant or suitable on that basis.",
+          "Successor wording (checked 10 December 2026 in the same saved Codex copy): art. 6, 3\u00b0, a), keeps the same wording in the art. 6 version from 11 to 31 December 2026 (passage p-9b5e68cee2f72f0f9e49c5c4); from 1 January 2027 the consolidated text shows art. 41 (passage p-55aeb75fec277ebf43872f2b), art. 18 (passage p-a3e801ce585fea113235c833) and art. 6, 3\u00b0 (passage p-90dca65d0595dbe20a64e255, '3\u00b0...;') without content. No successor proposition is needed because the rule ends on 31 December 2026.",
+          "LR5 improvement 2026-12-23: split into lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f (art. 41, \u00a7\u00a7 1-2, training duty, with the condition on seminars and study days) and lk-c25a0221-8219-47d1-a83f-4a8a194fa779 (art. 41, \u00a7 3, prohibition) after two blind Opus reviews (claude-w25-rev-a and -b) found the record compound. The original text is kept for history; the earlier formal review no longer binds it.",
+          "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, that a laboratory or expert is recognised, nor that anyone complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+          }
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining VLAREL art. 41, \u00a7\u00a7 1-2 (continuing-training duty) and \u00a7 3 (conflict-of-interest prohibition); two blind Opus reviews (claude-w25-rev-a and -b, package lp-9997e2b4af810e2582d09fb6). Original meaning and history are kept.",
+          "successorIds": [
+            "lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f",
+            "lk-c25a0221-8219-47d1-a83f-4a8a194fa779"
+          ]
+        }
+      },
+      "lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f",
+        "kind": "obligation",
+        "title": "VLAREL art. 41, \u00a7\u00a7 1-2 (recognised environmental coordinator, wording from 5 September 2016 to 31 December 2026): a recognised environmental coordinator (art. 6, 3\u00b0, a)) keeps up with environmental science, including environmental technology and law, and with the tasks under the decree on environmental policy, through courses, seminars, study days and the like, at least thirty hours per calendar year; seminars and study days count only if their content concerns environmental issues in general; the hours of the supplementary course of annex 2 followed that year are credited",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-efaba3f47c17a52d8a6294cc",
+            "versionId": "",
+            "versionStart": "2016-09-05",
+            "versionEnd": "2026-12-31",
+            "quote": "ART. 41. (vanaf 2016-09-05 tot 2026-12-31)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-fdac1d6257da55cc3161f15a",
+            "versionId": "",
+            "versionStart": "2016-09-05",
+            "versionEnd": "2026-12-31",
+            "quote": "De erkende milieuco\u00f6rdinator, vermeld in artikel 6, 3\u00b0, a), schoolt zich permanent bij inzake milieuwetenschappen, inclusief milieutechnologie en recht, alsook inzake de taken, vermeld in het decreet Milieubeleid door cursussen, seminaries, studiedagen, en dergelijke te volgen. Seminaries, studiedagen en dergelijke komen alleen in aanmerking als de inhoud van de bijscholing betrekking heeft op de leefmilieuproblematiek in het algemeen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-fdac1d6257da55cc3161f15a",
+            "versionId": "",
+            "versionStart": "2016-09-05",
+            "versionEnd": "2026-12-31",
+            "quote": "De bijscholing van de milieuco\u00f6rdinator bedraagt ten minste dertig uur per kalenderjaar."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-04860d613f02cc62d8c15e96",
+            "versionId": "",
+            "versionStart": "2016-09-05",
+            "versionEnd": "2026-12-31",
+            "quote": "De milieuco\u00f6rdinator is evenwel vrijgesteld van het volgen van de bijscholing in een bepaald kalenderjaar voor het aantal uren dat hij in datzelfde kalenderjaar de aanvullende vorming volgt, als vermeld in bijlage 2, die bij dit besluit is gevoegd."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+            "versionId": "",
+            "versionStart": "2026-12-11",
+            "versionEnd": "2026-12-31",
+            "quote": "a) milieuco\u00f6rdinatoren als vermeld in artikel 4.1.9.1.2, \u00a7 2, 2\u00b0, d), van titel II van het VLAREM;"
+          }
+        ],
+        "actor": {
+          "text": "An environmental coordinator recognised under VLAREL art. 6, 3\u00b0, a).",
+          "evidenceIds": [
+            "e2",
+            "e10"
+          ]
+        },
+        "action": {
+          "text": "Follows continuing training in environmental science, including environmental technology and law, and in the tasks under the decree on environmental policy, through courses, seminars, study days and the like, at least thirty hours per calendar year.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Seminars, study days and the like count only if the content of the training concerns environmental issues in general.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The coordinator is exempt from the training in a calendar year for the number of hours it follows the supplementary course of annex 2 in that same year.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Art. 41 in this wording applies from 5 September 2016 until 31 December 2026; from 1 January 2027 the consolidated text shows art. 41 without content.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "At least thirty hours per calendar year.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: VLAREL (Flemish Government decree of 19 November 2010, Numac 2011035078), Codex Vlaanderen consolidated text archived on 9 December 2026 (SHA-256 a93b4ad3\u20268bb27f), plain text without version IDs; each article heading gives the start (and, where shown, the end) date of the archived wording. Amendments after the archive date and the authentic Belgian Official Gazette text were not checked.",
+          "Art. 6, 3\u00b0, a) is quoted from the version from 11 to 31 December 2026 (passage p-9b5e68cee2f72f0f9e49c5c4), which has the same wording as the version from 1 January to 10 December 2026; from 1 January 2027 the consolidated text shows art. 41 (passage p-55aeb75fec277ebf43872f2b) and art. 6, 3\u00b0 (passage p-90dca65d0595dbe20a64e255) without content. From 3 November 2026 VLAREM II itself requires thirty hours of yearly training of every environmental coordinator (lk-9aa831af-7eb8-420f-aa47-0d41a7c38b0a, lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a, lk-54e86423-4b08-4c9b-a9a5-90af63d196be); after 31 December 2026 those rules, not VLAREL, govern. Annex 2 (content of the supplementary course) was not read for this proposition.",
+          "The conflict-of-interest bar of art. 41, \u00a7 3 is in the separate proposition lk-c25a0221-8219-47d1-a83f-4a8a194fa779.",
+          "Part B reading (recognitions a construction company hires or meets rather than holds): the duty rests on the recognised laboratory or expert, not on the company that hires it. Flie may record the name, recognition number and report the company enters and show the company's own unvalidated entry, but must not mark a laboratory or expert as recognised, compliant or suitable on that basis.",
+          "LR5 improvement 2026-12-23: split from lk-d504a903-dbd9-4052-98d0-78575e0a1e94, which two blind Opus reviews (claude-w25-rev-a and -b) found joined the training duty of \u00a7 1-2 and the prohibition of \u00a7 3; the condition on seminars and study days is added and art. 6, 3\u00b0, a) is cited from its version from 11 December 2026.",
+          "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a person holds a valid recognition or complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-d504a903-dbd9-4052-98d0-78575e0a1e94",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "note": "Atomic successor (art. 41, \u00a7\u00a7 1-2, training duty) of the compound original, from the same archived text."
+          }
+        ],
+        "review": null
+      },
+      "lk-c25a0221-8219-47d1-a83f-4a8a194fa779": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-c25a0221-8219-47d1-a83f-4a8a194fa779",
+        "kind": "prohibition",
+        "title": "VLAREL art. 41, \u00a7 3 (recognised environmental coordinator, wording from 5 September 2016 to 31 December 2026): a recognised environmental coordinator (art. 6, 3\u00b0, a)) may not use its recognition where it holds, in law or in fact, a management mandate or function at the client; the client, itself or through an intermediary, holds one at the recognised person; it is related by blood or marriage to the client up to the third degree in the direct line or the fourth degree collaterally; there are financial ties between it and the client; or it is directly or indirectly, wholly or partly, controlled or managed by the client",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-efaba3f47c17a52d8a6294cc",
+            "versionId": "",
+            "versionStart": "2016-09-05",
+            "versionEnd": "2026-12-31",
+            "quote": "ART. 41. (vanaf 2016-09-05 tot 2026-12-31)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-fdac1d6257da55cc3161f15a",
+            "versionId": "",
+            "versionStart": "2016-09-05",
+            "versionEnd": "2026-12-31",
+            "quote": "De erkende milieuco\u00f6rdinator, vermeld in artikel 6, 3\u00b0, a), schoolt zich permanent bij inzake milieuwetenschappen, inclusief milieutechnologie en recht"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-24139afa5fda34afe0bffdc9",
+            "versionId": "",
+            "versionStart": "2016-09-05",
+            "versionEnd": "2026-12-31",
+            "quote": "De erkende milieuco\u00f6rdinator mag zijn erkenning niet gebruiken als :\n1\u00b0 hij, in rechte of in feite, bestuursmandaten opneemt of bestuursfuncties uitoefent bij de opdrachtgever;\n2\u00b0 de opdrachtgever, zelf of met een tussenpersoon, in rechte of in feite bestuursmandaten opneemt of bestuursfuncties uitoefent bij de erkende persoon;\n3\u00b0 hij bloed- of aanverwant in de rechte lijn tot en met de derde graad en in de zijlijn tot en met de vierde graad is met de opdrachtgever;\n4\u00b0 er financi\u00eble banden zijn tussen hem en de opdrachtgever;\n5\u00b0 hij rechtstreeks of onrechtstreeks, geheel of gedeeltelijk, gecontroleerd of beheerd wordt door de opdrachtgever."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarel-2010",
+            "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+            "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+            "versionId": "",
+            "versionStart": "2026-12-11",
+            "versionEnd": "2026-12-31",
+            "quote": "a) milieuco\u00f6rdinatoren als vermeld in artikel 4.1.9.1.2, \u00a7 2, 2\u00b0, d), van titel II van het VLAREM;"
+          }
+        ],
+        "actor": {
+          "text": "An environmental coordinator recognised under VLAREL art. 6, 3\u00b0, a).",
+          "evidenceIds": [
+            "e2",
+            "e5",
+            "e10"
+          ]
+        },
+        "action": {
+          "text": "May not use its recognition for a client with which one of the five listed links exists.",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The links are: (1) the coordinator holds, in law or in fact, management mandates or functions at the client; (2) the client, itself or through an intermediary, holds, in law or in fact, management mandates or functions at the recognised person; (3) the coordinator is related by blood or marriage to the client up to the third degree in the direct line and up to the fourth degree collaterally; (4) there are financial ties between the coordinator and the client; (5) the coordinator is directly or indirectly, wholly or partly, controlled or managed by the client.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Art. 41 in this wording applies from 5 September 2016 until 31 December 2026; from 1 January 2027 the consolidated text shows art. 41 without content.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: VLAREL (Flemish Government decree of 19 November 2010, Numac 2011035078), Codex Vlaanderen consolidated text archived on 9 December 2026 (SHA-256 a93b4ad3\u20268bb27f), plain text without version IDs; each article heading gives the start (and, where shown, the end) date of the archived wording. Amendments after the archive date and the authentic Belgian Official Gazette text were not checked.",
+          "Art. 6, 3\u00b0, a) is quoted from the version from 11 to 31 December 2026 (passage p-9b5e68cee2f72f0f9e49c5c4), which has the same wording as the version from 1 January to 10 December 2026; from 1 January 2027 the consolidated text shows art. 41 (passage p-55aeb75fec277ebf43872f2b) and art. 6, 3\u00b0 (passage p-90dca65d0595dbe20a64e255) without content. Whether VLAREM II sets comparable independence rules for environmental coordinators after 31 December 2026 was not researched for this proposition.",
+          "For a construction company with a classified installation that uses an external recognised coordinator, the conflict list applies only until 31 December 2026. The terms used (management mandate, financial ties, control) are not defined in art. 41; their meaning for a given relationship is a question for a human.",
+          "The training duty of art. 41, \u00a7\u00a7 1-2 is in the separate proposition lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f.",
+          "Part B reading (recognitions a construction company hires or meets rather than holds): the duty rests on the recognised laboratory or expert, not on the company that hires it. Flie may record the name, recognition number and report the company enters and show the company's own unvalidated entry, but must not mark a laboratory or expert as recognised, compliant or suitable on that basis.",
+          "LR5 improvement 2026-12-23: split from lk-d504a903-dbd9-4052-98d0-78575e0a1e94, which two blind Opus reviews (claude-w25-rev-a and -b) found joined the training duty of \u00a7\u00a7 1-2 and the prohibition of \u00a7 3; art. 6, 3\u00b0, a) is cited from its version from 11 December 2026.",
+          "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a person holds a valid recognition, that a link exists or that anyone complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-d504a903-dbd9-4052-98d0-78575e0a1e94",
+            "evidenceIds": [
+              "e1",
+              "e5"
+            ],
+            "note": "Atomic successor (art. 41, \u00a7 3, prohibition) of the compound original, from the same archived text."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "68a7125be3ece7b95a01fce71785737ab09f55e9",
+  "createdAt": "2026-12-23T18:51:29Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
