@@ -127,6 +127,7 @@ export interface CompanyChoiceValues {
   readonly regionalFlemishCrusher: boolean;
   /** Per region, what the gas network operator asks, beside a project's certificates (BC40). */
   readonly regionalGasProof: boolean;
+  readonly federalAsbestos: boolean;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -256,6 +257,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   regionalFlemishSoil: false,
   regionalFlemishCrusher: false,
   regionalGasProof: false,
+  federalAsbestos: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -380,6 +382,8 @@ export function readChoiceValues(
   if (typeof flemishCrusher !== 'boolean') return { ok: false, field: 'regionalFlemishCrusher' };
   const gasProof = body['regionalGasProof'] ?? current.regionalGasProof;
   if (typeof gasProof !== 'boolean') return { ok: false, field: 'regionalGasProof' };
+  const asbestos = body['federalAsbestos'] ?? current.federalAsbestos;
+  if (typeof asbestos !== 'boolean') return { ok: false, field: 'federalAsbestos' };
   return {
     ok: true,
     values: {
@@ -409,6 +413,7 @@ export function readChoiceValues(
       regionalFlemishSoil: flemishSoil,
       regionalFlemishCrusher: flemishCrusher,
       regionalGasProof: gasProof,
+      federalAsbestos: asbestos,
     },
   };
 }
@@ -512,9 +517,15 @@ export function issuedInvoiceArchiveUntilSql(
   return `printf('%04d-12-31', CAST(${year} AS INTEGER) + ${years})`;
 }
 
-/** The regional site rules Flie holds; each is shown only where its region and its choice allow. */
+/** The site rules Flie holds; each is shown only where its region, if any, and its choice allow. */
 export type RegionalRule =
-  'dust' | 'dewatering' | 'walloon-soil' | 'brussels-soil' | 'flemish-soil' | 'flemish-crusher';
+  | 'dust'
+  | 'dewatering'
+  | 'walloon-soil'
+  | 'brussels-soil'
+  | 'flemish-soil'
+  | 'flemish-crusher'
+  | 'asbestos';
 
 export const REGIONAL_RULE_FIELDS = [
   'regionalDust',
@@ -523,10 +534,11 @@ export const REGIONAL_RULE_FIELDS = [
   'regionalBrusselsSoil',
   'regionalFlemishSoil',
   'regionalFlemishCrusher',
+  'federalAsbestos',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 
 const REGIONAL_RULES: Readonly<
-  Record<(typeof REGIONAL_RULE_FIELDS)[number], { rule: RegionalRule; region: string }>
+  Record<(typeof REGIONAL_RULE_FIELDS)[number], { rule: RegionalRule; region: string | null }>
 > = {
   regionalDust: { rule: 'dust', region: 'flanders' },
   regionalDewatering: { rule: 'dewatering', region: 'flanders' },
@@ -534,14 +546,18 @@ const REGIONAL_RULES: Readonly<
   regionalBrusselsSoil: { rule: 'brussels-soil', region: 'brussels' },
   regionalFlemishSoil: { rule: 'flemish-soil', region: 'flanders' },
   regionalFlemishCrusher: { rule: 'flemish-crusher', region: 'flanders' },
+  // Federal: in every region, and on a site whose region is not recorded.
+  federalAsbestos: { rule: 'asbestos', region: null },
 };
 
-/** The rules a site's page shows; none while the site's region is not recorded. */
+/** The rules a site's page shows; only the federal ones while its region is not recorded. */
 export function regionalRulesFor(
   region: string | null,
   choices: Pick<CompanyChoiceValues, (typeof REGIONAL_RULE_FIELDS)[number]>,
 ): readonly RegionalRule[] {
   return REGIONAL_RULE_FIELDS.filter(
-    (field) => choices[field] && REGIONAL_RULES[field].region === region,
+    (field) =>
+      choices[field] &&
+      (REGIONAL_RULES[field].region === null || REGIONAL_RULES[field].region === region),
   ).map((field) => REGIONAL_RULES[field].rule);
 }

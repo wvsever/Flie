@@ -93,3 +93,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-a17b6e7d-2985-4845-9c0a-542724ecb96b"></a>[Excavated soil in Wallonia and Brussels as regional rules (BC39)](evidence/ev-a17b6e7d-2985-4845-9c0a-542724ecb96b.md)
 - <a id="ev-1fc94f86-a987-4e8d-9c75-71a367fba11f"></a>[BillRetainment qualification run (BC34)](evidence/ev-1fc94f86-a987-4e8d-9c75-71a367fba11f.md)
 - <a id="ev-f03c1a95-7d47-4f8a-ba81-ae53d7dc0f13"></a>[Papers for a new gas installation per region (BC40)](evidence/ev-f03c1a95-7d47-4f8a-ba81-ae53d7dc0f13.md)
+- <a id="ev-096f1a4d-2f6d-476f-8569-a941406261da"></a>[Asbestos before and during works on a site (BC39)](evidence/ev-096f1a4d-2f6d-476f-8569-a941406261da.md)

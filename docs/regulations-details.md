@@ -664,6 +664,8 @@ Proposed, not built ([BC40](belgian-construction-plan.md#ticket-bc40), [BC27](be
 
 **Scope:** asbestos inventories before demolition or renovation, removal plans and permits, notifications, the competence of the removal company and disposal evidence, which differ between Flanders, Brussels and Wallonia and sit beside the federal worker-protection rules. **Possible Flie function:** per site, record whether an inventory exists, its reference and date, and the removal company's competence; warn when asbestos works are planned without them. **Instruments to read:** each region's asbestos and materials rules; Code of well-being at work, Book VI, Title 3 (asbestos). **Overlap:** the Flemish VLAREMA reading in [legal sources](legal-sources.md#construction-waste-and-asbestos-in-flanders-vlarema-and-the-materials-decree) and the prior notice of [BC23](belgian-construction-plan.md#ticket-bc23); this entry owns the regional asbestos catalogue. **Tests:** each region, building date unknown, inventory missing, works not concerned. **Status:** research candidate; only the Flemish texts named above are read; no rule.
 
+**Progress:** 23 December 2026: the federal worker-protection side was read again in the Code of well-being at work, Book VI, titles 3 and 4, with the changes in force since 22 December 2025, and is shown as advice on a site when the company switches it on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-23-december-2026-asbestos-in-every-region)). The regions' own rules, this entry's subject, are not part of it. No engine rule, not validated by a specialist.
+
 ## REG-4819b631-7f3c-4896-8dbc-69b6f477665c
 
 **Energy performance: EPB / PEB (P1)**

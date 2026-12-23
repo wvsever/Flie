@@ -3724,6 +3724,34 @@ export const pagesFr: PageMessages = {
   'siteWater.source':
     'VLAREM II, annexe 1, rubrique 53 (version à partir du 3 novembre 2026) et art. 5.53.6.1.1 à 5.53.6.1.6 (à partir du 8 avril 2025), lus le 23 décembre 2026. Non validé par un spécialiste. Flie ne classe, n’enregistre et n’introduit rien.',
   'siteCrusher.jump': 'Concasseur',
+  'siteAsbestos.title': 'Amiante avant et pendant les travaux',
+  'siteAsbestos.jump': 'Amiante',
+  'siteAsbestos.scope':
+    'Pour l’entretien, les réparations, l’enlèvement de matériaux et la démolition, chez tout client, même un particulier.',
+  'siteAsbestos.identify':
+    'Avant de commencer, prenez toutes les mesures nécessaires pour identifier les matériaux susceptibles de contenir de l’amiante.',
+  'siteAsbestos.inventory':
+    'Si le client est un employeur, demandez les parties de l’inventaire amiante utiles pour vos travaux. Vous ne pouvez pas commencer sans elles. Pour une démolition ou des travaux qui peuvent exposer à l’amiante, le client y ajoute d’abord les parties difficiles d’accès.',
+  'siteAsbestos.doubt': 'Au moindre doute, traitez le matériau comme de l’amiante.',
+  'siteAsbestos.found': 'Si vous trouvez un matériau suspect qui n’est pas dans l’inventaire',
+  'siteAsbestos.stop':
+    'Prévenez tout de suite le client. Arrêtez le travail partout où il peut y en avoir d’autre et dans chaque zone peut-être contaminée.',
+  'siteAsbestos.close':
+    'Signalez et délimitez ces zones et tenez à l’écart les personnes non autorisées.',
+  'siteAsbestos.resume':
+    'Ne reprenez que lorsque le matériau est analysé, l’inventaire à jour et vos travailleurs protégés.',
+  'siteAsbestos.works': 'Si les travaux mêmes concernent l’amiante',
+  'siteAsbestos.who':
+    'Seules des entreprises agréées peuvent démolir ou enlever de l’amiante. Une entreprise reprise sur la liste du SPF Emploi peut aussi effectuer les « traitements simples » de l’annexe VI.3-2.',
+  'siteAsbestos.notify':
+    'Avant le début, notifiez les travaux à la direction locale du Contrôle du bien-être au travail (CBE) et à votre médecin du travail ; pour la démolition et l’enlèvement, au moins 15 jours civils à l’avance. Transmettez aussi la notification à l’employeur chez qui vous travaillez. Des travaux urgents demandent l’accord écrit de la direction.',
+  'siteAsbestos.plan':
+    'Établissez d’abord un plan de travail. L’amiante est enlevé avant la démolition, sauf si le risque est alors plus grand.',
+  'siteAsbestos.training':
+    'Les travailleurs qui peuvent être exposés sont formés avant la première fois, puis chaque année. Ceux qui démolissent ou enlèvent de l’amiante suivent une formation de base distincte et un recyclage annuel.',
+  'siteAsbestos.health': 'Chaque travailleur passe une évaluation de santé avant d’être exposé.',
+  'siteAsbestos.source':
+    'Code du bien-être au travail, livre VI, titres 3 et 4, tel que modifié à partir du 22 décembre 2025 et lu le 23 décembre 2026. Les régions ont leurs propres règles sur l’amiante, qui ne figurent pas ici. Non validé par un spécialiste. Flie ne notifie personne et n’arrête aucun travail.',
   'siteCrusher.title': 'Concasseur sur chantier (Flandre)',
   'siteCrusher.scope':
     'Stocker et concasser les débris du chantier même ne demande qu’une notification (classe 3) si tout ceci est vrai :',
@@ -5064,6 +5092,7 @@ export const pagesFr: PageMessages = {
   'choices.regional.flemishCrusher': 'Flandre : concasseur sur chantier',
   'choices.regional.gasProof':
     'Nouvelle installation de gaz : ce que demande le gestionnaire de réseau',
+  'choices.regional.asbestos': 'Belgique : amiante avant et pendant les travaux',
   'choices.regional.note':
     'Les administrateurs et les responsables du chantier les voient sur un chantier actif dont la région est enregistrée. Ce sont des conseils : rien n’est enregistré ni bloqué. La règle sur le gaz figure avec les certificats d’un projet, pour les administrateurs seulement.',
   'choices.diary.title': 'Journal de chantier : journées froides et chaudes',

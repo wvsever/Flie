@@ -86,6 +86,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   regionalFlemishSoil: view.regionalFlemishSoil,
   regionalFlemishCrusher: view.regionalFlemishCrusher,
   regionalGasProof: view.regionalGasProof,
+  federalAsbestos: view.federalAsbestos,
 });
 
 export async function getCompanyChoices(

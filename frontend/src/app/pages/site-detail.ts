@@ -305,6 +305,9 @@ export class SiteDetail implements OnInit {
       { id: 'site-safety-heading', label: 'siteSafety.title' },
       { id: 'safety-records-heading', label: 'safetyRecords.title' },
       { id: 'site-coordination-heading', label: 'coordination.title' },
+      ...(this.regionalRules().includes('asbestos')
+        ? [{ id: 'site-asbestos-heading', label: 'siteAsbestos.jump' as const }]
+        : []),
       ...(this.regionalRules().includes('dust')
         ? [{ id: 'site-dust-heading', label: 'siteDust.title' as const }]
         : []),

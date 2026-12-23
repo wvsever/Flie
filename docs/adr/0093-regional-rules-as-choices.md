@@ -65,3 +65,14 @@ Read in VLAREM II, annex 1, rubric 2.2.2, h) (`flemish-vlarem-ii-annex-1-rubrics
 - **When a notification is enough** (class 3): waste of one specific site or road works, at least half reused there, on the plot, an adjacent one or within 1,000 m of the road works, for at most one year. The card says that otherwise another class applies and names none, because the class depends on the kind and amount of waste.
 - **What a crew meets each day** comes first: the hours, sixty working days within the year, the material allowed, the fence, the person in charge and dust. What the office arranges sits below, folded.
 - **What the card leaves open.** Flie counts no working days, although the site diary could hold them: the limit covers every day of processing by whoever runs the crusher. The unit regulation for recycled granulates and local noise rules were not read, and the card says so.
+
+## Amendment, 23 December 2026: asbestos, in every region
+
+Status: accepted by the agent on 23 December 2026 on the same terms: one more rule with its own choice, off until the administrator switches it on (`federal_asbestos`, migration 0135). Built locally with synthetic data; not legal advice, and not validated by a specialist.
+
+Read in the Code of well-being at work (`wellbeing-at-work-code-2017`), Book VI, title 3, arts. VI.3-4, VI.3-10, VI.3-27, VI.3-28, VI.3-33, VI.3-37, VI.3-50, VI.3-51 and VI.3-67, and title 4, art. VI.4-20, with the changes in force since 22 December 2025:
+
+- **The first federal rule on this card.** It shows on every active site in Belgium, also when the region is not recorded, and never on a site abroad. So the page now asks the server for a site without a region too.
+- **For any firm, not only asbestos removers.** What a firm does before it starts, and when a crew finds suspect material that the inventory does not list, comes first. What applies when the works themselves involve asbestos sits below, folded.
+- **"You may not start" is the law's wording** (art. VI.3-10, § 1), shown as advice. Flie does not know whether the inventory was received, and it blocks nothing.
+- **What the card leaves open:** the three regions' own asbestos rules, the exposure limit and measurements, the annexes, and the separate prior notice of a temporary or mobile site.

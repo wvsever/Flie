@@ -83,3 +83,4 @@
 | [EV-a17b6e7d-2985-4845-9c0a-542724ecb96b](evidence/ev-a17b6e7d-2985-4845-9c0a-542724ecb96b.md#ev-a17b6e7d-2985-4845-9c0a-542724ecb96b) | Excavated soil in Wallonia and Brussels as regional rules (BC39) |
 | [EV-1fc94f86-a987-4e8d-9c75-71a367fba11f](evidence/ev-1fc94f86-a987-4e8d-9c75-71a367fba11f.md#ev-1fc94f86-a987-4e8d-9c75-71a367fba11f) | BillRetainment qualification run (BC34) |
 | [EV-f03c1a95-7d47-4f8a-ba81-ae53d7dc0f13](evidence/ev-f03c1a95-7d47-4f8a-ba81-ae53d7dc0f13.md#ev-f03c1a95-7d47-4f8a-ba81-ae53d7dc0f13) | Papers for a new gas installation per region (BC40) |
+| [EV-096f1a4d-2f6d-476f-8569-a941406261da](evidence/ev-096f1a4d-2f6d-476f-8569-a941406261da.md#ev-096f1a4d-2f6d-476f-8569-a941406261da) | Asbestos before and during works on a site (BC39) |

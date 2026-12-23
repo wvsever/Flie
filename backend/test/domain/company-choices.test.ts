@@ -50,6 +50,7 @@ describe('company choices', () => {
       regionalFlemishSoil: false,
       regionalFlemishCrusher: false,
       regionalGasProof: false,
+      federalAsbestos: false,
     });
   });
 

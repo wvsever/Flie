@@ -3630,6 +3630,33 @@ export const pagesEn = {
   'siteWater.source':
     'VLAREM II, annex 1, rubric 53 (version from 3 November 2026) and arts. 5.53.6.1.1 to 5.53.6.1.6 (from 8 April 2025), as read on 23 December 2026. Not validated by a specialist. Flie classifies, records and files nothing.',
   'siteCrusher.jump': 'Rubble crusher',
+  'siteAsbestos.title': 'Asbestos before and during works',
+  'siteAsbestos.jump': 'Asbestos',
+  'siteAsbestos.scope':
+    'For maintenance, repairs, removing materials and demolition, for any customer, also a private one.',
+  'siteAsbestos.identify':
+    'Before starting, take every measure needed to identify materials that may contain asbestos.',
+  'siteAsbestos.inventory':
+    'If the customer is an employer, ask for the parts of the asbestos inventory that matter for your works. You may not start without them. For demolition or works that can expose people to asbestos, the customer first adds the parts that are hard to reach.',
+  'siteAsbestos.doubt': 'At the slightest doubt, treat the material as asbestos.',
+  'siteAsbestos.found': 'If you find suspect material that isn’t in the inventory',
+  'siteAsbestos.stop':
+    'Tell the customer at once. Stop work wherever more of it may be and in every zone that may be contaminated.',
+  'siteAsbestos.close': 'Mark and fence off those zones and keep unauthorised people out.',
+  'siteAsbestos.resume':
+    'Don’t restart until the material has been analysed, the inventory is up to date and your workers are protected.',
+  'siteAsbestos.works': 'If the works themselves involve asbestos',
+  'siteAsbestos.who':
+    'Only recognised firms may demolish or remove asbestos. A firm on the federal employment service’s list may also do the “simple operations” of annex VI.3-2.',
+  'siteAsbestos.notify':
+    'Notify the local labour inspection for well-being at work (TWW/CBE) and your occupational doctor before the works start; for demolition and removal, at least 15 calendar days before. Also send the notice to the employer where you’ll work. Urgent works need the inspection’s written agreement.',
+  'siteAsbestos.plan':
+    'Make a work plan first. Asbestos goes out before demolition, unless that is the greater risk.',
+  'siteAsbestos.training':
+    'Workers who may be exposed are trained before the first time and every year after. Those who demolish or remove asbestos follow a separate basic course and a yearly refresher.',
+  'siteAsbestos.health': 'Each worker has a health assessment before being exposed.',
+  'siteAsbestos.source':
+    'Code of well-being at work, Book VI, titles 3 and 4, as amended from 22 December 2025 and read on 23 December 2026. The regions have their own asbestos rules, which are not included here. Not validated by a specialist. Flie notifies nobody and stops no work.',
   'siteCrusher.title': 'Rubble crusher on site (Flanders)',
   'siteCrusher.scope':
     'Storing and crushing the site’s own rubble needs a notification only (class 3) if all of this is true:',
@@ -4928,6 +4955,7 @@ export const pagesEn = {
   'choices.regional.flemishSoil': 'Flanders: excavated soil',
   'choices.regional.flemishCrusher': 'Flanders: rubble crusher on site',
   'choices.regional.gasProof': 'New gas installation: what the network operator asks',
+  'choices.regional.asbestos': 'Belgium: asbestos before and during works',
   'choices.regional.note':
     'Administrators and the site’s supervisors see them on an active site with that region recorded. They are advice: nothing is recorded or blocked. The line on gas is beside a project’s certificates, for administrators only.',
   'choices.diary.title': 'Site diary: cold and hot days',

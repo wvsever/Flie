@@ -3688,6 +3688,33 @@ export const pagesNl: PageMessages = {
   'siteWater.source':
     'VLAREM II, bijlage 1, rubriek 53 (versie vanaf 3 november 2026) en art. 5.53.6.1.1 tot 5.53.6.1.6 (vanaf 8 april 2025), zoals gelezen op 23 december 2026. Niet gevalideerd door een specialist. Flie deelt niets in, legt niets vast en dient niets in.',
   'siteCrusher.jump': 'Puinbreker',
+  'siteAsbestos.title': 'Asbest voor en tijdens de werken',
+  'siteAsbestos.jump': 'Asbest',
+  'siteAsbestos.scope':
+    'Voor onderhoud, herstellingen, het verwijderen van materialen en sloop, bij elke klant, ook een particulier.',
+  'siteAsbestos.identify':
+    'Neem voor de start alle nodige maatregelen om materialen te herkennen die asbest kunnen bevatten.',
+  'siteAsbestos.inventory':
+    'Is de klant een werkgever, vraag dan de delen van de asbestinventaris die voor uw werken van belang zijn. Zonder die delen mag u niet beginnen. Voor sloop of werken die mensen aan asbest kunnen blootstellen, vult de klant eerst de moeilijk bereikbare delen aan.',
+  'siteAsbestos.doubt': 'Behandel het materiaal bij de geringste twijfel als asbest.',
+  'siteAsbestos.found': 'Als u verdacht materiaal vindt dat niet in de inventaris staat',
+  'siteAsbestos.stop':
+    'Meld het meteen aan de klant. Leg het werk stil overal waar er nog meer kan zitten en in elke zone die besmet kan zijn.',
+  'siteAsbestos.close': 'Duid die zones aan, baken ze af en houd onbevoegden buiten.',
+  'siteAsbestos.resume':
+    'Herneem pas als het materiaal is geanalyseerd, de inventaris is bijgewerkt en uw werknemers beschermd zijn.',
+  'siteAsbestos.works': 'Als de werken zelf met asbest te maken hebben',
+  'siteAsbestos.who':
+    'Alleen erkende ondernemingen mogen asbest slopen of verwijderen. Een onderneming op de lijst van de FOD Werkgelegenheid mag ook de “eenvoudige handelingen” van bijlage VI.3-2 uitvoeren.',
+  'siteAsbestos.notify':
+    'Meld de werken voor de start aan de plaatselijke directie Toezicht op het Welzijn op het Werk (TWW) en aan uw arbeidsarts; bij sloop en verwijdering minstens 15 kalenderdagen vooraf. Bezorg de melding ook aan de werkgever bij wie u werkt. Voor dringende werken is een schriftelijk akkoord van de directie nodig.',
+  'siteAsbestos.plan':
+    'Maak eerst een werkplan. Asbest gaat eruit voor de sloop, tenzij dat het grotere risico is.',
+  'siteAsbestos.training':
+    'Werknemers die blootgesteld kunnen worden, krijgen een opleiding voor de eerste keer en daarna elk jaar. Wie asbest sloopt of verwijdert, volgt een aparte basisopleiding en een jaarlijkse bijscholing.',
+  'siteAsbestos.health': 'Elke werknemer krijgt een gezondheidsbeoordeling voor de blootstelling.',
+  'siteAsbestos.source':
+    'Codex over het welzijn op het werk, boek VI, titels 3 en 4, zoals gewijzigd vanaf 22 december 2025 en gelezen op 23 december 2026. De gewesten hebben eigen asbestregels, die hier niet in staan. Niet gevalideerd door een specialist. Flie meldt niets en legt geen werk stil.',
   'siteCrusher.title': 'Puinbreker op de werf (Vlaanderen)',
   'siteCrusher.scope':
     'Het eigen puin van de werf opslaan en breken vraagt enkel een melding (klasse 3) als dit allemaal klopt:',
@@ -5022,6 +5049,7 @@ export const pagesNl: PageMessages = {
   'choices.regional.flemishSoil': 'Vlaanderen: uitgegraven bodem',
   'choices.regional.flemishCrusher': 'Vlaanderen: puinbreker op de werf',
   'choices.regional.gasProof': 'Nieuwe gasinstallatie: wat de netbeheerder vraagt',
+  'choices.regional.asbestos': 'België: asbest voor en tijdens de werken',
   'choices.regional.note':
     'Beheerders en de werfleiders van de werf zien ze op een actieve werf waarvan het gewest is vastgelegd. Het is advies: er wordt niets vastgelegd of geblokkeerd. De regel over gas staat bij de attesten van een project, alleen voor beheerders.',
   'choices.diary.title': 'Werfdagboek: koude en warme dagen',

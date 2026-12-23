@@ -69,6 +69,7 @@ interface Row {
   regional_flemish_soil: number;
   regional_flemish_crusher: number;
   regional_gas_proof: number;
+  federal_asbestos: number;
   regional_rules_changed_at: string | null;
   regional_rules_by: string | null;
   ground_plans_note: number;
@@ -145,7 +146,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.mobility_count, c.mobility_count_changed_at, u10.display_name AS mobility_count_by,
            c.regional_dust, c.regional_dewatering, c.regional_walloon_soil,
            c.regional_brussels_soil, c.regional_flemish_soil, c.regional_flemish_crusher,
-           c.regional_gas_proof,
+           c.regional_gas_proof, c.federal_asbestos,
            c.regional_rules_changed_at,
            u11.display_name AS regional_rules_by,
            c.ground_plans_note, c.ground_plans_note_changed_at,
@@ -226,6 +227,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       regionalFlemishSoil: row.regional_flemish_soil === 1,
       regionalFlemishCrusher: row.regional_flemish_crusher === 1,
       regionalGasProof: row.regional_gas_proof === 1,
+      federalAsbestos: row.federal_asbestos === 1,
       changes: {
         subcontractorCounting: change(
           row.subcontractor_counting_changed_at,
@@ -295,6 +297,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.regionalFlemishSoil ? 1 : 0,
       values.regionalFlemishCrusher ? 1 : 0,
       values.regionalGasProof ? 1 : 0,
+      values.federalAsbestos ? 1 : 0,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -314,9 +317,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  equipment_register, accident_log, accident_years, weather_list_activity,
                  worker_deliveries, limosa_seen, worker_vehicle_papers, regional_walloon_soil,
                  regional_brussels_soil, regional_flemish_soil, regional_flemish_crusher,
-                 regional_gas_proof, version,
+                 regional_gas_proof, federal_asbestos, version,
                  updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -335,7 +338,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  worker_deliveries = ?, limosa_seen = ?, worker_vehicle_papers = ?,
                  regional_walloon_soil = ?, regional_brussels_soil = ?,
                  regional_flemish_soil = ?, regional_flemish_crusher = ?,
-                 regional_gas_proof = ?,
+                 regional_gas_proof = ?, federal_asbestos = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -360,7 +363,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'workerVehiclePapers', ?,
                'regionalWalloonSoil', ?, 'regionalBrusselsSoil', ?,
                'regionalFlemishSoil', ?, 'regionalFlemishCrusher', ?,
-               'regionalGasProof', ?)
+               'regionalGasProof', ?, 'federalAsbestos', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

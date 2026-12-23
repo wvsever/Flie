@@ -23,7 +23,7 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
     fixture = TestBed.createComponent(SiteRegionalRules);
     reported = [];
     fixture.componentInstance.shownRules.subscribe((rules) => (reported = rules));
-    fixture.componentRef.setInput('site', { id: 's1', region, state });
+    fixture.componentRef.setInput('site', { id: 's1', region, country: 'BE', state });
     fixture.detectChanges();
   }
 
@@ -99,6 +99,29 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
     expect(root().querySelector('input, button, form, select')).toBeNull();
   });
 
+  it('shows the asbestos rules without a region, and nothing on a site abroad', async () => {
+    render(null);
+    http.expectOne(URL).flush({ rules: ['asbestos'] });
+    await settle(fixture);
+    expect(headings()).toEqual(['Asbestos before and during works']);
+    for (const part of [
+      'You may not start without them',
+      'Tell the customer at once',
+      'at least 15 calendar days before',
+      '(art. VI.3-10, § 2)',
+      'Not validated by a specialist',
+    ])
+      expect(root().textContent).toContain(part);
+    fixture.componentRef.setInput('site', {
+      id: 's1',
+      region: null,
+      country: 'NL',
+      state: 'active',
+    });
+    await settle(fixture);
+    expect(headings()).toEqual([]);
+  });
+
   it('shows no rule of another region when the answer cannot be read', async () => {
     render('wallonia');
     http.expectOne(URL).error(new ProgressEvent('offline'));
@@ -121,7 +144,6 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
   });
 
   it.each<[SiteRegion | null, Worksite['state']]>([
-    [null, 'active'],
     ['flanders', 'archived'],
     ['wallonia', 'archived'],
   ])('asks and shows nothing for region %s, %s', (region, state) => {

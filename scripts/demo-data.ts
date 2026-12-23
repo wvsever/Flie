@@ -2808,6 +2808,7 @@ async function companyChoices(): Promise<{
     regionalFlemishSoil: true,
     regionalFlemishCrusher: true,
     regionalGasProof: true,
+    federalAsbestos: true,
     version: 0,
   });
 }

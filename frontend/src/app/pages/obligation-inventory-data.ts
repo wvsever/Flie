@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 8, date: '2026-12-23' } as const;
+export const INVENTORY_VERSION = { number: 9, date: '2026-12-23' } as const;
 
 export interface Text {
   readonly en: string;
@@ -1130,7 +1130,7 @@ export const INVENTORY: readonly Obligation[] = [
       'Asbestwerken melden',
       'Notifier les travaux d’amiante',
     ),
-    instruments: ['Code of well-being at work, art. VI.3-27'],
+    instruments: ['Code of well-being at work, arts. VI.3-10, VI.3-27 and VI.3-50'],
     from: null,
     until: null,
     region: 'federal',
@@ -1147,11 +1147,11 @@ export const INVENTORY: readonly Obligation[] = [
     ),
     evidence: null,
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
     note: text(
-      'Each region has its own asbestos rules as well; those of Brussels and Wallonia have not been read.',
-      'Elk gewest heeft daarnaast eigen asbestregels; die van Brussel en Wallonië zijn niet gelezen.',
-      'Chaque région a aussi ses propres règles sur l’amiante ; celles de Bruxelles et de Wallonie n’ont pas été lues.',
+      'Once the company switches it on, Flie shows this on every active site in Belgium, with what to do on finding suspect material. It sends no notice. The regions’ own asbestos rules are not included; those of Brussels and Wallonia have not been read.',
+      'Zodra het bedrijf het aanzet, toont Flie dit op elke actieve werf in België, met wat te doen bij verdacht materiaal. Het verstuurt geen melding. De eigen asbestregels van de gewesten staan er niet in; die van Brussel en Wallonië zijn niet gelezen.',
+      'Une fois activé par l’entreprise, Flie le montre sur chaque chantier actif en Belgique, avec la marche à suivre devant un matériau suspect. Il n’envoie aucune notification. Les règles propres aux régions n’y figurent pas ; celles de Bruxelles et de Wallonie n’ont pas été lues.',
     ),
     rules: [],
     registers: [
@@ -1159,7 +1159,7 @@ export const INVENTORY: readonly Obligation[] = [
       'REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740',
     ],
     tickets: ['BC39'],
-    adrs: [],
+    adrs: ['0093'],
   },
   {
     id: 'OBL-0b248259-f71f-44e6-9401-e2f53a2b7cf0',
