@@ -44,3 +44,4 @@
 | [EV-f4885a1c-ed18-425f-a435-5578e19250ab](test-and-release-evidence-details.md#ev-f4885a1c-ed18-425f-a435-5578e19250ab) | Work rules' hours from the plan, and the daily minimum (BC41) |
 | [EV-d1937b1d-90b4-4aed-a0c2-7981ef2217c7](test-and-release-evidence-details.md#ev-d1937b1d-90b4-4aed-a0c2-7981ef2217c7) | Dust rules on Flemish sites (BC39) |
 | [EV-ca2b2707-b677-463c-97bd-7ff3b85dff69](test-and-release-evidence-details.md#ev-ca2b2707-b677-463c-97bd-7ff3b85dff69) | Reading Catena and comparing it with the chain (BC33) |
+| [EV-c264880e-6c51-44f6-b009-4540e7b62d52](test-and-release-evidence-details.md#ev-c264880e-6c51-44f6-b009-4540e7b62d52) | Wage categories in the payroll file (BC35) |

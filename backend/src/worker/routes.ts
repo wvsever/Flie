@@ -189,6 +189,10 @@ export type RouteId =
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
+  // Wage categories per worker, from a date (BC35, ADR 0077).
+  | 'wageCategories.list'
+  | 'wageCategories.add'
+  | 'wageCategory.remove'
   | 'payrollPolicy.get'
   // Company choices (ADR 0045).
   | 'companyChoices.get'
@@ -724,6 +728,11 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'payrollMappings.list', POST: 'payrollMappings.create' },
   },
   { path: '/payroll/week', methods: { GET: 'payrollWeek.get' } },
+  {
+    path: '/payroll/wage-categories',
+    methods: { GET: 'wageCategories.list', POST: 'wageCategories.add' },
+  },
+  { path: '/payroll/wage-categories/:id', methods: { DELETE: 'wageCategory.remove' } },
   {
     path: '/company-choices',
     methods: { GET: 'companyChoices.get', PUT: 'companyChoices.update' },

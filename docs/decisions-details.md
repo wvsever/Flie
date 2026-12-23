@@ -1870,3 +1870,17 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC39.
 
 **Owning detail** — [ADR 0075](adr/0075-flemish-dust-rules.md).
+
+## D-9fc9849c-d9fa-4585-934b-ae6dfa26d495
+
+**The owner accepts recording wage category and daily travel per worker for the payroll export**
+
+**Status** — Decided by the project owner on 23 December 2026, on a decision card with three options. Settles the recording asked for in item 37.
+
+**Decision and reason** — Administrators record each manual worker's wage category and daily travel: the role and the day's total kilometres, never a location. Both are personal data, go into the payroll export, and are part of a person's data export and erasure. A payroll office asks for these facts, and Flie had neither.
+
+**Alternatives considered** — Only the wage category; neither.
+
+**Affected tickets** — BC35, BC5.
+
+**Owning detail** — [ADR 0077](adr/0077-wage-categories.md) for the wage category; daily travel is not built yet.

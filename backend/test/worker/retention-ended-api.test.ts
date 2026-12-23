@@ -196,6 +196,25 @@ describe('retention of ended and archived records', () => {
     expect(await lastSweep()).toMatchObject({ ended: { workers: 1, worksites: 1 } });
   });
 
+  it("deletes a former worker's overtime agreement and wage category with them", async () => {
+    await setEndedYears(admin, 1);
+    const old = await former(addDays(cutoff(), -1));
+    const agreement = crypto.randomUUID();
+    const category = crypto.randomUUID();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO working_time_arrangements (id, kind, worker_id, starts_on, created_at) VALUES (?, 'overtime-agreement', ?, '2020-01-06', ?)",
+      ).bind(agreement, old.worker, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO wage_categories (id, worker_id, category, starts_on, created_at) VALUES (?, ?, 'III', '2020-01-06', ?)",
+      ).bind(category, old.worker, on(cutoff())),
+    ]);
+    await runMaintenance();
+    expect(await exists('working_time_arrangements', agreement)).toBe(false);
+    expect(await exists('wage_categories', category)).toBe(false);
+    expect(await exists('workers', old.worker)).toBe(false);
+  });
+
   it("deletes an archived site's declarations of works with the site", async () => {
     await setEndedYears(admin, 1);
     const old = await former(addDays(cutoff(), -1));

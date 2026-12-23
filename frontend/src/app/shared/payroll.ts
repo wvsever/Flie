@@ -7,6 +7,7 @@ import { ABSENCE_CATEGORIES, type AbsenceCategory } from './absences';
 import type { DayOff } from './calendar';
 import { notHolidayDayOn, type NamedDay } from './holiday-days';
 import { mondayOf, shiftDays } from './today';
+import { wageCategoryOn, type DatedWageCategory } from './wage-categories';
 
 /**
  * `public-holiday` and `rest-day` are days of an approved holiday that the company calendar marks
@@ -86,6 +87,11 @@ export interface PayrollWorker {
    * absent from weeks read before the mark was sent, which then read as not marked.
    */
   readonly pc124BlueCollar?: boolean;
+  /**
+   * The wage categories the company recorded that count on a day of the week, oldest first (BC35,
+   * ADR 0077); absent from older answers, which then read as none recorded.
+   */
+  readonly wageCategories?: readonly DatedWageCategory[];
 }
 
 /**
@@ -127,6 +133,8 @@ export interface PayrollLine {
    * `day_off` column so the payroll office sees why the line has its kind; otherwise null.
    */
   readonly dayOff: NamedDay | null;
+  /** The recorded wage category that counts on the day, or null (BC35, ADR 0077). */
+  readonly wage: DatedWageCategory | null;
 }
 
 export interface PayrollTotal {
@@ -177,6 +185,11 @@ export interface PayrollFile {
   readonly lines: readonly PayrollLine[];
   /** Rest days kept as holiday lines because the worker is not marked as PC 124 blue-collar. */
   readonly restDaysKept: readonly RestDayKept[];
+  /**
+   * Names of the workers marked as PC 124 blue-collar with a line on a day without a recorded wage
+   * category. Their lines stay in the file with the column empty.
+   */
+  readonly withoutWageCategory: readonly string[];
   readonly missing: readonly MissingKind[];
   /** Workers with time this week that is not approved; none of their lines are in the file. */
   readonly heldBack: readonly PayrollWorker[];
@@ -383,10 +396,19 @@ export function buildPayrollFile(week: PayrollWeek): PayrollFile {
       wholeDay: entry.wholeDay,
       agency: week.agencyWorkers === 'mark' ? (entry.agency?.employerName ?? null) : null,
       dayOff: entry.dayOff,
+      wage: wageCategoryOn(entry.worker.wageCategories ?? [], entry.date),
     });
   }
+  const marked = new Set(week.workers.filter((w) => w.pc124BlueCollar).map((w) => w.workerId));
   return {
     lines,
+    withoutWageCategory: [
+      ...new Set(
+        lines
+          .filter((line) => line.wage === null && marked.has(line.workerId))
+          .map((line) => line.workerName),
+      ),
+    ],
     restDaysKept: lines.flatMap((line) =>
       line.kind === 'holiday' && line.dayOff?.kind === 'rest-day'
         ? [{ workerName: line.workerName, date: line.date, name: line.dayOff.name }]
@@ -533,10 +555,14 @@ export const PAYROLL_CSV_HEADER = [
   'day_off',
 ] as const;
 
+/** Always the last columns, so the earlier ones keep their place (BC35, ADR 0077). */
+export const PAYROLL_WAGE_HEADER = ['wage_category', 'crew_leader'] as const;
+
 /**
  * The payroll file as CSV, with the mapping version on every line so it can be built again; with
  * no mapping in force the version and format columns are empty, like the codes. When the company chose to mark agency days, an `agency` column at the end names the agency
- * that pays the line's day, empty for every other line.
+ * that pays the line's day, empty for every other line. The wage category and whether the worker
+ * leads a crew come last, empty where the company recorded none for the day.
  */
 export function payrollCsv(
   week: string,
@@ -545,7 +571,11 @@ export function payrollCsv(
   choice: AgencyPayrollChoice = 'leave-out',
 ): string {
   const marked = choice === 'mark';
-  const header: readonly string[] = marked ? [...PAYROLL_CSV_HEADER, 'agency'] : PAYROLL_CSV_HEADER;
+  const header: readonly string[] = [
+    ...PAYROLL_CSV_HEADER,
+    ...(marked ? ['agency'] : []),
+    ...PAYROLL_WAGE_HEADER,
+  ];
   const rows = [header.map(csvField).join(',')];
   for (const line of lines)
     rows.push(
@@ -563,6 +593,8 @@ export function payrollCsv(
         mapping?.formatName ?? '',
         line.dayOff === null ? '' : `${line.dayOff.kind}: ${line.dayOff.name}`,
         ...(marked ? [line.agency ?? ''] : []),
+        line.wage?.category ?? '',
+        line.wage === null ? '' : line.wage.crewLeader ? 'yes' : 'no',
       ]
         .map(csvField)
         .join(','),

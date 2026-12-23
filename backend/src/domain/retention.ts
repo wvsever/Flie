@@ -234,6 +234,8 @@ export const AUDIT_RECORD_TYPES = [
   // Working-time arrangements (BC22, ADR 0044): their events go once the arrangement is removed
   // and the audit period has passed.
   'working-time-arrangement',
+  // Wage categories (BC35, ADR 0077), likewise.
+  'wage-category',
   // The work rules' hours (BC41, ADR 0063): their events go once the value is removed and the
   // audit period has passed.
   'work-rules-hours',

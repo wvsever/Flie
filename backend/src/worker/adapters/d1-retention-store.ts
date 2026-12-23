@@ -71,6 +71,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
   'working-time-arrangement':
     'SELECT 1 FROM working_time_arrangements r WHERE r.id = a.resource_id',
+  'wage-category': 'SELECT 1 FROM wage_categories r WHERE r.id = a.resource_id',
   'work-rules-hours': 'SELECT 1 FROM work_rules_hours r WHERE r.id = a.resource_id',
   snag: 'SELECT 1 FROM snags r WHERE r.id = a.resource_id',
   'snag-link': 'SELECT 1 FROM snag_links r WHERE r.id = a.resource_id',
@@ -271,6 +272,19 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
   },
+  // Their overtime and Saturday agreements (BC22, ADR 0044) and wage categories (BC35, ADR 0077).
+  {
+    sql: `DELETE FROM working_time_arrangements WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM wage_categories WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
   // Their lending notes (BC26, ADR 0047 amendment) lose the link and keep the company facts,
   // which go under their own period (deleteOldLendingNotes).
   {
@@ -291,6 +305,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM working_time_arrangements t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM wage_categories t WHERE t.worker_id = w.id)
        AND EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
      LIMIT ?3)`,
   },
@@ -305,6 +321,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM working_time_arrangements t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM wage_categories t WHERE t.worker_id = w.id)
        AND EXISTS (SELECT 1 FROM welcome_records t WHERE t.accompanied_by_worker_id = w.id)
      LIMIT ?3)`,
   },
@@ -318,6 +336,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM working_time_arrangements t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM wage_categories t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
      LIMIT ?3)`,
   },

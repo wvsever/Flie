@@ -6739,6 +6739,63 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /payroll/wage-categories:
+    get:
+      operationId: listWageCategories
+      summary: The wage category of each worker, from a date (administrators, BC35).
+      description: >-
+        What the company recorded; Flie suggests no category and stores no wage. Each value counts
+        until the worker's next one.
+      responses:
+        '200':
+          description: The values, by worker and start date.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [categories]
+                properties:
+                  categories:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkerWageCategory' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWageCategory
+      summary: Record a worker's wage category from a date (administrators, BC35).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for
+        other content is 409 mutation-reused. A second value for the same worker and date is 409
+        date-taken: remove the first one to correct it. crewLeader is refused with foreman and
+        without a category.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, workerId, startsOn]
+              properties:
+                id: { type: string, format: uuid }
+                workerId: { type: string, format: uuid }
+                category: { $ref: '#/components/schemas/WageCategory' }
+                crewLeader: { type: boolean, default: false }
+                startsOn: { type: string, format: date }
+      responses:
+        '200': { description: A replay of the same value. }
+        '201': { description: Added. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /payroll/wage-categories/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeWageCategory
+      summary: Remove a recorded wage category (administrators, BC35).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /payroll/week:
     get:
       operationId: payrollWeek
@@ -10356,6 +10413,23 @@ components:
         reference:
           type: [string, 'null']
           description: Where the signed document or the work rules are kept.
+    WageCategory:
+      type: [string, 'null']
+      enum: [I, I-A, II, II-A, III, IV, foreman, null]
+      description: >-
+        PC 124 agreement of 12 June 2014 on worker categories, arts. 4 to 9; foreman is the meestergast of art.
+        13. Null states no category from this date.
+    WorkerWageCategory:
+      type: object
+      required: [id, workerId, category, crewLeader, startsOn]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        category: { $ref: '#/components/schemas/WageCategory' }
+        crewLeader:
+          type: boolean
+          description: A ploegbaas (art. 14), who keeps a category of their own.
+        startsOn: { type: string, format: date }
     WorkRulesHours:
       type: object
       required: [id, startsOn, hours, reference]
@@ -10612,6 +10686,7 @@ components:
                 absences,
                 engagements,
                 pc124BlueCollar,
+                wageCategories,
               ]
             properties:
               workerId: { type: string, format: uuid }
@@ -10658,6 +10733,17 @@ components:
                 description: >-
                   Whether the company marked the worker as a blue-collar worker of a PC 124 employer (ADR 0039), as
                   recorded now. The browser gives a collective rest day inside their approved holiday a rest-day line.
+              wageCategories:
+                type: array
+                description: >-
+                  The wage categories that count on a day of the week, oldest first (BC35, ADR 0077), as recorded now.
+                items:
+                  type: object
+                  required: [category, crewLeader, startsOn]
+                  properties:
+                    category: { $ref: '#/components/schemas/WageCategory' }
+                    crewLeader: { type: boolean }
+                    startsOn: { type: string, format: date }
         daysOff:
           type: array
           description: The company's days off that touch the week, without their origin (ADR 0033).

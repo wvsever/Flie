@@ -263,6 +263,13 @@ const SECTIONS: readonly {
           FROM working_time_arrangements WHERE worker_id = ?1 ORDER BY starts_on, kind`,
   },
   {
+    // The wage categories the company recorded for them (BC35, ADR 0077).
+    name: 'wageCategories',
+    by: 'worker',
+    sql: `SELECT id, category, crew_leader AS crewLeader, starts_on AS startsOn, created_at AS createdAt
+          FROM wage_categories WHERE worker_id = ?1 ORDER BY starts_on`,
+  },
+  {
     // Holiday and absence requests (E2, ADR 0024): reason category, days and decisions.
     name: 'absenceRequests',
     by: 'worker',
@@ -750,6 +757,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
       // Their overtime and Saturday agreements (BC22); the audit names only the kind.
       this.db.prepare('DELETE FROM working_time_arrangements WHERE worker_id = ?1').bind(w),
+      // Their wage categories (BC35, ADR 0077).
+      this.db.prepare('DELETE FROM wage_categories WHERE worker_id = ?1').bind(w),
       // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),

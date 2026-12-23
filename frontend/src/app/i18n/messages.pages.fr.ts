@@ -1818,6 +1818,10 @@ export const pagesFr: PageMessages = {
   'payroll.periodCatchUp':
     'Les minutes restent sur le jour où elles ont été prestées. Les heures qu’un travailleur prend en repos compensatoire sont payées lorsque le repos est accordé (arrêté royal n° 213, art. 7) ; votre secrétariat social l’applique. Pour les heures du samedi, le supplément de 50 % est payé au moment où elles sont prestées.',
   'payroll.periodEmpty': 'Pas encore d’heures ni de congés approuvés dans cette période.',
+  'payroll.wageLink': 'Catégorie salariale par travailleur',
+  'payroll.withoutWage':
+    'Aucune catégorie salariale enregistrée certains jours pour : {names}. Leurs lignes restent dans le fichier avec une colonne wage_category vide.',
+  'payroll.withoutWageLink': 'Enregistrer les catégories',
   'payroll.agencyLink':
     'Factures des agences d’intérim : les heures facturées à côté des heures approuvées',
   'agency.title': 'Factures des agences d’intérim',
@@ -3413,6 +3417,54 @@ export const pagesFr: PageMessages = {
     'Ce navigateur n’a pas pu proposer de traduction. Rédigez la version vous-même.',
   'crewMessages.suggestedShown': 'Traduction proposée par un traducteur et envoyée par {name}.',
   // Contrôles de l’obligation de retenue (BC3, ADR 0041).
+  'wageCategories.back': 'Export de paie',
+  'wageCategories.title': 'Catégories salariales',
+  'wageCategories.intro':
+    'Enregistrez la catégorie de chaque ouvrier d’un employeur de la construction (CP 124), et depuis quand. Le fichier de paie la répète sur les lignes du travailleur. L’employeur décide de la catégorie ; Flie n’en propose aucune et ne conserve aucun salaire.',
+  'wageCategories.addTitle': 'Enregistrer une catégorie',
+  'wageCategories.worker': 'Travailleur',
+  'wageCategories.workerChoose': 'Choisissez un travailleur',
+  'wageCategories.category': 'Catégorie',
+  'wageCategories.named': 'Catégorie {category}',
+  'wageCategories.foreman': 'Contremaître',
+  'wageCategories.none': 'Aucune catégorie indiquée',
+  'wageCategories.crewLeader':
+    'Est chef d’équipe : aidé de plusieurs ouvriers, il participe au travail',
+  'wageCategories.from': 'À partir du',
+  'wageCategories.add': 'Enregistrer',
+  'wageCategories.listTitle': 'Enregistré',
+  'wageCategories.noneToday': 'Aucune catégorie aujourd’hui',
+  'wageCategories.leads': '{category}, chef d’équipe',
+  'wageCategories.since': '{value}, à partir du {from}',
+  'wageCategories.remove': 'Supprimer',
+  'wageCategories.removeOne': 'Supprimer pour {name} : {value}',
+  'wageCategories.empty': 'Aucune catégorie enregistrée.',
+  'wageCategories.unknownWorker': 'Travailleur inconnu',
+  'wageCategories.added': 'Enregistré pour {name} : {value}.',
+  'wageCategories.removed': 'Supprimé pour {name} : {value}.',
+  'wageCategories.dateTaken':
+    'Ce travailleur a déjà une catégorie à partir de cette date. Supprimez-la d’abord pour la corriger.',
+  'wageCategories.minimum':
+    'Flie n’affiche pas le salaire horaire minimum : il change chaque trimestre, et Flie n’a pas de convention qui donne les montants actuels. Consultez le SPF Emploi :',
+  'wageCategories.minimumLink': 'minimumlonen.be',
+  'wageCategories.source':
+    'Source : convention collective du 12 juin 2014 sur les catégories d’ouvriers (123570/CO/124), modifiée en 2019, 2020 et 2022. Les descriptions sont abrégées et n’ont pas été validées par un spécialiste.',
+  'wageCategories.hint.I':
+    'Travaux très simples, ou début de carrière sans diplôme construction de l’enseignement à temps plein. L’employeur évalue un débutant après 9 mois au plus tard et paie au moins la catégorie I A en cas d’évaluation positive (art. 4).',
+  'wageCategories.hint.I-A':
+    'Travail de catégorie I avec une aptitude supérieure à la moyenne, ou début de carrière avec un diplôme construction de l’enseignement à temps plein ou après une formation individuelle en entreprise. Ces débutants gagnent au moins la catégorie II après 6 mois et passent en II A dans les 24 mois (art. 5).',
+  'wageCategories.hint.II':
+    'Connaissance incomplète d’un des métiers des catégories III et IV, ou une certaine habileté dans le travail habituel (art. 6).',
+  'wageCategories.hint.II-A':
+    'Travail de catégorie II avec une aptitude supérieure à la moyenne ; aussi les chauffeurs de véhicules de moins de 18 tonnes de charge utile (art. 7).',
+  'wageCategories.hint.III':
+    'Connaissance approfondie d’un métier, exercé depuis au moins trois ans avec une habileté et un rendement normaux (art. 8).',
+  'wageCategories.hint.IV':
+    'Aptitudes nettement supérieures à la catégorie III ; aussi certains conducteurs d’engins avec deux ans de pratique (art. 9).',
+  'wageCategories.hint.foreman':
+    'Organise et dirige plusieurs équipes. Le salaire horaire dépasse d’au moins 20 % celui de la catégorie IV (art. 13).',
+  'wageCategories.hint.none':
+    'À partir de cette date, le fichier de paie n’indique aucune catégorie pour le travailleur, par exemple après un passage à un travail de bureau.',
   'withholding.title': 'Contrôles de retenue',
   'withholding.hint':
     'Enregistrez ce que le service officiel de l’obligation de retenue a indiqué pour une entreprise que vous payez. Un contrôle n’est jamais modifié : enregistrez-en un nouveau pour corriger une erreur.',

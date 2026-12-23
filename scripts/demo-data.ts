@@ -1419,6 +1419,26 @@ async function workingTimeArrangements(): Promise<void> {
 }
 
 /**
+ * The wage categories of two of the crew (BC35, ADR 0077): the Gent worker moved from II to II A
+ * last Wednesday, and the first worker is in III and leads a crew. The others have none recorded,
+ * so the payroll export shows what is missing.
+ */
+async function wageCategories(): Promise<void> {
+  const from = `${today.slice(0, 4)}-01-01`;
+  for (const value of [
+    { workerId: workerOf(SATURDAY_WORK.key), category: 'II', crewLeader: false, startsOn: from },
+    {
+      workerId: workerOf(SATURDAY_WORK.key),
+      category: 'II-A',
+      crewLeader: false,
+      startsOn: addDays(lastWeek, 2),
+    },
+    { workerId: workerOf('e1'), category: 'III', crewLeader: true, startsOn: from },
+  ])
+    await api('admin', 'POST', '/payroll/wage-categories', { ...value, id: randomUUID() });
+}
+
+/**
  * The social secretariat uses the construction committee for manual workers from 1 January of
  * this year (BC29, ADR 0050). Nothing is recorded for other staff, so the page says they are
  * normally under 200 and the social secretariat confirms it.
@@ -3988,6 +4008,7 @@ async function main(): Promise<void> {
     const sheetHealth = await workstationSheet(agencyEngagement);
     await catchUpRest();
     await workingTimeArrangements();
+    await wageCategories();
     await jointCommittee();
     const economicDays = await economicUnemployment();
     await workRulesHours();

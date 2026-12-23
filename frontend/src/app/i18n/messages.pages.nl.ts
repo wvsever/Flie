@@ -1789,6 +1789,10 @@ export const pagesNl: PageMessages = {
   'payroll.periodCatchUp':
     'Minuten blijven op de dag waarop ze gewerkt zijn. Uren die een werknemer als inhaalrust neemt, worden betaald wanneer de rust wordt toegekend (koninklijk besluit nr. 213, art. 7); je loonbureau past dat toe. Voor zaterdagen wordt de toeslag van 50% toch betaald wanneer de uren gepresteerd worden.',
   'payroll.periodEmpty': 'Nog geen goedgekeurde uren of verlof in deze periode.',
+  'payroll.wageLink': 'Looncategorie per werknemer',
+  'payroll.withoutWage':
+    'Op sommige dagen geen looncategorie vastgelegd voor: {names}. Hun lijnen blijven in het bestand met een lege kolom wage_category.',
+  'payroll.withoutWageLink': 'Categorieën vastleggen',
   'payroll.agencyLink': 'Facturen van uitzendkantoren: de gefactureerde uren naast de goedgekeurde',
   'agency.title': 'Facturen van uitzendkantoren',
   'agency.hint':
@@ -3378,6 +3382,54 @@ export const pagesNl: PageMessages = {
   'crewMessages.suggestedShown':
     'Vertaling voorgesteld door een vertaler en verstuurd door {name}.',
   // Controles van de inhoudingsplicht (BC3, ADR 0041).
+  'wageCategories.back': 'Loonexport',
+  'wageCategories.title': 'Looncategorieën',
+  'wageCategories.intro':
+    'Leg vast in welke categorie elke arbeider van een bouwwerkgever (PC 124) zit, en vanaf wanneer. Het loonbestand herhaalt die op de lijnen van de werknemer. De werkgever bepaalt de categorie; Flie stelt er geen voor en bewaart geen loon.',
+  'wageCategories.addTitle': 'Een categorie vastleggen',
+  'wageCategories.worker': 'Werknemer',
+  'wageCategories.workerChoose': 'Kies een werknemer',
+  'wageCategories.category': 'Categorie',
+  'wageCategories.named': 'Categorie {category}',
+  'wageCategories.foreman': 'Meestergast',
+  'wageCategories.none': 'Geen categorie opgegeven',
+  'wageCategories.crewLeader':
+    'Is ploegbaas: krijgt hulp van verschillende arbeiders en werkt zelf mee',
+  'wageCategories.from': 'Vanaf',
+  'wageCategories.add': 'Vastleggen',
+  'wageCategories.listTitle': 'Vastgelegd',
+  'wageCategories.noneToday': 'Vandaag geen categorie',
+  'wageCategories.leads': '{category}, ploegbaas',
+  'wageCategories.since': '{value}, vanaf {from}',
+  'wageCategories.remove': 'Verwijderen',
+  'wageCategories.removeOne': 'Verwijderen voor {name}: {value}',
+  'wageCategories.empty': 'Nog geen categorieën vastgelegd.',
+  'wageCategories.unknownWorker': 'Onbekende werknemer',
+  'wageCategories.added': 'Vastgelegd voor {name}: {value}.',
+  'wageCategories.removed': 'Verwijderd voor {name}: {value}.',
+  'wageCategories.dateTaken':
+    'Deze werknemer heeft al een categorie vanaf die datum. Verwijder die eerst om ze te verbeteren.',
+  'wageCategories.minimum':
+    'Flie toont het minimumuurloon niet: het verandert elk kwartaal, en Flie heeft geen cao met de huidige bedragen. Zoek het op bij de FOD Werkgelegenheid:',
+  'wageCategories.minimumLink': 'minimumlonen.be',
+  'wageCategories.source':
+    'Bron: cao van 12 juni 2014 over de arbeiderscategorieën (123570/CO/124), gewijzigd in 2019, 2020 en 2022. De omschrijvingen zijn ingekort en niet door een specialist gevalideerd.',
+  'wageCategories.hint.I':
+    'Zeer eenvoudig werk, of een starter zonder bouwdiploma van voltijds onderwijs. De werkgever beoordeelt een starter uiterlijk na 9 maanden en betaalt bij een goede beoordeling minstens categorie I A (art. 4).',
+  'wageCategories.hint.I-A':
+    'Werk van categorie I met meer dan gemiddelde bekwaamheid, of een starter met een bouwdiploma van voltijds onderwijs of na een individuele beroepsopleiding. Die starters verdienen na 6 maanden minstens categorie II en gaan binnen 24 maanden naar II A (art. 5).',
+  'wageCategories.hint.II':
+    'Niet volledig vertrouwd met een van de beroepen van categorie III en IV, of enige vaardigheid in het gewone werk (art. 6).',
+  'wageCategories.hint.II-A':
+    'Werk van categorie II met meer dan gemiddelde bekwaamheid; ook chauffeurs van voertuigen met een laadvermogen onder 18 ton (art. 7).',
+  'wageCategories.hint.III':
+    'Grondige kennis van een vak, minstens drie jaar uitgeoefend met normale vaardigheid en normaal rendement (art. 8).',
+  'wageCategories.hint.IV':
+    'Duidelijk bekwamer dan categorie III; ook bepaalde machinebestuurders met twee jaar praktijk (art. 9).',
+  'wageCategories.hint.foreman':
+    'Organiseert en leidt verschillende ploegen. Het uurloon ligt minstens 20% boven categorie IV (art. 13).',
+  'wageCategories.hint.none':
+    'Vanaf deze datum toont het loonbestand geen categorie voor de werknemer, bijvoorbeeld na een overstap naar kantoorwerk.',
   'withholding.title': 'Controles inhoudingsplicht',
   'withholding.hint':
     'Leg vast wat de officiële dienst voor de inhoudingsplicht meldde voor een bedrijf dat je betaalt. Controles worden nooit gewijzigd: leg een nieuwe vast om een fout recht te zetten.',

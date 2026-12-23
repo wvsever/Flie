@@ -1763,6 +1763,10 @@ export const pagesEn = {
   'payroll.periodCatchUp':
     'Minutes stay on the day they were worked. Hours a worker takes as catch-up rest are paid when the rest is granted (royal decree no. 213, art. 7); your payroll office applies this. For Saturday hours the 50% supplement is still paid when the hours are worked.',
   'payroll.periodEmpty': 'No approved hours or leave in this period yet.',
+  'payroll.wageLink': 'Wage categories per worker',
+  'payroll.withoutWage':
+    'No wage category recorded on some days for: {names}. Their lines stay in the file with an empty wage_category column.',
+  'payroll.withoutWageLink': 'Record categories',
   'payroll.agencyLink':
     'Agency invoices: compare the hours agencies invoice with the approved hours',
   'agency.title': 'Agency invoices',
@@ -3323,6 +3327,54 @@ export const pagesEn = {
     'This browser could not suggest a translation. Write the version yourself.',
   'crewMessages.suggestedShown': 'Translation suggested by a translator and sent by {name}.',
   // Counterparty withholding checks (BC3, ADR 0041).
+  'wageCategories.back': 'Payroll export',
+  'wageCategories.title': 'Wage categories',
+  'wageCategories.intro':
+    'Record which category each manual worker of a construction employer (PC 124) is in, and from when. The payroll file repeats it on the worker’s lines. The employer decides the category; Flie suggests none and stores no wage.',
+  'wageCategories.addTitle': 'Record a category',
+  'wageCategories.worker': 'Worker',
+  'wageCategories.workerChoose': 'Choose a worker',
+  'wageCategories.category': 'Category',
+  'wageCategories.named': 'Category {category}',
+  'wageCategories.foreman': 'Foreman (meestergast)',
+  'wageCategories.none': 'No category stated',
+  'wageCategories.crewLeader':
+    'Leads a crew (ploegbaas): helped by several workers, and works along',
+  'wageCategories.from': 'From',
+  'wageCategories.add': 'Record',
+  'wageCategories.listTitle': 'Recorded',
+  'wageCategories.noneToday': 'No category today',
+  'wageCategories.leads': '{category}, leads a crew',
+  'wageCategories.since': '{value}, from {from}',
+  'wageCategories.remove': 'Remove',
+  'wageCategories.removeOne': 'Remove for {name}: {value}',
+  'wageCategories.empty': 'No categories recorded yet.',
+  'wageCategories.unknownWorker': 'Unknown worker',
+  'wageCategories.added': 'Recorded for {name}: {value}.',
+  'wageCategories.removed': 'Removed for {name}: {value}.',
+  'wageCategories.dateTaken':
+    'This worker already has a category from that date. Remove it first to correct it.',
+  'wageCategories.minimum':
+    'Flie does not show the minimum hourly wage: it changes every quarter, and Flie has no agreement that states the current amounts. Look it up at the federal employment service:',
+  'wageCategories.minimumLink': 'minimumlonen.be',
+  'wageCategories.source':
+    'Source: collective agreement of 12 June 2014 on worker categories (123570/CO/124), as changed in 2019, 2020 and 2022. The descriptions are shortened and have not been validated by a specialist.',
+  'wageCategories.hint.I':
+    'Very simple work, or starting out without a full-time construction diploma. The employer assesses a starter after 9 months at the latest, and pays at least category I A after a good result (art. 4).',
+  'wageCategories.hint.I-A':
+    'Category I work with more than average ability, or starting out with a full-time construction diploma or after individual training in a company. Those starters earn at least category II after 6 months and move to II A within 24 months (art. 5).',
+  'wageCategories.hint.II':
+    'Not fully familiar with one of the trades of categories III and IV, or some skill in the usual work (art. 6).',
+  'wageCategories.hint.II-A':
+    'Category II work with more than average ability; also drivers of vehicles with a payload under 18 tonnes (art. 7).',
+  'wageCategories.hint.III':
+    'Thorough knowledge of a trade, practised for at least three years with normal skill and output (art. 8).',
+  'wageCategories.hint.IV':
+    'Clearly more skilled than category III; also certain machine operators with two years of practice (art. 9).',
+  'wageCategories.hint.foreman':
+    'Organises and leads several crews. The hourly wage is at least 20% above category IV (art. 13).',
+  'wageCategories.hint.none':
+    'From this date the payroll file shows no category for the worker, for example after a move to office work.',
   'withholding.title': 'Withholding checks',
   'withholding.hint':
     'Record what the official withholding-obligation service reported for a company you pay. Checks are never changed: record a new one to correct a mistake.',

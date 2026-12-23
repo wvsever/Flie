@@ -179,6 +179,8 @@ import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as counterpartyPayments from '../application/counterparty-payments';
 import { D1CounterpartyPaymentStore } from './adapters/d1-counterparty-payment-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
+import * as wageCategories from '../application/wage-categories';
+import { D1WageCategoryStore } from './adapters/d1-wage-category-store';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
 import * as workRulesHours from '../application/work-rules-hours';
 import { D1WorkRulesHoursStore } from './adapters/d1-work-rules-hours-store';
@@ -1806,6 +1808,32 @@ const WORKING_TIME_ARRANGEMENT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Wage categories per worker, from a date (BC35, ADR 0077). */
+function wageCategoryDeps(c: Context): wageCategories.WageCategoryDeps {
+  return {
+    categories: new D1WageCategoryStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+  };
+}
+
+const WAGE_CATEGORY_HANDLERS = {
+  'wageCategories.list': siteRead(
+    (c) => wageCategories.listWageCategories(wageCategoryDeps(c), c.actor),
+    (value) => value,
+  ),
+  'wageCategories.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await wageCategories.addWageCategory(wageCategoryDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'wageCategory.remove': siteRead(
+    (c) => wageCategories.removeWageCategory(wageCategoryDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** The hours the company's work rules state, from a date (BC41, ADR 0063). */
 function workRulesDeps(c: Context): workRulesHours.WorkRulesHoursDeps {
   return { workRules: new D1WorkRulesHoursStore(c.env.DB), clock: c.sites.clock };
@@ -2916,6 +2944,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
+  ...WAGE_CATEGORY_HANDLERS,
   ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,
@@ -3035,6 +3064,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     planning: new D1PlanningStore(env.DB),
     absenceRequests: new D1AbsenceRequestStore(env.DB),
     payroll: new D1PayrollStore(env.DB),
+    wageCategories: new D1WageCategoryStore(env.DB),
     retention: new D1RetentionStore(env.DB),
     objects: objectStore(env),
     sha256Hex: sha256OfBytes,
