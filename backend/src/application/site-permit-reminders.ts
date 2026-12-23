@@ -16,13 +16,15 @@ import type { Clock, Random } from './identity-ports';
 import type { MailSender } from './mail-ports';
 import { mailReminders, REMINDERS_PER_NIGHT } from './reminder-mail';
 import type { SiteStore } from './site-ports';
-import type { PermitReminderRecord, SitePermitStore } from './site-permits';
+import type { PermitReminderRecord, SitePermitSettings, SitePermitStore } from './site-permits';
 
 /** At most this many e-mails a night, all kinds together; the rest go the next night. */
 export { REMINDERS_PER_NIGHT };
 
 export interface PermitReminderDeps {
   readonly permits: SitePermitStore;
+  /** Settings already read in the same run; read from the store when left out. */
+  readonly settings?: () => Promise<SitePermitSettings | null>;
   readonly store: Pick<SiteStore, 'getWorksite'>;
   readonly clock: Clock;
   readonly random: Random;
@@ -39,7 +41,7 @@ export type PermitReminderRun =
 
 /** Counts only, so the log holds no permit or personal data. */
 export async function sendPermitReminders(deps: PermitReminderDeps): Promise<PermitReminderRun> {
-  const settings = await deps.permits.settings();
+  const settings = await (deps.settings?.() ?? deps.permits.settings());
   if (settings === null || !settings.emailReminders) return { run: 'off' };
   const mail = deps.mail;
   if (mail === null) return { run: 'no-mail' };

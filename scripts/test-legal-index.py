@@ -121,7 +121,9 @@ class LegalIndexTests(unittest.TestCase):
             (b'\xef\xbb\xbf<meta charset="latin1"><p>example</p>', "conflicts"),
             (b'\xff\xfe<p>example</p>', "unsupported"),
             (b'<meta charset="latin1"><p>caf\xc3\xa9</p>', "ambiguous"),
-            (b'<meta charset="latin1"><p>abc\x81</p>', "ambiguous"),
+            (b'<meta charset="latin1"><p>abc\x81</p>', "undefined in Windows-1252"),
+            (b'<meta charset="latin1"><p>caf\xe9 l\xe2\x80\x99objet</p>', "UTF-8 sequences"),
+            (b'<meta charset="latin1"><p>caf\xe9 \xc3\x89tat</p>', "UTF-8 sequences"),
             (b'<p>caf\xe9</p>', "utf-8"),
             (b'<meta charset="utf-8"><p>caf\xe9</p>', "utf-8"),
             (b'<p>&#65533;</p>', "replacement"),
@@ -130,6 +132,19 @@ class LegalIndexTests(unittest.TestCase):
             with self.subTest(raw=raw):
                 with self.assertRaisesRegex(ValueError, expected):
                     index.corrected_html_blocks(raw)
+
+    def test_latin1_label_with_windows_1252_punctuation_keeps_accents(self):
+        # As on Official Gazette pages: one bullet byte must not cost every accent on the page.
+        for label in ("ISO-8859-1", "latin1"):
+            with self.subTest(label=label):
+                raw = (f'<meta http-equiv="Content-Type" content="text/html; charset={label}">'
+                       "<p>Art. 1. Één geïsoleerde kabel, 40 °C.</p><p>• “coördinatie” – 5 €</p>").encode("cp1252")
+                blocks, notes = index.extract(pathlib.Path("test.html"), raw)
+                self.assertEqual(notes, [])
+                self.assertEqual([b.text for b in blocks],
+                                 ["Art. 1. Één geïsoleerde kabel, 40 °C.", "• “coördinatie” – 5 €"])
+                source, legacy = self.source(), index.html_blocks(index.historical_html(raw))
+                self.assertEqual(index.passages(source, blocks), index.passages(source, legacy))
 
     def test_corrected_text_keeps_historical_ranges_ids_and_quotations(self):
         # Read as UTF-8, the section sign of "\u00a7 2." was lost and started no paragraph range.

@@ -14,12 +14,15 @@ interface Row {
   last_used_at: string | null;
   revoked_at: string | null;
   version: number;
+  client_id: string | null;
+  creator_is_administrator: number;
 }
 
 // Never the key hash: only WHERE clauses read it.
 const SELECT = `SELECT a.id, a.display_name, a.company_papers, a.worker_papers, a.key_days,
     a.key_expires_at, a.created_by, u.display_name AS created_by_name, a.created_at,
-    a.last_used_at, a.revoked_at, a.version
+    a.last_used_at, a.revoked_at, a.version, a.client_id,
+    (u.status = 'active' AND u.role = 'admin') AS creator_is_administrator
   FROM agents a JOIN users u ON u.id = a.created_by`;
 
 const toAgent = (r: Row): StoredAgent => ({
@@ -35,6 +38,8 @@ const toAgent = (r: Row): StoredAgent => ({
   lastUsedAt: r.last_used_at,
   revokedAt: r.revoked_at,
   version: r.version,
+  clientId: r.client_id,
+  creatorIsAdministrator: r.creator_is_administrator === 1,
 });
 
 const isUniqueViolation = (error: unknown): boolean =>
@@ -110,6 +115,70 @@ export class D1AgentStore implements AgentStore {
     }
   }
 
+  async connect(
+    actorId: string,
+    clientId: string,
+    agent: NewAgent,
+    unusableHash: string,
+    maxAgents: number,
+  ): Promise<{ readonly id: string } | 'too-many' | 'busy'> {
+    const current = await this.db
+      .prepare(
+        'SELECT id FROM agents WHERE created_by = ? AND client_id = ? AND revoked_at IS NULL',
+      )
+      .bind(actorId, clientId)
+      .first<{ id: string }>();
+    if (current !== null) {
+      const [renewed] = await this.db.batch([
+        this.db
+          .prepare(
+            `UPDATE agents SET display_name = ?, company_papers = ?, worker_papers = ?,
+               key_expires_at = ?, key_days = ?, version = version + 1
+             WHERE id = ? AND revoked_at IS NULL`,
+          )
+          .bind(
+            agent.displayName,
+            Number(agent.companyPapers),
+            Number(agent.workerPapers),
+            agent.keyExpiresAt,
+            agent.keyDays,
+            current.id,
+          ),
+        this.audit(actorId, 'agent.reconnected', current.id, agent.createdAt),
+      ]);
+      return changed(renewed) ? current : 'busy';
+    }
+    try {
+      const [inserted] = await this.db.batch([
+        this.db
+          .prepare(
+            `INSERT INTO agents (id, display_name, company_papers, worker_papers, key_hash,
+               key_expires_at, key_days, created_by, created_at, client_id)
+             SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+             WHERE (SELECT count(*) FROM agents WHERE revoked_at IS NULL) < ?`,
+          )
+          .bind(
+            agent.id,
+            agent.displayName,
+            Number(agent.companyPapers),
+            Number(agent.workerPapers),
+            unusableHash,
+            agent.keyExpiresAt,
+            agent.keyDays,
+            actorId,
+            agent.createdAt,
+            clientId,
+            maxAgents,
+          ),
+        this.audit(actorId, 'agent.connected', agent.id, agent.createdAt),
+      ]);
+      return changed(inserted) ? { id: agent.id } : 'too-many';
+    } catch (error: unknown) {
+      if (isUniqueViolation(error)) return 'busy';
+      throw error;
+    }
+  }
+
   async replaceKey(
     actorId: string,
     id: string,
@@ -121,7 +190,7 @@ export class D1AgentStore implements AgentStore {
       this.db
         .prepare(
           `UPDATE agents SET key_hash = ?, key_days = ?, key_expires_at = ?, version = version + 1
-           WHERE id = ? AND version = ? AND revoked_at IS NULL`,
+           WHERE id = ? AND version = ? AND revoked_at IS NULL AND client_id IS NULL`,
         )
         .bind(key.hash, key.days, key.expiresAt, id, expectedVersion),
       this.audit(actorId, 'agent.key-replaced', id, now),
@@ -145,12 +214,21 @@ export class D1AgentStore implements AgentStore {
            WHERE agent_id = ? AND state = 'waiting'`,
         )
         .bind(now, actorId, id),
+      // The tokens of a connected assistant (ADR 0076). ';' is the character after ':'.
+      this.db
+        .prepare(
+          `DELETE FROM oauth_records WHERE (key >= 'grant:' || ?1 || ':' AND key < 'grant:' || ?1 || ';')
+             OR (key >= 'token:' || ?1 || ':' AND key < 'token:' || ?1 || ';')`,
+        )
+        .bind(id),
     ]);
   }
 
   async findByKeyHash(keyHash: string, now: string): Promise<StoredAgent | null> {
     const row = await this.db
-      .prepare(`${SELECT} WHERE a.key_hash = ? AND a.revoked_at IS NULL AND a.key_expires_at > ?`)
+      .prepare(
+        `${SELECT} WHERE a.key_hash = ? AND a.client_id IS NULL AND a.revoked_at IS NULL AND a.key_expires_at > ?`,
+      )
       .bind(keyHash, now)
       .first<Row>();
     return row === null ? null : toAgent(row);
