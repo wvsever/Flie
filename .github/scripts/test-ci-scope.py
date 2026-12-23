@@ -146,6 +146,16 @@ class ScopeTests(unittest.TestCase):
                         "history-reconciliation.schema.json", "nested/hr-" + "a" * 64 + ".json"):
             self.assertEqual(scope.classify_ci([directory + invalid]), "full", invalid)
 
+    def test_evidence_repair_content_routes_legal_only(self):
+        # PR 1256 added one such record and ran the full application suite.
+        directory = "docs/legal-knowledge/review/evidence-repairs/"
+        path = directory + "er-" + "a" * 64 + ".json"
+        self.assertEqual(scope.classify([path]), "legal")
+        self.assertEqual(scope.classify_ci([path, "backend/src/index.ts"]), "full")
+        self.assertEqual(scope.classify_ci([path, "scripts/legalfactory/repair_publication.py"]), "legal-tooling")
+        for invalid in ("er-bad.json", "er-" + "a" * 63 + ".json", "repair.schema.json", "nested/er-" + "a" * 64 + ".json"):
+            self.assertEqual(scope.classify_ci([directory + invalid]), "full", invalid)
+
     def test_lr7_assessment_records(self):
         # PR 374 ran all six browser shards for digest-bound assessment data.
         assessment = "docs/legal-knowledge/review/assessments/qa-" + "a" * 64 + ".json"
