@@ -43,6 +43,8 @@ export interface PlannedDays {
 /** Draft shifts and absences, and the immutable published revisions. */
 export interface PlanningStore {
   shiftsBetween(from: string, to: string): Promise<PlannedShift[]>;
+  /** Every shift at these sites from the day on, by date; never cut off. */
+  shiftsAtSites(siteIds: readonly string[], from: string): Promise<PlannedShift[]>;
   shiftsOn(workerId: string, date: string): Promise<PlannedShift[]>;
   getShift(id: string): Promise<PlannedShift | null>;
   /** 'duplicate-id' when the id exists. Writes an audit event. */

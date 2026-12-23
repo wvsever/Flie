@@ -3599,6 +3599,14 @@ export const pagesNl: PageMessages = {
     'De grens voor een detachering is hier onbekend: de tekst ervan is niet in Flie bewaard.',
   'ready.months.how':
     'Flie telt kalendermaanden met een geplande dag, of een dag gewerkt in een goedgekeurde week, op een werf in dat land. De 24 maanden zijn de verwachte duur van één detachering, geen lopend totaal, dus deze telling is alleen een richtlijn. Flie weet niet waar een detachering begint of eindigt en beslist niets: vraag het je sociaal secretariaat of adviseur. Dit zijn niet de 24 maanden van een Limosa-melding, die gaat over werk in België.',
+  'ready.replace.title': 'Mogelijke vervanging van een gedetacheerde werknemer',
+  'ready.replace.line':
+    'De eerste geplande of gewerkte dag van {name} op {site} is {first}, na de laatste geplande dag daar van {earlier} ({last}).',
+  'ready.replace.rule':
+    'Gaat het om een vervanging, vraag het dan aan je sociaal secretariaat of adviseur voor het werk begint: volgens art. 12 van Verordening (EG) nr. 883/2004, zoals het geldt voor detacheringen die voor 2 november 2028 beginnen, blijft een werknemer die een andere gedetacheerde persoon vervangt niet onder de sociale zekerheid van het uitzendende land. De planning zegt niet wie wie vervangt; Flie vergelijkt alleen deze dagen en beslist niets. Niet nagekeken door een specialist.',
+  'ready.a1.request':
+    'Een werkgever vraagt een A1-attest aan bij de RSZ via de eigen dienst van de RSZ, met een beveiligde aanmelding. Flie vraagt niets aan.',
+  'ready.a1.link': 'RSZ: werken in het buitenland',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Onkostenbonnen om na te kijken',
   'expenseReceipts.cardTitle': 'Onkosten',
