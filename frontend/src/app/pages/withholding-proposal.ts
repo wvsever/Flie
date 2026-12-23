@@ -6,9 +6,15 @@ import {
   input,
   linkedSignal,
   type WritableSignal,
+  type OnInit,
 } from '@angular/core';
+import { Router } from '@angular/router';
+import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { PaymentDrafts } from '../shared/payment-draft';
+import { InvoicePrefills } from '../shared/payment-prefill';
+import { localToday } from '../shared/today';
 import { formatMoney, parseCents, plainAmount } from './invoice-rules';
 import {
   proposalCsv,
@@ -27,7 +33,8 @@ type Texts = Readonly<Partial<Record<Regime, string>>>;
  * The proposed withholding on a payment (BC34, ADR 0073), under the advice for a company whose
  * check reported an obligation. The office types the payment and what the official service shows,
  * confirms or changes each amount and downloads the list for the bank or accountant. Everything
- * stays in this page: nothing is stored, sent, paid or blocked.
+ * stays in this page until the office takes the confirmed amounts to the payments page and saves
+ * them there. Nothing is sent, paid or blocked.
  */
 @Component({
   selector: 'flie-withholding-proposal',
@@ -216,6 +223,11 @@ type Texts = Readonly<Partial<Record<Regime, string>>>;
           <button type="button" class="btn btn-secondary" (click)="download()">
             {{ i18n.t('withholdingProposal.download') }}
           </button>
+          @if (mayRecord()) {
+            <button type="button" class="btn btn-secondary" (click)="record()">
+              {{ i18n.t('withholdingProposal.record') }}
+            </button>
+          }
         } @else {
           <p class="small notice-error" role="status">
             {{ i18n.t('withholdingProposal.badConfirmed') }}
@@ -233,8 +245,12 @@ type Texts = Readonly<Partial<Record<Regime, string>>>;
     </form>
   `,
 })
-export class WithholdingProposal {
+export class WithholdingProposal implements OnInit {
   protected readonly i18n = inject(I18n);
+  private readonly router = inject(Router);
+  private readonly drafts = inject(PaymentDrafts);
+  private readonly prefills = inject(InvoicePrefills);
+  private readonly company = inject(CompanyProfile);
   readonly companyNumber = input.required<string>();
   readonly companyName = input.required<string>();
   readonly paymentDay = input.required<string>();
@@ -261,6 +277,17 @@ export class WithholdingProposal {
   /** Another company starts empty: one company's invoice never carries over to the next. */
   private perCompany<T>(initial: () => T): WritableSignal<T> {
     return linkedSignal({ source: () => this.companyNumber(), computation: initial });
+  }
+
+  /** A supplier's document the office came from fills in its amounts, as one full payment. */
+  ngOnInit(): void {
+    const document = this.prefills.take(this.companyNumber());
+    if (document === null) return;
+    this.kind.set(document.kind);
+    this.reference.set(document.number);
+    this.invoice.set(plainAmount(document.netCents));
+    this.payment.set(plainAmount(document.netCents));
+    this.vat.set(plainAmount(document.vatCents));
   }
 
   private readonly vatCents = computed(() => parseCents(this.vat()));
@@ -320,6 +347,32 @@ export class WithholdingProposal {
     if (withheldCents > paymentCents) return null;
     return { withheldCents, restCents: paymentCents + (this.vatCents() ?? 0) - withheldCents };
   });
+
+  /** Only a payment made can be recorded, so not one planned for a later day. */
+  protected readonly mayRecord = computed(
+    () => this.paymentDay() <= localToday(this.company.timeZone()),
+  );
+
+  /** Fills in the payment on the payments page; the office saves it there. */
+  protected record(): void {
+    const confirmed = this.confirmed();
+    const rest = this.rest();
+    if (confirmed === null || rest === null) return;
+    this.drafts.put({
+      companyNumber: this.companyNumber(),
+      paidOn: this.paymentDay(),
+      amountCents: rest.restCents,
+      invoiceReference: this.reference().trim(),
+      withheld: {
+        rszCents: confirmed.rsz ?? 0,
+        taxCents: confirmed.tax ?? 0,
+        rsvzCents: confirmed.rsvz ?? 0,
+      },
+    });
+    void this.router.navigate(['/withholding-checks/payments'], {
+      queryParams: { number: this.companyNumber() },
+    });
+  }
 
   protected show(regime: Regime, checked: boolean): void {
     this.shown.update((shown) => ({ ...shown, [regime]: checked }));

@@ -174,6 +174,50 @@ describe('SiteCoordinationCard', () => {
     expect(JSON.stringify(request.request.body)).not.toContain('Kim');
   });
 
+  // ADR 0046 amendment on annex II: the twelve items, for the office to copy.
+  it('shows and copies the prior notice’s items, marking what Flie does not know', async () => {
+    const { http, fixture, root } = await render(ROOF, true);
+    fixture.componentRef.setInput('address', 'Example Street 1');
+    fixture.componentRef.setInput('projectId', 'p1');
+    await settle(fixture);
+    const press = (label: string): void => {
+      [...root.querySelectorAll('button')]
+        .find((button) => button.textContent.trim() === label)
+        ?.click();
+    };
+    press('Show the data for the prior notice');
+    http.expectOne('/api/v1/projects/p1/chain').flush({
+      parties: [{ role: 'client', name: 'Owner (synthetic)', companyNumber: null }],
+    });
+    await settle(fixture);
+    const items = [...root.querySelectorAll('[data-annex] li')].map((item) =>
+      item.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(items).toHaveLength(12);
+    expect(items[1]).toBe('Full address of the site: Example Street 1');
+    expect(items[2]).toContain('Owner (synthetic) Add the rest of these details');
+    expect(items[3]).toBe('Nature of the construction: Not known in Flie; fill it in.');
+    expect(items[8]).toContain('8 working days');
+    expect(root.textContent).toContain('Flie sends no notice');
+
+    let written = '';
+    vi.stubGlobal('navigator', {
+      clipboard: {
+        writeText: (text: string) => {
+          written = text;
+          return Promise.resolve();
+        },
+      },
+    });
+    press('Copy as text');
+    await settle(fixture);
+    vi.unstubAllGlobals();
+    expect(written.split('\n')).toHaveLength(12);
+    expect(written).toContain('2. Full address of the site: Example Street 1\n');
+    expect(written).toContain('4. Nature of the construction: Not known in Flie; fill it in.');
+    expect(root.textContent).toContain('Copied.');
+  });
+
   it('counts from the plan and the chain into the form, without saving (BC37)', async () => {
     const { root, http, fixture } = await render(UNKNOWN, true);
     fixture.componentRef.setInput('projectId', 'p1');

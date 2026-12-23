@@ -264,7 +264,13 @@ describe('who sees site permits', () => {
 describe("the office's own dates", () => {
   it('records, changes and clears the three dates, and audits none of them', async () => {
     const created = await permit(
-      await add({ ...container, noticePostedOn: '2026-11-20', mustStartBy: '2028-11-15' }),
+      await add({
+        ...container,
+        noticePostedOn: '2026-11-20',
+        mustStartBy: '2028-11-15',
+        gipodReference: 'SYNTH-GIPOD-0001',
+        gipodEnteredOn: '2026-10-28',
+      }),
     );
     expect(created).toMatchObject({
       noticePostedOn: '2026-11-20',
@@ -274,13 +280,21 @@ describe("the office's own dates", () => {
     const changed = await call(`/api/v1/site-permits/${created.id}`, {
       method: 'PATCH',
       cookie: admin,
-      body: { startLetterSentOn: '2026-11-22', mustStartBy: null, version: 1 },
+      body: {
+        startLetterSentOn: '2026-11-22',
+        mustStartBy: null,
+        gipodRequestedOn: '2026-09-10',
+        version: 1,
+      },
     });
     expect(changed.status).toBe(200);
     expect(await json<Permit>(changed)).toMatchObject({
       noticePostedOn: '2026-11-20',
       startLetterSentOn: '2026-11-22',
       mustStartBy: null,
+      gipodReference: 'SYNTH-GIPOD-0001',
+      gipodRequestedOn: '2026-09-10',
+      gipodEnteredOn: '2026-10-28',
       validUntil: container.validUntil,
       version: 2,
     });
@@ -290,7 +304,7 @@ describe("the office's own dates", () => {
       "SELECT metadata FROM audit_events WHERE resource_type = 'site-permit'",
     ).all<{ metadata: string }>();
     for (const row of audit.results)
-      for (const value of ['2026-11-20', '2026-11-22', '2028-11-15'])
+      for (const value of ['2026-11-20', '2026-11-22', '2028-11-15', '2026-09-10', 'SYNTH-GIPOD'])
         expect(row.metadata).not.toContain(value);
   });
 });
@@ -304,6 +318,9 @@ describe("the crew's view on Today", () => {
     noticePostedOn: addDays(today(), -30),
     startLetterSentOn: addDays(today(), -20),
     mustStartBy: addDays(today(), 700),
+    gipodReference: 'SYNTH-GIPOD-0001',
+    gipodRequestedOn: addDays(today(), -70),
+    gipodEnteredOn: addDays(today(), -40),
   });
 
   interface CrewListing {
@@ -335,8 +352,14 @@ describe("the crew's view on Today", () => {
         validFrom: addDays(today(), -7),
         validUntil: addDays(today(), 7),
         conditions: container.conditions,
+        region: null,
       },
     ]);
+    await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE id = ?")
+      .bind(SITE.harbour)
+      .run();
+    const flemish = await json<CrewListing>(await mine(employee));
+    expect(flemish.permits).toEqual([expect.objectContaining({ region: 'flanders' })]);
     const one = await mine(employee, `?worksiteId=${SITE.harbour}`);
     expect(one.status).toBe(200);
     expect((await json<CrewListing>(one)).permits).toHaveLength(1);

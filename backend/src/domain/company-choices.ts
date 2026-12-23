@@ -35,6 +35,12 @@ export const CHOICE_ADVICES: readonly ChoiceAdvice[] = [
   'lawyer',
   'other',
 ];
+/**
+ * Whether the company's normal activity is on the list of art. 1 of the royal decree of
+ * 16 December 1981 on wages lost to bad weather (BC6, ADR 0091), or null (not known, the default).
+ */
+export type WeatherListActivity = 'yes' | 'no';
+export const WEATHER_LIST_ACTIVITIES: readonly WeatherListActivity[] = ['yes', 'no'];
 export const WITHHOLDING_YEARS_MIN = 1;
 export const WITHHOLDING_YEARS_MAX = 30;
 
@@ -65,6 +71,12 @@ export interface CompanyChoiceValues {
   readonly workerTrips: boolean;
   readonly workerMaterials: boolean;
   readonly workerSignature: boolean;
+  /** Today shows the company's first-aid card (BC44, ADR 0065 amendment of 23 December 2026). */
+  readonly workerFirstAid: boolean;
+  /** Workers record deliveries of ordered material (BC13, ADR 0086). */
+  readonly workerDeliveries: boolean;
+  /** Drivers read until when their vehicle's inspection certificate is valid (ADR 0049). */
+  readonly workerVehiclePapers: boolean;
   /**
    * The company's own count for the economic-unemployment notice, or null (unknown, the default).
    * Shown as the company's unvalidated value; it changes the page's advice only.
@@ -72,9 +84,48 @@ export interface CompanyChoiceValues {
   readonly economicNoticeCount: EconomicNoticeCount | null;
   /** On whose advice the count was chosen, where given. */
   readonly economicNoticeAdvice: ChoiceAdvice | null;
+  /** Whether the site diary offers the cold and heat tick list (BC37, ADR 0051 amendment). */
+  readonly diaryTemperature: boolean;
+  /**
+   * Whether the daily travel page adds up each worker's kilometres of a year towards the PC 124
+   * mobility day (ADR 0077 amendment); off by default.
+   */
+  readonly mobilityCount: boolean;
+  /** Regional rules shown on a site's page, each its own choice (BC39, ADR 0093). */
+  readonly regionalDust: boolean;
+  readonly regionalDewatering: boolean;
+  /**
+   * Whether the ready-to-start check notes planned ground works with no plans recorded as received
+   * (ADR 0069). On by default, as accepted on 16 December 2026; each company may switch it off.
+   */
+  readonly groundPlansNote: boolean;
+  /**
+   * Whether the company keeps its register of equipment inspections in Flie (BC37, ADR 0111). Off
+   * by default; while off the server lists and adds none, and what is there stays.
+   */
+  readonly equipmentRegister: boolean;
+  /**
+   * Whether the company keeps its log of accidents and first aid in Flie (BC37, ADR 0112): data
+   * about a named worker's health. Off by default; while off the server lists and adds nothing.
+   */
+  readonly accidentLog: boolean;
+  /** Years a line of that log is kept, also while it is off; the company's own choice. */
+  readonly accidentYears: number;
+  /**
+   * Whether the 1981 decree's list covers the company's work, as the company answers. Null only
+   * changes wording; 'no' also keeps hours lost to a weather stop out of the payroll file.
+   */
+  readonly weatherListActivity: WeatherListActivity | null;
+  /**
+   * Whether administrators record, per posted worker, the day they saw the Limosa receipt (ADR
+   * 0031 amendment of 23 December 2026). Off by default: nothing is recorded or shown.
+   */
+  readonly limosaSeen: boolean;
+  readonly regionalWalloonSoil: boolean;
+  readonly regionalBrusselsSoil: boolean;
 }
 
-/** The six worker-screen choices, in page order; one card on the page holds them. */
+/** The worker-screen choices, in page order; one card on the page holds them. */
 export const WORKER_SCREEN_FIELDS = [
   'workerExpenseReceipts',
   'workerTimeOff',
@@ -82,10 +133,18 @@ export const WORKER_SCREEN_FIELDS = [
   'workerTrips',
   'workerMaterials',
   'workerSignature',
+  'workerFirstAid',
+  'workerDeliveries',
+  'workerVehiclePapers',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 
-/** What a worker's phone shows, as the phone learns it from GET /me/day. */
+/**
+ * What a worker's phone shows, as the phone learns it from GET /me/day. The first-aid card is not
+ * here: the day carries the card itself while its choice is on.
+ The driver's note is not
+ * here: GET /me/vehicles carries the date itself while its choice is on.
+ */
 export interface WorkerScreens {
   readonly expenseReceipts: boolean;
   readonly timeOff: boolean;
@@ -93,6 +152,7 @@ export interface WorkerScreens {
   readonly trips: boolean;
   readonly materials: boolean;
   readonly signature: boolean;
+  readonly deliveries: boolean;
 }
 
 export function workerScreens(values: CompanyChoiceValues): WorkerScreens {
@@ -103,6 +163,7 @@ export function workerScreens(values: CompanyChoiceValues): WorkerScreens {
     trips: values.workerTrips,
     materials: values.workerMaterials,
     signature: values.workerSignature,
+    deliveries: values.workerDeliveries,
   };
 }
 
@@ -115,7 +176,15 @@ export type ChoiceCard =
   | 'invoiceArchive'
   | 'workerInvoiceFields'
   | 'workerScreens'
-  | 'economicNotice';
+  | 'economicNotice'
+  | 'diaryTemperature'
+  | 'mobilityCount'
+  | 'regionalRules'
+  | 'groundPlansNote'
+  | 'equipmentRegister'
+  | 'accidentLog'
+  | 'weatherList'
+  | 'limosaSeen';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -125,6 +194,14 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'workerInvoiceFields',
   'workerScreens',
   'economicNotice',
+  'diaryTemperature',
+  'mobilityCount',
+  'regionalRules',
+  'groundPlansNote',
+  'equipmentRegister',
+  'accidentLog',
+  'weatherList',
+  'limosaSeen',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -154,8 +231,24 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  workerFirstAid: false,
+  workerDeliveries: false,
+  workerVehiclePapers: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
+  diaryTemperature: false,
+  mobilityCount: false,
+  // Shown since ADR 0075, before the choice existed; a further rule starts off.
+  regionalDust: true,
+  regionalDewatering: false,
+  groundPlansNote: true,
+  equipmentRegister: false,
+  accidentLog: false,
+  accidentYears: 10,
+  weatherListActivity: null,
+  limosaSeen: false,
+  regionalWalloonSoil: false,
+  regionalBrusselsSoil: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -169,6 +262,14 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     workerInvoiceFields: null,
     workerScreens: null,
     economicNotice: null,
+    diaryTemperature: null,
+    mobilityCount: null,
+    regionalRules: null,
+    groundPlansNote: null,
+    equipmentRegister: null,
+    accidentLog: null,
+    weatherList: null,
+    limosaSeen: null,
   },
   version: 0,
 };
@@ -177,9 +278,10 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `paymentYears`, `workerInvoiceFields`, a worker-screen choice or the economic-unemployment count,
- * from a page saved before that choice existed, keeps the current value; null clears the count to
- * unknown.
+ * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
+ * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, the equipment register, the
+ * accident log or its years or the weather-list answer, from a page saved before that choice existed,
+ * keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
   body: Readonly<Record<string, unknown>>,
@@ -230,6 +332,41 @@ export function readChoiceValues(
     'economicNoticeAdvice' in body ? body['economicNoticeAdvice'] : current.economicNoticeAdvice;
   if (advice !== null && !(CHOICE_ADVICES as readonly unknown[]).includes(advice))
     return { ok: false, field: 'economicNoticeAdvice' };
+  const temperature = body['diaryTemperature'] ?? current.diaryTemperature;
+  if (typeof temperature !== 'boolean') return { ok: false, field: 'diaryTemperature' };
+  const mobility = body['mobilityCount'] ?? current.mobilityCount;
+  if (typeof mobility !== 'boolean') return { ok: false, field: 'mobilityCount' };
+  const dust = body['regionalDust'] ?? current.regionalDust;
+  if (typeof dust !== 'boolean') return { ok: false, field: 'regionalDust' };
+  const dewatering = body['regionalDewatering'] ?? current.regionalDewatering;
+  if (typeof dewatering !== 'boolean') return { ok: false, field: 'regionalDewatering' };
+  const groundPlansNote = body['groundPlansNote'] ?? current.groundPlansNote;
+  if (typeof groundPlansNote !== 'boolean') return { ok: false, field: 'groundPlansNote' };
+  const equipmentRegister = body['equipmentRegister'] ?? current.equipmentRegister;
+  if (typeof equipmentRegister !== 'boolean') return { ok: false, field: 'equipmentRegister' };
+  const accidentLog = body['accidentLog'] ?? current.accidentLog;
+  if (typeof accidentLog !== 'boolean') return { ok: false, field: 'accidentLog' };
+  const accidentYears = body['accidentYears'] ?? current.accidentYears;
+  if (
+    typeof accidentYears !== 'number' ||
+    !Number.isInteger(accidentYears) ||
+    accidentYears < WITHHOLDING_YEARS_MIN ||
+    accidentYears > WITHHOLDING_YEARS_MAX
+  )
+    return { ok: false, field: 'accidentYears' };
+  const weatherList =
+    'weatherListActivity' in body ? body['weatherListActivity'] : current.weatherListActivity;
+  if (
+    weatherList !== null &&
+    !(WEATHER_LIST_ACTIVITIES as readonly unknown[]).includes(weatherList)
+  )
+    return { ok: false, field: 'weatherListActivity' };
+  const limosaSeen = body['limosaSeen'] ?? current.limosaSeen;
+  if (typeof limosaSeen !== 'boolean') return { ok: false, field: 'limosaSeen' };
+  const walloonSoil = body['regionalWalloonSoil'] ?? current.regionalWalloonSoil;
+  if (typeof walloonSoil !== 'boolean') return { ok: false, field: 'regionalWalloonSoil' };
+  const brusselsSoil = body['regionalBrusselsSoil'] ?? current.regionalBrusselsSoil;
+  if (typeof brusselsSoil !== 'boolean') return { ok: false, field: 'regionalBrusselsSoil' };
   return {
     ok: true,
     values: {
@@ -244,6 +381,18 @@ export function readChoiceValues(
       economicNoticeCount: count as EconomicNoticeCount | null,
       // An adviser without a count says nothing: unknown stays without one.
       economicNoticeAdvice: count === null ? null : (advice as ChoiceAdvice | null),
+      diaryTemperature: temperature,
+      mobilityCount: mobility,
+      regionalDust: dust,
+      regionalDewatering: dewatering,
+      groundPlansNote,
+      equipmentRegister,
+      accidentLog,
+      accidentYears,
+      weatherListActivity: weatherList as WeatherListActivity | null,
+      limosaSeen,
+      regionalWalloonSoil: walloonSoil,
+      regionalBrusselsSoil: brusselsSoil,
     },
   };
 }
@@ -272,6 +421,16 @@ export function changedCards(
     before.economicNoticeAdvice !== after.economicNoticeAdvice
   )
     changed.push('economicNotice');
+  if (before.diaryTemperature !== after.diaryTemperature) changed.push('diaryTemperature');
+  if (before.mobilityCount !== after.mobilityCount) changed.push('mobilityCount');
+  if (REGIONAL_RULE_FIELDS.some((field) => before[field] !== after[field]))
+    changed.push('regionalRules');
+  if (before.groundPlansNote !== after.groundPlansNote) changed.push('groundPlansNote');
+  if (before.equipmentRegister !== after.equipmentRegister) changed.push('equipmentRegister');
+  if (before.accidentLog !== after.accidentLog || before.accidentYears !== after.accidentYears)
+    changed.push('accidentLog');
+  if (before.weatherListActivity !== after.weatherListActivity) changed.push('weatherList');
+  if (before.limosaSeen !== after.limosaSeen) changed.push('limosaSeen');
   return changed;
 }
 
@@ -332,4 +491,33 @@ export function issuedInvoiceArchiveUntilSql(
   years = String(INVOICE_ARCHIVE_YEARS),
 ): string {
   return `printf('%04d-12-31', CAST(${year} AS INTEGER) + ${years})`;
+}
+
+/** The regional site rules Flie holds; each is shown only where its region and its choice allow. */
+export type RegionalRule = 'dust' | 'dewatering' | 'walloon-soil' | 'brussels-soil';
+
+export const REGIONAL_RULE_FIELDS = [
+  'regionalDust',
+  'regionalDewatering',
+  'regionalWalloonSoil',
+  'regionalBrusselsSoil',
+] as const satisfies readonly (keyof CompanyChoiceValues)[];
+
+const REGIONAL_RULES: Readonly<
+  Record<(typeof REGIONAL_RULE_FIELDS)[number], { rule: RegionalRule; region: string }>
+> = {
+  regionalDust: { rule: 'dust', region: 'flanders' },
+  regionalDewatering: { rule: 'dewatering', region: 'flanders' },
+  regionalWalloonSoil: { rule: 'walloon-soil', region: 'wallonia' },
+  regionalBrusselsSoil: { rule: 'brussels-soil', region: 'brussels' },
+};
+
+/** The rules a site's page shows; none while the site's region is not recorded. */
+export function regionalRulesFor(
+  region: string | null,
+  choices: Pick<CompanyChoiceValues, (typeof REGIONAL_RULE_FIELDS)[number]>,
+): readonly RegionalRule[] {
+  return REGIONAL_RULE_FIELDS.filter(
+    (field) => choices[field] && REGIONAL_RULES[field].region === region,
+  ).map((field) => REGIONAL_RULES[field].rule);
 }

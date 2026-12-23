@@ -1,0 +1,67 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { I18n } from '../i18n/i18n.service';
+import type { WeatherStop } from '../shared/weather-stops';
+import { must } from '../testing/must';
+import { settle } from '../testing/settle';
+import { WeatherMonth } from './weather-month';
+
+const stop = (date: string, weather: WeatherStop['weather']): WeatherStop => ({
+  id: date,
+  worksiteId: 's1',
+  siteLabel: 'Harbour Lane 12',
+  date,
+  weather,
+  stoppedAt: `${date}T09:00:00.000Z`,
+  resumedAt: null,
+  keptAvailable: false,
+  withdrawn: false,
+  version: 1,
+  recordedByName: 'Sam',
+  recordedAt: `${date}T09:00:00.000Z`,
+  workers: [
+    {
+      workerId: 'w1',
+      workerName: 'Robin Worker',
+      employerName: null,
+      otherStaff: false,
+      planned: [{ startsAt: '07:30', endsAt: '16:00' }],
+      recorded: [
+        { startedAt: `${date}T06:30:00.000Z`, endedAt: `${date}T09:00:00.000Z`, here: true },
+      ],
+    },
+  ],
+});
+
+it('adds up a month per worker and kind of weather (BC6)', async () => {
+  localStorage.clear();
+  TestBed.configureTestingModule({
+    imports: [WeatherMonth],
+    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+  });
+  await TestBed.inject(I18n).loadPages();
+  const http = TestBed.inject(HttpTestingController);
+  const fixture = TestBed.createComponent(WeatherMonth);
+  fixture.detectChanges();
+  await settle(fixture);
+  http.expectOne((request) => request.url.startsWith('/api/v1/weather-stops')).flush({ stops: [] });
+  await settle(fixture);
+  const root = fixture.nativeElement as HTMLElement;
+  expect(root.textContent).toContain('No weather stops recorded in this month.');
+
+  const month = must(root.querySelector<HTMLInputElement>('#weather-month'), 'month');
+  month.value = '2027-01';
+  month.dispatchEvent(new Event('change'));
+  await settle(fixture);
+  http
+    .expectOne('/api/v1/weather-stops?from=2027-01-01&to=2027-01-31')
+    .flush({ stops: [stop('2027-01-13', 'rain'), stop('2027-01-20', 'frost')] });
+  await settle(fixture);
+  expect(root.querySelector('section p')?.textContent.replace(/\s+/g, ' ').trim()).toBe(
+    '12:00 hours lost · Rain 6:00 · Frost 6:00',
+  );
+  expect(root.querySelectorAll('section li')).toHaveLength(2);
+  http.verify();
+});

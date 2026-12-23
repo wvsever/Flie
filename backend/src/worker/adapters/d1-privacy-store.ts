@@ -79,9 +79,29 @@ const SECTIONS: readonly {
     name: 'siteDiaryEntries',
     by: 'user',
     sql: `SELECT d.id, s.label AS worksite, d.diary_date AS date, d.weather, d.note,
+            d.day_mark AS dayMark, d.measures,
             d.updated_at AS updatedAt
           FROM site_diary_entries d JOIN worksites s ON s.id = d.worksite_id
           WHERE d.updated_by = ?1 ORDER BY d.diary_date, d.updated_at`,
+  },
+  {
+    // Weather stops the person recorded (BC6, ADR 0091): the site, times and weather, no names.
+    name: 'weatherStopsRecorded',
+    by: 'user',
+    sql: `SELECT t.id, s.label AS worksite, t.stop_date AS date, t.weather,
+            t.stopped_at AS stoppedAt, t.resumed_at AS resumedAt, t.recorded_at AS recordedAt
+          FROM weather_stops t JOIN worksites s ON s.id = t.worksite_id
+          WHERE t.recorded_by = ?1 ORDER BY t.stop_date, t.stopped_at`,
+  },
+  {
+    // Letters on weekend work the person recorded (BC22, ADR 0044): no worker is named in them.
+    name: 'weekendNoticesRecorded',
+    by: 'user',
+    sql: `SELECT n.letter_id AS id, s.label AS worksite, n.work_date AS date,
+            n.notified_on AS notifiedOn, n.notified_to AS notifiedTo, n.ground,
+            n.recorded_at AS recordedAt
+          FROM weekend_work_notices n JOIN worksites s ON s.id = n.worksite_id
+          WHERE n.recorded_by = ?1 ORDER BY n.work_date, n.letter_id`,
   },
   {
     name: 'rateLimitRefusals',
@@ -97,9 +117,10 @@ const SECTIONS: readonly {
   {
     name: 'engagements',
     by: 'worker',
-    // Manual or not (BC29, ADR 0050 amendment of 16 December 2026) goes with the engagement.
+    // Manual or not (BC29, ADR 0050 amendment of 16 December 2026) goes with the engagement, as
+    // does the day the company saw the Limosa receipt (ADR 0031 amendment of 23 December 2026).
     sql: `SELECT e.id, m.display_name AS employer, e.starts_on AS startsOn, e.ends_on AS endsOn,
-            e.worker_category AS workerCategory
+            e.worker_category AS workerCategory, e.limosa_seen_on AS limosaSeenOn
           FROM engagements e JOIN employers m ON m.id = e.employer_id WHERE e.worker_id = ?1 ORDER BY e.starts_on`,
   },
   {
@@ -256,11 +277,38 @@ const SECTIONS: readonly {
           WHERE w.worker_id = ?1 ORDER BY n.first_day, n.id`,
   },
   {
+    // Weather stops that covered them (BC6, ADR 0091), with their planned times of that day.
+    name: 'weatherStops',
+    by: 'worker',
+    sql: `SELECT t.id, s.label AS worksite, t.stop_date AS date, t.weather,
+            t.stopped_at AS stoppedAt, t.resumed_at AS resumedAt,
+            json(CASE t.kept_available WHEN 1 THEN 'true' ELSE 'false' END) AS keptAvailable,
+            json(CASE t.withdrawn WHEN 1 THEN 'true' ELSE 'false' END) AS withdrawn, m.planned
+          FROM weather_stop_workers m JOIN weather_stops t ON t.id = m.stop_id
+          JOIN worksites s ON s.id = t.worksite_id
+          WHERE m.worker_id = ?1 ORDER BY t.stop_date, t.stopped_at`,
+  },
+  {
     // Their voluntary overtime and Saturday agreements (BC22, ADR 0044 amendment).
     name: 'workingTimeAgreements',
     by: 'worker',
     sql: `SELECT id, kind, starts_on AS startsOn, ends_on AS endsOn, reference, created_at AS createdAt
           FROM working_time_arrangements WHERE worker_id = ?1 ORDER BY starts_on, kind`,
+  },
+  {
+    // The wage categories the company recorded for them (BC35, ADR 0077).
+    name: 'wageCategories',
+    by: 'worker',
+    sql: `SELECT id, category, crew_leader AS crewLeader, starts_on AS startsOn, created_at AS createdAt
+          FROM wage_categories WHERE worker_id = ?1 ORDER BY starts_on`,
+  },
+  {
+    // Their daily travel: how, and how many kilometres (BC35, ADR 0077).
+    name: 'travelDays',
+    by: 'worker',
+    sql: `SELECT id, travel_date AS date, role, kilometre_tenths / 10.0 AS kilometres,
+            created_at AS createdAt
+          FROM travel_days WHERE worker_id = ?1 ORDER BY travel_date, role`,
   },
   {
     // Holiday and absence requests (E2, ADR 0024): reason category, days and decisions.
@@ -422,6 +470,13 @@ const SECTIONS: readonly {
           WHERE accompanied_by_worker_id = ?1 ORDER BY welcomed_on`,
   },
   {
+    // Whether the company's first-aid card names them (BC44).
+    name: 'firstAidCard',
+    by: 'worker',
+    sql: `SELECT c.updated_at AS cardUpdatedAt FROM first_aid_card_workers f
+            JOIN first_aid_card c ON c.id = 1 WHERE f.worker_id = ?1`,
+  },
+  {
     // Welcomes they organised (BC44): the day and when they recorded it.
     name: 'welcomesOrganised',
     by: 'user',
@@ -436,6 +491,16 @@ const SECTIONS: readonly {
             valid_until AS validUntil, exemption_reason AS exemptionReason,
             exemption_ground AS exemptionGround, withdrawn_on AS withdrawnOn
           FROM safety_qualifications WHERE worker_id = ?1 ORDER BY obtained_on`,
+  },
+  {
+    // Their accidents and first aid (BC37, ADR 0112), also while the company switched the log off.
+    name: 'accidents',
+    by: 'worker',
+    sql: `SELECT id, place, happened_on AS happenedOn, happened_at AS happenedAt, told_on AS toldOn,
+            commuting, activity, event, protection, police, third_party AS thirdParty, witnesses,
+            measures, handling, worsened_on AS worsenedOn, declared_on AS declaredOn,
+            insurer_reference AS insurerReference, created_at AS recordedAt
+          FROM accident_log WHERE worker_id = ?1 ORDER BY happened_on, happened_at`,
   },
   {
     // Whether the company marked them a PC 124 blue-collar worker, and when they entered the
@@ -491,6 +556,30 @@ const SECTIONS: readonly {
           FROM expense_receipt_rejections r JOIN expense_receipts e ON e.id = r.receipt_id
             JOIN worksites s ON s.id = r.worksite_id LEFT JOIN users d ON d.id = r.decided_by
           WHERE e.submitted_by = ?1 ORDER BY r.receipt_id, r.round`,
+  },
+  {
+    // Material the person asked for (BC13, ADR 0086), and how the request ended.
+    name: 'purchaseRequests',
+    by: 'user',
+    sql: `SELECT r.id, s.label AS worksite, r.needed_on AS neededOn, r.note, r.state, r.reason,
+            r.requested_at AS requestedAt,
+            (SELECT group_concat(l.item, '; ') FROM purchase_request_lines l
+              WHERE l.request_id = r.id) AS items
+          FROM purchase_requests r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.requested_by = ?1 ORDER BY r.requested_at`,
+  },
+  {
+    // Deliveries the person recorded, with a link to the photo of the note while it is kept.
+    name: 'purchaseDeliveries',
+    by: 'user',
+    sql: `SELECT d.id, s.label AS worksite, o.supplier_name AS supplierName,
+            d.delivered_on AS deliveredOn, d.note_number AS noteNumber, d.note, d.state,
+            d.withdrawn_reason AS withdrawnReason, d.recorded_at AS recordedAt,
+            CASE WHEN d.object_key IS NOT NULL
+              THEN '/api/v1/purchase-deliveries/' || d.id || '/image' END AS download
+          FROM purchase_deliveries d JOIN purchase_orders o ON o.id = d.order_id
+            JOIN worksites s ON s.id = o.worksite_id
+          WHERE d.recorded_by = ?1 AND d.state <> 'reserved' ORDER BY d.delivered_on, d.recorded_at`,
   },
 ];
 
@@ -651,6 +740,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM snag_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM ground_finding_photos WHERE uploader_user_id = ?1
+         -- Photos of delivery notes (BC13, ADR 0086).
+         UNION ALL SELECT id, object_key FROM purchase_deliveries
+           WHERE recorded_by = ?1 AND object_key IS NOT NULL
          UNION ALL SELECT id, object_key FROM expense_receipts
            WHERE submitted_by = ?1 AND object_key IS NOT NULL
              -- An approved receipt the company's invoice archive keeps stays (ADR 0045).
@@ -750,6 +842,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
       // Their overtime and Saturday agreements (BC22); the audit names only the kind.
       this.db.prepare('DELETE FROM working_time_arrangements WHERE worker_id = ?1').bind(w),
+      // Their wage categories and daily travel (BC35, ADR 0077).
+      this.db.prepare('DELETE FROM wage_categories WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM travel_days WHERE worker_id = ?1').bind(w),
       // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
@@ -760,10 +855,20 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Photos of ground findings they took (BC27, ADR 0066); the findings stay under the label.
       findingPhotos,
       this.db.prepare('DELETE FROM safety_qualifications WHERE worker_id = ?1').bind(w),
+      // Their accidents and first aid (BC37, ADR 0112): health data, with the events about them.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'accident' AND resource_id IN (
+             SELECT id FROM accident_log WHERE worker_id = ?1)`,
+        )
+        .bind(w),
+      this.db.prepare('DELETE FROM accident_log WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM worker_safety_profiles WHERE worker_id = ?1').bind(w),
       // Lending notes (BC26, ADR 0047 amendment): the link to them goes; the company, days and
       // reference stay as the company's own record until their retention period ends.
       this.db.prepare('UPDATE lending_notes SET worker_id = NULL WHERE worker_id = ?1').bind(w),
+      // The first-aid card no longer names them (BC44).
+      this.db.prepare('DELETE FROM first_aid_card_workers WHERE worker_id = ?1').bind(w),
       // Their welcome and workstation sheets (BC44, ADR 0065) go with them. A welcome where they
       // accompanied or organised stays, naming them by the label.
       this.db
@@ -806,6 +911,15 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE submitted_by = ?1`,
         )
         .bind(u),
+      // Purchases (BC13, ADR 0086) stay the company's record under the label, without the
+      // person's notes or the photos they took; the quantities still count.
+      this.db.prepare('UPDATE purchase_requests SET note = NULL WHERE requested_by = ?1').bind(u),
+      this.db
+        .prepare(
+          `UPDATE purchase_deliveries SET note = NULL, request_sha256 = NULL, object_key = NULL,
+             content_type = NULL, size_bytes = NULL WHERE recorded_by = ?1`,
+        )
+        .bind(u),
       // A site coordinator's link to them (BC23, ADR 0046 amendment of 6 December 2026) goes;
       // the coordinator's company and the dates stay with the site.
       this.db
@@ -815,6 +929,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE coordinator_worker_id = ?1 OR coordinator_user_id = ?2`,
         )
         .bind(w, u, at),
+      // Weather stops (BC6, ADR 0091): they are taken off the crew; the stop stays, as a fact of
+      // the site, and one they recorded shows the label.
+      this.db.prepare('DELETE FROM weather_stop_workers WHERE worker_id = ?1').bind(w),
       // Economic-unemployment notices (BC42 Part B, ADR 0064): they are unlinked; a letter that
       // named only them goes, with its audit events. A posting stays as the company's record.
       this.db
@@ -836,12 +953,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
              SELECT 1 FROM economic_unemployment_notice_workers w WHERE w.notice_id = id)`,
         )
         .bind(),
-      // Manual or not (BC29, ADR 0050 amendment): the engagement stays until ended-record
-      // retention removes it, without what the company recorded about the worker.
+      // Manual or not (BC29, ADR 0050 amendment) and the day the Limosa receipt was seen: the
+      // engagement stays until ended-record retention removes it, without what the company
+      // recorded about the worker.
       this.db
         .prepare(
-          `UPDATE engagements SET worker_category = 'unknown', version = version + 1, updated_at = ?2
-           WHERE worker_id = ?1 AND worker_category <> 'unknown'`,
+          `UPDATE engagements SET worker_category = 'unknown', limosa_seen_on = NULL,
+             version = version + 1, updated_at = ?2
+           WHERE worker_id = ?1 AND (worker_category <> 'unknown' OR limosa_seen_on IS NOT NULL)`,
         )
         .bind(w, at),
     ];

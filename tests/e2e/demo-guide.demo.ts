@@ -175,8 +175,32 @@ test('Tom Wouters reads the site diary of the last working day at Appartementen 
   await expect(page.getByLabel('Weer', { exact: true })).toHaveValue('rain');
   await expect(page.getByRole('region', { name: 'Ploeg en uren' })).toContainText('gewerkte uren');
   await expect(page.getByRole('region', { name: 'Werk' })).toContainText(
-    'Hoeveelheden en leveringen: niet geregistreerd in Flie.',
+    'Levering van Bouwmaterialen Voorbeeld (demo): 8',
   );
+});
+
+test('Tom Wouters sees two plasterboards short and no price (BC13)', async ({ page }) => {
+  await signInAs(page, 'Tom Wouters');
+  await page.getByRole('link', { name: 'Aankopen' }).click();
+  const differences = page.getByRole('region', { name: 'Verschillen per project' });
+  await expect(differences).toContainText('Gipsplaat 260 x 120 (demo)');
+  await expect(differences).toContainText(/10 .* besteld, 8 .* geleverd, nog 2 /);
+  await expect(page.getByText('Twee platen gebroken')).toBeVisible();
+  await expect(page.getByText('€')).toHaveCount(0);
+});
+
+test('Kevin Vermeulen sees the prices and a request to order (BC13)', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/purchases');
+  await expect(page.getByText('Isolatieplaat 10 cm (demo)').first()).toBeVisible();
+  await expect(page.getByText(/11,45/)).toBeVisible();
+});
+
+test('Dries Aerts finds the drain pipe to receive at Rijwoning Brugge (BC13)', async ({ page }) => {
+  await signInAs(page, 'Dries Aerts');
+  await page.getByRole('link', { name: 'Levering noteren' }).click();
+  await expect(card(page, 'Sanitair Voorbeeld (demo)')).toContainText('Afvoerbuis 110 mm (demo)');
+  await expect(page.getByText('€')).toHaveCount(0);
 });
 
 test('Tom Wouters reads the validity of the papers on file at Rijwoning Brugge', async ({
@@ -509,6 +533,29 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
   }
 });
 
+test('Dries Aerts reads until when his van’s inspection certificate is valid (BC45)', async ({
+  page,
+}) => {
+  await signInAs(page, 'Dries Aerts');
+  const note = page.locator('[data-inspection]').filter({ hasText: 'Bestelwagen 1' });
+  await expect(note).toHaveCount(1);
+  await expect(note).toContainText('keuringsbewijs');
+});
+
+test('Kevin Vermeulen reads which planned workers belong to another company (BC26)', async ({
+  page,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/plan');
+  const section = page.getByRole('region', {
+    name: 'Werknemers van een andere onderneming in deze planning',
+  });
+  await expect(section).toContainText('Rijwoning Brugge: Dakwerken Voorbeeld');
+  await expect(section).toContainText('zoals veiligheidsinstructies, vallen erbuiten');
+  // Mechelen's chain records the clause on the electrician's contract.
+  await expect(section).not.toContainText('Elektro Voorbeeld');
+});
+
 test('Tom Wouters checks his own sites from the Overview count (BC11, amendment)', async ({
   page,
 }) => {
@@ -628,7 +675,7 @@ test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom
   await roofer.getByRole('button', { name: /^Eerdere controles/ }).click();
   await expect(roofer).toContainText('Dienst niet beschikbaar, geen antwoord');
   // The project each check is for, and which companies a project links (ADR 0041 update).
-  await expect(roofer).toContainText('Project: Nieuwbouw appartementen');
+  await expect(roofer).toContainText(/Project: .*Nieuwbouw appartementen/);
   await expect(roofer).toContainText('voor Nieuwbouw appartementen');
   await expect(card(page, 'Gevelwerken Voorbeeld')).toContainText(
     'Geen project verbindt dit bedrijf',
@@ -636,9 +683,10 @@ test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom
   await card(page, 'Dakwerken Voorbeeld')
     .getByRole('button', { name: /^Controle vastleggen/ })
     .click();
-  await expect(page.getByLabel('Project (optioneel)').locator('option:checked')).toContainText(
-    'Nieuwbouw appartementen',
-  );
+  // Two projects link the roofer, so the office chooses; one project would be filled in.
+  const forProject = page.getByLabel('Project (optioneel)');
+  await expect(forProject.locator('option:checked')).toContainText('Geen project');
+  await expect(forProject.locator('option', { hasText: 'Nieuwbouw appartementen' })).toHaveCount(1);
   // The company asks for evidence on every check (ADR 0045): a reminder, never a block.
   await expect(
     page.getByText('Uw bedrijf vraagt bij elke controle het bewijs van de dienst.'),

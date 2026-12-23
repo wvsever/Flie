@@ -130,12 +130,15 @@ export function dossierEngagement<E extends Pick<Engagement, 'startsOn' | 'endsO
 
 /**
  * For a worker posted to Belgium, the kinds with no document valid today among the Limosa
- * declaration and the A1 certificate: a question for the adviser, not a breach.
+ * declaration and the A1 certificate: a question for the adviser, not a breach. A day the company
+ * saw the Limosa receipt answers the Limosa question too (ADR 0031 amendment of 23 December 2026),
+ * unless a recorded Limosa declaration has ended since: the worker then needs a new one.
  */
 export function adviserQuestions(
   posting: PostingStatus,
   documents: readonly Pick<DossierDocument, 'kind' | 'validFrom' | 'validUntil'>[],
   today: string,
+  limosaSeenOn: string | null = null,
 ): DossierKind[] {
   if (posting !== 'posted') return [];
   const held = (kind: DossierKind): boolean =>
@@ -144,7 +147,16 @@ export function adviserQuestions(
       const state = validity(document, today);
       return state === 'valid' || state === 'ending';
     });
-  return (['limosa', 'a1'] as const).filter((kind) => !held(kind));
+  const seen =
+    limosaSeenOn !== null &&
+    !documents.some(
+      (document) =>
+        document.kind === 'limosa' &&
+        document.validUntil !== null &&
+        document.validUntil >= limosaSeenOn &&
+        document.validUntil < today,
+    );
+  return (['limosa', 'a1'] as const).filter((kind) => !held(kind) && !(kind === 'limosa' && seen));
 }
 
 /** Documents ending within the window, and those that have ended, for the reminder. */
