@@ -1,0 +1,921 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-079590c4d4cac8edb7185dbd",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr1299b"
+  },
+  "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+  "startedAt": "2026-12-23T16:50:24Z",
+  "completedAt": "2026-12-23T17:09:45Z",
+  "assigned": [
+    "lk-de435268-4c6b-456c-b1cb-b5b45d35e8d8",
+    "lk-e20dc300-d250-4af5-a823-ba43df539275",
+    "lk-f8a1e099-a184-455e-a6ac-10dcbe2654f3",
+    "lk-d2df6b36-f254-49c8-910c-e4cbe8dfa882",
+    "lk-e1dea417-f7eb-4511-8966-3bda6eb29531",
+    "lk-f8963d75-a18c-48ba-ac62-115169a0138b",
+    "lk-71c1a965-11b8-4b1b-a0f7-d8d82a78c9a6",
+    "lk-1761ec88-5fae-4839-a30b-a4c8fb167fec",
+    "lk-6132bfd7-107a-4814-b28f-b4ae1d584ba7",
+    "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-de435268-4c6b-456c-b1cb-b5b45d35e8d8",
+      "inputSha256": "81771a39cfab41b0d2e6b79b4495cbcf33f566b2aa856b791285bc7de54432c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c409109f89f873365f370b4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04499be702ffb974fdab8be9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "81771a39cfab41b0d2e6b79b4495cbcf33f566b2aa856b791285bc7de54432c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e20dc300-d250-4af5-a823-ba43df539275",
+      "inputSha256": "7fcde5b2bf95bc704d7691110a33042c82c58d10ce8e5279572df0b861f15296",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0268b2570f9996d0d2bef281",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53ccec6cd3371ef3712fcc15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7fcde5b2bf95bc704d7691110a33042c82c58d10ce8e5279572df0b861f15296",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f8a1e099-a184-455e-a6ac-10dcbe2654f3",
+      "inputSha256": "7ad42ec161f13ae2b7529a4da11315239ccd5a2064db9822f9dc33896d5e2740",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Goods may be retained only when the compulsory consignment is not possible (art. 88 § 2). 'Otherwise' does not say this precisely, and goods intended for or forming the object of the violation are left out.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "State the precondition and all categories of goods."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f0a619bb50f8dcda2028885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e2d541b09682c2b3711e269",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7ad42ec161f13ae2b7529a4da11315239ccd5a2064db9822f9dc33896d5e2740",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d2df6b36-f254-49c8-910c-e4cbe8dfa882",
+      "inputSha256": "92d4d39822d85122404db798659836498de92203e6c9ed61b258adfdccc173d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The date shown by Justel is a remark about a source, not an exception to the entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "Move it to a limitation."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "One limitation still describes the settled conflict between the sources and a default date of 1 January 2025, and another says the Gazette was not read although its excerpt is quoted. A later limitation corrects this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove or update the outdated note.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94695c74fea9c5629d42f6c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4850a00d0dfa9caa77eaaab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466ae65c68eba9c12bcd3c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bd465e8d6ac9df0f73e5c74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4772b98c8efc917e6930d370",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "92d4d39822d85122404db798659836498de92203e6c9ed61b258adfdccc173d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e1dea417-f7eb-4511-8966-3bda6eb29531",
+      "inputSha256": "957ca35fecef9914b25902d54f22577c41a2b58d6ffad08219a0c696eb401450",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title names arts. 9 to 12, but art. 10 (the designated service is the controller) was not read or quoted, and art. 13 on retention is left out although it is in the archived source.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote art. 10 and add or refer to art. 13."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "No entry into force is stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add it with evidence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89e1152178f729ecb31a4f58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d47db544ebe04a847de76b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324d13e7703b5f0db58a4c7b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "957ca35fecef9914b25902d54f22577c41a2b58d6ffad08219a0c696eb401450",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f8963d75-a18c-48ba-ac62-115169a0138b",
+      "inputSha256": "9a09d8bb8e763baaa6a2493d88f42760e444365132b980b6b76751feb46c38dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The record says the date for art. 8, 2° is still to be set by the Government. The date, 1 January 2026, stands only in a limitation, without a quotation.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e4"
+          ],
+          "proposedCorrection": "State 1 January 2026 as timing and quote the amended decree of 26 April 2024."
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The change in § 4, 3° ('geëist' becomes 'gevraagd') is left out.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add it."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34b79d2606ed83d6a7980276",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4850a00d0dfa9caa77eaaab2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9a09d8bb8e763baaa6a2493d88f42760e444365132b980b6b76751feb46c38dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-71c1a965-11b8-4b1b-a0f7-d8d82a78c9a6",
+      "inputSha256": "829eb0133809ee684c1637a5079184499fcf6d742e9dad8c127ab07370297fc0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-77bb25f05e5556b37ad3644c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19c33a7693cedd7fb89de47d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f3905b22136d2222b1b1e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d242d8d09109471aec09dec5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d236574b34ed7305239333dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b38ace441c1329b577b77a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57afb5df8b0a458e5df2343b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aeab44d362956af6b767e0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-723e563840c82edfcbc68c3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56c7a9d9ec2c19527654f9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b8541450932728292c2c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c99aaf635fd24d061767353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cbcb75faf86b2fb50ec5da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b622b2ab110673c3513fff6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "829eb0133809ee684c1637a5079184499fcf6d742e9dad8c127ab07370297fc0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1761ec88-5fae-4839-a30b-a4c8fb167fec",
+      "inputSha256": "34334c16d17ea7c0a6fc82189017500cb66bb505d9b3ef123dc10e2cf3a83926",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The text prohibits placing ('te plaatsen') cans that contain or have contained petrol. The action says 'keep', while the title uses 'place'.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Use 'place' in the action."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-74830bbf1e3eecfff0ca3afd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6be92769453c9643f4fb0e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e5178b43d95c59ff10c46f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274ab3b9bde924a8e76beabd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d19587eef5802e93ec92219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96dc6b82f818c753f9caa6b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6c081d9d5c596f646cb17b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ade412b8c1204384053e87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e13cf0daeea7f09742138475",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "34334c16d17ea7c0a6fc82189017500cb66bb505d9b3ef123dc10e2cf3a83926",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6132bfd7-107a-4814-b28f-b4ae1d584ba7",
+      "inputSha256": "30888b3b064f1992491f90f09660cc475b4b8aa14a2d60874af313e0b202591c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two independent rules: the worker's tax reduction (art. 63/19 of the royal decree, art. 154bis of the Code) and the employer's exemption from paying over withholding tax (art. 95/1, art. 275/1). They have different beneficiaries, legal bases, rates and amendment histories; the timing already has to treat them separately.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3",
+            "e7"
+          ],
+          "proposedCorrection": "Split into one record for the worker and one for the employer.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "explanation": "The history of repealed paragraphs on research, sports and shift work takes up most of the record and does not concern the overtime rates.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to a separate note."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af2abed6f4c83e0e998ef3cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d599d9e6f359c5d379e8c418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5df833993fc858c5ad4607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5564e7bd99a335b4e4526d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7be0f569a2c820eb982d6790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b23947bba14cfd5a81936e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94a0dd1733abe485aebb82e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16ff33c3d635299451d6792a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-242ce678ca2c1965df7c018d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9504e9a4b9f985a06ec1827c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d62ced32e91da3e51776444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0af64248d64cfa3dad0af99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8be443140378026aa6df444b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f85f986d4076aaa19d064ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-637c682ae033f739bd1e6fb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d03b8c85f28540622e675c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c670dd090bf980ef5c383224",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-857c1b7e9234d5b6206593a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-173810881d834f68cfe38140",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ce0492b50e592325a275b21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea7f67a54af61edaa9fa887",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faecca2eecdf8f0418df3bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2990f408795af468e62be22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ac1c333fd725d8ede375b4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89ca3ce45c2150085a4c4caa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0350bf8662e3c271f27311c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f22390be21bea1cf64145f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5b251a8fd65f1583262d7d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5529ea169779d1b50c7bd178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5640e3b5b954946ba07bab9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34c140b863be9b979d4692a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e401684a9c285542754ef96e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-befc98b646563e75c06092e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e676f0a62fcc60558a32385b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9349892d0c5273f648db08e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c125e85f7d5511e372b7b872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5564cdd0e6f1fb3eab3f73b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1f630c8eeeacbd6f4a9d04d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb98186d7c1ead97d14ac893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1976c874f7b01da8b2d9251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3fff57ecf47f1a6bfe2c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d8492b3cf133e0f92a2c81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480168d92a0ce9bfadf8f3dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e55fc98ba76a875f8f9836a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2169345066f1eb0670673ff1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbf63a948ec46811e32d1169",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4763b365fb558cb0da1958e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0897c7cefd32fbd04dde4cbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d129f24acb3f24d0fe739ce5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27c8916ac20dee3dbaaed549",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b22df216c10b14af68241b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49c4a3e44e1a56a5f4626314",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-051f55f879736a7d941eebdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2de193728b59a63ce0cbedde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0af2d68189765ef562fd078b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+      "inputSha256": "fa35decd47573189a940436bc2785f2155c4986b8c34239fc8cef6ec052ffc94",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two committees with their own scope (white-collar metal and white-collar chemical) and the number of members of four committees. The limitation itself says that this still has to be split.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into one record per committee and one for the membership.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record describes the two scopes only by comparison with the manual-worker committees ('worded much like') and never states which undertakings are covered.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "State each definition from art. 1 § 2 with quotations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64d886f52bb30a8074e1d8a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.7
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dabm-amendment-decree-2026-07-10",
+      "sourceSha256": "71ef950fe5944597fb5fc427ea245bc718aa00d5ba0501303580bbbcc5a6b6eb"
+    },
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+    },
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2024-04-26",
+      "sourceSha256": "f0668d4c492707c287cb71409a3895435d8cd95ebc3f6415e1d8ab62b838d0ae"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2024-04-26-gazette",
+      "sourceSha256": "3bb2fe0dc4f9bfd9d3b8316abf53c3cd7da64d30931f04a3913ab2da09ee8dd7"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2024-12-20",
+      "sourceSha256": "68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51"
+    },
+    {
+      "sourceId": "flemish-industrial-emissions-decree-2026-10-01",
+      "sourceSha256": "f930a0e89f286c2435ad67828b375137569c5ac5f058222d1bf2e87732bacb86"
+    },
+    {
+      "sourceId": "flemish-social-supervision-amendment-decree-2023-10-27",
+      "sourceSha256": "2fa760e1b1d3c1cd3e244bd98d24ee6b2c32d4681bdd5571a4d5f5cb9e14211b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03",
+      "sourceSha256": "973eeb4146f1e2a3b2e7ecb4b0f16ef0ab0d9a2b2ca384d20eedba871f8fd59e"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999",
+      "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189"
+    },
+    {
+      "sourceId": "income-tax-code-art-154bis-income-2026",
+      "sourceSha256": "87b8f434829b34b07943e9f2063fa184f44c56b0644c245d1f3b8ef06816318f"
+    },
+    {
+      "sourceId": "income-tax-code-art-275-1-income-2026",
+      "sourceSha256": "f807ea0d802d738b78c7fc8b009195499ce61c4063883afbaa50891e40f10749"
+    },
+    {
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "sourceSha256": "21fabee24d85a78542ad8318c9e9edd85a3d7511cfd190aa07e4e3440eff6485"
+    },
+    {
+      "sourceId": "itc-royal-decree-art-63-19-income-2026",
+      "sourceSha256": "21f6d99b2ed106ac7ddd56c32aaa1131fc140cf29a31148d0b7a222f48450954"
+    },
+    {
+      "sourceId": "itc-royal-decree-art-95-1-income-2026",
+      "sourceSha256": "ae74c5eac30621b4434c8310ffb6393b24a789def5fe776c36b390fda0c79164"
+    },
+    {
+      "sourceId": "joint-committees-royal-decree-1978-07-05",
+      "sourceSha256": "5b27be55f2d34422023e2d82530df27ae19848c3276e13a3df193d235f13641a"
+    },
+    {
+      "sourceId": "kb-wib-92-amendment-royal-decree-2006-08-22",
+      "sourceSha256": "b2e325957c7bfcdc213d65a29d57773e63a83c1f3ec444bad91e61c175a38118"
+    },
+    {
+      "sourceId": "kb-wib-92-amendment-royal-decree-2006-12-21",
+      "sourceSha256": "0749c346579e0df5fb1057bc11dee54f9332acdbd771b8c86c70281abbb853dc"
+    },
+    {
+      "sourceId": "kb-wib-92-amendment-royal-decree-2007-03-12",
+      "sourceSha256": "ec60a613bf6471893919ac3509a0415f222348a4e0cbc96cd7e4954bf439be3e"
+    },
+    {
+      "sourceId": "kb-wib-92-amendment-royal-decree-2007-12-20",
+      "sourceSha256": "c2e0b0073a91cf2e2957c22b35c66c4332de909bf03c06a64d151bf43cfcabb0"
+    },
+    {
+      "sourceId": "kb-wib-92-amendment-royal-decree-2009-01-27",
+      "sourceSha256": "544da8d9c9a5197a5f38266d24b99a3e97d6b44cccf1c09af4207ebad3f4d4c9"
+    },
+    {
+      "sourceId": "kb-wib-92-amendment-royal-decree-2009-07-31",
+      "sourceSha256": "6acdf90af3d9a2d919db7fdce32c0b5308bec4a4dc7f54c9fb0fc6c7ea0afe5d"
+    },
+    {
+      "sourceId": "kb-wib-92-amendment-royal-decree-2013-12-15",
+      "sourceSha256": "1abde6e869c49bbbad71c396180f7b8f415ccf7e164ed0ed965d5e2328b94c3d"
+    },
+    {
+      "sourceId": "kb-wib-92-amendment-royal-decree-2013-12-15-art-275-7",
+      "sourceSha256": "26aa32436106da9692c038e7e1d4642afe3f1227ec748dcd9140bd66966f4c21"
+    },
+    {
+      "sourceId": "kb-wib-92-amendment-royal-decree-2017-05-22",
+      "sourceSha256": "9307dff0dce55fbccca862e3d8f6e17e4c3bc158e1fccdb923019c7f4d67a82d"
+    },
+    {
+      "sourceId": "kb-wib-92-justel-amendments-table",
+      "sourceSha256": "80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4"
+    },
+    {
+      "sourceId": "overtime-relief-royal-decree-2007-06-03",
+      "sourceSha256": "2d7dd1b5330886a241f6e19051f9df3d031bac7a83b6e440222e3cdb156cf7b4"
+    },
+    {
+      "sourceId": "programme-act-2021-12-27",
+      "sourceSha256": "5d0e2c6f7b1640925281b14c2df48a85b1f3f87cfd21859ee2699381197b5990"
+    },
+    {
+      "sourceId": "various-tax-provisions-act-2019-05-02",
+      "sourceSha256": "47450d1d9c5dce5988ce730877eac542cc7012d78e1241f91c60d16afe3bedbe"
+    },
+    {
+      "sourceId": "vehicle-technical-royal-decree-1968",
+      "sourceSha256": "1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c"
+    }
+  ],
+  "notes": "Second independent final review of the revisions published by PR #1299. The reviewer did not open any submission of another session. The text of the records attested as non-blind contains comments on reviews of earlier revisions, which the reviewer saw while reading them. Limitations of some other records mention findings that led to earlier corrections."
+}
