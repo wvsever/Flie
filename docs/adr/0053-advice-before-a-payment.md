@@ -2,6 +2,8 @@
 
 Status: accepted by the agent on 2026-12-06 for a slice of ticket [BC3](../belgian-construction-plan.md#ticket-bc3) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed. Register entry: [D-77a52e53-4be0-414a-bfd6-ca6cc01406c1](../decisions-details.md#d-77a52e53-4be0-414a-bfd6-ca6cc01406c1). The [proposed amendment](#proposed-amendment-payments-recorded-by-hand) at the end is not accepted and not built: it waits for the owner (item 177 on [decisions awaiting the owner](../owner-decisions.md)).
 
+Update, 23 December 2026: after a fresh check that reported an obligation, the page also proposes the amounts to withhold ([ADR 0073](0073-proposed-withholding.md)). The statements below that Flie computes no amount describe the first slice.
+
 ## Context
 
 BC3 asks for a fresh check before an applicable payment. [ADR 0041](0041-counterparty-withholding-checks.md) built the checks: administrators record by hand what the official withholding-obligation service showed for a counterparty, with the moment, the outcome (*obligation*, *no obligation*, *service unavailable*), optional evidence and optional project; the page shows each company's latest check, its age and **Stale** after a company setting (1 day by default, 1 to 365). Flie holds no payments: no invoice to a counterparty, no payment record, nothing to attach a warning to.

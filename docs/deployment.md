@@ -29,6 +29,7 @@ Several checks can share one machine, for example from separate git worktrees. E
 | `npm run workload` | The A3 cost workload: a 25-worker crew works one week through the Worker against local D1 after a year of seeded history. Prints rows read and written per day and per route, and fails if a day exceeds the D1 or Workers free allowance or a request reads 5,000 rows or more. Takes about 15 seconds. See [cost workload](#cost-workload). |
 | `npm run rehearse:backup` | Backup and restore rehearsal (REL1): builds a synthetic installation in a throwaway directory, exports D1 and copies every photo object, restores both into empty local storage and compares every table and photo checksum. It also checks that the comparison catches a changed row. Needs `npm run build -w frontend` first. Takes about 25 seconds. See [backup and restore](#backup-and-restore). |
 | `npm run rehearse:bootstrap` | Rehearses `npm run bootstrap:admin` against a throwaway local database: an empty database, a repeated run before the link is used, a run once an administrator exists, and bad input. Takes about 25 seconds. See [sign-in configuration](#sign-in-configuration). |
+| `npm run qualify:ciao` | For a registered company: tests the CIaO connection in RSZ's simulation with its own access and writes a redacted evidence pack ([runbook](ciao-qualification.md)). Without settings it makes no request |
 | `npm run rehearse:node-host` | Node.js host rehearsal (REL2): builds a synthetic Cloudflare installation in local D1 and R2, backs it up, imports the backup into the [Node.js host](node-host.md) (SQLite and an in-process S3 test server), compares every table and photo checksum, checks that a changed object is refused, then serves it and prints start-up time, memory and request latency. Needs `npm run build` first. Takes about 15 seconds. |
 | `npm run demo` | Builds the frontend, **replaces** the local database with a realistic demo company and serves it on http://localhost:8787. See [demo company](#demo-company). |
 | `npm run demo:data -- [--reset] [--language nl\|fr] [--crew 25]` | Builds only the demo company. Refuses to replace existing local data without `--reset`. `--crew` adds up to 200 more employees across the active sites; 25 take about two minutes, mostly waiting out the change rate limit. |
@@ -167,8 +168,9 @@ The first-download check (`npm run check:bundle`, also part of `npm run check`) 
 
 The repository checks (`npm run check:repo`) are:
 
-- `check:docs`: relative links and anchors resolve; every register row has a unique `PREFIX-<uuid v4>` ID with exactly one matching heading on its details page, and no heading lacks a row.
-- `check:obligations`: compliance rules, register and obligation inventory agree ([ADR 0072](adr/0072-obligation-inventory.md)).
+- `check:docs`: links and anchors resolve; every register row has a unique `PREFIX-<uuid v4>` ID with one matching heading on its details page, and no heading lacks a row.
+- `check:obligations`: rules, register and inventory agree ([ADR 0072](adr/0072-obligation-inventory.md)).
+- `check:agreements`: listed agreements match their texts.
 - `check:secrets`: no private keys, common token formats, credentials in URLs, hard-coded secret assignments or forbidden file types (`.env`, `.dev.vars`, certificates, databases, filled-in Wrangler configs). Enable GitHub secret scanning and push protection as well; this check does not replace them.
 - `check:licenses`: runtime dependencies use permissive licences. Development tools may use only the reviewed exceptions in [ADR 0003](adr/0003-scaffold-toolchain.md).
 - `check:release-notes`: every feature in the [release notes](release-notes.md) has the status its **Status** line gives, every done or partly done feature is listed, every Status line starts with Implemented, Partly, Planned or Declined, and every `npm run` command in the operator pages exists in `package.json`.

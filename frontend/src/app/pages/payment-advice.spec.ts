@@ -103,7 +103,8 @@ describe('PaymentAdvicePage (BC3, ADR 0053)', () => {
     expect(text()).toContain('Paying Facades Example (synthetic)');
     expect(text()).toContain('Before you pay');
     expect(text()).toContain('older than your company’s stale period of 1 days');
-    expect(text()).toContain('Flie computes no amount');
+    expect(text()).toContain('After a fresh check, Flie proposes the amounts');
+    expect(root.querySelector('[data-withholding-proposal]')).toBeNull();
     expect(text()).toMatch(/\(2[01] days before the payment\)/);
     expect(text()).not.toContain('€');
   });

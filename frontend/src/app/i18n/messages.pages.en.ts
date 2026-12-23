@@ -3397,7 +3397,7 @@ export const pagesEn = {
   'paymentAdvice.hint':
     'Choose the company you are about to pay, or paid, and the day of the payment. Flie shows what your recorded withholding checks say about that day. Nothing is saved here.',
   'paymentAdvice.never':
-    'Advice only. Flie does not block or make a payment, never says a payment is cleared and computes no amount to withhold.',
+    'Advice only. Flie does not block or make a payment and never says a payment is cleared. An amount to withhold is a proposal you confirm.',
   'paymentAdvice.paymentTitle': 'The payment',
   'paymentAdvice.company': 'Company you pay',
   'paymentAdvice.chooseCompany': 'Choose a company',
@@ -3412,7 +3412,7 @@ export const pagesEn = {
   'paymentAdvice.line.other-day':
     'The latest check is from an earlier day. The law looks at the company’s debts on the day of each payment, so a check on the day you pay is the careful choice.',
   'paymentAdvice.line.obligation':
-    'The latest check reported an obligation to withhold. Flie computes no amount: agree the withholding with your accountant.',
+    'The latest check reported an obligation to withhold. After a fresh check, Flie proposes the amounts below.',
   'paymentAdvice.line.unavailable':
     'At the latest check the service gave no answer. That is not “no obligation”: check again.',
   'paymentAdvice.line.same-day':
@@ -3426,7 +3426,80 @@ export const pagesEn = {
   'paymentAdvice.staleSetting':
     'Your company treats a check as stale after {days} days. Change it on Withholding checks; it is your choice, not a legal period.',
   'paymentAdvice.back': 'Back to withholding checks',
+  // A proposed withholding on a payment (BC34, ADR 0073).
+  'withholdingProposal.title': 'Proposed withholding',
+  'withholdingProposal.hint':
+    'Fill in the payment and what the official service shows on the day you pay. Flie proposes the amounts; you confirm or change them. Agree them with your accountant. Nothing is saved, sent or paid.',
+  'withholdingProposal.kind': 'What you pay',
+  'withholdingProposal.kind.invoice': 'An invoice, or part of one',
+  'withholdingProposal.kind.advance': 'An advance without an invoice',
+  'withholdingProposal.kind.credit-note': 'An invoice with a credit note',
+  'withholdingProposal.reference': 'Invoice number (optional)',
+  'withholdingProposal.invoice': 'Whole invoice, without VAT (€)',
+  'withholdingProposal.payment': 'This payment, without VAT (€)',
+  'withholdingProposal.vat': 'VAT you pay with it (€)',
+  'withholdingProposal.shown': 'The service shows an obligation for',
+  'withholdingProposal.regime.rsz': 'Social debts (RSZ)',
+  'withholdingProposal.regime.tax': 'Tax debts (FOD Financiën)',
+  'withholdingProposal.regime.rsvz': 'Self-employed contributions (RSVZ)',
+  'withholdingProposal.certificateDebt': 'Debt on the certificate (€, optional): {name}',
+  'withholdingProposal.certificateDay': 'Certificate issued on: {name}',
+  'withholdingProposal.confirm': 'Withhold (€): {name}',
+  'withholdingProposal.why': 'Proposed: {amount}, {percent}% without VAT. {source}.',
+  'withholdingProposal.note.limited-by-certificate': 'Limited to the debt on the certificate.',
+  'withholdingProposal.note.certificate-not-valid':
+    'The certificate is not used: it is valid for 20 days after it was issued.',
+  'withholdingProposal.note.invoice-below-certificate':
+    'The certificate is not used: it counts from an invoice of €7,143.',
+  'withholdingProposal.note.dropped-both-debts':
+    'Nothing for RSVZ while social and tax debts are both shown.',
+  'withholdingProposal.note.before-start':
+    'This withholding had not started on the day of payment.',
+  'withholdingProposal.refusal.advance':
+    'No amount proposed: the texts the project has read say nothing about advances. Ask your accountant.',
+  'withholdingProposal.refusal.credit-note':
+    'No amount proposed: the texts the project has read say nothing about credit notes. Ask your accountant.',
+  'withholdingProposal.refusal.bad-amount': 'Fill in the invoice and the payment, such as 1250.50.',
+  'withholdingProposal.refusal.part-exceeds-invoice':
+    'The payment is more than the whole invoice. Check both amounts.',
+  'withholdingProposal.refusal.none-shown': 'Tick what the service shows.',
+  'withholdingProposal.badConfirmed':
+    'Fill in each amount to withhold; together they can’t be more than the payment without VAT.',
+  'withholdingProposal.rest': 'Withheld: {withheld}. Left for the company: {rest}, VAT included.',
+  'withholdingProposal.download': 'Download the list for your bank or accountant',
+  'withholdingProposal.rates':
+    'Rates version {version}, from texts read up to {day}. No specialist has validated them.',
   'inventory.link': 'All obligations and what Flie covers',
+  'agreements.title': 'Collective agreements',
+  'agreements.linkHint': 'the agreements behind Flie’s figures and dates, and from when they bind',
+  'agreements.back': 'Settings',
+  'agreements.intro':
+    'The construction agreements (joint committee 124) behind the figures and dates Flie suggests, and from when each one binds.',
+  'agreements.never':
+    'This list is not complete and no specialist has checked it. Your social secretariat knows which agreements apply to your company.',
+  'agreements.used': 'Used by Flie',
+  'agreements.unused': 'Listed, not used by Flie yet',
+  'agreements.number': 'No. {number}/CO/124 of {date}',
+  'agreements.changes': 'Changes no. {number}/CO/124.',
+  'agreements.state.not-yet': 'Not in force yet',
+  'agreements.state.in-force': 'In force',
+  'agreements.state.ending': 'Ends soon',
+  'agreements.state.ended': 'Ended',
+  'agreements.runs': 'Runs from {from} to {until}.',
+  'agreements.runsOpen': 'Runs from {from}, without an end date.',
+  'agreements.followed': 'Followed by no. {number}/CO/124.',
+  'agreements.successorUnknown':
+    'Successor not known: check the date with your social secretariat.',
+  'agreements.binds.decree':
+    'Binds every PC 124 employer from {from}: royal decree of {signed}, Belgian Gazette of {published}.',
+  'agreements.binds.noDecree': 'Royal decree making it binding on everyone: not known.',
+  'agreements.binds.notice':
+    'Without that decree it binds employers outside the signing organisations from {from}, unless a written individual contract says otherwise: notice in the Belgian Gazette of {published}.',
+  'agreements.binds.noNotice': 'Notice date in the Belgian Gazette: not known.',
+  'agreements.usedIn': 'Used in',
+  'agreements.law':
+    'How the dates are worked out: Act of 5 December 1968, arts. 25, 26, 31 and 32. A royal decree works back to the start of the agreement, at most one year before its publication. A notice counts from fifteen days after it.',
+  'agreements.version': 'List version {number} of {date}.',
   'inventory.title': 'Obligations and what Flie covers',
   'inventory.hint':
     'The obligations a Belgian construction company can meet, with what Flie does about each. What is not covered stays your own job.',

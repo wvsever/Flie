@@ -3456,7 +3456,7 @@ export const pagesNl: PageMessages = {
   'paymentAdvice.hint':
     'Kies het bedrijf dat je gaat betalen of betaalde, en de dag van de betaling. Flie toont wat je vastgelegde controles inhoudingsplicht over die dag zeggen. Hier wordt niets opgeslagen.',
   'paymentAdvice.never':
-    'Alleen advies. Flie blokkeert of doet geen betaling, zegt nooit dat een betaling vrijgegeven is en berekent geen in te houden bedrag.',
+    'Alleen advies. Flie blokkeert of doet geen betaling en zegt nooit dat een betaling vrijgegeven is. Een in te houden bedrag is een voorstel dat jij bevestigt.',
   'paymentAdvice.paymentTitle': 'De betaling',
   'paymentAdvice.company': 'Bedrijf dat je betaalt',
   'paymentAdvice.chooseCompany': 'Kies een bedrijf',
@@ -3471,7 +3471,7 @@ export const pagesNl: PageMessages = {
   'paymentAdvice.line.other-day':
     'De laatste controle is van een eerdere dag. De wet kijkt naar de schulden van het bedrijf op de dag van elke betaling, dus een controle op de dag dat je betaalt is de voorzichtige keuze.',
   'paymentAdvice.line.obligation':
-    'De laatste controle meldde een inhoudingsplicht. Flie berekent geen bedrag: spreek de inhouding af met je boekhouder.',
+    'De laatste controle meldde een inhoudingsplicht. Na een recente controle stelt Flie hieronder de bedragen voor.',
   'paymentAdvice.line.unavailable':
     'Bij de laatste controle gaf de dienst geen antwoord. Dat is geen “geen inhoudingsplicht”: controleer opnieuw.',
   'paymentAdvice.line.same-day':
@@ -3485,7 +3485,81 @@ export const pagesNl: PageMessages = {
   'paymentAdvice.staleSetting':
     'Je bedrijf vindt een controle verouderd na {days} dagen. Wijzig dat bij Controles inhoudingsplicht; het is je eigen keuze, geen wettelijke termijn.',
   'paymentAdvice.back': 'Terug naar de controles inhoudingsplicht',
+  // A proposed withholding on a payment (BC34, ADR 0073).
+  'withholdingProposal.title': 'Voorgestelde inhouding',
+  'withholdingProposal.hint':
+    'Vul de betaling in en wat de officiële dienst toont op de dag dat je betaalt. Flie stelt de bedragen voor; jij bevestigt of wijzigt ze. Spreek ze af met je boekhouder. Er wordt niets opgeslagen, verstuurd of betaald.',
+  'withholdingProposal.kind': 'Wat je betaalt',
+  'withholdingProposal.kind.invoice': 'Een factuur of een deel ervan',
+  'withholdingProposal.kind.advance': 'Een voorschot zonder factuur',
+  'withholdingProposal.kind.credit-note': 'Een factuur met een creditnota',
+  'withholdingProposal.reference': 'Factuurnummer (optioneel)',
+  'withholdingProposal.invoice': 'Volledige factuur, zonder btw (€)',
+  'withholdingProposal.payment': 'Deze betaling, zonder btw (€)',
+  'withholdingProposal.vat': 'Btw die je meebetaalt (€)',
+  'withholdingProposal.shown': 'De dienst toont een inhoudingsplicht voor',
+  'withholdingProposal.regime.rsz': 'Sociale schulden (RSZ)',
+  'withholdingProposal.regime.tax': 'Fiscale schulden (FOD Financiën)',
+  'withholdingProposal.regime.rsvz': 'Sociale bijdragen zelfstandigen (RSVZ)',
+  'withholdingProposal.certificateDebt': 'Schuld op het attest (€, optioneel): {name}',
+  'withholdingProposal.certificateDay': 'Attest afgeleverd op: {name}',
+  'withholdingProposal.confirm': 'Inhouden (€): {name}',
+  'withholdingProposal.why': 'Voorstel: {amount}, {percent}% zonder btw. {source}.',
+  'withholdingProposal.note.limited-by-certificate': 'Beperkt tot de schuld op het attest.',
+  'withholdingProposal.note.certificate-not-valid':
+    'Het attest telt niet mee: het is 20 dagen geldig na aflevering.',
+  'withholdingProposal.note.invoice-below-certificate':
+    'Het attest telt niet mee: het geldt vanaf een factuur van € 7.143.',
+  'withholdingProposal.note.dropped-both-debts':
+    'Niets voor het RSVZ zolang sociale én fiscale schulden getoond worden.',
+  'withholdingProposal.note.before-start':
+    'Deze inhouding was nog niet begonnen op de dag van de betaling.',
+  'withholdingProposal.refusal.advance':
+    'Geen bedrag voorgesteld: de teksten die het project las, zeggen niets over voorschotten. Vraag het je boekhouder.',
+  'withholdingProposal.refusal.credit-note':
+    'Geen bedrag voorgesteld: de teksten die het project las, zeggen niets over creditnota’s. Vraag het je boekhouder.',
+  'withholdingProposal.refusal.bad-amount': 'Vul de factuur en de betaling in, zoals 1250,50.',
+  'withholdingProposal.refusal.part-exceeds-invoice':
+    'De betaling is hoger dan de volledige factuur. Kijk beide bedragen na.',
+  'withholdingProposal.refusal.none-shown': 'Vink aan wat de dienst toont.',
+  'withholdingProposal.badConfirmed':
+    'Vul elk in te houden bedrag in; samen mogen ze niet hoger zijn dan de betaling zonder btw.',
+  'withholdingProposal.rest':
+    'Ingehouden: {withheld}. Blijft voor het bedrijf: {rest}, btw inbegrepen.',
+  'withholdingProposal.download': 'Download de lijst voor je bank of boekhouder',
+  'withholdingProposal.rates':
+    'Tarieven versie {version}, uit teksten gelezen tot {day}. Geen specialist heeft ze gevalideerd.',
   'inventory.link': 'Alle verplichtingen en wat Flie dekt',
+  'agreements.title': 'Collectieve arbeidsovereenkomsten',
+  'agreements.linkHint': 'de cao’s achter de bedragen en data van Flie, en vanaf wanneer ze binden',
+  'agreements.back': 'Instellingen',
+  'agreements.intro':
+    'De cao’s van de bouw (paritair comité 124) achter de bedragen en data die Flie voorstelt, en vanaf wanneer elke cao bindt.',
+  'agreements.never':
+    'Deze lijst is niet volledig en geen specialist heeft ze nagekeken. Je sociaal secretariaat weet welke cao’s voor je bedrijf gelden.',
+  'agreements.used': 'Gebruikt door Flie',
+  'agreements.unused': 'In de lijst, nog niet gebruikt door Flie',
+  'agreements.number': 'Nr. {number}/CO/124 van {date}',
+  'agreements.changes': 'Wijzigt nr. {number}/CO/124.',
+  'agreements.state.not-yet': 'Nog niet van kracht',
+  'agreements.state.in-force': 'Van kracht',
+  'agreements.state.ending': 'Loopt binnenkort af',
+  'agreements.state.ended': 'Afgelopen',
+  'agreements.runs': 'Loopt van {from} tot en met {until}.',
+  'agreements.runsOpen': 'Loopt vanaf {from}, zonder einddatum.',
+  'agreements.followed': 'Opgevolgd door nr. {number}/CO/124.',
+  'agreements.successorUnknown': 'Opvolger niet bekend: vraag het na bij je sociaal secretariaat.',
+  'agreements.binds.decree':
+    'Bindt elke werkgever van PC 124 vanaf {from}: koninklijk besluit van {signed}, Belgisch Staatsblad van {published}.',
+  'agreements.binds.noDecree':
+    'Koninklijk besluit dat de cao algemeen verbindend maakt: niet bekend.',
+  'agreements.binds.notice':
+    'Zonder dat besluit bindt ze werkgevers buiten de ondertekenende organisaties vanaf {from}, tenzij een individuele arbeidsovereenkomst er schriftelijk van afwijkt: bericht in het Belgisch Staatsblad van {published}.',
+  'agreements.binds.noNotice': 'Datum van het bericht in het Belgisch Staatsblad: niet bekend.',
+  'agreements.usedIn': 'Gebruikt in',
+  'agreements.law':
+    'Zo berekent Flie de data: wet van 5 december 1968, art. 25, 26, 31 en 32. Een koninklijk besluit werkt terug tot het begin van de cao, hoogstens één jaar vóór de bekendmaking. Een bericht telt vanaf vijftien dagen erna.',
+  'agreements.version': 'Lijst versie {number} van {date}.',
   'inventory.title': 'Verplichtingen en wat Flie dekt',
   'inventory.hint':
     'De verplichtingen die een Belgisch bouwbedrijf kan tegenkomen, met wat Flie voor elk doet. Wat niet gedekt is, blijft uw eigen taak.',
