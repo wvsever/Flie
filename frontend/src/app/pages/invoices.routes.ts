@@ -7,5 +7,9 @@ export default [
     pathMatch: 'full',
     loadComponent: () => import('./invoices').then((m) => m.Invoices),
   },
+  {
+    path: ':id/premium',
+    loadComponent: () => import('./premium-sheet').then((m) => m.PremiumSheetPage),
+  },
   { path: ':id', loadComponent: () => import('./invoice').then((m) => m.InvoicePage) },
 ] satisfies Routes;

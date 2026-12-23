@@ -942,6 +942,9 @@ export const INVOICE_TEXT: Record<
     readonly labour: string;
     readonly skip: string;
     readonly creditNote: string;
+    /** The insulated wall of the renovation premium sheet, and an invented brand (BC17). */
+    readonly wallInsulation: string;
+    readonly insulationBrand: string;
   }
 > = {
   nl: {
@@ -954,6 +957,8 @@ export const INVOICE_TEXT: Record<
     labour: 'Regiewerk dakherstelling',
     skip: 'Container afval, één lediging',
     creditNote: 'Vorderingsstaat 2 te hoog ingediend; vervangen door een nieuwe staat.',
+    wallInsulation: 'Buitenmuur langs buiten geïsoleerd, minerale wol 14 cm',
+    insulationBrand: 'Voorbeeldwol (demo)',
   },
   fr: {
     sellerAddress: 'Rue Exemple 1\n9999 Villexemple (démo)',
@@ -965,5 +970,7 @@ export const INVOICE_TEXT: Record<
     labour: 'Travaux en régie, réparation de toiture',
     skip: 'Conteneur à déchets, une vidange',
     creditNote: 'État d’avancement 2 trop élevé ; remplacé par un nouvel état.',
+    wallInsulation: 'Mur extérieur isolé par l’extérieur, laine minérale 14 cm',
+    insulationBrand: 'Laine Exemple (démo)',
   },
 };

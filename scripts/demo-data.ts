@@ -2812,7 +2812,7 @@ async function agencyInvoices(): Promise<{ readonly lines: number; readonly open
  * two tax codes, two progress claims on the contract value with approved hours and a skip,
  * the second claim corrected by a credit note, a third claim left as a draft, and a draft that
  * bills two lines of the accepted quotation: part of the tiler's hours, and more tiles than were
- * quoted, which shows the advice. Numbers are given once and in order; nothing is sent anywhere.
+ * quoted, which shows the advice, with a premium sheet that lacks one fact. Numbers are given once and in order; nothing is sent anywhere.
  * Returns the numbers given.
  */
 async function invoices(codes: {
@@ -2822,6 +2822,7 @@ async function invoices(codes: {
   readonly issued: string[];
   readonly drafts: number;
   readonly quoted: readonly { quantityThousandths: number; billedThousandths: number }[];
+  readonly premium: number;
 }> {
   const wording = INVOICE_TEXT[language];
   await api('admin', 'PUT', '/invoice-settings', {
@@ -2959,7 +2960,43 @@ async function invoices(codes: {
       quantityThousandths: each.description === text.quotation.tiler ? 25_000 : 20_000,
       taxCodeId: each.taxCodeId,
     });
-  return { issued, drafts: 2, quoted: await quotedLines() };
+  // A renovation premium sheet on that draft (BC17, ADR 0088): the wall was insulated on the
+  // outside, and the Rd value the region asks is still missing.
+  const wall = await line(fourth, {
+    kind: 'other',
+    description: wording.wallInsulation,
+    quantityThousandths: 60_000,
+    unit: 'square-metre',
+    unitPriceCents: 9_500,
+    taxCodeId: reduced,
+  });
+  const { version: premium } = await api<{ version: number }>(
+    'admin',
+    'PUT',
+    `/invoices/${fourth.id}/premium-sheet`,
+    {
+      version: 0,
+      worksiteId: siteIds.bruges,
+      applied: 'from-march-2026',
+      applicantNamed: 'yes',
+      worksDoneOn: addDays(today, -6),
+      lines: {
+        [wall]: {
+          kind: 'wall-outside',
+          values: {
+            material: 'mineral',
+            brand: wording.insulationBrand,
+            type: 'WF-14',
+            area: '60',
+            thickness: '14',
+            materialCost: '2400',
+            placementCost: '3300',
+          },
+        },
+      },
+    },
+  );
+  return { issued, drafts: 2, quoted: await quotedLines(), premium };
 }
 
 /**
@@ -3853,6 +3890,8 @@ const DATE_COLUMNS = new Set([
   // Invoices (B3): the issue and due dates. The number keeps the year it was given in.
   'issued_on',
   'due_on',
+  // When the works on a renovation premium sheet were done (BC17, ADR 0088).
+  'works_done_on',
   // Economic unemployment notices (BC42 Part B, ADR 0064): the period, the notice day and the
   // RVA number's date as the office states them.
   'first_day',
@@ -4360,6 +4399,7 @@ async function main(): Promise<void> {
           billed.quoted.filter((each) => each.billedThousandths > each.quantityThousandths)
             .length === 1,
       ],
+      ['a renovation premium sheet on that draft', billed.premium === 1],
       ['a project chain with a declaration recorded', chained === 4],
       [
         "the art. 31 note: Brugge's roofers without a clause, Mechelen's electrician with one",

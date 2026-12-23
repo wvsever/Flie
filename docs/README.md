@@ -105,6 +105,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Dust rules on Flemish sites decision | [docs/adr/0075-flemish-dust-rules.md](adr/0075-flemish-dust-rules.md) |
 | Private-customer contract checks decision | [docs/adr/0087-private-customer-contract-checks.md](adr/0087-private-customer-contract-checks.md) |
+| Renovation premium sheet decision | [docs/adr/0088-renovation-premium-sheet.md](adr/0088-renovation-premium-sheet.md) |
 | Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |
 | Welcome record and workstation sheet decision | [docs/adr/0065-welcome-record.md](adr/0065-welcome-record.md) |
 | Prior notice and safety coordination decision | [docs/adr/0046-site-coordination.md](adr/0046-site-coordination.md) |

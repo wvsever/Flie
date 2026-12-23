@@ -658,7 +658,7 @@ Record per site the permits a municipality or road authority issued, such as occ
 
 **Renovation premium paperwork for the customer**
 
-**Status** — Planned.
+**Status** — Partly implemented: done locally with synthetic data, 23 December 2026 ([ADR 0088](adr/0088-renovation-premium-sheet.md), accepted by the agent; migration 0147). From an invoice, administrators open **Renovation premium sheet**, mark the lines it concerns and see what the region asks and what is missing: Flanders by category and application date, Brussels by invoice details and annex code. They print the sheet and keep it as issued, word for word. Not yet: Wallonia, facts taken from the quotation line, and a worker's certificate number from the safety records. Nothing is validated by a specialist.
 
 For a private customer who applies for a regional renovation premium, produce the invoice details and the contractor's statement that the region asks for, from the approved quotation, work and invoice. Rules and forms are versioned by region and date and come from the region's own published requirements, recorded with their source.
 

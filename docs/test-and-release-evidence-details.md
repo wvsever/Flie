@@ -2693,3 +2693,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules and screen:** `frontend/src/app/pages/contract-check-rules.spec.ts` (the ticket's examples, the 5% limit to the cent, the 30, 15 and 14 days and the year), `contract-checks.spec.ts` and `quotation.spec.ts` (what the customer copy prints).
 - **Browser:** `tests/e2e/contract-checks.spec.ts`: from the insurance to a sent quotation, on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review; printing on paper.
+
+## EV-9dd805c8-1548-4c9c-b71d-fc2876b0d50b
+
+**Renovation premium sheet per invoice (BC17)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0147. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/domain/premium-sheets.test.ts` and `backend/test/worker/premium-sheets-api.test.ts`: each kind of value, another project's site and an unknown line refused, replays, stale versions, a statement only for an issued invoice and unchanged after a later rules version, the sheet gone with a discarded draft, refusals for supervisors, workers and anonymous requests, and audit events with versions only.
+- **Rules and screen:** `frontend/src/app/pages/premium-rules.spec.ts` (the ticket's examples, limits, €1,000 to the cent, both application dates, Brussels and Wallonia) and `premium-sheet.spec.ts` (advice while typing, the photo, the form's declarations, issued sheets).
+- **Browser:** `tests/e2e/premium-sheet.spec.ts`: a synthetic Flemish renovation from a missing Rd value to an issued sheet that stays the same, on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review; an application to a region; printing on paper.
