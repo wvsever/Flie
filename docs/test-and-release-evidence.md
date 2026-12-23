@@ -59,3 +59,4 @@
 | [EV-75514920-cc9b-4113-a1b8-74a4edf468c8](test-and-release-evidence-details.md#ev-75514920-cc9b-4113-a1b8-74a4edf468c8) | The year's kilometres towards the mobility day (BC35) |
 | [EV-cfedf0da-7c66-46d7-8e0a-109933d8b063](test-and-release-evidence-details.md#ev-cfedf0da-7c66-46d7-8e0a-109933d8b063) | Regional rules as company choices, and groundwater in Flanders (BC39) |
 | [EV-24a86d49-8e62-444f-a570-ac0e40d17ba3](test-and-release-evidence-details.md#ev-24a86d49-8e62-444f-a570-ac0e40d17ba3) | Works near a transport pipeline or a gas pipe (BC27) |
+| [EV-9baba528-0149-4269-9e88-9cfc177618da](test-and-release-evidence-details.md#ev-9baba528-0149-4269-9e88-9cfc177618da) | Private-customer contract checks on a quotation (BC24) |

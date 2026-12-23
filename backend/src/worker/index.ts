@@ -163,6 +163,8 @@ import { sendVehiclePaperReminders } from '../application/vehicle-paper-reminder
 import * as lendingNotes from '../application/lending-notes';
 import * as welcome from '../application/welcome';
 import { D1WelcomeStore } from './adapters/d1-welcome-store';
+import * as contractChecks from '../application/contract-checks';
+import { D1ContractCheckStore } from './adapters/d1-contract-check-store';
 import * as quotations from '../application/quotations';
 import { D1QuotationStore } from './adapters/d1-quotation-store';
 import * as taxCodes from '../application/tax-codes';
@@ -1612,7 +1614,30 @@ function quotationDeps(c: Context): quotations.QuotationDeps {
   };
 }
 
+/** Private-customer contract checks (BC24, ADR 0087); administrators only. */
+function contractCheckDeps(c: Context): contractChecks.ContractCheckDeps {
+  return {
+    checks: new D1ContractCheckStore(c.env.DB),
+    quotations: new D1QuotationStore(c.env.DB),
+    clock: c.sites.clock,
+  };
+}
+
 const QUOTATION_HANDLERS = {
+  'quotation.contractChecks.get': siteRead(
+    (c) => contractChecks.getContractChecks(contractCheckDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotation.contractChecks.save': siteMutation((c, b) =>
+    contractChecks.saveContractChecks(contractCheckDeps(c), c.actor, id(c), b),
+  ),
+  'liabilityInsurance.get': siteRead(
+    (c) => contractChecks.getLiabilityInsurance(contractCheckDeps(c), c.actor),
+    (value) => value,
+  ),
+  'liabilityInsurance.save': siteMutation((c, b) =>
+    contractChecks.saveLiabilityInsurance(contractCheckDeps(c), c.actor, b),
+  ),
   'taxCodes.list': siteRead(
     (c) => taxCodes.listTaxCodes(c.sites, c.actor),
     (value) => value,

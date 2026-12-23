@@ -136,3 +136,4 @@
 | [D-8ce4f230-cb85-48c2-984a-689a435e2d48](decisions-details.md#d-8ce4f230-cb85-48c2-984a-689a435e2d48) | BC38: a structured invoice file the company sends itself (ADR 0092) |
 | [D-4a2d0403-edbe-44a6-8e69-02d820db58e1](decisions-details.md#d-4a2d0403-edbe-44a6-8e69-02d820db58e1) | The owner turns six open questions into company settings the administrator decides |
 | [D-75489898-6fb7-4381-b1e6-c61d8d14176a](decisions-details.md#d-75489898-6fb7-4381-b1e6-c61d8d14176a) | BC27: records and advice for works near a transport pipeline, text for works near a gas pipe, and a company choice for the note on utility plans |
+| [D-142e73de-2eef-47f0-aae7-ef2f5a078a4a](decisions-details.md#d-142e73de-2eef-47f0-aae7-ef2f5a078a4a) | BC24: contract checks for a private customer, recorded per quotation, advice only, with the insurance mention and the Dutch model withdrawal text on the customer copy |

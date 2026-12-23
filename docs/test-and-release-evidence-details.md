@@ -2882,3 +2882,17 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules and screens:** `ground-works-notes.spec.ts`, `ready-check-rules.spec.ts`, `ground-works.spec.ts` and `company-choices.spec.ts`: the two worked-out dates, the line on each day, and the note switched off.
 - **Browser:** `tests/e2e/ground-works.spec.ts`: the line appears and clears, the assigned worker reads the steps, and the note is switched off and on, on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+
+## EV-9baba528-0149-4269-9e88-9cfc177618da
+
+**Private-customer contract checks on a quotation (BC24)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0122. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/domain/contract-checks.test.ts` and `backend/test/worker/contract-checks-api.test.ts`: every field stored, replays, stale versions, refusals for supervisors, workers and anonymous requests, an audit event with the version only, and a quotation sent and accepted with every gap recorded.
+- **Rules and screen:** `frontend/src/app/pages/contract-check-rules.spec.ts` (the ticket's examples, the 5% limit to the cent, the 30, 15 and 14 days and the year), `contract-checks.spec.ts` and `quotation.spec.ts` (what the customer copy prints).
+- **Browser:** `tests/e2e/contract-checks.spec.ts`: from the insurance to a sent quotation, on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review; printing on paper.

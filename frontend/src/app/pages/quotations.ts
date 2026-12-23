@@ -13,6 +13,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
 import { budgetOf, latestOf, type QuotationSummary } from '../shared/quotations';
+import { LiabilityInsuranceCard } from './liability-insurance';
 import { TaxCodes } from './tax-codes';
 
 interface ProjectGroup {
@@ -34,7 +35,7 @@ interface ProjectGroup {
  */
 @Component({
   selector: 'flie-quotations',
-  imports: [RouterLink, TaxCodes],
+  imports: [RouterLink, TaxCodes, LiabilityInsuranceCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -118,6 +119,7 @@ interface ProjectGroup {
         </form>
       </section>
       <flie-tax-codes [codes]="taxCodes()" (changed)="load()" />
+      <flie-liability-insurance />
     </div>
   `,
 })

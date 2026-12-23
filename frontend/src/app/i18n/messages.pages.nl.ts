@@ -1000,6 +1000,161 @@ export const pagesNl: PageMessages = {
   'quotes.error.open': 'Een andere versie is nog open. Werk die eerst af.',
   'quotes.error.noLines': 'Bewaar minstens één lijn voor u verstuurt.',
   'quotes.error.invalid': 'Een veld is niet geldig. Controleer de lijnen en probeer opnieuw.',
+  'contract.title': 'Particuliere klant: contractcontrole',
+  'contract.intro':
+    'Voor een contract met een particuliere klant. Advies op basis van de wetteksten hieronder, niet nagekeken door een jurist. Niets hier houdt de offerte of een factuur tegen.',
+  'contract.unrecorded': 'Niet ingevuld',
+  'contract.answer.yes': 'Ja',
+  'contract.answer.no': 'Nee',
+  'contract.answer.adviser': 'Vraag het de adviseur',
+  'contract.article': 'art. {article}',
+  'contract.tone.warn': 'Kijk dit na',
+  'contract.tone.ask': 'Niet bekend',
+  'contract.tone.ok': 'In orde',
+  'contract.tone.info': 'Goed om te weten',
+  'contract.source.insurance':
+    'Wet van 31 mei 2017 op de verzekering van de tienjarige aansprakelijkheid',
+  'contract.source.breyne': 'Wet Breyne van 9 juli 1971',
+  'contract.source.breyne-decree': 'Koninklijk besluit van 21 oktober 1971',
+  'contract.source.consumer': 'Wetboek van economisch recht',
+  'contract.fact.architectRequired':
+    'Werken aan een woning waarvoor een architect wettelijk verplicht is',
+  'contract.hint.architectRequired':
+    'Voor een woning in België. De architect of de gemeente kan het zeggen.',
+  'contract.fact.breyne': 'Woningbouwcontract onder de wet Breyne',
+  'contract.hint.breyne':
+    'Een woning bouwen of leveren waarvoor de klant betaalt voor ze klaar is. Verbouwen of uitbreiden alleen als het contract ook de eigendom overdraagt en de werken minstens 80% van de verkoopprijs en meer dan € 18.600 kosten (koninklijk besluit van 21 oktober 1971, art. 1, § 5).',
+  'contract.fact.offPremises': 'Ondertekend buiten uw verkoopruimte',
+  'contract.hint.offPremises':
+    'Bijvoorbeeld bij de klant thuis, of daar besproken en meteen daarna getekend.',
+  'contract.fact.newOrConverted': 'Nieuw gebouw of ingrijpende verbouwing',
+  'contract.hint.newOrConverted':
+    'Het Wetboek zegt niet wanneer een verbouwing ingrijpend is. Vraag het bij twijfel aan uw adviseur.',
+  'contract.fact.depositCents': 'Voorschot bij ondertekening (€, inclusief btw)',
+  'contract.fact.worksDoneCents': 'Waarde van de uitgevoerde werken tot nu (€, inclusief btw)',
+  'contract.fact.askedCents': 'Gevraagd tot nu, voorschot inbegrepen (€, inclusief btw)',
+  'contract.fact.guarantee': 'Waarborg voor de klant',
+  'contract.guarantee.deposit':
+    'Borgtocht van 5%: wij voldoen aan de eisen voor de erkenning van aannemers',
+  'contract.guarantee.completion': 'Voltooiingswaarborg: wij voldoen er niet aan',
+  'contract.fact.signedOn': 'Contract ondertekend op',
+  'contract.fact.conditionMetOn': 'Vernomen dat de opschortende voorwaarde vervuld is op',
+  'contract.fact.guaranteeProofOn': 'Bewijs van de waarborg gegeven op',
+  'contract.fact.certificateGivenOn': 'Verzekeringsattest gegeven op',
+  'contract.fact.provisionalOn': 'Akte van voorlopige oplevering getekend op',
+  'contract.fact.firstReleaseOn': 'Vrijgave van de eerste helft gevraagd op',
+  'contract.fact.finalOn': 'Akte van definitieve oplevering getekend op',
+  'contract.fact.secondReleaseOn': 'Vrijgave van de tweede helft gevraagd op',
+  'contract.items.title': 'Wat het contract moet bevatten',
+  'contract.item.present': 'Staat in het contract',
+  'contract.item.missing': 'Ontbreekt',
+  'contract.item.owner': 'Wie eigenaar is van de grond en de bestaande gebouwen',
+  'contract.item.permit':
+    'Datum en voorwaarden van de bouwvergunning, of de voorwaarde dat ze wordt verkregen',
+  'contract.item.financing':
+    'Of het contract afhangt van de financiering van de klant, hoogstens drie maanden',
+  'contract.item.description':
+    'Nauwkeurige beschrijving van de privatieve en gemeenschappelijke delen',
+  'contract.item.plans':
+    'Plannen en gedetailleerde bestekken, ondertekend door een architect, als bijlage',
+  'contract.item.price': 'Totale prijs, hoe die betaald wordt, en dat hij kan worden herzien',
+  'contract.item.subsidies':
+    'De gewestelijke tegemoetkomingen voor huisvesting, met hun basisvoorwaarden als bijlage',
+  'contract.item.term':
+    'Aanvangsdatum, termijn en vergoeding bij vertraging van minstens een normale huur',
+  'contract.item.acceptance': 'Hoe de oplevering gebeurt',
+  'contract.item.fifteen-days':
+    'Dat beide partijen deze gegevens en stukken al vijftien dagen kennen',
+  'contract.item.nullity':
+    'Het recht om de nietigheid in te roepen in een apart lid in vet, met de volledige tekst van art. 7 en 12',
+  'contract.save': 'Controle bewaren',
+  'contract.saved': 'Controle bewaard.',
+  'contract.stale':
+    'Iemand heeft dit intussen gewijzigd. Het is opnieuw gelezen; kijk het na en bewaar nog eens.',
+  'contract.badAmount':
+    'Typ bedragen in euro met hoogstens twee decimalen, bijvoorbeeld 1250 of 1250,50.',
+  'contract.note.architect-ask':
+    'Niet bekend of een architect verplicht is, dus ook niet of het contract uw tienjarige verzekering moet vermelden. Vraag het de architect of uw adviseur.',
+  'contract.note.architect-no':
+    'Geen architect verplicht: deze wet vraagt geen vermelding van de verzekering.',
+  'contract.note.insurance-missing':
+    'Elk contractueel document moet de verzekeraar, zijn ondernemingsnummer en het polisnummer vermelden. Uw verzekering is nog niet ingevuld.',
+  'contract.note.insurance-mention':
+    'Staat op het klantexemplaar: {insurer}, ondernemingsnummer {number}, polis {policy}. Zet het ook op elk ander contractueel document.',
+  'contract.note.certificate-due':
+    'Geef het verzekeringsattest aan de klant en de architect voor de werken beginnen.',
+  'contract.note.certificate-given':
+    'Verzekeringsattest gegeven op {date}. Hou een exemplaar op de werf.',
+  'contract.note.breyne-ask':
+    'Niet bekend of de wet Breyne geldt, dus de checklist is onbekend. Vraag het uw adviseur voor de klant tekent of betaalt.',
+  'contract.note.breyne-no': 'Ingevuld als geen Breyne-contract: geen checklist.',
+  'contract.note.items-missing': 'Ontbreekt in het contract: {items}.',
+  'contract.note.items-unknown': 'Nog niet nagekeken: {items}.',
+  'contract.note.items-complete':
+    'Elk punt van de checklist is ingevuld als aanwezig in het contract.',
+  'contract.note.deposit-high':
+    'Het voorschot van {deposit} is meer dan 5% van de totale prijs, namelijk {limit}.',
+  'contract.note.deposit-ok':
+    'Het voorschot van {deposit} blijft binnen 5% van de totale prijs, namelijk {limit}.',
+  'contract.note.deposit-unknown':
+    'Voorschot nog niet vergeleken. Het mag hoogstens 5% van de totale prijs zijn: {limit} voor deze versie.',
+  'contract.note.claim-high':
+    'U vroeg in totaal {asked}, meer dan de {done} aan uitgevoerde werken. Gedeeltelijke betalingen mogen niet hoger zijn dan de prijs van de uitgevoerde werken.',
+  'contract.note.claim-ok': 'U vroeg in totaal {asked}, binnen de {done} aan uitgevoerde werken.',
+  'contract.note.claim-unknown':
+    'Typ de waarde van de uitgevoerde werken om ze te vergelijken met wat u vroeg. Gedeeltelijke betalingen mogen niet hoger zijn.',
+  'contract.note.guarantee-ask':
+    'Kies de waarborg: een borgtocht van 5% als u voor deze werken aan de eisen voor de erkenning van aannemers voldoet, anders een voltooiingswaarborg.',
+  'contract.note.guarantee-deposit':
+    'Borgtocht van 5% van de prijs van het gebouw, afgerond naar het hogere duizendtal, bij de Deposito- en Consignatiekas. Bij elke oplevering komt de helft vrij.',
+  'contract.note.guarantee-completion':
+    'Een kredietinstelling, hypotheekonderneming of verzekeraar stelt zich borg voor de voltooiing van de werken.',
+  'contract.note.proof-unknown':
+    'De klant krijgt het bewijs van de waarborg binnen 30 dagen na de ondertekening. Typ de dag van ondertekening om de laatste dag te zien.',
+  'contract.note.proof-due': 'Geef de klant het bewijs van de waarborg uiterlijk op {due}.',
+  'contract.note.proof-overdue':
+    'Het bewijs van de waarborg moest er zijn op {due} en is niet ingevuld.',
+  'contract.note.proof-given': 'Bewijs van de waarborg gegeven op {date}.',
+  'contract.note.proof-late': 'Bewijs van de waarborg gegeven op {date}, na de laatste dag, {due}.',
+  'contract.note.acceptance-deed':
+    'De voorlopige en de definitieve oplevering worden alleen bewezen door een schriftelijke akte van beide partijen.',
+  'contract.note.final-from':
+    'Definitieve oplevering ten vroegste op {from}, een jaar na de voorlopige.',
+  'contract.note.final-early':
+    'Definitieve oplevering op {date} is te vroeg: een jaar na de voorlopige is {from}.',
+  'contract.note.release-first':
+    'De klant geeft de eerste helft van de borgtocht vrij uiterlijk op {due}, 15 dagen na uw vraag.',
+  'contract.note.release-second':
+    'De klant geeft de tweede helft van de borgtocht vrij uiterlijk op {due}, 15 dagen na uw vraag.',
+  'contract.note.completion-ends': 'De voltooiingswaarborg eindigt bij de voorlopige oplevering.',
+  'contract.note.premises-ask':
+    'Niet bekend waar het contract wordt getekend, dus ook niet of de klant kan herroepen. Vraag het bij twijfel aan uw adviseur.',
+  'contract.note.premises-no':
+    'Getekend in uw verkoopruimte: het herroepingsrecht voor contracten die elders worden getekend speelt niet.',
+  'contract.note.withdrawal-ask':
+    'Niet bekend of dit een nieuw gebouw of een ingrijpende verbouwing is, dus ook niet of de klant kan herroepen. Vraag het uw adviseur voor de ondertekening.',
+  'contract.note.withdrawal-none':
+    'Geen herroepingstekst: voor een nieuw gebouw of een ingrijpende verbouwing is er geen herroepingsrecht. Zeg dat aan de klant voor de ondertekening.',
+  'contract.note.withdrawal-applies':
+    'De klant kan binnen 14 dagen herroepen. Geef de herroepingsinformatie en het modelformulier voor de ondertekening; zonder die informatie krijgt de klant 12 maanden extra. Dringende herstellingen waarvoor de klant u liet komen zijn een uitzondering.',
+  'contract.note.withdrawal-until':
+    'Getekend: de klant kan herroepen tot en met {date}, bij een dienstenovereenkomst.',
+  'contract.copy.insurance':
+    'Verzekering tienjarige aansprakelijkheid: {insurer}, ondernemingsnummer {number}, polisnummer {policy}.',
+  'contract.copy.dutchOnly':
+    'De herroepingstekst hieronder is het officiële Nederlandse model; Flie heeft geen officiële Franse tekst. Gebruik voor een klant die een andere taal leest het officiële model in die taal. Vul de stippellijnen met de hand in.',
+  'contract.insurance.title': 'Verzekering tienjarige aansprakelijkheid',
+  'contract.insurance.intro':
+    'Eén keer in te vullen, zoals op uw attest. Een offerte voor werken aan een woning waarvoor een architect verplicht is, vermeldt ze.',
+  'contract.insurance.name': 'Verzekeraar',
+  'contract.insurance.number': 'Ondernemingsnummer van de verzekeraar',
+  'contract.insurance.policy': 'Polisnummer',
+  'contract.insurance.numberDoubt':
+    'Dit is geen geldig Belgisch ondernemingsnummer. Kijk het na op uw attest; een buitenlandse verzekeraar kan een ander nummer hebben.',
+  'contract.insurance.save': 'Verzekering bewaren',
+  'contract.insurance.saved': 'Verzekering bewaard.',
+  'contract.insurance.incomplete': 'Vul de verzekeraar, het nummer en het polisnummer in.',
+  'contract.insurance.link': 'Vul ze in bij Offertes',
   'signature.title': 'Handtekening van de klant',
   'signature.ask': 'Laat de klant tekenen',
   'signature.signedBy': 'Getekend door {name}',

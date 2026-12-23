@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideRouter } from '@angular/router';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { settle } from '../testing/settle';
+import { NOTHING_RECORDED } from '../testing/contract-checks';
 import { QuotationPage } from './quotation';
 
 // B1, ADR 0067: one quotation; synthetic values.
@@ -44,11 +45,17 @@ const revision = (patch: Record<string, unknown> = {}) => ({
   ...patch,
 });
 
+const noContract = {
+  checks: NOTHING_RECORDED,
+  insurance: null,
+  seller: null,
+};
+
 describe('QuotationPage (B1)', () => {
   let fixture: ComponentFixture<QuotationPage>;
   let http: HttpTestingController;
 
-  const open = async (revisions: unknown[]): Promise<void> => {
+  const open = async (revisions: unknown[], contract: object = noContract): Promise<void> => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
@@ -66,6 +73,8 @@ describe('QuotationPage (B1)', () => {
     http.expectOne('/api/v1/projects').flush({
       projects: [{ id: PROJECT, label: 'Harbour Lane (synthetic)', state: 'active', version: 1 }],
     });
+    await settle(fixture);
+    http.expectOne(`/api/v1/quotations/${QUOTATION}/contract-checks`).flush(contract);
     await settle(fixture);
   };
 
@@ -172,5 +181,51 @@ describe('QuotationPage (B1)', () => {
     expect(copy).not.toContain('40.00');
     expect(root().querySelector('.quote-copy')?.textContent).not.toContain('150.00');
     expect(root().textContent).toContain('Amend into a new version');
+  });
+
+  const facts = {
+    ...NOTHING_RECORDED,
+    architectRequired: 'yes',
+    offPremises: 'yes',
+    newOrConverted: 'no',
+    version: 1,
+  };
+  const recorded = {
+    checks: facts,
+    insurance: {
+      insurerName: 'Example Insurer (synthetic)',
+      insurerNumber: '0123.456.749',
+      policyNumber: 'TEN-0001',
+      version: 1,
+    },
+    seller: { name: 'Example Builders (synthetic)', address: 'Example Street 1\n9999 Example' },
+  };
+  const copy = (): string => root().querySelector('.quote-copy')?.textContent ?? '';
+
+  it('adds the insurance mention and the withdrawal text to the customer copy (BC24)', async () => {
+    await open([revision({ state: 'in-review', version: 2 })], recorded);
+    expect(copy()).toContain('Example Insurer (synthetic), enterprise number 0123.456.749');
+    expect(copy()).toContain('policy number TEN-0001');
+    expect(copy()).toContain('binnen een termijn van 14 dagen');
+    expect(copy()).toContain('Aan Example Builders (synthetic), Example Street 1, 9999 Example');
+    expect(copy()).not.toContain('{company}');
+  });
+
+  it('leaves the withdrawal text out for a substantial conversion (BC24)', async () => {
+    await open([revision({ state: 'in-review', version: 2 })], {
+      ...recorded,
+      checks: { ...facts, newOrConverted: 'yes' },
+    });
+    expect(copy()).toContain('TEN-0001');
+    expect(copy()).not.toContain('herroep');
+    expect(root().querySelector('[data-note="withdrawal-none"]')).not.toBeNull();
+  });
+
+  it('prints neither text while the answers are not recorded (BC24)', async () => {
+    await open([revision({ state: 'in-review', version: 2 })], {
+      ...recorded,
+      checks: NOTHING_RECORDED,
+    });
+    expect(root().querySelector('[data-copy]')).toBeNull();
   });
 });
