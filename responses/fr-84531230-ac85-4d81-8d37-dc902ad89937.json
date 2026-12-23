@@ -1,0 +1,184 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T17:34:36Z",
+  "executorCommit": "c389b17f4ac794e78087c4bd79e419d78efa7d7c",
+  "requestCommit": "5d62309aa85871f7c225ea458111e967b799ba71",
+  "resourceUsage": {
+   "processCpuNanoseconds": 447574210,
+   "processPeakRssBytes": 756944896,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 447574139,
+   "waitedChildCpuNanoseconds": 4639000,
+   "waitedChildPeakRssBytes": 756944896
+  },
+  "runAttempt": "1",
+  "runId": "51395005078",
+  "startedAt": "2026-12-23T17:34:35Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-84531230-ac85-4d81-8d37-dc902ad89937",
+ "requestSha256": "1e0f02ffc4e1b27e862a5e6752a535a8484297901c9515b8b161cc2c268e9730",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "cb32d33aa1a7975eacdd33ad2fdba6775c6a9b5bc05ce8482b7b2b6958f9635b",
+   "digestVersion": "2",
+   "executorCommit": "c389b17f4ac794e78087c4bd79e419d78efa7d7c",
+   "mainCommit": "c389b17f4ac794e78087c4bd79e419d78efa7d7c",
+   "propositionDigests": {
+    "lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e": "a4908cd9c5f3b5332993c5bd83820cd023c196d472165fa7781ee7f465e614f7",
+    "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd": "47171f74c02fc4c8ca54c2cba19af688f1ba926ce51252a1ea6df98ed2363665"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "79f9eeca68aada14e9d758c0122f411e1bf5f8ef7ae6a8f1021c97c58470c460",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b22a63836bd33521b904589efab3ad3b6c86ef4c892bb8b4b8b33841e1049013"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "6df8bfa3d6fdc42058c6073abf9f8ee857aed9b6c1fef2b216aa1d991fdeb171",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6df8bfa3d6fd; this record has a4908cd9c5f3",
+      "propositionId": "lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a4908cd9c5f3b5332993c5bd83820cd023c196d472165fa7781ee7f465e614f7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-90bc8687ca550c35b7a6d66a",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-90bc8687ca550c35b7a6d66a",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e",
+    "valid": true
+   },
+   {
+    "currentDigest": "76e69aebe5e3e1108dfef5e2c34c4865b9dd76e7c88f8fae76a6dc53c2573864",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 76e69aebe5e3; this record has 47171f74c02f",
+      "propositionId": "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "47171f74c02fc4c8ca54c2cba19af688f1ba926ce51252a1ea6df98ed2363665",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-90bc8687ca550c35b7a6d66a",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-90bc8687ca550c35b7a6d66a",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-90bc8687ca550c35b7a6d66a",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-90bc8687ca550c35b7a6d66a",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1c438d3f4110a625f0872ad3",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5e7e9c625e2bc683e8b5e800",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1c438d3f4110a625f0872ad3",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-5e7e9c625e2bc683e8b5e800",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-imp1298",
+ "status": "OK"
+}
