@@ -1368,17 +1368,27 @@ function planDay(key: PersonKey, date: string): PlannedDay {
 
 /**
  * The company's days off (BC12, ADR 0033), invented for the demo: a collective rest day on the
- * Friday after next week and a two-week building holiday five weeks ahead, both from one source.
+ * Friday after next week and a two-week building holiday five weeks ahead, both from one source,
+ * and a day three weeks ahead on which only the school site is closed.
  */
 const restDay = addDays(thisMonday, 18);
+const siteClosedDay = addDays(thisMonday, 23);
 const closure = { startsOn: addDays(thisMonday, 35), endsOn: addDays(thisMonday, 46) };
 
 async function companyCalendar(): Promise<number> {
-  const { origin, restDay: restName, closure: closureName } = text.calendar;
+  const { origin, restDay: restName, closure: closureName, siteClosed } = text.calendar;
   const { entries } = await api<{ entries: unknown[] }>('admin', 'POST', '/calendar/entries', {
     entries: [
       { id: randomUUID(), kind: 'rest-day', name: restName, startsOn: restDay, origin },
       { id: randomUUID(), kind: 'building-holiday', name: closureName, ...closure, origin },
+      {
+        id: randomUUID(),
+        kind: 'rest-day',
+        name: siteClosed,
+        startsOn: siteClosedDay,
+        origin,
+        worksiteId: siteIds.leuven,
+      },
     ],
   });
   return entries.length;
@@ -4354,7 +4364,10 @@ async function main(): Promise<void> {
           safe.temporaryMobile === 'yes' &&
           safe.profiles === 2,
       ],
-      ['a rest day and a building holiday in the company calendar', daysOff === 2],
+      [
+        'a rest day and a building holiday in the company calendar, and a day off of one site',
+        daysOff === 3,
+      ],
       [
         'a holiday over the rest day, kept as a holiday line with the day named for a worker not marked PC 124',
         restDayHoliday,

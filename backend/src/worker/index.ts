@@ -1186,7 +1186,7 @@ const SITE_HANDLERS = {
         c.url.searchParams.get('from'),
         c.url.searchParams.get('to'),
       ),
-    (entries) => ({ entries }),
+    (list) => ({ ...list }),
   ),
   'calendar.entries.add': siteMutation(
     (c, b) => calendar.addCalendarEntries(c.sites, c.actor, b),

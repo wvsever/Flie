@@ -6,6 +6,7 @@ import type {
 } from '../../application/planning-ports';
 import type { AbsenceCategory } from '../../domain/absence-requests';
 import type { CalendarEntry, CalendarKind } from '../../domain/calendar';
+import type { SiteRegion } from '../../domain/sites';
 import type { PlannedShift } from '../../domain/planning';
 
 interface ShiftRow {
@@ -79,6 +80,8 @@ interface CalendarRow {
   starts_on: string;
   ends_on: string;
   origin: string | null;
+  worksite_id: string | null;
+  region: SiteRegion | null;
 }
 const toEntry = (r: CalendarRow): CalendarEntry => ({
   id: r.id,
@@ -87,6 +90,8 @@ const toEntry = (r: CalendarRow): CalendarEntry => ({
   startsOn: r.starts_on,
   endsOn: r.ends_on,
   origin: r.origin,
+  ...(r.worksite_id === null ? {} : { worksiteId: r.worksite_id }),
+  ...(r.region === null ? {} : { region: r.region }),
 });
 
 /** Absences with the category of the request they come from, if any. */
@@ -384,7 +389,19 @@ export class D1PlanningStore implements PlanningStore {
   async calendarBetween(from: string, to: string): Promise<CalendarEntry[]> {
     const rows = await this.db
       .prepare(
-        'SELECT * FROM calendar_entries WHERE starts_on <= ? AND ends_on >= ? ORDER BY starts_on, ends_on, id LIMIT 500',
+        'SELECT * FROM calendar_entries WHERE starts_on <= ? AND ends_on >= ? AND worksite_id IS NULL AND region IS NULL ORDER BY starts_on, ends_on, id LIMIT 500',
+      )
+      .bind(to, from)
+      .all<CalendarRow>();
+    return rows.results.map(toEntry);
+  }
+
+  async calendarWithSites(from: string, to: string): Promise<CalendarEntry[]> {
+    // The company's own days first, so many site entries never push one out of the limit.
+    const rows = await this.db
+      .prepare(
+        `SELECT * FROM calendar_entries WHERE starts_on <= ? AND ends_on >= ?
+         ORDER BY worksite_id IS NOT NULL OR region IS NOT NULL, starts_on, ends_on, id LIMIT 1000`,
       )
       .bind(to, from)
       .all<CalendarRow>();
@@ -411,9 +428,10 @@ export class D1PlanningStore implements PlanningStore {
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO calendar_entries (id, kind, name, starts_on, ends_on, origin, created_at)
+            `INSERT INTO calendar_entries (id, kind, name, starts_on, ends_on, origin, worksite_id, region, created_at)
              SELECT json_extract(value, '$.id'), json_extract(value, '$.kind'), json_extract(value, '$.name'), json_extract(value, '$.startsOn'),
-                    json_extract(value, '$.endsOn'), json_extract(value, '$.origin'), ?2
+                    json_extract(value, '$.endsOn'), json_extract(value, '$.origin'),
+                    json_extract(value, '$.worksiteId'), json_extract(value, '$.region'), ?2
              FROM json_each(?1)`,
           )
           .bind(JSON.stringify(rows), at),

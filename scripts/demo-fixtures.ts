@@ -312,6 +312,8 @@ export interface DemoText {
     readonly origin: string;
     readonly restDay: string;
     readonly closure: string;
+    /** A day on which only one site is closed. */
+    readonly siteClosed: string;
     readonly dayOffReason: string;
   };
   readonly vehicles: { readonly van1: string; readonly van2: string; readonly pickup: string };
@@ -532,6 +534,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       origin: 'Verzonnen voor de demo, geen echte sectorkalender',
       restDay: 'Collectieve rustdag (demo)',
       closure: 'Bouwverlof (demo)',
+      siteClosed: 'School gesloten voor leveringen (demo)',
       dayOffReason: 'Dringende herstelling van een dak na storm',
     },
     vehicles: {
@@ -732,6 +735,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       origin: 'Inventé pour la démo, pas un vrai calendrier sectoriel',
       restDay: 'Jour de repos collectif (démo)',
       closure: 'Congés du bâtiment (démo)',
+      siteClosed: 'École fermée aux livraisons (démo)',
       dayOffReason: 'Réparation urgente d’une toiture après une tempête',
     },
     vehicles: {

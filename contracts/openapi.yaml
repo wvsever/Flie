@@ -5792,7 +5792,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [shifts, absences, latestRevision, unpublished, calendar]
+                required: [shifts, absences, latestRevision, unpublished, calendar, siteCalendar]
                 properties:
                   shifts: { type: array, items: { $ref: '#/components/schemas/Shift' } }
                   absences: { type: array, items: { $ref: '#/components/schemas/Absence' } }
@@ -5806,6 +5806,10 @@ paths:
                   calendar:
                     type: array
                     description: The company's days off that touch the range (BC12, ADR 0033).
+                    items: { $ref: '#/components/schemas/CalendarEntry' }
+                  siteCalendar:
+                    type: array
+                    description: Days off of one site or of a region's sites; only shifts there are on a day off.
                     items: { $ref: '#/components/schemas/CalendarEntry' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
@@ -5927,9 +5931,16 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [entries]
+                required: [entries, siteEntries]
                 properties:
-                  entries: { type: array, items: { $ref: '#/components/schemas/CalendarEntry' } }
+                  entries:
+                    type: array
+                    description: Days off of the whole company.
+                    items: { $ref: '#/components/schemas/CalendarEntry' }
+                  siteEntries:
+                    type: array
+                    description: Days off of one site or of a region's sites (ADR 0033, 23 December 2026).
+                    items: { $ref: '#/components/schemas/CalendarEntry' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
   /calendar/entries:
@@ -5963,6 +5974,14 @@ paths:
                       endsOn:
                         { type: string, format: date, description: Inclusive; absent for one day. }
                       origin: { type: string, minLength: 1, maxLength: 200 }
+                      worksiteId:
+                        type: string
+                        format: uuid
+                        description: Only for this site; not together with region.
+                      region:
+                        type: string
+                        enum: [flanders, brussels, wallonia]
+                        description: Only for the sites recorded in this region.
       responses:
         '201': { description: Added, or a replay. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -10248,6 +10267,14 @@ components:
         startsOn: { type: string, format: date }
         endsOn: { type: string, format: date }
         origin: { type: string, description: Where the dates come from. }
+        worksiteId:
+          type: string
+          format: uuid
+          description: Present only when the day off is for one site.
+        region:
+          type: string
+          enum: [flanders, brussels, wallonia]
+          description: Present only when the day off is for the sites of one region.
     JointCommittee:
       type: object
       required: [id, staffGroup, committee, startsOn]

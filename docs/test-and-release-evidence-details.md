@@ -2625,3 +2625,17 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screen:** `frontend/src/app/pages/dossier.spec.ts`: the form's own words and the law it names, and what it sends.
 - **Browser:** `tests/e2e/dossier.spec.ts`: a recognition recorded with its class, with Axe on the open form.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22
+
+**iCalendar files and days off of one site or region (BC12)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0125. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/calendar-api.test.ts`: site and region entries listed apart, replay with their scope, unknown site or region and both together refused, a reason kept only at a site the day off reaches, and none of them on a worker's Today.
+- **File:** `frontend/src/app/shared/ical.spec.ts`: exclusive ends, folded lines, moments in UTC in winter and summer, lengths, and what is named as not read.
+- **Screen:** `frontend/src/app/pages/calendar-ical.spec.ts` and `plan.spec.ts`: events picked by year and kind, an event already there, and a warning only for shifts at the site.
+- **Browser:** `tests/e2e/calendar.spec.ts`: a file's event added for one site and removed, on desktop and mobile, with Axe.
+- **Not covered:** files of particular calendar apps; a native speaker's review of the Dutch and French.

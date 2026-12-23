@@ -12,7 +12,13 @@ import type { Worker, Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { AbsenceCategory } from '../shared/absences';
-import { entriesOn, type CalendarEntry, type CalendarKind } from '../shared/calendar';
+import {
+  entriesOn,
+  reachesSite,
+  type CalendarEntry,
+  type CalendarKind,
+  type CalendarList,
+} from '../shared/calendar';
 import { holdFocus } from '../shared/focus';
 import { RouterLink } from '@angular/router';
 import { AbsenceReview } from './absence-review';
@@ -61,6 +67,8 @@ interface Plan {
   readonly unpublished: boolean;
   /** The company's days off that touch the week (BC12, ADR 0033). */
   readonly calendar: CalendarEntry[];
+  /** Days off of one site or region: only a shift there is on a day off. */
+  readonly siteCalendar?: CalendarEntry[];
 }
 
 /** Administrators plan shifts per worker and site, then publish a revision workers see. */
@@ -862,6 +870,8 @@ export class PlanPage implements OnInit {
   protected readonly plan = signal<Plan | null>(null);
   protected readonly workers = signal<Worker[]>([]);
   protected readonly sites = signal<Worksite[]>([]);
+  /** Archived sites included: a planned shift may still name one. */
+  private readonly siteFacts = signal<ReadonlyMap<string, Worksite>>(new Map());
   protected readonly notice = signal<{
     text: string;
     error: boolean;
@@ -886,7 +896,12 @@ export class PlanPage implements OnInit {
   /** Whether a new absence is a day of "no work, economic reasons" (BC42 Part B). */
   protected readonly economic = signal(false);
   /** The days off on the form's date, which may lie outside the week on screen (BC12). */
-  protected readonly formDaysOff = signal<CalendarEntry[]>([]);
+  private readonly formCalendar = signal<CalendarList>({ entries: [] });
+  /** The company's days off on that date and, once a site is chosen, that site's. */
+  protected readonly formDaysOff = computed(() => {
+    const { entries, siteEntries } = this.formCalendar();
+    return [...entries, ...this.forSite(siteEntries ?? [], this.siteId())];
+  });
   protected readonly dayOffReason = signal('');
   protected readonly canAdd = computed(
     () =>
@@ -922,6 +937,7 @@ export class PlanPage implements OnInit {
     });
     void this.api.get<{ worksites: Worksite[] }>('/worksites').then(({ worksites }) => {
       this.sites.set(worksites.filter((site) => site.state === 'active'));
+      this.siteFacts.set(new Map(worksites.map((site) => [site.id, site])));
     });
     if (typeof window.matchMedia !== 'function') return;
     const query = window.matchMedia('(min-width: 768px)');
@@ -947,20 +963,32 @@ export class PlanPage implements OnInit {
     return entriesOn(this.plan()?.calendar ?? [], day);
   }
 
+  private forSite(entries: readonly CalendarEntry[], siteId: string): CalendarEntry[] {
+    const region = this.siteFacts().get(siteId)?.region ?? null;
+    return entries.filter((entry) => reachesSite(entry, { id: siteId, region }));
+  }
+
+  /** The days off a shift is on: the company's, and those of its site or the site's region. */
+  private shiftDaysOff(shift: PlanShift): CalendarEntry[] {
+    const forSites = entriesOn(this.plan()?.siteCalendar ?? [], shift.date);
+    return [...this.daysOffOn(shift.date), ...this.forSite(forSites, shift.worksiteId)];
+  }
+
   protected isDayOff(day: string): boolean {
     return this.daysOffOn(day).length > 0;
   }
 
   protected unexplainedShift(shift: PlanShift): boolean {
-    return shift.dayOffReason === null && this.isDayOff(shift.date);
+    return shift.dayOffReason === null && this.shiftDaysOff(shift).length > 0;
   }
 
   /** What the plan says about a shift on a day off: its reason, or that it has none. */
   protected dayOffNote(shift: PlanShift): string | null {
     if (shift.dayOffReason !== null)
       return this.i18n.t('plan.dayOffShift', { reason: shift.dayOffReason });
-    return this.isDayOff(shift.date)
-      ? this.i18n.t('plan.dayOffNoReason', { names: this.dayOffNames(this.daysOffOn(shift.date)) })
+    const off = this.shiftDaysOff(shift);
+    return off.length > 0
+      ? this.i18n.t('plan.dayOffNoReason', { names: this.dayOffNames(off) })
       : null;
   }
 
@@ -981,17 +1009,15 @@ export class PlanPage implements OnInit {
   private async loadFormDay(): Promise<void> {
     const date = this.date();
     if (date === '') {
-      this.formDaysOff.set([]);
+      this.formCalendar.set({ entries: [] });
       return;
     }
     try {
-      const { entries } = await this.api.get<{ entries: CalendarEntry[] }>(
-        `/calendar?from=${date}&to=${date}`,
-      );
-      if (date === this.date()) this.formDaysOff.set(entries);
+      const list = await this.api.get<CalendarList>(`/calendar?from=${date}&to=${date}`);
+      if (date === this.date()) this.formCalendar.set(list);
     } catch {
       // Unknown: the server still asks for a reason if the day turns out to be off.
-      if (date === this.date()) this.formDaysOff.set([]);
+      if (date === this.date()) this.formCalendar.set({ entries: [] });
     }
   }
 

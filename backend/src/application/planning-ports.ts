@@ -78,7 +78,10 @@ export interface PlanningStore {
   /** Inserts revision `number`; 'taken' when another publish took that number first. */
   publish(revision: ScheduleRevision): Promise<'published' | 'taken'>;
   /** Calendar entries that touch the inclusive range (BC12, ADR 0033). */
+  /** Days off of the whole company; those of one site or region are left out. */
   calendarBetween(from: string, to: string): Promise<CalendarEntry[]>;
+  /** Every day off, those of one site or region included (ADR 0033, 23 December 2026). */
+  calendarWithSites(from: string, to: string): Promise<CalendarEntry[]>;
   calendarEntries(ids: readonly string[]): Promise<CalendarEntry[]>;
   /** All or none; 'duplicate-id' when one of the ids exists. Writes an audit event per entry. */
   addCalendarEntries(

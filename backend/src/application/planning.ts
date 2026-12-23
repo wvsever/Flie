@@ -1,4 +1,4 @@
-import { entriesOn, type CalendarEntry } from '../domain/calendar';
+import { appliesToSite, entriesOn, type CalendarEntry } from '../domain/calendar';
 import { isActiveOn, isLocalDate } from '../domain/dates';
 import {
   diffShifts,
@@ -9,6 +9,7 @@ import {
 } from '../domain/planning';
 import { hasPermission } from '../domain/roles';
 import { addDays } from '../domain/timesheets';
+import { splitCalendar } from './calendar';
 import type { Actor } from './identity-ports';
 import {
   ABSENCE_KINDS,
@@ -54,6 +55,8 @@ export interface Plan {
   readonly unpublished: boolean;
   /** The company's days off that touch the range (BC12); the page warns about shifts on them. */
   readonly calendar: CalendarEntry[];
+  /** Days off of one site or region in the range; only shifts there are on a day off. */
+  readonly siteCalendar: CalendarEntry[];
 }
 
 function admin(actor: Actor | null): Result<Actor> {
@@ -95,9 +98,10 @@ export async function planFor(
     deps.planning.latestRevisions(1),
     deps.planning.shiftsBetween(date, '9999-12-31'),
     names(deps),
-    deps.planning.calendarBetween(from, to),
+    deps.planning.calendarWithSites(from, to),
   ]);
   const published = latest?.shifts.filter((shift) => shift.date >= date) ?? [];
+  const { entries, siteEntries } = splitCalendar(calendar);
   return ok({
     shifts: shifts.map((shift) => ({
       ...shift,
@@ -111,7 +115,8 @@ export async function planFor(
     latestRevision:
       latest === undefined ? null : { number: latest.number, publishedAt: latest.publishedAt },
     unpublished: !sameShifts(published, upcoming),
-    calendar,
+    calendar: entries,
+    siteCalendar: siteEntries,
   });
 }
 
@@ -191,7 +196,7 @@ export async function addShift(
     deps.store.listAssignmentsForWorker(shift.workerId),
     deps.planning.shiftsOn(shift.workerId, shift.date),
     deps.planning.absencesOn(shift.workerId, shift.date),
-    deps.planning.calendarBetween(shift.date, shift.date),
+    deps.planning.calendarWithSites(shift.date, shift.date),
   ]);
   if (!engagements.some((e) => isActiveOn(e, shift.date)))
     return fail({ kind: 'conflict', reason: 'no-engagement' });
@@ -203,7 +208,7 @@ export async function addShift(
     return fail({ kind: 'conflict', reason: 'worker-absent' });
   // A shift may go on a day off; a reason is optional and kept when given (D-935cac80: the
   // calendar advises, it never blocks planning).
-  const dayOff = entriesOn(calendar, shift.date).length > 0;
+  const dayOff = entriesOn(calendar, shift.date).some((entry) => appliesToSite(entry, site));
   const recorded: PlannedShift = {
     ...shift,
     dayOffReason: dayOff && reason.value !== '' ? reason.value : null,
