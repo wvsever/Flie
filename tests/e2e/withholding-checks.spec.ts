@@ -118,7 +118,7 @@ test('a check names the project it is for, filled in from the link, and is advis
 test('before a payment, the office sees what its checks say about the day it pays, and nothing is saved', async ({
   page,
 }) => {
-  // BC3, ADR 0053: advice in the browser from the recorded checks; no block, no amount.
+  // BC3, ADR 0053: advice in the browser from the recorded checks; no block.
   await signInAs(page, /Alex Admin/);
   const number = companyNumber();
   const name = `Scaffolds ${test.info().project.name} ${number} (demo)`;
@@ -134,7 +134,7 @@ test('before a payment, the office sees what its checks say about the day it pay
   await expect(page).toHaveURL(/\/withholding-checks\/before-payment$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Before a payment' })).toBeVisible();
   await expect(page.getByRole('note')).toContainText(
-    'Advice only. Flie does not block or make a payment, never says a payment is cleared and computes no amount to withhold.',
+    'Advice only. Flie does not block or make a payment and never says a payment is cleared.',
   );
   const sent: string[] = [];
   page.on('request', (request) => {
@@ -147,10 +147,34 @@ test('before a payment, the office sees what its checks say about the day it pay
   });
   const advice = page.getByRole('region', { name: `Paying ${name}` });
   await expect(advice.locator('[data-advice="obligation"]')).toContainText(
-    'The latest check reported an obligation to withhold. Flie computes no amount',
+    'The latest check reported an obligation to withhold.',
   );
   await expect(advice).toContainText('(the day of payment) by Alex Admin (demo)');
   await expectNoAxeViolations(page);
+
+  // BC34, ADR 0073: a proposed withholding the office confirms or changes, and downloads.
+  const proposal = page.getByRole('form', { name: 'Proposed withholding' });
+  await proposal.getByLabel('Invoice number (optional)').fill('SYNTH-INV-1');
+  await proposal.getByLabel('Whole invoice, without VAT').fill('10000');
+  await proposal.getByLabel('This payment, without VAT').fill('4000');
+  await proposal.getByLabel('Social debts (RSZ)', { exact: true }).check();
+  await proposal.getByLabel('Tax debts (FOD Financiën)', { exact: true }).check();
+  const social = proposal.getByLabel('Withhold (€): Social debts (RSZ)');
+  await expect(social).toHaveValue('1400.00');
+  await expect(proposal.getByLabel('Withhold (€): Tax debts (FOD Financiën)')).toHaveValue(
+    '600.00',
+  );
+  await expect(proposal.locator('[data-rest]')).toContainText(
+    'Withheld: €2,000.00. Left for the company: €2,000.00, VAT included.',
+  );
+  await expectNoAxeViolations(page);
+  await social.fill('1000');
+  await expect(proposal.locator('[data-rest]')).toContainText('Withheld: €1,600.00.');
+  const download = page.waitForEvent('download');
+  await proposal
+    .getByRole('button', { name: 'Download the list for your bank or accountant' })
+    .click();
+  expect((await download).suggestedFilename()).toMatch(/^flie-withholding-\d{10}-.*\.csv$/);
 
   // A payment made before the check: no check was known that day.
   const yesterday = await page.evaluate(() => {
