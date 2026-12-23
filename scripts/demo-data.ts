@@ -1112,7 +1112,7 @@ async function workOrders(): Promise<number> {
   const plannedOn = (days: number): string => {
     let date = today;
     const step = days < 0 ? -1 : 1;
-    for (let left = Math.abs(days); left > 0; ) {
+    for (let left = Math.abs(days); left > 0;) {
       date = addDays(date, step);
       if (isWorkday(date)) left -= 1;
     }
