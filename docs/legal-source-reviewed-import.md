@@ -4,6 +4,8 @@ This extends the historical reviewed importer; no candidate becomes an accepted 
 
 Create an independently reviewed manifest with schemaVersion `1.0.0`, runId, artifactName `legal-source-candidates`, retrievedOn, and 1–20 sources. Each source requires id, rawSha256, rawBytes, authority, status (VERIFIED or SECONDARY_SOURCE), format (html, txt or pdf), title, exact acquisition URL, language, version and legalForce `UNVERIFIED`. Its review object requires reviewer, notes, decision `APPROVE_ARCHIVE`, reviewedSha256, and explicit PASS checks for identity, version, language, completeness, provenance, copyright, privacy and archiveSafety. PDF additionally requires scope `INDIVIDUAL_DOCUMENT`. Full Gazette editions and excerpts follow ADR 0055 instead.
 
+The importer refuses a PDF with pages without text. If such pages are really empty, for example the back of a chapter title page, the reviewer lists their physical page numbers in `reviewedBlankPages` on the source. The list must match the pages without text exactly, and each page must render entirely white. A scan, figure or stray mark still blocks the import. The index keeps the state `EXTRACTED_WITH_GAPS` for that source.
+
 Retrieve the actual original artifact from the recorded GitHub Actions run. The importer validates supplied review metadata and raw bytes; it cannot authenticate reviewer independence or prove that a locally supplied report came from the asserted run. Verify that provenance independently. Never generate review attestations from the downloader report.
 
 Preflight, without archive writes:
@@ -24,6 +26,17 @@ python3 scripts/legal-index.py --check
 ```
 
 Submit the reviewed manifest and archive/index changes through normal PR validation. After merge and indexing, use existing Factory remediation.discover for targeted source reassessment. No import operation verifies legal force, clears legal findings, invokes Factory operations automatically or replaces existing sources. Raw PDF and HTML remain subject to the existing repository security checks.
+
+## New copies of damaged pages
+
+An archived page that holds U+FFFD lost characters when it was saved. Records quote it by its hash, so it is never overwritten. A fresh copy is archived beside it under its own ID, for example `<old id>-recopy-2026-12`.
+
+1. The dated acquisition manifest and the review source both carry `recopyOf` with the old copy's `sourceId` and `sha256`. The address must be the same, and only one new copy per old copy is accepted.
+2. The acquisition job repeats the wrong decoding on the fresh bytes and compares the result with the old copy. `recopyComparison` in the acquisition report and in the Factory receipt is `IDENTICAL_EXCEPT_LOST_CHARACTERS`, `SAME_EXTRACTED_TEXT`, `TEXT_CHANGED` (with the changed, added and removed article labels), `NEW_COPY_UNREADABLE` or `ORIGINAL_UNAVAILABLE`.
+3. The independent review records that status as `recopyStatus`. The preparation job repeats the comparison and refuses a different result, an unreadable copy or an unbound original.
+4. The registry entry gets `recopyOf`, and both source pages link to each other. Packages of a new copy are left out of new research assignments, because the old copy's packages already cover them. After `TEXT_CHANGED`, assign the changed articles deliberately.
+
+The comparison is mechanical. It is not an archive approval, and it moves no evidence: a record that quotes the new copy is a new revision and needs its own independent review.
 
 ## Hosted preparation of reviewed imports
 

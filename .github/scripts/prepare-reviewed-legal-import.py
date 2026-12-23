@@ -19,6 +19,10 @@ import sys
 import tempfile
 import zipfile
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import legal_source_recopy as recopy
+from reviewed_legal_registry import expected_extraction
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ARTIFACT = "legal-source-candidates"
 WORKFLOW = ".github/workflows/legal-source-acquisition.yml"
@@ -109,6 +113,20 @@ def load_reviews(root):
     return reviews, diagnostics
 
 
+def recopy_allowed(source, candidate, registry):
+    """A reviewed fresh copy may share the address of the one damaged copy it names, and nothing else.
+
+    The damaged copy stays registered and archived. A second new copy of it, or a copy of a page
+    that lost no characters, still needs reconciliation.
+    """
+    recopy_of = recopy.binding(source.get("recopyOf"))
+    if recopy_of is None or candidate.get("recopyOf") != recopy_of:
+        return False
+    same_url = [r for r in registry if r.get("url") == source["url"]]
+    return (len(same_url) == 1 and
+            recopy.damaged_original(ROOT, same_url[0], recopy_of, source["url"]) is not None)
+
+
 def plan(reviews, registry, candidates, identity, validate_review, preferred=None):
     """Do not resolve alternative manifestations or conflicting reviews automatically."""
     by_id = {r["id"]: r for r in registry}
@@ -151,7 +169,11 @@ def plan(reviews, registry, candidates, identity, validate_review, preferred=Non
             row["status"] = "REVIEW_CONTRACT_BLOCKED"
             row["reason"] = str(error) if re.fullmatch(r"[A-Z_]+", str(error)) else "REVIEW_CONTRACT_INVALID"
             continue
-        if source["url"] in urls or key in identities or source["rawSha256"] in hashes:
+        if "recopyOf" in source and not recopy_allowed(source, matches[0], registry):
+            row["status"] = "RECOPY_BINDING_INVALID"
+            continue
+        if (source["url"] in urls and "recopyOf" not in source or key in identities or
+                source["rawSha256"] in hashes):
             row["status"] = "ARCHIVED_ALTERNATIVE_RECONCILIATION_REQUIRED"
             continue
         item["identity"] = key
@@ -220,7 +242,7 @@ def fetch_zip(repository, key, destination):
     return actual
 
 
-def extract_reviewed(zip_path, sources, output):
+def extract_reviewed(zip_path, sources, output, registry=()):
     """Only materialize exact root entries; never extractall or execute HTML/PDF."""
     with zipfile.ZipFile(zip_path) as archive:
         entries = collections.defaultdict(list)
@@ -259,10 +281,16 @@ def extract_reviewed(zip_path, sources, output):
             raw = read(name, MAX_RAW)
             require(len(raw) == source["rawBytes"] and digest(raw) == source["rawSha256"],
                     "REVIEWED_RAW_BYTES_MISMATCH")
+            if "recopyOf" in source:
+                # Reproduce the comparison the reviewer saw; a copy that lost characters again is refused.
+                rows = [r for r in registry if r["id"] == source["recopyOf"]["sourceId"]]
+                result = recopy.compare_candidate(ROOT, rows, source, raw)
+                require(result["status"] not in {"NEW_COPY_UNREADABLE", "ORIGINAL_UNAVAILABLE"}, "RECOPY_UNUSABLE")
+                require(source.get("recopyStatus") == result["status"], "RECOPY_COMPARISON_MISMATCH")
             (output / name).write_bytes(raw)
 
 
-def checked_index(rows, expected):
+def checked_index(rows, expected, extraction=None):
     by_id = collections.defaultdict(list)
     for row in rows:
         by_id[row["id"]].append(row)
@@ -271,7 +299,8 @@ def checked_index(rows, expected):
         records = by_id[sid]
         require(len(records) == 1, "INDEX_SOURCE_MISSING_OR_AMBIGUOUS")
         row = records[0]
-        require(row.get("extraction") == "EXTRACTED" and row.get("sha256") == expected_hash and
+        require(row.get("extraction") == (extraction or {}).get(sid, "EXTRACTED") and
+                row.get("sha256") == expected_hash and
                 type(row.get("passages")) is int and row["passages"] > 0,
                 "INDEX_SOURCE_BINDING_INVALID")
         result.append({"sourceId": sid, "archiveSha256": expected_hash, "passages": row["passages"]})
@@ -315,7 +344,7 @@ def prepare(args):
         groups, rows = plan(reviews, registry, candidates, backlog.identity,
                             importer.validate_review, args.source_id)
         report["sources"], report["manifestDiagnostics"] = rows, invalid
-        imported = {}
+        imported, extraction = {}, {}
         attempts = 0
         with tempfile.TemporaryDirectory() as temp:
             temp = pathlib.Path(temp)
@@ -349,7 +378,7 @@ def prepare(args):
                     manifest = dict(item["manifest"], sources=[source])
                     manifest_path.write_text(json.dumps(manifest))
                     try:
-                        extract_reviewed(zip_path, [source], staging)
+                        extract_reviewed(zip_path, [source], staging, registry)
                         run([sys.executable, ".github/scripts/import-reviewed-legal-sources.py",
                              str(staging), "--manifest", str(manifest_path), "--run-id", key[0]])
                     except (OSError, ValueError, KeyError, TypeError, AttributeError, zipfile.BadZipFile,
@@ -367,7 +396,7 @@ def prepare(args):
                 staging = folder / "apply"
                 staging.mkdir()
                 sources = [item["source"] for item in valid]
-                extract_reviewed(zip_path, sources, staging)
+                extract_reviewed(zip_path, sources, staging, registry)
                 manifest_path = staging / "review.json"
                 manifest_path.write_text(json.dumps(dict(valid[0]["manifest"], sources=sources)))
                 # Any write-phase failure aborts the entire prepared patch.
@@ -377,6 +406,7 @@ def prepare(args):
                     source = item["source"]
                     path = ROOT / "legal-sources" / (source["id"] + "." + source["format"])
                     imported[source["id"]] = digest(path.read_bytes())
+                    extraction[source["id"]] = expected_extraction(source)
                     item["row"]["status"] = "PREPARED_AWAITING_INDEX_VALIDATION"
         if not imported:
             report["status"] = "NO_VALIDATED_IMPORTS"
@@ -389,7 +419,7 @@ def prepare(args):
         run([sys.executable, "scripts/legal-index.py", "--check"])
         index = [json.loads(line) for line in
                  (ROOT / "docs/legal-knowledge/generated/sources.jsonl").read_text().splitlines() if line.strip()]
-        report["indexedSources"] = checked_index(index, imported)
+        report["indexedSources"] = checked_index(index, imported, extraction)
         expected_paths = {"scripts/legal-sources.ts", "docs/legal-sources.md"} | {
             "legal-sources/" + item["source"]["id"] + "." + item["source"]["format"]
             for item in reviews if item["source"]["id"] in imported}

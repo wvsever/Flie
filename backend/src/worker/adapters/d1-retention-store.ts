@@ -1,6 +1,8 @@
 import { RECEIPT_YEARS_DEFAULT } from '../../domain/expense-receipts';
+import { COORDINATOR_LINK_DAYS } from '../../domain/retention';
 import { DEFAULT_CHOICES } from '../../domain/company-choices';
 import { CHECK_HELD } from './d1-withholding-check-store';
+import { OLD_PAYMENTS } from './d1-counterparty-payment-store';
 import type { LocalDate } from '../../domain/dates';
 import {
   AUDIT_OCCURRENCE_ACTIONS,
@@ -15,6 +17,7 @@ import type {
   DeletedTrips,
   DeletedLendingNotes,
   DeletedWithholdingChecks,
+  DeletedCounterpartyPayments,
   DeletedPlans,
   DeletedTime,
   DeletedWorkOrders,
@@ -74,6 +77,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
+  'counterparty-payment': 'SELECT 1 FROM counterparty_payments r WHERE r.id = a.resource_id',
   'vehicle-paper': 'SELECT 1 FROM vehicle_papers r WHERE r.id = a.resource_id',
   'lending-note': 'SELECT 1 FROM lending_notes r WHERE r.id = a.resource_id',
   'welcome-record': 'SELECT 1 FROM welcome_records r WHERE r.id = a.resource_id',
@@ -101,6 +105,7 @@ interface PolicyRow {
   official_submission_years: number | null;
   mileage_years: number | null;
   receipt_years: number;
+  coordinator_link_days: number;
   version: number;
 }
 
@@ -478,7 +483,14 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      LIMIT ?3)`,
   },
   // A vehicle's papers (BC45, ADR 0049) whose last day is before the cutoff day, and every
-  // paper of an archived vehicle that goes next: they describe the vehicle, not a person.
+  // paper of an archived vehicle that goes next: they describe the vehicle, not a person. Their
+  // e-mailed reminders (ADR 0049 amendment of 7 December 2026) go first, with any whose paper
+  // is already gone.
+  {
+    sql: `DELETE FROM vehicle_paper_reminders WHERE paper_id IN (
+     SELECT p.id FROM vehicle_papers p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)
+     OR NOT EXISTS (SELECT 1 FROM vehicle_papers p WHERE p.id = vehicle_paper_reminders.paper_id)`,
+  },
   {
     sql: `DELETE FROM vehicle_papers WHERE id IN (
      SELECT p.id FROM vehicle_papers p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)`,
@@ -526,7 +538,7 @@ export class D1RetentionStore implements RetentionStore {
     const row = (
       await this.db
         .prepare(
-          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, mileage_years, receipt_years, version FROM retention_policy WHERE id = 1',
+          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, mileage_years, receipt_years, coordinator_link_days, version FROM retention_policy WHERE id = 1',
         )
         .all<PolicyRow>()
     ).results[0];
@@ -540,6 +552,7 @@ export class D1RetentionStore implements RetentionStore {
           officialSubmissionYears: null,
           mileageYears: null,
           receiptYears: RECEIPT_YEARS_DEFAULT,
+          coordinatorLinkDays: COORDINATOR_LINK_DAYS,
           version: 0,
         }
       : {
@@ -551,6 +564,7 @@ export class D1RetentionStore implements RetentionStore {
           officialSubmissionYears: row.official_submission_years,
           mileageYears: row.mileage_years,
           receiptYears: row.receipt_years,
+          coordinatorLinkDays: row.coordinator_link_days,
           version: row.version,
         };
   }
@@ -570,21 +584,22 @@ export class D1RetentionStore implements RetentionStore {
       years.officialSubmissionYears,
       years.mileageYears,
       years.receiptYears,
+      years.coordinatorLinkDays,
     ];
     const write =
       expectedVersion === 0
         ? this.db
             .prepare(
               `INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, ended_record_years,
-                 official_submission_years, mileage_years, receipt_years, version, updated_by, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
+                 official_submission_years, mileage_years, receipt_years, coordinator_link_days, version, updated_by, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...values, actorId, at)
         : this.db
             .prepare(
               `UPDATE retention_policy SET time_record_years = ?, plan_years = ?, work_order_years = ?, audit_years = ?,
                  ended_record_years = ?, official_submission_years = ?, mileage_years = ?, receipt_years = ?,
-                 version = version + 1,
+                 coordinator_link_days = ?, version = version + 1,
                  updated_by = ?, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -597,7 +612,7 @@ export class D1RetentionStore implements RetentionStore {
            SELECT ?, ?, 'retention-policy.update', 'retention-policy', '1', ?,
              json_object('timeRecordYears', ?, 'planYears', ?, 'workOrderYears', ?, 'auditYears', ?,
                'endedRecordYears', ?, 'officialSubmissionYears', ?, 'mileageYears', ?,
-               'receiptYears', ?)
+               'receiptYears', ?, 'coordinatorLinkDays', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, at, ...values),
@@ -1300,7 +1315,7 @@ export class D1RetentionStore implements RetentionStore {
     beforeIso: string,
     limit: number,
   ): Promise<DeletedWithholdingChecks> {
-    // Nothing refers to a check: no payment or file, only its audit events, which go with it.
+    // A check a payment names is held (CHECK_HELD); otherwise only its audit events refer to it.
     // Its project and member stay; ended-record retention and erasure look after them.
     const old = `SELECT c.id FROM withholding_checks c
       WHERE c.checked_at < ?1 AND NOT ${CHECK_HELD} ORDER BY c.checked_at, c.id LIMIT ?2`;
@@ -1314,6 +1329,46 @@ export class D1RetentionStore implements RetentionStore {
       this.db.prepare(`DELETE FROM withholding_checks WHERE id IN (${old})`).bind(beforeIso, limit),
     ]);
     return { checks: changes(checks), auditEvents: changes(auditEvents) };
+  }
+
+  async counterpartyPaymentYears(): Promise<number> {
+    const row = await this.db
+      .prepare('SELECT payment_years FROM company_choices WHERE id = 1')
+      .first<{ payment_years: number }>();
+    return row?.payment_years ?? DEFAULT_CHOICES.paymentYears;
+  }
+
+  async deleteOldCounterpartyPayments(
+    beforeDay: LocalDate,
+    limit: number,
+  ): Promise<DeletedCounterpartyPayments> {
+    // Whole payments: the ids are read once, so both deletions cover the same revisions.
+    const old = await this.db
+      .prepare(OLD_PAYMENTS)
+      .bind(beforeDay, limit)
+      .all<{ payment_id: string }>();
+    if (old.results.length === 0) return { payments: 0, entries: 0, auditEvents: 0 };
+    const ids = JSON.stringify(old.results.map((row) => row.payment_id));
+    const [auditEvents, entries] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'counterparty-payment'
+             AND resource_id IN (SELECT p.id FROM counterparty_payments p
+               WHERE p.payment_id IN (SELECT value FROM json_each(?)))`,
+        )
+        .bind(ids),
+      this.db
+        .prepare(
+          `DELETE FROM counterparty_payments
+           WHERE payment_id IN (SELECT value FROM json_each(?))`,
+        )
+        .bind(ids),
+    ]);
+    return {
+      payments: old.results.length,
+      entries: changes(entries),
+      auditEvents: changes(auditEvents),
+    };
   }
 
   async deleteOldLendingNotes(beforeDay: string, limit: number): Promise<DeletedLendingNotes> {
