@@ -1,0 +1,1623 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-86865a30-ac83-4431-9490-14ae18e107fc",
+  "sessionId": "claude-20261223-im1",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 854,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-0d770aa91020a1828bbc3584",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-im1"
+      },
+      "baseCommit": "5ac7c4f1db20dd768d879ad1dd00b5507ac701bd",
+      "startedAt": "2026-12-23T12:09:15Z",
+      "completedAt": "2026-12-23T12:20:33Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        }
+      ],
+      "assigned": [
+        "lk-045ec1f2-bf98-4581-94fb-775dc5cf2a08",
+        "lk-2575867d-1a19-478e-a4af-c872752342d7",
+        "lk-3ed6e565-9afb-42a1-b521-72f1701a990e"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-045ec1f2-bf98-4581-94fb-775dc5cf2a08",
+          "inputSha256": "88673cf8e649a3dceea7eb265ed8bcd8821be3188fb7bafdff5178b65a68a601",
+          "outputSha256": "2ddb40faba4013397b25586f7545f1a01e3841c943e6814d3b313cf8ead30f73",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-20261223-rv3b f1] The third paragraph of art. 9.2.3, § 1 holds two duties in two sentences. (1) The transferor (overdrager) shows a valid certificate to a candidate counterparty; the trigger is a simple request. (2) The owner or holder of a real right hands a valid certificate over to the acquirer; the trigger is the notarial transfer and no request is needed. Bearer, trigger, recipient and moment differ and each sentence can be amended on its own. The record puts both in one action and one actor text.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Split into two records: showing on simple request (transferor, candidate counterparty) and handover at the notarial transfer (owner or holder of a real right, acquirer). Carry the shared scope, exceptions and validity into both.",
+              "rootCause": "COMPOUND",
+              "evidenceIds": [
+                "e2"
+              ],
+              "resolutionNote": "Verified: two sentences with different bearer, trigger and recipient. Split into lk-938448a3-7569-437f-8176-978c5f75921c (showing on simple request) and lk-6eb08350-9a3c-4916-89a8-b18550982152 (handover at the notarial transfer), each with the shared scope, exceptions and validity.",
+              "resolutionEvidence": [
+                "p-8b53d2f7144bbcfe25bae337"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-20261223-rv3b f2] Art. 9.2.5/3 (version from 7 September 2023) adds a duty in exactly the cases of this paragraph: the owner of a building unit in an apartment building also gives the candidate buyer a copy of the EPC for the common parts. The record does not mention it.",
+              "resolution": "BOUNDED",
+              "proposedCorrection": "Add a limitation or a linked record: in an apartment building the owner of a unit also hands over a copy of the EPC for the common parts (art. 9.2.5/3, passage p-f336fbbfbc91a41880442467).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in art. 9.2.5/3. It is a separate duty of the owner of a unit; both successors name it in a limitation with the passage. No proposition records it yet; none was found in the corpus.",
+              "resolutionEvidence": [
+                "p-f336fbbfbc91a41880442467"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8b53d2f7144bbcfe25bae337",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f336fbbfbc91a41880442467",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "successorIds": [
+            "lk-938448a3-7569-437f-8176-978c5f75921c",
+            "lk-6eb08350-9a3c-4916-89a8-b18550982152"
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says."
+          ]
+        },
+        {
+          "propositionId": "lk-2575867d-1a19-478e-a4af-c872752342d7",
+          "inputSha256": "a25fef4fcb1167313f2e41525e5677552e55d966b7b113bf9dabe5960866d045",
+          "outputSha256": "30ddfde990d1cce605d89ee65a34ccadbb4aa96a4a54c2804c3f3e0bfea7943c",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-20261223-rv3b f1] The third paragraph of art. 9.2.8, § 1 holds two duties in two sentences. (1) The transferor (overdrager) shows a valid certificate to a candidate counterparty; the trigger is a simple request. (2) The owner or holder of a real right hands a valid certificate over to the acquirer; the trigger is the notarial transfer and no request is needed. Bearer, trigger, recipient and moment differ and each sentence can be amended on its own. The record puts both in one action and one actor text.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Split into two records: showing on simple request (transferor, candidate counterparty) and handover at the notarial transfer (owner or holder of a real right, acquirer). Carry the shared scope, exceptions and validity into both.",
+              "rootCause": "COMPOUND",
+              "evidenceIds": [
+                "e2"
+              ],
+              "resolutionNote": "Verified: two sentences with different bearer, trigger and recipient. Split into lk-4ea6d8d6-7221-4074-913b-e624d37c6f14 (showing on simple request) and lk-ee0fc065-f7c6-4374-b213-3473425c2152 (handover at the notarial transfer), each with the shared scope, exceptions and validity.",
+              "resolutionEvidence": [
+                "p-9029adc7906211d792be0e1e"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "[Opus claude-20261223-rv3b f2] The record says that a small non-residential unit may have the EPC for small non-residential buildings instead of the ordinary one, but gives only one validity: five years. That is the period of the ordinary certificate (art. 9.2.6, § 4). Art. 9.2.7/1, § 4 gives the certificate for small non-residential buildings ten years from the date it was drawn up. A reader would wrongly treat the certificate of a small unit as expired after five years.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "State both periods: five years for the EPC for non-residential buildings (art. 9.2.6, § 4) and ten years for the EPC for small non-residential buildings (art. 9.2.7/1, § 4, passage p-6df54e1ef4e62e035f3994f9), and quote the second as evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e4",
+                "e6"
+              ],
+              "resolutionNote": "Verified: art. 9.2.6, § 4 gives five years, art. 9.2.7/1, § 4 gives ten years. Both periods are now stated and quoted. The statement stands in both successors; this record is kept unchanged as history.",
+              "resolutionEvidence": [
+                "p-974cd1eed331f1ce55f05175",
+                "p-6df54e1ef4e62e035f3994f9"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-20261223-rv3b f3] Art. 9.2.5/3 (version from 7 September 2023) adds a duty in exactly the cases of this paragraph: the owner of a building unit in an apartment building also gives the candidate buyer a copy of the EPC for the common parts. The record does not mention it.",
+              "resolution": "BOUNDED",
+              "proposedCorrection": "Add a limitation or a linked record: in an apartment building the owner of a unit also hands over a copy of the EPC for the common parts (art. 9.2.5/3, passage p-f336fbbfbc91a41880442467).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in art. 9.2.5/3. It is a separate duty of the owner of a unit; both successors name it in a limitation with the passage. No proposition records it yet; none was found in the corpus.",
+              "resolutionEvidence": [
+                "p-f336fbbfbc91a41880442467"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9029adc7906211d792be0e1e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-974cd1eed331f1ce55f05175",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6df54e1ef4e62e035f3994f9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f336fbbfbc91a41880442467",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "successorIds": [
+            "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+            "lk-ee0fc065-f7c6-4374-b213-3473425c2152"
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says.",
+            "Ministerial decision setting the start dates under art. 9.2.10/1 of the Energiebesluit: not found in the archive; effect: the date from which the certificate must be available per building type stays UNKNOWN."
+          ]
+        },
+        {
+          "propositionId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+          "inputSha256": "8293ecb58a2d856783e535a16fd5fd66d382dd2d258a59b68bb1515a29c63c32",
+          "outputSha256": "23b41c3dd391d0144b53712e5213288e99123f1fd5370a1e498ca0285132aba9",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "[Opus claude-20261223-rv3b f1] The record says that a small non-residential unit may have the EPC for small non-residential buildings instead of the ordinary one, but gives only one validity: five years. That is the period of the ordinary certificate (art. 9.2.6, § 4). Art. 9.2.7/1, § 4 gives the certificate for small non-residential buildings ten years from the date it was drawn up. A reader would wrongly treat the certificate of a small unit as expired after five years.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "State both periods: five years for the EPC for non-residential buildings (art. 9.2.6, § 4) and ten years for the EPC for small non-residential buildings (art. 9.2.7/1, § 4, passage p-6df54e1ef4e62e035f3994f9), and quote the second as evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e6",
+                "e8"
+              ],
+              "resolutionNote": "Verified: art. 9.2.6, § 4 gives five years, art. 9.2.7/1, § 4 gives ten years. Both periods are now stated and quoted.",
+              "resolutionEvidence": [
+                "p-974cd1eed331f1ce55f05175",
+                "p-6df54e1ef4e62e035f3994f9",
+                "e13"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-974cd1eed331f1ce55f05175",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6df54e1ef4e62e035f3994f9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette texts of the amending decrees of the Energiebesluit: not archived for these articles; effect: commencement of each sentence stays bounded to the version dates of the Codex, as the record says.",
+            "Ministerial decision setting the start dates under art. 9.2.10/1 of the Energiebesluit: not found in the archive; effect: the date from which the certificate must be available per building type stays UNKNOWN."
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-19942e00-cac6-41ca-b70b-ef00717d68f7",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "all 7 inline records valid (evidence check)"
+        },
+        {
+          "command": "validate.proposition fr-19942e00-cac6-41ca-b70b-ef00717d68f7",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "all 7 inline records valid (graph check)"
+        },
+        {
+          "command": "validate.proposition fr-19942e00-cac6-41ca-b70b-ef00717d68f7",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "all 7 inline records valid (schema check)"
+        },
+        {
+          "command": "validate.history fr-a96a247b-b3f3-4e0e-84cb-202c7d5fdca1",
+          "result": "PASS",
+          "kind": "OTHER",
+          "detail": "history rules answered OK for the inline records"
+        }
+      ],
+      "notes": "Corrects the findings of the INITIAL_REVIEW of package lp-f9de4e080e26193762a1eaf8 (session claude-20261223-rv3b); only the records needing a change were claimed."
+    },
+    "propositions": {
+      "lk-045ec1f2-bf98-4581-94fb-775dc5cf2a08": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-045ec1f2-bf98-4581-94fb-775dc5cf2a08",
+        "kind": "obligation",
+        "title": "Flemish Energy Order (Energiebesluit) of 19 November 2010, art. 9.2.3, § 1, third paragraph (version from 8 January 2026): the transferor of a residential building shows a valid EPC to a candidate buyer on simple request and hands it over at the transfer",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-8b53d2f7144bbcfe25bae337",
+            "versionId": "1536411",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 1. Een natuurlijke persoon of rechtspersoon die een residentieel gebouw bij een notariële overdracht in volle eigendom overdraagt, beschikt over een energieprestatiecertificaat residentiële gebouwen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-8b53d2f7144bbcfe25bae337",
+            "versionId": "1536411",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "De overdrager legt op eenvoudig verzoek van een kandidaat-tegenpartij bij de overdracht in volle eigendom aan de kandidaat-tegenpartij een geldig energieprestatiecertificaat residentiële gebouwen voor. Bij de notariële overdracht in volle eigendom van een residentieel gebouw draagt de eigenaar of de houder van een zakelijk recht een geldig energieprestatiecertificaat residentiële gebouwen over aan diegene aan wie het residentiële gebouw wordt overgedragen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "a) voor de toepassing van titel VI, hoofdstuk IV, afdeling I, titel VIII, titel IX en titel IX/1, elk gebouw in zijn geheel of delen ervan die zijn ontworpen of aangepast om afzonderlijk te worden gebruikt en waarvoor energie verbruikt wordt om een specifieke binnentemperatuur te bereiken;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-f50004e7d9f57bc9a33c9785",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "87° residentieel gebouw : elk gebouw dat bestemd is voor individuele of collectieve bewoning;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-78f15f2546ac59df51dfad05",
+            "versionId": "1536410",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 5. Het energieprestatiecertificaat residentiële gebouwen heeft een geldigheidsduur van tien jaar. Die periode vangt aan op de datum van de opmaak van het energieprestatiecertificaat residentiële gebouwen. Indien gedurende de geldigheidsduur van een energieprestatiecertificaat residentiële gebouwen voor hetzelfde gebouw of dezelfde gebouweenheid echter een nieuw energieprestatiecertificaat wordt opgemaakt, of indien het gebouw of die gebouweenheid van functie verandert, dan heeft dit als gevolg dat de resterende geldigheidsduur van het bestaande energieprestatiecertificaat residentiële gebouwen komt te vervallen."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-fa106950edd35e135b228501",
+            "versionId": "1483149",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.1, § 5 en onverminderd artikel 9.2.5 komen vanaf 1 januari 2022 enkel nog energieprestatiecertificaten residentiële gebouwen die zijn opgemaakt vanaf 1 januari 2019 in aanmerking voor de verplichting, vermeld in artikel 9.2.3 en artikel 9.2.3/1."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-7b3b07ee10fd47e0df4cb899",
+            "versionId": "1536411",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. In afwijking van paragraaf 1 tot en met 3 hoeft bij een onteigening, afgehandeld door het federaal comité tot aankoop van onroerende goederen en de dienst, bevoegd voor vastgoedtransacties binnen de Vlaamse Belastingdienst geen energieprestatiecertificaat residentiële gebouwen beschikbaar te zijn."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-c62e28dd6bb17c1b256a90fc",
+            "versionId": "1536412",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.3, § 1, eerste lid, artikel 9.2.3/1, §1, eerste lid, en artikel 9.2.4, eerste lid, kan de eigenaar van een residentieel gebouw of residentiële gebouweenheid die al over een geldig energieprestatiecertificaat bij de bouw beschikt, dat slaat op het hele gebouw of de hele residentiële gebouweenheid, het voormelde energieprestatiecertificaat gebruiken om te voldoen aan de verplichtingen, vermeld in artikel 9.2.3, § 1, tweede en derde lid, § 2 en § 3, artikel 9.2.3/1, §1, tweede en derde lid, §2 en §3, en artikel 9.2.4, tweede en derde lid. De minister bepaalt welke delen van het energieprestatiecertificaat bij de bouw minstens gebruikt moeten worden om te voldoen aan deze verplichtingen."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-c62e28dd6bb17c1b256a90fc",
+            "versionId": "1536412",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.3, §1, eerste lid, artikel 9.2.3/1, §1, eerste lid, en artikel 9.2.4, eerste lid, kan de eigenaar of de houder van een zakelijk recht van een residentiële gebouweenheid die al over een geldig energieprestatiecertificaat kleine niet-residentiële gebouwen of een energieprestatiecertificaat niet-residentiële gebouwen beschikt, dat slaat op de hele residentiële gebouweenheid, het energieprestatiecertificaat gebruiken om te voldoen aan de verplichtingen, vermeld in artikel 9.2.3, §1, tweede en derde lid, §2 en §3, artikel 9.2.3/1, §1, tweede en derde lid, §2 en §3, en artikel 9.2.4, tweede en derde lid, op voorwaarde dat er zich op de eigen site minstens een eenheid met niet-residentiële bestemming bevindt. De minister bepaalt welke delen van het energieprestatiecertificaat kleine niet-residentiële gebouwen of niet-residentiële gebouwen minstens gebruikt moeten worden om te voldoen aan die verplichtingen."
+          }
+        ],
+        "actor": {
+          "text": "The transferor of a residential building in full ownership; for the handover at the notarial transfer, the owner or the holder of a real right.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Shows a valid EPC for residential buildings to a candidate buyer who simply asks for it, and hands a valid EPC over to the person to whom the building is transferred.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The object is a residential building within the meaning of the order.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Expropriation handled by the federal acquisition committee and the competent service of the Flemish Tax Administration: no certificate needs to be available.",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "An owner with a valid certificate at construction (EPC bij de bouw) for the whole building may use it instead. Under a condition on the site, a valid EPC for (small) non-residential buildings may be used for a residential unit.",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Showing: on simple request of a candidate counterparty. Handover: at the notarial transfer in full ownership.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "The certificate is valid for ten years from the date it was drawn up. The remaining validity lapses when a new certificate is drawn up for the same building or unit or when its function changes. From 1 January 2022 only certificates drawn up from 1 January 2019 count for this obligation.",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette. The version start date is the publisher's date for the article version, not a verified commencement date of each sentence.",
+          "The transfer of real rights other than full ownership (art. 9.2.3/1) and letting (art. 9.2.4) are not covered. The statement in a private or authentic deed (§§ 2 and 3) is not in this record.",
+          "The definitions are cited from the version valid to 31 December 2026; the archived version from 1 January 2027 has the same text for these definitions.",
+          "Art. 9.2.5/0 lifts the obligation of the first paragraph of § 1 for certain family, declaratory and company transfers. It does not name the third paragraph, so its effect on showing and handing over is not settled here.",
+          "LR5 improvement 2026-12-23: split into lk-938448a3-7569-437f-8176-978c5f75921c (showing on simple request) and lk-6eb08350-9a3c-4916-89a8-b18550982152 (handover at the notarial transfer), which also carry the corrections found in the review; this record is kept unchanged as history."
+        ],
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-773117be-ca88-4b57-ad4a-62d99e3176d3",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The certificate shown and handed over is the one the transferor must have under the first paragraph."
+          }
+        ],
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining two independently amendable duties of art. 9.2.3, § 1, third paragraph (showing on request by the transferor; handover at the notarial transfer by the owner or holder of a real right); an Opus initial review (claude-20261223-rv3b, package lp-f9de4e080e26193762a1eaf8) asked for a split. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-938448a3-7569-437f-8176-978c5f75921c",
+            "lk-6eb08350-9a3c-4916-89a8-b18550982152"
+          ]
+        },
+        "review": null
+      },
+      "lk-2575867d-1a19-478e-a4af-c872752342d7": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-2575867d-1a19-478e-a4af-c872752342d7",
+        "kind": "obligation",
+        "title": "Flemish Energy Order (Energiebesluit) of 19 November 2010, art. 9.2.8, § 1, third paragraph (version from 8 January 2026): the transferor of a non-residential building shows a valid EPC to a candidate buyer on simple request and hands it over at the transfer",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-9029adc7906211d792be0e1e",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 1. Een natuurlijke persoon of rechtspersoon die een niet-residentieel gebouw bij een notariële overdracht in volle eigendom overdraagt, moet over een energieprestatiecertificaat niet-residentiële gebouwen beschikken."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-9029adc7906211d792be0e1e",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "De overdrager legt op eenvoudig verzoek van een kandidaat-tegenpartij bij de overdracht in volle eigendom aan de kandidaat-tegenpartij een geldig energieprestatiecertificaat niet- residentiële gebouwen voor. Bij de notariële overdracht in volle eigendom van een niet-residentieel gebouw draagt de eigenaar of de houder van een zakelijk recht een geldig energieprestatiecertificaat niet-residentiële gebouwen over aan de partij aan wie het niet-residentiële gebouw wordt overgedragen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "a) voor de toepassing van titel VI, hoofdstuk IV, afdeling I, titel VIII, titel IX en titel IX/1, elk gebouw in zijn geheel of delen ervan die zijn ontworpen of aangepast om afzonderlijk te worden gebruikt en waarvoor energie verbruikt wordt om een specifieke binnentemperatuur te bereiken;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-974cd1eed331f1ce55f05175",
+            "versionId": "1536414",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. Het energieprestatiecertificaat niet-residentiële gebouwen heeft een geldigheidsduur van vijf jaar. Die periode vangt aan op de datum van de opmaak van het energieprestatiecertificaat niet-residentiële gebouwen. Indien gedurende de geldigheidsduur van een energieprestatiecertificaat niet-residentiële gebouwen voor hetzelfde gebouw of dezelfde gebouweenheid echter een nieuw energieprestatiecertificaat wordt opgemaakt, of indien het gebouw of die gebouweenheid van functie verandert, dan heeft dit als gevolg dat de resterende geldigheidsduur van het bestaande energieprestatiecertificaat niet-residentiële gebouwen komt te vervallen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-dcd8987b16a1590b828e8b33",
+            "versionId": "1454294",
+            "versionStart": "2022-09-10",
+            "versionEnd": "",
+            "quote": "De minister bepaalt per type niet-residentieel gebouw en per type niet-residentiële gebouweenheid de datum vanaf wanneer een energieprestatiecertificaat beschikbaar dient te zijn om te voldoen aan de verplichtingen, vermeld in artikel 9.2.8 en 9.2.9."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-8cff50bdb412c4ab927f21eb",
+            "versionId": "1536416",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 1. In afwijking van artikel 9.2.6 tot en met 9.2.6/1 kan voor kleine niet-residentiële eenheden een energieprestatiecertificaat kleine niet-residentiële gebouwen opgemaakt worden."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3c52a5fee879fb6b434a3fe6",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. In afwijking van paragraaf 1 tot en met 3, hoeft bij een onteigening, afgehandeld door het federaal comité tot aankoop van onroerende goederen en de dienst, bevoegd voor vastgoedtransacties binnen de Vlaamse Belastingdienst geen energieprestatiecertificaat niet-residentiële gebouwen beschikbaar te zijn."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-e172165596d972044ecf078b",
+            "versionId": "1483087",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.6/3, eerste lid, artikel 9.2.8, § 1, eerste lid, artikel 9.2.8/1, §1, eerste lid, en artikel 9.2.9, eerste lid, kan de eigenaar of de houder van een zakelijk recht van een niet-residentieel gebouw of een niet-residentiële gebouweenheid die al over een geldig energieprestatiecertificaat bij de bouw beschikt, dat slaat op het hele gebouw of de hele niet-residentiële gebouweenheid, het voormelde energieprestatiecertificaat gebruiken om te voldoen aan de verplichtingen, vermeld in artikel 9.2.6/3, artikel 9.2.8, § 1, tweede en derde lid, § 2 en § 3, artikel 9.2.8/1, §1, tweede en derde lid, §2 en §3, en in artikel 9.2.9, tweede en derde lid."
+          }
+        ],
+        "actor": {
+          "text": "The transferor of a non-residential building in full ownership; for the handover at the notarial transfer, the owner or the holder of a real right.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Shows a valid EPC for non-residential buildings to a candidate buyer who simply asks for it, and hands a valid EPC over to the party to whom the building is transferred.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The object is a non-residential building within the meaning of the order.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          },
+          {
+            "text": "The minister sets, per type of non-residential building and unit, the date from which a certificate must be available for arts. 9.2.8 and 9.2.9.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "For a small non-residential unit, an EPC for small non-residential buildings can be drawn up instead of the ordinary one.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Expropriation handled by the federal acquisition committee and the competent service of the Flemish Tax Administration: no certificate needs to be available.",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "An owner or holder of a real right with a valid certificate at construction (EPC bij de bouw) for the whole building or unit may use it instead.",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Showing: on simple request of a candidate counterparty. Handover: at the notarial transfer in full ownership.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "The certificate is valid for five years from the date it was drawn up. The remaining validity lapses when a new certificate is drawn up for the same building or unit or when its function changes.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette. The version start date is the publisher's date for the article version, not a verified commencement date of each sentence.",
+          "UNKNOWN: the ministerial decision that sets the start date per building type (art. 9.2.10/1) was not found in the archived ministerial decision on the EPC. Do not treat the obligation as in force for every building type without that date.",
+          "Flemish guidance names a date for letting and notarial transfers (lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32); guidance does not replace the ministerial date.",
+          "The creation or transfer of a building right or long lease (art. 9.2.8/1) and letting (art. 9.2.9) are not covered.",
+          "The definition of a building is cited from the version valid to 31 December 2026; the archived version from 1 January 2027 has the same text.",
+          "Art. 9.2.10/0 lifts the obligation of the first paragraph of § 1 for declaratory deeds and company restructurings. It does not name the third paragraph, so its effect on showing and handing over is not settled here.",
+          "LR5 improvement 2026-12-23: split into lk-4ea6d8d6-7221-4074-913b-e624d37c6f14 (showing on simple request) and lk-ee0fc065-f7c6-4374-b213-3473425c2152 (handover at the notarial transfer), which also carry the corrections found in the review; this record is kept unchanged as history."
+        ],
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The certificate shown and handed over is the one the transferor must have under the first paragraph."
+          }
+        ],
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining two independently amendable duties of art. 9.2.8, § 1, third paragraph (showing on request by the transferor; handover at the notarial transfer by the owner or holder of a real right); an Opus initial review (claude-20261223-rv3b, package lp-f9de4e080e26193762a1eaf8) asked for a split. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+            "lk-ee0fc065-f7c6-4374-b213-3473425c2152"
+          ]
+        },
+        "review": null
+      },
+      "lk-3ed6e565-9afb-42a1-b521-72f1701a990e": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+        "kind": "obligation",
+        "title": "Flemish Energy Order (Energiebesluit) of 19 November 2010, art. 9.2.8, § 1 (version from 8 January 2026): whoever sells or otherwise transfers a non-residential building in full ownership by notarial transfer must have an EPC, at the latest at the first advertising",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-9029adc7906211d792be0e1e",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 1. Een natuurlijke persoon of rechtspersoon die een niet-residentieel gebouw bij een notariële overdracht in volle eigendom overdraagt, moet over een energieprestatiecertificaat niet-residentiële gebouwen beschikken."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-9029adc7906211d792be0e1e",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Het energieprestatiecertificaat niet-residentiële gebouwen moet beschikbaar zijn:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-9029adc7906211d792be0e1e",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "1° als er publiciteit wordt gemaakt: ten laatste bij de eerste bekendmaking van die publiciteit;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-9029adc7906211d792be0e1e",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "2° als er geen publiciteit wordt gemaakt: ten laatste voorafgaand aan het sluiten van de onderhandse akte, of indien er geen onderhandse akte is voor het verlijden van de authentieke akte."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "a) voor de toepassing van titel VI, hoofdstuk IV, afdeling I, titel VIII, titel IX en titel IX/1, elk gebouw in zijn geheel of delen ervan die zijn ontworpen of aangepast om afzonderlijk te worden gebruikt en waarvoor energie verbruikt wordt om een specifieke binnentemperatuur te bereiken;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-974cd1eed331f1ce55f05175",
+            "versionId": "1536414",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. Het energieprestatiecertificaat niet-residentiële gebouwen heeft een geldigheidsduur van vijf jaar. Die periode vangt aan op de datum van de opmaak van het energieprestatiecertificaat niet-residentiële gebouwen. Indien gedurende de geldigheidsduur van een energieprestatiecertificaat niet-residentiële gebouwen voor hetzelfde gebouw of dezelfde gebouweenheid echter een nieuw energieprestatiecertificaat wordt opgemaakt, of indien het gebouw of die gebouweenheid van functie verandert, dan heeft dit als gevolg dat de resterende geldigheidsduur van het bestaande energieprestatiecertificaat niet-residentiële gebouwen komt te vervallen."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-dcd8987b16a1590b828e8b33",
+            "versionId": "1454294",
+            "versionStart": "2022-09-10",
+            "versionEnd": "",
+            "quote": "De minister bepaalt per type niet-residentieel gebouw en per type niet-residentiële gebouweenheid de datum vanaf wanneer een energieprestatiecertificaat beschikbaar dient te zijn om te voldoen aan de verplichtingen, vermeld in artikel 9.2.8 en 9.2.9."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-8cff50bdb412c4ab927f21eb",
+            "versionId": "1536416",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 1. In afwijking van artikel 9.2.6 tot en met 9.2.6/1 kan voor kleine niet-residentiële eenheden een energieprestatiecertificaat kleine niet-residentiële gebouwen opgemaakt worden."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3c52a5fee879fb6b434a3fe6",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. In afwijking van paragraaf 1 tot en met 3, hoeft bij een onteigening, afgehandeld door het federaal comité tot aankoop van onroerende goederen en de dienst, bevoegd voor vastgoedtransacties binnen de Vlaamse Belastingdienst geen energieprestatiecertificaat niet-residentiële gebouwen beschikbaar te zijn."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-e172165596d972044ecf078b",
+            "versionId": "1483087",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.6/3, eerste lid, artikel 9.2.8, § 1, eerste lid, artikel 9.2.8/1, §1, eerste lid, en artikel 9.2.9, eerste lid, kan de eigenaar of de houder van een zakelijk recht van een niet-residentieel gebouw of een niet-residentiële gebouweenheid die al over een geldig energieprestatiecertificaat bij de bouw beschikt, dat slaat op het hele gebouw of de hele niet-residentiële gebouweenheid, het voormelde energieprestatiecertificaat gebruiken om te voldoen aan de verplichtingen, vermeld in artikel 9.2.6/3, artikel 9.2.8, § 1, tweede en derde lid, § 2 en § 3, artikel 9.2.8/1, §1, tweede en derde lid, §2 en §3, en in artikel 9.2.9, tweede en derde lid."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+            "versionId": "1483088",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "De verplichting, vermeld in artikel 9.2.8, §1, eerste lid en artikel 9.2.8/1, §1, eerste lid, is niet van toepassing op authentieke akten met een declaratieve werking."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+            "versionId": "1483088",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "In geval een rechtspersoon wordt gesplitst of indien een rechtspersoon fusioneert met, of wordt overgenomen door een andere rechtspersoon, dan ontstaat door die splitsing, fusie of overneming voor de gebouwen van die rechtspersonen echter geen verplichting, vermeld in artikel 9.2.8, § 1, eerste lid en artikel 9.2.8/1, §1, eerste lid."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-6df54e1ef4e62e035f3994f9",
+            "versionId": "1536416",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. Het energieprestatiecertificaat kleine niet-residentiële gebouwen heeft een geldigheidsduur van tien jaar. Die periode vangt aan op de datum van de opmaak van het energieprestatiecertificaat kleine niet-residentiële gebouwen. Indien gedurende de geldigheidsduur van een energieprestatiecertificaat kleine niet-residentiële gebouwen voor hetzelfde gebouw of dezelfde gebouweenheid echter een nieuw energieprestatiecertificaat wordt opgemaakt, of indien het gebouw of die gebouweenheid van functie verandert, dan heeft dit als gevolg dat de resterende geldigheidsduur van het bestaande energieprestatiecertificaat kleine niet-residentiële gebouwen komt te vervallen."
+          }
+        ],
+        "actor": {
+          "text": "A natural or legal person who transfers a non-residential building in full ownership by a notarial transfer. A contractor or developer is bound only when it is itself the transferor.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Has an energy performance certificate for non-residential buildings (EPC NR) and makes sure it is available in time.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The object is a non-residential building: a building, or a part designed or adapted for separate use, that uses energy to reach a specific indoor temperature.",
+            "evidenceIds": [
+              "e1",
+              "e5"
+            ]
+          },
+          {
+            "text": "The minister sets, per type of non-residential building and unit, the date from which a certificate must be available for arts. 9.2.8 and 9.2.9.",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "For a small non-residential unit, an EPC for small non-residential buildings can be drawn up instead of the ordinary one.",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Expropriation handled by the federal acquisition committee and the competent service of the Flemish Tax Administration: no certificate needs to be available.",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "An owner or holder of a real right with a valid certificate at construction (EPC bij de bouw) for the whole building or unit may use it instead.",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "No obligation for authentic deeds with a declaratory effect, nor because a legal person is split, merged or taken over.",
+            "evidenceIds": [
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "If the transfer is advertised: at the latest at the first publication of the advertising.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "If it is not advertised: at the latest before the private deed is concluded or, if there is none, before the authentic deed is executed.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The EPC for non-residential buildings is valid for five years from the date it was drawn up (art. 9.2.6, § 4); the EPC for small non-residential buildings is valid for ten years from the date it was drawn up (art. 9.2.7/1, § 4). For both, the remaining validity lapses when a new certificate is drawn up for the same building or unit or when its function changes.",
+            "evidenceIds": [
+              "e6",
+              "e13"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette. The version start date is the publisher's date for the article version, not a verified commencement date of each sentence.",
+          "UNKNOWN: the ministerial decision that sets the start date per building type (art. 9.2.10/1) was not found in the archived ministerial decision on the EPC. Do not treat the obligation as in force for every building type without that date.",
+          "Flemish guidance names a date for letting and notarial transfers (lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32); guidance does not replace the ministerial date.",
+          "The creation or transfer of a building right or long lease (art. 9.2.8/1) and letting (art. 9.2.9) are not covered.",
+          "The definition of a building is cited from the version valid to 31 December 2026; the archived version from 1 January 2027 has the same text.",
+          "Showing and handing over the certificate, and the statement in a private deed, are separate records.",
+          "LR5 improvement 2026-12-23: the ten-year validity of the EPC for small non-residential buildings (art. 9.2.7/1, § 4) was added beside the five years of the ordinary certificate."
+        ],
+        "review": null
+      },
+      "lk-6eb08350-9a3c-4916-89a8-b18550982152": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-6eb08350-9a3c-4916-89a8-b18550982152",
+        "kind": "obligation",
+        "title": "Flemish Energy Order (Energiebesluit) of 19 November 2010, art. 9.2.3, § 1, third paragraph, second sentence (version from 8 January 2026): at the notarial transfer of a residential building in full ownership the owner or holder of a real right hands a valid EPC over to the acquirer",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-8b53d2f7144bbcfe25bae337",
+            "versionId": "1536411",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Bij de notariële overdracht in volle eigendom van een residentieel gebouw draagt de eigenaar of de houder van een zakelijk recht een geldig energieprestatiecertificaat residentiële gebouwen over aan diegene aan wie het residentiële gebouw wordt overgedragen.",
+            "id": "e1"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-8b53d2f7144bbcfe25bae337",
+            "versionId": "1536411",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 1. Een natuurlijke persoon of rechtspersoon die een residentieel gebouw bij een notariële overdracht in volle eigendom overdraagt, beschikt over een energieprestatiecertificaat residentiële gebouwen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "a) voor de toepassing van titel VI, hoofdstuk IV, afdeling I, titel VIII, titel IX en titel IX/1, elk gebouw in zijn geheel of delen ervan die zijn ontworpen of aangepast om afzonderlijk te worden gebruikt en waarvoor energie verbruikt wordt om een specifieke binnentemperatuur te bereiken;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-f50004e7d9f57bc9a33c9785",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "87° residentieel gebouw : elk gebouw dat bestemd is voor individuele of collectieve bewoning;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-78f15f2546ac59df51dfad05",
+            "versionId": "1536410",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 5. Het energieprestatiecertificaat residentiële gebouwen heeft een geldigheidsduur van tien jaar. Die periode vangt aan op de datum van de opmaak van het energieprestatiecertificaat residentiële gebouwen. Indien gedurende de geldigheidsduur van een energieprestatiecertificaat residentiële gebouwen voor hetzelfde gebouw of dezelfde gebouweenheid echter een nieuw energieprestatiecertificaat wordt opgemaakt, of indien het gebouw of die gebouweenheid van functie verandert, dan heeft dit als gevolg dat de resterende geldigheidsduur van het bestaande energieprestatiecertificaat residentiële gebouwen komt te vervallen."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-fa106950edd35e135b228501",
+            "versionId": "1483149",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.1, § 5 en onverminderd artikel 9.2.5 komen vanaf 1 januari 2022 enkel nog energieprestatiecertificaten residentiële gebouwen die zijn opgemaakt vanaf 1 januari 2019 in aanmerking voor de verplichting, vermeld in artikel 9.2.3 en artikel 9.2.3/1."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-7b3b07ee10fd47e0df4cb899",
+            "versionId": "1536411",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. In afwijking van paragraaf 1 tot en met 3 hoeft bij een onteigening, afgehandeld door het federaal comité tot aankoop van onroerende goederen en de dienst, bevoegd voor vastgoedtransacties binnen de Vlaamse Belastingdienst geen energieprestatiecertificaat residentiële gebouwen beschikbaar te zijn."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-c62e28dd6bb17c1b256a90fc",
+            "versionId": "1536412",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.3, § 1, eerste lid, artikel 9.2.3/1, §1, eerste lid, en artikel 9.2.4, eerste lid, kan de eigenaar van een residentieel gebouw of residentiële gebouweenheid die al over een geldig energieprestatiecertificaat bij de bouw beschikt, dat slaat op het hele gebouw of de hele residentiële gebouweenheid, het voormelde energieprestatiecertificaat gebruiken om te voldoen aan de verplichtingen, vermeld in artikel 9.2.3, § 1, tweede en derde lid, § 2 en § 3, artikel 9.2.3/1, §1, tweede en derde lid, §2 en §3, en artikel 9.2.4, tweede en derde lid. De minister bepaalt welke delen van het energieprestatiecertificaat bij de bouw minstens gebruikt moeten worden om te voldoen aan deze verplichtingen."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-c62e28dd6bb17c1b256a90fc",
+            "versionId": "1536412",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.3, §1, eerste lid, artikel 9.2.3/1, §1, eerste lid, en artikel 9.2.4, eerste lid, kan de eigenaar of de houder van een zakelijk recht van een residentiële gebouweenheid die al over een geldig energieprestatiecertificaat kleine niet-residentiële gebouwen of een energieprestatiecertificaat niet-residentiële gebouwen beschikt, dat slaat op de hele residentiële gebouweenheid, het energieprestatiecertificaat gebruiken om te voldoen aan de verplichtingen, vermeld in artikel 9.2.3, §1, tweede en derde lid, §2 en §3, artikel 9.2.3/1, §1, tweede en derde lid, §2 en §3, en artikel 9.2.4, tweede en derde lid, op voorwaarde dat er zich op de eigen site minstens een eenheid met niet-residentiële bestemming bevindt. De minister bepaalt welke delen van het energieprestatiecertificaat kleine niet-residentiële gebouwen of niet-residentiële gebouwen minstens gebruikt moeten worden om te voldoen aan die verplichtingen."
+          }
+        ],
+        "actor": {
+          "text": "The owner or the holder of a real right (houder van een zakelijk recht) of the residential building transferred. A contractor or developer is bound only when it has that capacity.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Hands a valid EPC for residential buildings over to the person to whom the building is transferred.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The object is a residential building within the meaning of the order.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Expropriation handled by the federal acquisition committee and the competent service of the Flemish Tax Administration: no certificate needs to be available.",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "An owner with a valid certificate at construction (EPC bij de bouw) for the whole building or the whole residential unit may use it instead; the minister determines which parts of it must at least be used.",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "For a residential unit, a valid EPC for small non-residential or for non-residential buildings that covers the whole unit may be used, on condition that at least one unit with a non-residential use is on the own site.",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "At the notarial transfer in full ownership; no request is needed.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The certificate is valid for ten years from the date it was drawn up. The remaining validity lapses when a new certificate is drawn up for the same building or unit or when its function changes. From 1 January 2022 only certificates drawn up from 1 January 2019 count for this obligation.",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette. The version start date is the publisher's date for the article version, not a verified commencement date of each sentence.",
+          "Showing the certificate to a candidate counterparty on request is a separate duty in the first sentence of the same paragraph (lk-938448a3-7569-437f-8176-978c5f75921c).",
+          "The transfer of real rights other than full ownership (art. 9.2.3/1) and letting (art. 9.2.4) are not covered. The statement in a private or authentic deed (§§ 2 and 3) is not in this record.",
+          "The definitions are cited from the version valid to 31 December 2026; the archived version from 1 January 2027 has the same text for these definitions.",
+          "Art. 9.2.5/0 lifts the obligation of the first paragraph of § 1 for certain family, declaratory and company transfers. It does not name the third paragraph, so its effect on showing and handing over is not settled here.",
+          "In an apartment building art. 9.2.5/3 (version from 7 September 2023, passage p-f336fbbfbc91a41880442467) adds a separate duty in the cases of this paragraph: the owner of a building unit also gives the candidate buyer a copy of the EPC for the common parts. That duty is not recorded here.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-045ec1f2-bf98-4581-94fb-775dc5cf2a08, which an Opus initial review (claude-20261223-rv3b) found joined two independently amendable duties of art. 9.2.3, § 1, third paragraph; this record states the duty to hand the certificate over at the notarial transfer. Quotations re-checked against the archived Codex text. The original keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-045ec1f2-bf98-4581-94fb-775dc5cf2a08",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on art. 9.2.3, § 1, third paragraph."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-773117be-ca88-4b57-ad4a-62d99e3176d3",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "The certificate handed over is the one the transferor must have under the first paragraph."
+          }
+        ],
+        "review": null
+      },
+      "lk-938448a3-7569-437f-8176-978c5f75921c": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-938448a3-7569-437f-8176-978c5f75921c",
+        "kind": "obligation",
+        "title": "Flemish Energy Order (Energiebesluit) of 19 November 2010, art. 9.2.3, § 1, third paragraph, first sentence (version from 8 January 2026): at a transfer in full ownership the transferor of a residential building shows a valid EPC to a candidate counterparty who simply asks for it",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-8b53d2f7144bbcfe25bae337",
+            "versionId": "1536411",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "De overdrager legt op eenvoudig verzoek van een kandidaat-tegenpartij bij de overdracht in volle eigendom aan de kandidaat-tegenpartij een geldig energieprestatiecertificaat residentiële gebouwen voor.",
+            "id": "e1"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-8b53d2f7144bbcfe25bae337",
+            "versionId": "1536411",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 1. Een natuurlijke persoon of rechtspersoon die een residentieel gebouw bij een notariële overdracht in volle eigendom overdraagt, beschikt over een energieprestatiecertificaat residentiële gebouwen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "a) voor de toepassing van titel VI, hoofdstuk IV, afdeling I, titel VIII, titel IX en titel IX/1, elk gebouw in zijn geheel of delen ervan die zijn ontworpen of aangepast om afzonderlijk te worden gebruikt en waarvoor energie verbruikt wordt om een specifieke binnentemperatuur te bereiken;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-f50004e7d9f57bc9a33c9785",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "87° residentieel gebouw : elk gebouw dat bestemd is voor individuele of collectieve bewoning;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-78f15f2546ac59df51dfad05",
+            "versionId": "1536410",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 5. Het energieprestatiecertificaat residentiële gebouwen heeft een geldigheidsduur van tien jaar. Die periode vangt aan op de datum van de opmaak van het energieprestatiecertificaat residentiële gebouwen. Indien gedurende de geldigheidsduur van een energieprestatiecertificaat residentiële gebouwen voor hetzelfde gebouw of dezelfde gebouweenheid echter een nieuw energieprestatiecertificaat wordt opgemaakt, of indien het gebouw of die gebouweenheid van functie verandert, dan heeft dit als gevolg dat de resterende geldigheidsduur van het bestaande energieprestatiecertificaat residentiële gebouwen komt te vervallen."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-fa106950edd35e135b228501",
+            "versionId": "1483149",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.1, § 5 en onverminderd artikel 9.2.5 komen vanaf 1 januari 2022 enkel nog energieprestatiecertificaten residentiële gebouwen die zijn opgemaakt vanaf 1 januari 2019 in aanmerking voor de verplichting, vermeld in artikel 9.2.3 en artikel 9.2.3/1."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-7b3b07ee10fd47e0df4cb899",
+            "versionId": "1536411",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. In afwijking van paragraaf 1 tot en met 3 hoeft bij een onteigening, afgehandeld door het federaal comité tot aankoop van onroerende goederen en de dienst, bevoegd voor vastgoedtransacties binnen de Vlaamse Belastingdienst geen energieprestatiecertificaat residentiële gebouwen beschikbaar te zijn."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-c62e28dd6bb17c1b256a90fc",
+            "versionId": "1536412",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.3, § 1, eerste lid, artikel 9.2.3/1, §1, eerste lid, en artikel 9.2.4, eerste lid, kan de eigenaar van een residentieel gebouw of residentiële gebouweenheid die al over een geldig energieprestatiecertificaat bij de bouw beschikt, dat slaat op het hele gebouw of de hele residentiële gebouweenheid, het voormelde energieprestatiecertificaat gebruiken om te voldoen aan de verplichtingen, vermeld in artikel 9.2.3, § 1, tweede en derde lid, § 2 en § 3, artikel 9.2.3/1, §1, tweede en derde lid, §2 en §3, en artikel 9.2.4, tweede en derde lid. De minister bepaalt welke delen van het energieprestatiecertificaat bij de bouw minstens gebruikt moeten worden om te voldoen aan deze verplichtingen."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-c62e28dd6bb17c1b256a90fc",
+            "versionId": "1536412",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.3, §1, eerste lid, artikel 9.2.3/1, §1, eerste lid, en artikel 9.2.4, eerste lid, kan de eigenaar of de houder van een zakelijk recht van een residentiële gebouweenheid die al over een geldig energieprestatiecertificaat kleine niet-residentiële gebouwen of een energieprestatiecertificaat niet-residentiële gebouwen beschikt, dat slaat op de hele residentiële gebouweenheid, het energieprestatiecertificaat gebruiken om te voldoen aan de verplichtingen, vermeld in artikel 9.2.3, §1, tweede en derde lid, §2 en §3, artikel 9.2.3/1, §1, tweede en derde lid, §2 en §3, en artikel 9.2.4, tweede en derde lid, op voorwaarde dat er zich op de eigen site minstens een eenheid met niet-residentiële bestemming bevindt. De minister bepaalt welke delen van het energieprestatiecertificaat kleine niet-residentiële gebouwen of niet-residentiële gebouwen minstens gebruikt moeten worden om te voldoen aan die verplichtingen."
+          }
+        ],
+        "actor": {
+          "text": "The transferor (overdrager) of a residential building in full ownership. A contractor or developer is bound only when it is itself the transferor.",
+          "evidenceIds": [
+            "e2",
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Shows a valid EPC for residential buildings to the candidate counterparty.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The object is a residential building within the meaning of the order.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Expropriation handled by the federal acquisition committee and the competent service of the Flemish Tax Administration: no certificate needs to be available.",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "An owner with a valid certificate at construction (EPC bij de bouw) for the whole building or the whole residential unit may use it instead; the minister determines which parts of it must at least be used.",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "For a residential unit, a valid EPC for small non-residential or for non-residential buildings that covers the whole unit may be used, on condition that at least one unit with a non-residential use is on the own site.",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "On simple request of a candidate counterparty, at the transfer in full ownership; the sentence sets no number of days.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The certificate is valid for ten years from the date it was drawn up. The remaining validity lapses when a new certificate is drawn up for the same building or unit or when its function changes. From 1 January 2022 only certificates drawn up from 1 January 2019 count for this obligation.",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette. The version start date is the publisher's date for the article version, not a verified commencement date of each sentence.",
+          "The handover at the notarial transfer is a separate duty in the second sentence of the same paragraph (lk-6eb08350-9a3c-4916-89a8-b18550982152).",
+          "The transfer of real rights other than full ownership (art. 9.2.3/1) and letting (art. 9.2.4) are not covered. The statement in a private or authentic deed (§§ 2 and 3) is not in this record.",
+          "The definitions are cited from the version valid to 31 December 2026; the archived version from 1 January 2027 has the same text for these definitions.",
+          "Art. 9.2.5/0 lifts the obligation of the first paragraph of § 1 for certain family, declaratory and company transfers. It does not name the third paragraph, so its effect on showing and handing over is not settled here.",
+          "In an apartment building art. 9.2.5/3 (version from 7 September 2023, passage p-f336fbbfbc91a41880442467) adds a separate duty in the cases of this paragraph: the owner of a building unit also gives the candidate buyer a copy of the EPC for the common parts. That duty is not recorded here.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-045ec1f2-bf98-4581-94fb-775dc5cf2a08, which an Opus initial review (claude-20261223-rv3b) found joined two independently amendable duties of art. 9.2.3, § 1, third paragraph; this record states the duty to show the certificate on simple request. Quotations re-checked against the archived Codex text. The original keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-045ec1f2-bf98-4581-94fb-775dc5cf2a08",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on art. 9.2.3, § 1, third paragraph."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-773117be-ca88-4b57-ad4a-62d99e3176d3",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "The certificate shown is the one the transferor must have under the first paragraph."
+          }
+        ],
+        "review": null
+      },
+      "lk-ee0fc065-f7c6-4374-b213-3473425c2152": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-ee0fc065-f7c6-4374-b213-3473425c2152",
+        "kind": "obligation",
+        "title": "Flemish Energy Order (Energiebesluit) of 19 November 2010, art. 9.2.8, § 1, third paragraph, second sentence (version from 8 January 2026): at the notarial transfer of a non-residential building in full ownership the owner or holder of a real right hands a valid EPC over to the acquirer",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-9029adc7906211d792be0e1e",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Bij de notariële overdracht in volle eigendom van een niet-residentieel gebouw draagt de eigenaar of de houder van een zakelijk recht een geldig energieprestatiecertificaat niet-residentiële gebouwen over aan de partij aan wie het niet-residentiële gebouw wordt overgedragen.",
+            "id": "e1"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-9029adc7906211d792be0e1e",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 1. Een natuurlijke persoon of rechtspersoon die een niet-residentieel gebouw bij een notariële overdracht in volle eigendom overdraagt, moet over een energieprestatiecertificaat niet-residentiële gebouwen beschikken."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "a) voor de toepassing van titel VI, hoofdstuk IV, afdeling I, titel VIII, titel IX en titel IX/1, elk gebouw in zijn geheel of delen ervan die zijn ontworpen of aangepast om afzonderlijk te worden gebruikt en waarvoor energie verbruikt wordt om een specifieke binnentemperatuur te bereiken;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-974cd1eed331f1ce55f05175",
+            "versionId": "1536414",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. Het energieprestatiecertificaat niet-residentiële gebouwen heeft een geldigheidsduur van vijf jaar. Die periode vangt aan op de datum van de opmaak van het energieprestatiecertificaat niet-residentiële gebouwen. Indien gedurende de geldigheidsduur van een energieprestatiecertificaat niet-residentiële gebouwen voor hetzelfde gebouw of dezelfde gebouweenheid echter een nieuw energieprestatiecertificaat wordt opgemaakt, of indien het gebouw of die gebouweenheid van functie verandert, dan heeft dit als gevolg dat de resterende geldigheidsduur van het bestaande energieprestatiecertificaat niet-residentiële gebouwen komt te vervallen."
+          },
+          {
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-6df54e1ef4e62e035f3994f9",
+            "versionId": "1536416",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. Het energieprestatiecertificaat kleine niet-residentiële gebouwen heeft een geldigheidsduur van tien jaar. Die periode vangt aan op de datum van de opmaak van het energieprestatiecertificaat kleine niet-residentiële gebouwen. Indien gedurende de geldigheidsduur van een energieprestatiecertificaat kleine niet-residentiële gebouwen voor hetzelfde gebouw of dezelfde gebouweenheid echter een nieuw energieprestatiecertificaat wordt opgemaakt, of indien het gebouw of die gebouweenheid van functie verandert, dan heeft dit als gevolg dat de resterende geldigheidsduur van het bestaande energieprestatiecertificaat kleine niet-residentiële gebouwen komt te vervallen.",
+            "id": "e5"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-dcd8987b16a1590b828e8b33",
+            "versionId": "1454294",
+            "versionStart": "2022-09-10",
+            "versionEnd": "",
+            "quote": "De minister bepaalt per type niet-residentieel gebouw en per type niet-residentiële gebouweenheid de datum vanaf wanneer een energieprestatiecertificaat beschikbaar dient te zijn om te voldoen aan de verplichtingen, vermeld in artikel 9.2.8 en 9.2.9."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-8cff50bdb412c4ab927f21eb",
+            "versionId": "1536416",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 1. In afwijking van artikel 9.2.6 tot en met 9.2.6/1 kan voor kleine niet-residentiële eenheden een energieprestatiecertificaat kleine niet-residentiële gebouwen opgemaakt worden."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3c52a5fee879fb6b434a3fe6",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. In afwijking van paragraaf 1 tot en met 3, hoeft bij een onteigening, afgehandeld door het federaal comité tot aankoop van onroerende goederen en de dienst, bevoegd voor vastgoedtransacties binnen de Vlaamse Belastingdienst geen energieprestatiecertificaat niet-residentiële gebouwen beschikbaar te zijn."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-e172165596d972044ecf078b",
+            "versionId": "1483087",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.6/3, eerste lid, artikel 9.2.8, § 1, eerste lid, artikel 9.2.8/1, §1, eerste lid, en artikel 9.2.9, eerste lid, kan de eigenaar of de houder van een zakelijk recht van een niet-residentieel gebouw of een niet-residentiële gebouweenheid die al over een geldig energieprestatiecertificaat bij de bouw beschikt, dat slaat op het hele gebouw of de hele niet-residentiële gebouweenheid, het voormelde energieprestatiecertificaat gebruiken om te voldoen aan de verplichtingen, vermeld in artikel 9.2.6/3, artikel 9.2.8, § 1, tweede en derde lid, § 2 en § 3, artikel 9.2.8/1, §1, tweede en derde lid, §2 en §3, en in artikel 9.2.9, tweede en derde lid."
+          }
+        ],
+        "actor": {
+          "text": "The owner or the holder of a real right (houder van een zakelijk recht) of the non-residential building transferred. A contractor or developer is bound only when it has that capacity.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Hands a valid EPC for non-residential buildings over to the party to whom the building is transferred.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The object is a non-residential building within the meaning of the order.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "The minister sets, per type of non-residential building and unit, the date from which a certificate must be available for arts. 9.2.8 and 9.2.9.",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "For a small non-residential unit, an EPC for small non-residential buildings can be drawn up instead of the ordinary one.",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Expropriation handled by the federal acquisition committee and the competent service of the Flemish Tax Administration: no certificate needs to be available.",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "An owner or holder of a real right with a valid certificate at construction (EPC bij de bouw) for the whole building or unit may use it instead.",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "At the notarial transfer in full ownership; no request is needed.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The EPC for non-residential buildings is valid for five years from the date it was drawn up (art. 9.2.6, § 4); the EPC for small non-residential buildings is valid for ten years from the date it was drawn up (art. 9.2.7/1, § 4). For both, the remaining validity lapses when a new certificate is drawn up for the same building or unit or when its function changes.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette. The version start date is the publisher's date for the article version, not a verified commencement date of each sentence.",
+          "Showing the certificate to a candidate counterparty on request is a separate duty in the first sentence of the same paragraph (lk-4ea6d8d6-7221-4074-913b-e624d37c6f14).",
+          "UNKNOWN: the ministerial decision that sets the start date per building type (art. 9.2.10/1) was not found in the archived ministerial decision on the EPC. Do not treat the obligation as in force for every building type without that date.",
+          "Flemish guidance names a date for letting and notarial transfers (lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32); guidance does not replace the ministerial date.",
+          "The creation or transfer of a building right or long lease (art. 9.2.8/1) and letting (art. 9.2.9) are not covered.",
+          "The definition of a building is cited from the version valid to 31 December 2026; the archived version from 1 January 2027 has the same text.",
+          "Art. 9.2.10/0 lifts the obligation of the first paragraph of § 1 for declaratory deeds and company restructurings. It does not name the third paragraph, so its effect on showing and handing over is not settled here.",
+          "In an apartment building art. 9.2.5/3 (version from 7 September 2023, passage p-f336fbbfbc91a41880442467) adds a separate duty in the cases of this paragraph: the owner of a building unit also gives the candidate buyer a copy of the EPC for the common parts. That duty is not recorded here.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-2575867d-1a19-478e-a4af-c872752342d7, which an Opus initial review (claude-20261223-rv3b) found joined two independently amendable duties of art. 9.2.8, § 1, third paragraph; this record states the duty to hand the certificate over at the notarial transfer. Quotations re-checked against the archived Codex text. The original keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-2575867d-1a19-478e-a4af-c872752342d7",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on art. 9.2.8, § 1, third paragraph."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "The certificate handed over is the one the transferor must have under the first paragraph."
+          }
+        ],
+        "review": null
+      },
+      "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+        "kind": "obligation",
+        "title": "Flemish Energy Order (Energiebesluit) of 19 November 2010, art. 9.2.8, § 1, third paragraph, first sentence (version from 8 January 2026): at a transfer in full ownership the transferor of a non-residential building shows a valid EPC to a candidate counterparty who simply asks for it",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-9029adc7906211d792be0e1e",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "De overdrager legt op eenvoudig verzoek van een kandidaat-tegenpartij bij de overdracht in volle eigendom aan de kandidaat-tegenpartij een geldig energieprestatiecertificaat niet- residentiële gebouwen voor.",
+            "id": "e1"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-9029adc7906211d792be0e1e",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 1. Een natuurlijke persoon of rechtspersoon die een niet-residentieel gebouw bij een notariële overdracht in volle eigendom overdraagt, moet over een energieprestatiecertificaat niet-residentiële gebouwen beschikken."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "a) voor de toepassing van titel VI, hoofdstuk IV, afdeling I, titel VIII, titel IX en titel IX/1, elk gebouw in zijn geheel of delen ervan die zijn ontworpen of aangepast om afzonderlijk te worden gebruikt en waarvoor energie verbruikt wordt om een specifieke binnentemperatuur te bereiken;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-974cd1eed331f1ce55f05175",
+            "versionId": "1536414",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. Het energieprestatiecertificaat niet-residentiële gebouwen heeft een geldigheidsduur van vijf jaar. Die periode vangt aan op de datum van de opmaak van het energieprestatiecertificaat niet-residentiële gebouwen. Indien gedurende de geldigheidsduur van een energieprestatiecertificaat niet-residentiële gebouwen voor hetzelfde gebouw of dezelfde gebouweenheid echter een nieuw energieprestatiecertificaat wordt opgemaakt, of indien het gebouw of die gebouweenheid van functie verandert, dan heeft dit als gevolg dat de resterende geldigheidsduur van het bestaande energieprestatiecertificaat niet-residentiële gebouwen komt te vervallen."
+          },
+          {
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-6df54e1ef4e62e035f3994f9",
+            "versionId": "1536416",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. Het energieprestatiecertificaat kleine niet-residentiële gebouwen heeft een geldigheidsduur van tien jaar. Die periode vangt aan op de datum van de opmaak van het energieprestatiecertificaat kleine niet-residentiële gebouwen. Indien gedurende de geldigheidsduur van een energieprestatiecertificaat kleine niet-residentiële gebouwen voor hetzelfde gebouw of dezelfde gebouweenheid echter een nieuw energieprestatiecertificaat wordt opgemaakt, of indien het gebouw of die gebouweenheid van functie verandert, dan heeft dit als gevolg dat de resterende geldigheidsduur van het bestaande energieprestatiecertificaat kleine niet-residentiële gebouwen komt te vervallen.",
+            "id": "e5"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-dcd8987b16a1590b828e8b33",
+            "versionId": "1454294",
+            "versionStart": "2022-09-10",
+            "versionEnd": "",
+            "quote": "De minister bepaalt per type niet-residentieel gebouw en per type niet-residentiële gebouweenheid de datum vanaf wanneer een energieprestatiecertificaat beschikbaar dient te zijn om te voldoen aan de verplichtingen, vermeld in artikel 9.2.8 en 9.2.9."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-8cff50bdb412c4ab927f21eb",
+            "versionId": "1536416",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 1. In afwijking van artikel 9.2.6 tot en met 9.2.6/1 kan voor kleine niet-residentiële eenheden een energieprestatiecertificaat kleine niet-residentiële gebouwen opgemaakt worden."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3c52a5fee879fb6b434a3fe6",
+            "versionId": "1536418",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§ 4. In afwijking van paragraaf 1 tot en met 3, hoeft bij een onteigening, afgehandeld door het federaal comité tot aankoop van onroerende goederen en de dienst, bevoegd voor vastgoedtransacties binnen de Vlaamse Belastingdienst geen energieprestatiecertificaat niet-residentiële gebouwen beschikbaar te zijn."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-e172165596d972044ecf078b",
+            "versionId": "1483087",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.6/3, eerste lid, artikel 9.2.8, § 1, eerste lid, artikel 9.2.8/1, §1, eerste lid, en artikel 9.2.9, eerste lid, kan de eigenaar of de houder van een zakelijk recht van een niet-residentieel gebouw of een niet-residentiële gebouweenheid die al over een geldig energieprestatiecertificaat bij de bouw beschikt, dat slaat op het hele gebouw of de hele niet-residentiële gebouweenheid, het voormelde energieprestatiecertificaat gebruiken om te voldoen aan de verplichtingen, vermeld in artikel 9.2.6/3, artikel 9.2.8, § 1, tweede en derde lid, § 2 en § 3, artikel 9.2.8/1, §1, tweede en derde lid, §2 en §3, en in artikel 9.2.9, tweede en derde lid."
+          }
+        ],
+        "actor": {
+          "text": "The transferor (overdrager) of a non-residential building in full ownership. A contractor or developer is bound only when it is itself the transferor.",
+          "evidenceIds": [
+            "e2",
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Shows a valid EPC for non-residential buildings to the candidate counterparty.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The object is a non-residential building within the meaning of the order.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "The minister sets, per type of non-residential building and unit, the date from which a certificate must be available for arts. 9.2.8 and 9.2.9.",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "For a small non-residential unit, an EPC for small non-residential buildings can be drawn up instead of the ordinary one.",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Expropriation handled by the federal acquisition committee and the competent service of the Flemish Tax Administration: no certificate needs to be available.",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "An owner or holder of a real right with a valid certificate at construction (EPC bij de bouw) for the whole building or unit may use it instead.",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "On simple request of a candidate counterparty, at the transfer in full ownership; the sentence sets no number of days.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The EPC for non-residential buildings is valid for five years from the date it was drawn up (art. 9.2.6, § 4); the EPC for small non-residential buildings is valid for ten years from the date it was drawn up (art. 9.2.7/1, § 4). For both, the remaining validity lapses when a new certificate is drawn up for the same building or unit or when its function changes.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette. The version start date is the publisher's date for the article version, not a verified commencement date of each sentence.",
+          "The handover at the notarial transfer is a separate duty in the second sentence of the same paragraph (lk-ee0fc065-f7c6-4374-b213-3473425c2152).",
+          "UNKNOWN: the ministerial decision that sets the start date per building type (art. 9.2.10/1) was not found in the archived ministerial decision on the EPC. Do not treat the obligation as in force for every building type without that date.",
+          "Flemish guidance names a date for letting and notarial transfers (lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32); guidance does not replace the ministerial date.",
+          "The creation or transfer of a building right or long lease (art. 9.2.8/1) and letting (art. 9.2.9) are not covered.",
+          "The definition of a building is cited from the version valid to 31 December 2026; the archived version from 1 January 2027 has the same text.",
+          "Art. 9.2.10/0 lifts the obligation of the first paragraph of § 1 for declaratory deeds and company restructurings. It does not name the third paragraph, so its effect on showing and handing over is not settled here.",
+          "In an apartment building art. 9.2.5/3 (version from 7 September 2023, passage p-f336fbbfbc91a41880442467) adds a separate duty in the cases of this paragraph: the owner of a building unit also gives the candidate buyer a copy of the EPC for the common parts. That duty is not recorded here.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-2575867d-1a19-478e-a4af-c872752342d7, which an Opus initial review (claude-20261223-rv3b) found joined two independently amendable duties of art. 9.2.8, § 1, third paragraph; this record states the duty to show the certificate on simple request. Quotations re-checked against the archived Codex text. The original keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-2575867d-1a19-478e-a4af-c872752342d7",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on art. 9.2.8, § 1, third paragraph."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "The certificate shown is the one the transferor must have under the first paragraph."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "2145c5788e23e1841a3a419af86e560b89a6e557",
+  "createdAt": "2026-12-23T12:20:37Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
