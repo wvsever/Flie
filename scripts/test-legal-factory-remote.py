@@ -606,9 +606,48 @@ class PreparedPoolTest(Fixture):
         replay = self.send(self.runner(), request)
         self.assertEqual(replay["status"], "OK", replay["errors"])
         self.assertTrue(replay["result"]["replayed"])
+        self.assertIs(response["result"]["poolRefillSuggested"], True)
+        self.assertIs(replay["result"].get("poolRefillSuggested"), True)
         self.assertEqual(replay["result"]["fence"], response["result"]["fence"])
         self.assertEqual(replay["result"]["preparedReview"], response["result"]["preparedReview"])
         self.assertEqual(len(self.runner().ledger_factory().load()["claims"]), 1)
+
+    def test_replayed_pool_claim_keeps_original_or_defaults_missing_refill_hint(self):
+        ex = self.runner()
+        self.assertEqual(self.refill(ex)["status"], "OK")
+        request = self.request("claims.nextPrepared", {})
+        with mock.patch.object(remote, "pool_low_water", return_value=0):
+            response, _ = ex.process(json.dumps(request).encode(), request["requestId"] + ".json", SESSION_A)
+        self.assertEqual(response["status"], "OK", response["errors"])
+        self.assertIs(response["result"]["poolRefillSuggested"], False)
+        fresh = self.runner()
+        led = fresh.ledger(request)
+        self.assertIs(remote.replayed(fresh, led, request)["poolRefillSuggested"], False)
+        # Claims recorded before the hint was persisted must still wake the refill check.
+        data = led.load()
+        del data["claims"][0]["poolRefillSuggested"]
+        with mock.patch.object(led, "load", return_value=data):
+            self.assertIs(remote.replayed(fresh, led, request)["poolRefillSuggested"], True)
+
+    def test_replayed_low_water_allocation_wakes_refill_job(self):
+        ex = self.runner()
+        self.assertEqual(self.refill(ex)["status"], "OK")
+        request = self.request("claims.nextPrepared", {})
+        raw = json.dumps(request).encode()
+        lost, _ = ex.process(raw, request["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        fresh = self.runner()
+        rows = [(request["createdAt"], f"{remote.REQUEST_DIR}/{request['requestId']}.json", raw)]
+        output = self.base / "output"
+        with mock.patch.object(cli, "branch_problem", return_value=None), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.process_branch(fresh, remote.REQUEST_PREFIX + SESSION_A, fresh.head(),
+                                                "origin/main", lane="serialized", pending_rows=rows), 1)
+        self.assertEqual(output.read_text(), "pool_refill=1\n")
+        self.assertEqual(len(fresh.ledger_factory().load()["claims"]), 1)
 
     def test_live_pool_claim_refreshes_context_after_main_changes(self):
         old = self.runner()
@@ -768,6 +807,43 @@ class PreparedPoolTest(Fixture):
             self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low"]), 0)
             self.assertEqual(len(observed), 2)
         self.assertFalse(ex.ledger_factory().load()["claims"])
+
+    def test_main_advance_refill_requires_recent_lr7c_demand(self):
+        ex = self.runner()
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        observed = []
+        real_process = cli.process_branch
+
+        def process(*args, **kwargs):
+            self.clock.advance(1)
+            observed.append(args)
+            return real_process(*args, **kwargs)
+
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=process), \
+                mock.patch.object(remote, "pool_target", return_value=4):
+            # No live or trailing-hour LR7-C reviewer: main advance and schedule prepare nothing.
+            self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low", "--require-demand"]), 0)
+            self.assertEqual(observed, [])
+            self.assertIsNone(remote.pool_current(ex, ex.head()))
+            # Recent demand admits the same gated refill.
+            with mock.patch.object(remote, "pool_demand", return_value=(1, 1)):
+                self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low", "--require-demand"]), 0)
+            self.assertEqual(len(observed), 1)
+            self.assertIsNotNone(remote.pool_current(ex, ex.head()))
+        self.assertFalse(ex.ledger_factory().load()["claims"])
+
+    def test_demand_wake_refills_without_recent_demand(self):
+        ex = self.runner()
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(remote, "pool_target", return_value=4):
+            self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low"]), 0)
+        self.assertIsNotNone(remote.pool_current(ex, ex.head()))
 
     def test_pool_target_is_bounded_and_deduplicates_recent_reviewers(self):
         now = self.clock()
@@ -5609,6 +5685,57 @@ class SubmissionTest(Fixture):
         files = git(self.origin, "ls-tree", "-r", "--name-only", synced["branch"]).splitlines()
         self.assertIn("unrelated.md", files)
         self.assertIn(f"{queue.RESULTS}/{review['result']['resultFile']}", files)
+
+    def test_live_objections(self):
+        digests = {pid(n): self.digest(n) for n in (1, 2, 3)}
+        major = {"severity": "MAJOR", "resolution": "OPEN"}
+        minor = {"severity": "MINOR", "resolution": "OPEN"}
+        def found(items, blocked=()):
+            return remote.live_objections({"items": items, "blocked": list(blocked)}, digests)
+        self.assertEqual(found([item(1, self.digest(1), findings=[minor])]), [])
+        self.assertEqual(found([item(1, self.digest(1), "CORRECT")]), [pid(1)])
+        self.assertEqual(found([item(1, self.digest(1), findings=[major])]), [pid(1)])
+        self.assertEqual(found([item(1, "f" * 64, "CORRECT", [major])]), [])  # an older version of the record
+        self.assertEqual(found([], [{"propositionId": pid(2), "reason": "x"}]), [pid(2)])
+        self.assertEqual(found([], [{"propositionId": pid(2), "inputSha256": "f" * 64, "reason": "x"}]), [])
+
+    def test_sync_withholds_only_reviews_with_a_changed_dependency(self):
+        ex = self.runner()
+        reviews = []
+        for n in (1, 2):
+            package, fence = self.claim(ex, [n])
+            reviews.append(self.review(ex, package, fence, n))
+            self.assertEqual(reviews[-1]["status"], "OK", reviews[-1]["errors"])
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [r["requestId"] for r in reviews]})
+        branch = published["result"]["branch"]
+        paths = [f"{queue.RESULTS}/{r['result']['resultFile']}" for r in reviews]
+        head = git(self.origin, "rev-parse", branch)
+        code = "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED"
+
+        def sync(stale, code=code):
+            def blockers(root, assessments, results=()):
+                return [{"code": code, "resultPath": path, "propositionId": pid(1)}
+                        for path in results if path in stale and (pathlib.Path(root) / path).is_file()]
+            with mock.patch("legalfactory.quality.fresh_publication_blockers", side_effect=blockers):
+                return self.send(self.runner(), self.request("publish.sync", {
+                    "publicationRequestId": published["requestId"]}))
+        # Another defect, or a publication without any valid review, is still refused as a whole.
+        for response in (sync(paths[:1], "SOURCE_SNAPSHOT_DIGEST_CHANGED"), sync(paths)):
+            self.assertEqual((response["status"], response["errors"][0]["code"]),
+                             ("STALE", "PUBLICATION_EVIDENCE_BINDING_INVALID"))
+            self.assertEqual(git(self.origin, "rev-parse", branch), head)
+        # Withholding must never remove an objection that readiness still has to see.
+        with mock.patch.object(remote, "live_objections", return_value=[pid(1)]):
+            self.assertEqual(sync(paths[:1])["status"], "STALE")
+        self.assertEqual(git(self.origin, "rev-parse", branch), head)
+        synced = sync(paths[:1])
+        self.assertEqual(synced["status"], "OK", synced["errors"])
+        self.assertTrue(synced["result"]["merged"])
+        self.assertEqual([w["resultPath"] for w in synced["result"]["withheld"]], paths[:1])
+        self.assertEqual(git(self.origin, "diff", "--name-only", "main", branch), paths[1])
+        self.assertEqual(git(self.origin, "merge-base", head, branch), head)
+        # The accepted submission itself stays staged as evidence.
+        self.assertIsNotNone(ex.store.read(f"submissions/{reviews[0]['requestId']}/result.json"))
 
     def test_batch_sync_binds_exact_main_and_publication_head(self):
         ex = self.runner()

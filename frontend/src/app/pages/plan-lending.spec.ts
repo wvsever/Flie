@@ -99,6 +99,9 @@ const party = (id: string, ownCompany: boolean): ChainParty => ({
   declarationReference: null,
   declaredOn: null,
   declarationNote: null,
+  instructionsClause: false,
+  instructionsClauseOn: null,
+  instructionsClauseReference: null,
   version: 1,
 });
 
