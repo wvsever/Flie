@@ -34,6 +34,12 @@ export interface ScheduleRevision {
   readonly shifts: readonly PlannedShift[];
 }
 
+/** What was written for one worker by a day off planned for several workers at once. */
+export interface PlannedDays {
+  readonly workerId: string;
+  readonly days: number;
+}
+
 /** Draft shifts and absences, and the immutable published revisions. */
 export interface PlanningStore {
   shiftsBetween(from: string, to: string): Promise<PlannedShift[]>;
@@ -44,6 +50,25 @@ export interface PlanningStore {
   deleteShift(id: string, actorId: string, at: string): Promise<boolean>;
   absencesBetween(from: string, to: string): Promise<Absence[]>;
   absencesOn(workerId: string, date: string): Promise<Absence[]>;
+  /** The days of economic unemployment of every worker in the inclusive range, by date. */
+  economicDaysBetween(from: string, to: string): Promise<Absence[]>;
+  /** The shifts and absences of these workers in the inclusive range, read by id. */
+  plannedFor(
+    workerIds: readonly string[],
+    from: string,
+    to: string,
+  ): Promise<{ readonly shifts: PlannedShift[]; readonly absences: Absence[] }>;
+  /**
+   * Writes days of economic unemployment for several workers in one batch, with one audit event
+   * per worker that names the site, the period and the number of days. A day the worker already
+   * has is not written twice, also when two requests cross. Answers what was written.
+   */
+  addEconomicDays(
+    days: readonly Absence[],
+    worksiteId: string,
+    actorId: string,
+    at: string,
+  ): Promise<PlannedDays[]>;
   getAbsence(id: string): Promise<Absence | null>;
   addAbsence(absence: Absence, actorId: string, at: string): Promise<'added' | 'duplicate-id'>;
   deleteAbsence(id: string, actorId: string, at: string): Promise<boolean>;

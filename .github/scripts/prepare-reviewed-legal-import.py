@@ -21,6 +21,7 @@ import zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import legal_source_recopy as recopy
+from reviewed_legal_registry import expected_extraction
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ARTIFACT = "legal-source-candidates"
@@ -289,7 +290,7 @@ def extract_reviewed(zip_path, sources, output, registry=()):
             (output / name).write_bytes(raw)
 
 
-def checked_index(rows, expected):
+def checked_index(rows, expected, extraction=None):
     by_id = collections.defaultdict(list)
     for row in rows:
         by_id[row["id"]].append(row)
@@ -298,7 +299,8 @@ def checked_index(rows, expected):
         records = by_id[sid]
         require(len(records) == 1, "INDEX_SOURCE_MISSING_OR_AMBIGUOUS")
         row = records[0]
-        require(row.get("extraction") == "EXTRACTED" and row.get("sha256") == expected_hash and
+        require(row.get("extraction") == (extraction or {}).get(sid, "EXTRACTED") and
+                row.get("sha256") == expected_hash and
                 type(row.get("passages")) is int and row["passages"] > 0,
                 "INDEX_SOURCE_BINDING_INVALID")
         result.append({"sourceId": sid, "archiveSha256": expected_hash, "passages": row["passages"]})
@@ -342,7 +344,7 @@ def prepare(args):
         groups, rows = plan(reviews, registry, candidates, backlog.identity,
                             importer.validate_review, args.source_id)
         report["sources"], report["manifestDiagnostics"] = rows, invalid
-        imported = {}
+        imported, extraction = {}, {}
         attempts = 0
         with tempfile.TemporaryDirectory() as temp:
             temp = pathlib.Path(temp)
@@ -404,6 +406,7 @@ def prepare(args):
                     source = item["source"]
                     path = ROOT / "legal-sources" / (source["id"] + "." + source["format"])
                     imported[source["id"]] = digest(path.read_bytes())
+                    extraction[source["id"]] = expected_extraction(source)
                     item["row"]["status"] = "PREPARED_AWAITING_INDEX_VALIDATION"
         if not imported:
             report["status"] = "NO_VALIDATED_IMPORTS"
@@ -416,7 +419,7 @@ def prepare(args):
         run([sys.executable, "scripts/legal-index.py", "--check"])
         index = [json.loads(line) for line in
                  (ROOT / "docs/legal-knowledge/generated/sources.jsonl").read_text().splitlines() if line.strip()]
-        report["indexedSources"] = checked_index(index, imported)
+        report["indexedSources"] = checked_index(index, imported, extraction)
         expected_paths = {"scripts/legal-sources.ts", "docs/legal-sources.md"} | {
             "legal-sources/" + item["source"]["id"] + "." + item["source"]["format"]
             for item in reviews if item["source"]["id"] in imported}
