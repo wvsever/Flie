@@ -2,7 +2,7 @@
 
 [Documentation index](README.md) · [Tracking issue #217](https://github.com/wvsever/Flie/issues/217)
 
-Historical evidence snapshot. Do not treat this report as a live readiness manifest. Check the tracking issue and current claim ledger before applying any correction. The other concurrent review follow-up PRs should be reconciled, not applied as duplicate edits.
+Historical evidence snapshot. Do not treat this report as a live readiness manifest. A [status per record](legal-knowledge/research-results/qa-stabilization-status-2026-12-23.md) was computed on 23 December 2026. Check the tracking issue and current claim ledger before applying any correction. The other concurrent review follow-up PRs should be reconciled, not applied as duplicate edits.
 
 ## Scope and evidence
 Independent QA at pinned main [d3ae8d13](https://github.com/wvsever/Flie/commit/d3ae8d13720da101ef630f43908a656a9d87c664), following #214. Focus on existing propositions, not corpus expansion. This issue is an external QA handoff, not a qualifying policy 2.0.0 review result or legal validation.

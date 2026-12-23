@@ -92,7 +92,10 @@ def supplements(path, raw):
         result["publisherStructure"] = json.loads(raw)
     elif ext == ".html":
         parser = HtmlTables()
-        parser.feed(raw.decode("utf-8-sig", errors="replace"))
+        try:
+            parser.feed(index.decode_archived_html(raw))
+        except ValueError:  # the document carries the extraction's encoding warning
+            parser.feed(index.historical_html(raw))
         parser.close()
         result["tables"] = parser.tables
     elif ext == ".docx":
@@ -136,12 +139,13 @@ def make_document(root, source, metadata, expected, fingerprint):
     notes.append("Extracted text is whitespace-normalized; images, PDF table geometry, linked annexes and layout require original review.")
     if source.get("file", "").endswith(".docx"):
         notes.append("DOCX headers, footers, embedded objects and tracked changes require original review.")
-    if source.get("file", "").endswith((".html", ".txt")) and "\ufffd" in raw.decode("utf-8-sig", errors="replace"):
+    if source.get("file", "").endswith(".txt") and "\ufffd" in raw.decode("utf-8-sig", errors="replace"):
         notes.append("Replacement characters detected in UTF-8 decoding; verify original encoding.")
     passages = []
     for row in rows:
         segment = blocks[row["firstBlock"] - 1:row["lastBlock"]]
-        passages.append({**row, "text": "\n".join(b.text for b in segment),
+        text, historical = index.passage_texts(blocks, row)
+        passages.append({**row, "text": text, **({"historicalText": historical} if historical != text else {}),
                          "blocks": [{"ordinal": n, "text": b.text, "locator": b.where,
                                      "page": b.page, "line": b.line, "article": b.article,
                                      "versionId": b.version, "versionStart": b.start,
@@ -167,7 +171,7 @@ def validate(document, source, metadata, expected, fingerprint):
         raise ValueError("passage count mismatch")
     seen, ordinal = set(), 1
     for passage, row in zip(document["passages"], expected):
-        if {k: v for k, v in passage.items() if k not in ("text", "blocks")} != row:
+        if {k: v for k, v in passage.items() if k not in ("text", "historicalText", "blocks")} != row:
             raise ValueError("passage index mismatch")
         if passage["id"] in seen or passage["firstBlock"] != ordinal:
             raise ValueError("duplicate or discontinuous passage")

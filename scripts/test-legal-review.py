@@ -102,7 +102,7 @@ class ReviewTests(unittest.TestCase):
                     review.index, "read_passages", return_value=[passage]), patch.object(
                     review, "validate", wraps=review.validate) as validator:
                 archive.return_value.registry = {source["id"]: source}
-                archive.return_value.text.return_value = "The worker must report."
+                archive.return_value.quotable.return_value = "The worker must report."
                 archive.return_value.dates.return_value = ("2026-01-01", "")
                 before = review.check(root, today=review.datetime.date(2025, 12, 31), blind=True, cache_path=cache)
                 after = review.check(root, today=review.datetime.date(2026, 12, 31), blind=True, cache_path=cache)
@@ -231,6 +231,27 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(review.json.loads(out), proposal)
         self.assertEqual(review.patched(out, proposal, "synthetic").decode(), out)
         self.assertEqual(len(out.splitlines()), len(raw.splitlines()) + 2)
+
+    def test_quotation_recorded_before_the_encoding_correction_stays_valid(self):
+        Block = review.index.Block
+        archive = review.Archive.__new__(review.Archive)
+        archive.cache = {"s": {"p": [Block("In de in § 1 bedoelde gevallen;", "l1", start="2020-01-01",
+                                           historical="In de in \ufffd 1 bedoelde gevallen;"),
+                                     Block("een priv\u00e9woning.", "l2", start="2020-01-01",
+                                           historical="een priv\ufffdwoning.")]}}
+        source, p, reg, proposal = fixture()
+        self.assertNotIn("\ufffd", archive.text("s", "p"))
+        for quote, correct in [("in \ufffd 1 bedoelde", "in § 1 bedoelde"), ("in § 1 bedoelde", "in § 1 bedoelde"),
+                               ("gevallen;\neen priv\ufffdwoning", "gevallen;\neen priv\u00e9woning")]:
+            proposal["evidence"][0]["quote"] = quote
+            review.validate(proposal, {source["id"]: source}, {p["id"]: p}, {reg}, lambda *_: archive.quotable("s", "p"))
+            self.assertEqual(archive.dates("s", "p", quote), ("2020-01-01", ""))
+            self.assertEqual(archive.corrected("s", "p", quote), correct)
+        for quote in ("in \ufffd 2 bedoelde", "priv\ufffdwoning.\n\0"):
+            proposal["evidence"][0]["quote"] = quote
+            with self.assertRaisesRegex(ValueError, "quotation absent"):
+                review.validate(proposal, {source["id"]: source}, {p["id"]: p}, {reg},
+                                lambda *_: archive.quotable("s", "p"))
 
     def test_second_opinions_are_advisory_and_validated(self):
         source, p, reg, proposal = fixture()

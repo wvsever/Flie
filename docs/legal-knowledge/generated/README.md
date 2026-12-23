@@ -12,6 +12,7 @@ Sources: 1374. Passage ranges: 166404.
 - EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
+- Text encoding needs review (still searchable; see the source page): 24
 
 ## Regulatory topics
 

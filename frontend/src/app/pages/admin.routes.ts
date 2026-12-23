@@ -12,6 +12,8 @@ export const ADMIN_ROUTES: Routes = [
   { path: 'workers', loadComponent: () => import('./workers').then((m) => m.Workers) },
   { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
+  // What the company's agents proposed (ADR 0071).
+  { path: 'to-review', loadComponent: () => import('./to-review').then((m) => m.ToReview) },
   // Counterparty withholding checks (BC3, ADR 0041), linked from the dossier.
   {
     path: 'withholding-checks',
@@ -21,6 +23,16 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'withholding-checks/before-payment',
     loadComponent: () => import('./payment-advice').then((m) => m.PaymentAdvicePage),
+  },
+  // The obligation inventory and coverage matrix (BC32, ADR 0072), linked from Obligations.
+  {
+    path: 'obligations/inventory',
+    loadComponent: () => import('./obligation-inventory').then((m) => m.ObligationInventoryPage),
+  },
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment), linked from both.
+  {
+    path: 'withholding-checks/payments',
+    loadComponent: () => import('./counterparty-payments').then((m) => m.CounterpartyPaymentsPage),
   },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   // Itemised quotations (B1, ADR 0067); one quotation is linked from the list.
@@ -54,11 +66,21 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/joint-committee',
     loadComponent: () => import('./joint-committees').then((m) => m.JointCommittees),
   },
+  // The collective agreements behind Flie's figures (BC30, ADR 0074), linked from Settings.
+  {
+    path: 'settings/agreements',
+    loadComponent: () => import('./agreement-sources').then((m) => m.AgreementSources),
+  },
   // Permit expiry reminders by e-mail (BC16, ADR 0052), linked from the permit reminder card
   // on Settings.
   {
     path: 'settings/permit-reminders',
     loadComponent: () => import('./permit-reminders').then((m) => m.PermitRemindersPage),
+  },
+  // The company's own agents and their keys (ADR 0071), linked from Settings.
+  {
+    path: 'settings/agents',
+    loadComponent: () => import('./agents').then((m) => m.Agents),
   },
   // The yearly counts of royal decree no. 213, art. 7 for construction (BC22, ADR 0044), linked
   // from Hours and from the working-time arrangements.

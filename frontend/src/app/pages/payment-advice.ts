@@ -22,16 +22,18 @@ import {
   type WithholdingListing,
   WITHHOLDING_SERVICE,
 } from './withholding-check-rules';
+import { WithholdingProposal } from './withholding-proposal';
 
 /**
  * Advice before a payment to a counterparty (BC3, ADR 0053). The office chooses the company and
  * the day it pays, or paid, and sees what its recorded withholding checks (ADR 0041) say about
  * that day: no check, stale, an obligation reported, or no answer from the service. Worked out
- * in the browser; nothing is stored, no payment is blocked or made, and no amount is computed.
+ * in the browser; nothing is stored and no payment is blocked or made. Where a fresh check
+ * reported an obligation, a proposed withholding follows (BC34, ADR 0073).
  */
 @Component({
   selector: 'flie-payment-advice',
-  imports: [RouterLink],
+  imports: [RouterLink, WithholdingProposal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .advice {
@@ -161,10 +163,25 @@ import {
               >{{ i18n.t('paymentAdvice.record', { name: chosenLabel() }) }}</a
             >
           </p>
+          <p class="small">
+            <a
+              routerLink="/withholding-checks/payments"
+              [queryParams]="{ number: chosen()?.companyNumber }"
+              >{{ i18n.t('payments.recordFor', { name: chosenLabel() }) }}</a
+            >
+          </p>
           <p class="small muted">
             {{ i18n.t('paymentAdvice.staleSetting', { days: listing()?.staleAfterDays ?? 1 }) }}
           </p>
         </section>
+        @if (proposalCheck(); as check) {
+          <flie-withholding-proposal
+            [companyNumber]="companyNumber()"
+            [companyName]="chosenName() ?? ''"
+            [paymentDay]="paymentDay()"
+            [checkedAt]="check.checkedAt"
+          />
+        }
       }
 
       <p class="small">
@@ -204,7 +221,7 @@ export class PaymentAdvicePage implements OnInit {
       .sort((a, b) => a.label.localeCompare(b.label));
   });
   protected readonly dayValid = computed(() => isDay(this.paymentDay()));
-  private readonly chosen = computed(
+  protected readonly chosen = computed(
     () => this.options().find((option) => option.companyNumber === this.companyNumber()) ?? null,
   );
   protected readonly advice = computed(() => {
@@ -218,6 +235,12 @@ export class PaymentAdvicePage implements OnInit {
       listing.staleAfterDays,
       this.company.timeZone(),
     );
+  });
+  /** The check an amount may be proposed on: an obligation, and not stale on the payment day. */
+  protected readonly proposalCheck = computed(() => {
+    const advice = this.advice();
+    if (advice === null || advice.latest?.outcome !== 'obligation') return null;
+    return advice.lines.some((line) => line.kind === 'stale') ? null : advice.latest;
   });
 
   ngOnInit(): void {

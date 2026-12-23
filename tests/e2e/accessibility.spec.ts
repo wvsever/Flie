@@ -18,6 +18,8 @@ const SCREENS: Readonly<
       '/plan/calendar',
       // Economic unemployment in PC 124 (BC42 Part A, ADR 0064).
       '/plan/economic-unemployment',
+      '/obligations/inventory',
+      '/settings/agreements',
       '/timesheets',
       '/sites',
       `/sites/${HARBOUR}`,
@@ -25,7 +27,10 @@ const SCREENS: Readonly<
       '/workers',
       '/people',
       '/dossier',
+      '/to-review',
       '/settings',
+      // The company's agents (ADR 0071).
+      '/settings/agents',
       '/official-attendance',
       '/vehicles',
       '/trips',

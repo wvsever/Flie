@@ -338,7 +338,7 @@ def default_validator(root):
     topics = set(review.index.REG.findall((root / "docs/regulations-details.md").read_text()))
 
     def validate(proposal, report_exists):
-        return review.validate(proposal, archive.registry, indexed, topics, archive.text, report_exists,
+        return review.validate(proposal, archive.registry, indexed, topics, archive.quotable, report_exists,
                                archive.dates)
 
     return validate, topics

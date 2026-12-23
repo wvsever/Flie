@@ -606,9 +606,48 @@ class PreparedPoolTest(Fixture):
         replay = self.send(self.runner(), request)
         self.assertEqual(replay["status"], "OK", replay["errors"])
         self.assertTrue(replay["result"]["replayed"])
+        self.assertIs(response["result"]["poolRefillSuggested"], True)
+        self.assertIs(replay["result"].get("poolRefillSuggested"), True)
         self.assertEqual(replay["result"]["fence"], response["result"]["fence"])
         self.assertEqual(replay["result"]["preparedReview"], response["result"]["preparedReview"])
         self.assertEqual(len(self.runner().ledger_factory().load()["claims"]), 1)
+
+    def test_replayed_pool_claim_keeps_original_or_defaults_missing_refill_hint(self):
+        ex = self.runner()
+        self.assertEqual(self.refill(ex)["status"], "OK")
+        request = self.request("claims.nextPrepared", {})
+        with mock.patch.object(remote, "pool_low_water", return_value=0):
+            response, _ = ex.process(json.dumps(request).encode(), request["requestId"] + ".json", SESSION_A)
+        self.assertEqual(response["status"], "OK", response["errors"])
+        self.assertIs(response["result"]["poolRefillSuggested"], False)
+        fresh = self.runner()
+        led = fresh.ledger(request)
+        self.assertIs(remote.replayed(fresh, led, request)["poolRefillSuggested"], False)
+        # Claims recorded before the hint was persisted must still wake the refill check.
+        data = led.load()
+        del data["claims"][0]["poolRefillSuggested"]
+        with mock.patch.object(led, "load", return_value=data):
+            self.assertIs(remote.replayed(fresh, led, request)["poolRefillSuggested"], True)
+
+    def test_replayed_low_water_allocation_wakes_refill_job(self):
+        ex = self.runner()
+        self.assertEqual(self.refill(ex)["status"], "OK")
+        request = self.request("claims.nextPrepared", {})
+        raw = json.dumps(request).encode()
+        lost, _ = ex.process(raw, request["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        fresh = self.runner()
+        rows = [(request["createdAt"], f"{remote.REQUEST_DIR}/{request['requestId']}.json", raw)]
+        output = self.base / "output"
+        with mock.patch.object(cli, "branch_problem", return_value=None), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.process_branch(fresh, remote.REQUEST_PREFIX + SESSION_A, fresh.head(),
+                                                "origin/main", lane="serialized", pending_rows=rows), 1)
+        self.assertEqual(output.read_text(), "pool_refill=1\n")
+        self.assertEqual(len(fresh.ledger_factory().load()["claims"]), 1)
 
     def test_live_pool_claim_refreshes_context_after_main_changes(self):
         old = self.runner()
@@ -768,6 +807,43 @@ class PreparedPoolTest(Fixture):
             self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low"]), 0)
             self.assertEqual(len(observed), 2)
         self.assertFalse(ex.ledger_factory().load()["claims"])
+
+    def test_main_advance_refill_requires_recent_lr7c_demand(self):
+        ex = self.runner()
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        observed = []
+        real_process = cli.process_branch
+
+        def process(*args, **kwargs):
+            self.clock.advance(1)
+            observed.append(args)
+            return real_process(*args, **kwargs)
+
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=process), \
+                mock.patch.object(remote, "pool_target", return_value=4):
+            # No live or trailing-hour LR7-C reviewer: main advance and schedule prepare nothing.
+            self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low", "--require-demand"]), 0)
+            self.assertEqual(observed, [])
+            self.assertIsNone(remote.pool_current(ex, ex.head()))
+            # Recent demand admits the same gated refill.
+            with mock.patch.object(remote, "pool_demand", return_value=(1, 1)):
+                self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low", "--require-demand"]), 0)
+            self.assertEqual(len(observed), 1)
+            self.assertIsNotNone(remote.pool_current(ex, ex.head()))
+        self.assertFalse(ex.ledger_factory().load()["claims"])
+
+    def test_demand_wake_refills_without_recent_demand(self):
+        ex = self.runner()
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(remote, "pool_target", return_value=4):
+            self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low"]), 0)
+        self.assertIsNotNone(remote.pool_current(ex, ex.head()))
 
     def test_pool_target_is_bounded_and_deduplicates_recent_reviewers(self):
         now = self.clock()
@@ -3084,6 +3160,60 @@ class PendingLaneRoutingTest(Fixture):
         self.assertFalse(remote.lightweight_read_only(
             json.dumps({"operation": "executor.report", "padding": "x" * remote.MAX_REQUEST_BYTES}).encode()))
 
+    def test_source_acquire_runs_on_the_workflows_light_checkout_with_the_same_admission(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        workflow = (HERE.parent / ".github/workflows/legal-factory-requests.yml").read_text(encoding="utf-8")
+        light = next(line for line in workflow.splitlines()
+                     if "git sparse-checkout set" in line and "legal-knowledge/propositions" in line).split()[1:]
+        def row(ident, url):
+            return {"id": ident, "url": url, "mode": "fetch", "authority": "LEGISLATION"}
+        write_json(self.seed / "docs/legal-acquisition-2026-12-19.json",
+                   {"sources": [row("act-a", "https://example.invalid/a"), row("act-b", "https://example.invalid/b")]})
+        write_json(self.seed / "docs/legal-acquisition-retry-2026-12-20.json",
+                   {"sources": [row("act-b", "https://example.invalid/b-other")]})
+        (self.seed / "legal-sources").mkdir(exist_ok=True)
+        (self.seed / "legal-sources/heavy.txt").write_text("archive")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "manifests")
+        git(self.seed, "push", "origin", "main")
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        approved = self.request("source.acquire", {"sourceIds": ["act-a"]})
+        ambiguous = self.request("source.acquire", {"sourceIds": ["act-b"]})
+        for body in (approved, ambiguous):
+            write_json(self.seed / remote.REQUEST_DIR / (body["requestId"] + ".json"), body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "requests")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        full = remote.acquisition.approved_bindings(ex.root)
+        output = self.base / "acquire-route-output"
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(ex, "snapshot", side_effect=AssertionError("acquisition intent loaded corpus")), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(["pending", "--branch", branch, "--capabilities"]), 0)
+            fields = dict(line.split("=", 1) for line in output.read_text().splitlines())
+            self.assertEqual((fields["read_only"], fields["read_only_needs_evidence"]), ("2", "0"))
+            git(ex.root, *light)
+            self.assertFalse((ex.root / "legal-sources").exists())
+            self.assertEqual(remote.acquisition.approved_bindings(ex.root), full)
+            self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch,
+                                       "--commit", fields["request_commit"]]), 0)
+        accepted = json.loads(ex.store.read(remote.response_path(approved["requestId"])))
+        self.assertEqual((accepted["status"], accepted["result"]["state"]), ("OK", "QUEUED"), accepted["errors"])
+        stored = json.loads(ex.store.read(remote.acquisition.intent_path(approved["requestId"])))
+        self.assertEqual(stored["sourceBindings"], {"act-a": full["act-a"]})
+        refused = json.loads(ex.store.read(remote.response_path(ambiguous["requestId"])))
+        self.assertEqual(refused["errors"][0]["code"], "SOURCE_NOT_FETCH_APPROVED")
+        self.assertIsNone(ex.store.read(remote.acquisition.intent_path(ambiguous["requestId"])))
+        # A checkout without the manifests must not call an approved source unapproved.
+        git(ex.root, "sparse-checkout", "set", "scripts")
+        with self.assertRaises(remote.Refusal) as caught:
+            remote.op_source_acquire(ex, approved, approved["parameters"])
+        self.assertEqual(caught.exception.code, "ACQUISITION_MANIFESTS_NOT_CHECKED_OUT")
+
     def test_source_only_route_pins_tip_and_preserves_full_evidence_requirements(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -5173,6 +5303,80 @@ class SubmissionTest(Fixture):
         missing = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
             package["packageId"], "IMPROVEMENT", SESSION_A, [mismatch])}))
         self.assertEqual(missing["status"], "INVALID")
+
+    def split(self, ex, n=1, successors=(101, 102), title=None):
+        """(package, fence, parent, successor records, item) of a synthetic split of record n."""
+        package, fence = self.claim(ex, [n], "IMPROVER")
+        ids = [pid(s) for s in successors]
+        parent = dict(prop(n, title), lifecycle={"state": "SPLIT", "reason": "synthetic", "successorIds": ids})
+        new = {pid(s): dict(prop(s), relationships=[{"type": "SPLIT_FROM", "target": pid(n), "evidenceIds": ["e1"]}])
+               for s in successors}
+        it = dict(item(n, self.digest(n), "SPLIT"), outputSha256=DIGEST(parent), successorIds=ids)
+        return package, fence, parent, new, it
+
+    def submit_split(self, ex, package, fence, it, propositions):
+        return self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "IMPROVEMENT", SESSION_A, [it]), "propositions": propositions}))
+
+    def test_split_is_staged_and_published_with_its_successors(self):
+        ex = self.runner()
+        package, fence, parent, new, it = self.split(ex)
+        submitted = self.submit_split(ex, package, fence, it, {pid(1): parent, **new})
+        self.assertEqual(submitted["status"], "OK", submitted["errors"])
+        self.assertEqual(submitted["result"]["corrections"], sorted([pid(1), *new]))
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [submitted["requestId"]]})["result"]
+        for ident, record in {pid(1): parent, **new}.items():
+            shown = json.loads(git(self.origin, "show", f"{published['branch']}:{queue.PROP_DIR}/{ident}.json"))
+            self.assertEqual(shown, record)
+        git(self.seed, "fetch", "--quiet", "origin", published["branch"])
+        git(self.seed, "merge", "--quiet", "--ff-only", "FETCH_HEAD")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        later = self.runner()
+        self.ok(later, "claims.complete", {"packageId": package["packageId"], "fence": fence})
+        review, review_fence = self.claim(later, [101], "REVIEWER", SESSION_A)
+        own = self.send(later, self.request("submit.result", {"fence": review_fence, "result": result(
+            review["packageId"], "INITIAL_REVIEW", SESSION_A, [item(101, DIGEST(new[pid(101)]))])}))
+        self.assertEqual(own["errors"][0]["code"], "SELF_REVIEW")  # the writer never reviews its own successor
+
+    def test_split_parent_may_also_change_its_digest(self):
+        ex = self.runner()
+        package, fence, parent, new, it = self.split(ex, title="corrected claim")
+        self.assertNotEqual(it["outputSha256"], it["inputSha256"])
+        submitted = self.submit_split(ex, package, fence, it, {pid(1): parent, **new})
+        self.assertEqual(submitted["status"], "OK", submitted["errors"])
+
+    def test_split_successors_are_checked(self):
+        ex = self.runner()
+        package, fence, parent, new, it = self.split(ex)
+        everything = {pid(1): parent, **new}
+        for absent in (pid(1), pid(102)):  # the replaced record or one of its successors
+            missing = {k: v for k, v in everything.items() if k != absent}
+            self.assertEqual(self.submit_split(ex, package, fence, it, missing)["status"], "INVALID")
+        self.assertEqual(self.submit_split(ex, package, fence, it, {**everything, pid(103): prop(103)})["status"],
+                         "INVALID")  # a record that no item names
+        for forged in ({"review": {"decision": "RESEARCH_REVIEWED"}}, {"secondOpinions": []}):
+            reviewed = {**everything, pid(102): {**new[pid(102)], **forged}}
+            self.assertEqual(self.submit_split(ex, package, fence, it, reviewed)["errors"][0]["code"],
+                             "INVALID_PARAMETER")
+        no_edge = self.submit_split(ex, package, fence, it, {**everything, pid(102): prop(102)})
+        self.assertEqual(no_edge["errors"][0]["code"], "PROPOSITION_INVALID")
+        bad_quote = {**everything, pid(102): dict(new[pid(102)], title="BAD quotation")}
+        self.assertEqual(self.submit_split(ex, package, fence, it, bad_quote)["errors"][0]["code"],
+                         "PROPOSITION_INVALID")
+        self.assertEqual(ex.store.list("submissions"), [])
+
+    def test_publication_never_overwrites_a_record_with_a_successor(self):
+        ex = self.runner()
+        package, fence, parent, new, it = self.split(ex)
+        submitted = self.submit_split(ex, package, fence, it, {pid(1): parent, **new})
+        self.assertEqual(submitted["status"], "OK", submitted["errors"])
+        write_json(self.seed / queue.PROP_DIR / f"{pid(102)}.json", prop(102, "created by someone else"))
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "concurrent record")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        refused = self.send(self.runner(), self.request("publish.prepare", {
+            "submissionRequestIds": [submitted["requestId"]]}))
+        self.assertEqual(refused["errors"][0]["code"], "SUCCESSOR_EXISTS")
 
     def test_publication_and_self_review(self):
         ex = self.runner()

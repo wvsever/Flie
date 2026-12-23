@@ -1177,6 +1177,368 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /agents:
+    get:
+      operationId: listAgents
+      summary: The company's own agents (ADR 0071). Administrators only.
+      description: Agents that are not revoked first. Never a key or its hash.
+      responses:
+        '200':
+          description: The agents.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [agents]
+                properties:
+                  agents:
+                    type: array
+                    items: { $ref: '#/components/schemas/Agent' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createAgent
+      summary: Make an agent with a key of its own. Administrators only.
+      description: >-
+        At least one permission, and sharingConfirmed true: the administrator saw which fields go to the
+        agent's provider. The key is returned only in the 201 answer; only its SHA-256 hash is stored. The id is
+        chosen by the client: the same request again answers 200 with key null, and the id with other values
+        is 409 mutation-reused. At most five agents that are not revoked (409 too-many-agents). Audited. 403 on
+        a demo installation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, displayName, companyPapers, workerPapers, sharingConfirmed]
+              properties:
+                id: { type: string, format: uuid }
+                displayName: { type: string, minLength: 1, maxLength: 60 }
+                companyPapers: { type: boolean }
+                workerPapers: { type: boolean }
+                keyDays: { type: integer, minimum: 1, maximum: 365, default: 90 }
+                sharingConfirmed: { type: boolean, const: true }
+      responses:
+        '200':
+          description: A replay of the same request (key null).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentWithKey' }
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentWithKey' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /agents/{id}/key:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: replaceAgentKey
+      summary: Give an agent a new key; the old one stops at once. Administrators only.
+      description: 409 stale-version against another version, 409 agent-revoked for a revoked agent. Audited.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer }
+                keyDays: { type: integer, minimum: 1, maximum: 365, default: 90 }
+      responses:
+        '200':
+          description: The agent and its new key.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentWithKey' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /agents/{id}/revoke:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: revokeAgent
+      summary: End an agent for good, with its waiting proposals. Administrators only; again returns it unchanged.
+      responses:
+        '200':
+          description: The revoked agent.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Agent' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /agent/self:
+    get:
+      operationId: getAgentSelf
+      summary: What the agent behind the key may do, and until when (ADR 0071).
+      security:
+        - agentKey: []
+      responses:
+        '200':
+          description: The agent.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [displayName, companyPapers, workerPapers, keyExpiresAt]
+                properties:
+                  displayName: { type: string }
+                  companyPapers: { type: boolean }
+                  workerPapers: { type: boolean }
+                  keyExpiresAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /agent/papers:
+    get:
+      operationId: getAgentPapers
+      summary: The subjects a paper can belong to, with their current papers (ADR 0071).
+      description: >-
+        companies (active subcontractors) only with company papers; workers (active, engaged today or starting
+        within 30 days) only with worker papers; otherwise an empty list. Papers only of the listed subjects.
+        Never notes, who saw a paper, posting statuses, official numbers or contact data.
+      security:
+        - agentKey: []
+      responses:
+        '200':
+          description: Subjects and papers.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [today, companies, workers, papers]
+                properties:
+                  today:
+                    {
+                      type: string,
+                      format: date,
+                      description: The date in the company's time zone.,
+                    }
+                  companies:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name]
+                      properties:
+                        id: { type: string, format: uuid }
+                        name: { type: string }
+                  workers:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name, employerName]
+                      properties:
+                        id: { type: string, format: uuid }
+                        name: { type: string }
+                        employerName: { type: string }
+                  papers:
+                    type: array
+                    items: { $ref: '#/components/schemas/AgentPaper' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /agent/proposals:
+    get:
+      operationId: listOwnAgentProposals
+      summary: The agent's own proposals, waiting ones first (ADR 0071).
+      description: >-
+        At most 400. Once a proposal no longer waits, only its id, kind, state and times remain; what was
+        recorded instead and by whom is not told.
+      security:
+        - agentKey: []
+      responses:
+        '200':
+          description: The proposals.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [proposals]
+                properties:
+                  proposals:
+                    type: array
+                    items: { $ref: '#/components/schemas/AgentProposal' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: proposeAgentPaper
+      summary: Propose a paper for the dossier; an administrator records or rejects it (ADR 0071).
+      description: >-
+        For exactly one subject from GET /agent/papers (404 for any other). Leave out a date or reference you
+        cannot read; never guess. Any field not listed here is refused (422 not-allowed), checkedOn included:
+        only a person can say they saw the original. The id is chosen by the agent: the same request again
+        answers 200, and the id with other values is 409 mutation-reused. At most 200 waiting per agent
+        (409 too-many-proposals). Audited under the agent.
+      security:
+        - agentKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, kind, source]
+              properties:
+                id: { type: string, format: uuid }
+                companyId: { type: string, format: uuid }
+                workerId: { type: string, format: uuid }
+                kind: { $ref: '#/components/schemas/AgentPaperKind' }
+                label:
+                  type: [string, 'null']
+                  maxLength: 60
+                  description: Required for qualification and other; refused for the rest.
+                reference: { type: [string, 'null'], maxLength: 40 }
+                issuingCountry: { type: [string, 'null'], description: Only for an A1. }
+                validFrom: { type: [string, 'null'], format: date }
+                validUntil: { type: [string, 'null'], format: date }
+                source:
+                  type: string
+                  minLength: 1
+                  maxLength: 160
+                  description: Where the agent found it, shown as plain text in the agent's words.
+      responses:
+        '200':
+          description: A replay of the same request.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentProposal' }
+        '201':
+          description: Waiting for an administrator.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentProposal' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /agent/proposals/{id}/withdraw:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: withdrawAgentProposal
+      summary: Withdraw the agent's own waiting proposal (ADR 0071).
+      description: Its contents are deleted. Again returns it unchanged; 409 proposal-decided once decided.
+      security:
+        - agentKey: []
+      responses:
+        '200':
+          description: The withdrawn proposal.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentProposal' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /agent-proposals:
+    get:
+      operationId: listAgentProposals
+      summary: What the company's agents proposed and still waits (ADR 0071). Administrators only.
+      description: The 50 oldest, each beside its subject's current papers of the same kind.
+      responses:
+        '200':
+          description: Waiting proposals.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [waiting, proposals]
+                properties:
+                  waiting: { type: integer, description: 'All that wait, also those not listed.' }
+                  proposals:
+                    type: array
+                    items: { $ref: '#/components/schemas/ProposalToReview' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /agent-proposals/count:
+    get:
+      operationId: countAgentProposals
+      summary: How many proposals wait. Administrators only.
+      responses:
+        '200':
+          description: The number.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [waiting]
+                properties:
+                  waiting: { type: integer }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /agent-proposals/{id}/record:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: recordAgentProposal
+      summary: Record a proposal in the dossier as this administrator. Administrators only.
+      description: >-
+        Adds the document with every check of adding one by hand, and marks the proposal, both or neither. A
+        field left out keeps the proposed value; whose paper it is cannot be changed. 409 proposal-decided when
+        it no longer waits, 409 too-many-documents. Audited with the names of the changed fields, never values.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                kind: { $ref: '#/components/schemas/AgentPaperKind' }
+                label: { type: [string, 'null'], maxLength: 60 }
+                reference: { type: [string, 'null'], maxLength: 40 }
+                issuingCountry: { type: [string, 'null'] }
+                validFrom: { type: string, format: date }
+                validUntil: { type: [string, 'null'], format: date }
+                checkedOn:
+                  type: [string, 'null']
+                  format: date
+                  description: When this administrator saw the original.
+      responses:
+        '201':
+          description: The recorded document.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [document]
+                properties:
+                  document: { $ref: '#/components/schemas/DossierDocument' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /agent-proposals/{id}/reject:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: rejectAgentProposal
+      summary: Reject a proposal; its contents are deleted. Administrators only.
+      description: 409 proposal-decided when it no longer waits. Audited.
+      responses:
+        '200':
+          description: Rejected.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [state]
+                properties:
+                  state: { type: string, const: rejected }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
   /dossier:
     get:
       operationId: getDossier
@@ -1215,8 +1577,8 @@ paths:
       description: >-
         Administrators only. Exactly one of workerId and employerId (422 one-subject); an unknown one answers 404.
         A worker's kinds are limosa, a1, work-permit and qualification; an employer's liability-insurance,
-        accident-insurance and other (422). A qualification and another document need a label; only an A1 has an
-        issuing country. At most 20 current documents per worker or employer (409 too-many-documents). The id is
+        accident-insurance, ten-year-insurance, recognition and other (422). A qualification and another document
+        need a label, a ten-year insurance and a recognition may have one, and only an A1 has an issuing country. At most 20 current documents per worker or employer (409 too-many-documents). The id is
         chosen by the client: the same request again answers 200.
       requestBody:
         required: true
@@ -2772,6 +3134,49 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/crew-messages/crew:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readCrewMessageCrew
+      summary: The crew a message would reach today or tomorrow, with employers (BC26, ADR 0047 amendment).
+      description: >-
+        For the sender's art. 31 note (Act of 24 July 1987): one entry per worker a message sent now would reach,
+        except the caller, with the employer of their engagement that day but not who they are, and whether the site's project chain records the
+        instructions clause on a contract the company itself is party to (false without a project, a chain or the
+        company in it). The chain itself is not returned. The browser decides whether to show the note; nothing here
+        blocks a message. The same senders as the messages: administrators for every site, a supervisor for a site
+        they supervise today, 404 otherwise; workers get 403. 422 for a day other than today or tomorrow.
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema: { $ref: '#/components/schemas/LocalDate' }
+      responses:
+        '200':
+          description: The crew and the clause.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [date, crew, instructionsClauseRecorded]
+                properties:
+                  date: { $ref: '#/components/schemas/LocalDate' }
+                  crew:
+                    type: array
+                    items:
+                      type: object
+                      required: [employerId, employerName, ownCompany, temporaryAgency]
+                      properties:
+                        employerId: { type: string, format: uuid }
+                        employerName: { type: string }
+                        ownCompany: { type: boolean }
+                        temporaryAgency: { type: boolean }
+                  instructionsClauseRecorded: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/diary:
     parameters:
@@ -5857,6 +6262,8 @@ paths:
                               qualification,
                               liability-insurance,
                               accident-insurance,
+                              ten-year-insurance,
+                              recognition,
                               other,
                             ]
                         label:
@@ -6379,7 +6786,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
+        holds for paymentYears, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
         and economicNoticeAdvice; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -6401,6 +6808,13 @@ paths:
                 agencyAttendance: { type: string, enum: [rsz-service, flie] }
                 withholdingYears: { type: integer, minimum: 1, maximum: 30 }
                 withholdingEvidence: { type: string, enum: [optional, every-check] }
+                paymentYears:
+                  {
+                    type: integer,
+                    minimum: 1,
+                    maximum: 30,
+                    description: Years a payment recorded by hand is kept.,
+                  }
                 invoiceArchive: { type: boolean }
                 workerInvoiceFields: { type: boolean }
                 workerExpenseReceipts: { type: boolean }
@@ -6555,7 +6969,7 @@ paths:
       summary: How long time records, plans, accepted work orders and audit events are kept (administrators).
       responses:
         '200':
-          description: The policy. Each period is null until an administrator chooses it, and while it is null nothing of that kind is deleted; receiptYears is always set, 7 until changed.
+          description: The policy. Each period is null until an administrator chooses it, and while it is null nothing of that kind is deleted; receiptYears is always set, 7 until changed, and coordinatorLinkDays, 365 until changed.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RetentionPolicy' }
@@ -6575,6 +6989,8 @@ paths:
         vehicle trips dated more than that many years ago, with their corrections and audit events. With receiptYears (1 to 30, never null, 7 by
         default) it deletes approved and rejected expense receipts after 31 December of the year that many years after the year of their decision,
         in the company's time zone, with their photo, rejection history and audit events; a waiting receipt is never deleted by age.
+        With coordinatorLinkDays (1 to 365, never null, 365 by default) it clears a site coordinator's link to a worker or member
+        that many days after the site was archived, keeping the coordinator's company and dates (ADR 0012 amendment of 7 December 2026).
         null stops deletion of that kind. A field left out
         keeps its saved value. version is the one read (0 before the first save); otherwise 409 version-mismatch.
       requestBody:
@@ -6593,6 +7009,7 @@ paths:
                 officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 mileageYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 receiptYears: { type: integer, minimum: 1, maximum: 30 }
+                coordinatorLinkDays: { type: integer, minimum: 1, maximum: 365 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -7253,7 +7670,8 @@ paths:
       summary: The permit reminder settings and whether e-mail can leave at all (administrators).
       description: >-
         How many days before a permit's last day the Overview reminds the office, and whether the nightly run also
-        e-mails the company's own mailbox (BC16, ADR 0052). `mail` says whether the installation configured a mail
+        e-mails the company's own mailbox (BC16, ADR 0052) before a permit or a vehicle paper ends (BC45, ADR 0049
+        amendment of 7 December 2026), each with its own switch. `mail` says whether the installation configured a mail
         provider; a demo answers `demo` and never sends.
       responses:
         '200':
@@ -7282,6 +7700,7 @@ paths:
               properties:
                 reminderDays: { type: integer, minimum: 1, maximum: 90 }
                 emailReminders: { type: boolean }
+                vehiclePaperEmailReminders: { type: boolean }
                 version: { type: integer }
       responses:
         '200':
@@ -7311,6 +7730,28 @@ paths:
                   reminders:
                     type: array
                     items: { $ref: '#/components/schemas/SitePermitReminder' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /vehicle-paper-reminders:
+    get:
+      operationId: listVehiclePaperReminders
+      summary: The vehicle paper reminders the nightly run e-mailed, newest first (administrators; BC45).
+      description: >-
+        ADR 0049 amendment of 7 December 2026. At most 100, for papers that still exist. Each names the paper, its
+        vehicle, kind and the last day it reminded of, and the provider's answer. No address, reference, category or
+        text. Supervisors and workers get 403.
+      responses:
+        '200':
+          description: The reminders.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reminders]
+                properties:
+                  reminders:
+                    type: array
+                    items: { $ref: '#/components/schemas/VehiclePaperReminder' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /ready-check:
@@ -7345,6 +7786,7 @@ paths:
                     safety,
                     welcome,
                     groundWorks,
+                    coordination,
                   ]
                 properties:
                   date: { type: string, format: date }
@@ -7505,6 +7947,67 @@ paths:
                         country:
                           { type: string, description: ISO code of the site's country (BC28). }
                         plansReceived: { type: boolean }
+                  coordination:
+                    description: >-
+                      The planned sites' prior notice and coordination facts, where any were saved (BC23, ADR 0046 amendment
+                      of 7 December 2026): what decides and dates the advice and whether a notice and an appointment are
+                      recorded, never the notice's reference, the coordinator's company or a linked person.
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        [
+                          worksiteId,
+                          startsOn,
+                          surface,
+                          annexV,
+                          riskActivities,
+                          workingDays,
+                          peakWorkers,
+                          manDays,
+                          contractors,
+                          noticeSentOn,
+                          coordinatorAppointedOn,
+                        ]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        startsOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                        surface: { $ref: '#/components/schemas/SiteSurface' }
+                        annexV: { type: [boolean, 'null'] }
+                        riskActivities:
+                          {
+                            type: [array, 'null'],
+                            items: { $ref: '#/components/schemas/RiskActivity' },
+                          }
+                        workingDays: { type: [integer, 'null'] }
+                        peakWorkers: { type: [integer, 'null'] }
+                        manDays: { type: [integer, 'null'] }
+                        contractors: { type: [integer, 'null'] }
+                        noticeSentOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                        coordinatorAppointedOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                  abroad:
+                    type: object
+                    description: >-
+                      Administrators only (BC28, ADR 0048 amendment of 7 December 2026): for each own worker planned that
+                      day on a site outside Belgium, the days planned (draft plan) or worked (a start in a week approved
+                      now) on any site outside Belgium from `from`, the first day of the month 23 months before the day's,
+                      with the site's country only. The browser counts the months. Absent for a supervisor.
+                    required: [from, days]
+                    properties:
+                      from: { type: string, format: date }
+                      days:
+                        type: array
+                        items:
+                          type: object
+                          required: [workerId, country, date, source]
+                          properties:
+                            workerId: { type: string, format: uuid }
+                            country: { type: string, pattern: '^[A-Z]{2}$' }
+                            date: { type: string, format: date }
+                            source: { type: string, enum: [planned, worked] }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
@@ -7749,6 +8252,128 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /counterparty-payments:
+    get:
+      operationId: listCounterpartyPayments
+      summary: Payments to counterparties recorded by hand (BC3, ADR 0053 amendment; administrators).
+      description: >-
+        Always the companies with payments and the years payments are kept; with companyNumber, also that company's
+        entries, latest payment day first, at most 2000 (truncated says older ones were left out). The highest
+        revision of a payment counts. Flie pays nothing, blocks nothing and computes no amount to withhold.
+      parameters:
+        - {
+            name: companyNumber,
+            in: query,
+            required: false,
+            schema: { type: string, pattern: '^[01][0-9]{9}$' },
+          }
+      responses:
+        '200':
+          description: The companies and the asked company's entries.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CounterpartyPaymentListing' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: recordCounterpartyPayment
+      summary: Record a payment to a counterparty, or correct one (administrators). Entries are never changed.
+      description: >-
+        The browser chooses the id; the same id with the same entry answers 200 with the stored one, and an id reused
+        for another is 409 mutation-reused. paidOn is the company's day and may not be later than today. corrects
+        names the payment and the revision read; another correction in between is 409 stale-version, and the company
+        cannot change (422 companyNumber other-company). amountCents 0 is accepted only in a correction and says the
+        payment was not made. The server links the company's latest withholding check consulted on or before paidOn.
+        Audited with the revision only, never the company, amount or invoice.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, companyNumber, paidOn, amountCents]
+              properties:
+                id: { type: string, format: uuid }
+                companyNumber: { type: string, description: A Belgian company number as typed. }
+                paidOn: { type: string, format: date }
+                amountCents: { type: integer, minimum: 0, maximum: 10000000000 }
+                invoiceReference: { type: [string, 'null'], maxLength: 100 }
+                corrects:
+                  type: [object, 'null']
+                  required: [paymentId, revision]
+                  properties:
+                    paymentId: { type: string, format: uuid }
+                    revision: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CounterpartyPaymentAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CounterpartyPaymentAnswer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /counterparty-payment-deletions:
+    post:
+      operationId: deleteCounterpartyPayments
+      summary: Delete every recorded payment to one company before its period ends (administrators).
+      description: >-
+        For a person's erasure request. Removes all revisions with their audit events; withholding checks stay. Cannot
+        be undone. The deletion is audited with its counts and the member, without the company number. With nothing
+        left it answers zeros and records nothing, so repeating it is safe.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [companyNumber]
+              properties:
+                companyNumber: { type: string, description: A Belgian company number as typed. }
+      responses:
+        '200':
+          description: What was deleted.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [payments, entries]
+                properties:
+                  payments: { type: integer, minimum: 0 }
+                  entries: { type: integer, minimum: 0 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /counterparty-payment-retention:
+    get:
+      operationId: previewCounterpartyPaymentRetention
+      summary: How many recorded payments the nightly retention run would delete with each number of years kept (administrators). Advice for Company choices; nothing is written.
+      responses:
+        '200':
+          description: The company's day, the years chosen now, and one count per number of years from 1 to 30.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [today, years, deletable]
+                properties:
+                  today: { type: string, format: date }
+                  years: { type: integer, minimum: 1, maximum: 30 }
+                  deletable:
+                    type: array
+                    minItems: 30
+                    maxItems: 30
+                    items: { type: integer, minimum: 0 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     session:
@@ -7756,6 +8381,12 @@ components:
       in: cookie
       name: __Host-flie_session
       description: HttpOnly session cookie. Mutations must also be same-origin (Sec-Fetch-Site or Origin), or they get 403.
+    agentKey:
+      type: http
+      scheme: bearer
+      description: >-
+        An agent's key (ADR 0071). Accepted only on paths under /agent/, which accept no session; ignored
+        everywhere else. 60 requests a minute per agent, reads included.
   parameters:
     Id:
       name: id
@@ -8707,6 +9338,7 @@ components:
               [
                 worksiteId,
                 worksiteLabel,
+                country,
                 projectId,
                 projectLabel,
                 inputs,
@@ -8717,6 +9349,13 @@ components:
             properties:
               worksiteId: { type: string, format: uuid }
               worksiteLabel: { type: string }
+              country:
+                type: string
+                pattern: '^[A-Z]{2}$'
+                description: >-
+                  The site's country, BE unless recorded otherwise (BC28, ADR 0048 amendment of 7 December 2026). The
+                  catalogue's rules are written for sites in Belgium: a site elsewhere has no evaluations, for the
+                  company or for the people on it, and keeping one is 422 worksiteId outside-belgium.
               projectId: { type: [string, 'null'], format: uuid }
               projectLabel: { type: [string, 'null'] }
               inputs: { $ref: '#/components/schemas/ComplianceInputs' }
@@ -8894,13 +9533,32 @@ components:
             of 4 December 2026).
         declaredOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         declarationNote: { type: [string, 'null'], maxLength: 160 }
+        instructionsClause:
+          type: boolean
+          description: >-
+            Ticked by an administrator: the written contract with the party that hired this one lists the
+            instructions the user company may give the other company's workers (Act of 24 July 1987, art. 31; ADR
+            0047 amendment of 7 December 2026). Ignored for the client. Unticking clears the day and the reference.
+        instructionsClauseOn:
+          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        instructionsClauseReference: { type: [string, 'null'], maxLength: 40 }
     DossierDocumentInput:
       type: object
       properties:
         kind:
           type: string
           enum:
-            [limosa, a1, work-permit, qualification, liability-insurance, accident-insurance, other]
+            [
+              limosa,
+              a1,
+              work-permit,
+              qualification,
+              liability-insurance,
+              accident-insurance,
+              ten-year-insurance,
+              recognition,
+              other,
+            ]
         label: { type: [string, 'null'], maxLength: 60 }
         reference: { type: [string, 'null'], maxLength: 40 }
         issuingCountry:
@@ -9130,7 +9788,17 @@ components:
         kind:
           type: string
           enum:
-            [limosa, a1, work-permit, qualification, liability-insurance, accident-insurance, other]
+            [
+              limosa,
+              a1,
+              work-permit,
+              qualification,
+              liability-insurance,
+              accident-insurance,
+              ten-year-insurance,
+              recognition,
+              other,
+            ]
         label: { type: [string, 'null'] }
         reference: { type: [string, 'null'] }
         issuingCountry: { type: [string, 'null'] }
@@ -9161,6 +9829,9 @@ components:
           declarationReference,
           declaredOn,
           declarationNote,
+          instructionsClause,
+          instructionsClauseOn,
+          instructionsClauseReference,
           version,
         ]
       properties:
@@ -9181,6 +9852,11 @@ components:
         declarationReference: { type: [string, 'null'] }
         declaredOn: { type: [string, 'null'] }
         declarationNote: { type: [string, 'null'] }
+        instructionsClause:
+          type: boolean
+          description: What an administrator recorded (art. 31); false for the client. Flie reads no contract.
+        instructionsClauseOn: { type: [string, 'null'] }
+        instructionsClauseReference: { type: [string, 'null'] }
         version: { type: integer, minimum: 1 }
     MaterialUnit:
       type: string
@@ -9256,6 +9932,7 @@ components:
           agencyAttendance,
           withholdingYears,
           withholdingEvidence,
+          paymentYears,
           invoiceArchive,
           workerInvoiceFields,
           workerExpenseReceipts,
@@ -9282,6 +9959,13 @@ components:
           description: How agency and posted workers' official attendance is registered; advice only.
         withholdingYears: { type: integer, minimum: 1, maximum: 30 }
         withholdingEvidence: { type: string, enum: [optional, every-check] }
+        paymentYears:
+          {
+            type: integer,
+            minimum: 1,
+            maximum: 30,
+            description: Years a payment recorded by hand is kept.,
+          }
         invoiceArchive:
           type: boolean
           description: Whether Flie keeps the invoice files it stores as the company's archive (VAT Code art. 60).
@@ -9319,6 +10003,7 @@ components:
               subcontractorCounting,
               agencyAttendance,
               withholding,
+              payments,
               invoiceArchive,
               workerInvoiceFields,
               workerScreens,
@@ -9328,6 +10013,7 @@ components:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
             agencyAttendance: { $ref: '#/components/schemas/CompanyChoiceChange' }
             withholding: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            payments: { $ref: '#/components/schemas/CompanyChoiceChange' }
             invoiceArchive: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerInvoiceFields: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerScreens: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -10077,6 +10763,7 @@ components:
           officialSubmissionYears,
           mileageYears,
           receiptYears,
+          coordinatorLinkDays,
           version,
         ]
       properties:
@@ -10094,6 +10781,13 @@ components:
             maximum: 30,
             description: Whole years after the year a receipt was decided; 7 until an administrator changes it.,
           }
+        coordinatorLinkDays:
+          description: >-
+            Days after a site was archived that its coordinator's link to a worker or member is kept (ADR 0012 amendment
+            of 7 December 2026); 365 until an administrator changes it.
+          type: integer
+          minimum: 1
+          maximum: 365
         version: { type: integer, minimum: 0 }
     OdometerUnit:
       type: string
@@ -10467,6 +11161,147 @@ components:
             properties:
               id: { type: string, format: uuid }
               createdAt: { type: string, format: date-time }
+    Agent:
+      type: object
+      required:
+        [
+          id,
+          displayName,
+          companyPapers,
+          workerPapers,
+          state,
+          keyExpiresAt,
+          createdAt,
+          createdByName,
+          lastUsedAt,
+          revokedAt,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string, maxLength: 60 }
+        companyPapers: { type: boolean }
+        workerPapers: { type: boolean }
+        state: { type: string, enum: [active, expired, revoked] }
+        keyExpiresAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+        createdByName: { type: string }
+        lastUsedAt:
+          { type: [string, 'null'], format: date-time, description: Noted at most once an hour. }
+        revokedAt: { type: [string, 'null'], format: date-time }
+        version: { type: integer }
+    AgentWithKey:
+      type: object
+      required: [agent, key]
+      properties:
+        agent: { $ref: '#/components/schemas/Agent' }
+        key: { type: [string, 'null'], description: Shown once. }
+    AgentPaperKind:
+      type: string
+      enum: [limosa, a1, work-permit, qualification, liability-insurance, accident-insurance, other]
+    AgentProposal:
+      type: object
+      description: Contents are null once it no longer waits.
+      required:
+        [
+          id,
+          state,
+          kind,
+          companyId,
+          workerId,
+          label,
+          reference,
+          issuingCountry,
+          validFrom,
+          validUntil,
+          source,
+          createdAt,
+          decidedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        state: { type: string, enum: [waiting, recorded, rejected, withdrawn, expired] }
+        kind: { $ref: '#/components/schemas/AgentPaperKind' }
+        companyId: { type: [string, 'null'], format: uuid }
+        workerId: { type: [string, 'null'], format: uuid }
+        label: { type: [string, 'null'] }
+        reference: { type: [string, 'null'] }
+        issuingCountry: { type: [string, 'null'] }
+        validFrom: { type: [string, 'null'], format: date }
+        validUntil: { type: [string, 'null'], format: date }
+        source: { type: [string, 'null'] }
+        createdAt: { type: string, format: date-time }
+        decidedAt: { type: [string, 'null'], format: date-time }
+    ProposalToReview:
+      type: object
+      required:
+        [
+          id,
+          agentName,
+          source,
+          createdAt,
+          workerId,
+          employerId,
+          subjectName,
+          workerEmployerName,
+          kind,
+          label,
+          reference,
+          issuingCountry,
+          validFrom,
+          validUntil,
+          current,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        agentName: { type: string }
+        source: { type: string, maxLength: 160, description: "The agent's words; never a link." }
+        createdAt: { type: string, format: date-time }
+        workerId: { type: [string, 'null'], format: uuid }
+        employerId: { type: [string, 'null'], format: uuid }
+        subjectName: { type: string }
+        workerEmployerName: { type: [string, 'null'] }
+        kind: { $ref: '#/components/schemas/AgentPaperKind' }
+        label: { type: [string, 'null'] }
+        reference: { type: [string, 'null'] }
+        issuingCountry: { type: [string, 'null'] }
+        validFrom:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: Null when the agent could not read it.,
+          }
+        validUntil: { type: [string, 'null'], format: date }
+        current:
+          type: array
+          description: The subject's current papers of the same kind.
+          items:
+            type: object
+            required: [id, label, reference, validFrom, validUntil, looksSame]
+            properties:
+              id: { type: string, format: uuid }
+              label: { type: [string, 'null'] }
+              reference: { type: [string, 'null'] }
+              validFrom: { type: string, format: date }
+              validUntil: { type: [string, 'null'], format: date }
+              looksSame: { type: boolean, description: A hint only. }
+    AgentPaper:
+      type: object
+      required:
+        [id, companyId, workerId, kind, label, reference, issuingCountry, validFrom, validUntil]
+      properties:
+        id: { type: string, format: uuid }
+        companyId: { type: [string, 'null'], format: uuid }
+        workerId: { type: [string, 'null'], format: uuid }
+        kind:
+          type: string
+          enum:
+            [limosa, a1, work-permit, qualification, liability-insurance, accident-insurance, other]
+        label: { type: [string, 'null'] }
+        reference: { type: [string, 'null'] }
+        issuingCountry: { type: [string, 'null'] }
+        validFrom: { type: string, format: date }
+        validUntil: { type: [string, 'null'], format: date }
     ProjectLink:
       type: object
       required:
@@ -11172,11 +12007,14 @@ components:
         replayed: { type: boolean }
     SitePermitSettings:
       type: object
-      required: [reminderDays, emailReminders, version]
+      required: [reminderDays, emailReminders, vehiclePaperEmailReminders, version]
       properties:
         reminderDays: { type: integer, minimum: 1, maximum: 90 }
         emailReminders:
           { type: boolean, description: The nightly run e-mails the company mailbox (ADR 0052). }
+        vehiclePaperEmailReminders:
+          type: boolean
+          description: The nightly run also e-mails it before a vehicle paper ends (BC45, ADR 0049 amendment).
         version: { type: integer, description: 0 until first saved. }
     SitePermitReminder:
       type: object
@@ -11201,6 +12039,98 @@ components:
         permitId: { type: string, format: uuid }
         worksiteId: { type: string, format: uuid }
         kind: { $ref: '#/components/schemas/SitePermitKind' }
+        validUntil: { type: string, format: date, description: The last day it reminded of. }
+        sendKey: { type: string, description: The idempotency key given to the provider. }
+        state: { type: string, enum: [pending, sent, failed] }
+        failure:
+          type: [string, 'null']
+          enum: [unauthorized, rejected, rate-limited, unavailable, null]
+        provider: { type: [string, 'null'] }
+        providerMessageId: { type: [string, 'null'] }
+        attempts: { type: integer, minimum: 1 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    CounterpartyPaymentEntry:
+      type: object
+      required:
+        [
+          id,
+          paymentId,
+          revision,
+          companyNumber,
+          paidOn,
+          amountCents,
+          invoiceReference,
+          check,
+          recordedBy,
+          recordedByName,
+          recordedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        paymentId: { type: string, format: uuid, description: The id of the first entry. }
+        revision: { type: integer, minimum: 1, description: The highest one counts. }
+        companyNumber: { type: string, pattern: '^[01][0-9]{9}$' }
+        paidOn: { type: string, format: date }
+        amountCents: { type: integer, minimum: 0, description: 0 when the payment was not made. }
+        invoiceReference: { type: [string, 'null'] }
+        check:
+          type: [object, 'null']
+          description: The latest check consulted on or before paidOn when this entry was recorded.
+          required: [id, checkedAt, outcome, evidenceReference]
+          properties:
+            id: { type: string, format: uuid }
+            checkedAt: { type: string, format: date-time }
+            outcome: { $ref: '#/components/schemas/WithholdingCheckOutcome' }
+            evidenceReference: { type: [string, 'null'] }
+        recordedBy: { type: string, format: uuid }
+        recordedByName: { type: string }
+        recordedAt: { type: string, format: date-time }
+    CounterpartyPaymentAnswer:
+      type: object
+      required: [entry, replayed]
+      properties:
+        entry: { $ref: '#/components/schemas/CounterpartyPaymentEntry' }
+        replayed: { type: boolean }
+    CounterpartyPaymentListing:
+      type: object
+      required: [companies, entries, truncated, years]
+      properties:
+        companies:
+          type: array
+          items:
+            type: object
+            required: [companyNumber, name, payments]
+            properties:
+              companyNumber: { type: string, pattern: '^[01][0-9]{9}$' }
+              name: { type: [string, 'null'] }
+              payments: { type: integer, minimum: 1 }
+        entries: { type: array, items: { $ref: '#/components/schemas/CounterpartyPaymentEntry' } }
+        truncated: { type: boolean }
+        years: { type: integer, minimum: 1, maximum: 30 }
+    VehiclePaperReminder:
+      type: object
+      required:
+        [
+          id,
+          paperId,
+          vehicleId,
+          kind,
+          validUntil,
+          sendKey,
+          state,
+          failure,
+          provider,
+          providerMessageId,
+          attempts,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        paperId: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        kind: { type: string, enum: [inspection-certificate, exceptional-transport] }
         validUntil: { type: string, format: date, description: The last day it reminded of. }
         sendKey: { type: string, description: The idempotency key given to the provider. }
         state: { type: string, enum: [pending, sent, failed] }

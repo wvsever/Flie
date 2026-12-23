@@ -19,13 +19,12 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { hoursAndMinutes } from '../shared/payroll';
+import { InvoiceParticulars } from './invoice-particulars';
 import { InvoicePrint } from './invoice-print';
 import {
   formatMoney,
   formatQuantity,
-  invoiceAdvice,
   invoiceCsv,
-  type InvoiceAdvice,
   overQuoted,
   parseBasisPoints,
   parseCents,
@@ -84,7 +83,7 @@ const text = (form: FormData, name: string): string => {
  */
 @Component({
   selector: 'flie-invoice',
-  imports: [RouterLink, InvoicePrint],
+  imports: [RouterLink, InvoiceParticulars, InvoicePrint],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .invoice-actions {
@@ -149,16 +148,7 @@ const text = (form: FormData, name: string): string => {
           </button>
         </div>
 
-        @if (advice().length > 0) {
-          <section class="notice small" role="note" aria-labelledby="invoice-advice-heading">
-            <h2 id="invoice-advice-heading" class="small">{{ i18n.t('invoices.adviceTitle') }}</h2>
-            <ul>
-              @for (item of advice(); track item) {
-                <li>{{ adviceText(item) }}</li>
-              }
-            </ul>
-          </section>
-        }
+        <flie-invoice-particulars [detail]="detail" [settings]="overview()?.settings ?? null" />
 
         <flie-invoice-print
           [detail]="detail"
@@ -600,10 +590,6 @@ export class InvoicePage implements OnInit {
       ? null
       : this.i18n.t('invoices.overQuoted', { over: this.amountOf(over, line.unit) });
   });
-  protected readonly advice = computed(() => {
-    const detail = this.detail();
-    return detail === null ? [] : invoiceAdvice(detail, this.overview()?.settings ?? null);
-  });
   protected readonly progressText = computed(() => {
     const sources = this.sources();
     if (sources === null) return '';
@@ -649,10 +635,6 @@ export class InvoicePage implements OnInit {
 
   protected hours(minutes: number): string {
     return hoursAndMinutes(minutes);
-  }
-
-  protected adviceText(item: InvoiceAdvice): string {
-    return this.i18n.t(`invoices.advice.${item}` as MessageKey);
   }
 
   protected kindText(kind: Billed): string {
@@ -794,22 +776,20 @@ export class InvoicePage implements OnInit {
       this.error.set(this.i18n.t(body));
       return;
     }
-    if (
-      await this.run(() =>
-        this.api.send('POST', `/invoices/${detail.invoice.id}/lines`, {
-          id: crypto.randomUUID(),
-          version: detail.invoice.version,
-          ...body,
-        }),
-      )
-    ) {
+    await this.run(async () => {
+      await this.api.send('POST', `/invoices/${detail.invoice.id}/lines`, {
+        id: crypto.randomUUID(),
+        version: detail.invoice.version,
+        ...body,
+      });
+      // Cleared before the page reloads: after it, this would wipe the next line being typed.
       this.quotedQuantity.set('');
       // The quotation line and its tax code stay chosen; every other kind starts afresh.
       if (this.kind() !== 'quotation') {
         element.reset();
         this.taxCodeId.set(null);
       }
-    }
+    });
   }
 
   protected async remove(line: InvoiceLine): Promise<void> {

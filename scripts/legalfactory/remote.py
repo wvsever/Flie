@@ -1318,17 +1318,18 @@ def op_next_prepared(ex, request, given):
         if remote_branch_tip(ex, ex.main_ref) != base:
             report("MAIN_CHANGED")
             raise Refusal("STALE", "PREPARATION_STALE", "main changed before prepared allocation")
-        # Persist the exact preparation reference in the same exclusive claim
-        # transaction, so a response lost after acquisition can be replayed.
-        allocation = dict(pack, preparedPool=reference)
+        counts["remainingPackages"] = max(0, eligible_count - 1)
+        refill = counts["remainingPackages"] < low_water
+        # Persist the exact preparation reference and refill hint in the same
+        # exclusive claim transaction, so a response lost after acquisition can
+        # be replayed without losing the low-water wake.
+        allocation = dict(pack, preparedPool=reference, poolRefillSuggested=refill)
         phase_started = time.monotonic()
         revision = led.retrying(lambda: led.claim(allocation, request["sessionId"], "REVIEWER",
                                                   p.get("ttl", 3600), data["revision"], base))
         view = ex.claim_view(led, pack["packageId"], request["sessionId"], led.last_fence)
         phases["ledgerSeconds"] = round(time.monotonic() - phase_started, 3)
         counts["allocatedPropositions"] = pack["size"] if view else 0
-        counts["remainingPackages"] = max(0, eligible_count - 1)
-        refill = counts["remainingPackages"] < low_water
         report("ALLOCATED" if view else "LEASE_UNUSABLE")
         return {"revision": revision, "fence": led.last_fence, "claim": view,
                 "leaseUsable": view is not None, "replayed": False, "poolStatus": "ALLOCATED",
@@ -1503,7 +1504,10 @@ def replayed(ex, led, request):
         if request["operation"] == "claims.nextPrepared":
             if "preparedPool" not in view:
                 raise pool_refusal("replayed allocation has no durable preparation binding")
-            answer.update(preparedReview=view["preparedPool"], poolStatus="ALLOCATED")
+            # A claim recorded before the hint was persisted wakes the refill
+            # job, which rechecks current inventory before preparing anything.
+            answer.update(preparedReview=view["preparedPool"], poolStatus="ALLOCATED",
+                          poolRefillSuggested=claim.get("poolRefillSuggested", True))
     return answer
 
 
@@ -2038,6 +2042,10 @@ def op_source_dependencies(ex, request, given):
 def op_source_acquire(ex, request, given):
     p = params(given, required={"sourceIds": id_list(acquisition.SOURCE_ID, "approved acquisition IDs",
                                                     high=acquisition.MAX_SOURCES)})
+    absent = acquisition.unchecked_out_manifests(ex.root)
+    if absent:
+        raise Refusal("FAILED", "ACQUISITION_MANIFESTS_NOT_CHECKED_OUT",
+                      "The executor's checkout lacks approved manifests; nothing was queued: " + ", ".join(absent))
     bindings = acquisition.approved_bindings(ex.root)
     missing = sorted(set(p["sourceIds"]) - bindings.keys())
     if missing:
@@ -2196,7 +2204,7 @@ def check_proposition(ex, proposition, raw_corpus, *, current_graph_problems=Non
         problems.append(f"validator: {error}"[:1000])
     try:
         if current_graph_problems is not None:
-            # Only callers validating unchanged records from this exact corpus may reuse this index.
+            # Only for records checked in exactly the corpus this index was built from.
             problems += current_graph_problems.get(proposition["id"], [])
         else:
             from . import graph
@@ -2207,6 +2215,18 @@ def check_proposition(ex, proposition, raw_corpus, *, current_graph_problems=Non
     except ImportError:
         problems.append("graph: not validated")
     return digest, problems
+
+
+def submitted_graph_problems(raw_corpus, submitted):
+    """Graph errors by record ID with every submitted record in place; None when the graph check is unavailable."""
+    try:
+        from . import graph
+    except ImportError:
+        return None  # check_proposition then reports that the graph was not validated
+    problems = {}
+    for error in graph.check_graph({**raw_corpus, **submitted})["errors"]:
+        problems.setdefault(error["id"], []).append(f"graph: {error['code']}: {error['message']}")
+    return problems
 
 
 def op_validate_propositions(ex, request, given):
@@ -2739,17 +2759,26 @@ def op_submit_result(ex, request, given):
         except ValueError as error:
             raise Refusal("INVALID", "FINDING_MAPPING_INVALID", str(error)) from None
         corrections = p.get("propositions") or {}
-        changed = {i["propositionId"]: i["outputSha256"] for i in result["items"]
-                   if i["outputSha256"] != i["inputSha256"]}
-        if set(corrections) != set(changed):
-            raise invalid("propositions must hold exactly the records whose outputSha256 differs from inputSha256")
+        outputs = {i["propositionId"]: i["outputSha256"] for i in result["items"]}
+        changed = {i["propositionId"] for i in result["items"] if i["outputSha256"] != i["inputSha256"]}
+        created = {s for i in result["items"] for s in i.get("successorIds", []) if s not in snap["raw"]}
+        # The digest leaves lifecycle out, so a replaced parent can change without changing its digest.
+        replaced = {i["propositionId"] for i in result["items"] if created & set(i.get("successorIds", []))}
+        if set(corrections) != changed | created | replaced:
+            raise invalid("propositions must hold exactly the records whose outputSha256 differs from inputSha256, "
+                          "the successorIds that are not in main and the records they replace")
         for pid, prop in sorted(corrections.items()):
             if not isinstance(prop, dict) or prop.get("id") != pid:
                 raise invalid(f"propositions[{pid}] must be the corrected record with that id")
-            digest, problems = check_proposition(ex, prop, snap["raw"])
-            if digest != changed[pid]:
+            if pid in created and (prop.get("review") is not None or "secondOpinions" in prop):
+                raise invalid(f"propositions[{pid}] is a new successor; it cannot carry a review or second opinions")
+        # A parent and its successors point at each other, so the graph must hold all of them at once.
+        graph_problems = submitted_graph_problems(snap["raw"], corrections)
+        for pid, prop in sorted(corrections.items()):
+            digest, problems = check_proposition(ex, prop, snap["raw"], current_graph_problems=graph_problems)
+            if pid in outputs and digest != outputs[pid]:
                 raise Refusal("INVALID", "OUTPUT_DIGEST_MISMATCH", f"{pid}: the submitted record has digest {digest}, "
-                                                                   f"not outputSha256 {changed[pid]}")
+                                                                   f"not outputSha256 {outputs[pid]}")
             if problems:
                 raise Refusal("FAILED", "PROPOSITION_INVALID", f"{pid}: " + "; ".join(problems)[:1500],
                               {"id": pid, "problems": problems})
@@ -3890,7 +3919,7 @@ def op_publish_prepare(ex, request, given):
     # Preserve the legacy ten-submission contract. Expanded publications must
     # also fit a record budget, so a larger ID limit cannot create unbounded work.
     if len(p["submissionRequestIds"]) > 10:
-        record_count = (sum(len(json.loads(raw)["assigned"]) for _, _, raw, _ in staged)
+        record_count = (sum(len(set(json.loads(raw)["assigned"]) | set(props)) for _, _, raw, props in staged)
                         + len(temporal) + len(reconciliations) + len(repairs))
         if record_count > MAX_EXPANDED_PUBLICATION_RECORDS:
             raise invalid(f"expanded publication exceeds {MAX_EXPANDED_PUBLICATION_RECORDS} records")
@@ -3919,8 +3948,12 @@ def op_publish_prepare(ex, request, given):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(raw)
             written.append(str(target.relative_to(wt)))
+            edited = {item["propositionId"] for item in result["items"]}
             for pid, blob in props.items():
                 path = wt / queue.PROP_DIR / f"{pid}.json"
+                if pid not in edited and path.exists():  # a new successor never replaces an existing record
+                    raise Refusal("CONFLICT", "SUCCESSOR_EXISTS", f"successor {pid} of submission {rid} already exists",
+                                  {"id": pid})
                 path.write_bytes(blob)
                 written.append(str(path.relative_to(wt)))
         for rel, blob in assessments:  # append-only history; content-addressed names
@@ -4697,8 +4730,11 @@ def dedicated_issue_lane():
 # requires the checked-out generated source registry and passage shards.
 # executor.report reads Git metadata, immutable request/response blobs and the
 # claim ledger; it never extracts archives or validates evidence.
+# source.acquire reads only the dated manifests directly under docs/, which every sparse
+# checkout of a docs/ subfolder contains; it refuses to answer if one is not checked out.
 LIGHTWEIGHT_READ_ONLY = frozenset({"claims.status", "validate.digests",
-                                   "source.acquire.status", "source.candidate.read", "executor.report"})
+                                   "source.acquire", "source.acquire.status", "source.candidate.read",
+                                   "executor.report"})
 
 
 def lightweight_read_only(raw):

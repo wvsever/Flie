@@ -137,3 +137,21 @@ Built locally with synthetic data. Where the build differs in detail from the am
 ## Amendment, 6 December 2026: onward subcontracting (Fable review)
 
 Accepted by the agent on 6 December 2026. The register now holds the instrument: the Act of 15 May 2024, art. 147, forbids a subcontractor in construction to pass on the whole of its contract or to keep only the coordination. The dossier line names that rule and asks to check that the company carries out part of the work itself; it judges nothing. The posted-worker line says a Limosa declaration is due before the work starts unless an exemption applies; for an A1 it still says to ask an adviser. See the [Fable review](../legal-sources.md#older-readings-6-december-2026).
+
+## Amendment, 23 December 2026: values proposed by the company's agent
+
+Accepted by the project owner with [ADR 0071](0071-company-agents.md). An administrator still records every document. The values may now come from a proposal of the company's own agent, which the administrator checks, corrects and records on **To review**. A proposal is not a dossier document, no copy is stored, and that a person saw the original is ticked by that person only.
+
+## Amendment, 23 December 2026: ten-year insurance and contractor recognition
+
+Accepted by the agent under [D-3387ca1a-0698-488e-9ad2-d585cd0c9594](../decisions-details.md#d-3387ca1a-0698-488e-9ad2-d585cd0c9594), which accepted both document kinds on 6 December 2026, and built locally as the first slice of [BC36](../belgian-construction-plan.md#ticket-bc36) (migration `0105`). Both describe a company, never a worker.
+
+- **`ten-year-insurance`:** the insurer with its company number, the policy number and the days it is valid. The form says when it matters: before works start on a dwelling that needs an architect, the contractor hands the certificate to the client and the architect (Act of 31 May 2017, art. 12, § 1).
+- **`recognition`:** the category and class, the register number and the days it is valid, with a last day for a provisional one. On works for a contracting authority each subcontractor meets the recognition rules for its share (royal decree of 14 January 2013, art. 78/1).
+- **Every field but the first day is optional.** Flie does not say that a company needs either document, does not check a class against a contract and asks no official service.
+- **Where they show:** as every company document, in the dossier, in the count of what ends, and, without the number, on a site's **Papers on file**.
+- **An agent neither reads nor proposes them.** [ADR 0071](0071-company-agents.md) was accepted for the earlier kinds: `GET /agent/papers` leaves the new kinds out, and a proposal with one is refused.
+
+The table is rebuilt, because SQLite cannot change a `CHECK` in place. Rolling back needs the earlier table and loses documents of the two new kinds.
+
+Not built here: BC31's comparison of a class with a contract, and the reminder three months before a provisional recognition ends; the dossier's own 30 days apply.

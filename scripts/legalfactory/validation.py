@@ -156,7 +156,7 @@ class Context:
         if self._validator is not None:
             return self._validator(proposition)
         archive = self.archive()
-        return self.review.validate(proposition, archive.registry, self.indexed(), self.topics(), archive.text,
+        return self.review.validate(proposition, archive.registry, self.indexed(), self.topics(), archive.quotable,
                                     self.report_exists, archive.dates)
 
 
@@ -325,7 +325,7 @@ def evidence_diagnostics(ctx, proposition):
                 text = None
                 add("PASSAGE_UNREADABLE", f"{type(error).__name__}: {error}",
                     "the archived passage could not be re-extracted; required CI reports the same")
-            if text is not None and quote not in text:
+            if text is not None and quote not in archive.quotable(sid, passage):
                 add("QUOTE_NOT_IN_PASSAGE", "the quotation is not verbatim in the re-extracted passage",
                     _quote_hint(quote, text))
             elif text is not None:

@@ -1,8 +1,9 @@
+import { PROPOSAL_DAYS } from '../domain/agent-proposals';
 import { localDateIn, startOfLocalDay } from '../domain/dates';
 import {
-  COORDINATOR_LINK_DAYS,
   firstKeptWeek,
   INVITATION_GRACE_DAYS,
+  isCoordinatorLinkDays,
   KEPT_REVISIONS,
   planTimeRetention,
   recordCutoffs,
@@ -57,7 +58,8 @@ export async function updateRetentionPolicy(
   >;
   const current = await deps.retention.getPolicy();
   const years: {
-    -readonly [K in Exclude<keyof RetentionYears, 'receiptYears'>]: number | null;
+    -readonly [K in Exclude<keyof RetentionYears, 'receiptYears' | 'coordinatorLinkDays'>]:
+      number | null;
   } = {
     timeRecordYears: current.timeRecordYears,
     planYears: current.planYears,
@@ -88,11 +90,18 @@ export async function updateRetentionPolicy(
       return fail({ kind: 'invalid', field: 'receiptYears', reason: 'range' });
     receiptYears = body['receiptYears'];
   }
+  // A coordinator's link to a person (ADR 0012 amendment of 7 December 2026): always set.
+  let coordinatorLinkDays = current.coordinatorLinkDays;
+  if ('coordinatorLinkDays' in body) {
+    if (!isCoordinatorLinkDays(body['coordinatorLinkDays']))
+      return fail({ kind: 'invalid', field: 'coordinatorLinkDays', reason: 'range' });
+    coordinatorLinkDays = body['coordinatorLinkDays'];
+  }
   const version = body['version'];
   if (typeof version !== 'number' || !Number.isInteger(version) || version < 0)
     return fail({ kind: 'invalid', field: 'version', reason: 'integer' });
   const saved = await deps.retention.savePolicy(
-    { ...years, receiptYears },
+    { ...years, receiptYears, coordinatorLinkDays },
     version,
     actor.userId,
     new Date(deps.clock.now()).toISOString(),
@@ -201,6 +210,8 @@ export const SUBMISSIONS_PER_SWEEP = 100;
 export const TRIPS_PER_SWEEP = 100;
 /** Withholding checks deleted per run, each with its one audit event (ADR 0045). */
 export const WITHHOLDING_CHECKS_PER_SWEEP = 100;
+/** Payments to counterparties deleted per run, each with its few revisions and audit events. */
+export const COUNTERPARTY_PAYMENTS_PER_SWEEP = 50;
 /** Lending notes deleted per run, each with its few audit events (BC26). */
 export const LENDING_NOTES_PER_SWEEP = 100;
 
@@ -208,7 +219,7 @@ export const LENDING_NOTES_PER_SWEEP = 100;
  * Deletes plans, accepted work orders and audit events past the company's periods. Each kind
  * does nothing until its period is set, and records are deleted only once their whole period
  * has passed. Withholding checks always have a period, chosen on Company choices (7 years by
- * default, ADR 0045), counted to the end of a year. Bounded per run and safe to repeat; a
+ * default, ADR 0045), counted to the end of a year; so do payments to counterparties. Bounded per run and safe to repeat; a
  * backlog drains over several nights. Records nothing on a night with no period set and no
  * check deleted.
  */
@@ -226,9 +237,10 @@ export async function sweepOldRecords(
     mileageYears: policy.mileageYears,
   };
   const noPeriods = Object.values(years).every((value) => value === null);
-  const [timeZone, withholdingCheckYears] = await Promise.all([
+  const [timeZone, withholdingCheckYears, counterpartyPaymentYears] = await Promise.all([
     deps.companyTimeZone(),
     deps.retention.withholdingCheckYears(),
+    deps.retention.counterpartyPaymentYears(),
   ]);
   const today = localDateIn(new Date(now), timeZone);
   const cutoffs = recordCutoffs(today, years);
@@ -319,6 +331,11 @@ export async function sweepOldRecords(
       ? null
       : await deps.retention.deleteOldTrips(cutoffs.mileage, TRIPS_PER_SWEEP);
 
+  // Payments before the checks they rely on, so a check only a deleted payment held can go too.
+  const counterpartyPayments = await deps.retention.deleteOldCounterpartyPayments(
+    checkCutoffDay(today, counterpartyPaymentYears),
+    COUNTERPARTY_PAYMENTS_PER_SWEEP,
+  );
   // Withholding checks consulted before 1 January of the year that many years back. A project
   // archived before the ended-record cutoff that only a deleted check still named goes on a later
   // night, like everything else the ended records wait for.
@@ -333,7 +350,12 @@ export async function sweepOldRecords(
     LENDING_NOTES_PER_SWEEP,
   );
   if (noPeriods) {
-    if (withholdingChecks.checks === 0 && lendingNotes.notes === 0) return null;
+    if (
+      withholdingChecks.checks === 0 &&
+      counterpartyPayments.payments === 0 &&
+      lendingNotes.notes === 0
+    )
+      return null;
     const record: RecordsSweepRecord = {
       ended: null,
       officialSubmissions: null,
@@ -343,8 +365,9 @@ export async function sweepOldRecords(
       snags: null,
       audit: null,
       withholdingChecks,
+      counterpartyPayments,
       lendingNotes,
-      years: { ...years, withholdingCheckYears },
+      years: { ...years, withholdingCheckYears, counterpartyPaymentYears },
     };
     await deps.retention.recordRecordsSweep(record, now);
     return record;
@@ -367,7 +390,8 @@ export async function sweepOldRecords(
     (officialSubmissions?.submissions ?? 0) > 0 ||
     (officialSubmissions?.complianceEvidence ?? 0) > 0 ||
     (mileage?.trips ?? 0) > 0 ||
-    withholdingChecks.checks > 0;
+    withholdingChecks.checks > 0 ||
+    counterpartyPayments.payments > 0;
   const ended =
     cutoffs.ended === null || plansDeleted
       ? null
@@ -395,8 +419,9 @@ export async function sweepOldRecords(
     snags,
     audit,
     withholdingChecks,
+    counterpartyPayments,
     lendingNotes,
-    years: { ...years, withholdingCheckYears },
+    years: { ...years, withholdingCheckYears, counterpartyPaymentYears },
   };
   await deps.retention.recordRecordsSweep(record, now);
   return record;
@@ -412,6 +437,7 @@ export async function retentionMaintenance(
   projectLinks: number;
   snagLinks: number;
   coordinatorLinks: number;
+  agentProposals: number;
   time: SweepRecord | null;
   records: RecordsSweepRecord | null;
 }> {
@@ -423,11 +449,26 @@ export async function retentionMaintenance(
   const projectLinks = await deps.retention.deleteSpentProjectLinks(graceStart, graceDate, 500);
   // Read-only snag links (BC19) alike: 30 days after they end or their site was archived.
   const snagLinks = await deps.retention.deleteSpentSnagLinks(graceStart, graceDate, 500);
-  // A coordinator's link to a person in Flie (BC23) a year after the site was archived.
+  // A coordinator's link to a person in Flie (BC23) the chosen days after the site was archived,
+  // a year until the company chooses (ADR 0012 amendment of 7 December 2026).
+  const linkDays = (await deps.retention.getPolicy()).coordinatorLinkDays;
   const coordinatorLinks = await deps.retention.clearSpentCoordinatorLinks(
-    new Date(Date.parse(now) - COORDINATOR_LINK_DAYS * 86_400_000).toISOString(),
+    new Date(Date.parse(now) - linkDays * 86_400_000).toISOString(),
     now,
     500,
+  );
+  // An agent's proposal nobody decided (ADR 0071) loses its contents after 30 days; the bare
+  // outcome of a decided one goes with the audit period.
+  const timeZone = await deps.companyTimeZone();
+  const auditCutoff = recordCutoffs(
+    localDateIn(new Date(now), timeZone),
+    await deps.retention.getPolicy(),
+  ).audit;
+  const agentProposals = await deps.retention.endAgentProposals(
+    new Date(Date.parse(now) - PROPOSAL_DAYS * 86_400_000).toISOString(),
+    auditCutoff === null ? null : startOfLocalDay(auditCutoff, timeZone),
+    now,
+    1000,
   );
   const time = await sweepOldTime(deps, now);
   // A night that deleted time records has used most of its row budget; the other sweeps wait for
@@ -440,6 +481,7 @@ export async function retentionMaintenance(
     projectLinks,
     snagLinks,
     coordinatorLinks,
+    agentProposals,
     time,
     records: timeDeleted ? null : await sweepOldRecords(deps, now),
   };
