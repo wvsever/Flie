@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9192a2f1dff2efd218b351e0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-im3"
+  },
+  "baseCommit": "5ac7c4f1db20dd768d879ad1dd00b5507ac701bd",
+  "startedAt": "2026-12-23T12:09:36Z",
+  "completedAt": "2026-12-23T12:16:49Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    }
+  ],
+  "assigned": [
+    "lk-21d73a6b-c8be-4e5c-98bb-bf85807a78fe",
+    "lk-21e5db3d-bbee-424c-831f-090c527c9160",
+    "lk-220870bc-dd98-4463-8418-340da28c6e86",
+    "lk-3d025e88-6a6d-4030-a982-7ca43277b72e",
+    "lk-3e2f16bf-0534-4688-98c1-b113d907d7c1",
+    "lk-3e61e7b5-90b7-4a3b-839e-af70033f18ad",
+    "lk-44ea3271-b739-431b-a366-00cf24db1eda",
+    "lk-4b6a3931-2a0c-420c-bd1f-ad5cca031ff6",
+    "lk-4b7061ce-1e20-47db-91bf-c7077c9bbc57",
+    "lk-4d016b45-4763-4d12-a10c-49e7f6586a48"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-21d73a6b-c8be-4e5c-98bb-bf85807a78fe",
+      "inputSha256": "5f5d5aac600334beca0456aab7848320101138c688ae805263cb01caf47f130c",
+      "outputSha256": "d499ce6efd89549c3ecab74ee42de4663285904de18a3084138cba9cc9c7e44d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 11.1.2, third and fourth paragraphs, exclude cumulation for the same work or service between thirteen listed premiums, subsidies and tax benefits (including standard, call and research premiums, project subsidies, reduced gift tax and reduced sales duties), and between these and a management-agreement payment under Article 10.2.1. The record states only that combined public contributions may go up to 100% of the demonstrated cost, so a beneficiary could wrongly combine two listed benefits below that cap.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the cumulation ban of the third and fourth paragraphs as an exception to the permitted co-financing, with exact quotations and the full list, or put it in a separate record and link it as an exception.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in Article 11.1.2, third and fourth paragraphs. The full list and the management-agreement bar are in the new successor lk-d1286179-757d-409c-9e0a-ff230dd1732e, linked as EXCEPTION_TO the cap record lk-fe8546b7-f787-439d-8ec8-772d3e421692.",
+          "resolutionEvidence": ["p-467b84663d4bffd011691638"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins rules with different actors and triggers that can be amended separately: the cap on combined contributions (all premium works and services), the duty of the beneficiary to add a complete overview of other contributions to the balance request (only when other contributions are requested, and only for the heritage or research premium), and the reduction of the premium with immediate notice, which is an act of the authority. The single actor is wrong for the reduction.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into (1) the cap and the resulting reduction by the authority with notice without delay, and (2) the disclosure duty of the beneficiary, conditional on other public contributions being requested and tied to the request for payment of the balance.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified. Split into the cap with the reduction by the authority and its notice (lk-fe8546b7-f787-439d-8ec8-772d3e421692) and the conditional disclosure duty of the beneficiary with the balance request (lk-aac37896-935b-47f2-91d8-ebbe6003658a).",
+          "resolutionEvidence": ["p-467b84663d4bffd011691638"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-467b84663d4bffd011691638",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-fe8546b7-f787-439d-8ec8-772d3e421692",
+        "lk-aac37896-935b-47f2-91d8-ebbe6003658a",
+        "lk-d1286179-757d-409c-9e0a-ff230dd1732e"
+      ],
+      "unreadSources": [
+        "Flemish Tax Code Articles 2.8.4.4.1 and 2.9.4.2.10 and the decrees of 14 December 2001 and 2 February 2024 cited in the cumulation list: not read for this correction."
+      ]
+    },
+    {
+      "propositionId": "lk-21e5db3d-bbee-424c-831f-090c527c9160",
+      "inputSha256": "a3af6946b2e4cbd60255a24a0270c887c437e3110e7c441a14e0dbc8f2ebb1a2",
+      "outputSha256": "262777a59ec2b4a92f4fe559e857e4f4b72db9701d38fedfba79771910176d4a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Article 11.2.21 is in the subsection on the standard procedure, and its term runs from the decision under Article 11.2.20, first paragraph, which exists only in that procedure. The title and actor speak of any heritage premium and any premium beneficiary, and no condition limits the rule. The call procedure (Articles 11.2.27 to 11.2.36) contains no such one-year start term; its execution term is set in the call.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Limit title, actor and a new condition to the heritage premium under the standard procedure (Articles 11.2.19 to 11.2.21).",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: the term runs from the decision of Article 11.2.20, first paragraph, in the standard-procedure subsection, and no other article refers to Article 11.2.21. Title, actor and a new condition are limited to that procedure.",
+          "resolutionEvidence": ["e1", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The third paragraph is not recorded: after lapse the beneficiary may not request a new premium for the same works or services for one year from the day after the original or extended term. Evidence e3 also stops before the form of the extension request (in writing or through the digital platform, reasoned, addressed to the agency).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Extend quotation e3 to the end of the sentence, and record the one-year reapplication bar here as a consequence or in a separate linked record.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Quotation e3 now runs to the end of the sentence; the one-year bar on a new application is recorded as a consequence of the lapse with quotation e4.",
+          "resolutionEvidence": ["e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dfd527d85eb22ef07f06cfcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd64420a76bc80ae93d2bda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc6ebc0dd3e5545dd9f1eda1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-220870bc-dd98-4463-8418-340da28c6e86",
+      "inputSha256": "bb3d4f8a090f9a058a6c1dca7ebc5d3aa392923593d8e8ef39d3d6d462fffa51",
+      "outputSha256": "4d662dcb3f60b69989a8e83b2d47d1a373cfdc875f2eb4165e4259b9fa4e4e6f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The report serves the supervision of \"de aanwending van de subsidie\" (Article 10.1.40, first and second paragraphs). Recognition and subsidy are separate: Article 10.1.31 makes recognition a condition for a subsidy under a cooperation agreement, and Article 10.1.29 only allows the minister to grant one. The record has no subsidy condition, so every recognised municipality appears bound to report by 30 April.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the condition that the municipality receives a subsidy under a cooperation agreement, name the supervision as supervision of the use of that subsidy, and name the subsidy in the title.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in Articles 10.1.29, 10.1.31 and 10.1.40. Subsidy condition, purpose of the supervision and title corrected; the record says that the condition follows from the purpose of the report.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d4e1708303a07c48419d413",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-292410884955fab14f0c7f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a22c9fe35168d6061fd595d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8de9272c119e2af27b3cfbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3d025e88-6a6d-4030-a982-7ca43277b72e",
+      "inputSha256": "8c8eeaed279e5abd9be8867083c1f997280c6237ad8a179f5ec5d2558d5571b4",
+      "outputSha256": "50094ce0c2550ac30a3e7f8495cd609197f0576b285d95d594369d1f2130aa35",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 10.1.24, second paragraph, fixes 1 January of the year in which the admissible subsidy application is approved as the reference date for the criteria. The record omits this date, although it determines the number of inhabitants, the area and the collection size used for the amount.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the reference date of 1 January of the year in which the admissible application is approved to the timing or quantities.",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in Article 10.1.24, second paragraph. The reference date is recorded in timing.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Collection size is stated as a criterion, but the quotations stop at point 2. Point 3 (\"de grootte van de collectie\") and the last paragraph, under which the minister sets the unit prices per criterion, are in the passage and not quoted. The indexation in Article 10.1.43, first paragraph, is only hinted at.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add quotations of point 3 and of the last paragraph, and link the indexation record.",
+          "evidenceIds": ["e3", "e4"],
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Point 3 and the ministerial unit prices are quoted; the indexation is linked to its own record lk-c80a9f6e-c292-4ed7-a8f1-ff0d5b214e1c, which depends on this record. The unit prices are not archived and stay UNKNOWN.",
+          "resolutionEvidence": ["e5", "e6", "p-dc23f07574d91d4100cc3a14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09a3ae04210ae970cfde3361",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85d41d0c735a9dffb9b88126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc23f07574d91d4100cc3a14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20eeee870f79c3af01914d7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree setting the unit prices per criterion under Article 10.1.24, last paragraph: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-3e2f16bf-0534-4688-98c1-b113d907d7c1",
+      "inputSha256": "4e66cda11eb1210e79f3c850b58ba7bfb24622b10c4954ecd5082674529e0a79",
+      "outputSha256": "aabc3ecb4deb997e6720581d278d0bad2a037478bc17221f61cee3ecde607707",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 4.2.5 applies only to acts on a protected monument, cultural-historical landscape, archaeological site or town or village view that are exempted in an approved management plan under Article 8.1.4, section 1, first paragraph, point 9, and only where the second authorisation duty comes from listing in an established inventory under Article 4.1.1, first paragraph, points 3 or 4, of the Heritage Decree (architectural or landscape heritage). The record leaves this to \"qualifying heritage works\" and \"inventory listing\". Management plans can also be made for heritage that is not protected (decree Article 8.1.1), so an owner of a property that is only listed could wrongly rely on the plan to skip the municipal authorisation.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add conditions: the act concerns property protected in one of the four categories; the approved plan lists the act as exempt under Article 8.1.4, section 1, first paragraph, point 9; and the listing is in an established inventory of architectural or landscape heritage. State that other permits are not waived.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified in Article 4.2.5, Article 8.1.4, § 1, first paragraph, point 9, and Heritage Decree Articles 4.1.1 and 4.1.10/1. Three conditions added; the limitations say that no other permit is waived and that inventoried but unprotected property is outside the exemption.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-318d73ecc59d95c4b2f64cc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594963e020bc05018a7b2659",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c209691b1bab3db6da76915",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c8a3b01de3da80c489e53c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a219c3b1945528a37c6dc6bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3e61e7b5-90b7-4a3b-839e-af70033f18ad",
+      "inputSha256": "0eba14608934a172027a969c504e7be8330eb3150942f16b754eedb697be0c89",
+      "outputSha256": "67d7d0dd7c91cdfc7ec9eb5416c470455dddde9361744d3815156af684f44763",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record says that the intermunicipal service subsidy is indexed from 2028 on the December 2027 base. Article 90 of the Flemish Government decree of 2 September 2022 provides that subsidies under Article 10.1.10 granted on cooperation agreements concluded before 2026 are indexed yearly from 1 January 2023, on the December 2022 base. For those agreements the stated start year and base are wrong.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the third paragraph covers agreements not falling under Article 90, and record the Article 90 rule with its exact quotation (source flemish-heritage-local-policy-amendment-2022-09-02, passage p-f1d86b3ab59316d60b44535f).",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in Article 90 of the decree of 2 September 2022. It has its own record lk-1ab2f693-5651-4f3f-817e-6cbcd55ffd88, linked as EXCEPTION_TO the third-paragraph record lk-4524e278-4b5f-4cae-83e1-2e80f0f37ee9. How the two rules meet from 2028 is stated as an interpretation, not a fact.",
+          "resolutionEvidence": ["p-f1d86b3ab59316d60b44535f", "p-dc23f07574d91d4100cc3a14"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Three indexation rules for three subsidies (depots, municipalities, intermunicipal services) are joined. Each has its own start date, base index and paragraph and can be amended separately.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one record per subsidy, each with its own start date, base index and subsidy article.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one record per subsidy: lk-c80a9f6e-c292-4ed7-a8f1-ff0d5b214e1c, lk-0676a592-0c03-4591-ad6d-10b59a66547b, lk-4524e278-4b5f-4cae-83e1-2e80f0f37ee9, plus lk-1ab2f693-5651-4f3f-817e-6cbcd55ffd88 for Article 90.",
+          "resolutionEvidence": ["p-dc23f07574d91d4100cc3a14", "p-f1d86b3ab59316d60b44535f"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "\"Preceding December health index\" does not say what it precedes. The text uses December of the year before the commitment (\"vastlegging\") of the subsidy.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Write: the health index of December of the year before the subsidy is committed.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "OTHER",
+          "resolutionNote": "Every successor names the health index of December of the year before the subsidy is committed (vastlegging).",
+          "resolutionEvidence": ["p-dc23f07574d91d4100cc3a14"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/evidence/0/quote",
+          "explanation": "The first paragraph refers to the subsidy \"vermeld in artikel 10.1.24, eerste lid\", but the first paragraph of Article 10.1.24 only says that the subsidy includes staff costs; the EUR 85,000 base is in the second paragraph. The reference is reproduced faithfully from the archived text and also stands in the amending decree.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Note the reference as an uncertainty in the text; do not correct the law.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "resolutionNote": "The reference to the first paragraph of Article 10.1.24 is noted as an uncertainty in lk-c80a9f6e-c292-4ed7-a8f1-ff0d5b214e1c; the quotation is unchanged.",
+          "resolutionEvidence": ["p-dc23f07574d91d4100cc3a14", "p-09a3ae04210ae970cfde3361"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc23f07574d91d4100cc3a14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1d86b3ab59316d60b44535f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09a3ae04210ae970cfde3361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bca3fa844743fcd2438773c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-703e5af54f6932e46926809c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cf81165dfd58070517cc72a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-c80a9f6e-c292-4ed7-a8f1-ff0d5b214e1c",
+        "lk-0676a592-0c03-4591-ad6d-10b59a66547b",
+        "lk-4524e278-4b5f-4cae-83e1-2e80f0f37ee9",
+        "lk-1ab2f693-5651-4f3f-817e-6cbcd55ffd88"
+      ],
+      "unreadSources": [
+        "Version of Article 10.1.10 before 1 January 2026 (amount for older agreements): not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-44ea3271-b739-431b-a366-00cf24db1eda",
+      "inputSha256": "a56ece15ac51501c5746863a776b8fa8917cd801a6e80304213aba923a36f2eb",
+      "outputSha256": "ed2358c085a8ff35a87374943317f4eced8cef34d7805ecf013f37c01b674083",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The request must be made before the expiry of \"de uitvoeringstermijn vermeld in de meerjarenpremieovereenkomst\", the execution period in the agreement. \"The agreement deadline\" does not identify that term. The agreement also sets other terms, such as the term for the final dossier (Articles 11.4.6 and 11.4.12), which can end later, so a beneficiary could apply too late.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Write: before the execution period stated in the multi-year premium agreement expires, send the agency a reasoned request in writing or through the digital platform, with an amended premium dossier as meant in Article 11.4.3, second paragraph. State that the Flemish Government decides on the extension.",
+          "evidenceIds": ["e1"],
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in Articles 11.4.5, 11.4.6 and 11.4.12. The request term is now the execution period in the agreement, with form, addressee, amended dossier and the deciding Flemish Government.",
+          "resolutionEvidence": ["e1", "p-5688819d0cb2218d1ff3f899", "p-31175e6dd360ca70838c5888"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a35230b04f132de00e46d92f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b9ceeeb3992dee814ec7b00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5688819d0cb2218d1ff3f899",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31175e6dd360ca70838c5888",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4b6a3931-2a0c-420c-bd1f-ad5cca031ff6",
+      "inputSha256": "2d49cc663b54e4178750af772ca598c8b6743759e1f06fc2460cd7a0e6bbfc46",
+      "outputSha256": "0b84a88cdd0e5738bfe29c939b44f0bd400cd8012d6d45f6d0dea9fd4bf9feb5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record states Article 10.1.3, in the version from 1 January 2026, as the rule for every intermunicipal heritage service. Article 92 of the Flemish Government decree of 2 September 2022 provides that until 1 January 2027 services recognised before 1 January 2026, or with a cooperation agreement concluded before 1 January 2026 and still running, stay under the recognition and subsidy provisions that applied when they were recognised or the agreement was concluded. For those services the stated rule does not apply on the review date, 23 December 2026.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception with the exact quotation of Article 92 (source flemish-heritage-local-policy-amendment-2022-09-02, passage p-3cf81165dfd58070517cc72a): until 1 January 2027 the earlier provisions apply to services recognised before 1 January 2026 or with an agreement concluded before that date and still running. State that the earlier version is not covered by this record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in Article 92 of the decree of 2 September 2022, quoted as e4 and recorded as an exception. The earlier provisions are not archived and are stated as UNKNOWN.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record does not say what the municipalities contribute to. The text requires a joint yearly contribution to the operation (\"de werking\") of the intermunicipal service, at least equal to the Flemish subsidy, for the term of the cooperation agreement.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add that the contribution goes to the operation of the intermunicipal service and that the requirement is a condition for a subsidy under a cooperation agreement.",
+          "evidenceIds": ["e1", "e3"],
+          "rootCause": "OTHER",
+          "resolutionNote": "The action now names the operation of the intermunicipal service and the subsidy under a cooperation agreement.",
+          "resolutionEvidence": ["e1", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0312a5e83c656965f9bcf6df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cf81165dfd58070517cc72a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Version of the intermunicipal-service recognition and subsidy provisions before 1 January 2026: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-4b7061ce-1e20-47db-91bf-c7077c9bbc57",
+      "inputSha256": "bf8cb8b0402395b32240461934fbbcd2b3202c5f569044cbd99e85141c34985c",
+      "outputSha256": "e87f5995e854bafff59ab59d08126d8020c993b501727abf268574bcfa0f6c0b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record says that the balance follows annual supervision on the basis of substantiated costs. Article 10.1.26, last paragraph, to which the balance rule refers, provides that the balance is not paid, or only partly paid, when the annual supervision finds serious shortcomings. This exception to payment is missing and no other record cites it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the exception with the exact quotation of Article 10.1.26, last paragraph.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in Article 10.1.26, last paragraph, quoted as e4 and recorded as an exception.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The action is a payment by the authority; the depot is the recipient. The text uses the passive (\"wordt uitbetaald\").",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the paying authority as actor and the recipient in the action, or state that the actor is the recipient.",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "OTHER",
+          "resolutionNote": "The actor is stated as the recipient; the text names no paying authority, so none is given.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75b805081738a7dd016d9f15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1c40e98803deaf7add4df47",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4d016b45-4763-4d12-a10c-49e7f6586a48",
+      "inputSha256": "5edb86576291dfe346416407193b1e4731552a6e31628428223740e43ba0a82d",
+      "outputSha256": "ad052be38fd335d6ca546ab2814d7aa759c6b89b814461235a8fa6cb1b4901c0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record states Article 10.1.11, in the version from 1 January 2026, as the rule for every intermunicipal heritage service. Article 92 of the Flemish Government decree of 2 September 2022 provides that until 1 January 2027 services recognised before 1 January 2026, or with a cooperation agreement concluded before 1 January 2026 and still running, stay under the recognition and subsidy provisions that applied when they were recognised or the agreement was concluded. For those services the stated rule does not apply on the review date, 23 December 2026.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception with the exact quotation of Article 92 (source flemish-heritage-local-policy-amendment-2022-09-02, passage p-3cf81165dfd58070517cc72a): until 1 January 2027 the earlier provisions apply to services recognised before 1 January 2026 or with an agreement concluded before that date and still running. State that the earlier version is not covered by this record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in Article 92 of the decree of 2 September 2022, quoted as e5 and recorded as an exception. The earlier provisions are not archived and are stated as UNKNOWN.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record says that the balance follows annual supervision on the basis of substantiated costs. Article 10.1.12, last paragraph, to which the balance rule refers, provides that the balance is not paid, or only partly paid, when the annual supervision finds serious shortcomings. This exception to payment is missing and no other record cites it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the exception with the exact quotation of Article 10.1.12, last paragraph.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in Article 10.1.12, last paragraph, quoted as e4 and recorded as an exception.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The action is a payment by the authority; the service is the recipient. The text uses the passive (\"wordt uitbetaald\").",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the paying authority as actor and the recipient in the action, or state that the actor is the recipient.",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "OTHER",
+          "resolutionNote": "The actor is stated as the recipient; the text names no paying authority, so none is given.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3cf81165dfd58070517cc72a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf514198076aa2d8e7efceb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf6b82922ffbc318adf3997a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Version of the intermunicipal-service recognition and subsidy provisions before 1 January 2026: not archived."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8653 propositions (private copy of main with the corrections)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8653 records, 2583 edges, 0 errors, 20 warnings (unresolved references elsewhere), 0 dependency cycles"
+    },
+    {
+      "command": "validate.proposition fr-02c9bcc7-e58e-4e81-a3e9-359050d14cec and validate.history fr-3708881a-6e57-4022-b7af-075bf532324e",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "17 records (10 corrected, 7 new successors)"
+    }
+  ],
+  "notes": "Corrections after the initial review by claude-20261223-rv16b (package lp-b66b36060381a050959c1fb3). Split records: lk-21d73a6b into cap, disclosure duty and cumulation ban; lk-3e61e7b5 into three subsidy records and the Article 90 transitional rule."
+}
