@@ -6,6 +6,8 @@ Sources and evidence: [market research](market-research.md), [regulations](regul
 
 ## Delivery queue
 
+Each ticket has its own page with its scope, status, readings and acceptance evidence. Open only the ticket you need. Record a ticket's progress on its page, not here, so that parallel work does not collide; this table changes only when a ticket is added or its title, priority or dependencies change. In the notes below the table, "rows" and "paragraphs" of a ticket mean the text on its page.
+
 | Ticket | Priority | Title | Depends on |
 |---|---|---|---|
 | <a id="ticket-bc1"></a>[BC1](belgian-construction/bc1.md) | P0 | Compliance engine and owner dashboard | I2, DASH1 |

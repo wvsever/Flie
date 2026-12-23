@@ -292,8 +292,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  worker_expense_receipts, worker_time_off, worker_snags, worker_trips,
                  worker_materials, worker_signature, worker_first_aid, economic_notice_count,
                  economic_notice_advice, payment_years, diary_temperature,
-                 mobility_count, regional_dust, regional_dewatering, ground_plans_note, equipment_register, accident_log,
-                 accident_years, weather_list_activity, worker_deliveries, limosa_seen, worker_vehicle_papers, version,
+                 mobility_count, regional_dust, regional_dewatering, ground_plans_note,
+                 equipment_register, accident_log, accident_years, weather_list_activity,
+                 worker_deliveries, limosa_seen, worker_vehicle_papers, version,
                  updated_at)
                VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
@@ -308,11 +309,10 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  economic_notice_count = ?, economic_notice_advice = ?, payment_years = ?,
                  diary_temperature = ?, mobility_count = ?,
                  regional_dust = ?, regional_dewatering = ?,
-                 ground_plans_note = ?, limosa_seen = ?,
+                 ground_plans_note = ?,
                  equipment_register = ?, accident_log = ?, accident_years = ?,
                  weather_list_activity = ?,
-                 worker_deliveries = ?,
-                 worker_vehicle_papers = ?,
+                 worker_deliveries = ?, limosa_seen = ?, worker_vehicle_papers = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -331,8 +331,10 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'workerFirstAid', ?,
                'economicNoticeCount', ?, 'economicNoticeAdvice', ?,
                'paymentYears', ?, 'diaryTemperature', ?, 'mobilityCount', ?,
-               'regionalDust', ?, 'regionalDewatering', ?, 'groundPlansNote', ?, 'equipmentRegister', ?, 'accidentLog', ?,
-               'accidentYears', ?, 'weatherListActivity', ?, 'workerDeliveries', ?, 'limosaSeen', ?, 'workerVehiclePapers', ?)
+               'regionalDust', ?, 'regionalDewatering', ?, 'groundPlansNote', ?,
+               'equipmentRegister', ?, 'accidentLog', ?, 'accidentYears', ?,
+               'weatherListActivity', ?, 'workerDeliveries', ?, 'limosaSeen', ?,
+               'workerVehiclePapers', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

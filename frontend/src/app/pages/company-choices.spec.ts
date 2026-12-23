@@ -147,11 +147,11 @@ describe('CompanyChoicesPage', () => {
       'workerSignature',
       'workerFirstAid',
       'workerDeliveries',
+      'workerVehiclePapers',
       'diaryTemperature',
       'mobilityCount',
       'regionalDust',
       'regionalDewatering',
-      'workerVehiclePapers',
     ]);
     // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
     expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
@@ -162,13 +162,13 @@ describe('CompanyChoicesPage', () => {
       'Drivers record trips on the phone',
       'Workers book material on work orders',
       'Customer signs on the worker’s phone',
+      'Workers see a first-aid card',
+      'Workers record deliveries of material',
+      'Drivers see until when their vehicle’s inspection certificate is valid (on the mileage card)',
       'A tick list of measures for a day marked as cold or hot',
       'Each worker’s kilometres of the year, towards the mobility day',
       'Flanders: dust from works in the open air',
       'Flanders: lowering groundwater',
-      'Workers see a first-aid card',
-      'Workers record deliveries of material',
-      'Drivers see until when their vehicle’s inspection certificate is valid (on the mileage card)',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(

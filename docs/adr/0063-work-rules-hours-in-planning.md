@@ -86,4 +86,4 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 
 ## Correction: reading a long plan (23 December 2026)
 
-`GET /plan` returns at most 2,000 shifts and does not say when it leaves some out, so with about 45 people planned every working day the BC41 suggestion could work from part of the plan. The browser now reads an answer that long again in halves until each part fits, and shows an error when a single day holds too many (`frontend/src/app/shared/plan-reads.ts`). The limit on the server is unchanged.
+`GET /plan` returned at most 2,000 shifts without saying when it left some out, so with about 45 people planned every working day the BC41 suggestion could work from part of the plan. It now returns every shift of the range ([ADR 0011, amendment](0011-shift-planning.md#amendment-23-december-2026-large-plans-are-published-whole)), and the browser reads each range once (`frontend/src/app/shared/plan-reads.ts`).
