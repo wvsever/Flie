@@ -89,7 +89,10 @@ _recovery_spec.loader.exec_module(_recovery)
 # application/browser jobs. Keep its budget conservative until sampled.
 WORKLOAD_SETUP = {"markdown": 45, "legal": 180, "legal-tooling": 360, "queue-tooling": 180, "full": 600}
 # One corpus validation serves every member of these groups, so a batch relieves busy runners instead of loading them.
-PRESSURE_EXEMPT = {"markdown", "legal"}
+# The same holds for full application CI, whose duration hardly depends on the size of the change.
+PRESSURE_EXEMPT = {"markdown", "legal", "full"}
+# A failed application group costs a full CI run before it is halved, so keep these groups small.
+MAX_APPLICATION_MEMBERS = 4
 WORKLOAD_LIMIT = {"markdown": 480, "legal": 1100, "legal-tooling": 1800, "queue-tooling": 1100, "full": 2200}
 
 
@@ -175,7 +178,8 @@ def workload_profile(pr, changes, runs=()):
     if mode == "legal-tooling":
         marginal += 45 + 8 * code + (lines + 49) // 50
     elif mode == "full":
-        marginal += 90 + 12 * code + (lines + 9) // 10
+        # Every job runs once for the combined tree. More files and lines mainly raise the chance of a failed group.
+        marginal = 40 + (tree + 3) // 4 + code + (lines + 99) // 100
     return {"paths": paths, "mode": mode, "marginal": marginal,
             "observed": observed_ci_seconds(runs, pr["head"]["sha"])}
 
@@ -232,6 +236,8 @@ def workload_admits(profiles, candidate, pressure, hard_files):
         # Keep the queue head available for ordinary single-PR fallback.
         return True
     mode, cost = workload_estimate(combined)
+    if mode == "full" and len(combined) > MAX_APPLICATION_MEMBERS:
+        return False
     if cost > workload_budget(mode, pressure):
         return False
     # Compare like-for-like: one combined validation versus independent
@@ -438,9 +444,22 @@ def factory_code(path):
         or re.fullmatch(r"scripts/test-legal-[A-Za-z0-9_-]+\.py", path))
 
 
+MIGRATIONS = "database/migrations"
+MIGRATION = re.compile(MIGRATIONS + r"/([0-9]{4})_[a-z0-9_]+\.sql")
+APPLICATION_EXACT = {"contracts/openapi.yaml", "database/seed/demo-company.sql", "database/seed/demo.sql",
+                     "docs/demo-guide.md", "scripts/demo-data.ts", "scripts/demo-export.ts", "scripts/demo-fixtures.ts"}
+
+
 def application_code(path):
-    return bool(re.fullmatch(
-        r"(?:frontend|backend)/src/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:ts|html|css|scss)", path))
+    """Application source, its tests, contract, migrations and demo data; never CI, dependencies or deployment."""
+    return bool(path in APPLICATION_EXACT or MIGRATION.fullmatch(path) or re.fullmatch(
+        r"(?:(?:frontend|backend)/src/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:ts|html|css|scss)"
+        r"|(?:backend/test|tests/e2e)/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.ts)", path))
+
+
+def application_merge_path(path):
+    """Files that application PRs may share in a group. Legal documents and records never qualify."""
+    return application_code(path) or _scope.classify([path]) == "markdown"
 
 
 def supported_paths(names):
@@ -485,6 +504,8 @@ def admission_reason(error):
              "combined group mixes code with legal records or unsupported paths": "MIXED_GROUP",
              "source PR directory paths overlap": "DIRECTORY_OVERLAP",
              "source PR paths overlap": "PATH_OVERLAP",
+             "application edits conflict": "APPLICATION_CONFLICT",
+             "application migration number is already used": "MIGRATION_NUMBER_USED",
              "cross-member legal proposition dependency": "LEGAL_DEPENDENCY_OVERLAP",
              "navigation without proposition changes": "NAVIGATION_ONLY",
              "navigation register change requires ordinary merge": "NAVIGATION_REGISTER_CHANGE",
@@ -615,11 +636,12 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
     require(not q.unresolved_threads(number), "source has unresolved conversations")
     require(q.queue_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
             "source has outstanding changes requested")
-    result, _ = exact_member_inventory(q, base, head, comparison, cache, has_props, number)
+    result, _ = exact_member_inventory(q, base, head, comparison, cache, has_props, number,
+                                       application=any(application_code(p) for p in names))
     return result
 
 
-def exact_member_inventory(q, base, head, comparison, cache, has_props, number):
+def exact_member_inventory(q, base, head, comparison, cache, has_props, number, application=False):
     changed = comparison.get("files", [])
     ancestor = comparison["merge_base_commit"]["sha"]
     roots = [tree_of(q, sha, cache) for sha in (ancestor, base, head)]
@@ -629,12 +651,18 @@ def exact_member_inventory(q, base, head, comparison, cache, has_props, number):
         require(file["status"] in ("added", "modified") and not file.get("previous_filename"),
                 "rename, removal or unusual change")
         before, current, after = [entry(q, root, path, cache) for root in roots]
-        if before != current:
+        # An application PR may lag main on a shared file. Its edits are then merged onto main's exact current
+        # content (coalesce_changes); a file added or removed on either side still counts as a conflict.
+        diverged = (application and before != current and application_merge_path(path)
+                    and not MIGRATION.fullmatch(path) and local_store(q) is not None
+                    and all(side is not None and side[:2] == ("100644", "blob") for side in (before, current)))
+        if before != current and not diverged:
             batch_diagnostic(q, "base_path_changed", pr=number, head=head, base=base, path=path[:240])
         # The trusted renderer re-derives navigation from the exact combined
-        # propositions; only this explicit derived-file exception may diverge.
-        require(before == current or (has_props and path in NAV_PATHS),
+        # propositions; only these two explicit exceptions may diverge.
+        require(before == current or diverged or (has_props and path in NAV_PATHS),
                 "main has independently changed this path")
+        require(not MIGRATION.fullmatch(path) or file["status"] == "added", "rename, removal or unusual change")
         if before != current and path in NAV_PATHS:
             navigation_overlap = True
         if path in NAV_PATHS and current is not None:
@@ -649,7 +677,8 @@ def exact_member_inventory(q, base, head, comparison, cache, has_props, number):
                     (before is None and file["old_mode"] == "000000" and file["old_sha"] == "0" * 40
                      or before is not None and (file["old_mode"], file["old_sha"]) == (before[0], before[2])),
                     "raw Git diff disagrees with exact tree entries")
-        result.append({"path": path, "mode": "100644", "type": "blob", "sha": after[2]})
+        result.append({"path": path, "mode": "100644", "type": "blob", "sha": after[2],
+                       **({"ancestor": before[2]} if diverged else {})})
     return result, navigation_overlap
 
 
@@ -1000,6 +1029,50 @@ def regenerate_navigation(q, base, changes, cache):
     return result
 
 
+def merge_application(q, base, path, group, cache):
+    """Merge each member's edits of one file onto main's exact content, in group order, with Git's three-way merge.
+
+    Owner decision of 23 December 2026: application PRs may share files in a group when Git merges them without a
+    conflict. This only builds the candidate tree; the group still needs full CI on that exact tree. None means that
+    main already has the result.
+    """
+    store = local_store(q)
+    current = entry(q, tree_of(q, base, cache), path, cache)
+    require(store is not None and current is not None and current[:2] == ("100644", "blob"),
+            "application edits conflict")
+    ancestors = [change.get("ancestor", current[2]) for change in group]
+    blobs = exact_blobs(q, {current[2], *ancestors, *(change["sha"] for change in group)}, cache)
+    content = blobs[current[2]]
+    for ancestor, change in zip(ancestors, group):
+        try:
+            content = store.merge_file(blobs[ancestor], content, blobs[change["sha"]])
+        except (ValueError, OSError) as error:
+            batch_diagnostic(q, "application_conflict", base=base, path=path[:240], count=len(group))
+            raise Ineligible("application edits conflict") from error
+    try:
+        text = content.decode("utf-8")
+    except UnicodeError as error:
+        raise Ineligible("application edits conflict") from error
+    if git_blob_id(content) == current[2]:
+        return None
+    return {"path": path, "mode": "100644", "type": "blob", "content": text}
+
+
+def require_new_migration_numbers(q, base, paths, cache):
+    """Two PRs can add different files with the same number, which Git merges without a conflict."""
+    numbers = [match.group(1) for match in map(MIGRATION.fullmatch, paths) if match]
+    if not numbers:
+        return
+    used = set()
+    store = local_store(q)
+    if store is not None:
+        directory = entry(q, tree_of(q, base, cache), MIGRATIONS, cache)
+        if directory is not None:
+            used = {name[:4] for name in git_call(store.entries, directory[2])}
+    require(len(set(numbers)) == len(numbers) and not set(numbers) & used,
+            "application migration number is already used")
+
+
 def coalesce_changes(q, base, changes, cache, preview=False):
     """Retain exact source blobs except explicitly derived navigation and shared text."""
     regenerate = any(_scope.PROPOSITION.fullmatch(c["path"]) for c in changes)
@@ -1016,9 +1089,17 @@ def coalesce_changes(q, base, changes, cache, preview=False):
         require(not any("/".join(parts[:i]) in by_path for i in range(1, len(parts))),
                 "source PR directory paths overlap")
     result = []
+    require_new_migration_numbers(q, base, list(by_path), cache)
+    application = any(application_code(path) for path in by_path)
     for path, group in by_path.items():
         if regenerate and path in NAV_PATHS:
             continue  # never line-merge generated indexes
+        if (application and application_merge_path(path) and not MIGRATION.fullmatch(path)
+                and (len(group) > 1 or "ancestor" in group[0]) and local_store(q) is not None):
+            merged = merge_application(q, base, path, group, cache)
+            if merged is not None:
+                result.append(merged)
+            continue
         if len(group) == 1:
             result.append(group[0])
             continue

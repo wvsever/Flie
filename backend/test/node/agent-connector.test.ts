@@ -312,16 +312,13 @@ describe('the key', () => {
     }
   });
 
-  it('gives the id of a proposal, which without the key says nothing', () => {
+  it('gives the id of a proposal, which without the key says nothing', async () => {
     const origin = 'https://flie.example.invalid';
     const paper = { kind: 'a1', reference: 'X', source: 'mail' };
     const one = new FlieApi({ origin, key: KEY });
-    expect(one.proposalId({ source: 'mail', kind: 'a1', reference: 'X' })).toBe(
-      one.proposalId(paper),
-    );
-    expect(one.proposalId({ ...paper, reference: 'Y' })).not.toBe(one.proposalId(paper));
-    expect(new FlieApi({ origin, key: `${KEY}2` }).proposalId(paper)).not.toBe(
-      one.proposalId(paper),
-    );
+    const first = await one.proposalId(paper);
+    expect(await one.proposalId({ source: 'mail', kind: 'a1', reference: 'X' })).toBe(first);
+    expect(await one.proposalId({ ...paper, reference: 'Y' })).not.toBe(first);
+    expect(await new FlieApi({ origin, key: `${KEY}2` }).proposalId(paper)).not.toBe(first);
   });
 });
