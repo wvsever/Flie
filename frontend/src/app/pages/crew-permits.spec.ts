@@ -105,6 +105,19 @@ describe('CrewPermits on Today', () => {
     expect(none.querySelector('section')).toBeNull();
   });
 
+  it('says what the signs ask beside a road permit in Flanders or Brussels', async () => {
+    const root = await render(DAY, [
+      { ...CONTAINER, region: 'flanders' },
+      { ...CONTAINER, id: 'p2', kind: 'parking-ban', region: 'flanders' },
+      { ...CONTAINER, id: 'p3', kind: 'crane', region: 'flanders' },
+    ]);
+    const lines = [...root.querySelectorAll('li')].map(
+      (item) => item.querySelectorAll('[data-signs]').length,
+    );
+    // Until 31 May 2027; from then the 1975 Road Code no longer applies.
+    expect(lines).toEqual(TODAY < '2027-06-01' ? [2, 1, 0] : [0, 0, 0]);
+  });
+
   it('asks nothing on a day without a site', async () => {
     const root = create({ ...DAY, assignments: [] });
     await settle(fixture);

@@ -3197,6 +3197,18 @@ export const pagesFr: PageMessages = {
   'sitePermits.noticePostedShown': 'avis affiché le {date}',
   'sitePermits.startLetterShown': 'lettre de début envoyée le {date}',
   'sitePermits.mustStartShown': 'commencer au plus tard le {date}',
+  'sitePermits.gipodReference': 'Référence GIPOD',
+  'sitePermits.gipodReferenceHint':
+    'Flandre : le numéro que GIPOD a donné aux travaux ou à l’occupation de la voie publique. Flie ne demande rien à GIPOD.',
+  'sitePermits.gipodRequestedOn': 'Demande de projet introduite dans GIPOD le',
+  'sitePermits.gipodRequestedHint':
+    'Flandre, depuis le 23 juillet 2026 : pour des travaux de plus de 50 m², au plus tard soixante jours avant le début prévu, sauf si une réunion de coordination a eu lieu au plus tard six mois avant le début (décret GIPOD du 4 avril 2014, art. 11/1).',
+  'sitePermits.gipodEnteredOn': 'Introduit dans GIPOD le',
+  'sitePermits.gipodEnteredHint':
+    'Flandre : les travaux de plus d’un jour qui demandent une autorisation de signalisation et occupent une bande de circulation, modifient un sens unique, ferment une rue ou créent une déviation, au plus tard quatre semaines avant le début prévu. Terrassements sur la voie publique : quatre semaines avant si plus de 3 m² ou 10 mètres sont ouverts ou forés, le jour ouvrable précédent pour les plus petits, deux ou six mois avant pour les plus grands (catégorie 1), et au plus tard le premier jour ouvrable après le début s’ils sont urgents (arrêté du 9 décembre 2016, art. 3/1, 3/4 et 3/7). Depuis le 23 juillet 2026, les travaux de plus de 50 m² sur une infrastructure physique y sont aussi introduits (décret GIPOD, art. 9, § 1/1). C’est la personne qui fait exécuter les travaux qui les introduit, ou une personne qu’elle désigne.',
+  'sitePermits.gipodReferenceShown': 'GIPOD {reference}',
+  'sitePermits.gipodRequestedShown': 'demande de projet introduite dans GIPOD le {date}',
+  'sitePermits.gipodEnteredShown': 'introduit dans GIPOD le {date}',
   'sitePermits.editDates': 'Dates de suivi',
   'sitePermits.editDatesOne': 'Dates de suivi de « {name} »',
   'sitePermits.saveDates': 'Enregistrer les dates',
@@ -3214,6 +3226,10 @@ export const pagesFr: PageMessages = {
   'sitePermits.signalling.about':
     'Une lecture par IA des textes régionaux, pas un avis juridique. Cet enregistrement n’est pas l’autorisation elle-même.',
   'crewPermits.title': 'Autorisations pour ce chantier',
+  'crewPermits.signs':
+    'Signalisation, jusqu’au 31 mai 2027 : gardez l’autorisation sur le lieu des travaux et montrez-la à toute demande d’une autorité. Le travail ne commence qu’une fois les panneaux en place, et ils sont retirés dès qu’il est terminé (arrêté ministériel du 7 mai 1999, art. 1.2.1, 1.2.2 et 1.5.1 ; code de la route, art. 78). Non validé par un spécialiste.',
+  'crewPermits.container':
+    'Conteneur sur la voie publique : bandes rouges et blanches à l’avant et à l’arrière, un panneau D1 avec un feu clignotant jaune-orange du côté où passe la circulation, et le nom et le numéro de téléphone du responsable de la signalisation (même arrêté, art. 8).',
   'crewPermits.notThePermit':
     'Recopiées par le bureau pour que vous connaissiez les conditions. Cet écran n’est ni l’autorisation, ni son dossier, ni une copie certifiée conforme ; demandez l’autorisation elle-même au bureau.',
   'crewPermits.note':

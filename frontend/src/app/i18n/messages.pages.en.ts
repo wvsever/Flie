@@ -3110,6 +3110,18 @@ export const pagesEn = {
   'sitePermits.noticePostedShown': 'notice posted on {date}',
   'sitePermits.startLetterShown': 'start letter sent on {date}',
   'sitePermits.mustStartShown': 'must start by {date}',
+  'sitePermits.gipodReference': 'GIPOD reference',
+  'sitePermits.gipodReferenceHint':
+    'Flanders: the number GIPOD gave the works or the occupation of the road. Flie asks GIPOD nothing.',
+  'sitePermits.gipodRequestedOn': 'Project request entered in GIPOD on',
+  'sitePermits.gipodRequestedHint':
+    'Flanders, since 23 July 2026: for works larger than 50 m², at the latest sixty days before the planned start, unless a coordination meeting took place at the latest six months before the start (GIPOD decree of 4 April 2014, art. 11/1).',
+  'sitePermits.gipodEnteredOn': 'Entered in GIPOD on',
+  'sitePermits.gipodEnteredHint':
+    'Flanders: works lasting more than a day that need a signalling permit and take up a lane, change one-way traffic, close a street or set up a diversion, at the latest four weeks before the planned start. Ground works on the road: four weeks before when more than 3 m² or 10 metres is opened up or drilled, the working day before for smaller ones, two or six months before for the largest (category 1), and by the first working day after the start when urgent (government decree of 9 December 2016, arts. 3/1, 3/4 and 3/7). Since 23 July 2026, works on physical infrastructure larger than 50 m² are entered too (GIPOD decree, art. 9, § 1/1). Whoever has the works carried out enters them, or a person they appoint.',
+  'sitePermits.gipodReferenceShown': 'GIPOD {reference}',
+  'sitePermits.gipodRequestedShown': 'project request entered in GIPOD on {date}',
+  'sitePermits.gipodEnteredShown': 'entered in GIPOD on {date}',
   'sitePermits.editDates': 'Follow-up dates',
   'sitePermits.editDatesOne': 'Follow-up dates of “{name}”',
   'sitePermits.saveDates': 'Save the dates',
@@ -3127,6 +3139,10 @@ export const pagesEn = {
   'sitePermits.signalling.about':
     'An AI reading of the regional texts, not legal advice. This record is not the authorisation itself.',
   'crewPermits.title': 'Permits for this site',
+  'crewPermits.signs':
+    'Signs, until 31 May 2027: keep the authorisation at the works and show it when an authority asks. Work starts only once the signs are up, and they come down as soon as it ends (ministerial decree of 7 May 1999, arts. 1.2.1, 1.2.2 and 1.5.1; Road Code, art. 78). Not validated by a specialist.',
+  'crewPermits.container':
+    'Container on the road: red and white stripes on the front and back, a D1 sign with an amber flashing light on the side where traffic passes, and the name and phone number of the person responsible for the signs (same decree, art. 8).',
   'crewPermits.notThePermit':
     'Copied by the office so you know the conditions. This screen is not the permit, its file or a certified copy; ask the office for the permit itself.',
   'crewPermits.note':

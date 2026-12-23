@@ -3157,6 +3157,18 @@ export const pagesNl: PageMessages = {
   'sitePermits.noticePostedShown': 'aanplakking op {date}',
   'sitePermits.startLetterShown': 'startbrief verstuurd op {date}',
   'sitePermits.mustStartShown': 'starten uiterlijk op {date}',
+  'sitePermits.gipodReference': 'GIPOD-referentie',
+  'sitePermits.gipodReferenceHint':
+    'Vlaanderen: het nummer dat GIPOD aan de werken of de inname gaf. Flie vraagt niets op bij GIPOD.',
+  'sitePermits.gipodRequestedOn': 'Projectaanvraag in GIPOD ingegeven op',
+  'sitePermits.gipodRequestedHint':
+    'Vlaanderen, sinds 23 juli 2026: voor werken groter dan 50 m², uiterlijk zestig dagen voor de geplande start, tenzij uiterlijk zes maanden voor de start een coördinatievergadering plaatsvond (GIPOD-decreet van 4 april 2014, art. 11/1).',
+  'sitePermits.gipodEnteredOn': 'In GIPOD ingegeven op',
+  'sitePermits.gipodEnteredHint':
+    'Vlaanderen: werken van meer dan een dag waarvoor een signalisatievergunning nodig is en die een rijstrook innemen, eenrichtingsverkeer wijzigen, een straat afsluiten of een omleiding instellen, uiterlijk vier weken voor de geplande start. Grondwerken op de openbare weg: vier weken vooraf als meer dan 3 m² of 10 meter wordt opengebroken of geboord, de werkdag vooraf voor kleinere, twee of zes maanden vooraf voor de grootste (categorie 1), en uiterlijk de eerste werkdag na de start als ze dringend zijn (besluit van 9 december 2016, art. 3/1, 3/4 en 3/7). Sinds 23 juli 2026 worden ook werken aan fysieke infrastructuur groter dan 50 m² ingegeven (GIPOD-decreet, art. 9, § 1/1). Wie de werken laat uitvoeren, geeft ze in, of iemand die daarvoor is aangewezen.',
+  'sitePermits.gipodReferenceShown': 'GIPOD {reference}',
+  'sitePermits.gipodRequestedShown': 'projectaanvraag in GIPOD ingegeven op {date}',
+  'sitePermits.gipodEnteredShown': 'in GIPOD ingegeven op {date}',
   'sitePermits.editDates': 'Opvolgdata',
   'sitePermits.editDatesOne': 'Opvolgdata van “{name}”',
   'sitePermits.saveDates': 'Data opslaan',
@@ -3174,6 +3186,10 @@ export const pagesNl: PageMessages = {
   'sitePermits.signalling.about':
     'Een AI-lezing van de gewestelijke teksten, geen juridisch advies. Dit gegeven is niet de toelating zelf.',
   'crewPermits.title': 'Vergunningen voor deze werf',
+  'crewPermits.signs':
+    'Signalisatie, tot 31 mei 2027: bewaar de toelating bij de werken en toon ze als een overheid erom vraagt. Het werk start pas als de borden staan, en ze gaan weg zodra het klaar is (ministerieel besluit van 7 mei 1999, art. 1.2.1, 1.2.2 en 1.5.1; wegcode, art. 78). Niet gevalideerd door een specialist.',
+  'crewPermits.container':
+    'Container op de openbare weg: rode en witte strepen vooraan en achteraan, een bord D1 met een oranjegeel knipperlicht aan de kant waar het verkeer passeert, en de naam en het telefoonnummer van de verantwoordelijke voor de signalisatie (zelfde besluit, art. 8).',
   'crewPermits.notThePermit':
     'Overgenomen door het kantoor zodat je de voorwaarden kent. Dit scherm is niet de vergunning, het dossier of een gewaarmerkt afschrift; vraag de vergunning zelf aan het kantoor.',
   'crewPermits.note':

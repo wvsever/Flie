@@ -3106,6 +3106,9 @@ async function sitePermits(): Promise<{ recorded: number; container: string }> {
       validFrom: addDays(thisMonday, -7),
       validUntil: addDays(thisMonday, 20),
       conditions: signallingConditions,
+      // Entered in GIPOD five weeks before the works (ADR 0036 amendment of 23 December 2026).
+      gipodReference: 'SYNTH-GIPOD-0001',
+      gipodEnteredOn: addDays(thisMonday, -42),
     },
     // A planning permit recorded as another kind, with the office's follow-up dates (ADR 0036
     // amendment of 5 December 2026); its crew reads it on Today with the note on keeping one.
@@ -3838,6 +3841,8 @@ const DATE_COLUMNS = new Set([
   'notice_posted_on',
   'start_letter_sent_on',
   'must_start_by',
+  'gipod_requested_on',
+  'gipod_entered_on',
   // Prior notice and coordination per site (BC23, ADR 0046).
   'notice_sent_on',
   'coordinator_appointed_on',
