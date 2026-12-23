@@ -12992,6 +12992,78 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: 'eaca4daaee715a09144472b4145b3db8357d821a22d0d479f2ff26204ab87e48',
   },
+  {
+    id: 'brussels-public-road-works-ordinance-2018-recopy-2026-12',
+    title:
+      'Brussels ordinance of 3 May 2018 on works on the public road, Justel consolidated text, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2018/05/03/2018012008/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f',
+    recopyOf: 'brussels-public-road-works-ordinance-2018',
+  },
+  {
+    id: 'foreign-workers-act-1999-recopy-2026-12',
+    title:
+      'Act of 30 April 1999 on the employment of foreign workers, Justel consolidated text (repealed in part by the regions), new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1999/04/30/1999012338/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c88a3e040e8863e102087e0d56563563ecec7ff79833053d07345cdf8d5ab8c5',
+    recopyOf: 'foreign-workers-act-1999',
+  },
+  {
+    id: 'dimona-royal-decree-2002-recopy-2026-12',
+    title:
+      'Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona), new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2002/11/05/2002022901/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf',
+    recopyOf: 'dimona-royal-decree-2002',
+  },
+  {
+    id: 'brussels-renovation-premiums-decree-2022-recopy-2026-12',
+    title:
+      'Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION premiums), Justel consolidated text, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022031617/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6134a3b08282de49130cb0e9e3c1b0c71591f3feb870646d7a3936cb4f9b08f3',
+    recopyOf: 'brussels-renovation-premiums-decree-2022',
+  },
+  {
+    id: 'brussels-renovation-premiums-ministerial-decree-2022-recopy-2026-12',
+    title:
+      'Ministerial decree of 31 March 2022 implementing the Brussels decree on premiums for improving the housing environment, Justel consolidated text (articles only; the annex with works and amounts is not in the Justel text), new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022032301/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0f69f80ba31be51ecbaeec8c793a2e4a9982e3d2d13bf1692e34135ee5d89ac0',
+    recopyOf: 'brussels-renovation-premiums-ministerial-decree-2022',
+  },
+  {
+    id: 'temporary-work-act-1987-recopy-2026-12',
+    title:
+      'Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1987/07/24/1987012597/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61',
+    recopyOf: 'temporary-work-act-1987',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
