@@ -111,6 +111,12 @@ interface WithholdingLine {
         <p class="muted">{{ i18n.t('dossier.hint') }}</p>
         <p>
           <a routerLink="/withholding-checks">{{ i18n.t('withholding.title') }}</a>
+          @if (equipmentRegister()) {
+            · <a routerLink="/equipment-inspections">{{ i18n.t('equipment.title') }}</a>
+          }
+          @if (accidentLog()) {
+            · <a routerLink="/accidents">{{ i18n.t('accidents.title') }}</a>
+          }
         </p>
       </header>
 
@@ -334,8 +340,20 @@ export class Dossier implements OnInit {
     }));
   });
 
+  /** Whether the company keeps its register of equipment inspections here (ADR 0111). */
+  protected readonly equipmentRegister = signal(false);
+  /** Whether it keeps its log of accidents and first aid here (ADR 0112). */
+  protected readonly accidentLog = signal(false);
+
   ngOnInit(): void {
     void this.reload();
+    void this.api
+      .get<{ equipmentRegister?: boolean; accidentLog?: boolean }>('/company-choices')
+      .then((choices) => {
+        this.equipmentRegister.set(choices.equipmentRegister ?? false);
+        this.accidentLog.set(choices.accidentLog ?? false);
+      })
+      .catch(() => undefined);
     void this.loadChecks();
   }
 

@@ -38,6 +38,9 @@ describe('company choices', () => {
       regionalDewatering: false,
       // Accepted by the owner on 16 December 2026; a company may switch it off.
       groundPlansNote: true,
+      equipmentRegister: false,
+      accidentLog: false,
+      accidentYears: 10,
     });
   });
 
@@ -63,6 +66,33 @@ describe('company choices', () => {
       field: 'groundPlansNote',
     });
     expect(changedCards(DEFAULT_CHOICES, off)).toEqual(['groundPlansNote']);
+  });
+
+  it('keeps the accident log and its years when a body leaves them out, as one card', () => {
+    const on = { ...DEFAULT_CHOICES, accidentLog: true, accidentYears: 12 };
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['accidentLog'];
+    delete older['accidentYears'];
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    for (const [field, value] of [
+      ['accidentLog', 'yes'],
+      ['accidentYears', 0],
+      ['accidentYears', 31],
+    ] as const)
+      expect(readChoiceValues({ ...older, [field]: value })).toEqual({ ok: false, field });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['accidentLog']);
+  });
+
+  it('keeps the equipment register as it is when a body leaves the choice out', () => {
+    const on = { ...DEFAULT_CHOICES, equipmentRegister: true };
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['equipmentRegister'];
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    expect(readChoiceValues({ ...older, equipmentRegister: 1 })).toEqual({
+      ok: false,
+      field: 'equipmentRegister',
+    });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['equipmentRegister']);
   });
 
   it('keeps the current worker-screen choices when a body leaves them out, as one card', () => {

@@ -12,6 +12,21 @@ export const ADMIN_ROUTES: Routes = [
   { path: 'workers', loadComponent: () => import('./workers').then((m) => m.Workers) },
   { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
+  // The register of equipment inspections, a company choice (BC37, ADR 0111).
+  {
+    path: 'equipment-inspections',
+    loadComponent: () => import('./equipment-inspections').then((m) => m.EquipmentInspections),
+  },
+  // The log of accidents and first aid, a company choice (BC37, ADR 0112).
+  {
+    path: 'accidents',
+    loadComponent: () => import('./accidents').then((m) => m.Accidents),
+  },
+  // An inspection dossier per site (BC37, ADR 0110), opened from the site page.
+  {
+    path: 'sites/:id/inspection',
+    loadComponent: () => import('./site-inspection').then((m) => m.SiteInspection),
+  },
   // What the company's agents proposed (ADR 0071).
   { path: 'to-review', loadComponent: () => import('./to-review').then((m) => m.ToReview) },
   // Counterparty withholding checks (BC3, ADR 0041), linked from the dossier.

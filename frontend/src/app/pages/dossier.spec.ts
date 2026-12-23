@@ -103,6 +103,7 @@ async function render(dossier: DossierAnswer, extra: Extra = {}) {
     });
   };
   answer();
+  http.expectOne('/api/v1/company-choices').flush({ equipmentRegister: true });
   // Read once, only to show each subcontractor's latest withholding check.
   http.expectOne('/api/v1/official-identifiers').flush({
     workers: [],
@@ -142,6 +143,8 @@ describe('Dossier', () => {
       onwardSubcontracting: [{ employerId: 'e1', projectId: 'p1', projectLabel: 'Harbour Lane' }],
     });
     const headings = [...root.querySelectorAll('h2')].map((h) => h.textContent.trim());
+    expect(root.querySelector('a[href="/equipment-inspections"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/accidents"]')).toBeNull();
     // Subcontractors first, the company itself last.
     expect(headings[0]).toBe('Roofing (synthetic)');
     expect(text()).toContain('Documents ending within 30 days: 1. Ended: 1.');

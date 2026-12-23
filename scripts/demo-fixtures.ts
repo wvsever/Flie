@@ -365,6 +365,24 @@ export interface DemoText {
   };
   /** The execution coordinator's company at a site with a recorded appointment (BC23, ADR 0046). */
   readonly coordinatorCompany: string;
+  /** Risk assessments and toolbox talks at Bruges and Mechelen (BC37, ADR 0089). */
+  readonly safetyRecords: {
+    readonly roof: string;
+    readonly stairs: string;
+    readonly ladders: string;
+  };
+  /** Inspected equipment and an invented inspection company (BC37, ADR 0111). */
+  readonly equipment: {
+    readonly hoist: string;
+    readonly forklift: string;
+    readonly inspector: string;
+  };
+  /** Two invented accidents, without an injury (BC37, ADR 0112). */
+  readonly accidents: {
+    readonly place: string;
+    readonly ladder: { readonly activity: string; readonly event: string };
+    readonly pallet: { readonly activity: string; readonly event: string };
+  };
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
   /**
@@ -593,6 +611,27 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       signallingConditions: 'Borden C3 en F45 aan beide kanten van de werf (demo).',
     },
     coordinatorCompany: 'Veiligheidscoördinatie Voorbeeld (demo)',
+    safetyRecords: {
+      roof: 'Werken op het hellende dak (demo)',
+      stairs: 'Tilwerk in het trappenhuis (demo)',
+      ladders: 'Ladders veilig opstellen (demo)',
+    },
+    equipment: {
+      hoist: 'Bouwlift (demo)',
+      forklift: 'Heftruck magazijn (demo)',
+      inspector: 'Keuringen Voorbeeld (demo)',
+    },
+    accidents: {
+      place: 'Werf Mechelen, trappenhuis (demo)',
+      ladder: {
+        activity: 'Een ladder opgaan met een emmer (demo)',
+        event: 'De ladder schoof weg (demo)',
+      },
+      pallet: {
+        activity: 'Dozen van een pallet tillen (demo)',
+        event: 'Een doos gleed van de stapel (demo)',
+      },
+    },
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     quotation: {
       title: 'Badkamer en keuken vernieuwen (demo)',
@@ -808,6 +847,27 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       signallingConditions: 'Panneaux C3 et F45 des deux côtés du chantier (démo).',
     },
     coordinatorCompany: 'Coordination Sécurité Exemple (démo)',
+    safetyRecords: {
+      roof: 'Travaux sur le toit en pente (démo)',
+      stairs: 'Levage dans la cage d’escalier (démo)',
+      ladders: 'Installer une échelle en sécurité (démo)',
+    },
+    equipment: {
+      hoist: 'Monte-charge (démo)',
+      forklift: 'Chariot élévateur du dépôt (démo)',
+      inspector: 'Contrôles Exemple (démo)',
+    },
+    accidents: {
+      place: 'Chantier de Malines, cage d’escalier (démo)',
+      ladder: {
+        activity: 'Monter à une échelle avec un seau (démo)',
+        event: 'L’échelle a glissé (démo)',
+      },
+      pallet: {
+        activity: 'Décharger des boîtes d’une palette (démo)',
+        event: 'Une boîte a glissé de la pile (démo)',
+      },
+    },
     withholdingFacades: 'Façades Exemple (démo)',
     quotation: {
       title: 'Rénovation salle de bains et cuisine (démo)',

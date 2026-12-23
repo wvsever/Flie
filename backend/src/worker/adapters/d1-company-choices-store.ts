@@ -65,6 +65,13 @@ interface Row {
   ground_plans_note: number;
   ground_plans_note_changed_at: string | null;
   ground_plans_note_by: string | null;
+  equipment_register: number;
+  equipment_register_changed_at: string | null;
+  equipment_register_by: string | null;
+  accident_log: number;
+  accident_years: number;
+  accident_log_changed_at: string | null;
+  accident_log_by: string | null;
   version: number;
 }
 
@@ -82,6 +89,8 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   mobilityCount: 'mobility_count',
   regionalRules: 'regional_rules',
   groundPlansNote: 'ground_plans_note',
+  equipmentRegister: 'equipment_register',
+  accidentLog: 'accident_log',
 };
 
 const known = <T extends string>(values: readonly T[], value: string | null): T | null =>
@@ -121,6 +130,10 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            u11.display_name AS regional_rules_by,
            c.ground_plans_note, c.ground_plans_note_changed_at,
            u12.display_name AS ground_plans_note_by,
+           c.equipment_register, c.equipment_register_changed_at,
+           u13.display_name AS equipment_register_by,
+           c.accident_log, c.accident_years, c.accident_log_changed_at,
+           u14.display_name AS accident_log_by,
            c.version
          FROM company_choices c
          LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
@@ -135,6 +148,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
          LEFT JOIN users u10 ON u10.id = c.mobility_count_changed_by
          LEFT JOIN users u11 ON u11.id = c.regional_rules_changed_by
          LEFT JOIN users u12 ON u12.id = c.ground_plans_note_changed_by
+         LEFT JOIN users u13 ON u13.id = c.equipment_register_changed_by
+         LEFT JOIN users u14 ON u14.id = c.accident_log_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
@@ -172,6 +187,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       regionalDust: row.regional_dust === 1,
       regionalDewatering: row.regional_dewatering === 1,
       groundPlansNote: row.ground_plans_note === 1,
+      equipmentRegister: row.equipment_register === 1,
+      accidentLog: row.accident_log === 1,
+      accidentYears: row.accident_years,
       changes: {
         subcontractorCounting: change(
           row.subcontractor_counting_changed_at,
@@ -191,6 +209,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         mobilityCount: change(row.mobility_count_changed_at, row.mobility_count_by),
         regionalRules: change(row.regional_rules_changed_at, row.regional_rules_by),
         groundPlansNote: change(row.ground_plans_note_changed_at, row.ground_plans_note_by),
+        equipmentRegister: change(row.equipment_register_changed_at, row.equipment_register_by),
+        accidentLog: change(row.accident_log_changed_at, row.accident_log_by),
       },
       version: row.version,
     };
@@ -225,6 +245,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.regionalDust ? 1 : 0,
       values.regionalDewatering ? 1 : 0,
       values.groundPlansNote ? 1 : 0,
+      values.equipmentRegister ? 1 : 0,
+      values.accidentLog ? 1 : 0,
+      values.accidentYears,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -240,9 +263,10 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  worker_expense_receipts, worker_time_off, worker_snags, worker_trips,
                  worker_materials, worker_signature, worker_first_aid, economic_notice_count,
                  economic_notice_advice, payment_years, diary_temperature,
-                 mobility_count, regional_dust, regional_dewatering, ground_plans_note, version,
+                 mobility_count, regional_dust, regional_dewatering, ground_plans_note, equipment_register, accident_log,
+                 accident_years, version,
                  updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -256,6 +280,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  diary_temperature = ?, mobility_count = ?,
                  regional_dust = ?, regional_dewatering = ?,
                  ground_plans_note = ?,
+                 equipment_register = ?, accident_log = ?, accident_years = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -274,7 +299,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'workerFirstAid', ?,
                'economicNoticeCount', ?, 'economicNoticeAdvice', ?,
                'paymentYears', ?, 'diaryTemperature', ?, 'mobilityCount', ?,
-               'regionalDust', ?, 'regionalDewatering', ?, 'groundPlansNote', ?)
+               'regionalDust', ?, 'regionalDewatering', ?, 'groundPlansNote', ?, 'equipmentRegister', ?, 'accidentLog', ?,
+               'accidentYears', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

@@ -2601,6 +2601,10 @@ async function companyChoices(): Promise<{
     mobilityCount: true,
     // The Flemish rules for lowering groundwater (BC39); off in a new installation.
     regionalDewatering: true,
+    // On here so the demo shows it; off in a new installation (ADR 0111).
+    equipmentRegister: true,
+    // Also on here only (ADR 0112).
+    accidentLog: true,
     version: 0,
   });
 }
@@ -3523,6 +3527,129 @@ async function siteCoordination(): Promise<string[]> {
 }
 
 /**
+ * Risk assessments and toolbox talks as references (BC37, ADR 0089): Bruges has an assessment for
+ * its roof work, Mechelen one whose own review day has come and a talk its supervisor held this
+ * Monday or, on a Monday, today. Invented references; no copy, no names.
+ */
+async function safetyRecords(): Promise<number> {
+  const lines: [PersonKey, SiteKey, Record<string, unknown>][] = [
+    [
+      'admin',
+      'bruges',
+      {
+        kind: 'risk-assessment',
+        subject: text.safetyRecords.roof,
+        reference: 'SYNTH-RA-0001',
+        doneOn: addDays(today, -7),
+        reviewOn: addDays(today, 90),
+      },
+    ],
+    [
+      'admin',
+      'mechelen',
+      {
+        kind: 'risk-assessment',
+        subject: text.safetyRecords.stairs,
+        reference: 'SYNTH-RA-0002',
+        doneOn: addDays(today, -120),
+        reviewOn: addDays(today, -2),
+      },
+    ],
+    [
+      supervisorOf.mechelen ?? 'admin',
+      'mechelen',
+      { kind: 'toolbox-talk', subject: text.safetyRecords.ladders, doneOn: thisMonday },
+    ],
+  ];
+  for (const [as, site, line] of lines)
+    await api(as, 'POST', `/worksites/${siteIds[site]}/safety-records`, {
+      id: randomUUID(),
+      ...line,
+    });
+  const kept = await api<{ records: unknown[] }>(
+    'admin',
+    'GET',
+    `/worksites/${siteIds.mechelen}/safety-records`,
+  );
+  return kept.records.length;
+}
+
+/**
+ * The log of accidents and first aid (BC37, ADR 0112): one the office still has to declare and one
+ * with first aid only. Invented people and events; no injury is recorded.
+ */
+async function accidentLog(): Promise<number> {
+  const common = {
+    worksiteId: siteIds.mechelen,
+    place: text.accidents.place,
+    commuting: false,
+    police: 'no',
+    thirdParty: 'no',
+  };
+  const lines = [
+    {
+      ...common,
+      workerId: workerOf('e6'),
+      happenedOn: addDays(today, -3),
+      toldOn: addDays(today, -3),
+      happenedAt: '10:20',
+      ...text.accidents.ladder,
+      protection: ['helmet', 'shoes'],
+      witnesses: 'yes',
+      handling: 'declare',
+    },
+    {
+      ...common,
+      workerId: workerOf('e7'),
+      happenedOn: addDays(today, -16),
+      toldOn: addDays(today, -16),
+      happenedAt: '14:05',
+      ...text.accidents.pallet,
+      protection: ['gloves', 'shoes'],
+      witnesses: 'no',
+      handling: 'first-aid',
+    },
+  ];
+  for (const line of lines) await api('admin', 'POST', '/accidents', { id: randomUUID(), ...line });
+  return (await api<{ accidents: unknown[] }>('admin', 'GET', '/accidents')).accidents.length;
+}
+
+/**
+ * The register of equipment inspections (BC37, ADR 0111): Mechelen's hoist, inspected with remarks
+ * and due again later, and a forklift whose report named a day that has passed. All invented.
+ */
+async function equipmentRegister(): Promise<number> {
+  const lines = [
+    {
+      kind: 'lifting',
+      equipment: text.equipment.hoist,
+      identifier: 'SYNTH-HOIST-1',
+      worksiteId: siteIds.mechelen,
+      inspectedOn: addDays(today, -20),
+      result: 'remarks',
+      reference: 'SYNTH-EI-0001',
+      nextOn: addDays(today, 70),
+    },
+    {
+      kind: 'lifting',
+      equipment: text.equipment.forklift,
+      inspectedOn: addDays(today, -95),
+      result: 'clear',
+      reference: 'SYNTH-EI-0002',
+      nextOn: addDays(today, -4),
+    },
+  ];
+  for (const line of lines)
+    await api('admin', 'POST', '/equipment-inspections', {
+      id: randomUUID(),
+      inspectedBy: text.equipment.inspector,
+      ...line,
+    });
+  return (await api<{ inspections: unknown[] }>('admin', 'GET', '/equipment-inspections'))
+    .inspections.length;
+}
+
+/**
  * Whether the ready-to-start check reads Leuven's facts, so the browser shows its coordinator gap
  * (ADR 0046 amendment of 7 December 2026), on today or tomorrow, whichever plans the site; true
  * when neither does, as on a weekend.
@@ -4109,6 +4236,14 @@ const DATE_COLUMNS = new Set([
   'sheet_date',
   // Site diary entries (BC7).
   'diary_date',
+  // Equipment inspections (BC37).
+  'inspected_on',
+  'next_on',
+  // The accident and first-aid log (BC37).
+  'happened_on',
+  'told_on',
+  'worsened_on',
+  'declared_on',
   'valid_from',
   'valid_until',
   'checked_on',
@@ -4134,6 +4269,9 @@ const DATE_COLUMNS = new Set([
   // Prior notice and coordination per site (BC23, ADR 0046).
   'notice_sent_on',
   'coordinator_appointed_on',
+  // Risk assessments and toolbox talks (BC37, ADR 0089).
+  'done_on',
+  'review_on',
   // Ground works and utility plans (BC27, ADR 0066): the office's request and receipt days.
   'requested_on',
   'plans_received_on',
@@ -4169,6 +4307,7 @@ const CLOCK_TIMES = new Set([
   'absences.ends_at',
   'absence_request_days.starts_at',
   'absence_request_days.ends_at',
+  'accident_log.happened_at',
 ]);
 const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const STATEMENT_BYTES = 90_000; // D1 allows 100 KB per statement.
@@ -4388,6 +4527,9 @@ async function main(): Promise<void> {
     const reminded = await permitReminders(container, papers.van1);
     const coordinated = await siteCoordination();
     const coordinationGapShown = await coordinationGap();
+    const mechelenSafety = await safetyRecords();
+    const inspected = await equipmentRegister();
+    const accidents = await accidentLog();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -4728,6 +4870,9 @@ async function main(): Promise<void> {
         "the ready-to-start check reads Leuven's coordination facts for its coordinator gap",
         coordinationGapShown,
       ],
+      ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
+      ['two equipment inspections, one past the day its report names', inspected === 2],
+      ['an accident to declare and one with first aid only', accidents === 2],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         // Plus the own newcomer to welcome (BC44), engaged before the dossier is filled.

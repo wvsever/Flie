@@ -2904,3 +2904,54 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules and screen:** `frontend/src/app/pages/contract-check-rules.spec.ts` (the ticket's examples, the 5% limit to the cent, the 30, 15 and 14 days and the year), `contract-checks.spec.ts` and `quotation.spec.ts` (what the customer copy prints).
 - **Browser:** `tests/e2e/contract-checks.spec.ts`: from the insurance to a sent quotation, on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review; printing on paper.
+
+
+## EV-fdd208b5-8185-4f21-9e03-93a62917a0ed
+
+**Risk assessments and toolbox talks per site (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0123. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/site-safety-records-api.test.ts`: roles, another and an unknown site, bounds, the supervisor's days, a replay, a reused id, an archived site, removal and the audit; `retention-ended-api.test.ts`: the lines go with their site.
+- **Screen:** `frontend/src/app/pages/site-safety-records.spec.ts`: what an administrator and a supervisor see and send, the review day and a line added later.
+- **Browser:** `tests/e2e/site-safety-records.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-53ff67b4-c217-4a19-a1e1-97d8f142c9e6
+
+**Inspection dossier per site and period (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/inspection-dossier-api.test.ts`: what each kind holds and leaves out, another site's hours, a former worker, the audit event, refused periods with nothing audited, roles, and an unknown site.
+- **Rules:** `frontend/src/app/pages/inspection-rules.spec.ts`: days covered, partly or not; posted and unknown workers; companies and former workers whose papers are not read; the kinds asked per site.
+- **Screen:** `frontend/src/app/pages/site-inspection.spec.ts`; `tests/e2e/site-inspection.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-12a591c9-44a9-4d88-a2fe-726d271a3eda
+
+**Register of equipment inspections (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0144. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/equipment-inspections-api.test.ts`: off by default, switched off without losing lines, replay, refused fields, audit without text, roles, the dossier, and retention while switched off; the choice itself in `company-choices.test.ts` and `company-choices-api.test.ts`.
+- **Screen:** `frontend/src/app/pages/equipment-inspections.spec.ts`, `inspection-rules.spec.ts` and `company-choices.spec.ts`; `tests/e2e/equipment-inspections.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-7f0c3a52-8f43-4f0e-a3f5-5b9d1e64c2d7
+
+**Log of accidents and first aid (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0145. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/accident-log-api.test.ts`: off by default, switched off without losing lines, replay, versions, refused fields, roles, audited readings without text, retention while switched off, export and erasure; the choice in `company-choices.test.ts` and `company-choices-api.test.ts`; the export section in `privacy-api.test.ts`.
+- **Screen:** `frontend/src/app/pages/accidents.spec.ts`, `accident-rules.spec.ts` and `company-choices.spec.ts`; `tests/e2e/accidents.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's, a data protection adviser's or a native speaker's review.

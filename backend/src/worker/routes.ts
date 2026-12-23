@@ -98,6 +98,18 @@ export type RouteId =
   // Prior notice and safety coordination facts per site (BC23, ADR 0046).
   | 'worksite.coordination.get'
   | 'worksite.coordination.set'
+  // Risk assessments and toolbox talks per site (BC37, ADR 0089).
+  | 'worksite.safetyRecords.list'
+  | 'worksite.safetyRecords.add'
+  | 'siteSafetyRecord.remove'
+  | 'equipmentInspections.list'
+  | 'equipmentInspections.add'
+  | 'equipmentInspection.remove'
+  | 'accidents.list'
+  | 'accidents.add'
+  | 'accident.update'
+  | 'accident.remove'
+  | 'worksite.inspectionDossier.make'
   | 'worker.safetyProfile.set'
   | 'me.safety'
   | 'project.update'
@@ -532,6 +544,24 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/worksites/:id/coordination',
     methods: { GET: 'worksite.coordination.get', PUT: 'worksite.coordination.set' },
   },
+  {
+    path: '/worksites/:id/safety-records',
+    methods: { GET: 'worksite.safetyRecords.list', POST: 'worksite.safetyRecords.add' },
+  },
+  {
+    path: '/worksites/:id/inspection-dossiers',
+    methods: { POST: 'worksite.inspectionDossier.make' },
+  },
+  { path: '/site-safety-records/:id', methods: { DELETE: 'siteSafetyRecord.remove' } },
+  // The register of equipment inspections, a company choice (BC37, ADR 0111).
+  {
+    path: '/equipment-inspections',
+    methods: { GET: 'equipmentInspections.list', POST: 'equipmentInspections.add' },
+  },
+  { path: '/equipment-inspections/:id', methods: { DELETE: 'equipmentInspection.remove' } },
+  // The log of accidents and first aid, a company choice (BC37, ADR 0112): health data.
+  { path: '/accidents', methods: { GET: 'accidents.list', POST: 'accidents.add' } },
+  { path: '/accidents/:id', methods: { PUT: 'accident.update', DELETE: 'accident.remove' } },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },
   { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },

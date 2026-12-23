@@ -32,6 +32,8 @@ const DEFAULTS: CompanyChoices = {
     workerScreens: null,
     economicNotice: null,
     groundPlansNote: null,
+    equipmentRegister: null,
+    accidentLog: null,
   },
   version: 0,
 };
@@ -104,6 +106,8 @@ describe('CompanyChoicesPage', () => {
       'Regional rules on a site’s page',
       'Economic unemployment: which days count for the notice',
       'Ground works without utility plans',
+      'Equipment inspections',
+      'Accidents and first aid',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -165,6 +169,8 @@ describe('CompanyChoicesPage', () => {
     radio('subcontractorCounting', 'direct-only').click();
     radio('invoiceArchive', 'true').click();
     radio('workerInvoiceFields', 'true').click();
+    radio('equipmentRegister', 'true').click();
+    radio('accidentLog', 'true').click();
     for (const name of [
       'workerTimeOff',
       'workerSignature',
@@ -205,6 +211,9 @@ describe('CompanyChoicesPage', () => {
       regionalDust: true,
       regionalDewatering: true,
       groundPlansNote: true,
+      equipmentRegister: true,
+      accidentLog: true,
+      accidentYears: 10,
       version: 0,
     });
     request.flush({

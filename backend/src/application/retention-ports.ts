@@ -129,6 +129,12 @@ export interface DeletedSupplierInvoices {
   readonly auditEvents: number;
 }
 
+/** Accident log lines past the company's years (BC37, ADR 0112), with their audit events. */
+export interface DeletedAccidents {
+  readonly accidents: number;
+  readonly auditEvents: number;
+}
+
 /** Lending notes past their period (BC26, ADR 0012 amendment), with their audit events. */
 export interface DeletedLendingNotes {
   readonly notes: number;
@@ -153,9 +159,12 @@ export interface RecordsSweepRecord {
   readonly supplierInvoices: DeletedSupplierInvoices;
   /** Lending notes past the ended-record period, or five years without one; always looked at. */
   readonly lendingNotes: DeletedLendingNotes;
+  /** Accident log lines past the years chosen on Company choices; always looked at. */
+  readonly accidentLog: DeletedAccidents;
   readonly years: RecordYears & {
     readonly withholdingCheckYears: number;
     readonly counterpartyPaymentYears: number;
+    readonly accidentYears: number;
   };
 }
 
@@ -296,6 +305,10 @@ export interface RetentionStore {
   deleteOldWithholdingChecks(beforeIso: string, limit: number): Promise<DeletedWithholdingChecks>;
   /** How many years the company keeps payments to counterparties (Company choices); 7 by default. */
   counterpartyPaymentYears(): Promise<number>;
+  /** How many years the company keeps its accident log (Company choices); 10 by default. */
+  accidentYears(): Promise<number>;
+  /** Deletes accidents before `beforeDay`, oldest first, also while the log is switched off. */
+  deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents>;
   /**
    * Deletes payments whose every revision was paid before `beforeDay`, oldest first, at most
    * `limit` payments, with all their revisions and audit events (ADR 0053 amendment).

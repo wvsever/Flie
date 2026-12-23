@@ -2027,3 +2027,44 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC24, B1, BC17.
 
 **Owning detail** — [ADR 0087](adr/0087-private-customer-contract-checks.md).
+
+
+## D-8817b23b-4165-44f6-8c65-20a18984d850
+
+**Risk assessments and toolbox talks per site, as references**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner accepted the ticket on 5 December 2026.
+
+**Decision and reason** — A subject, a day and a reference per line, no copy, no attendance list and no names. The Code asks for a risk analysis at company, group and individual level (art. I.2-6), so Flie does not say that a site needs its own.
+
+**Owning detail** — [ADR 0089](adr/0089-site-safety-records.md).
+
+## D-46942384-dd87-45e7-804f-86e925a2028e
+
+**An inspection dossier per site and period**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner accepted the ticket on 5 December 2026.
+
+**Decision and reason** — The server returns only what the social or the well-being inspection's dossier holds and writes the audit event first, so no dossier is made unrecorded and nothing outside the scope reaches the browser. What is not recorded is listed first. Nothing is stored or sent.
+
+**Owning detail** — [ADR 0110](adr/0110-inspection-dossier.md).
+
+## D-b3c14420-5ab2-4d70-8cc5-0739087160c8
+
+**A register of equipment inspections, as a company choice**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), after the owner decided that day that the administrator decides about this register in the settings.
+
+**Decision and reason** — Off by default. Administrators record what was inspected, by which company, the result and where the report is kept. Flie works out no inspection period, because the articles that set them are not recorded, and blocks nothing.
+
+**Owning detail** — [ADR 0111](adr/0111-equipment-inspections.md).
+
+## D-d3a0c0fe-5f0b-4b8b-9c55-0c1f6e2b7a91
+
+**A log of accidents and first aid, as a company choice**
+
+**Status** — The owner decided on 23 December 2026 that the administrator decides about this log in the settings. The rest was accepted by the agent that day under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6).
+
+**Decision and reason** — Off by default, administrators only, each reading audited, because it is health data. It holds what an office can know for the insurer's declaration and no injury, care, incapacity, pay or witness's name. Lines are kept ten years unless the company chooses otherwise, and erasure deletes them. The ground for processing, the period and erasure against a pending claim are for a specialist.
+
+**Owning detail** — [ADR 0112](adr/0112-accident-log.md).

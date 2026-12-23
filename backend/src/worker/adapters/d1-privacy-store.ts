@@ -461,6 +461,16 @@ const SECTIONS: readonly {
           FROM safety_qualifications WHERE worker_id = ?1 ORDER BY obtained_on`,
   },
   {
+    // Their accidents and first aid (BC37, ADR 0112), also while the company switched the log off.
+    name: 'accidents',
+    by: 'worker',
+    sql: `SELECT id, place, happened_on AS happenedOn, happened_at AS happenedAt, told_on AS toldOn,
+            commuting, activity, event, protection, police, third_party AS thirdParty, witnesses,
+            measures, handling, worsened_on AS worsenedOn, declared_on AS declaredOn,
+            insurer_reference AS insurerReference, created_at AS recordedAt
+          FROM accident_log WHERE worker_id = ?1 ORDER BY happened_on, happened_at`,
+  },
+  {
     // Whether the company marked them a PC 124 blue-collar worker, and when they entered the
     // sector (ADR 0039, amendment of 5 December 2026).
     name: 'safetyProfile',
@@ -786,6 +796,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Photos of ground findings they took (BC27, ADR 0066); the findings stay under the label.
       findingPhotos,
       this.db.prepare('DELETE FROM safety_qualifications WHERE worker_id = ?1').bind(w),
+      // Their accidents and first aid (BC37, ADR 0112): health data, with the events about them.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'accident' AND resource_id IN (
+             SELECT id FROM accident_log WHERE worker_id = ?1)`,
+        )
+        .bind(w),
+      this.db.prepare('DELETE FROM accident_log WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM worker_safety_profiles WHERE worker_id = ?1').bind(w),
       // Lending notes (BC26, ADR 0047 amendment): the link to them goes; the company, days and
       // reference stay as the company's own record until their retention period ends.

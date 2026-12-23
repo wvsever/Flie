@@ -183,6 +183,14 @@ import {
 } from './adapters/d1-vehicle-paper-store';
 import * as siteCoordination from '../application/site-coordination';
 import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
+import * as siteSafetyRecords from '../application/site-safety-records';
+import { D1SiteSafetyRecordStore } from './adapters/d1-site-safety-record-store';
+import * as equipmentInspections from '../application/equipment-inspections';
+import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
+import * as accidentLog from '../application/accident-log';
+import { D1AccidentStore } from './adapters/d1-accident-store';
+import * as inspectionDossier from '../application/inspection-dossier';
+import { D1InspectionDossierLog } from './adapters/d1-inspection-dossier-log';
 import * as withholdingChecks from '../application/withholding-checks';
 import { consultRetainment } from '../application/bill-retainment';
 import { billRetainmentReader } from './bill-retainment-reader';
@@ -1767,6 +1775,105 @@ const SITE_COORDINATION_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Risk assessments and toolbox talks per site, as references (BC37, ADR 0089). */
+function siteSafetyRecordDeps(c: Context): siteSafetyRecords.SiteSafetyRecordDeps {
+  return { ...c.sites, safetyRecords: new D1SiteSafetyRecordStore(c.env.DB) };
+}
+
+function equipmentDeps(c: Context): equipmentInspections.EquipmentInspectionDeps {
+  return {
+    ...c.sites,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    equipment: new D1EquipmentInspectionStore(c.env.DB),
+  };
+}
+
+function accidentDeps(c: Context): accidentLog.AccidentDeps {
+  return {
+    ...c.sites,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    accidents: new D1AccidentStore(c.env.DB),
+  };
+}
+
+/** The log of accidents and first aid, while the company keeps one (BC37, ADR 0112). */
+const ACCIDENT_HANDLERS = {
+  'accidents.list': siteRead(
+    (c) => accidentLog.listAccidents(accidentDeps(c), c.actor),
+    (value) => value,
+  ),
+  'accidents.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await accidentLog.addAccident(accidentDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'accident.update': siteMutation((c, b) =>
+    accidentLog.updateAccident(accidentDeps(c), c.actor, id(c), b),
+  ),
+  'accident.remove': siteRead(
+    (c) => accidentLog.removeAccident(accidentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+const SITE_SAFETY_RECORD_HANDLERS = {
+  'worksite.safetyRecords.list': siteRead(
+    (c) => siteSafetyRecords.listSiteSafetyRecords(siteSafetyRecordDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.safetyRecords.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteSafetyRecords.addSiteSafetyRecord(
+        siteSafetyRecordDeps(c),
+        c.actor,
+        id(c),
+        body,
+      );
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  // An inspection dossier for a site and period (BC37, from BC7, ADR 0110): each one is audited.
+  'worksite.inspectionDossier.make': siteMutation((c, b) =>
+    inspectionDossier.makeInspectionDossier(
+      {
+        ...c.sites,
+        declarations: new D1DeclarationStore(c.env.DB),
+        safety: new D1SafetyStore(c.env.DB),
+        coordination: new D1SiteCoordinationStore(c.env.DB),
+        safetyRecords: new D1SiteSafetyRecordStore(c.env.DB),
+        dossiers: new D1InspectionDossierLog(c.env.DB),
+        choices: new D1CompanyChoicesStore(c.env.DB),
+        equipment: new D1EquipmentInspectionStore(c.env.DB),
+      },
+      c.actor,
+      id(c),
+      b,
+    ),
+  ),
+  'siteSafetyRecord.remove': siteRead(
+    (c) => siteSafetyRecords.removeSiteSafetyRecord(siteSafetyRecordDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  // The register of equipment inspections, while the company keeps one (BC37, ADR 0111).
+  'equipmentInspections.list': siteRead(
+    (c) => equipmentInspections.listEquipmentInspections(equipmentDeps(c), c.actor),
+    (value) => value,
+  ),
+  'equipmentInspections.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await equipmentInspections.addEquipmentInspection(
+        equipmentDeps(c),
+        c.actor,
+        body,
+      );
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'equipmentInspection.remove': siteRead(
+    (c) => equipmentInspections.removeEquipmentInspection(equipmentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Counterparty withholding checks (BC3, ADR 0041). */
 function withholdingCheckDeps(c: Context): withholdingChecks.WithholdingCheckDeps {
   return {
@@ -3212,6 +3319,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...WELCOME_HANDLERS,
   ...QUOTATION_HANDLERS,
   ...SITE_COORDINATION_HANDLERS,
+  ...SITE_SAFETY_RECORD_HANDLERS,
+  ...ACCIDENT_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...SUPPLIER_INVOICE_HANDLERS,

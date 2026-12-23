@@ -17,6 +17,7 @@ import type {
   DeletedTrips,
   DeletedLendingNotes,
   DeletedWithholdingChecks,
+  DeletedAccidents,
   DeletedCounterpartyPayments,
   DeletedSupplierInvoices,
   DeletedPlans,
@@ -78,6 +79,9 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   snag: 'SELECT 1 FROM snags r WHERE r.id = a.resource_id',
   'snag-link': 'SELECT 1 FROM snag_links r WHERE r.id = a.resource_id',
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
+  'site-safety-record': 'SELECT 1 FROM site_safety_records r WHERE r.id = a.resource_id',
+  'equipment-inspection': 'SELECT 1 FROM equipment_inspections r WHERE r.id = a.resource_id',
+  accident: 'SELECT 1 FROM accident_log r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
   'counterparty-payment': 'SELECT 1 FROM counterparty_payments r WHERE r.id = a.resource_id',
@@ -138,6 +142,7 @@ const SITE_HAS_OLD = (site: string): string => `(
 /** A worker or site row goes only when nothing at all refers to it any more. */
 const WORKER_REFERENCED = `(
   EXISTS (SELECT 1 FROM engagements t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM accident_log t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM assignments t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worker_id = w.id)
@@ -421,6 +426,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
      LIMIT ?3)`,
   },
+  // So do the references to its risk assessments and toolbox talks (BC37, ADR 0089).
+  {
+    sql: `DELETE FROM site_safety_records WHERE worksite_id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
+  },
   {
     count: 'worksites',
     sql: `DELETE FROM worksites WHERE id IN (
@@ -433,6 +445,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM worksite_temporary_mobile t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_permits t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_coordination t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM site_safety_records t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
   },
   // A customer deactivated before the cutoff goes with everything held about them: their
@@ -567,6 +580,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = a.vehicle_id
          AND t.worker_id = a.worker_id AND t.trip_date BETWEEN a.starts_on AND a.ends_on)
      LIMIT ?3)`,
+  },
+  // Equipment inspections (BC37, ADR 0111) whose next day, or own day when none is named, is
+  // before the cutoff day; also while the register is switched off.
+  {
+    sql: `DELETE FROM equipment_inspections WHERE id IN (
+     SELECT e.id FROM equipment_inspections e WHERE COALESCE(e.next_on, e.inspected_on) < ?1
+     ORDER BY e.inspected_on, e.id LIMIT ?3)`,
   },
   // A vehicle's papers (BC45, ADR 0049) whose last day is before the cutoff day, and every
   // paper of an archived vehicle that goes next: they describe the vehicle, not a person. Their
@@ -1487,6 +1507,27 @@ export class D1RetentionStore implements RetentionStore {
       this.db.prepare(`DELETE FROM supplier_invoices WHERE id IN (${old})`).bind(beforeDay, limit),
     ]);
     return { invoices: changes(invoices), auditEvents: changes(auditEvents) };
+  }
+
+  async accidentYears(): Promise<number> {
+    const row = await this.db
+      .prepare('SELECT accident_years FROM company_choices WHERE id = 1')
+      .first<{ accident_years: number }>();
+    return row?.accident_years ?? DEFAULT_CHOICES.accidentYears;
+  }
+
+  async deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents> {
+    const old = `SELECT a.id FROM accident_log a WHERE a.happened_on < ?1
+      ORDER BY a.happened_on, a.id LIMIT ?2`;
+    const [auditEvents, accidents] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'accident' AND resource_id IN (${old})`,
+        )
+        .bind(beforeDay, limit),
+      this.db.prepare(`DELETE FROM accident_log WHERE id IN (${old})`).bind(beforeDay, limit),
+    ]);
+    return { accidents: changes(accidents), auditEvents: changes(auditEvents) };
   }
 
   async deleteOldLendingNotes(beforeDay: string, limit: number): Promise<DeletedLendingNotes> {

@@ -30,6 +30,9 @@ const DEFAULTS = {
   regionalDust: true,
   regionalDewatering: false,
   groundPlansNote: true,
+  equipmentRegister: false,
+  accidentLog: false,
+  accidentYears: 10,
 };
 
 let admin = '';
@@ -65,6 +68,8 @@ describe('company choices (ADR 0045)', () => {
         mobilityCount: null,
         regionalRules: null,
         groundPlansNote: null,
+        equipmentRegister: null,
+        accidentLog: null,
       },
       version: 0,
     });
@@ -180,6 +185,9 @@ describe('company choices (ADR 0045)', () => {
         regionalDust: 1,
         regionalDewatering: 0,
         groundPlansNote: 1,
+        equipmentRegister: 0,
+        accidentLog: 0,
+        accidentYears: 10,
       },
       {
         changed: ['agencyAttendance'],
@@ -204,6 +212,9 @@ describe('company choices (ADR 0045)', () => {
         regionalDust: 1,
         regionalDewatering: 0,
         groundPlansNote: 1,
+        equipmentRegister: 0,
+        accidentLog: 0,
+        accidentYears: 10,
       },
     ]);
   });

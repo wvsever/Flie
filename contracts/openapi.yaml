@@ -6852,6 +6852,239 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/safety-records:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSiteSafetyRecords
+      summary: References to a site's risk assessments and toolbox talks (BC37, ADR 0089).
+      description: >-
+        Administrators, or a supervisor of the site today; another site answers 404 and a worker 403.
+      responses:
+        '200':
+          description: Latest day first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [records]
+                properties:
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/SiteSafetyRecord' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addSiteSafetyRecord
+      summary: Record a risk assessment or a toolbox talk by reference (BC37, ADR 0089).
+      description: >-
+        Administrators record both. A supervisor records a toolbox-talk only (403 otherwise), on a day they
+        supervised the site, today or up to six days back (422 not-supervised or diary-window). The browser chooses
+        the id; the same id and fields replay with 200, and an id reused for other content is 409 mutation-reused.
+        An archived site is 409 site-archived.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SiteSafetyRecord' }
+      responses:
+        '200': { description: A replay of the same line. }
+        '201': { description: Added. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/inspection-dossiers:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: makeInspectionDossier
+      summary: Make an inspection dossier for a site and period (administrators, BC37, ADR 0110).
+      description: >-
+        Returns what is recorded for the period, scoped to the kind of inspector: `social` holds hours, posting
+        papers, insurance and basic safety training, and `wellBeing` is null; `well-being` holds the prior notice,
+        the coordinator's company, toolbox talks and every safety qualification, and `social` is null. Every call
+        writes an audit event with the inspector, the days and the number of people before it answers. At most 31
+        days, none after today. Nothing is stored or sent. Not in either: national numbers, health data, notes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [inspector, from, to]
+              properties:
+                inspector: { type: string, enum: [social, well-being] }
+                from: { $ref: '#/components/schemas/LocalDate' }
+                to: { $ref: '#/components/schemas/LocalDate' }
+      responses:
+        '200':
+          description: The dossier's facts; the browser words what is not recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InspectionDossier' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /equipment-inspections:
+    get:
+      operationId: listEquipmentInspections
+      summary: The register of equipment inspections (administrators, BC37, ADR 0111).
+      description: >-
+        Latest inspection first. While the company choice equipmentRegister is off, enabled is false and the list
+        is empty; what was recorded stays stored.
+      responses:
+        '200':
+          description: Whether the company keeps the register here, and its lines.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, inspections]
+                properties:
+                  enabled: { type: boolean }
+                  inspections:
+                    type: array
+                    items: { $ref: '#/components/schemas/EquipmentInspection' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addEquipmentInspection
+      summary: Record one inspection (administrators).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 switched-off while the company choice is off, too-many-records at 1 000 lines. The
+        audit event names the kind, day and result, never what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EquipmentInspectionFields' }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  inspection: { $ref: '#/components/schemas/EquipmentInspection' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /equipment-inspections/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeEquipmentInspection
+      summary: Remove an inspection recorded by mistake (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /accidents:
+    get:
+      operationId: listAccidents
+      summary: The log of accidents and first aid (administrators, BC37, ADR 0112).
+      description: >-
+        Latest accident first. Health data: each reading that returns a line is audited (accident-log.viewed). While the
+        company choice accidentLog is off, enabled is false and the list is empty; what was recorded stays stored.
+      responses:
+        '200':
+          description: Whether the company keeps the log here, the years a line is kept, and its lines.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, years, accidents]
+                properties:
+                  enabled: { type: boolean }
+                  years: { type: integer, minimum: 1, maximum: 30 }
+                  accidents:
+                    type: array
+                    items: { $ref: '#/components/schemas/Accident' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addAccident
+      summary: Record one accident or first aid (administrators).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 switched-off while the company choice is off, too-many-records at 1 000 lines. The audit
+        event names neither the worker nor what was typed. Flie declares nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/AccidentFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accident: { $ref: '#/components/schemas/Accident' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /accidents/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateAccident
+      summary: Change a line against the version read (administrators).
+      description: 409 stale-version when somebody changed it since, switched-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/AccidentFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored line.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accident: { $ref: '#/components/schemas/Accident' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeAccident
+      summary: Remove a line (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /site-safety-records/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeSiteSafetyRecord
+      summary: Remove a risk assessment or toolbox talk recorded by mistake (administrators, BC37).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /workers/{id}/safety-profile:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -7379,7 +7612,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
         and economicNoticeAdvice; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -7428,6 +7661,9 @@ paths:
                 regionalDust: { type: boolean }
                 regionalDewatering: { type: boolean }
                 groundPlansNote: { type: boolean }
+                equipmentRegister: { type: boolean }
+                accidentLog: { type: boolean }
+                accidentYears: { type: integer, minimum: 1, maximum: 30 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -10519,6 +10755,212 @@ components:
           explosives,
           heavy-prefabricated,
         ]
+    AccidentFields:
+      type: object
+      required:
+        [
+          workerId,
+          place,
+          happenedOn,
+          happenedAt,
+          toldOn,
+          commuting,
+          activity,
+          event,
+          protection,
+          police,
+          thirdParty,
+          witnesses,
+          handling,
+        ]
+      properties:
+        workerId: { type: string, format: uuid }
+        worksiteId: { type: [string, 'null'], format: uuid }
+        place: { type: string, minLength: 1, maxLength: 200 }
+        happenedOn: { type: string, format: date, description: Not after today. }
+        happenedAt:
+          {
+            type: string,
+            pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$',
+            description: Local clock time.,
+          }
+        toldOn: { type: string, format: date, description: The day the employer learned of it. }
+        commuting: { type: boolean }
+        activity: { type: string, minLength: 1, maxLength: 300 }
+        event:
+          {
+            type: string,
+            minLength: 1,
+            maxLength: 500,
+            description: 'What went wrong, without the injury or the care.',
+          }
+        protection:
+          type: array
+          items:
+            type: string
+            enum:
+              [
+                helmet,
+                gloves,
+                glasses,
+                face-shield,
+                vest,
+                high-visibility,
+                hearing,
+                shoes,
+                fresh-air-mask,
+                filter-mask,
+                face-mask,
+                fall-protection,
+                other,
+              ]
+        police: { $ref: '#/components/schemas/AccidentAnswer' }
+        thirdParty: { $ref: '#/components/schemas/AccidentAnswer' }
+        witnesses: { $ref: '#/components/schemas/AccidentAnswer' }
+        measures: { type: [string, 'null'], maxLength: 300 }
+        handling:
+          {
+            type: string,
+            enum: [undecided, first-aid, declare],
+            description: What the office decided.,
+          }
+        worsenedOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The day the employer learned that first aid was not enough; only with declare.,
+          }
+        declaredOn: { type: [string, 'null'], format: date, description: Only with declare. }
+        insurerReference: { type: [string, 'null'], maxLength: 60 }
+    AccidentAnswer: { type: string, enum: ['yes', 'no', unknown] }
+    Accident:
+      allOf:
+        - $ref: '#/components/schemas/AccidentFields'
+        - type: object
+          required: [id, version, recordedAt]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+            recordedAt: { type: string, format: date-time }
+    EquipmentInspectionFields:
+      type: object
+      required: [id, kind, equipment, inspectedOn, inspectedBy, result]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [lifting, scaffold, fall-protection, electrical, other] }
+        equipment: { type: string, minLength: 1, maxLength: 80 }
+        identifier:
+          { type: [string, 'null'], maxLength: 40, description: A serial or fleet number. }
+        worksiteId: { type: [string, 'null'], format: uuid }
+        inspectedOn: { type: string, format: date, description: Not after today. }
+        inspectedBy:
+          {
+            type: string,
+            minLength: 1,
+            maxLength: 80,
+            description: 'A company or service, never a person.',
+          }
+        result:
+          {
+            type: string,
+            enum: [clear, remarks, out-of-use],
+            description: As the report states it.,
+          }
+        reference:
+          { type: [string, 'null'], maxLength: 60, description: Where the office keeps the report. }
+        nextOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The day the report names; Flie works out none.,
+          }
+    EquipmentInspection:
+      allOf:
+        - $ref: '#/components/schemas/EquipmentInspectionFields'
+        - type: object
+          required: [recordedAt]
+          properties:
+            recordedAt: { type: string, format: date-time }
+    InspectionDossier:
+      type: object
+      required:
+        [
+          worksiteId,
+          inspector,
+          from,
+          to,
+          madeAt,
+          site,
+          people,
+          employers,
+          qualifications,
+          riskAssessments,
+          equipment,
+          social,
+          wellBeing,
+        ]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        inspector: { type: string, enum: [social, well-being] }
+        from: { $ref: '#/components/schemas/LocalDate' }
+        to: { $ref: '#/components/schemas/LocalDate' }
+        madeAt: { type: string, format: date-time }
+        site:
+          type: object
+          properties:
+            label: { type: string }
+            address: { type: string }
+        people:
+          type: array
+          description: Everyone assigned to the site or with time recorded there in the period.
+          items:
+            type: object
+            properties:
+              workerId: { type: string, format: uuid }
+              name: { type: string }
+              active: { type: boolean, description: A former worker's papers are not read. }
+              engagements: { type: array, items: { type: object } }
+        employers: { type: array, items: { type: object } }
+        qualifications: { type: array, items: { type: object } }
+        riskAssessments:
+          type: array
+          items: { $ref: '#/components/schemas/SiteSafetyRecord' }
+        equipment:
+          type: [array, 'null']
+          items: { $ref: '#/components/schemas/EquipmentInspection' }
+          description: Inspections of equipment at this site up to the last day; null while the register is off.
+        social:
+          type: [object, 'null']
+          properties:
+            sessions: { type: array, items: { type: object } }
+            documents: { type: array, items: { type: object } }
+            declarations: { type: array, items: { type: object } }
+        wellBeing:
+          type: [object, 'null']
+          properties:
+            toolboxTalks:
+              type: array
+              items: { $ref: '#/components/schemas/SiteSafetyRecord' }
+            temporaryMobile: { type: string, enum: ['yes', 'no', unknown] }
+            requiredKinds: { type: array, items: { type: string } }
+            noticeSentOn: { type: [string, 'null'], format: date }
+            noticeReference: { type: [string, 'null'] }
+            coordinatorAppointedOn: { type: [string, 'null'], format: date }
+            coordinatorCompany: { type: [string, 'null'] }
+    SiteSafetyRecord:
+      type: object
+      required: [id, kind, subject, doneOn]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [risk-assessment, toolbox-talk] }
+        subject: { type: string, minLength: 1, maxLength: 120 }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        doneOn: { type: string, format: date, description: Not after today. }
+        reviewOn:
+          type: [string, 'null']
+          format: date
+          description: The company's own day to look at a risk assessment again; refused for a talk.
+        recordedAt: { type: string, format: date-time, readOnly: true }
     SiteCoordination:
       description: >-
         A site's prior notice and safety coordination facts as recorded (BC23, ADR 0046). Null means not recorded;
@@ -10954,6 +11396,9 @@ components:
           regionalDust,
           regionalDewatering,
           groundPlansNote,
+          equipmentRegister,
+          accidentLog,
+          accidentYears,
           changes,
           version,
         ]
@@ -11028,6 +11473,19 @@ components:
           description: >-
             Whether the ready-to-start check notes planned ground works with no plans recorded as received (ADR 0069).
             True by default.
+        equipmentRegister:
+          type: boolean
+          description: Whether the company keeps its register of equipment inspections in Flie (BC37); off by default.
+        accidentLog:
+          type: boolean
+          description: Whether the company keeps its accident and first-aid log in Flie (BC37); off by default.
+        accidentYears:
+          {
+            type: integer,
+            minimum: 1,
+            maximum: 30,
+            description: Years a line of that log is kept; 10 by default.,
+          }
         changes:
           type: object
           required:
@@ -11044,6 +11502,8 @@ components:
               mobilityCount,
               regionalRules,
               groundPlansNote,
+              equipmentRegister,
+              accidentLog,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -11076,6 +11536,8 @@ components:
             properties:
               id: { type: string, format: uuid }
               name: { type: string }
+            equipmentRegister: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            accidentLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object

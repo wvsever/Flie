@@ -33,6 +33,7 @@ import { SitePublicContractCard } from './site-public-contract';
 import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
 import { SiteCoordinationCard } from './site-coordination';
+import { SiteSafetyRecords } from './site-safety-records';
 import { SiteZoneCard } from './site-zone';
 import { SiteSnags } from './site-snags';
 import { SitePermits } from './site-permits';
@@ -55,6 +56,7 @@ import { localToday } from '../shared/today';
     SiteQr,
     SiteRegionCard,
     SiteSafetyCard,
+    SiteSafetyRecords,
     SiteCoordinationCard,
     SiteZoneCard,
     SiteSnags,
@@ -90,6 +92,11 @@ import { localToday } from '../shared/today';
             <a class="btn" [routerLink]="['/sites', site.id, 'diary']">{{
               i18n.t('sites.diary')
             }}</a>
+            @if (admin()) {
+              <a class="btn" [routerLink]="['/sites', site.id, 'inspection']">{{
+                i18n.t('inspection.title')
+              }}</a>
+            }
           </p>
           <nav class="jump-links" [attr.aria-label]="i18n.t('sites.jumpTo')">
             @for (jump of jumps(); track jump.id) {
@@ -145,6 +152,12 @@ import { localToday } from '../shared/today';
             [siteId]="site.id"
             [canManage]="admin() && site.state === 'active'"
             [open]="site.state === 'active'"
+          />
+
+          <flie-site-safety-records
+            [siteId]="site.id"
+            [canManage]="admin()"
+            [siteActive]="site.state === 'active'"
           />
 
           <flie-site-coordination
@@ -286,6 +299,7 @@ export class SiteDetail implements OnInit {
       { id: 'crew-heading', label: 'sites.crew' },
       { id: 'site-messages-heading', label: 'crewMessages.siteTitle' },
       { id: 'site-safety-heading', label: 'siteSafety.title' },
+      { id: 'safety-records-heading', label: 'safetyRecords.title' },
       { id: 'site-coordination-heading', label: 'coordination.title' },
       ...(this.regionalRules().includes('dust')
         ? [{ id: 'site-dust-heading', label: 'siteDust.title' as const }]

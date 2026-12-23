@@ -89,6 +89,18 @@ export interface CompanyChoiceValues {
    * (ADR 0069). On by default, as accepted on 16 December 2026; each company may switch it off.
    */
   readonly groundPlansNote: boolean;
+  /**
+   * Whether the company keeps its register of equipment inspections in Flie (BC37, ADR 0111). Off
+   * by default; while off the server lists and adds none, and what is there stays.
+   */
+  readonly equipmentRegister: boolean;
+  /**
+   * Whether the company keeps its log of accidents and first aid in Flie (BC37, ADR 0112): data
+   * about a named worker's health. Off by default; while off the server lists and adds nothing.
+   */
+  readonly accidentLog: boolean;
+  /** Years a line of that log is kept, also while it is off; the company's own choice. */
+  readonly accidentYears: number;
 }
 
 /** The seven worker-screen choices, in page order; one card on the page holds them. */
@@ -140,7 +152,9 @@ export type ChoiceCard =
   | 'diaryTemperature'
   | 'mobilityCount'
   | 'regionalRules'
-  | 'groundPlansNote';
+  | 'groundPlansNote'
+  | 'equipmentRegister'
+  | 'accidentLog';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -154,6 +168,8 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'mobilityCount',
   'regionalRules',
   'groundPlansNote',
+  'equipmentRegister',
+  'accidentLog',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -192,6 +208,9 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   regionalDust: true,
   regionalDewatering: false,
   groundPlansNote: true,
+  equipmentRegister: false,
+  accidentLog: false,
+  accidentYears: 10,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -209,6 +228,8 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     mobilityCount: null,
     regionalRules: null,
     groundPlansNote: null,
+    equipmentRegister: null,
+    accidentLog: null,
   },
   version: 0,
 };
@@ -217,8 +238,9 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `paymentYears`, `workerInvoiceFields`, `diaryTemperature`, `mobilityCount`, a regional rule, a worker-screen choice, the notice count or
- * `groundPlansNote`, from a page saved before that choice existed, keeps the current value; null clears the count to
+ * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
+ * `mobilityCount`, a regional rule, `groundPlansNote`, the equipment register, the accident log or
+ * its years, from a page saved before that choice existed, keeps the current value; null clears the count to
  * unknown.
  */
 export function readChoiceValues(
@@ -280,6 +302,18 @@ export function readChoiceValues(
   if (typeof dewatering !== 'boolean') return { ok: false, field: 'regionalDewatering' };
   const groundPlansNote = body['groundPlansNote'] ?? current.groundPlansNote;
   if (typeof groundPlansNote !== 'boolean') return { ok: false, field: 'groundPlansNote' };
+  const equipmentRegister = body['equipmentRegister'] ?? current.equipmentRegister;
+  if (typeof equipmentRegister !== 'boolean') return { ok: false, field: 'equipmentRegister' };
+  const accidentLog = body['accidentLog'] ?? current.accidentLog;
+  if (typeof accidentLog !== 'boolean') return { ok: false, field: 'accidentLog' };
+  const accidentYears = body['accidentYears'] ?? current.accidentYears;
+  if (
+    typeof accidentYears !== 'number' ||
+    !Number.isInteger(accidentYears) ||
+    accidentYears < WITHHOLDING_YEARS_MIN ||
+    accidentYears > WITHHOLDING_YEARS_MAX
+  )
+    return { ok: false, field: 'accidentYears' };
   return {
     ok: true,
     values: {
@@ -299,6 +333,9 @@ export function readChoiceValues(
       regionalDust: dust,
       regionalDewatering: dewatering,
       groundPlansNote,
+      equipmentRegister,
+      accidentLog,
+      accidentYears,
     },
   };
 }
@@ -335,6 +372,9 @@ export function changedCards(
   )
     changed.push('regionalRules');
   if (before.groundPlansNote !== after.groundPlansNote) changed.push('groundPlansNote');
+  if (before.equipmentRegister !== after.equipmentRegister) changed.push('equipmentRegister');
+  if (before.accidentLog !== after.accidentLog || before.accidentYears !== after.accidentYears)
+    changed.push('accidentLog');
   return changed;
 }
 
