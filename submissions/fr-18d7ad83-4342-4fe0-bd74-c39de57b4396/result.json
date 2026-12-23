@@ -1,0 +1,1776 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2791b613c9ff8e9a9ed41f37",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-impunb"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:15:00Z",
+  "completedAt": "2026-12-23T18:38:04Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "child-labour-royal-decree-1993-03-11",
+      "sourceSha256": "d871906d2a1ba310b6e4d5435ec215d09ec871615a75ddeb1e4473a3f0ea9677"
+    },
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2016",
+      "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11",
+      "sourceSha256": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03",
+      "sourceSha256": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719"
+    },
+    {
+      "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+      "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "social-affairs-various-provisions-act-2018-12-21",
+      "sourceSha256": "07c2fe1a813a2b923068cf9de403fd3b4c7c5b96906fbafcc36c2b57cd016316"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "sourceSha256": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    }
+  ],
+  "assigned": [
+    "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
+    "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+    "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+    "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce",
+    "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+    "lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7",
+    "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8",
+    "lk-ecb35ede-df15-407e-b77d-40b916fa75a4",
+    "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+    "lk-ff882596-407a-477e-9f85-2c5ba683ca3f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
+      "inputSha256": "b63057aa9ff926d09cbc6e25d6ab6086b3db18bc4bc7983f77f9ad197ffc4009",
+      "outputSha256": "d134ed67b8f16ac64fc1c6108de2957ebebb024cffca40fc1912ddad35fd288e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "Art.65 includes the reference wage and art.67 defines average daily wage according to wage system; these contextual calculations and eligibility predicates are not established by this summary.",
+          "id": "f1",
+          "path": "/action/text",
+          "proposedCorrection": "Bound the definition and cite art.65/67 and their dependencies, without deriving a benefit amount.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Art. 65 with the reference wage is stated as a condition; the calculation of art. 67 is named as not covered.",
+          "resolutionEvidence": [
+            "p-bd2499c88bd94b78f54ae8fa",
+            "p-71afdcd8107556b947b27397"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "evidenceIds": [
+            "e4"
+          ],
+          "explanation": "e4 stops at article 104; the archived article refers specifically to §1bis and an income guarantee allowance. Exact exception scope cannot be established from the short quotation; the language versions and reform require reconciliation.",
+          "id": "f2",
+          "path": "/exceptions/1",
+          "proposedCorrection": "Quote complete operative condition and verify the referenced RD and later amendments.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The exception now quotes art. 104, § 1bis, and the income guarantee benefit in full.",
+          "resolutionEvidence": [
+            "p-bd2499c88bd94b78f54ae8fa",
+            "p-71afdcd8107556b947b27397"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71afdcd8107556b947b27397",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval.",
+        "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version",
+        "Authentic current ministerial decree, RD 25 November 1991 art.104 §1bis and 2025 reform/transitional rules. FR consolidation https://refli.be/fr/lex/1992013272 consulted; not authentic Gazette.",
+        "Corpus-wide semantic duplicate and overlap verification.",
+        "Corpus-wide semantic duplicate check.",
+        "Corpus-wide semantic equivalence comparison; no canonical duplicate established from the reviewed scope",
+        "Current authentic consolidation and royal decree article 104 paragraph 1bis, applicable benefit rules and reference wage",
+        "Independent semantic duplicate search",
+        "RD 25 November 1991 Article 29 §2 and full benefit eligibility and transitional provisions",
+        "Royal decree art. 104 §1bis, ministerial decree art. 65 and art. 67 calculation dependencies."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: unemployment-ministerial-decree-1991 (p-bd2499c88bd94b78f54ae8fa, p-71afdcd8107556b947b27397). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-b260b89ccc7bad7be8eb6470621b6e299d9efa2db76093340475511920e8313f",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "f8dd6183ab555c5bfff54e3f6e317a027b88ff6d3fc2a154f28b57e66c92d05b",
+          "originFindingId": "f2",
+          "originFindingSha256": "b3635ceee83d0f5c9469268700d1a5eb2e98a1fd2137d4c807d236bbecf088d2",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-b4e4ab2f29abc768ddcadba0cb87d299b24ca7aaa915b28dc2734f174673f71c",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "f8dd6183ab555c5bfff54e3f6e317a027b88ff6d3fc2a154f28b57e66c92d05b",
+          "originFindingId": "f1",
+          "originFindingSha256": "746be2ec240ac9b6216f5066b77c98b52646ad00ab5a646fdaf7bb3ca3f7d610",
+          "improvementFindingId": "f2"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+      "inputSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+      "outputSha256": "21505f28562031574ddf8eeb6a704e0d84e6d2575c8db20cdf08ee8dcb42232a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "Article 32 requires direct filing by contractors; Article 33 sets commission's decision clock. Separate actors and effects.",
+          "id": "f1",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Art. 32 addressed the contractors who applied and art. 33 the period for the commission. They have different actors and effects. Successors: lk-82ada32c-b579-4d47-bf7f-b7c3efdc4ce9 (the direct filing under art. 32); lk-09e75ae2-fdd2-4da0-9c27-cffa87ae8f84 (the start of the decision period under art. 33).",
+          "resolutionEvidence": [
+            "p-630755c4783a8d3868fec2d9",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b1d1808fd998b4f680cf0380",
+            "p-c367fdfbff202daaca6c5b6c",
+            "p-7c945e4f62eed0315ba621c9"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "explanation": "Transitional articles cannot sustain a current registration workflow once underlying Articles 3 and 12 are repealed.",
+          "id": "f2",
+          "missingSource": "RD 3 August 2012 NUMAC 2012003237.",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Both successors are historical and explain, with quotations of the royal decree of 3 August 2012, that arts. 32 and 33 have had nothing to derogate from since 1 September 2012.",
+          "resolutionEvidence": [
+            "p-630755c4783a8d3868fec2d9",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b1d1808fd998b4f680cf0380",
+            "p-c367fdfbff202daaca6c5b6c",
+            "p-7c945e4f62eed0315ba621c9"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "Transition expires at end of actual activation quarter. A calendar date cannot be inferred without activation evidence.",
+          "id": "f3",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Both successors end the transition at the last day of the quarter of actual activation and leave that date UNKNOWN.",
+          "resolutionEvidence": [
+            "p-630755c4783a8d3868fec2d9",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b1d1808fd998b4f680cf0380",
+            "p-c367fdfbff202daaca6c5b6c",
+            "p-7c945e4f62eed0315ba621c9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Actual central platform activation and applicable historical Article 3 prerequisites.",
+        "Actual central platform activation record",
+        "Actual platform activation evidence, historical and later art. 3 versions, original commencement and intervening provisions.",
+        "Authoritative actual platform commencement and quarter, full historical amendment chain, visual Gazette verification",
+        "Corpus-wide semantic duplicate analysis",
+        "Corpus-wide semantic duplicate review.",
+        "Corpus-wide semantic equivalence and overlap analysis.",
+        "Full semantic duplicate comparison",
+        "Historic platform operational date and transitional implementation evidence; current authentic consolidated decree; no claim that arts 32–33 themselves were formally repealed.",
+        "Historical IT platform activation record; complete Article 3 and Article 12 text.",
+        "Historical central IT platform activation record; original Article 3 and Article 12 full text.",
+        "Official evidence of central platform operational date, historical arts. 3 and 12 and repeal chain",
+        "Targeted comparison against historical and successor propositions"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: royal-decree-2007-12-27-gazette (p-630755c4783a8d3868fec2d9, p-7c945e4f62eed0315ba621c9, p-b74ad4a3ac742c2d167ca9b0); withholding-registration-royal-decree-2012-08-03 (p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above. Gaps closed by reading: \"Authentic 2012 repealing instrument in corpus\": read in the archived source withholding-registration-royal-decree-2012-08-03, passages p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c. \"Authentic Gazette/Justel copy of RD 3 August 2012 NUMAC 2012003237 arts 1–2 not available from official endpoint in this review and absent from archived source registry; public Gazette reproduction https://etaamb.openjustice.be/nl/koninklijk-besluit-van-03-augustus-2012_n2012003237.html read, corroborated by archived repeal marker.\": read in the archived source withholding-registration-royal-decree-2012-08-03, passages p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c. \"Authentic RD 3 August 2012 NUMAC 2012003237; archive binding of underlying registration repeal not established.\": read in the archived source withholding-registration-royal-decree-2012-08-03, passages p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c. \"RD 3 August 2012 NUMAC 2012003237.\": read in the archived source withholding-registration-royal-decree-2012-08-03, passages p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c.",
+      "successorIds": [
+        "lk-82ada32c-b579-4d47-bf7f-b7c3efdc4ce9",
+        "lk-09e75ae2-fdd2-4da0-9c27-cffa87ae8f84"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-a47f39549d77e7048be3a9b8549399f239a09136d086c72172d7df246799bced",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f1",
+          "originFindingSha256": "aee2c0d95f79c209fe970fa657e0cf5ad8b2e4e7c453046fcb7313eb76ca4c02",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-bb638f72de555722007b4fa097f3374da13d28482a66f02fabca3fb605082a32",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f3",
+          "originFindingSha256": "b23c0604cf6f6056749a89083b97cbd7c87b7423d5860f78ea44ae6e80dd908c",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-ff562269ede0ed0b45c2f8120df837e10f68149e316db42e2aace98d9919a3b1",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f2",
+          "originFindingSha256": "8bf294d69941b5237beb323a6c0a9445f65c647715908a11d37e5cf64e258d76",
+          "improvementFindingId": "f3"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+      "inputSha256": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+      "outputSha256": "ea1727a59ed582a2197bbb56b4aa550e53029d0070a94b5e7dcd299a1e25c2f0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "explanation": "Original Article 12 was repealed from September 2012; cannot supply a current deadline.",
+          "id": "f1",
+          "missingSource": "RD 3 August 2012 NUMAC 2012003237.",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The record is now historical: the timing gives the start on 1 January 2008 and the repeal from 1 September 2012, with quotations of the royal decree of 3 August 2012.",
+          "resolutionEvidence": [
+            "p-f7fc5fdb7213aefb75d6d304",
+            "p-7c945e4f62eed0315ba621c9",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b1d1808fd998b4f680cf0380",
+            "p-c367fdfbff202daaca6c5b6c",
+            "p-e4a5fb7d52c9ec2f51a35984"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "Article 33 changes the initial clock to receipt during the direct-filing transition; it must not be lost in a platform-filing-only rule.",
+          "id": "f2",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The successor on the period states the other starting point of art. 33 as an exception with its quotation.",
+          "resolutionEvidence": [
+            "p-f7fc5fdb7213aefb75d6d304",
+            "p-7c945e4f62eed0315ba621c9",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b1d1808fd998b4f680cf0380",
+            "p-c367fdfbff202daaca6c5b6c",
+            "p-e4a5fb7d52c9ec2f51a35984"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Decision deadline/extension and failure to comply with Article 10 §2 requests as a rejection ground are distinct legal effects.",
+          "id": "f3",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Art. 12, § 1, sets the period for the decision and, separately, a ground for refusal. Successors: lk-63d67021-8e6c-4077-88b4-9e2ae78c7eb6 (the period for deciding under art. 12, § 1); lk-b7c04136-3c6a-4dd9-bb25-e76e0feb5a8c (the ground for refusal in art. 12, § 1).",
+          "resolutionEvidence": [
+            "p-f7fc5fdb7213aefb75d6d304",
+            "p-7c945e4f62eed0315ba621c9",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b1d1808fd998b4f680cf0380",
+            "p-c367fdfbff202daaca6c5b6c",
+            "p-e4a5fb7d52c9ec2f51a35984"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "explanation": "Original §1 confirms two months from submission through enterprise counter via central platform and one-month extension on duly motivated registered notice within initial deadline; noncompliance with art. 2 and failure to respond under art. 10 §2 are rejection grounds. Transitional art. 33 substitutes receipt date for direct filings under art. 32. Consolidated art. 12 expressly records repeal effective 1 September 2012. Historical timing and operative exception need binding outside prose limitations.",
+          "id": "f4",
+          "path": "/limitations",
+          "proposedCorrection": "Bind historical validity and repeal, keep different start events separate and verify referenced art. 2 and art. 10 §2; do not expose as current registration service deadline.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The record is now historical: the timing gives the start on 1 January 2008 and the repeal from 1 September 2012, with quotations of the royal decree of 3 August 2012.",
+          "resolutionEvidence": [
+            "p-f7fc5fdb7213aefb75d6d304",
+            "p-7c945e4f62eed0315ba621c9",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b1d1808fd998b4f680cf0380",
+            "p-c367fdfbff202daaca6c5b6c",
+            "p-e4a5fb7d52c9ec2f51a35984"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a5fb7d52c9ec2f51a35984",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Actual central platform activation date and applicable historical Articles 2 and 10 §2.",
+        "Actual platform activation date",
+        "Corpus-wide semantic duplicate analysis",
+        "Corpus-wide semantic duplicate review.",
+        "Corpus-wide semantic equivalence and overlap analysis.",
+        "Full original arts. 2 and 10 §2, platform commencement, amendment chain and visual Gazette verification",
+        "Full semantic duplicate comparison",
+        "Historical article 33, actual platform date, articles 2 and 10(2), repeal instrument and original Gazette page",
+        "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 2 and art. 10 §2 and platform activation evidence.",
+        "Targeted comparison against historical and successor propositions"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: royal-decree-2007-12-27-gazette (p-f7fc5fdb7213aefb75d6d304, p-7c945e4f62eed0315ba621c9, p-b74ad4a3ac742c2d167ca9b0, p-e4a5fb7d52c9ec2f51a35984); withholding-registration-royal-decree-2012-08-03 (p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above. Gaps closed by reading: \"Authentic 2012 repealing instrument in corpus\": read in the archived source withholding-registration-royal-decree-2012-08-03, passages p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c. \"Authentic RD 3 August 2012 NUMAC 2012003237; exact archive binding not established.\": read in the archived source withholding-registration-royal-decree-2012-08-03, passages p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c. \"RD 3 August 2012 NUMAC 2012003237.\": read in the archived source withholding-registration-royal-decree-2012-08-03, passages p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c.",
+      "successorIds": [
+        "lk-63d67021-8e6c-4077-88b4-9e2ae78c7eb6",
+        "lk-b7c04136-3c6a-4dd9-bb25-e76e0feb5a8c"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-11aff3af6627b88350995da90af9be17eb0e0df94461200db69ad190e4de8255",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f3",
+          "originFindingSha256": "8fe063db1ab7af4d4b93821f06f8657d8963674c5cd0decf89a3839257d5662c",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-66714d89ecd53c2737d7e8b54b5c3347173daa96459172c3898320f155e6ef72",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f1",
+          "originFindingSha256": "90cdb16581b0b52e49dadfe94ac161fc5ec26a4684b8ffc29bf26aa71326f8e2",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-6e642b91e7ad915dbf15ed79a24e10b440b4146171358dffbd5a873ff185dace",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f2",
+          "originFindingSha256": "ec5dde7104017a10fa9a85f674c5050f4fb4dc3268d63a5883d51fa75d37c73f",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-ba3fdd6e5210224909e024bf91ec218c8b7501d93255616b5c60bd415a9de372",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+          "originResultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+          "originFindingId": "f1",
+          "originFindingSha256": "3b5a469a319020f5c7b5b0c39841fe500efadce1650f92e4f27207650dbfb2e7",
+          "improvementFindingId": "f4"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce",
+      "inputSha256": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+      "outputSha256": "e5782cf68feeeef40eaa32fc101481ed184f98efc72fe96ed923678211c3b713",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "Report and original Article 26 §1 expressly make the PC124 proviso a derogation from the preceding EUR2500 condition, not an additional requirement. Current Article 30bis §3/1 has different wording. Third-worker DIMONA statement is report context; Article 34bis not read.",
+          "id": "f1",
+          "path": "/conditions/0",
+          "proposedCorrection": "Encode alternative, not cumulative threshold, only for the historical version; independently verify Article 34bis.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The payment of provisions is now an exception to the criterion of EUR 2,500.00, limited to construction employers without contributions in the corresponding quarter of the previous year.",
+          "resolutionEvidence": [
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b5514dc807f32bfd18592e47",
+            "p-145561728582102427be2593",
+            "p-1c4f02a717c577e3790389c5",
+            "p-01fb4e9221323c1c0ea5c5c8"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Separate general RSZ debt test, construction-specific advances and fund debt criterion; preserve their conjunction and derogation logic.",
+          "id": "f2",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The report to the King describes two separate tests: debts to the National Social Security Office and debts to the subsistence-security fund. They have their own conditions and amounts. Successors: lk-c8fbc86b-1714-48fc-b130-78c369ca6b5b (the test for debts to the National Social Security Office (art. 26, § 1)); lk-cb01b96d-ef36-4400-be08-cdd0c0135102 (the test for debts to the subsistence-security fund (art. 26, § 2)).",
+          "resolutionEvidence": [
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b5514dc807f32bfd18592e47",
+            "p-145561728582102427be2593",
+            "p-1c4f02a717c577e3790389c5",
+            "p-01fb4e9221323c1c0ea5c5c8"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "explanation": "Explanatory Report to the King, not binding Article 3 despite extraction heading. Binding Article 26 §§1–2 and present Article 30bis §3/1 determine status. Report is interpretative history only.",
+          "id": "f3",
+          "path": "/action/text",
+          "proposedCorrection": "Restrict to contextual report summary and link operative historical and current rules.",
+          "resolution": "RESOLVED",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "severity": "MAJOR",
+          "resolutionNote": "The successors state the criteria from art. 26 itself and say that the report is explanatory.",
+          "resolutionEvidence": [
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b5514dc807f32bfd18592e47",
+            "p-145561728582102427be2593",
+            "p-1c4f02a717c577e3790389c5",
+            "p-01fb4e9221323c1c0ea5c5c8"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "The report says PDOK debts count from EUR 70, while original operative art. 26 §2 and later Act art. 30bis §3/1 explicitly permit no more than EUR 70; exactly EUR 70 is within the non-debtor threshold. It also omits the operative PDOK gross-wage declaration and validation requirements. The report's third-worker explanation is not reproduced in the operative art. 26 §1; art. 34bis must determine scope. Later Act §3/1 advance-payment derogation does not repeat the prior-year-quarter qualification in the retained wording. Consolidated art. 26 §§1–2 are removed; explanatory text is non-operative.",
+          "id": "f4",
+          "path": "/quantities/0",
+          "proposedCorrection": "Retain report as historical context, resolve threshold ambiguity in favor of exact operative text, separate RSZ and fund tests, bind successor statutory versions and verify art. 34bis instead of promoting explanatory wording.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The successor on the fund states the maximum of EUR 70.00 and the condition on pay data. The third-worker test is mentioned only as a statement of the report; art. 34bis was not read and stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b5514dc807f32bfd18592e47",
+            "p-145561728582102427be2593",
+            "p-1c4f02a717c577e3790389c5",
+            "p-01fb4e9221323c1c0ea5c5c8"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "explanation": "The older operative Article 26 was repealed in 2019; no current validity may be inferred from the 2007 report.",
+          "id": "f5",
+          "missingSource": "Authentic 2018 Act NUMAC 2018206244 and complete successor chain.",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The successors are historical and quote art. 47 of the Act of 21 December 2018 and the consolidation note with 1 April 2019.",
+          "resolutionEvidence": [
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b5514dc807f32bfd18592e47",
+            "p-145561728582102427be2593",
+            "p-1c4f02a717c577e3790389c5",
+            "p-01fb4e9221323c1c0ea5c5c8"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "explanation": "Report to the King explains rather than enacts the debtor tests; the binding provisions must control.",
+          "id": "f6",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The successors state the criteria from art. 26 itself and say that the report is explanatory.",
+          "resolutionEvidence": [
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b5514dc807f32bfd18592e47",
+            "p-145561728582102427be2593",
+            "p-1c4f02a717c577e3790389c5",
+            "p-01fb4e9221323c1c0ea5c5c8"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "The PC124 advance criterion is a derogation from the preceding debt ceiling, not an unconditional cumulative criterion. The archived explanatory wording expressly says so.",
+          "id": "f7",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The payment of provisions is now an exception to the criterion of EUR 2,500.00, limited to construction employers without contributions in the corresponding quarter of the previous year.",
+          "resolutionEvidence": [
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b5514dc807f32bfd18592e47",
+            "p-145561728582102427be2593",
+            "p-1c4f02a717c577e3790389c5",
+            "p-01fb4e9221323c1c0ea5c5c8"
+          ]
+        },
+        {
+          "code": "QUANTITY",
+          "explanation": "The report uses 'from EUR 70'; operative historical Article 26 §2 uses a maximum of EUR 70, so equality cannot be treated as debt exceeding that test.",
+          "id": "f8",
+          "path": "/quantities/0",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The amount is now a maximum of EUR 70.00 as in art. 26, § 2; the different wording of the report is mentioned.",
+          "resolutionEvidence": [
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b5514dc807f32bfd18592e47",
+            "p-145561728582102427be2593",
+            "p-1c4f02a717c577e3790389c5",
+            "p-01fb4e9221323c1c0ea5c5c8"
+          ]
+        },
+        {
+          "code": "QUANTITY",
+          "explanation": "Report says fund debts count from EUR70; binding original Article 26 §2 and archived Article 30bis §3/1 instead permit non-debtor classification when contributions owed do not exceed EUR70, subject to all conditions. At exactly EUR70 the wording differs. Do not encode the explanatory threshold as inclusive debtor trigger.",
+          "id": "f9",
+          "path": "/title",
+          "proposedCorrection": "Separate report wording from operative inclusive maximum EUR70, with scope and conditions.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The amount is now a maximum of EUR 70.00 as in art. 26, § 2; the different wording of the report is mentioned.",
+          "resolutionEvidence": [
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b5514dc807f32bfd18592e47",
+            "p-145561728582102427be2593",
+            "p-1c4f02a717c577e3790389c5",
+            "p-01fb4e9221323c1c0ea5c5c8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5514dc807f32bfd18592e47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-145561728582102427be2593",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+        "Authentic 2018 Act NUMAC 2018206244 and complete successor chain.",
+        "Authentic historical and current art. 34bis, full 2018 repeal/commencement, complete art. 30bis §3/1 and visual Gazette verification",
+        "Bind the archived Act 21 December 2018 art 47 and current Article 30bis debt definition; verify amendments, declarations, thresholds, advance calculation and payment plans.",
+        "Corpus-wide semantic comparison of historical propositions and successor records.",
+        "Corpus-wide semantic duplicate analysis",
+        "Corpus-wide semantic duplicate review.",
+        "Corpus-wide semantic equivalence and overlap analysis.",
+        "Full art. 34bis historical/current versions, repeal amendment footnote and original act, temporal chain and current official status; independent overlap check with operative records.",
+        "Full intervening 2007–2019 amendment history, complete current Article 30bis and Article 34bis implementing chain, and historical source-page visual verification; no complete current successor applicability attestation.",
+        "Full semantic duplicate comparison",
+        "Historical Article 34bis and complete Article 30bis debtor-test scope, fiscal and social amendment chains.",
+        "Historical Article 34bis applicable version",
+        "Historical article 34bis, operative art. 26, repeal and applicable article 30bis debt criteria; original Gazette pages",
+        "Historical/current Article 34bis, full statutory applicability context.",
+        "Non-binding explanatory report: no independent operative validity interval.",
+        "Targeted comparison against historical and successor propositions"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: royal-decree-2007-12-27-gazette (p-8587f78c7a21df03d57c618d, p-01fb4e9221323c1c0ea5c5c8, p-8ab81a58ecbbef32588927c8, p-b74ad4a3ac742c2d167ca9b0, p-1c4f02a717c577e3790389c5); social-affairs-various-provisions-act-2018-12-21 (p-b5514dc807f32bfd18592e47); royal-decree-2007-12-27 (p-145561728582102427be2593). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above. Gaps closed by reading: \"Authentic 2018 Act NUMAC 2018206244, articles 47-48: official public text previously read, current archive binding not found in registry.\": read in the archived source social-affairs-various-provisions-act-2018-12-21, passages p-b5514dc807f32bfd18592e47. \"Authentic 2018 amending Act in corpus\": read in the archived source social-affairs-various-provisions-act-2018-12-21, passages p-b5514dc807f32bfd18592e47.",
+      "successorIds": [
+        "lk-c8fbc86b-1714-48fc-b130-78c369ca6b5b",
+        "lk-cb01b96d-ef36-4400-be08-cdd0c0135102"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-605cebd6d9f54a7169b8164b6717103113be40c1d31666961a8d04728d729a26",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-61f74301cd85b380186d4f6d-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+          "originResultSha256": "8395ef1b9d664396f835b9511690a64e2997e3f25d55be9e6f51864e0537244a",
+          "originFindingId": "f3",
+          "originFindingSha256": "36753cbe51fac09f28be6ab7e8ae7d56fa594e7791f281eecfc55c59212113d0",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-67129772da24451a24c5fde93018a56815838816a9e7efb8ef95258b48e4e7fc",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f4",
+          "originFindingSha256": "0e2d75caa4e83e28df485f89d143785cd6dba85e3b4714d768407dcafd57e2d5",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-709333c32d605f3a287d33ab628ac1161f9a3327f31158f4e99a1a93097a4b18",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-61f74301cd85b380186d4f6d-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+          "originResultSha256": "8395ef1b9d664396f835b9511690a64e2997e3f25d55be9e6f51864e0537244a",
+          "originFindingId": "f1",
+          "originFindingSha256": "c0214bce5be2e23a0762135ea5f6a057c700a229d6b49e72d96b7e492b2892d0",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-8e1f30c0caf48cbc3763a5309b18ed4c4914b711ba5577c7c8953f4ea9944adb",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+          "originResultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+          "originFindingId": "f1",
+          "originFindingSha256": "9e76728fbad747ab5b37315f91b07e428d00b270690091c3fd09e66b876c7457",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-96349a3866590c95492c52a292c53c833b558a7caa04a211421355cca8f08148",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f5",
+          "originFindingSha256": "bccd632f65f5cd9bd3a8e08f3b04303cc55adcd115334899c1954e8d20c700cf",
+          "improvementFindingId": "f5"
+        },
+        {
+          "observationId": "lf-ac5b2b88402217a6caf1080f2d38c382187c193dde731a1c517bc0c96d04b09f",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f1",
+          "originFindingSha256": "372e6626f68fab83b918f11b4ea92819542006fcb31294b298f1db62b8404af6",
+          "improvementFindingId": "f6"
+        },
+        {
+          "observationId": "lf-c4caea4552501c4804f4e635ba16c2d7cce0b47cc312503081f8d21a8a9c8c1e",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f3",
+          "originFindingSha256": "7486279d882bd2e38346e47dd6817a666178b940a8ee519b0efd23cb02b083a1",
+          "improvementFindingId": "f7"
+        },
+        {
+          "observationId": "lf-c64ed64816e763f19724d41c998d1f347c8ddddce019ccbb0d371cc82fdf3514",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f2",
+          "originFindingSha256": "e023f30d28e6c8273f0e03a06f1e06b2d76b9f69ff1ced684e9131c54e9dd25a",
+          "improvementFindingId": "f8"
+        },
+        {
+          "observationId": "lf-fb76d103f0a4a9e9477e19f3be02c6f64ba5b84bb34147cafc01b9ada4f33f44",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-61f74301cd85b380186d4f6d-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+          "originResultSha256": "8395ef1b9d664396f835b9511690a64e2997e3f25d55be9e6f51864e0537244a",
+          "originFindingId": "f2",
+          "originFindingSha256": "c915581c2e82dd771d787740e473a90312de965468634ad7e9b27675022c6b05",
+          "improvementFindingId": "f9"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+      "inputSha256": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+      "outputSha256": "313802728272d2d0bc8d1ed406f78983588cf91ac59f074a797508bd6c32b4d8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "Parent approval is not employer binding force. Existing limitations acknowledge arts 26/32; preserve and verify complete 1968 Act binding and hierarchy context before employer-facing use.",
+          "id": "f1",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Art. 8 of the Act of 5 December 1968 is quoted as the basis, and a limitation separates approval from binding force.",
+          "resolutionEvidence": [
+            "p-9972530511d59e4ff1b0966e",
+            "p-8965a4b8e62645e9a98440ca",
+            "p-246b381e39651e662f3c8490",
+            "p-8b75a0431d13a6a55096730e"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "explanation": "Art 3 applies only to art 1 subcommittees; manual workers and employers; electricians exclude PC124 and certain third-party logistics except activities inseparable from trade. Art 2 identifies four bodies. Full current scope unverified.",
+          "id": "f2",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The actor names the four subcommittees and the kind of workers, and the exclusions for the electricians are stated with a quotation. The amending decree of 2023 is not archived and stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-9972530511d59e4ff1b0966e",
+            "p-8965a4b8e62645e9a98440ca",
+            "p-246b381e39651e662f3c8490",
+            "p-8b75a0431d13a6a55096730e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-246b381e39651e662f3c8490",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b75a0431d13a6a55096730e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 1985 decree and full amendment/commencement chain after 2012; complete Article 1 and Act of 5 December 1968 Articles 26 and 32.",
+        "Authentic 2023 RD 2023202257 and current consolidated 1985 decree; complete CAO Act Arts 8 and 19 and binding hierarchy, subsequent amendments and employer-specific committee scope.",
+        "Authentic 2023 amending decree and current consolidated 1985 decree, including subsequent amendments.",
+        "Complete current 1985 RD art 1 and 2023 amendment; 1968 Act arts 8, 19, 25, 26, 28, 32, 37 and binding hierarchy.",
+        "Corpus-wide canonical comparison.",
+        "Corpus-wide semantic duplicate and overlap verification.",
+        "Corpus-wide semantic duplicate review.",
+        "Current article 1 scope, post-2012 amendments and Collective Agreements Act binding-force provisions",
+        "Current authentic CAO Act Arts 8,19 and complete scope and binding provisions.",
+        "Independent semantic duplicate search",
+        "Official current consolidated 13 March 1985 decree, including the 18 April 2023 amendment (NUMAC 2023202257) and any later amendments; current Act of 5 December 1968 binding provisions."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: joint-subcommittees-royal-decree-1985-03-13 (p-9972530511d59e4ff1b0966e, p-8965a4b8e62645e9a98440ca, p-246b381e39651e662f3c8490); collective-agreements-act-1968 (p-8b75a0431d13a6a55096730e). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-152e3b36c2abea6e3620e8fd5750d3ea81782aad71335923dce344333715da29",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-bfbbcf93dcf2e07dfa7a0ab8-INITIAL_REVIEW-chatgpt-lr7d-restricted-20261216.json",
+          "originResultSha256": "85645be6ad8e1acacef43c622147fd780fd41808ce454e743298a1aca7ec9c63",
+          "originFindingId": "f2",
+          "originFindingSha256": "feca33c76e6e75cf5e6da42c333dc1ce907d97b3f78e1ee6815f723532ea086c",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-2b1ab31e17ebf1c921c7871cb181ea7baa49fe89ae6822dbd21a6503a87ccbd0",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-bfbbcf93dcf2e07dfa7a0ab8-INITIAL_REVIEW-chatgpt-lr7d-restricted-20261216.json",
+          "originResultSha256": "85645be6ad8e1acacef43c622147fd780fd41808ce454e743298a1aca7ec9c63",
+          "originFindingId": "f1",
+          "originFindingSha256": "6c6f1c1061ed4a94fbfbba915647bdfdecf075d6bf30c3a524aeb4eddfd19922",
+          "improvementFindingId": "f2"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7",
+      "inputSha256": "1846cef4c0cf7e831cd54b3b85b994b0d0300e202d516721a15eba973c60ab48",
+      "outputSha256": "75214c97b3d74daf67cd88b37ea875ba037988d5a9ae7e5fdd54409c967ca766",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "explanation": "Original Article 2 §1 has thirteen conditions. Summary omits condition 1° on natural-person establishment and legal-person constitution/seat, including equivalent treaty jurisdictions; 5° covers bankruptcy proceedings too; 7° separately restricts directors/managers/authorized representatives; 13° separately covers their five-year serious/repeated misconduct. The foreign VAT number under 3°b applies to §5 applicants without Belgian VAT number and only if such number exists. Condition 12° delegates financial criteria to a ministerial instrument. The partial list cannot be an exhaustive eligibility rule.",
+          "id": "f1",
+          "path": "/conditions",
+          "proposedCorrection": "If preserving historical checklist, reconstruct all 13 conditions and actor-specific qualifications; bind original provisions, §5 and ministerial criteria. Otherwise label as partial historical summary.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "All thirteen conditions of art. 2, § 1, are now stated with quotations, including establishment, the officers of a company, pending bankruptcy proceedings and the limited VAT exception. The financial criteria stay UNKNOWN; §§ 2 to 5 are named as not covered.",
+          "resolutionEvidence": [
+            "p-1d90a79dc6ea6073883c4dc6",
+            "p-8e3ad3ac1300f77695d06d6e",
+            "p-e3850be47fa7c1f7de2bd9a2",
+            "p-d5ce6fb1c3431e5e1f2d78b9",
+            "p-25aae485c36a402d9a2cc375",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b1d1808fd998b4f680cf0380",
+            "p-c367fdfbff202daaca6c5b6c"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "explanation": "Original bilingual extract lists 13 criteria, including natural/legal-person establishment conditions, corporate representatives' own disqualifications, ongoing bankruptcy proceedings and specific prior infringements. Several conditions only summarized. Later consolidated decree replaces art.2 with meat activities; registration arts.4–18 show repeal from 1 September 2012, and art.30bis §1(5) and §2 no longer contain registration. Historical proposition cannot impose current registration. Exact repeal of original art.2 not independently established by amendment text.",
+          "id": "f2",
+          "path": "/limitations",
+          "proposedCorrection": "Retain historical original-text record with verified end boundaries when available; distinguish abolished registration from current enterprise and withholding checks.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The record is now historical: the timing gives the start on 1 January 2008 and the repeal from 1 September 2012, with quotations of the royal decree of 3 August 2012. All thirteen conditions are stated.",
+          "resolutionEvidence": [
+            "p-1d90a79dc6ea6073883c4dc6",
+            "p-8e3ad3ac1300f77695d06d6e",
+            "p-e3850be47fa7c1f7de2bd9a2",
+            "p-d5ce6fb1c3431e5e1f2d78b9",
+            "p-25aae485c36a402d9a2cc375",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b1d1808fd998b4f680cf0380",
+            "p-c367fdfbff202daaca6c5b6c"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Original §1 conditions 1-13 include establishment/incorporation, limits on company officers, pending bankruptcy proceedings, specified five-year infringement grounds and financial-criteria ministerial instrument. The summary leaves several conditions out and compresses the foreign VAT exception; §§2-5 qualify the rule. Historical coverage must be bounded and not used as current registration law.",
+          "id": "f3",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "All thirteen conditions of art. 2, § 1, are now stated with quotations, including establishment, the officers of a company, pending bankruptcy proceedings and the limited VAT exception. The financial criteria stay UNKNOWN; §§ 2 to 5 are named as not covered.",
+          "resolutionEvidence": [
+            "p-1d90a79dc6ea6073883c4dc6",
+            "p-8e3ad3ac1300f77695d06d6e",
+            "p-e3850be47fa7c1f7de2bd9a2",
+            "p-d5ce6fb1c3431e5e1f2d78b9",
+            "p-25aae485c36a402d9a2cc375",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b1d1808fd998b4f680cf0380",
+            "p-c367fdfbff202daaca6c5b6c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d90a79dc6ea6073883c4dc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e3ad3ac1300f77695d06d6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3850be47fa7c1f7de2bd9a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5ce6fb1c3431e5e1f2d78b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25aae485c36a402d9a2cc375",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Complete Article 2 §§2–5, implementing ministerial financial criteria, historical statutory chain.",
+        "Corpus-wide semantic duplicate review.",
+        "Full semantic comparison",
+        "Historical art. 2(2)-(5), financial criteria ministerial decree, repeal chain and original Gazette pages",
+        "Original Gazette visual page verification, exact commencement and repeal of original art. 2 including intervening amendments, financial criteria ministerial instrument and income tax repeal chain.",
+        "Targeted comparison against historical and successor propositions",
+        "Visual original Gazette pages, original repeal instruments including 2011 Act and 3 August 2012 decree, fiscal registration repeal, remaining original art.2 exceptions and transition"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: royal-decree-2007-12-27-gazette (p-1d90a79dc6ea6073883c4dc6, p-8e3ad3ac1300f77695d06d6e, p-e3850be47fa7c1f7de2bd9a2, p-d5ce6fb1c3431e5e1f2d78b9, p-25aae485c36a402d9a2cc375, p-b74ad4a3ac742c2d167ca9b0); withholding-registration-royal-decree-2012-08-03 (p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above. Gaps closed by reading: \"Authentic Gazette/Justel copy of RD 3 August 2012 NUMAC 2012003237 arts 1–2 not available from official endpoint in this review and absent from archived source registry; public Gazette reproduction https://etaamb.openjustice.be/nl/koninklijk-besluit-van-03-augustus-2012_n2012003237.html read, corroborated by archived repeal marker.\": read in the archived source withholding-registration-royal-decree-2012-08-03, passages p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c.",
+      "findingMappings": [
+        {
+          "observationId": "lf-052a8d4fcd723211b87a6b77dd20f1806f368bc07fe5d5e2adc3066f55a07fce",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-1c0956c630f3e5c5925b1192-INITIAL_REVIEW-chatgpt-lr7c-20261213.json",
+          "originResultSha256": "f8d7e47a35334887b726ac6461ed1bcf541920c23a1388b4218a12d890c0d5d5",
+          "originFindingId": "f1",
+          "originFindingSha256": "89194a755ea53c8684f25d5d9e513c6047c9cb6f8a6e19392365e32ae073e533",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-bb25f94ed1086a5696fecd90f5a3b49e0def747de58810b6f63f86e2f534f0ac",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-306effbd6de9d7a92f9afd9a-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+          "originResultSha256": "fabe80c8c55621b4c93219ad546e3f536e8b9b367f991d25b7af7fdaae5185ba",
+          "originFindingId": "f1",
+          "originFindingSha256": "e6bef5b9c18b3840bd5b5d7d4e2abf5d9a75ab5a0838d934913918946a730419",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-c15467c96db9d8c1c617c49d97552374baea5df6902713c58bea6f4e5977f516",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-4a34bd09b46bccf442ff3a4d-INITIAL_REVIEW-gpt62-lr7c-20261220-1731-a7c9.json",
+          "originResultSha256": "c49a6a34f723bfa53f56ac27dfdd1f3904d54df44a1c6654fcde836482b40cc6",
+          "originFindingId": "f1",
+          "originFindingSha256": "6457411da9be8f91602b586d0b7682b2e84370826c9ea8c170b4b6f0d42fdbd6",
+          "improvementFindingId": "f3"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8",
+      "inputSha256": "adc76c8070bfd511533c7058fe71cb3541019ccf07c437151b6bd4f8918065a6",
+      "outputSha256": "8580cbfc5dcae7a663cddec6c5612344a67628959e5e971c22a4e78441459a0d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "explanation": "Article 10 applies to institutions referred to in Articles 7 §1, 8 and 9, not exclusively payment bodies. Article 7 §1 permits the joint committee to entrust all or part of administrative organization of Article 4 §§1–2 missions to expressly designated institutions; Articles 8 and 9 specify recognized unemployment and signatory-created payment bodies. Title narrows the statutory actor to benefit-paying bodies despite broader action text. Liability for sums advanced and accountability for use are distinct from employer contribution duties.",
+          "id": "f1",
+          "path": "/action/text",
+          "proposedCorrection": "Align title and actor with all expressly designated Article 7 §1, 8 and 9 institutions; retain payment examples as examples and verify designation/current applicability.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Title and actor now cover all institutions of arts. 7, § 1, 8 and 9 and are no longer limited to payment bodies.",
+          "resolutionEvidence": [
+            "p-4fe161cb23f125011cd3ef8b",
+            "p-a099c09077e60a8f8d49db6b",
+            "p-eaf5f49bd1f56fee7c7cc262",
+            "p-ad41b42967da3c1081679444",
+            "p-b6560837f44889b97e619711"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4fe161cb23f125011cd3ef8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a099c09077e60a8f8d49db6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaf5f49bd1f56fee7c7cc262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6560837f44889b97e619711",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2016 CAO layout and full applicability/extension chain, including Constructiv statutes CAO of 19 March 2026 and any subsequent amendments; generally binding decree or other applicable binding basis.",
+        "Complete authoritative statutory amendment/termination history and precise temporal effect of the 3 December 2026 binding decree (NUMAC 2026202652, published 18 December 2026); newly published decree not verified against an indexed original archive copy.",
+        "Complete relevant Article 4 benefit categories, Article 7 §2 mandate conditions, current individual implementing CAOs and institutional designations.",
+        "Corpus-wide canonical comparison.",
+        "Corpus-wide semantic duplicate and overlap verification.",
+        "Corpus-wide semantic duplicate review.",
+        "Current designating agreements and full Article 9 mandate conditions.",
+        "Designation agreements under article 7, 2026 Constructiv amendment and binding decree",
+        "Full Article 4 benefit and Article 7 §2 mandate context; current implementing CAOs and actual designations; generally binding decree for 134501 itself and subsequent amendments; authentic status and visual verification of 199672.",
+        "Independent semantic duplicate search"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: constructiv-statutes-cao-2016 (p-4fe161cb23f125011cd3ef8b, p-a099c09077e60a8f8d49db6b, p-eaf5f49bd1f56fee7c7cc262); constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11 (p-ad41b42967da3c1081679444); constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03 (p-b6560837f44889b97e619711). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-4e727f3308070e16a01f284d69f3426c02dcf350e3ff8610ad8b7e405881420c",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-56d3a282bf202e3d0b56e948-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json",
+          "originResultSha256": "8a28f0acd46eff1233d6857471be3b6a9bc56148c2e3dc39ced6d8bf373210e9",
+          "originFindingId": "f1",
+          "originFindingSha256": "ce643d2cbbabaacc5690e8e0dba7627dd37f964e58c856c87d87dbfe2133b321",
+          "improvementFindingId": "f1"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ecb35ede-df15-407e-b77d-40b916fa75a4",
+      "inputSha256": "d1b16573d3484256411a232eb025d22f76fd6097cf54d9746dc20849737291f3",
+      "outputSha256": "78a68f37cef1832565ee5d8a5a3e5fc53d0d6cfe232fa5f84a53f36348b5484e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "Specific conditions must be read with statutory implementing limits on duration, rest and frequency in RD 11 March 1993 arts. 2–4.",
+          "id": "f1",
+          "path": "/limitations",
+          "proposedCorrection": "Link and independently verify the implementing constraints; do not infer unfettered discretion.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The general limits of arts. 2 to 4 of the royal decree of 11 March 1993 are stated with quotations.",
+          "resolutionEvidence": [
+            "p-45521bacb179f4b394b39679",
+            "p-5d0a561bb84f5e46f9d4566b",
+            "p-732901de47fb9a9845ea42ae",
+            "p-92b5173d1902ce9781b8aa53",
+            "p-2963a3cf06d5e994133f8329",
+            "p-1a55b4465805b327a3a6bfe7"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "explanation": "Article 7.2 includes advertising recordings and photo sessions. A qualifying promotional activity may make the special conditions relevant for a construction organiser, without allowing ordinary child construction work.",
+          "id": "f2",
+          "path": "/limitations",
+          "proposedCorrection": "Conditional product relevance, restricted pending correction.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The statement about construction was replaced: ordinary construction labour is outside the list of art. 7.2, but advertising recordings and photo sessions are inside it.",
+          "resolutionEvidence": [
+            "p-45521bacb179f4b394b39679",
+            "p-5d0a561bb84f5e46f9d4566b",
+            "p-732901de47fb9a9845ea42ae",
+            "p-92b5173d1902ce9781b8aa53",
+            "p-2963a3cf06d5e994133f8329",
+            "p-1a55b4465805b327a3a6bfe7"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e5"
+          ],
+          "explanation": "Quoted e2 omits preparation/waiting/rest/travel; none of e1–e5 establishes supervision/care, expert examination/guidance or protective measures; e5 omits due weight to child's view by age and maturity. Full p-45521bacb179f4b394b39679 establishes these elements, with extraction defects.",
+          "id": "f3",
+          "path": "/action/text",
+          "proposedCorrection": "Re-extract and quote all operative paragraphs 2.1–2.7 in legible source.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Points 2.1 to 2.7 are stated separately, each with its full quotation.",
+          "resolutionEvidence": [
+            "p-45521bacb179f4b394b39679",
+            "p-5d0a561bb84f5e46f9d4566b",
+            "p-732901de47fb9a9845ea42ae",
+            "p-92b5173d1902ce9781b8aa53",
+            "p-2963a3cf06d5e994133f8329",
+            "p-1a55b4465805b327a3a6bfe7"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "Art. 7.8(2.7) requires age/maturity-appropriate weight to child's opinion; art. 7.3(1.4) applicant undertakes compliance with special conditions. Do not reduce to binary consent or confuse actor.",
+          "id": "f4",
+          "path": "/conditions",
+          "proposedCorrection": "Separate official and applicant obligations; include child-opinion qualifier and parent consent framework.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Point 2.7 is stated in full, and the undertaking of the applicant under art. 7.3, 1.4, is a separate condition.",
+          "resolutionEvidence": [
+            "p-45521bacb179f4b394b39679",
+            "p-5d0a561bb84f5e46f9d4566b",
+            "p-732901de47fb9a9845ea42ae",
+            "p-92b5173d1902ce9781b8aa53",
+            "p-2963a3cf06d5e994133f8329",
+            "p-1a55b4465805b327a3a6bfe7"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "The consent formulation omits the requirement to give appropriate weight to the child's opinion according to age and maturity, article 7.8 §2.7.",
+          "id": "f5",
+          "path": "/action/text",
+          "proposedCorrection": "Include the age/maturity weighting and maintain distinction from parental permission.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "Point 2.7 is stated in full, with the weight given to the opinion of the child according to age and maturity.",
+          "resolutionEvidence": [
+            "p-45521bacb179f4b394b39679",
+            "p-5d0a561bb84f5e46f9d4566b",
+            "p-732901de47fb9a9845ea42ae",
+            "p-92b5173d1902ce9781b8aa53",
+            "p-2963a3cf06d5e994133f8329",
+            "p-1a55b4465805b327a3a6bfe7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45521bacb179f4b394b39679",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d0a561bb84f5e46f9d4566b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-732901de47fb9a9845ea42ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92b5173d1902ce9781b8aa53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2963a3cf06d5e994133f8329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a55b4465805b327a3a6bfe7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act of 18 December 2025, dossier 2025-12-18/06, Article 122, and Royal Decree of 19 April 2026 defining light work under Article 7.15, including exact application dates and scope.",
+        "Act of 18 December 2025, dossier 2025-12-18/06, Article 122, and Royal Decree of 19 April 2026 defining light work under Article 7.15, including exact application dates and scope. Royal Decree of 11 March 1993 concerning child labour, current general conditions and implementing scope of Articles 7.3-7.5.",
+        "Act of 5 August 1992 concerning child labour, dossier 1992-08-05/42, published 28 August 1992; original commencement instrument and full amending/implementing chain. Official Justel consolidated Labour Act NUMAC 1971031602, updated 1 June 2026, has matching provision annotations but does not independently establish a complete interval through 16 December 2026.",
+        "Complete official amendment, repeal and implementing-instrument chain after the 1 June 2026 consolidation; 1992 amending Act and commencement history. Article 7.15 new light-work regime independently checked in Justel and FPS guidance; authentic implementing RD of 19 April 2026 NUMAC 2026201020 not retrieved from official endpoint.",
+        "Corpus-wide semantic duplicate and overlap comparison.",
+        "Corpus-wide semantic duplicate comparison.",
+        "Corpus-wide semantic duplicate verification not completed.",
+        "Current archived Royal Decree 11 March 1993 NUMAC 1993012160 and its complete amendments, general age-specific conditions, and competent official designation.",
+        "Current arts. 7.2–7.5, binding general conditions and competent official designation, later amendments; distinct art. 7.15 and RD 19 April 2026 not fully reviewed.",
+        "Current corpus semantic overlap comparison",
+        "Current implementing conditions, designation of competent official and complete amendment chain.",
+        "Current versions of Labour Act and implementing RD, delegated activity scope and applicable amendments.",
+        "General conditions and procedure under articles 7.3 to 7.5, implementing royal decrees and later amendment check",
+        "Independent semantic duplicate search",
+        "Labour Act arts. 7.2,7.3,7.8 and implementing general conditions/current versions.",
+        "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified.",
+        "Royal Decree 11 March 1993 and current amendments",
+        "Royal Decree of 11 March 1993 concerning child labour, current general conditions and implementing scope of Articles 7.3-7.5."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: labour-act-1971 (p-45521bacb179f4b394b39679, p-5d0a561bb84f5e46f9d4566b, p-732901de47fb9a9845ea42ae); child-labour-royal-decree-1993-03-11 (p-92b5173d1902ce9781b8aa53, p-2963a3cf06d5e994133f8329, p-1a55b4465805b327a3a6bfe7). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-1ec14f70855536462cb430e2268458b79d5bfe21f692f3412a7b49efae287266",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-36e31f3add2bbc11bce362ce-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+          "originResultSha256": "517440f7abeebf8cb38e06f3ac0767af45fc48633df44c3f13b42d9c10c4af2e",
+          "originFindingId": "f2",
+          "originFindingSha256": "cefb31655fcd0089769d2996eff059af64096dd76bc51bc2c30391f3db901125",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-6bf1844bf9abc79d6366db4ab4dbdc8e146c9b549c04ec84b6102153e0552838",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+          "originFindingId": "f3",
+          "originFindingSha256": "faa4bc61a8d76b2b9803d525e1a9f98579b6eead9e02664cc43b7bb7dff93f6f",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-6cdde54c369687c82197949759526c0eebefaa0b7de0dcc2e511b34694f4ac5a",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+          "originFindingId": "f1",
+          "originFindingSha256": "decc02a5671e8d1b871fa9e62545331afe142535d11f17cdc9250833354cbaaa",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-6db863fbf7fcaafd3d4109741b02c136987bed767eaf23a54bb088b392ff0e43",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+          "originFindingId": "f2",
+          "originFindingSha256": "09c7ab81cef1be54a5e853e7a68d58542bc150647683bd17336f089157add2fd",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-99e98dda46b4177722cf0feac4321706117d04772f264abda9f12d77ad22a336",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-36e31f3add2bbc11bce362ce-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+          "originResultSha256": "517440f7abeebf8cb38e06f3ac0767af45fc48633df44c3f13b42d9c10c4af2e",
+          "originFindingId": "f1",
+          "originFindingSha256": "c9c93b92d07e8fdd1fcaab9a15186b85ded766559d5436f1bda33e380d4a5ff4",
+          "improvementFindingId": "f5"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+      "inputSha256": "bd73be210bcb0330c4714c56263673308c32e4da45528d3dd47f4ebcc012151e",
+      "outputSha256": "d1514a7a155e6f11739fb9b1b0b19dc0415484d57a1ff13cd3e9e17051857ee8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "Full historical Art 30bis scope and transition/exception chain.",
+          "id": "f1",
+          "path": "/",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The successor on the main contractor states arts. 30, 31, 38 and 39 with quotations. The other persons treated as contractor in art. 30bis, § 7, are named as not covered.",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        },
+        {
+          "code": "QUANTITY",
+          "explanation": "The Report to the King says declarations start at EUR 25,000 total invoice value. Original binding Article 31 instead exempts contractors with NO subcontractor only when the total entrusted works amount EXCLUDING VAT is below EUR 25,000. The proposition reproduces the report faithfully but states the simplified amount as an unconditional legal condition; that is materially misleading even historically.",
+          "id": "f2",
+          "path": "/conditions/0",
+          "proposedCorrection": "Distinguish report wording from operative rule; preserve explanatory record as contextual and link to binding historical threshold.",
+          "resolution": "RESOLVED",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "severity": "MAJOR",
+          "resolutionNote": "The exemption is now stated from art. 31: no subcontractor and a total below EUR 25,000.00 excluding VAT. The amounts since 1 January 2014 are in the timing.",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "explanation": "The original threshold was replaced from 1 January 2014 by EUR 30,000 without subcontractor and EUR 5,000 with one subcontractor, under Article 31 as amended. Do not apply the historical report amount to current work.",
+          "id": "f3",
+          "path": "/quantities/0",
+          "proposedCorrection": "Restrict temporal scope; link current binding rules.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The amounts of the royal decree of 21 December 2013 in force from 1 January 2014 are in the timing, quoted from the consolidation, and the record is historical.",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Main contractor declaration and subcontractor notice are distinct actors and consequences.",
+          "id": "f4",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The report to the King describes the declaration of works by the main contractor and, separately, the written notice of subcontractors to the main contractor. They have different actors and consequences. Successors: lk-37a59092-809d-42d6-92e6-07e7f84dd011 (the declaration of works by the main contractor); lk-bf8ce04c-8404-4908-8409-78eaef6dc3f5 (the written notice of subcontractors to the main contractor).",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "A contractor using a subcontractor was outside that exemption even below the amount; the private-principal exception must not remove contractor obligations.",
+          "id": "f5",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The exemption is limited to contractors without a subcontractor, and works with a subcontractor are named as not exempt. The remark on private individuals leaves the duty of the contractor intact.",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "explanation": "The Report to the King is explanatory, not the operative Article 31.",
+          "id": "f6",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The successors separate the report from the binding articles and say that the articles prevail.",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "explanation": "The cited text is a Report to the King, not an operative Article 3 despite the mechanical passage heading. The report can aid interpretation but does not independently establish a contractor obligation.",
+          "id": "f7",
+          "path": "/action/text",
+          "proposedCorrection": "Classify as explanatory/contextual reference, not an executable obligation.",
+          "resolution": "RESOLVED",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "severity": "MAJOR",
+          "resolutionNote": "The successors separate the report from the binding articles and say that the articles prevail.",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        },
+        {
+          "code": "QUANTITY",
+          "explanation": "The report's general EUR 25,000 invoice threshold conflicts with operative Article 31: the exemption required no subcontractor and a total excluding VAT strictly below EUR 25,000.",
+          "id": "f8",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The exemption is now stated from art. 31: no subcontractor and a total below EUR 25,000.00 excluding VAT. The amounts since 1 January 2014 are in the timing.",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "explanation": "Report-to-the-King content and the operative transitional clause are combined as an obligation. The operative law and explanatory material must remain distinct; consolidated art. 31 also shows thresholds of EUR 30000 and EUR 5000 under different subcontractor predicates from 2014.",
+          "id": "f9",
+          "path": "/action/text",
+          "proposedCorrection": "Retain the historical report as context, separate the operative rules and historical validity; do not substitute current thresholds without full current scope and temporal verification.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The successors separate the report from the binding articles and say that the articles prevail.",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "The condition says only sites of at least EUR 25000 need declarations. Original operative art. 31 exempts only contractors not using a subcontractor when entrusted works total below EUR 25000 excluding VAT. A smaller site with a subcontractor is not exempt under that provision. The explanatory report is not the operative law.",
+          "id": "f10",
+          "path": "/conditions/0/text",
+          "proposedCorrection": "Label the report threshold as an attributed simplification and separately bind original art. 31 with no-subcontractor and excluding-VAT predicates; do not use the report's total-invoice wording as binding.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The exemption is limited to contractors without a subcontractor, and works with a subcontractor are named as not exempt. The remark on private individuals leaves the duty of the contractor intact.",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "explanation": "The source is explanatory; operative Articles 30-31 and 38-39 must define the obligation and historical applicability.",
+          "id": "f11",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The successors separate the report from the binding articles and say that the articles prevail.",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "explanation": "The 2014 amendment replaced the EUR 25,000 figure with distinct exemptions by subcontractor count; historical threshold must not be used now.",
+          "id": "f12",
+          "missingSource": "RD 21 December 2013 NUMAC 2013207188; current amendment chain.",
+          "path": "/quantities/0",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The amounts of the royal decree of 21 December 2013 in force from 1 January 2014 are in the timing, quoted from the consolidation, and the record is historical.",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        },
+        {
+          "code": "QUANTITY",
+          "explanation": "Original Article 31 contradicts the generalised EUR 25,000 exemption in the report: no subcontractor and amount excluding VAT are necessary.",
+          "id": "f13",
+          "path": "/quantities",
+          "proposedCorrection": "Restrict historical threshold to original statutory conditions; distinguish report and operative text.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The exemption is now stated from art. 31: no subcontractor and a total below EUR 25,000.00 excluding VAT. The amounts since 1 January 2014 are in the timing.",
+          "resolutionEvidence": [
+            "p-3d00096320c87b5e785840f7",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-2846003fe10ab52a8ea7e457",
+            "p-932230bae82cddc3a1f7442d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d00096320c87b5e785840f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "2013 RD NUMAC 2013207188, official public text previously read; exact acquisition and current-law successor chain not established.",
+        "A legal-force classification for non-operative explanatory sources is not represented by the present enum.",
+        "Authoritative original amending instruments and complete current version chain; archived bilingual extraction and consolidated text reviewed, original PDF page image and intervening amendments not independently verified.",
+        "Complete current article 30bis(7)-(9), current article 30 and applicable 2026/2027 Catena transitional and sector-specific provisions.",
+        "Complete historical arts. 30-31 context, current art. 30bis scope/exception chain and post-2026 declaration reforms not fully verified.",
+        "Contemporaneous Article 30bis §7 and full transition and exceptions.",
+        "Corpus-wide semantic duplicate and overlap verification.",
+        "Corpus-wide semantic duplicate review.",
+        "Corpus-wide semantic duplicate search and canonicalisation.",
+        "Corpus-wide uniqueness search not completed.",
+        "Full contemporaneous Article 30bis and transition/exception chain; no complete current scenario assessment.",
+        "Full historical Art 30bis scope and transition/exception chain.",
+        "Operative arts. 30-31 and article 30bis in applicable historical/current versions, amendment chain and original Gazette pages",
+        "RD 21 December 2013 NUMAC 2013207188; current amendment chain.",
+        "Targeted comparison against historical and successor propositions"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: royal-decree-2007-12-27-gazette (p-189afc8ccc76624d88bdc10b, p-599b4848b7d9479eb122ba17, p-5389eafb9fed0852c2824c93, p-3d00096320c87b5e785840f7, p-36eec66f7039f2e84b3645d6, p-78f66be892dbd91170cfacaf); royal-decree-2007-12-27 (p-2846003fe10ab52a8ea7e457); social-security-act-1969 (p-932230bae82cddc3a1f7442d). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "successorIds": [
+        "lk-37a59092-809d-42d6-92e6-07e7f84dd011",
+        "lk-bf8ce04c-8404-4908-8409-78eaef6dc3f5"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-0cf16cc18e6d03f6526e37b33fe1a195a97e7f888b78528f53ff29c6d161c4a5",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-ad3aa46497c51967f0b4dba6-INITIAL_REVIEW-chatgpt-lr7c01-reconcile-20261214.json",
+          "originResultSha256": "a69636995b9c8f5af0f10ca30965f352df1a030d57c2053d19415cd9396265d9",
+          "originFindingId": "f2",
+          "originFindingSha256": "d58731404ca6f15ab3b2dcc23218851ca16f4c7a84d2bdd6da8f74507a3fdef8",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-1291162c554f0cc22c8c850361b7b9ffe151ff3e5fe9678aa384891c7078d058",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-e1082051807fa126f289e3b5-INITIAL_REVIEW-chatgpt-lr7c-20261213.json",
+          "originResultSha256": "4f6996ceab409da9692fc8645555d63ba49f339653802e4e313cd8ad5a6b9d70",
+          "originFindingId": "f1",
+          "originFindingSha256": "1ead25763ccc11a4550e68847dd0aec7ceb5455d6fad490af866d675c70bdeca",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-17c037519a06110018f1db3c4946416bf52c9863643de221334dc413429eaeae",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-e1082051807fa126f289e3b5-INITIAL_REVIEW-chatgpt-lr7c-20261213.json",
+          "originResultSha256": "4f6996ceab409da9692fc8645555d63ba49f339653802e4e313cd8ad5a6b9d70",
+          "originFindingId": "f3",
+          "originFindingSha256": "a626923edf05f63ca774abd7a30b3b84347fc4a21cd4dfca35a88b6a7bf80d86",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-1d50a18e14d01546485126dd48280d7e99563464a95fbf070cb8958eb584979d",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f5",
+          "originFindingSha256": "48a55828412a303dd7d4c36ba8fc36978a1b42693d8121793b68b37550b1e9b0",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-228a8795f5bc8d63ed831ee965161c26c1c47822277167d77a62acbf8144018d",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f2",
+          "originFindingSha256": "877a389596a69562a46311d826ad34a604d83350cc96fb2c866d48ed94000a86",
+          "improvementFindingId": "f5"
+        },
+        {
+          "observationId": "lf-27c677dd6e1090d32137eca87e982288d47d3b198634da332883af90ce632e7a",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-ad3aa46497c51967f0b4dba6-INITIAL_REVIEW-chatgpt-lr7c01-reconcile-20261214.json",
+          "originResultSha256": "a69636995b9c8f5af0f10ca30965f352df1a030d57c2053d19415cd9396265d9",
+          "originFindingId": "f4",
+          "originFindingSha256": "30180ed8565f957e5aa0140ddc00ee34dde6d5859db100f8ba2353ce58033987",
+          "improvementFindingId": "f6"
+        },
+        {
+          "observationId": "lf-2ea99196ffd61e025fc8e443cb1bece4676b2bc7d627e8d7bb063037ede6a470",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-e1082051807fa126f289e3b5-INITIAL_REVIEW-chatgpt-lr7c-20261213.json",
+          "originResultSha256": "4f6996ceab409da9692fc8645555d63ba49f339653802e4e313cd8ad5a6b9d70",
+          "originFindingId": "f2",
+          "originFindingSha256": "0964a2b765f74a10b8c49135099ebf1a55c01c1ed946196de4c367c71892bdef",
+          "improvementFindingId": "f7"
+        },
+        {
+          "observationId": "lf-30f1a62cdbd88962ac0bf6bae60d3ea4946661529265658b160a186912463bee",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f1",
+          "originFindingSha256": "c4d4e039cae05d3eac63bf3fa7d068b8bd5b248a0086e1395b3fd7b885d60c20",
+          "improvementFindingId": "f8"
+        },
+        {
+          "observationId": "lf-38c98698743009ea42bcdb8e631f261f95e068426c1edbf41a4c3b2c1b6775a8",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "e8b98c3da4c8386caba4a18660208e4ccc8f9a435608574b0b837f9421da6525",
+          "originFindingId": "f2",
+          "originFindingSha256": "9a20be6eb6fc091d1278c4bb29745ec26f52d56104c2e64f7c160be36dd6dc1b",
+          "improvementFindingId": "f9"
+        },
+        {
+          "observationId": "lf-6e56f9988b1a45ca36cc623f9bceacf8348b70868094d1d8ed742f894ae52060",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "e8b98c3da4c8386caba4a18660208e4ccc8f9a435608574b0b837f9421da6525",
+          "originFindingId": "f1",
+          "originFindingSha256": "f769e4b62ec31cc819ad438a421cf91128b792c7abeaebe3ffeee6d399775c3a",
+          "improvementFindingId": "f10"
+        },
+        {
+          "observationId": "lf-92ba9069ca8a12572ebf9d181c7f808135ebee50da548494f5861a0e667c712a",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f3",
+          "originFindingSha256": "bf97e064b90603237a44dec5142de1131a5d01249bb7f41d8fc36cb892515596",
+          "improvementFindingId": "f11"
+        },
+        {
+          "observationId": "lf-b0ba0924387af8f0d311698a01809523129eac55b473d7819813e65e951b7779",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9e3803f11902c143920df0d0-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+          "originResultSha256": "2795b13d1a52c3d322aa8689b85f44e9d03439544ae10aeef5e5a3e54fbcbc3f",
+          "originFindingId": "f4",
+          "originFindingSha256": "e3a411492f148870ca470c64a739563f6d8e34dc1cfa6637f00bd22f4b5a4d4d",
+          "improvementFindingId": "f12"
+        },
+        {
+          "observationId": "lf-d7396aea84f46a2d627bc1a196eefee973d2d7427eadb218399feac4de978712",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-ad3aa46497c51967f0b4dba6-INITIAL_REVIEW-chatgpt-lr7c01-reconcile-20261214.json",
+          "originResultSha256": "a69636995b9c8f5af0f10ca30965f352df1a030d57c2053d19415cd9396265d9",
+          "originFindingId": "f3",
+          "originFindingSha256": "2eb7865a6120b8cc5cad05a73500aad5e084eddb11e696de7fbf8c3e1535b736",
+          "improvementFindingId": "f13"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ff882596-407a-477e-9f85-2c5ba683ca3f",
+      "inputSha256": "8b11c971c3018d8d259d53adbb6609310b15eff0030dbd9e44910f07b8cdfc39",
+      "outputSha256": "64245e090330b250da9b22ea503d9a03eaa493718e03d55109a70b846cff25f8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "explanation": "Original bilingual extracted text supports request for missing documents or data unavailable in accessible public databases, and deadline set by enterprise counter, not fixed days. Consolidated art.5 records repeal by 3 August 2012 decree art.1 effective 1 September 2012. Current registration workflow cannot be inferred. Prior-review exposure acknowledged.",
+          "id": "f1",
+          "path": "/limitations",
+          "proposedCorrection": "Preserve historical context with repeal boundary; never use as current registration document deadline.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The record is now historical: the timing gives the start on 1 January 2008 and the repeal from 1 September 2012, with quotations of the royal decree of 3 August 2012.",
+          "resolutionEvidence": [
+            "p-b04df1aafecf56af98f92134",
+            "p-1970196a4b92568123f0d381",
+            "p-8eac12a61656e65e57edb4c5",
+            "p-a2c384e0d588b4b090f12f96",
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-b1d1808fd998b4f680cf0380",
+            "p-c367fdfbff202daaca6c5b6c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b04df1aafecf56af98f92134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1970196a4b92568123f0d381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eac12a61656e65e57edb4c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2c384e0d588b4b090f12f96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Corpus-wide semantic comparison",
+        "Full semantic comparison",
+        "Historical art. 5(2), art. 3 procedure, repeal instrument and original Gazette page",
+        "Original Gazette PDF visual verification and complete historical amendment/transitional history; current distinct registration and withholding regimes are outside this review.",
+        "Original Gazette visual page verification; authentic decree 2012-08-03/08 art. 1 and commencement chain for original art. 5.",
+        "Original repealing instrument and transition, visual verification of Gazette pages and current alternative workflows",
+        "Targeted comparison against historical and successor propositions"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: royal-decree-2007-12-27-gazette (p-b04df1aafecf56af98f92134, p-1970196a4b92568123f0d381, p-8eac12a61656e65e57edb4c5, p-a2c384e0d588b4b090f12f96, p-b74ad4a3ac742c2d167ca9b0); withholding-registration-royal-decree-2012-08-03 (p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above. Gaps closed by reading: \"Authentic Gazette/Justel RD 3 August 2012 NUMAC 2012003237 arts 1–2; public Gazette reproduction and archived consolidation corroborate repeal.\": read in the archived source withholding-registration-royal-decree-2012-08-03, passages p-b1d1808fd998b4f680cf0380, p-c367fdfbff202daaca6c5b6c.",
+      "findingMappings": [
+        {
+          "observationId": "lf-40bdbfcca64775c43c1e00481c71e9d5c2fb82b8264a4c17019246cfd8684be1",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-306effbd6de9d7a92f9afd9a-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+          "originResultSha256": "fabe80c8c55621b4c93219ad546e3f536e8b9b367f991d25b7af7fdaae5185ba",
+          "originFindingId": "f1",
+          "originFindingSha256": "f62f6a4488fbde8861c1c7254b46416f58ee7576ce2c5683611d3e79698cda9f",
+          "improvementFindingId": "f1"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-9284ce80-59d6-4895-a23d-c39a2508ad8f, fr-dd5818fc-d8ea-4353-9b13-8cd42665f56b, fr-fcec2d54-5daa-4893-beae-62edebb5ce13, fr-5e0c1b20-da41-408f-95c0-1141b72bc509, fr-38b4af43-4b88-4c2d-aa72-413480833d52; all 18 records of this package valid"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-9284ce80-59d6-4895-a23d-c39a2508ad8f, fr-dd5818fc-d8ea-4353-9b13-8cd42665f56b, fr-fcec2d54-5daa-4893-beae-62edebb5ce13, fr-5e0c1b20-da41-408f-95c0-1141b72bc509, fr-38b4af43-4b88-4c2d-aa72-413480833d52; all 18 records of this package valid"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-d96680e2-d5df-42d5-bd3e-f704f506c49e, fr-eef87fc3-e078-48ad-b160-7839435f02dc, fr-d1796309-9f46-4c6c-aee5-0a37b8badf2d, fr-aab91e02-f2f8-4799-8637-d53860ccccae, fr-24d236d8-cbc9-45dd-bb1f-6a3d315ecd74; all 18 records of this package valid"
+    }
+  ],
+  "notes": "Corrections by a session that wrote these revisions and may not review them.",
+  "remediationClaim": {
+    "fence": 1022,
+    "findingTargetsSha256": "0a491940d8ed376f842073018b9bb8135603dae4e2d6acbcd34a88b2bf92b871"
+  }
+}
