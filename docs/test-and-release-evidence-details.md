@@ -2482,3 +2482,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Suites:** backend 553 unit, 1,034 in workerd and 21 on Node.js; Angular 964; type checks and lint passed. Backup rehearsal 18/18 and Node.js host rehearsal 15/15.
 - **First download:** 299.29 kB of 300 kB, unchanged.
 - **Not covered:** the accessibility gate scans the empty page in three languages and a filled page only in English; the other browser tests and the demo walk (left to hosted CI), a real AI agent, a native speaker's review of the Dutch and French texts, and a deployed installation.
+
+## EV-410b0852-6813-4c2c-a881-6e42a213f3a8
+
+**Proposed withholding on a payment (BC34)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/withholding-proposal-rules.spec.ts`: RSZ only, tax only, both, all three with the RSVZ part dropped, part of an invoice, rounding, certificates and their 20 days, €7,143 exactly and one cent less, the day before and of the RSVZ start, no amount for an advance or a credit note, and the file.
+- **Screen:** `withholding-proposal.spec.ts` and `payment-advice.spec.ts`: a changed amount is kept until the payment changes, more than the payment is refused, another company starts empty, and a stale check gives no proposal.
+- **Browser:** `tests/e2e/withholding-checks.spec.ts`, 8 tests on mobile and desktop Chromium passed, with Axe on the filled-in proposal, the download and no request other than reading.
+- **Not covered:** a specialist's or a native speaker's review; saved evidence per payment, which is not built.

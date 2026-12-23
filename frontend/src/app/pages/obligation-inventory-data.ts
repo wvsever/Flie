@@ -329,7 +329,7 @@ export const INVENTORY: readonly Obligation[] = [
     rules: [],
     registers: ['REG-d2071c64-671b-403c-ba2f-cf46b0781181'],
     tickets: ['BC3', 'BC34'],
-    adrs: ['0041', '0053'],
+    adrs: ['0041', '0053', '0073'],
   },
   {
     id: 'OBL-b62df75a-f6f9-4438-96dc-7ee2927dc97e',
@@ -358,7 +358,7 @@ export const INVENTORY: readonly Obligation[] = [
     rules: [],
     registers: ['REG-d2071c64-671b-403c-ba2f-cf46b0781181'],
     tickets: ['BC3', 'BC34'],
-    adrs: ['0041', '0053'],
+    adrs: ['0041', '0053', '0073'],
   },
   // Subcontractors, posted workers and other companies' crews
   {
