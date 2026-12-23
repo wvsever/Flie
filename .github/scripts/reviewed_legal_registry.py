@@ -25,6 +25,8 @@ def render_registry_entry(source, archive_sha256):
     if source["format"] in {"html", "pdf"}:
         fields.append(("ext", source["format"]))
     fields.append(("sha256", archive_sha256))
+    if "recopyOf" in source:
+        fields.append(("recopyOf", source["recopyOf"]["sourceId"]))
     prefix, suffix = "const sources = [\n", "];\n"
     entry = "  {\n" + "".join("    " + key + ": " + ts_string(value) + ",\n"
                               for key, value in fields) + "  },\n"
@@ -37,3 +39,17 @@ def render_registry_entry(source, archive_sha256):
     if not formatted.startswith(prefix) or not formatted.endswith(suffix):
         raise ValueError("UNEXPECTED_REGISTRY_FORMAT")
     return formatted[len(prefix):-len(suffix)].removesuffix("\n")
+
+
+def reviewed_blank_pages(source):
+    """Physical PDF pages the independent review found completely empty, or an empty list."""
+    pages = source.get("reviewedBlankPages", [])
+    if (not isinstance(pages, list) or any(type(p) is not int or p < 1 for p in pages)
+            or pages != sorted(set(pages)) or (pages and source.get("format") != "pdf")):
+        raise ValueError("invalid reviewed blank pages")
+    return pages
+
+
+def expected_extraction(source):
+    """The indexer flags every page without text; only reviewed blank pages explain such a gap."""
+    return "EXTRACTED_WITH_GAPS" if reviewed_blank_pages(source) else "EXTRACTED"
