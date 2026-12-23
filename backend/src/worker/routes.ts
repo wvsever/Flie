@@ -64,6 +64,7 @@ export type RouteId =
   | 'workerCategories.list'
   | 'economicUnemployment.get'
   | 'economicUnemployment.days.create'
+  | 'economicUnemployment.crewDays.create'
   | 'economicUnemployment.day.delete'
   | 'economicUnemployment.notices.create'
   | 'economicUnemployment.notice.update'
@@ -431,6 +432,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/economic-unemployment/days',
     methods: { POST: 'economicUnemployment.days.create' },
+  },
+  {
+    path: '/economic-unemployment/crew-days',
+    methods: { POST: 'economicUnemployment.crewDays.create' },
   },
   {
     path: '/economic-unemployment/days/:id',

@@ -2444,6 +2444,51 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /economic-unemployment/crew-days:
+    post:
+      operationId: addCrewEconomicDays
+      summary: Plans days of "no work, economic reasons" for a site's crew, or some of it, in one action (BC42).
+      description: >-
+        Administrators for any site; a supervisor for a site they supervise today (another site is 422 unknown); workers
+        403. Each worker is planned only on the days an assignment at the site covers, and gets all of those days or
+        none: a planned shift or another absence on one of them leaves the worker out, named with the reason and the
+        days, while the others are planned. Everything is written in one batch with one audit event per worker
+        (absence.add-crew). A repeat writes nothing twice: workers who already have the days are in alreadyPlanned. At
+        most 200 workers, 70 days and 2000 worker-days (workers times days) at once.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [worksiteId, workerIds, dates]
+              properties:
+                worksiteId: { type: string, format: uuid }
+                workerIds:
+                  type: array
+                  minItems: 1
+                  maxItems: 200
+                  items: { type: string, format: uuid }
+                dates:
+                  type: array
+                  minItems: 1
+                  maxItems: 70
+                  items: { $ref: '#/components/schemas/LocalDate' }
+                reason: { type: string, maxLength: 200 }
+      responses:
+        '200':
+          description: Nothing was written; everyone already had the days or was left out.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CrewEconomicDays' }
+        '201':
+          description: At least one worker was planned.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CrewEconomicDays' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /economic-unemployment/days/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -10115,6 +10160,38 @@ components:
         economic-unemployment is a day of "no work, economic reasons" (BC42 Part B, ADR 0064); other is any other planned
         absence. Defaults to other. Part of the replay comparison; cannot be combined with catchUpRest.
       enum: [other, economic-unemployment]
+    CrewEconomicDays:
+      type: object
+      required: [planned, alreadyPlanned, leftOut]
+      properties:
+        planned:
+          type: array
+          items:
+            type: object
+            required: [workerId, days]
+            properties:
+              workerId: { type: string, format: uuid }
+              days: { type: integer, minimum: 1 }
+        alreadyPlanned:
+          type: array
+          description: Workers who already had every one of their days.
+          items: { type: string, format: uuid }
+        leftOut:
+          type: array
+          items:
+            type: object
+            required: [workerId, reason, dates]
+            properties:
+              workerId: { type: string, format: uuid }
+              reason:
+                {
+                  type: string,
+                  enum: [not-on-site, worker-inactive, overlapping-shift, worker-absent],
+                }
+              dates:
+                type: array
+                description: The days that stand in the way; empty when no single day does.
+                items: { $ref: '#/components/schemas/LocalDate' }
     EconomicNotice:
       type: object
       description: >-

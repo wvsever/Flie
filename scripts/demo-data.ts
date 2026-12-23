@@ -1503,6 +1503,29 @@ async function economicUnemployment(): Promise<number> {
   return full.length + partial.length;
 }
 
+/** The two days, five weeks ahead, on which the Mechelen crew has no work (BC42). */
+const crewEconomicDays = [addDays(thisMonday, 35), addDays(thisMonday, 36)];
+
+/**
+ * The same for a crew in one action (ADR 0064 amendment of 23 December 2026): the supervisor of the
+ * Mechelen flats plans two days without work for two workers of the site at once. Returns how many
+ * days were planned.
+ */
+async function crewEconomicUnemployment(): Promise<number> {
+  const { planned } = await api<{ planned: { days: number }[] }>(
+    'sup1',
+    'POST',
+    '/economic-unemployment/crew-days',
+    {
+      worksiteId: siteIds.mechelen,
+      workerIds: [workerOf('e3'), workerOf('e4')],
+      dates: crewEconomicDays,
+      reason: text.crewEconomicReason,
+    },
+  );
+  return planned.reduce((sum, worker) => sum + worker.days, 0);
+}
+
 /** Next week's Saturday, planned outside the hours the work rules state (BC41). */
 const workRulesSaturday = addDays(thisMonday, 12);
 
@@ -3881,6 +3904,7 @@ async function main(): Promise<void> {
     await workingTimeArrangements();
     await jointCommittee();
     const economicDays = await economicUnemployment();
+    const crewDays = await crewEconomicUnemployment();
     await workRulesHours();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
@@ -4090,6 +4114,18 @@ async function main(): Promise<void> {
       economic.notices.length === 2 &&
       economic.notices.some((n) => n.form === 'letter' && n.rvaNumber === ECONOMIC_RVA_NUMBER);
 
+    // The Mechelen crew's two days, planned in one action and read by the site's supervisor.
+    const crewEconomic = await api<{ days: { workerId: string }[] }>(
+      'sup1',
+      'GET',
+      `/economic-unemployment?from=${String(crewEconomicDays[0])}&to=${String(crewEconomicDays[1])}`,
+    );
+    const crewEconomicShown =
+      crewDays === 4 &&
+      (['e3', 'e4'] as const).every(
+        (key) => crewEconomic.days.filter((day) => day.workerId === workerOf(key)).length === 2,
+      );
+
     // The work rules' hours: a framework in force and next Saturday planned outside it (BC41).
     const workRules = await api<{ workRules: { hours: { days: number[] } | null }[] }>(
       'admin',
@@ -4109,6 +4145,10 @@ async function main(): Promise<void> {
       [
         'economic unemployment: a full week and partial work planned at Leuven, two notices, one with the RVA number',
         economicShown,
+      ],
+      [
+        'economic unemployment for a crew: two days for two workers at Mechelen in one action',
+        crewEconomicShown,
       ],
       [
         'work rules hours: Monday to Friday recorded, next Saturday planned outside them',
