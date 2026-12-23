@@ -1,0 +1,71 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T19:41:58Z",
+  "executorCommit": "1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+  "requestCommit": "48f2eaa79b86d96fb9f767b84d8e3eb047050d9e",
+  "resourceUsage": {
+   "processCpuNanoseconds": 16967031,
+   "processPeakRssBytes": 715440128,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 16966791,
+   "waitedChildCpuNanoseconds": 4516000,
+   "waitedChildPeakRssBytes": 715440128
+  },
+  "runAttempt": "1",
+  "runId": "51421079022",
+  "startedAt": "2026-12-23T19:41:58Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-421efdbc-6315-4250-95a7-85eb64c1e97d",
+ "requestSha256": "208c870e7077519a030dc8e33ee9169a02aa532fcfdc8e2dd9dc496426a22deb",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "f7cf9dee8188c701135c8172918e417782ea34dbc763f604774fc906d264bc85",
+   "digestVersion": "2",
+   "executorCommit": "1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+   "mainCommit": "1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+   "propositionDigests": {
+    "lk-e6478aad-e570-43d9-933f-c5af3f683152": "cac74d44ee92bff73aade2d3b7a35116bdde7a6ad6f0a98bae0ef12d9fdf67a1"
+   },
+   "sourcesDigest": "22ffbaf79280cc4f31c00c27c70909e29c3708a4a958606fab9ff06ee81a6c98",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "inputSha256": "4e3d0d49aeef79c89de575fb2ad626e328489acc1463befef1c23b661ecdd3da",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "2765daea78d83786b6fdb33f489cda2853d6292528233fadc0ad51f4e4ec6049"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "08e59ac6eb110a4758257cb34ea184f59df41e1fcbd8bd8c1ba50d8dec6981c1",
+    "diagnostics": [],
+    "digest": "cac74d44ee92bff73aade2d3b7a35116bdde7a6ad6f0a98bae0ef12d9fdf67a1",
+    "evidence": [],
+    "propositionId": "lk-e6478aad-e570-43d9-933f-c5af3f683152",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {},
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-im13",
+ "status": "OK"
+}
