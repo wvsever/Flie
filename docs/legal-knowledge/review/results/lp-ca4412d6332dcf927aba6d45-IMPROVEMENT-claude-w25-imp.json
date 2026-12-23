@@ -1,0 +1,926 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca4412d6332dcf927aba6d45",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:33:26Z",
+  "completedAt": "2026-12-23T18:52:31Z",
+  "assigned": [
+    "lk-5e88b252-3e1f-437a-9957-8d23cd37c313",
+    "lk-5eb64146-ae50-4668-8dc3-f6dac509f450",
+    "lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a",
+    "lk-60b6ea66-fabf-4ffb-88c5-7e124c7f3c58",
+    "lk-6384ae63-20f5-42c1-bdef-fa16c03fe4c7",
+    "lk-64bd4ada-54b1-41f7-bd1d-f1cd6fce5502",
+    "lk-6d01c539-7f20-4888-a7bf-45c678918023",
+    "lk-6e554dd8-f3b5-4a83-9ca0-a4bc619f272d",
+    "lk-877bd244-2801-473f-9ea2-90a3044c44db",
+    "lk-891a6e0f-3ada-4667-88f5-aa5f16fddae7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5e88b252-3e1f-437a-9957-8d23cd37c313",
+      "inputSha256": "40ec29305f308b2523ffd133af3c5aa8774eac7a96d48d18095145035079dfdf",
+      "outputSha256": "48c52b1b407755a120942928ec49d146493e99ffed414421dbda47c4303bf377",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f1] The 'without prejudice' clause is borne out by sector rules in the same decree that the record does not link: e.g. art. 5.6.1.3.19 § 3 (version from 1 January 2025) requires a definitively decommissioned flammable-liquid tank to be emptied, cleaned and removed within 36 months, with an expert certificate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name art. 5.6.1.3.19 § 3 (and its underground and dangerous-liquid counterparts) as examples of the more specific rules in the limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The limitation now names arts. 5.6.1.2.13, § 3, 5.6.1.3.19, § 3, 5.17.4.2.13, § 3 and 5.17.4.3.21, § 3 (versions from 1 January 2025), read in the archived text: a definitively decommissioned tank is emptied, cleaned and removed within 36 months, with the alternative and certificate those paragraphs set.",
+          "resolutionEvidence": [
+            "p-3d65297ed886fe814c21c2b9",
+            "p-c277a5d3b6437fbc31e032ca",
+            "p-31b3bc72f222f22882ba606f",
+            "p-03e73f6c3f5f174fa8148992"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fd9bf1f5938e6455e0a5c59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d65297ed886fe814c21c2b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c277a5d3b6437fbc31e032ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31b3bc72f222f22882ba606f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Sector-rule limitation names the 36-month tank decommissioning rules as examples."
+    },
+    {
+      "propositionId": "lk-5eb64146-ae50-4668-8dc3-f6dac509f450",
+      "inputSha256": "a47b5dd347003d212101316a21aced6dba420f0d391ea60980cf7124ee59c721",
+      "outputSha256": "451a7cc9735f0f309d680068fc354470b6a4e2331bb75465e737151136b4406b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independent transitional rules of section 6.5.7: art. 6.5.7.1 (tanks first filled before 1 August 1995 are existing tanks, exempt from the prohibition/distance and construction/installation rules; a replacement tank must meet the chapter except those rules) and art. 6.5.7.2 (underground installations put into use before 1 January 2025 keep their next control date, then follow the five-yearly periodicity of art. 6.5.5.1). They have different subjects, triggers and consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into (1) art. 6.5.7.1 existing-tank exemption and replacement rule, and (2) art. 6.5.7.2 retained control date with the art. 6.5.5.1 periodicity.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-48513488-4ec0-419b-862a-f3289e0ec0b7 (art. 6.5.7.1: existing tanks first filled before 1 August 1995, exemption, replacement rule) and lk-2d3cfaa0-27cc-4bd9-b9a8-ceb160d28f96 (art. 6.5.7.2: retained next-control date, then the five-yearly periodicity of art. 6.5.5.1, § 1).",
+          "resolutionEvidence": [
+            "p-ad2057b3fb29f367f1e29850",
+            "p-fd31c82a7a5c35d1e4e534e7",
+            "p-78498d83e9de3a3fd789bb48"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says force on 9 December 2026 was not verified; the archived consolidation of 13 December 2026 lists arts. 6.5.7.1 and 6.5.7.2 (01/01/2025 - ...) as current with no future version.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the limitation to the 13 December 2026 consolidation check.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified that the dated Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 lists the same single version of the cited articles, word for word identical; the limitation now says so.",
+          "resolutionEvidence": ["p-ad2057b3fb29f367f1e29850", "p-fd31c82a7a5c35d1e4e534e7"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f3] Cross-reference to lk-deb5acad-1ee4-4256-906a-17370f0b9c32, which is no longer ACTIVE (SPLIT into successors).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Point to the successor records.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The successor for art. 6.5.7.2 points to lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50, the annex 5.17.2 successor of the split record lk-deb5acad, and to the active lk-ef7779ee.",
+          "resolutionEvidence": ["p-fd31c82a7a5c35d1e4e534e7"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two independent transitional rules of section 6.5.7: art. 6.5.7.1 (tanks first filled before 1 August 1995 are existing tanks, exempt from the chapter's prohibition/distance rules and construction/installation methods, with the replacement rule) and art. 6.5.7.2 (underground installations put into use before 1 January 2025 keep their next-control date, then the five-yearly periodicity of art. 6.5.5.1 applies). They have different triggers, subject matter (technical requirements versus inspection timing) and consequences and can be amended separately; the single action and timing fields mix them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Split into two records: (a) art. 6.5.7.1 existing-tank exemption and replacement rule (e1-e4); (b) art. 6.5.7.2 retained next-control date and subsequent five-yearly periodicity (e5-e7), each with its own actor, action and timing.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one record per article, lk-48513488-4ec0-419b-862a-f3289e0ec0b7 and lk-2d3cfaa0-27cc-4bd9-b9a8-ceb160d28f96, each with its own actor, action and timing.",
+          "resolutionEvidence": [
+            "p-ad2057b3fb29f367f1e29850",
+            "p-fd31c82a7a5c35d1e4e534e7",
+            "p-78498d83e9de3a3fd789bb48"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Arts. 6.5.7.1 and 6.5.7.2 are drafted impersonally; chapter 6.5 elsewhere addresses the exploitant (art. 6.5.5.4) or the person in charge of the tank (art. 6.5.1.5). \"Owner or operator\" is an inference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "State that the articles name no actor and that chapter 6.5 elsewhere addresses the exploitant / person responsible for the tank.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Both successors state that the articles name no actor and that chapter 6.5 elsewhere addresses the exploitant (art. 6.5.5.4) and the person responsible for using or maintaining the tank (art. 6.5.1.5), quoted.",
+          "resolutionEvidence": ["p-b8f16aefaeada2b9395b98f4", "p-c2725fe15e6d8116eaf96dcb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f16aefaeada2b9395b98f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2725fe15e6d8116eaf96dcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78498d83e9de3a3fd789bb48",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into art. 6.5.7.1 (existing tanks, replacement) and art. 6.5.7.2 (retained control date, periodicity).",
+      "successorIds": [
+        "lk-48513488-4ec0-419b-862a-f3289e0ec0b7",
+        "lk-2d3cfaa0-27cc-4bd9-b9a8-ceb160d28f96"
+      ]
+    },
+    {
+      "propositionId": "lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a",
+      "inputSha256": "7a4b999bbbd60d6ec60b61630900cf668bd3786e34f645a7d85b24df2fe783bc",
+      "outputSha256": "1735b23ad882abe114f8b5f18a51bb0ff23484ecb7161040629fc28cc62a6969",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] Section 5.6.1 itself disapplies the filling-place rules for tanks first classified on 1 June 2015: art. 5.6.1.2.12 § 1 (underground tanks, version from 1 January 2025) and art. 5.6.1.3.18 § 1 (above-ground tanks, version from 23 February 2017) state that 'de bepalingen van deze afdeling betreffende ... het vulpunt en de vulplaats' do not apply to flammable-liquid tanks not classified before 1 June 2015 and classified in rubric 6.4 from that date. Art. 5.6.1.1.10, first subparagraph 6°, governs exactly the tanker standing place and filling zones, so the record states the duty without a material exception (the record itself says transitions were not checked). In addition arts. 5.6.1.2.11 § 2 and 5.6.1.3.17 § 2 exempt existing tanks (permitted on 1 January 1993 etc.) from the section's rules on the construction and installation of 'het vulpunt', whose reach over 6° should be assessed.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception citing arts. 5.6.1.2.12 § 1 and 5.6.1.3.18 § 1 (filling place and filling point rules not applicable to tanks newly classified from 1 June 2015; replacement tanks must comply), and state the existing-tank exemption of arts. 5.6.1.2.11 § 2 and 5.6.1.3.17 § 2 as to the filling point; replace the 'no transition found' timing note.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added exceptions quoting art. 5.6.1.2.12, § 1 and art. 5.6.1.3.18, § 1 (filling point and filling place rules not applicable to tanks newly classified in rubric 6.4 from 1 June 2015), the replacement rules of § 4 and § 2, and arts. 5.6.1.2.11, § 2 and 5.6.1.3.17, § 2 (existing tanks, filling point). Whether 'de vulplaats' covers the 6° zones, and whether the existing-tank rule reaches 6°, is stated as unresolved. The 'no transition found' timing note is replaced.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Force on 9 December 2026 said not verified; the 13 December 2026 consolidation lists art. 5.6.1.1.10 (01/01/2025 - ...) as current.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified that the dated Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 lists the same single version of the cited articles, word for word identical; the limitation now says so.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states that no transition for existing installations was found, but section 5.6.1 itself contains exemptions that may reach point 6°: art. 5.6.1.3.18 § 1 (above-ground tanks) and art. 5.6.1.2.12 § 1 (underground tanks) make \"de bepalingen van deze afdeling betreffende de constructie- en de installatiewijze van de houders, de bijhorende leidingen, (de inkuiping,) de vulplaats en het vulpunt\" inapplicable to tanks not classified before 1 June 2015 and classified in rubric 6.4 from that date; art. 5.6.1.2.11 § 2 exempts existing underground tanks from the section's rules on construction and installation of tanks, pipes and filling point. Whether the filling-place equipment of 6° is covered is an interpretation the record must at least flag; art. 3.2.3.3 (historical CLP transition, 5.6.1.1.10 applicable to existing storage from 1 June 2018) is also relevant context.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception or limitation citing arts. 5.6.1.3.18 § 1 and 5.6.1.2.12 § 1 (and 5.6.1.2.11 § 2 for the filling point) as possible exemptions from the 6° filling-place requirements for tanks first classified on 1 June 2015 or existing tanks, stated as unresolved interpretation; replace \"no transition was found\" accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as for the other review: the exemptions of arts. 5.6.1.3.18, § 1, 5.6.1.2.12, § 1, 5.6.1.2.11, § 2 and 5.6.1.3.17, § 2 are quoted, their reach over 6° stated as unresolved interpretation; art. 3.2.3.3 (CLP transition from 1 June 2018) is named as historical context only.",
+          "resolutionEvidence": ["e7", "e9", "e11", "e12"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Points c), d) and g) of 6° (liquid-tight provision round filling points and couplings outside the bund/zone; operator determines capacity and layout of the collection system) are only summarised as \"equips them to collect\"; g) is an operator duty worth stating.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Mention points c), d) and g) briefly in the action or conditions with quotations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Points c), d) and g) are now conditions with quotations.",
+          "resolutionEvidence": ["e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58194de3c671807a6bd4c83c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05f5d7c050d8ee6026d81f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Transitional exemptions of section 5.6.1 added; points c), d), g) stated; force updated."
+    },
+    {
+      "propositionId": "lk-60b6ea66-fabf-4ffb-88c5-7e124c7f3c58",
+      "inputSha256": "0ea08c5d1dd5410bd0b240e24e94f02270af842f5a8843220d630b0dd3ef5d80",
+      "outputSha256": "eb36c3a0ee97a8c5afccbf1977e373c8d7446f19d3ddfedd36c72331f4a78f79",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: the active record lk-badedae7-b018-4624-a48a-2e3dcc9012b4 states the same rule from DABM art. 3.7.1 § 3 (failure of treatment equipment for any cause or exceedance of emission/immission standards for any other reason; the operator informs the (competent) supervisor without delay). VLAREM II art. 4.1.5.3 repeats that decree provision almost word for word with the same actor, trigger, addressee and timing; two records would show one duty twice.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-badedae7-b018-4624-a48a-2e3dcc9012b4 (keep that record, the decree-level provision): add VLAREM II art. 4.1.5.3 (p-807c9b4f2b37d04fbf5e4f9e) as parallel evidence and, if wanted, the art. 1.1.2 toezichthouder definition; record this proposition as merged.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: DABM art. 3.7.1 § 3 (lk-badedae7) states the same duty almost word for word. lk-badedae7 is outside this package and may not be edited, so a MERGE (which needs a MERGED_FROM back-edge on it) was not made. The title and a limitation now name lk-badedae7 as the record to use for the duty and narrow this record to the separately amendable VLAREM II provision and the art. 1.1.2 'toezichthouder' definition; the merge is reported to the orchestrator.",
+          "resolutionEvidence": ["e1", "e2", "p-a217f717cd38d49ff5e5343e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-807c9b4f2b37d04fbf5e4f9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-768b93a23df1679a7815870d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a217f717cd38d49ff5e5343e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Narrowed to the VLAREM II provision with a cross-reference to the decree-level duplicate; merge not made."
+    },
+    {
+      "propositionId": "lk-6384ae63-20f5-42c1-bdef-fa16c03fe4c7",
+      "inputSha256": "624d9cdeb1d5891fa44df828ce7191423e9d46aee6910430dc48c3032968d8f8",
+      "outputSha256": "55a2b94f11215f4f58e038f60e3922d606bb6e0324de519cf17c7fc4b0413b4c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins several duties with different actors, triggers and recipients: (a) the expert's or technician's signed certificate and coloured label after a placement check or periodic inspection (art. 5.17.4.2.9); (b) the filling permissions and prohibitions by label colour, including the orange transition period and its exceptional extension (art. 5.17.4.2.10, first to third and sixth subparagraphs, fourth first sentence), addressed to anyone filling or having a tank filled; (c) the operator's duty to restore the installation and have it re-checked after a red label; and (d) the expert's duty to report a red label within fourteen days to the supervisor and, in water-catchment or protection zones, the drinking-water company.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into (1) certificate and label by the expert/technician; (2) filling rules by label colour with the orange period and extension; (3) operator restoration and re-check after a red label; (4) the expert's 14-day red-label report.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-c399b58e-eb94-47cb-bf9f-6120fcf2d3d8 (certificate and label, art. 5.17.4.2.9), lk-d748098d-df57-4086-a939-c7f74bf241fb (filling permissions and prohibitions by colour with the orange period and extension), lk-09a077de-7999-4309-b7c2-02f3d6a870f8 (operator repair and re-check after a red label) and lk-eab0b1ae-b989-4301-9842-c682606425dd (expert's fourteen-day report), each with the scope of art. 5.17.4.1.1 and the transport exclusion of art. 5.17.4.1.2, § 2.",
+          "resolutionEvidence": ["p-c2b1588c5d46554f59dd24b2", "p-1c7e271f764e626da1757b8b"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f2] Cross-references to lk-6fdadc6a-677f-4814-8051-e6d010cd6126 and lk-9ade937a-2bd6-4335-a24d-b09763fd62d7, which are no longer ACTIVE (SPLIT).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Point to their successor records.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The successors point to the successors of lk-6fdadc6a (lk-a0888021, lk-c1945771, lk-fd6e9078, lk-cad9d7c1) and of lk-9ade937a (lk-b612e91d, lk-0398cacc, lk-9681c676).",
+          "resolutionEvidence": ["p-1c7e271f764e626da1757b8b"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f3] Force on 9 December 2026 said not verified; the 13 December 2026 consolidation lists arts. 5.17.4.2.9 and 5.17.4.2.10 (01/01/2025 - ...) as current.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified that the dated Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 lists the same single version of the cited articles, word for word identical; the limitation now says so.",
+          "resolutionEvidence": ["p-c2b1588c5d46554f59dd24b2", "p-1c7e271f764e626da1757b8b"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins several rules with different actors: (a) the expert/recognised technician's duty to issue a signed certificate and to fix a coloured label after the placement check or periodic inspection (art. 5.17.4.2.9); (b) the filling permissions and the prohibition on filling or having filled red-labelled or unlabelled tanks (art. 5.17.4.2.10, first, second, fourth and fifth subparagraphs), addressed to anyone filling; (c) the operator's duty to restore the installation and have it re-checked after a red label; (d) the expert's 14-day notification of a red label to the supervisor and, in water-catchment/protection zones, to the drinking-water company. The single actor/action field (kind prohibition) cannot carry these distinct duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e9"],
+          "proposedCorrection": "Split into at least: (1) certificate and label duty of the expert/technician with the colour criteria (art. 5.17.4.2.9); (2) filling permissions and prohibitions by label colour, with the orange period and its exceptional extension (art. 5.17.4.2.10); (3) operator restoration and re-check after a red label; (4) expert notification within fourteen days.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into the four records proposed: lk-c399b58e-eb94-47cb-bf9f-6120fcf2d3d8, lk-d748098d-df57-4086-a939-c7f74bf241fb, lk-09a077de-7999-4309-b7c2-02f3d6a870f8, lk-eab0b1ae-b989-4301-9842-c682606425dd; the single prohibition actor no longer carries the other duties.",
+          "resolutionEvidence": ["p-c2b1588c5d46554f59dd24b2", "p-1c7e271f764e626da1757b8b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2b1588c5d46554f59dd24b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into certificate and label, filling rules, operator repair and the fourteen-day report.",
+      "successorIds": [
+        "lk-c399b58e-eb94-47cb-bf9f-6120fcf2d3d8",
+        "lk-d748098d-df57-4086-a939-c7f74bf241fb",
+        "lk-09a077de-7999-4309-b7c2-02f3d6a870f8",
+        "lk-eab0b1ae-b989-4301-9842-c682606425dd"
+      ]
+    },
+    {
+      "propositionId": "lk-64bd4ada-54b1-41f7-bd1d-f1cd6fce5502",
+      "inputSha256": "5d096ef47e2e10b8c77f8d7868baab4d1c730d8b9001bff0494163afeb568994",
+      "outputSha256": "559c3fcfd1ecb6b96c407cf0205b5c312e1cf23e613681deb6cc4c6ee9d5c0e1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.2.1.3 § 1 lists eight elements of the work plan; the record (title, evidence e2 and action) stops at 7° and omits 8° 'de maatregelen voor het opvangen van storingen of ongewenste neveneffecten en het voorkomen van hinder', which is in the same cited passage p-38a324f8aa802bc1163b60f1. A work plan drafted from the record would lack a mandatory element.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add 8° (measures to deal with malfunctions or undesired side effects and to prevent nuisance) to the title, the e2 quote and the action.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "8° ('de maatregelen voor het opvangen van storingen of ongewenste neveneffecten en het voorkomen van hinder') added to quotation e2, the title and the action.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f2] Cross-reference to lk-120df18c-37da-4568-8a69-ca33f7962ca9, which is no longer ACTIVE (SPLIT into the art. 5.2.1.8 records).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Point to the successor records.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Cross-reference to lk-120df18c replaced by its five successors (art. 5.2.1.8)."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.2.1.3 § 1 lists eight elements of the work plan; the title and evidence e2 stop at 7° and omit 8° \"de maatregelen voor het opvangen van storingen of ongewenste neveneffecten en het voorkomen van hinder\". The record presents the content list as complete, so an office would think a plan without the 8° measures suffices.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add 8° (measures to deal with malfunctions or undesired side effects and to prevent nuisance) to the title, the e2 quotation and the action/conditions.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "8° added to the title, quotation e2 and the action, which now lists the eight elements.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The \"for comparison\" classification of rubric 2.2.2 a) inert waste is not part of the work-plan rule and is not a quantity of it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Move the rubric 2.2.2 a) classes to limitations or drop them.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The rubric 2.2.2 a) classes are no longer a quantity; they are kept as a condition marked as context, not part of the work-plan rule.",
+          "resolutionEvidence": ["e12"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f3] Art. 5.2.1.1 § 2 (without prejudice to the Materials Decree of 23 December 2011) and § 4 (the general conditions are supplemented by sections 5.2.2-5.2.5 by installation type) are relevant context not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Mention § 2 and § 4 of art. 5.2.1.1 briefly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.2.1.1, § 2 (without prejudice to the Materials Decree) and § 4 (supplemented by sections 5.2.2 to 5.2.5) added as conditions with quotations.",
+          "resolutionEvidence": ["e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38a324f8aa802bc1163b60f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7058f639a69dc8efcec5e4f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df04e4cd69152610309d09e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e0fb7c6da089eb59498de1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a44b7d484f6d8240892251d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d962927103e28698ba772ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f3a8665f4e0fdefa9d18311",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Work-plan element 8° added; art. 5.2.1.1 §§ 2 and 4 added; rubric 2.2.2 a) moved to context."
+    },
+    {
+      "propositionId": "lk-6d01c539-7f20-4888-a7bf-45c678918023",
+      "inputSha256": "a929366470bf8a7dcdeab5b63f240beab5ae6a915bb89caafdc8aaa0ec3530e1",
+      "outputSha256": "e9ef2647916f00a75be07baf34cdb114300705bbf26d0272fae73c307bec3ffc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins distinct rules of annex 5.17.7 point 1 with different actors and triggers: the operator's (or appointee's) yearly functional test of the overfill system; the determination, before each filling, of the maximum quantity that may be added with a level-measuring system available at the filling zone (a filling-operation duty); and design and setting requirements for the systems (functional check possible before filling, 95 %/98 % settings, independence of overfill system and level measurement), which address system builders and are also set by the articles (e.g. art. 5.6.1.1.10, 4°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (1) the yearly test by the operator or appointee (with the expert check at periodic inspection as context); (2) the pre-filling determination of the maximum quantity and level availability at the filling zone; (3) the design and setting requirements, cross-referenced to the articles that impose them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-27646243-d5eb-4155-8b0f-4cd90d9c5791 (yearly test by the operator or appointee, expert check as context), lk-9c90e34e-76a2-4cab-befa-2a3105314825 (determination before filling and level at the filling zone) and lk-33c517bf-b7f5-48bc-90d9-55b274939d26 (design: check before filling, independent systems, settings bound to arts. 5.6.1.1.10, 4° and 6.5.1.3, 1°).",
+          "resolutionEvidence": [
+            "p-4f8b3198ac9d0c083b26ed41",
+            "p-a4f55eb337eb0996be2c044a",
+            "p-28bbdbf39532d9e4451d2714"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins distinct rules of annex 5.17.7 point 1 with different addressees: the yearly test of the overfill system by the operator or his appointee; the determination, before each filling, of the maximum quantity that may be added using a level-measuring system (with the level available at the filling zone); design requirements for the systems (functional check before filling, independence from level measurement); and the inclusion of the check in the expert's periodic inspection. The action field combines the yearly test and the pre-filling determination.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Split into (1) yearly operator test of the overfill system (e7, with e8 as context) and (2) pre-filling determination of the admissible quantity and level availability at the filling zone (e5, e6); keep the design statements (e2, e3) as conditions of the relevant record or a separate technical record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-27646243-d5eb-4155-8b0f-4cd90d9c5791 and lk-9c90e34e-76a2-4cab-befa-2a3105314825 as proposed; the design statements are in a separate technical record lk-33c517bf-b7f5-48bc-90d9-55b274939d26, which also holds the emergency-system statement.",
+          "resolutionEvidence": ["p-4f8b3198ac9d0c083b26ed41"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] The annex sentence on determining the admissible quantity before filling is passive and names no actor; attributing it to the operator is an inference (the filling is supervised by the operator or his appointee under the articles, e.g. art. 5.6.1.1.10 3°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State that the annex names no actor for the pre-filling determination.",
+          "rootCause": "OTHER",
+          "resolutionNote": "lk-9c90e34e-76a2-4cab-befa-2a3105314825 states that the annex sentence is passive and names no actor; the operator or appointee is only inferred from the supervision of filling in art. 5.6.1.1.10, 3°, quoted.",
+          "resolutionEvidence": ["p-4f8b3198ac9d0c083b26ed41", "p-a4f55eb337eb0996be2c044a"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f3] The 95 %/98 % sentence of the annex describes what \"de reglementering\" provides; the binding settings are in the articles (e.g. arts. 5.6.1.1.10 4°, 6.5.1.3 1°), which also carry transitional rules for alarm whistles (until 31 December 2027 under art. 5.6.1.1.10 4° a), until 31 December 2035 under art. 6.5.1.3 1° a)).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Present the 95 %/98 % settings as set by the referring articles and note the alarm-whistle transitions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-33c517bf-b7f5-48bc-90d9-55b274939d26 presents the 95 %/98 % sentence as the annex's description of 'de reglementering' and quotes the binding settings of art. 5.6.1.1.10, 4° and art. 6.5.1.3, 1°, with the alarm-whistle transitions until 31 December 2027 and 31 December 2035.",
+          "resolutionEvidence": ["p-a4f55eb337eb0996be2c044a", "p-28bbdbf39532d9e4451d2714"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f8b3198ac9d0c083b26ed41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into yearly test, determination before filling, and design and settings bound to the articles.",
+      "successorIds": [
+        "lk-27646243-d5eb-4155-8b0f-4cd90d9c5791",
+        "lk-9c90e34e-76a2-4cab-befa-2a3105314825",
+        "lk-33c517bf-b7f5-48bc-90d9-55b274939d26"
+      ]
+    },
+    {
+      "propositionId": "lk-6e554dd8-f3b5-4a83-9ca0-a4bc619f272d",
+      "inputSha256": "a45e58feb3d9cd4cab5d299ad9151d9e490d4739d40b21518faa19e3bcafe64e",
+      "outputSha256": "eb5f37fb7207b6f127d8d82e943bbbd4240b9c4666248b515e47fbe04a9dd96a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4.5.4.1 § 4 (indoor noise of existing class 1 or 2 installations sharing a wall or floor with inhabited rooms must approach the annex 2.2.2 guide values as closely as possible, using BAT, measured in inhabited rooms) applies 'onverminderd §§ 1-3' and is an independent substantive duty with its own trigger and measurement, not a condition of the §§ 1-3 remediation-plan procedure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Split § 4 into its own record (with its measurement rule and its 1 August 1997 compliance date unless the permit says otherwise) and keep §§ 1-3 with annexes 4.5.2 and 4.5.3 here.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "§ 4 is its own record lk-69b5cdc1-de6f-4fa3-94e9-b7c312cec20a, with its measurement rule and the 1 August 1997 compliance date unless the permit says otherwise; §§ 1-3 with annexes 4.5.2 and 4.5.3 are in lk-eeb5571d-c9fe-4113-a95e-64b13acde096.",
+          "resolutionEvidence": ["p-e8448aba6c102db380061212"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] § 1 is triggered by a limited acoustic study showing an excess of the guide values of annex 4.5.4, 4.5.5 and/or annex 2.2.2; the record only says 'the guide values'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the three annexes.",
+          "resolutionNote": "lk-eeb5571d-c9fe-4113-a95e-64b13acde096 quotes § 1 in full and names annexes 4.5.4, 4.5.5 and 2.2.2.",
+          "resolutionEvidence": ["p-4ce6a96f227813279c4c5d42"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f1] § 4 of art. 4.5.4.1 (indoor specific noise of existing class 1 or 2 installations sharing a wall or floor with inhabited rooms must approach the annex 2.2.2 guide values as closely as possible, using BAT, measured in the rooms with windows and doors closed, compliance by 1 August 1997 unless the permit says otherwise) is a separate substantive duty with its own trigger and standard; it is placed as an \"Also:\" condition of the § 2 remediation-plan duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Split § 4 into its own record; keep §§ 1-3 and the annex 4.5.2/4.5.3 procedure with the remediation-plan record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: § 4 in lk-69b5cdc1-de6f-4fa3-94e9-b7c312cec20a, §§ 1-3 and the annex procedure in lk-eeb5571d-c9fe-4113-a95e-64b13acde096.",
+          "resolutionEvidence": ["p-e8448aba6c102db380061212"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 4.5.1.1 § 2 (version from 26 November 2022) provides that sections 4.5.2 to 4.5.5 apply unless other provisions are made for certain categories of installations, and not during the actual construction, demolition or road works (\"uitgezonderd tijdens de eigenlijke bouw-, sloop- of wegenwerken\"). This scope exclusion is highly relevant for construction companies but appears only as an unevidenced limitation; the exceptions array is absent.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception citing art. 4.5.1.1 § 2 (p-6d9444f521eefa692a5278f7): section 4.5.4 does not apply during the actual construction, demolition or road works, and sector-specific provisions may override it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors carry an exception quoting art. 4.5.1.1, § 2 (version from 26 November 2022): sections 4.5.2 to 4.5.5 apply unless other provisions are made for certain categories, and not during the actual construction, demolition or road works.",
+          "resolutionEvidence": ["p-6d9444f521eefa692a5278f7"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f3] § 1 lets the supervisor require a full study when a limited study finds an exceedance of the guide values of annex 4.5.4, 4.5.5 and/or 2.2.2; § 5 applies the annex 4.5.5 values to incidental, fluctuating, intermittent or impulsive noise. The record mentions only annex 4.5.4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annexes 4.5.5 and 2.2.2 in the § 1 condition and mention § 5.",
+          "rootCause": "OTHER",
+          "resolutionNote": "lk-eeb5571d-c9fe-4113-a95e-64b13acde096 names annexes 4.5.5 and 2.2.2 in the § 1 condition; § 5 (annex 4.5.5 values for incidental, fluctuating, intermittent or impulsive noise) is named in a limitation as read and not claimed.",
+          "resolutionEvidence": ["p-4ce6a96f227813279c4c5d42", "p-6944328d13c8ad2c885655ad"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ce6a96f227813279c4c5d42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d43225701d011130d74ead4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ebfced2e761c6e9bc7b8a58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21738c00dcb7662a02e1193b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a9ca853e71ca12902216ac6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8378bec699a701a62f7a188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1792b638f9a25af1c84645e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8448aba6c102db380061212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6944328d13c8ad2c885655ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into §§ 1-3 (remediation plan) and § 4 (indoor noise), each with the art. 4.5.1.1 § 2 exclusion.",
+      "successorIds": [
+        "lk-eeb5571d-c9fe-4113-a95e-64b13acde096",
+        "lk-69b5cdc1-de6f-4fa3-94e9-b7c312cec20a"
+      ]
+    },
+    {
+      "propositionId": "lk-877bd244-2801-473f-9ea2-90a3044c44db",
+      "inputSha256": "1e9a27df207bf70831e94c03787622abf58f16bcbfb5f6a0d160fd142f568857",
+      "outputSha256": "cf5efc11ee6072c716a544c10eedcac4aacb80017853c35fab9a44a46ff90b5c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 f1] For a listed substance the departure requires properties that constantly place the substance in another category during its stay at the site; a transient difference is not enough. The record conflates this with the unlisted-substance documentation regime and does not cite its full operative text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Keep annex examples as a definition; narrow the override to the statutory triggers, cite the full paragraph, and link the separate operator obligations rather than duplicating them.",
+          "resolutionNote": "The exception now quotes art. 4.4.7.2.1, 1° and 2° and keeps them apart: for a listed substance only properties that during its stay on the site are constantly ('voortdurend') of another category allow a departure; an unlisted substance is classed and recorded by the operator. The operator's further duties are linked to lk-ed48f3df instead of being restated.",
+          "resolutionEvidence": ["e8", "e9", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The exception restates the core rule of the ACTIVE record lk-ed48f3df-2489-4fbc-9cb6-2043bab37615 (art. 4.4.7.2.1, operator determines the category from 1 January 2014); not a full duplicate, since this record states the annex rows.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Replace the restatement with a short cross-reference to lk-ed48f3df-2489-4fbc-9cb6-2043bab37615.",
+          "resolutionNote": "The exception is now marked as art. 4.4.7.2.1 'stated as its own rule in lk-ed48f3df' and only gives the two triggers needed to read the annex; the operator's duties are cross-referenced.",
+          "resolutionEvidence": ["e8", "e9", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The exception and the first condition restate art. 4.4.7.2.1 (categories SC1-SC3 and the operator's own classification from 1 January 2014), which the active record lk-ed48f3df-2489-4fbc-9cb6-2043bab37615 already states as its rule; the overlap is partial (this record's own content is the annex table), so it is not a true duplicate, but the restated duty should link to that record rather than repeat it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Replace the exception with a reference to lk-ed48f3df-2489-4fbc-9cb6-2043bab37615, or keep it as context only.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Same correction: cross-reference to lk-ed48f3df; the restated operator duties are not repeated.",
+          "resolutionEvidence": ["e8"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Quotation e8 stops at \"als :\"; the two cases (listed substance whose on-site properties place it in another category; substance not listed) and the duty to keep the category and reasons available are paraphrased without quotation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Extend e8 with points 1° and 2° of art. 4.4.7.2.1.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Points 1° and 2° of art. 4.4.7.2.1 are now quoted (e9, e10).",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f5",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f3] The same table passage also lists \"fijn zand\" SC2 and \"grof zand (waaronder beton-, metsel- en filterzand voor de betonmortel en betonproductenindustrie)\" SC2, more relevant to construction than play sand or silver sand.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the fine sand and coarse (concrete/masonry) sand rows as examples.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Fine sand and coarse sand (including concrete, masonry and filter sand) SC2 added as e11 and in the action; they are in passage p-aae6ff484820d53a326d2261, not the passage the finding names.",
+          "resolutionEvidence": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd355f6b8c5aa3b9e6eca6b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47a5a6205711e214ab9e730b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a670db8708e3fb17d08efb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aae6ff484820d53a326d2261",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Operator's own classification narrowed to art. 4.4.7.2.1, 1° and 2°, quoted; construction sand rows added."
+    },
+    {
+      "propositionId": "lk-891a6e0f-3ada-4667-88f5-aa5f16fddae7",
+      "inputSha256": "7546e16168d7b46fcb40c8cf401617e0f4e70a39a5bc420486b136d139775aa6",
+      "outputSha256": "572275114ca4caf7311220876755bd6a79a9b853c0d348bc4d1bb0f3c05f290b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Cross-reference to lk-e18bbe8f-3139-486c-87ef-d8a9a42c1ff2, which is no longer ACTIVE; its successors are lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7 and lk-0b77502a-857e-4527-bca9-97f3298afdb3.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Point to the two successor records.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The limitation now points to lk-00644a0d (art. 5.6.1.2.5) and lk-0b77502a (art. 5.17.4.2.5), both ACTIVE successors of lk-e18bbe8f."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36009889948c072c96281874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ceb0f7949bf00cb15f622ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da0278e595518f6e219a7467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4875976d2ba53a0357235c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd7dc2ffd53049c7630b34",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Cross-reference to the split pit record replaced by its successors."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8788 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8788 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-192aa968-3df8-470f-bce5-502218ce4b61 and validate.history fr-c0b6c358-711a-4559-8d5a-e94cbc92e386",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true, 21 records, 0 errors; history requires an IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Findings-only improvement routed by improvement.plan fr-9f71724d-a18e-43d4-9e6a-4716c58e4cfb for package lp-c639aee8c61ef8a99578eb2d; four records split into eleven successors, six records corrected. Findings copied from the Opus INITIAL_REVIEW results of claude-w25-rev-a and claude-w25-rev-b and the published GPT result named in the plan."
+}

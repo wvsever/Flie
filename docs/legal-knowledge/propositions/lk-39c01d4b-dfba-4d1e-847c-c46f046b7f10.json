@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-39c01d4b-dfba-4d1e-847c-c46f046b7f10",
   "kind": "deadline",
   "title": "VLAREM II arts. 5.6.1.2.13 §§ 2-3 and 5.17.4.2.13 §§ 2-3 (underground tanks for flammable and dangerous liquids, versions from 1 January 2025): after a professional repair a tank may be used again only after a successful tightness test and a certificate from an environmental expert, a competent expert or, for heating storage, a recognised fuel-oil technician; on permanent decommissioning, for leaks or otherwise, the tank is emptied, cleaned and removed within 36 months, without prejudice to the VLAREMA, or if removal is materially impossible emptied, cleaned and filled with sand, foam or equivalent inert material in consultation with such an expert, and since 1 June 2015 the expert or technician issues a certificate that decommissioning followed the rules of the trade",
@@ -169,6 +169,7 @@
     "Paragraph 1 of both articles (on finding leaks the operator prevents explosion risk and limits further soil and groundwater pollution, p-d6ab3ac438921bd6c2a9942f, p-66a7852019cb9842bb5a814a) was read as context and not quoted. The Flemish minister may set the certificate's minimum content and form; such a ministerial decree was not read.",
     "Highly relevant to demolition and renovation jobs that remove old tanks: the tank, residues and cleaning waste are waste under the VLAREMA, and a contractor removing a tank does not itself issue the certificate unless recognised. Soil-investigation duties under the Soil Decree may apply separately and were not checked.",
     "For Flie: a job could carry the 36-month deadline and the expected certificate as an office checklist item; Flie must not mark the tank as legally decommissioned.",
+    "LR5 improvement 2026-12-23: split into lk-7bfb9b13-1ba4-4ce9-904a-57174c706bfa (§ 2, re-use after repair, with the fuel-oil technician option limited to heating storage of flammable liquids or group 2 dangerous liquids) and lk-930784f1-ffce-4ae8-80a2-d3fd7f081ff8 (§ 3, permanent decommissioning, quoting the ministerial power over the certificate), after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b). This record keeps its text and history and is no longer the current statement of these rules.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -179,14 +180,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8160c188696bebd6d05690c0728ebfeac8b23cd25e691921a45a3154b79a2774",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main's condition now separates groundwater pollution (art. 5.6.1.2.13) from soil and groundwater pollution (art. 5.17.4.2.13), as the two quoted articles say."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining § 2 (re-use after professional repair, with a tightness test and a certificate) and § 3 (permanent decommissioning within 36 months, with a decommissioning certificate) of VLAREM II arts. 5.6.1.2.13 and 5.17.4.2.13, which have different triggers and consequences; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-a76c14ffca7f02398f6751be) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-7bfb9b13-1ba4-4ce9-904a-57174c706bfa",
+      "lk-930784f1-ffce-4ae8-80a2-d3fd7f081ff8"
+    ]
   }
 }

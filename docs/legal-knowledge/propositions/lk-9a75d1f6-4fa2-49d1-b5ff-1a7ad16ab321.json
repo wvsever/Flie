@@ -68,6 +68,36 @@
       "versionStart": "2026-11-03",
       "versionEnd": "",
       "quote": "Voor de indelingsrubrieken 53.1.1°, 53.2 en 53.11.1° vult u een nettodebiet in, voor de indelingsrubriek 53.11.2° vult u bijkomend een brutodebiet in."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Vul de gegevens van de proef- en tijdelijke bemaling in."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-f502453b0b7e5f00cb55615d",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Vul de gegevens van de permanente bemaling in."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-5a19a08ff843ac755c309566",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Voor de rubrieken 53.5.1°, 53.5.3° en 53.11.1° vult u een nettodebiet in, voor de rubrieken 53.5.2° en 53.11.2° vult u een brutodebiet in."
     }
   ],
   "actor": {
@@ -80,8 +110,12 @@
   },
   "conditions": [
     {
-      "text": "Addendum R53B asks for a net flow for rubrics 53.1.1°, 53.2 and 53.11.1° and additionally for a gross flow for rubric 53.11.2°.",
-      "evidenceIds": ["e6"]
+      "text": "In question 1 of addendum R53B (data of the test and temporary dewatering), a net flow is filled in for rubrics 53.1.1°, 53.2 and 53.11.1°, and additionally a gross flow for rubric 53.11.2°.",
+      "evidenceIds": ["e7", "e6"]
+    },
+    {
+      "text": "In question 3 of addendum R53B (data of the permanent dewatering), a net flow is filled in for rubrics 53.5.1°, 53.5.3° and 53.11.1°, and a gross flow for rubrics 53.5.2° and 53.11.2°.",
+      "evidenceIds": ["e8", "e9"]
     }
   ],
   "exceptions": [],
@@ -93,6 +127,7 @@
     "The classification list (VLAREM I annex 1, rubrics 3.8, 53 and 55) and its class thresholds were not read here; whether a given site dewatering is classified, and in which class, was not verified.",
     "This is a form-routing rule: it does not establish whether an activity is classified, in which class, or whether a permit or a notification is required. R53B also refers to rubrics 53.11.1° and 53.11.2° for net and gross flows (e6), which the OV-07 table does not list; how those rubrics are routed was not verified.",
     "LR5 improvement 2026-12-23: added the OV-07 point 3.5 limit (only questions marked with a 3 are answered in a notification), restricted the actor to the notifier because the quoted table is that of the notification form, and added the form-routing limitation and the 53.11 reference, after the INITIAL_REVIEW findings of claude-w25-rev-a, claude-w25-rev-b and the chatgpt-lr7c-20261220-1725-e7b3 review.",
+    "LR5 improvement 2026-12-23: the net/gross flow condition is now tied to question 1 of addendum R53B (test and temporary dewatering), and the different question 3 instruction for permanent dewatering is added; after the FINAL_REVIEW finding of claude-w25-rev-b.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [

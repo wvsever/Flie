@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-d71fec97-9eef-4a31-9333-ad3ec7217bed",
+  "kind": "definition",
+  "title": "VLAREM II art. 5.17.3.1.1, § 4 (stores of dangerous gases, rubric 17.1.2; version from 1 June 2015): for section 5.17.3 dangerous gases are ranked in four groups, with hazard pictogram GHS02 taking precedence over GHS06, GHS02 and GHS06 over GHS03, and GHS02, GHS06 and GHS03 over all other pictograms: group 1 gases with GHS02, group 2 gases with GHS06, group 3 gases with GHS03, and group 4 the other gases",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-45e2fe72ece4511d2dad4896",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "ART. 5.17.3.1.1 (vanaf 2015-06-01)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "§4. Voor de toepassing van deze afdeling worden de gevaarlijke gassen in een van de volgende vier groepen gerangschikt waarbij gevarenpictogram GHS02 voorrang heeft op gevarenpictogram GHS06, gevarenpictogrammen GHS02 en GHS06 voorrang hebben op gevarenpictogram GHS03 en gevarenpictogrammen GHS02, GHS06 en GHS03 voorrang hebben op alle andere gevarenpictogrammen:\n1° Groep 1: gassen gekenmerkt door gevarenpictogram GHS02;\n2° Groep 2: gassen gekenmerkt door gevarenpictogram GHS06;\n3° Groep 3: gassen gekenmerkt door gevarenpictogram GHS03;\n4° Groep 4: de andere gassen, die niet vermeld zijn in groep 1 tot en met groep 3."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b460ef8515fb95841eac9c23",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "§1. Deze afdeling is van toepassing op de inrichtingen vermeld in rubriek 17.1.2 van de indelingslijst."
+    }
+  ],
+  "actor": {
+    "text": "Applies to the provisions of section 5.17.3 (installations classified under rubric 17.1.2); it is a definition and binds no actor by itself.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "action": {
+    "text": "Ranks each dangerous gas in one of four groups by its hazard pictogram, applying the order of precedence GHS02, GHS06, GHS03, other.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Group 1: gases with pictogram GHS02; group 2: GHS06; group 3: GHS03; group 4: the other gases not in groups 1 to 3. A gas carrying several pictograms falls in the group of the pictogram with precedence.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Article version recorded as in force from 1 June 2015.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open-data copy converted to plain text (flemish-vlarem-ii-1995). Force: the archived Codex copy of the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) shows art. 5.17.3.1.1 in the version from 1 June 2015 with an open end and the quoted wording; the Official Gazette texts of the amending decrees were not read, and force on 23 December 2026 was not verified.",
+    "The groups are used by the filling restriction of § 2 and by the further articles of section 5.17.3 (for example lk-14afeed7-d53a-4ab0-ad73-c3e34a8c59d3 and lk-e523e72d-89b1-4f26-9948-6dcd71ac8975). Chapter 5.16 has its own, same ranking in art. 5.16.1.1, § 4 (separate record split from the same original).",
+    "LR5 improvement 2026-12-23: split from the compound record lk-95220654-65ed-435f-b1b4-10bc24898c5b, which two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) found joined two articles of different chapters (rubric 17.1.2 and rubric 16) and, within them, the filling restriction, the storage rules and the gas groups; this record states the four gas groups of art. 5.17.3.1.1, § 4. Quotations re-checked against the archived Codex text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-95220654-65ed-435f-b1b4-10bc24898c5b",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound record on storage of dangerous gases, filling restriction and gas groups."
+    }
+  ]
+}
