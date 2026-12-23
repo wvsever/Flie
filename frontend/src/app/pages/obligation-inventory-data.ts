@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 1, date: '2026-12-23' } as const;
+export const INVENTORY_VERSION = { number: 2, date: '2026-12-23' } as const;
 
 export interface Text {
   readonly en: string;
@@ -1375,7 +1375,7 @@ export const INVENTORY: readonly Obligation[] = [
       'L’assureur, son numéro d’entreprise, le numéro de police et l’attestation.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'by-hand',
     note: text(
       'The start date is that of the mention in contractual documents (Act of 9 May 2019, art. 33).',
       'De begindatum is die van de vermelding in contractuele documenten (wet van 9 mei 2019, art. 33).',
@@ -1386,8 +1386,8 @@ export const INVENTORY: readonly Obligation[] = [
       'REG-600e2dda-9c52-4d23-9743-554e20fddcca',
       'REG-4e0f2326-13fa-43e4-9c47-686b9783b0a4',
     ],
-    tickets: ['BC24'],
-    adrs: [],
+    tickets: ['BC24', 'BC36'],
+    adrs: ['0031'],
   },
   {
     id: 'OBL-38869dd5-d079-4058-9a5d-e48757470f9b',
@@ -1450,11 +1450,11 @@ export const INVENTORY: readonly Obligation[] = [
       'La catégorie, la classe et le numéro d’enregistrement.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'by-hand',
     rules: [],
     registers: ['REG-780d9ef1-f339-41fe-8732-1c158757b304'],
-    tickets: ['BC31'],
-    adrs: [],
+    tickets: ['BC31', 'BC36'],
+    adrs: ['0031'],
   },
   // Permits, ground works and the environment
   {

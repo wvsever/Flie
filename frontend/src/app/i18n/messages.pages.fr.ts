@@ -734,6 +734,8 @@ export const pagesFr: PageMessages = {
   'compliance.noProject': 'Chantiers sans projet',
   'compliance.counts': '{required} obligatoires, {unknown} pas encore déterminées',
   'compliance.noSites': 'Aucun chantier actif à vérifier.',
+  'compliance.abroad':
+    'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; les règles belges ne sont donc pas évaluées pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
   'compliance.next': 'Étape suivante :',
   'compliance.toDecide': 'Pour décider :',
   'compliance.installation': 'Pour toute l’installation',
@@ -1068,6 +1070,17 @@ export const pagesFr: PageMessages = {
   'chain.note': 'Pourquoi non requise (facultatif)',
   'chain.save': 'Enregistrer',
   'chain.cancel': 'Annuler',
+  'chain.clause':
+    'Ce contrat écrit détermine les instructions qu’une entreprise peut donner aux travailleurs de l’autre',
+  'chain.clauseOn': 'Contrat signé le (facultatif)',
+  'chain.clauseReference': 'Référence du contrat (facultatif)',
+  'chain.clauseNone': 'Clause d’instructions : non enregistrée.',
+  'chain.clauseRecorded': 'Clause d’instructions : enregistrée.',
+  'chain.clauseRecordedWith': 'Clause d’instructions : enregistrée ({details}).',
+  'chain.recordClause': 'Enregistrer la clause d’instructions',
+  'chain.recordClauseFor': 'Enregistrer la clause d’instructions pour {name}',
+  'chain.clauseHint':
+    'Donner des instructions aux travailleurs d’un autre employeur n’est permis que si un contrat écrit entre les deux entreprises les détermine expressément et en détail ; les obligations en matière de bien-être au travail, comme les consignes de sécurité, sont exceptées (loi du 24 juillet 1987, art. 31). Cochez la clause sur un contrat auquel votre entreprise est partie, et un message à l’équipe adressé aux travailleurs de cette entreprise n’affiche plus la remarque. Flie ne lit aucun contrat et ne décide rien ; ceci n’a pas été vérifié par un spécialiste.',
   'chain.recordDeclaration': 'Enregistrer la déclaration',
   'chain.add': 'Ajouter une entreprise',
   'chain.role': 'Rôle',
@@ -1351,6 +1364,10 @@ export const pagesFr: PageMessages = {
   'settings.recordYears': 'Conserver les relevés de temps',
   'settings.recordNotSet': 'Non défini : tout conserver',
   'settings.receiptYears': 'Conserver les notes de frais décidées',
+  'settings.coordinatorLinkDays':
+    'Délier le coordinateur d’un chantier d’une personne dans Flie, jours après l’archivage du chantier',
+  'settings.coordinatorLinkHint':
+    'De 1 à 365 jours ; 365 tant que vous ne le changez pas. Une durée plus longue n’est pas proposée. L’entreprise du coordinateur et les dates restent avec le chantier. Effacer la personne supprime le lien aussitôt.',
   'settings.receiptHint':
     'Compté à partir de l’année de la décision, jusqu’au 31 décembre : avec sept ans, un ticket décidé en 2026 est conservé jusqu’au 31 décembre 2033. Les tickets en attente de décision ne sont jamais supprimés. Les photos ont leur propre durée sous Stockage des photos.',
   'settings.retentionLaw':
@@ -1359,7 +1376,7 @@ export const pagesFr: PageMessages = {
     'Flie conserve une copie de travail d’un ticket. Ce n’est pas votre archive de factures : gardez le papier ou l’original avec votre comptabilité, comme avant. Si votre exercice comptable ne correspond pas à l’année civile, choisissez huit ans. Les tickets relatifs à un tel bâtiment peuvent devoir être conservés quinze ou vingt-cinq ans ; remettez-les à votre comptable avant que Flie ne les supprime.',
   'settings.recordYearsOption': '{years} an(s)',
   'settings.recordUnsetHint':
-    "Hormis les notes de frais, rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
+    "Hormis les notes de frais et le lien du coordinateur d'un chantier vers une personne, rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
   'settings.recordHint':
     "Les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n'est jamais supprimée. Choisissez cette durée selon votre obligation légale de conserver le temps de travail.",
   'settings.planYears': 'Conserver les plannings passés',
@@ -2106,7 +2123,7 @@ export const pagesFr: PageMessages = {
   'agents.create': 'Créer l’agent',
   'agents.key': 'Clé de {name}',
   'agents.keyReady':
-    'Copiez cette clé maintenant et conservez-la là où votre agent lit ses secrets. Flie ne l’affiche qu’une seule fois.',
+    'Copiez cette clé maintenant et conservez-la là où votre agent lit ses secrets. Flie ne l’affiche qu’une seule fois. Le fichier docs/agent-connector.md du dépôt de Flie explique comment connecter votre agent (en anglais).',
   'agents.copy': 'Copier la clé',
   'agents.keyLost':
     'L’agent existe, mais sa clé ne peut plus être affichée. Donnez-lui une nouvelle clé.',
@@ -2349,6 +2366,8 @@ export const pagesFr: PageMessages = {
   'crewMessages.removeTranslation': 'Retirer',
   'crewMessages.removeTranslationFor': 'Retirer la version en {language}',
   'crewMessages.addTranslation': 'Ajouter une version dans une autre langue',
+  'crewMessages.instructionsNote':
+    'Destinataires qui travaillent ce jour-là pour une autre entreprise : {count} ({employers}). Aucun contrat de la chaîne du projet de ce chantier auquel votre entreprise est partie n’indique qu’il détermine les instructions que vous pouvez leur donner. Les instructions aux travailleurs d’un autre employeur ne sont permises que si un contrat écrit entre les deux entreprises les détermine expressément et en détail ; les obligations en matière de bien-être au travail, comme les consignes de sécurité, sont exceptées (loi du 24 juillet 1987, art. 31). Un administrateur peut enregistrer la clause dans la chaîne du projet sous Chantiers. Vous pouvez quand même envoyer le message ; Flie ne décide rien, et ceci n’a pas été vérifié par un spécialiste.',
   'crewMessages.translateHint':
     'Tapez ou collez chaque version vous-même, ou faites-la vérifier par quelqu’un qui parle la langue. Si ce navigateur a un traducteur intégré, il peut proposer une version sur cet appareil ; relisez-la et corrigez-la avant l’envoi. Un message envoyé ne peut plus être modifié.',
   'crewMessages.duplicateLanguage': 'Chaque langue ne peut avoir qu’une version.',
@@ -2556,6 +2575,16 @@ export const pagesFr: PageMessages = {
   'dossier.kind.qualification': 'Qualification',
   'dossier.kind.liability-insurance': 'Assurance responsabilité',
   'dossier.kind.accident-insurance': 'Assurance accidents du travail',
+  'dossier.kind.ten-year-insurance': 'Assurance responsabilité décennale',
+  'dossier.kind.recognition': 'Agréation d’entrepreneur',
+  'dossier.label.ten-year-insurance': 'Assureur et son numéro d’entreprise (facultatif)',
+  'dossier.label.recognition': 'Catégorie et classe (facultatif)',
+  'dossier.reference.ten-year-insurance': 'Numéro de police (facultatif)',
+  'dossier.reference.recognition': 'Numéro d’enregistrement (facultatif)',
+  'dossier.hint.ten-year-insurance':
+    'Pour des travaux à une habitation qui exigent un architecte, l’entrepreneur remet l’attestation au maître de l’ouvrage et à l’architecte avant de commencer (loi du 31 mai 2017, art. 12).',
+  'dossier.hint.recognition':
+    'Pour des travaux d’un pouvoir public, chaque sous-traitant doit respecter les règles d’agréation pour sa part (arrêté royal du 14 janvier 2013, art. 78/1).',
   'dossier.kind.other': 'Autre',
   'dossier.label': 'Nom',
   'dossier.country': 'Délivré par (facultatif)',
@@ -2999,6 +3028,9 @@ export const pagesFr: PageMessages = {
   'vehiclePapers.categoryOption': 'Catégorie {category}',
   'vehiclePapers.categoryHint':
     'Telle que l’autorisation l’indique. Flie ne déduit aucune validité de la catégorie : saisissez la date de fin imprimée sur l’autorisation.',
+  // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
+  'vehiclePapers.onBoardHint':
+    'En Wallonie, l’autorisation et ses annexes éventuelles sont conservées à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un (décret wallon du 4 avril 2019, art. 8, § 2). Flie ne le vérifie pas. Non vérifié par un spécialiste.',
   'vehiclePapers.item': '{name}, jusqu’au {date}',
   'vehiclePapers.itemRef': '{name} {reference}, jusqu’au {date}',
   'vehiclePapers.state.valid': 'Valable',
@@ -3031,15 +3063,22 @@ export const pagesFr: PageMessages = {
   'sitePermits.reminderDays': 'Jours avant le dernier jour',
   'sitePermits.settingsSaved': 'Rappel enregistré.',
   // Permit reminders by e-mail (BC16, ADR 0052).
-  'permitReminders.title': 'Rappels d’autorisations par e-mail',
-  'permitReminders.linkHint': 'un e-mail au bureau avant la fin d’une autorisation',
+  'permitReminders.title': 'Rappels par e-mail',
+  'permitReminders.linkHint':
+    'un e-mail au bureau avant la fin d’une autorisation ou d’un document de véhicule',
   'permitReminders.back': 'Paramètres',
   'permitReminders.intro':
-    'Chaque nuit, Flie peut écrire à la boîte de l’entreprise, l’adresse d’où votre installation envoie les e-mails, une seule fois pour chaque autorisation dont le dernier jour tombe dans le délai de rappel sans autorisation ultérieure du même type enregistrée. Simple conseil : il reprend ce que le bureau a enregistré.',
+    'Chaque nuit, Flie peut écrire à la boîte de l’entreprise, l’adresse d’où votre installation envoie les e-mails, une seule fois pour chaque autorisation ou document de véhicule dont le dernier jour tombe dans le délai de rappel sans document ultérieur du même type enregistré. Simple conseil : il reprend ce que le bureau a enregistré.',
   'permitReminders.settingTitle': 'Écrire au bureau',
   'permitReminders.enable': 'Écrire au bureau avant la fin d’une autorisation',
   'permitReminders.enableHint':
     'Une fois par autorisation et par dernier jour, au plus {days} jours à l’avance, comme réglé dans Paramètres. Une autorisation prolongée donne un nouveau rappel.',
+  'permitReminders.enablePapers': 'Écrire au bureau avant la fin d’un document de véhicule',
+  'permitReminders.enablePapersHint':
+    'Un certificat de contrôle technique ou une autorisation de transport exceptionnel d’un véhicule actif, une fois par document et par dernier jour, au plus {days} jours à l’avance. L’e-mail nomme le véhicule, le document et son dernier jour ; jamais la plaque ni qui le conduit.',
+  'permitReminders.papersLogTitle': 'Rappels de documents de véhicule envoyés',
+  'permitReminders.papersAdvice':
+    'Flie reprend la date recopiée du document : il ne calcule aucun délai de contrôle ni aucune validité, et ne bloque aucun trajet.',
   'permitReminders.mail.configured':
     'Un fournisseur d’e-mail est configuré : les rappels vont à l’adresse d’où votre installation envoie.',
   'permitReminders.mail.notConfigured':
@@ -3047,12 +3086,12 @@ export const pagesFr: PageMessages = {
   'permitReminders.mail.demo':
     'Ceci est une démo : elle n’envoie jamais d’e-mail. La liste ci-dessous est inventée.',
   'permitReminders.saved': 'Rappels par e-mail enregistrés.',
-  'permitReminders.logTitle': 'Rappels envoyés',
+  'permitReminders.logTitle': 'Rappels d’autorisations envoyés',
   'permitReminders.none': 'Aucun rappel n’a été envoyé.',
   'permitReminders.sent': 'Envoyé le {when}.',
   'permitReminders.pending': 'En cours d’envoi.',
   'permitReminders.failed':
-    'Non envoyé le {when} : {reason} Flie réessaie la nuit suivante tant que l’autorisation n’est pas terminée.',
+    'Non envoyé le {when} : {reason} Flie réessaie la nuit suivante jusqu’à ce que le dernier jour soit passé.',
   'permitReminders.failure.unauthorized': 'le fournisseur d’e-mail a refusé la clé.',
   'permitReminders.failure.rejected': 'le fournisseur d’e-mail a refusé le message.',
   'permitReminders.failure.rate-limited': 'la limite du fournisseur d’e-mail était atteinte.',
@@ -3153,8 +3192,21 @@ export const pagesFr: PageMessages = {
   'welcome.erased': 'Les données de ce travailleur ont été effacées.',
   'welcome.stale': 'Quelqu’un a modifié ceci entre-temps. Rouvrez le contrôle et réessayez.',
   'welcome.notAgency': 'Cet engagement n’est pas auprès d’une agence d’intérim.',
+  'ready.code.prior-notice-missing':
+    'd’après les données de ce chantier, un avis préalable à l’inspection du travail semble nécessaire (arrêté royal du 25 janvier 2001, art. 45), et aucun n’est enregistré. Vérifiez les données sur la page du chantier, envoyez l’avis s’il s’applique et enregistrez-en le jour. Si 15 jours n’étaient pas possibles, l’art. 47 demande une communication avec les mêmes données au plus tard le premier jour.',
+  'ready.code.coordinator-missing':
+    'deux entrepreneurs ou plus sont enregistrés pour ce chantier : un coordinateur-réalisation semble donc nécessaire avant le début des travaux (art. 4undecies et 16), et aucune désignation n’est enregistrée. Enregistrez la désignation sur la page du chantier.',
   'ready.abroad':
     'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; aucune n’est donc affichée pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
+  'ready.months.title': 'Mois sur des chantiers à l’étranger',
+  'ready.months.line':
+    '{name} ({country}) : mois avec un jour planifié ou travaillé dans ce pays depuis {from} : {count} (encore à venir : {ahead}).',
+  'ready.months.limit':
+    'Selon le règlement (CE) n° 883/2004, art. 12, un travailleur détaché reste soumis à la sécurité sociale du pays d’envoi si la durée prévisible du travail n’excède pas {months} mois, et pas s’il est envoyé en remplacement d’une autre personne détachée.',
+  'ready.months.unknown':
+    'La limite d’un détachement est inconnue ici : son texte n’est pas conservé dans Flie.',
+  'ready.months.how':
+    'Flie compte les mois civils avec un jour planifié, ou un jour travaillé dans une semaine approuvée, sur un chantier de ce pays. Les 24 mois sont la durée prévisible d’un seul détachement, pas un total cumulé : ce décompte n’est donc qu’une indication. Flie ne sait pas où un détachement commence ou se termine et ne décide rien : demandez à votre secrétariat social ou à votre conseiller. Ce ne sont pas les 24 mois d’une déclaration Limosa, qui concerne le travail effectué en Belgique.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',
@@ -3653,6 +3705,70 @@ export const pagesFr: PageMessages = {
   'inventory.note': 'Remarque',
   'inventory.owner': 'Ticket et décision du projet',
   'inventory.back': 'Retour aux obligations',
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
+  'withholding.payments': 'Paiements enregistrés, avec le contrôle derrière chacun',
+  'payments.title': 'Paiements à des entreprises',
+  'payments.hint':
+    'Enregistrez à la main ce que votre entreprise a payé à une autre. Chaque paiement garde le contrôle de retenue qui comptait ce jour-là : le dernier fait ce jour ou avant.',
+  'payments.never':
+    'Flie n’effectue ni ne bloque aucun paiement et ne dit jamais qu’un paiement est autorisé. Cette page ne calcule aucun montant à retenir. Un paiement à un indépendant est une donnée personnelle : n’enregistrez que ce dont votre entreprise a besoin.',
+  'payments.record': 'Enregistrer un paiement',
+  'payments.recordFor': 'Paiements à {name}',
+  'payments.correctTitle': 'Corriger un paiement',
+  'payments.company': 'Entreprise que vous avez payée',
+  'payments.amount': 'Montant payé (€)',
+  'payments.amountHint':
+    'Ce que cette entreprise a reçu, sans les montants retenus. Par exemple 1250,50.',
+  'payments.zeroHint': 'Indiquez 0 si ce paiement n’a pas eu lieu.',
+  'payments.invoice': 'Référence de la facture (facultatif)',
+  'payments.save': 'Enregistrer le paiement',
+  'payments.cancel': 'Annuler la correction',
+  'payments.saved': 'Paiement enregistré.',
+  'payments.badAmount': 'Indiquez un montant supérieur à 0.',
+  'payments.future': 'Le jour du paiement ne peut pas être dans le futur.',
+  'payments.changed':
+    'Ce paiement a été modifié entre-temps. La liste montre ce qui est enregistré maintenant.',
+  'payments.listTitle': 'Paiements à {name}',
+  'payments.none': 'Aucun paiement enregistré pour cette entreprise.',
+  'payments.notMade': 'N’a pas eu lieu (corrigé)',
+  'payments.invoiceShown': 'Facture : {reference}',
+  'payments.attention': 'À vérifier',
+  'payments.check.none': 'Aucun contrôle de retenue n’était enregistré ce jour-là ou avant.',
+  'payments.check.stale':
+    'Ce jour-là, le dernier contrôle était plus ancien que la période choisie par votre entreprise.',
+  'payments.check.other-day': 'Le dernier contrôle datait d’un jour antérieur.',
+  'payments.check.obligation': 'Le dernier contrôle indiquait une obligation de retenue.',
+  'payments.check.unavailable': 'Lors du dernier contrôle, le service n’a pas répondu.',
+  'payments.check.same-day':
+    'Un contrôle ce jour-là n’indiquait pas d’obligation de retenue. C’est ce qui a été enregistré, pas une autorisation.',
+  'payments.recordedBy': 'Enregistré par {name}, {when}.',
+  'payments.keptUntil': 'Conservé jusqu’au {day}.',
+  'payments.earlier': 'Saisie précédente : {day}, {amount}, facture {reference}, par {name}.',
+  'payments.correct': 'Corriger',
+  'payments.correctNamed': 'Corriger le paiement du {day}, {amount}',
+  'payments.truncated':
+    'Seules les 2 000 dernières saisies sont affichées, et le fichier ne contient que celles-ci.',
+  'payments.download': 'Télécharger ces paiements (CSV)',
+  'payments.deleteTitle': 'Supprimer ces paiements plus tôt',
+  'payments.deleteHint':
+    'Flie supprime les paiements de lui-même après {years} ans. Si un indépendant demande l’effacement de ses données, vous pouvez supprimer maintenant tous ses paiements. Demandez d’abord à votre comptable ou conseiller si votre entreprise doit les conserver : Flie ne le sait pas. Les contrôles de retenue et les fichiers déjà téléchargés restent.',
+  'payments.delete': 'Supprimer tous les paiements à cette entreprise',
+  'payments.confirmDelete':
+    'Supprimer les {count} paiements à {name} ? C’est irréversible, et le lien entre chaque paiement et son contrôle est perdu.',
+  'payments.deleted': '{count} paiements supprimés.',
+  'choices.payments.title': 'Paiements à des entreprises : durée de conservation',
+  'choices.payments.question':
+    'Combien d’années votre entreprise conserve-t-elle les paiements qu’elle enregistre à la main sous Contrôles de retenue ?',
+  'choices.payments.law':
+    'Flie n’a pas établi de délai légal pour cette donnée. Les pièces comptables se conservent 7 ans, mais un paiement enregistré ici ne les remplace pas. Un paiement à un indépendant est une donnée personnelle : ne le conservez pas plus longtemps que nécessaire.',
+  'choices.payments.years': 'Conserver chaque paiement (années)',
+  'choices.payments.rule':
+    'Chaque paiement est conservé jusqu’au 31 décembre, {years} ans après l’année où il a eu lieu, puis supprimé par le nettoyage de nuit. Le contrôle de retenue derrière un paiement est conservé au moins aussi longtemps.',
+  'choices.payments.deletesNone':
+    'Avec {years} ans, le prochain nettoyage de nuit ne supprime aucun paiement.',
+  'choices.payments.deletes':
+    'Avec {years} ans, le nettoyage de nuit supprime les paiements faits avant le 1er janvier {year} : {count} actuellement, au plus 50 par nuit. L’enregistrement seul ne supprime rien.',
+  'choices.payments.link': 'Ouvrir les paiements',
   'signIn.microsoftHint':
     "Un compte Microsoft professionnel ou scolaire peut nécessiter l'accord de votre organisation. Si la connexion est refusée, utilisez Google ou un code par e-mail.",
   'invoiceExport.title': 'Factures d’une période',
@@ -3782,14 +3898,37 @@ export const pagesFr: PageMessages = {
   'invoices.correct': 'Corriger par une note de crédit',
   'invoices.print': 'Imprimer',
   'invoices.csv': 'Télécharger le CSV pour la comptabilité',
-  'invoices.adviceTitle': 'À vérifier avec votre comptable',
-  'invoices.advice.seller-vat-number': 'Votre numéro de TVA n’est pas renseigné.',
-  'invoices.advice.seller-address': 'Votre adresse n’est pas renseignée.',
-  'invoices.advice.customer-address': 'L’adresse du client est vide.',
+  'invoices.particulars.title': 'Ce que la facture doit mentionner',
+  'invoices.particulars.summary': 'Manquant : {missing}. À vérifier vous-même : {check}.',
+  'invoices.particulars.rest': 'Afficher le reste de la liste',
+  'invoices.particulars.missing': 'Manquant',
+  'invoices.particulars.check': 'À vérifier',
+  'invoices.particulars.present': 'Rempli',
+  'invoices.particulars.article': 'art. 5, § 1er, {number}',
+  'invoices.particulars.hint':
+    'D’après l’arrêté royal n° 1 sur la TVA, art. 5, tel que Flie le lit, sans vérification par un spécialiste. Les cas particuliers, comme un vendeur ou un client hors de Belgique, n’y figurent pas. Vous pouvez toujours émettre la facture, et une liste complète ne signifie pas qu’elle est valable. Demandez à votre comptable.',
+  'invoices.particular.number-and-date': 'Numéro et date d’émission',
+  'invoices.particular.number-on-issue': 'Numéro et date : Flie les remplit à l’émission',
+  'invoices.particular.seller': 'Votre nom et votre adresse',
+  'invoices.particular.seller-vat-number': 'Votre numéro de TVA',
+  'invoices.particular.customer': 'Le nom et l’adresse du client',
+  'invoices.particular.customer-vat-number': 'Le numéro de TVA du client, s’il en a un',
+  'invoices.particular.other-date':
+    'Le jour des travaux ou d’un acompte, s’il est connu et diffère de la date de la facture : indiquez-le dans la remarque',
+  'invoices.particular.description': 'Ce qui a été fourni et en quelle quantité',
+  'invoices.particular.amounts': 'Prix unitaires, montant par taux de TVA, taux et total de la TVA',
+  'invoices.particular.zero-rate':
+    'Une ligne à 0 % n’a pas de mention expliquant pourquoi aucune TVA n’est facturée. Ajoutez-la au code TVA',
+  'invoices.particular.zero-rate-wording':
+    'La mention pour les lignes à 0 % : « Btw verlegd » (en néerlandais) si le client doit la TVA, « Bijzondere vrijstellingsregeling van belasting » (en néerlandais) pour le régime des petites entreprises, ou le motif de l’exemption. Demandez la mention française à votre comptable',
+  'invoices.particular.earlier-documents':
+    'Le numéro de la ou des factures antérieures pour les mêmes travaux',
+  'invoices.particular.earlier-documents-unknown':
+    'Les factures antérieures pour les mêmes travaux, s’il y en a : Flie ne trouve que les états d’avancement antérieurs',
+  'invoices.particular.other-statements':
+    'Les mentions qu’exigent d’autres règles de TVA, par exemple pour le taux réduit de rénovation',
   'invoices.advice.no-due-date':
     'Il n’y a pas de délai de paiement, donc aucune échéance n’est imprimée.',
-  'invoices.advice.zero-rate-without-statement':
-    'Une ligne a un code TVA à 0 % sans mention à imprimer, comme la raison pour laquelle aucune TVA n’est facturée.',
   'invoices.creditNotes': 'Notes de crédit pour cette facture :',
   'invoices.lines': 'Lignes',
   'invoices.noLines': 'Pas encore de lignes.',
