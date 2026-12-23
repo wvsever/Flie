@@ -1850,6 +1850,13 @@ const ECONOMIC_UNEMPLOYMENT_HANDLERS = {
       // A replay answers 200 with the stored day, so a retried request is safe.
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
+  'economicUnemployment.crewDays.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await economicUnemployment.addCrewEconomicDays(economicDeps(c), c.actor, body);
+      // 200 when nothing was written: a repeat, or nobody could be planned.
+      const wrote = result.ok && result.value.planned.length > 0;
+      return respond(c, result, (value) => value, wrote ? 201 : 200);
+    }),
   'economicUnemployment.day.delete': siteRead(
     (c) => economicUnemployment.removeEconomicDay(economicDeps(c), c.actor, id(c)),
     (value) => value,
