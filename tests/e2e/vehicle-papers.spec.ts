@@ -131,3 +131,27 @@ test('a worker reads no vehicle papers', async ({ page }) => {
   const answer = await send(page, 'GET', '/api/v1/vehicle-papers');
   expect(answer.status).toBe(403);
 });
+
+// ADR 0049 amendment of 7 December 2026: the Walloon on-board line as help text on an
+// exceptional-transport authorisation; nothing is checked or blocked.
+test('an exceptional-transport authorisation carries the Walloon on-board help text', async ({
+  page,
+}) => {
+  const label = `On-board van ${String(Date.now()).slice(-6)} (demo)`;
+  await signInAs(page, /Alex Admin/);
+  const van = await send(page, 'POST', '/api/v1/vehicles', { label, unit: 'km' });
+  expect(van.status).toBe(201);
+  await page.goto('/vehicles');
+  const row = page.getByRole('listitem').filter({ hasText: label }).first();
+  await row.getByText('Papers: no inspection certificate recorded').click();
+  await expect(row.getByText(/must be on board the exceptional vehicle/)).toHaveCount(0);
+  await row.getByLabel('Paper', { exact: true }).selectOption('exceptional-transport');
+  await expect(row.getByText(/must be on board the exceptional vehicle/)).toContainText(
+    'Walloon decree of 4 April 2019, art. 8, § 2',
+  );
+  await expectNoAxeViolations(page);
+  await send(page, 'PATCH', `/api/v1/vehicles/${record(van.body).id}`, {
+    state: 'archived',
+    version: record(van.body).version,
+  });
+});

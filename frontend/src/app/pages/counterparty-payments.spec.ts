@@ -1,0 +1,226 @@
+import { provideHttpClient } from '@angular/common/http';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+  type TestRequest,
+} from '@angular/common/http/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { localToday, shiftDays } from '../shared/today';
+import { settle } from '../testing/settle';
+import { CounterpartyPaymentsPage } from './counterparty-payments';
+import {
+  checkFindings,
+  paymentKeptUntil,
+  payments,
+  paymentsCsv,
+  type PaymentEntry,
+  type PaymentListing,
+} from './counterparty-payment-rules';
+import type { WithholdingListing } from './withholding-check-rules';
+
+const ROOFER = '0876543270';
+const ENTRY: PaymentEntry = {
+  id: 'e1',
+  paymentId: 'e1',
+  revision: 1,
+  companyNumber: ROOFER,
+  paidOn: '2026-12-10',
+  amountCents: 125_050,
+  invoiceReference: '=SYNTH-1',
+  check: {
+    id: 'c1',
+    checkedAt: '2026-12-10T09:00:00.000Z',
+    outcome: 'no-obligation',
+    evidenceReference: 'SYNTH-CHECK-1',
+  },
+  recordedBy: 'u1',
+  recordedByName: 'Alex Admin (demo)',
+  recordedAt: '2026-12-10T10:00:00.000Z',
+};
+const CORRECTION: PaymentEntry = {
+  ...ENTRY,
+  id: 'e2',
+  revision: 2,
+  amountCents: 0,
+  recordedAt: '2026-12-11T10:00:00.000Z',
+};
+const kinds = (entry: PaymentEntry): string[] =>
+  checkFindings(entry, 1, 'Europe/Brussels').map((finding) => finding.kind);
+
+describe('payment rules (BC3, ADR 0053 amendment)', () => {
+  it('counts the highest revision and keeps a payment by its latest day', () => {
+    const later = { ...ENTRY, id: 'e3', paymentId: 'e3', paidOn: '2026-12-12' };
+    const [first, second] = payments([ENTRY, later, { ...CORRECTION, paidOn: '2025-12-31' }]);
+    expect(first?.current.id).toBe('e3');
+    expect(second?.current.id).toBe('e2');
+    expect(second?.earlier.map((entry) => entry.id)).toEqual(['e1']);
+    if (second === undefined) throw new Error('no payment');
+    expect(paymentKeptUntil(second, 7)).toBe('2033-12-31');
+  });
+
+  it('says what the linked check shows for the payment day', () => {
+    expect(kinds(ENTRY)).toEqual(['same-day']);
+    expect(kinds({ ...ENTRY, check: null })).toEqual(['none']);
+    expect(kinds({ ...ENTRY, paidOn: '2026-12-15' })).toEqual(['stale']);
+  });
+
+  it('writes every entry to the CSV with its status, neutralises formulas and names no member', () => {
+    const lines = paymentsCsv([ENTRY, CORRECTION], 'Roofing Example (synthetic)').split('\r\n');
+    expect(lines).toHaveLength(4);
+    expect(lines[1]).toContain('"0.00","\'=SYNTH-1","not-made","2"');
+    expect(lines[2]).toContain('"1250.50","\'=SYNTH-1","corrected","1"');
+    expect(lines[2]).toContain('"no-obligation","2026-12-10T09:00:00.000Z","SYNTH-CHECK-1"');
+    expect(lines.join()).not.toContain('Alex Admin');
+  });
+});
+
+const CHECKS: WithholdingListing = {
+  checks: [],
+  counterparties: [{ companyNumber: ROOFER, name: 'Roofing Example (synthetic)', projectIds: [] }],
+  projects: [],
+  staleAfterDays: 1,
+  settingsVersion: 0,
+};
+const LISTING: PaymentListing = {
+  companies: [
+    { companyNumber: ROOFER, name: 'Roofing Example (synthetic)', payments: 1 },
+    // Named by nothing else any more, but still to be found for an erasure request.
+    { companyNumber: '0102030439', name: null, payments: 1 },
+  ],
+  entries: [ENTRY],
+  truncated: false,
+  years: 7,
+};
+
+describe('CounterpartyPaymentsPage', () => {
+  let fixture: ComponentFixture<CounterpartyPaymentsPage>;
+  let http: HttpTestingController;
+  let root: HTMLElement;
+  const PATH = '/api/v1/counterparty-payments';
+
+  beforeEach(async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(CounterpartyPaymentsPage);
+    fixture.componentRef.setInput('number', '0876.543.270');
+    fixture.detectChanges();
+    http.expectOne('/api/v1/withholding-checks').flush(CHECKS);
+    http.expectOne(PATH).flush({ ...LISTING, entries: [] });
+    await settle(fixture);
+    http.expectOne(`${PATH}?companyNumber=${ROOFER}`).flush(LISTING);
+    await settle(fixture);
+    root = fixture.nativeElement as HTMLElement;
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    http.verify();
+    fixture.destroy();
+  });
+
+  const text = (): string => root.textContent.replace(/\s+/g, ' ');
+  async function type(selector: string, value: string): Promise<void> {
+    const field = root.querySelector<HTMLInputElement>(selector);
+    if (field === null) throw new Error(`no ${selector}`);
+    field.value = value;
+    field.dispatchEvent(new Event('input'));
+    await settle(fixture);
+  }
+  async function press(label: string): Promise<void> {
+    const button = [...root.querySelectorAll('button')].find(
+      (candidate) => candidate.textContent.trim() === label,
+    );
+    if (button === undefined) throw new Error(`no ${label}`);
+    button.click();
+    await settle(fixture);
+  }
+  const submit = async (): Promise<TestRequest> => {
+    await press('Save the payment');
+    return http.expectOne({ method: 'POST', url: PATH });
+  };
+
+  it('opens on the linked company and shows each payment with its check', () => {
+    expect(text()).toContain('Payments to Roofing Example (synthetic)');
+    expect(text()).toContain('€1,250.50');
+    expect(root.querySelector('[data-finding]')?.getAttribute('data-finding')).toBe('same-day');
+    expect(text()).toContain('Evidence: SYNTH-CHECK-1');
+    expect(text()).toMatch(/Kept until (31 Dec|Dec 31,) 2033/);
+    expect(
+      [...root.querySelectorAll('#paid-company option')].map((o) => o.textContent.trim()),
+    ).toContain('0102.030.439');
+  });
+
+  it('records a payment, and repeats a failed one under the same id', async () => {
+    const save = [...root.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Save the payment'),
+    );
+    await type('#paid-amount', '0');
+    expect(save?.disabled).toBe(true);
+    await type('#paid-amount', '99,90');
+    await type('#paid-on', shiftDays(localToday('Europe/Brussels'), 1));
+    expect(save?.disabled).toBe(true);
+    await type('#paid-on', '2026-12-14');
+    const lost = await submit();
+    lost.error(new ProgressEvent('error'));
+    await settle(fixture);
+    const again = await submit();
+    expect(again.request.body).toEqual(lost.request.body);
+    expect(again.request.body).toMatchObject({
+      companyNumber: ROOFER,
+      paidOn: '2026-12-14',
+      amountCents: 9990,
+      corrects: null,
+    });
+    again.flush({ entry: ENTRY, replayed: false });
+    await settle(fixture);
+    http.expectOne(`${PATH}?companyNumber=${ROOFER}`).flush(LISTING);
+    await settle(fixture);
+    expect(text()).toContain('Payment saved.');
+  });
+
+  it('corrects a payment to not made, and says so when it changed meanwhile', async () => {
+    await press('Correct');
+    expect(root.querySelector<HTMLInputElement>('#paid-amount')?.value).toBe('1250.50');
+    await type('#paid-amount', '0');
+    const request = await submit();
+    expect(request.request.body).toMatchObject({
+      amountCents: 0,
+      corrects: { paymentId: 'e1', revision: 1 },
+    });
+    request.flush(
+      { type: 'about:blank', status: 409, reason: 'stale-version' },
+      { status: 409, statusText: 'Conflict' },
+    );
+    await settle(fixture);
+    http
+      .expectOne(`${PATH}?companyNumber=${ROOFER}`)
+      .flush({ ...LISTING, entries: [CORRECTION, ENTRY] });
+    await settle(fixture);
+    expect(text()).toContain('This payment was changed meanwhile.');
+    expect(text()).toContain('Not made (corrected)');
+    expect(root.querySelectorAll('[data-earlier]')).toHaveLength(1);
+  });
+
+  it('deletes every payment only after a confirmation that names the company and the count', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await press('Delete all payments to this company');
+    expect(confirm).toHaveBeenCalledWith(
+      expect.stringContaining('Delete all 1 payments to Roofing Example (synthetic)?'),
+    );
+    http.expectNone('/api/v1/counterparty-payment-deletions');
+    confirm.mockReturnValue(true);
+    await press('Delete all payments to this company');
+    const request = http.expectOne('/api/v1/counterparty-payment-deletions');
+    expect(request.request.body).toEqual({ companyNumber: ROOFER });
+    request.flush({ payments: 1, entries: 1 });
+    await settle(fixture);
+    http
+      .expectOne(`${PATH}?companyNumber=${ROOFER}`)
+      .flush({ ...LISTING, companies: [], entries: [] });
+    await settle(fixture);
+    expect(text()).toContain('1 payments deleted.');
+    expect(text()).toContain('No payments recorded for this company.');
+  });
+});

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-39007810-0ec8-49e0-8d74-79bdc1754754",
   "kind": "obligation",
-  "title": "REACH Annex XVII entry 63: recovered rigid PVC lead marking",
+  "title": "REACH Annex XVII entry 63(18): suppliers must mark PVC articles containing recovered rigid PVC with 0.1% lead or more before placing them on the market",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -25,47 +25,55 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Indien de markering wegens de aard van het voorwerp niet op het voorwerp kan worden aangebracht, moet zij op de verpakking van het voorwerp worden aangebracht."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-e7fea338050d01d6074f7c96",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "van de volgende vermelding: “Bevat ≥ 0,1 gewichtsprocent aan lood”."
     }
   ],
   "actor": {
-    "text": "Suppliers of covered PVC articles containing recovered rigid PVC.",
+    "text": "Suppliers of PVC articles containing recovered rigid PVC.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Apply the prescribed visible, legible and indelible lead marking.",
-    "evidenceIds": ["e1"]
+    "text": "Must ensure that the articles are visibly, legibly and indelibly marked with the text 'Bevat ≥ 0,1 gewichtsprocent aan lood' (contains 0.1% or more lead by weight).",
+    "evidenceIds": ["e1", "e3"]
   },
   "conditions": [
     {
-      "text": "Lead content at least 0.1% by weight of PVC material.",
+      "text": "The lead content is 0.1% or more by weight of the PVC material of the article, not of the recovered part only.",
       "evidenceIds": ["e1"]
     }
   ],
   "exceptions": [
     {
-      "text": "Apply marking to packaging where the article's nature prevents marking on the article.",
+      "text": "Where the marking cannot be put on the article because of its nature, it must be put on the packaging of the article.",
       "evidenceIds": ["e2"]
     }
   ],
   "timing": [
     {
-      "text": "Before placing on the market.",
+      "text": "Before the articles are placed on the market.",
       "evidenceIds": ["e1"]
     }
   ],
-  "quantities": [],
-  "limitations": [
-    "Entry 63 point 18. Read exact prescribed Dutch label in the archived text and applicable language requirements. Marking does not itself establish permission under point 18.",
-    "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
+  "quantities": [
+    {
+      "text": "Marking threshold: lead content of 0.1% or more by weight of the PVC material.",
+      "evidenceIds": ["e1"]
+    }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "f8183f9f18c95dacdcab0bfcef0d48d03f9d7b64483899c91a99ec26162166a7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex XVII entry 63 points 15 to 18 were read and the marking duty in point 18 is quoted correctly. Point 15 also bans the use of PVC articles with lead, so the marking helps a company that installs PVC profiles recognise products under the recovered-PVC derogation."
-  }
+  "limitations": [
+    "Entry 63 point 18, marking paragraph. The marking does not show that the article qualifies for the point 18 derogation; its categories, the limit of less than 1.5% lead in the recovered rigid PVC and its other conditions are in record lk-93cd9fdc-3c88-4194-94a9-49968c8e5098. The marking text is quoted from the Dutch version; which language Belgium requires was not verified.",
+    "Article 67(1) separately exempts scientific research and development (record lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840).",
+    "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule.",
+    "Correction of 23 December 2026: read in the archived Dutch consolidation of 22 June 2026 (version 069.002), which states that it has no legal force. The authentic Official Journal texts of the regulation and its amendments were not read."
+  ],
+  "review": null
 }

@@ -4,7 +4,7 @@ Status: accepted by the agent on 2026-12-23 for the first slice of ticket [BC34]
 
 ## Context
 
-The owner decided on 5 December 2026 that Flie may suggest withholding amounts where the law gives one, as a suggestion the office confirms ([D-bf59c872-9df9-4bde-b484-8a3a0a404375](../decisions-details.md#d-bf59c872-9df9-4bde-b484-8a3a0a404375)). BC34 asks for that suggestion at the moment of payment, a file for the bank or accountant, and saved evidence per payment. Saving payments is personal data for a sole trader and waits for the owner (item 177 on [decisions awaiting the owner](../owner-decisions.md)). The suggestion and the file do not need it.
+The owner decided on 5 December 2026 that Flie may suggest withholding amounts where the law gives one, as a suggestion the office confirms ([D-bf59c872-9df9-4bde-b484-8a3a0a404375](../decisions-details.md#d-bf59c872-9df9-4bde-b484-8a3a0a404375)). BC34 asks for that suggestion at the moment of payment, a file for the bank or accountant, and saved evidence per payment. Saving payments is personal data for a sole trader and waits for the owner (item 177 on [decisions awaiting the owner](../owner-decisions.md)). The suggestion and the file do not need it. (Later on 23 December 2026 the owner accepted item 177, and [payments recorded by hand](0053-advice-before-a-payment.md#as-built-23-december-2026) are built; they do not store the amounts proposed here.)
 
 ## Decision
 

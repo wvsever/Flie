@@ -75,6 +75,16 @@
       "versionStart": "2017-02-23",
       "versionEnd": "2999-12-31",
       "quote": "De exploitant van een ingedeelde inrichting of activiteit die meldingsplichtig is geworden door aanvulling of wijziging van de indelingslijst, deelt binnen een termijn van zes maanden te rekenen vanaf de dag na de datum van de inwerkingtreding van die aanvulling of wijziging het bestaan van de exploitatie mee aan de bevoegde overheid, vermeld in artikel 107.\nIn afwijking van artikel 112 mag de exploitatie worden voortgezet."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118",
+      "passageId": "p-aaf7a43a8c67347255d1795a",
+      "versionId": "1376588",
+      "versionStart": "2020-11-03",
+      "versionEnd": "2999-12-31",
+      "quote": "Deze overheid stelt de persoon die de melding heeft verricht binnen dezelfde termijn daarvan in kennis."
     }
   ],
   "actor": {
@@ -87,27 +97,27 @@
   },
   "conditions": [
     {
-      "text": "The authority checks that the notified acts or operation are subject to notification and are not prohibited under DABM art. 5.4.3, § 3, or VCRO arts. 4.2.2, § 1, and 4.2.4.",
+      "text": "The competent authority mentioned in art. 107 checks whether the notified acts or operation 'meldingsplichtig zijn of niet verboden zijn' (are subject to notification or are not prohibited) under or by virtue of DABM art. 5.4.3, § 3, or VCRO arts. 4.2.2, § 1, and 4.2.4.",
       "evidenceIds": ["e1"]
     }
   ],
   "exceptions": [
     {
-      "text": "An operator whose classified installation or activity became notifiable through a change of the classification list reports the existing operation within six months and, by way of derogation from art. 112, may continue it (art. 110).",
+      "text": "An operator whose classified installation or activity became notifiable through an addition to or change of the classification list informs the competent authority mentioned in art. 107 of the existing operation within six months counted from the day after the date of entry into force of that addition or change and, by way of derogation from art. 112, may continue it (art. 110).",
       "evidenceIds": ["e7"]
     }
   ],
   "timing": [
     {
-      "text": "Decision within twenty days for a notification concerning only a third-class classified installation or activity, thirty days in all other cases, counted from the day after the notification.",
-      "evidenceIds": ["e2", "e3"]
+      "text": "Decision within twenty days for a notification concerning only a third-class classified installation or activity, thirty days in all other cases, counted from the day after the notification; the authority informs the notifier within the same period.",
+      "evidenceIds": ["e2", "e3", "e8"]
     },
     {
       "text": "Without a decision taken and notified within that period, the notification is deemed acknowledged (geacht te zijn geakteerd).",
       "evidenceIds": ["e4"]
     },
     {
-      "text": "The lapse rules of arts. 99 and 101 (start within two years, etc.) apply to the acknowledgement by analogy.",
+      "text": "The lapse rules of arts. 99 and 101 apply to the acknowledgement by analogy (art. 112, second paragraph); this covers the whole lapse regime of those articles, and how each lapse ground and suspension applies to a notification was not researched.",
       "evidenceIds": ["e6"]
     }
   ],
@@ -115,9 +125,10 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Environmental Permit Decree of 25 April 2014 (omgevingsvergunningsdecreet, SHA-256 1871f4e8…). Art. 111 is shown in its version from 3 November 2020 (Codex version 1376588) and art. 112 in its version from 3 November 2020 (Codex version 1376589, no end date given); art. 112 (p-6013a581d810fb30d3308212) is outside this batch and cited as context. Whether these versions are still the ones in force on 9 December 2026, and any later amendment, was not verified.",
     "Art. 110 (p-61b929ef99b3b85b3066adb3, version from 23 February 2017, with a placeholder future version not covered here) is cited for the one derogation from art. 112 found in the chapter on notifications.",
-    "The archive also holds a future version of art. 111 (Codex version 1513574) with start date 3000-01-01, which the source notes describe as the publisher's placeholder for a date still to be set; its text was not compared in detail and is not covered here.",
-    "Which urban-development acts require a notification instead of a permit is set by the Flemish Government (VCRO art. 4.2.2 as replaced by art. 297 of this decree) and was not researched here (the consolidated VCRO art. 4.2.2, version from 1 March 2026, is quoted in lk-b6ffdd19-469d-4501-bd5e-ad3b4c505c15); the notification-acts decree of 16 July 2010 is in another research batch.",
+    "The archive also holds future versions of art. 110 (Codex version 1513573) and art. 111 (Codex version 1513574) with start date 3000-01-01, the publisher's placeholder for a date still to be set. The future art. 111 sets a single thirty-day decision period (no twenty-day period for third-class operations); the future art. 110 lets the operation continue, where applicable, until the notification is acknowledged instead of the present derogation from art. 112. They are not covered here.",
+    "Which urban-development acts require a notification instead of a permit is set by the Flemish Government (VCRO art. 4.2.2 as replaced by art. 297 of this decree) and was not researched here (the consolidated VCRO art. 4.2.2, version from 1 March 2026, is stated in lk-d693286c-20be-4ac9-8075-12d1a990b289); the notification-acts decree of 16 July 2010 is in another research batch.",
     "For Flie: a site record could keep the notification date, the acknowledgement date or the computed end of the decision period as company-entered data; Flie must not treat a notification as acknowledged by itself.",
+    "LR5 improvement 2026-12-23: after a GPT-6.2 initial review (gpt62-lr7c-20261220-1724-6f9c) and two blind Opus initial reviews (claude-w25-rev-a and -b), the art. 110 exception now states its trigger (six months from the day after entry into force of the change of the classification list) and authority, the check of art. 111 keeps the text's 'or', the duty to inform within the same period is added, the art. 112 analogy is no longer reduced to the two-year start period, and the main differences of the future placeholder versions are stated.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -134,14 +145,5 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "57f508f8ff598c99064108ef4c46ccbaf8d95ed6f28ffbc8935f59d95a22f53b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 111 and 112 were read in full with arts. 106 to 113, and the twenty- and thirty-day periods, the deemed acknowledgement, the start on the day after and the lapse rule each have a quote that says it; one quote was completed and the derogation of art. 110 added on 10 December 2026. It applies to a company carrying out notifiable works or operating a class 3 installation such as a site installation."
-  }
+  "review": null
 }

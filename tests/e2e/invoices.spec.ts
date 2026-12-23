@@ -116,6 +116,13 @@ test('an administrator bills two progress claims and corrects one with a credit 
   await expect(page.getByText(/· €225\.00$/)).toBeVisible();
   const sheet = page.locator('.invoice-doc');
   await expect(sheet).toContainText('Total including tax€43,832.25');
+  // What the VAT rules ask an invoice to state: the seller's address was left empty, which does
+  // not stop the office from issuing it (BC38).
+  const particulars = page.getByRole('region', { name: 'What the invoice must state' });
+  await expect(particulars).toContainText('Missing: 1.');
+  await expect(particulars).toContainText('Your name and address (art. 5, § 1, 2°)');
+  await particulars.getByText('Show the rest of the list').click();
+  await expect(particulars).toContainText('if the customer has one (art. 5, § 1, 3°)');
   await expectNoAxeViolations(page);
   const first = await issue();
   expect(first).toMatch(/^Invoice \d{4}-0001$/);

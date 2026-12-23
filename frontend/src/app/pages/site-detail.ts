@@ -145,6 +145,7 @@ import { localToday } from '../shared/today';
 
           <flie-site-coordination
             [siteId]="site.id"
+            [projectId]="site.projectId"
             [canManage]="admin() && site.state === 'active'"
           />
 
