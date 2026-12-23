@@ -1,0 +1,1063 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-21b765e9c11fe5fe63401e3a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "c6dbf556dbe6004841e78ce18de9cceb26b8389f",
+  "startedAt": "2026-12-23T10:13:49Z",
+  "completedAt": "2026-12-23T10:31:24Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-gipod-decree-2014",
+      "sourceSha256": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf"
+    },
+    {
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "sourceSha256": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49"
+    },
+    {
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+    }
+  ],
+  "assigned": [
+    "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+    "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+    "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+    "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+    "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+    "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c",
+    "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+    "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+    "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+      "inputSha256": "bfecf1784db29eebeccf320813e940c67be8a8d76cb31a6468d41d0a7258f61d",
+      "outputSha256": "8b96822fc29e8f5c6ec9a30501f6e083556c0faa7ec4062a9b36ccb21d6f2cb4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus 5645-a f1] The title reads as if the registered letter governs the imposition period. Art. 16, § 2 has two separate rules: the fine can only be imposed within one year of the sixth breach (second subparagraph), and the decision is notified by registered letter or letter against receipt (third subparagraph). The timing item states this correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Title: '... the fine can only be imposed within one year of the sixth breach and the decision is notified by registered letter or letter against receipt; ...'.",
+          "resolutionNote": "Title now states the two separate rules of art. 16, § 2: imposition only within one year of the sixth breach (second paragraph) and notification of the decision by registered letter or letter against receipt (third paragraph); timing items split the same way.",
+          "resolutionEvidence": [
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT 1725-7e4c f1] Article 16 §1 requires the opportunity to be heard, with or without counsel, not necessarily that an actual hearing has occurred.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e10"
+          ],
+          "proposedCorrection": "Preserve opportunity rather than actual attendance; retain cumulative conditions and discretionary sanction.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 16, § 1, 3°: 'de betrokken persoon heeft, al dan niet bijgestaan door een raadsman, de kans gekregen om gehoord te worden'. The condition and title now state the opportunity to be heard, with or without counsel, instead of a hearing; the cumulative conditions and the discretionary 'kan worden opgelegd' are kept.",
+          "resolutionEvidence": [
+            "e10",
+            "e1",
+            "p-06f83c8ee913496b1538646d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[GPT 1725-7e4c f2] The notice must include payment and appeal means and deadlines. Art. 5 has distinct finality/payment triggers when no appeal is made and when an appeal decision confirms the fine; the summary gives only the generic thirty-day interval.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e7"
+          ],
+          "proposedCorrection": "Separate notice and payment duties with the precise alternative triggers; bind appeal rules and the possible compliance deadline only insofar as compliance remains possible.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the content of the notice from art. 16, § 2, third paragraph (amount, how and within what period to pay, how and within what period to appeal; new e15) and both start points of the thirty-day payment period of implementing art. 5, fourth paragraph (no appeal: posting of the registered letter or date of the letter against receipt; confirming appeal decision: its receipt; new e16). The notice of default already carries 'voor zover dat nog mogelijk is' (e5), now with its trigger (new e17).",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e5",
+            "p-a2b0b16fbbbc1179e8356b10",
+            "p-f7ea911ef6c876803c389bd2"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT 1725-7e4c f3] Sanction eligibility, imposition, notification, amount assessment and payment are distinct rules with different actors.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4",
+            "e6",
+            "e7"
+          ],
+          "proposedCorrection": "Split into linked procedure and payment rules; keep the specific art. 16 regime separate.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split: the package claim can only submit its nine member records, so new successor records could not be created in this improvement. The record now says in a limitation that the notice of default and the payment term are separate rules and that successor records are still to be made.",
+          "resolutionEvidence": [
+            "e5",
+            "e16"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus w25-a f1] The record joins independently amendable rules with different actors and triggers: the conditions and range of the fine (decree art. 16, § 1), the one-year limit and the form of notification (decree art. 16, § 2, second and third paragraphs), the agency staff's registered notice of default for each established breach (implementing art. 5, second paragraph), the amount criteria of the implementing decree (art. 5, third paragraph) and the payer's thirty-day payment term running from the final decision (art. 5, fourth paragraph). Decree and government-decree provisions are amended separately, and the payment term has its own trigger and actor.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "proposedCorrection": "Split into atomic successors: (1) art. 16, § 1: cumulative conditions, EUR 100-10,000 range and decree amount criteria; (2) art. 16, § 2, second and third paragraphs: fine only within one year of the sixth breach, notified by registered letter or letter against receipt stating amount, payment method and term and appeal route; (3) implementing art. 5, second paragraph: registered notice of default with a compliance period; (4) implementing art. 5, third and fourth paragraphs: amount criteria and thirty-day payment term (no appeal: from posting of the registered letter or the date of the letter against receipt; after a confirming appeal decision: thirty days from its receipt). Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Agreed on the text (decree art. 16, §§ 1-2 versus implementing art. 5, second and fourth paragraphs: different actor and trigger), but the split was not made: an IMPROVEMENT under this claim can only submit its assigned member records, so the successors cannot be created here. Content errors were corrected; a limitation states that the parts are separate rules and that successor records are still to be made. Needs a follow-up with authority to create successor records.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e7",
+            "e16"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus w25-a f2] The no-fine rule where the required permits allow an earlier start is cited only for implementing art. 3/1 (earthworks); the same rule is in implementing art. 3/4, second paragraph (works) and art. 3/6, second paragraph (events), and it is a derogation from the fine rather than a limitation note.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "In the successor on the fine conditions, add an exception citing implementing arts. 3/1, last paragraph, 3/4, second paragraph and 3/6, second paragraph.",
+          "resolutionNote": "Added an exception citing implementing arts. 3/1, last paragraph, 3/4, second paragraph and 3/6, second paragraph, each quoted: missing the entry periods 'kan ... geen aanleiding geven tot een administratieve boete, vermeld in artikel 16, § 1, eerste lid' where the required permits allow a faster start.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "p-9124e3d03ffe1aaa5b927841",
+            "p-cb7df2ba234f5c50c9c3969c",
+            "p-f4485e513dc3cafe28391e6d"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus w25-b f1] The record joins independently amendable rules from two instruments with different actors and triggers: (a) GIPOD decree art. 16, §§ 1-2: the agency may impose a EUR 100-10,000 fine on a person after five breaches of arts. 8-13, a written reminder, a sixth breach within one year of the first and a hearing, only within one year of the sixth breach, notified by registered letter or letter against receipt; (b) implementing decree art. 5, second and third paragraphs: on every established breach the designated staff send a registered notice of default with a compliance period, and the amount is set by hindrance, zone size and duration; (c) art. 5, fourth paragraph: the fined person pays within thirty days after the decision has become final. Trigger (each breach vs sixth breach vs final decision), actor (agency vs fined person) and instrument differ.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e9",
+            "e10",
+            "e11"
+          ],
+          "proposedCorrection": "Keep this record as the SPLIT composite and create atomic successors: (1) decree art. 16, §§ 1-2 fine conditions, range, one-year limit and notification; (2) implementing decree art. 5, second and third paragraphs (notice of default per established breach; amount criteria), linked DEPENDS_ON (1); (3) implementing decree art. 5, fourth paragraph payment period (thirty days from posting of the registered letter or the letter against receipt when no appeal is lodged, or from receipt of a confirming appeal decision).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "As for the other atomicity finding: the split is agreed on the text but could not be made under this claim, which can submit only the nine assigned records; follow-up needed to create the successors (decree fine rule; notice of default; payment period).",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e7",
+            "e16"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus w25-b f2] The record has no exceptions. Implementing decree arts. 3/1, last paragraph (earthworks), 3/4, second paragraph (works) and 3/6, second paragraph (events) each provide that missing the GIPOD entry periods 'kan geen aanleiding geven tot een administratieve boete, vermeld in artikel 16, § 1, eerste lid' where the required permits allow an earlier start. The limitation mentions only art. 3/1, so the works and events carve-outs from the fine are missing and the record overstates fine exposure for late entries.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add an exception, with quotations from p-9124e3d03ffe1aaa5b927841 (art. 3/1), p-cb7df2ba234f5c50c9c3969c (art. 3/4) and p-f4485e513dc3cafe28391e6d (art. 3/6): a missed entry period for an earthwork, work or event cannot lead to the art. 16, § 1 fine where the required permits allow an earlier start.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception added with quotations from implementing arts. 3/1 (p-9124e3d0), 3/4 (p-cb7df2ba) and 3/6 (p-f4485e51); the limitation that named only art. 3/1 was replaced.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "p-9124e3d03ffe1aaa5b927841",
+            "p-cb7df2ba234f5c50c9c3969c",
+            "p-f4485e513dc3cafe28391e6d"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus w25-b f3] 'Payment within thirty days of the final decision' omits how art. 5 fixes the start: from the posting of the registered letter or the date of the letter against receipt when no appeal is lodged, and from receipt of the appeal decision when it is confirmed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e7"
+          ],
+          "proposedCorrection": "State both start points of the thirty-day payment period from implementing decree art. 5, fourth paragraph.",
+          "resolutionNote": "Timing now states both start points from implementing art. 5, fourth paragraph (new e16).",
+          "resolutionEvidence": [
+            "e7",
+            "e16"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06f83c8ee913496b1538646d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2b0b16fbbbc1179e8356b10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7ea911ef6c876803c389bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ecd975e8673189c934d48e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9124e3d03ffe1aaa5b927841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7df2ba234f5c50c9c3969c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4485e513dc3cafe28391e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29a04919abea69b89f1778e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87db4bb5f3e2379414c8b728",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e1d88540cf76dd65e25b311",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Corrected without split: an improvement under this claim can submit only its nine member records, so the agreed split into the decree fine rule, the notice of default and the payment period is left OPEN for a follow-up that may create successor records. No record has a typed edge to this record."
+    },
+    {
+      "propositionId": "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+      "inputSha256": "d26f4d64427dc82a0e3c61faa1f7c72cc703d8724faf934eba4079ec5ea24c48",
+      "outputSha256": "a1e659dfc43b6b60cc2bcb7eb429758da611897abff75175627870ecfe80e3e1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus 5645-b f1] Implementing decree art. 3 (version from 13 November 2022) sets a limitative list of earthworks exempt from GIPOD registration under decree art. 8, § 1, second subparagraph (preparatory borings, piezometers, soundings, survey trenches and demolition-follow-up trenches without hindrance or signalisation permit, re-paving after a registered earthwork, street furniture). It is mentioned only in limitations although it removes the deadline obligation altogether for those works.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception citing implementing decree art. 3 (p-ffbc8ce116323716dfd7c969), including the condition that items 4° and 5° apply only without hindrance under decree art. 9/1, § 1, 1° and without a signalisation permit.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an exception citing implementing art. 3 (p-ffbc8ce1), quoting the limitative list and the condition that items 4° and 5° apply only without hindrance under decree art. 9/1, § 1, first paragraph, 1° and without a signalisation permit.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "p-ffbc8ce116323716dfd7c969"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT 1723 f1] Article 3/1 establishes the listed deadlines only for applicable planned earthworks, but Article 3 expressly exempts seven types from registration, with the additional no-hindrance/no-signalling-permit conditions for exploratory trenches and demolition-plan trenches. The proposition says each earthwork and places the exceptions solely in limitations, rather than qualifying the obligation. Article 3/7 separately provides the next-working-day deadline for urgent earthworks. Category 2 explicitly excludes category 1, and category 3 excludes both; threshold equality is not a higher category. Earlier permission removes the specified fine consequence, not the underlying registration duty. Article 3/1 is from 2022 while cited enabling Articles 8 and 11 are 2026 versions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "proposedCorrection": "Bind Article 3's limited exemptions and their qualifications, Article 3/7 urgent work scope and Article 3/1 category hierarchy. Preserve the penalty-specific nature of earlier permits and bind each version's actual effective interval.",
+          "resolutionNote": "Verified: implementing art. 3 sets a limitative list of exceptions to GIPOD registration under decree art. 8, § 1, second paragraph, with the 4°/5° condition; now an exception (e8-e10). Category 2 ('geen grondwerk van categorie 1') and category 3 ('geen grondwerk van categorie 1 of 2', at most 3 m2 / 10 m / 10 m boring) are now stated with their exclusions (e11, e12). The no-fine exception now says the entry itself remains required (e5). Urgent earthworks are an unplanned occupation outside 'grondwerk' and follow implementing art. 3/7 (limitation). Version facts: arts. 3 and 3/1 only archived versions from 13 November 2022; category 1 read with art. 11, § 1 from 23 July 2026, its earlier wording not checked (kept as a limitation).",
+          "resolutionEvidence": [
+            "e5",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-ffbc8ce116323716dfd7c969",
+            "p-45121a5109f35855d9d13502"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus w25-a f1] The limitative list of earthworks exempt from GIPOD entry (implementing art. 3: preparatory borings, piezometers and cone penetration tests, survey trenches and demolition-follow-up trenches only if they cause no art. 9/1 hindrance and need no signalisation permit, re-paving after a registered earthwork, street furniture) appears only in limitations, although it removes the entry duty and therefore the deadline.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception referring to implementing art. 3 (version 2022-11-13), with the hindrance and signalisation-permit condition for items 4° and 5°, or link a separate record on that list.",
+          "resolutionNote": "Same correction: implementing art. 3 list with the 4°/5° condition added as an exception.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9124e3d03ffe1aaa5b927841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775847e36d4e8cef08f5f9f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffbc8ce116323716dfd7c969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45121a5109f35855d9d13502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a869d3d9bcb1c19b212ea32f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+      "inputSha256": "fd58922c87ee9566d29b95512391a8bcfbdf40a76c1ff203cc647b56e4c1e79e",
+      "outputSha256": "e45666dd5211285064004f128fbd8b933b8637ae4f8a9cf60d23eed961950e7e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus 3c30-b f1] The archive shows GIPOD decree art. 12 in its version from 1 January 2022 and implementing decree art. 4 in its version from 13 November 2022, both open-ended. The decree of 3 July 2026 (in force 23 July 2026) changed other GIPOD articles but not art. 12, and the government decree of 30 January 2026 changed only art. 1 of the implementing decree.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Replace \"later amendments were not checked\" with these version facts.",
+          "resolutionNote": "'Later amendments were not checked' replaced by the archived version facts: art. 12 in its version from 1 January 2022 and implementing art. 4 from 13 November 2022 are the latest versions in archives that already hold versions from 23 July 2026 (decree) and 15 February 2026 (implementing decree) of other articles.",
+          "resolutionEvidence": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[GPT 1723 f1] Article 12 and implementing Article 4 §§1–2 support the municipality/designee actor, initial proposal three weeks before planned start, immediate entry when the underlying occupation becomes known too late and the five minimum data fields. Article 17 delegates commencement of Article 12; implementing Article 8 specifies 1 June 2021, while the actual cited Article 12 and Article 4 versions begin in 2022. The proposition does not establish a structured evidence-bound interval for this combined rule. Distinguish initial proposal from later modifications under Article 13.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Preserve the core rule and add evidence-bound version intervals and commencement/transition chain; link the Article 13 modification obligation separately.",
+          "resolutionNote": "Added the entry-into-force chain: decree art. 17, second paragraph (art. 12 on a date set by the government; e7), implementing art. 8 (art. 12 from 1 June 2021; e5) and implementing art. 9 (implementing art. 4 from 1 June 2021; e6). The archived wordings date from 1 January 2022 and 13 November 2022; the wording from 1 June 2021 until then is not archived and is recorded as unknown. Later modifications are pointed to the art. 13 update record lk-e2d3f586.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e1",
+            "e2",
+            "p-220effd103562ed007ae41cc",
+            "p-9ecd975e8673189c934d48e0",
+            "p-03e012237f82195197df33f0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a9564610d4a8904a9140f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d21383a276a182f1536792c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83dd6c56ad4adf702ec6bb70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220effd103562ed007ae41cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ecd975e8673189c934d48e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03e012237f82195197df33f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f665f22f236c0893616f7b7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+      "inputSha256": "35759300a8dec1c5f32da562f2b1ad2e6a79f3d7e1c94829029e9b45953a0950",
+      "outputSha256": "445bffd7a7bf5af14cc9ea0620823d4bb2949f662e4cf6b06afce6f5c661fa6c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus 5645-a f1] The municipality's forwarding of e-desk data to GIPOD (art. 9, § 3, second subparagraph) is a duty of a different actor. It is stated as a condition of the initiator's filing duty. As context it is acceptable, but it should not be read as something the initiator must do.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Move the forwarding and automatic-registration sentences to limitations as context, or say explicitly that they describe the municipality's and the system's role and not the initiator's duty.",
+          "resolutionNote": "The condition now says that the forwarding (art. 9, § 3, second paragraph) and automatic registration (third paragraph) are the effect of the route and the municipality's step, not a duty of the initiator; a limitation repeats this.",
+          "resolutionEvidence": [
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT 1723 f1] Articles 8 §5 and 9 §3 support the common applicant filing channel and motorway exclusion, but the municipal forwarding obligation and automatic work registration are distinct consequences/actors found only in Article 9 §3. The Article 8 §1 statement that each earthwork is registered must also be qualified by Article 8 §1's express delegated exceptions and implementing Article 3. Implementing Articles 3/3 and 3/5 contain separate ordinary and annual permit data requirements; only excerpts read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Separate applicant filing, municipality forwarding and automatic registration; distinguish earthwork/work/annual permit data and Article 8 §1 exceptions. Do not equate electronic application with grant of a permit.",
+          "resolutionNote": "Verified art. 9, § 3: the second and third paragraphs apply only 'Als de aanvraag, vermeld in het eerste lid, via het e-loket van de gemeente gebeurt' / 'via het e-loket van het GIPOD wordt ingediend', i.e. they state the effect of the initiator's filing route. They are now stated as that effect and expressly not as the initiator's duty, so the record holds one duty (the initiator's filing); the twin texts of art. 8, § 5 and art. 9, § 3 state the same filing rule, so no split. Added the power to set a limitative list of exceptions to the art. 8, § 1 entry duty (new e6) and the exemption list of implementing art. 3 in a limitation; data rules of implementing arts. 3/3 and 3/5 and that filing is not the grant of a permit are stated in limitations.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e6",
+            "p-0b6a6fbde827c082f9551d25",
+            "p-775847e36d4e8cef08f5f9f0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b6a6fbde827c082f9551d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775847e36d4e8cef08f5f9f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffbc8ce116323716dfd7c969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-911b23bc18cecff24535c2fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b319cc7cf0416d53eb20f55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f5ea6647be7806e4b7bd2a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Not split; lk-e73145bd-8fe0-4d7b-9c44-3a22b20687c2 has a DEPENDS_ON edge to this record and stays valid."
+    },
+    {
+      "propositionId": "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+      "inputSha256": "91c14db9b22615dc5e2c21bd263ff427c4f763502d5f5098bffa71191a81d6f1",
+      "outputSha256": "277e97000adb17cfe89233d7199a71ab1170adea258edc18b08a8b712bfc39cb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus 5645-a f1] 'Article version from 23 July 2026' is the Codex version date of art. 8 as a whole. The decree of 3 July 2026 (art. 12) changed only § 1, second subparagraph and § 3. The § 4 duty predates that version (art. 8 was replaced by the decree of 17 December 2021). A timing entry can be misread as the start date of the obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Timing: 'Current Codex version from 23 July 2026; § 4 was not changed by the decree of 3 July 2026 and applied before that date (art. 8 as replaced by the decree of 17 December 2021).'",
+          "resolutionNote": "The version date was removed from timing (§ 4 sets no period); a limitation states that art. 8 is archived only in its version from 23 July 2026 and that the earlier wording of § 4 was not checked.",
+          "resolutionEvidence": [
+            "e2",
+            "p-76e0ae58501d3e2733aef2a9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[GPT 1723 f1] Article 8 §4 creates different actions for the initiator/designee, municipality notification and the domain manager's response. The title and action translate domeinbeheerder as road manager; that may be narrower than the legal domain manager and should use the statutory role. The manager must send every answer in the context of an application through GIPOD, not necessarily every notification response. Article 3/2 §1 identifies specific minimum information for applications and answers; §2 separately covers annual permits. The proposition's source version date is not itself a filing deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Split initiator filing and domain-manager response/municipal notification rules, preserve precise application-versus-notification scope and legal actor terminology; verify complete implementing Article 3/2 and sector rules.",
+          "resolutionNote": "Verified art. 8, § 4: 'domeinbeheerder' is now rendered as domain manager; the answer duty is limited to 'elk antwoord in het kader van de aanvraag' (applications, not notifications); the action lists both kinds of application (new e6); the municipality's information and the domain manager's answer, which refer back to the applications and notifications of the second paragraph, are stated as the effect of the GIPOD route for other actors, not as the initiator's duty; the version date is no longer given as timing; implementing art. 3/2 (minimum data, two-working-day transfer) is named in a limitation.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e6",
+            "p-76e0ae58501d3e2733aef2a9",
+            "p-f45ac8d16b95d36e5603d47f",
+            "p-e327d082a7249ff025987204"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76e0ae58501d3e2733aef2a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f45ac8d16b95d36e5603d47f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49f80233717c21f012121104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e327d082a7249ff025987204",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Not split; four Opus reviews and the text support one channel rule whose third and fourth paragraphs refer back to the second."
+    },
+    {
+      "propositionId": "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c",
+      "inputSha256": "2103ee3b9ce5a926dd62bbf79762344793d536be5186e20b9081665844e8507e",
+      "outputSha256": "d15ed66d63c9bf7ea6e93cdf5323278487a9d8334ef2aec0812860506b1414b1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT 1724-6f9c f1] Article 99 §1 first lid supports the 2-year start, more-than-three-consecutive-year interruption, 5-year wind-tight, operation start and charges deadlines; the charges application cutoff is directly in art. 393/1. Article 99 §3 separately limits lapse of a partially affected classified operation and partially affected retail activities; the structured condition contains only the building-project branch despite an operation-permit actor. Article 99 §1 subsequent lids also permit extension and phase-specific computation, so the dates cannot be unconditionally applied. Retail activity start is a distinct 5-year ground if within scope. Partial building completion requires a separately viable structure, where necessary after demolition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ],
+          "proposedCorrection": "Separate lapse grounds by permitted act and holder category, include partial operation scope, extension/phase and art. 101 suspension dependencies, keep exact application-date cutoff and avoid universal automatic lapse calculation.",
+          "resolutionNote": "Added art. 99, § 3, second paragraph (lapse limited to the affected part of the operation; new e9). The extension and per-phase counting (art. 99, § 1, second to fifth paragraphs) and the suspension (art. 101) are named with their record IDs lk-b9f100f9 and lk-1540ffdd, with the statement that a lapse date cannot be derived from the permit date alone; § 1, 5° (retail) and the matching third paragraph of § 3 are named as not cited; the 1 January 2024 application cutoff stays bound to art. 393/1 (e7). No split: § 1 is one list of cases with one consequence for the same permit ('De omgevingsvergunning vervalt van rechtswege in elk van de volgende gevallen').",
+          "resolutionEvidence": [
+            "e1",
+            "e7",
+            "e8",
+            "e9",
+            "p-6f46bbba925346795895dd90",
+            "p-d91ce628abcbcabaf9203a23",
+            "p-b2c06420749bd1db6615ee92"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus w25-a f1] The record includes the operating ground of § 1, 4° but states only the first subparagraph of § 3 (unfinished part of a building project); § 3, second subparagraph limits a lapse that concerns only part of the operation of a classified installation or activity to that part.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e5",
+            "e8"
+          ],
+          "proposedCorrection": "Add the art. 99, § 3, second subparagraph rule: \"Als de gevallen, vermeld in paragraaf 1 of 2, alleen betrekking hebben op een gedeelte van de exploitatie van de ingedeelde inrichting of activiteit, vervalt de omgevingsvergunning alleen voor dat gedeelte.\"",
+          "resolutionNote": "Added the art. 99, § 3, second paragraph rule as a condition with its quotation.",
+          "resolutionEvidence": [
+            "e9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus w25-b f1] The extension of the two-year start period (art. 99, § 1, second to fifth subparagraphs) and the suspension of the periods (art. 101) change when lapse occurs and are stated in lk-b9f100f9-527d-4020-9add-1587b770eb6b and lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7, but the record names them only as unnamed companion propositions with no relationship.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add relationships to lk-b9f100f9-527d-4020-9add-1587b770eb6b (extension) and lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7 (suspension), or name them in the limitation.",
+          "resolutionNote": "The limitation now names lk-b9f100f9-527d-4020-9add-1587b770eb6b (extension, phases) and lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7 (art. 101 suspension); no typed edge was added.",
+          "resolutionEvidence": [
+            "e1",
+            "p-b2c06420749bd1db6615ee92"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f46bbba925346795895dd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d91ce628abcbcabaf9203a23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee5bdd5c2b1652da4e1b9e70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf5ce0b2338df0fb7bf02f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2c06420749bd1db6615ee92",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Formal review set to null because it no longer binds the new digest; the limitation that named a reviewer was reworded."
+    },
+    {
+      "propositionId": "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+      "inputSha256": "f481eb27ac14af93eb00355a24693caa0a02541dfe99a8f52cd2719d296ffaa7",
+      "outputSha256": "57ed24d77fc0506fa48a5fa54f7b01ccdb1084eef29af0cdbd66258c1f542283",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[GPT 1723 f1] Article 11 §4 confirms the two-month project request, six-month coordination meeting derogation and minimum 20/55-day periods. It also explicitly provides that no response by the deadline is negative and that a timely positive response without a linked earthwork by the linking deadline becomes negative. The proposition omits both consequences. The invitation duty is conditional on the parties' cooperation zones overlapping the earthwork zone; it does not require all invited parties to attend. The 1 June 2023 start in Article 3/8 is expressly for Article 11 §4, not Article 11/1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "proposedCorrection": "Add negative-response consequences, the overlap-based invitation criterion, receipt-based timing and positive-answer link condition. Preserve distinct 2023 commencement and 2026 version applicability.",
+          "resolutionNote": "Verified art. 11, § 4: added the negative-answer consequences of the fourth and sixth paragraphs (e9, e11), that the initiator sets the answer and linking periods (e8, e10), that the initiator organises the coordination meeting (e7) and that invitations depend on the overlap of cooperation zones with the earthwork zone (e3); timing is from receipt; the 1 June 2023 start of implementing art. 3/8 is tied to art. 11, § 4 only and art. 11/1 is named as separate.",
+          "resolutionEvidence": [
+            "e3",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e6",
+            "p-7d579b744db4614b87bbfe93",
+            "p-79e408298b51b6f511c1ecc7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus w25-a f1] The exemption lists the parties to invite without the condition in art. 11, § 4, second paragraph that a party must be invited only if its cooperation zone overlaps the earthwork zone, and without saying that the initiator organises the meeting.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3"
+          ],
+          "proposedCorrection": "State: exempt if, at the latest six months before the planned start, a coordination meeting organised by the initiator took place, to which it invited at least the municipality, road managers, public-transport companies and cable and pipe managers whose cooperation zone overlaps the earthwork zone.",
+          "resolutionNote": "The exception now states that the initiator organises the meeting and invites the listed parties whose cooperation zone overlaps the earthwork zone.",
+          "resolutionEvidence": [
+            "e3",
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79e408298b51b6f511c1ecc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-508e044db9705bea92bc08aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6e08ff955c74c8fffb07a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+      "inputSha256": "fec0646e656114c6fd73576ca07d1dd94305e504c00d5ce4cd2309339dcb7c4d",
+      "outputSha256": "a6e955eccfc1f63acd392f9ca0c0feb418be9fd9723a969c7794cf583e16ea3d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT 1723 f1] Article 3 contains many independent defined terms, while this record combines them into a single operational instruction without separate definition predicates. The urgent earthwork definition requires an unplanned opening regardless of size, immediately necessary for safety, utility/service continuity or preventing further damage. The site zone includes storage/transit and safe pedestrian/cyclist passage, and the signalling permit expressly refers to road-traffic Article 78.1.1 and can identify the work/event zone. The related relocation work, project-request, trench-synergy and annual signalling authorization definitions affect the neighboring obligations and are not represented.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "proposedCorrection": "Create separately cited atomic definitions or a clearly non-executable glossary; retain full qualifying clauses and link exact definitions to the obligation records. Distinguish initiative, delegation and legal actor without inferring the executing contractor is always the initiator.",
+          "resolutionNote": "Kept as one definitions record of art. 3 ('In dit decreet wordt verstaan onder:', new e13): the terms impose no duty, and the action is now stated as a glossary that imposes no duty itself. Qualifying clauses are complete: urgent earthwork in full (e1), signalisation permit now quoted to the end of 8°/3 with art. 78.1.1 and the site/event zone sentence (e5), site zone with storage, passage and safe passage (e6). Added the related definitions of project request, trench synergy, trench-synergy request, relocation work, annual signalisation authorisation and earthwork zone (e8-e12). The initiator limitation keeps that the text does not decide whether the contractor or its client is the initiator.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e6",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-99f3481021252dffe47169d6",
+            "p-6db8908ee5b05f887ebb5b51"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/4/quote",
+          "explanation": "[Opus w25-a f1] The quoted definition of signalisatievergunning stops before \"conform artikel 78.1.1 van het koninklijk besluit van 1 december 1975 ...\" and the sentence that the permit can also indicate the site or event zone; the omitted part ties the permit to the Road Code.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "Extend quote e5 to the end of art. 3, 8°/3.",
+          "resolutionNote": "Quote e5 extended to the end of art. 3, 8°/3.",
+          "resolutionEvidence": [
+            "e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/4/quote",
+          "explanation": "[Opus w25-b f1] The e5 quotation of art. 3, 8°/3 stops before 'conform artikel 78.1.1 van het koninklijk besluit van 1 december 1975 ...' and the sentence that the signalisation permit may also show the site zone or event zone, so the definition is quoted incompletely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "Quote art. 3, 8°/3 in full, including the reference to art. 78.1.1 of the royal decree of 1 December 1975 and its second sentence.",
+          "resolutionNote": "Quote e5 now covers art. 3, 8°/3 in full, including art. 78.1.1 and its second sentence.",
+          "resolutionEvidence": [
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac",
+      "inputSha256": "dacd64abd2850d98d44508f579f993f1f14526556420e64f60bc0d483c51ebf4",
+      "outputSha256": "4ee9f4f78e2a26cd58d6210dddecf4f24d88d48ca4419d21615107fe61a9bc14",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus 5645-a f1] The title names neither the instrument nor the article. Art. 13 is still the archived version of 1 July 2016 (no later version; the decree of 3 July 2026 did not amend it), and this could also be said.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Title: 'GIPOD decree of 4 April 2014, art. 13 (version from 1 July 2016, unchanged): when information entered under arts. 8 to 12 changes, the responsible person updates GIPOD as soon as possible and at the latest within three working days of learning of the change'.",
+          "resolutionNote": "Title now names the GIPOD decree of 4 April 2014, art. 13, its only archived version (1 July 2016) and the three-working-day limit.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus 5645-b f1] The title does not name the article or version and the limitations call the text a draft interpretation. Art. 13 has a single archived version from 1 July 2016 with no later amendment in the Codex data, and its reference to arts. 8 to 12 now also covers arts. 9/2, 9/3, 11/1 as inserted. Breaches are sanctionable under art. 16 (arts. 8 to 13).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Retitle: 'GIPOD decree of 4 April 2014, art. 13 (version from 1 July 2016): the responsible person updates changed GIPOD information as soon as possible and at the latest within three working days after learning of the change'; note the art. 16 sanction link.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Title retitled; the draft limitations were replaced by the version facts, the scope of arts. 8 to 12 including the inserted articles and the art. 16 sanction link.",
+          "resolutionEvidence": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[GPT 1723 f1] Article 13 directly supports the update trigger and as-soon-as-possible/no-later-than-three-working-days from awareness deadline. Article 17 indicates the original commencement rule and special dates for several referenced articles; Article 7 registration/delegation and Article 14 responsibility for information are adjacent distinct rules. The record's sole versionStart is a 2016 publisher marker; there is no verified current applicability interval or working-day interpretation. The later 2026 versions of Articles 8–12 alter the information obligations to which Article 13 refers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Preserve the text of Article 13, bind verified current and historical validity and current information scope of Articles 8–12; document working-day calculation and responsible-person delegation separately.",
+          "resolutionNote": "Added the entry into force from decree art. 17, first paragraph (first day of the 24th month after publication, art. 13 not among the exceptions; new e2) with the archive's version date of 1 July 2016 for art. 13, the only archived version. The information scope follows the current arts. 8 to 12 (limitation), responsible persons under arts. 8 to 12, implementing art. 4 and art. 14 are named in a limitation, and 'werkdagen' is recorded as undefined in the text read.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-03e012237f82195197df33f0",
+            "p-f665f22f236c0893616f7b7c",
+            "p-db8fec3208386eec5d2b4907"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus w25-a f1] The record says the version date is not a verified effective period, but art. 17 of the decree sets entry into force on the first day of the 24th month after publication (Gazette 7 July 2014), i.e. 1 July 2016, with no exception for art. 13; art. 13 (version 1243460) is unchanged in an archive that already holds 2026-07-23 versions. The title gives no article reference.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that art. 13 applies since 1 July 2016 (art. 17) and is unamended in the archived consolidation; cite \"GIPOD decree of 4 April 2014, art. 13\" in the title; note that breaches of art. 13 count towards the art. 16 fine.",
+          "resolutionNote": "Art. 17 entry into force added as timing (e2); title cites the article; art. 16 link added in a limitation.",
+          "resolutionEvidence": [
+            "e2"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus w25-b f1] 'Responsible natural or legal persons' does not say who is responsible. Under arts. 8 to 12 that is the initiator or its designee for earthworks, works and events, and the municipality or its designee for hindrance and detours. The title also omits the article and the three-working-day limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Title: 'GIPOD decree art. 13: changed GIPOD information is updated as soon as possible and at the latest within three working days of becoming aware'; name the responsible persons by reference to arts. 8 to 12.",
+          "resolutionNote": "Title now names the article and the three-working-day limit; the actor says art. 13 does not name the responsible persons further, and a limitation names them by reference to arts. 8 to 12 and implementing art. 4.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus w25-b f2] Art. 13 version 1243460 (from 1 July 2016, the decree's entry into force under art. 17) is still the only version in the archived consolidation that includes the 23 July 2026 amendments; the limitation that the version date is unverified and the text is a draft can be updated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Replace the draft limitation with the verified version and entry-into-force date; keep that 'working days' is not defined in the decree.",
+          "resolutionNote": "Draft limitation replaced by the verified version (1243460, from 1 July 2016, only archived version) and entry into force; undefined working days kept.",
+          "resolutionEvidence": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f665f22f236c0893616f7b7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03e012237f82195197df33f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db8fec3208386eec5d2b4907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d21383a276a182f1536792c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f5ea6647be7806e4b7bd2a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06f83c8ee913496b1538646d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Formal review set to null because it no longer binds the new digest."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8580 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8580 records, 2515 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "npx --yes prettier@3.10.1 --write (nine changed propositions)",
+      "result": "PASS",
+      "kind": "OTHER"
+    },
+    {
+      "command": "Factory validate.proposition fr-4233a759-872d-4b0a-8dfc-db3e0fc1f4e0",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "allValid true; 9 valid, 0 errors; INFO DIFFERS_FROM_MAIN only"
+    },
+    {
+      "command": "Factory validate.history fr-11c7d94a-7857-414b-823a-5de25d7d2d49",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "allValid true; IMPROVEMENT_CHAIN_REQUIRED warnings name these input and output digests"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results <staging folder>",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ]
+}
