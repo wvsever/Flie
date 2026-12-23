@@ -1,0 +1,697 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9997e2b4af810e2582d09fb6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "startedAt": "2026-12-23T11:02:10Z",
+  "completedAt": "2026-12-23T11:08:55Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "sourceSha256": "988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd"
+    }
+  ],
+  "assigned": [
+    "lk-06030742-00ca-4333-a794-e2dbbf46d177",
+    "lk-068d02ac-5c02-4f9d-af5b-e961067fa6bb",
+    "lk-0790c314-d81f-4c19-b221-5fb807f4d6c4",
+    "lk-0a12c7f7-44c2-42e4-8313-388173041193",
+    "lk-0ae9b6ff-3720-4935-afc6-59c61b06b9fd",
+    "lk-0cac25e5-5765-4383-a931-2466db01d502",
+    "lk-0d239501-5d3b-41e2-be46-0388dfc76d6c",
+    "lk-10255010-6550-492b-b523-c8ef9d908bce",
+    "lk-cc9c7408-40f0-431c-a80c-49ac19bc691b",
+    "lk-d504a903-dbd9-4052-98d0-78575e0a1e94"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06030742-00ca-4333-a794-e2dbbf46d177",
+      "inputSha256": "2b3d70d61540ee5d7fc5c0425e1d25237a04527763326f34a4609d54cc44507c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b0ab742ce9aa93943027418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af9dfd2e6f849565612aae59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59bcac98358b0718379c2efb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (not archived; Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "2b3d70d61540ee5d7fc5c0425e1d25237a04527763326f34a4609d54cc44507c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "A contractor's yard that stores, sorts or crushes waste beyond the rubric 2.2.2 h) site exception is a rubric 2 installation covered by section 5.2.1."
+      },
+      "notes": "Art. 5.2.1.6 § 4 and art. 5.2.1.1 §§ 1 and 6 read in the archived Codex consolidation of 13 December 2026: same wording, versions from 2019-10-01 and 2014-10-04 with no end or future version. No other record states the same quiet-hours rule for rubric 2."
+    },
+    {
+      "propositionId": "lk-068d02ac-5c02-4f9d-af5b-e961067fa6bb",
+      "inputSha256": "010bc18204bd36271a38199824f56c396af0baa03bd18005d7268e08b0010bf8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Annex 5.28, chapter II, § 1 lists a third minimum service life, '10 jaar voor overige constructies', which the quantities and the e1-e3 quotes leave out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'and 10 years for other constructions' with a quote of that line of passage p-e7ab73393f9f0c9301736f07.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7ab73393f9f0c9301736f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa528671d80c0aea1ba92a92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-614fecf30a5997f318af63b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95a7e2c043f2baf999519251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1cbfa6394d242593c42f759",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4ee10c1565793dd75f466db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c073a1522e039932ae74d02a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a32f77de84946d0b901a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cf27b2d78665715d4999e57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bccec2bac8a3661809baf34e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0bb00b5d9dd49058d95c425",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d716917ebe3ce0a24ab55731",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (not archived; Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "010bc18204bd36271a38199824f56c396af0baa03bd18005d7268e08b0010bf8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "A construction company designing or building a manure silo works to these binding rules through the operator's order; the duty rests on the operator."
+      },
+      "notes": "Annex 5.28 ch. II, arts. 5.28.2.1, 5.28.2.3 and 5.28.4.3 read in the Codex consolidation of 13 December 2026: unchanged, no future version. Safety rules of § 8 are a separate record (lk-aebea175-fa1f-46ee-bc35-5f41808efd92), so no duplicate."
+    },
+    {
+      "propositionId": "lk-0790c314-d81f-4c19-b221-5fb807f4d6c4",
+      "inputSha256": "18b81f4a53995ee905545914688ece6e3920a0d185e31146caac68a6d135ec03",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Besides the scope rule of arts. 5.17.4.1.1-5.17.4.1.2, the record restates the classification thresholds of annex 1 rubrics 17.3.2.1.1, 6.4 and 17.4 and the rubric 17 note on liquid fuels without GHS02 (e9-e13). These are separate rules of a separate part of the instrument and are already stated by ACTIVE records lk-220d70e6-d147-496a-839b-95f0be4b5c32 (17.3.2.1.1), lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56 and lk-6305034e-fb96-4463-b7ee-8eb6f5ce0925 (6.4 and the GHS02 note) and lk-b0457a31-1546-4395-9b54-bfe2aa08497f (17.4), so the record is compound and partly duplicates them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Keep the record to the scope of section 5.17.4 (art. 5.17.4.1.1), the pictogram rule and the transport exclusion with its port/quay/rail-yard counter-exception (art. 5.17.4.1.2), and the art. 1.1.2 liquid groups if needed; remove the classification-list quantities, the second condition and evidence e9-e13 from the title and body and point to the rubric records named here.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Rubric 17.4 covers stores of dangerous liquids and solids 'in verpakkingen met een inhoudsvermogen van maximaal 30 liter of 30 kilogram' with a maximum storage between 50 and 5000 kg or l; the record states 'small stores of dangerous liquids and solids between 50 kg or 50 l and 5,000 kg or 5,000 l ... are class 3' without the packaging limit, which overgeneralises the class 3 threshold to bulk storage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Remove the rubric 17.4 statement with the other classification thresholds (f1); if it is kept, state the packaging limit of at most 30 l or 30 kg per packaging.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a57bc352109346f6caef774",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6648a49bd12b516b805ecc64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea441069533f451b84d5bff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (not archived; Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "18b81f4a53995ee905545914688ece6e3920a0d185e31146caac68a6d135ec03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Construction companies storing diesel, oils or labelled products at a depot can operate a rubric 17 installation covered by section 5.17.4."
+      },
+      "notes": "Arts. 5.17.4.1.1-5.17.4.1.2 read in the Codex consolidation of 13 December 2026 (versions from 2015-06-01, no end or future version); the scope part is correct. Rubric texts read in the annex 1 parts of 3 November 2026."
+    },
+    {
+      "propositionId": "lk-0a12c7f7-44c2-42e4-8313-388173041193",
+      "inputSha256": "e94934208eabb5cc87356e2cff926e639cdc3036b11049060bc3000d97ae0723",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The record is bound to the art. 1.1.2 version that ended on 10 December 2026 and says the later consolidated version was not read. The archive now holds it: the Codex consolidation of 13 December 2026 shows art. 1.1.2 from 12 December 2026 with the 'code van goede praktijk' definition, its list a-g and the precedence clause word for word unchanged (passage p-60c08c22d6f7ea1d47f31e3d); the same version is saved as flemish-vlarem-ii-art-1-1-2-2026-12-12.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from the current version (from 12 December 2026) and update the title, timing and first limitation to say the definition continues unchanged from 11 December 2026.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48da6d7684e6d9148a1ac489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (not archived; Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "e94934208eabb5cc87356e2cff926e639cdc3036b11049060bc3000d97ae0723",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The definition governs how a construction company's tanks, bunds or other classified parts must be built and maintained under VLAREM II."
+      },
+      "notes": "Quotes match the archived version 3 Nov-10 Dec 2026; the 12 December 2026 version has the same wording. No other record defines this term."
+    },
+    {
+      "propositionId": "lk-0ae9b6ff-3720-4935-afc6-59c61b06b9fd",
+      "inputSha256": "7c6d3c6b91f764f95da9d7c20f5d9500cc3455f8df8d95e9e7eca552d172710b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.16.4.4.10 § 2 (and art. 5.16.4.4.0, 6°, for the whole subsection) allows the environmental permit to impose conditions that depart from these rules for refuelling motor vehicles that stay within the company and are refuelled there with LPG. The record states the § 1 conditions as absolute and omits this derogation, which matters for a contractor's own LPG refuelling point.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception quoting § 2 (passage p-a04747077dacd459c98c6ed1): for company vehicles refuelled on site with LPG, the permit may set conditions that depart from this section.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception 'Other anchoring methods giving an equivalent guarantee are allowed' cites e4, but the e4 quote stops before 'indien andere methoden van verankering een gelijkwaardige waarborg verzekeren zijn deze eveneens toegelaten'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Extend the e4 quote or add a quote covering the alternative-anchoring clause.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e791fc1461d7638bbbc49cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04747077dacd459c98c6ed1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6a377a23b99b2fcc7d1a9f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61c548c67f20ae74379af2e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f2479fd4a7e4dd528b60637",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ea315cb83f2015474f28d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (not archived; Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "7c6d3c6b91f764f95da9d7c20f5d9500cc3455f8df8d95e9e7eca552d172710b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "A construction company with its own LPG refuelling point for vehicles or machines with a buried tank is covered."
+      },
+      "notes": "Art. 5.16.4.4.10 read in the Codex consolidation of 13 December 2026: version from 2019-10-01, unchanged, no future version. Subsection 5.17.3.3 not reviewed."
+    },
+    {
+      "propositionId": "lk-0cac25e5-5765-4383-a931-2466db01d502",
+      "inputSha256": "b76b49df703ed78c135965a90cdd9a879eb68376911541810280c27e7d1207b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation leaves open whether construction dewatering is covered. Under art. 5.53.4.1 § 1 section 5.53.4 applies only to first-class activities of rubrics 53.5.2°, c), 53.6, 53.7, 53.8 and 53.12; dewatering technically needed for works is rubric 53.2 in the classification list (version from 3 November 2026), which is not listed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State that construction dewatering under rubric 53.2 falls outside section 5.53.4 and therefore outside this duty.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3e18bb2072c720a89cd0738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5105981344cd985ee9aa7db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b96a8e2cce79e68b5f6172",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4363197fbc389ea06e96e54b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (not archived; Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "b76b49df703ed78c135965a90cdd9a879eb68376911541810280c27e7d1207b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "A construction company operating a first-class groundwater extraction of the listed rubrics would be covered; ordinary works dewatering is not."
+      },
+      "notes": "Arts. 5.53.4.1 and 5.53.4.8 read in the Codex consolidation of 13 December 2026: unchanged, no future version; items 1°-6°, 8°, 9° and 11° are '...' there too."
+    },
+    {
+      "propositionId": "lk-0d239501-5d3b-41e2-be46-0388dfc76d6c",
+      "inputSha256": "55ce0e64231e309d641376c9c160946518bbfc20711c32b699f6d52f5b953e78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 4.4.7.2.1 lets the operator itself set the dust category, with reasons, when a listed substance's properties on site consistently put it in another category or the substance is not listed; the annex 4.4.7.1 listing is therefore not conclusive for a given silo.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that the operator determines the category under art. 4.4.7.2.1 where the annex listing does not fit.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9df34378171a26e81b9b36d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a670db8708e3fb17d08efb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87fd1d1174fb9dab07442b57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd355f6b8c5aa3b9e6eca6b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfa05101451144b877e58355",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bba69c450484a67ccd845958",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d088c7e86d113785730a343c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aae6ff484820d53a326d2261",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b95b106c96f5ee35348b7ce6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a21517710a56eae086cd28b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a50ca747d7cf3333f1a435f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (not archived; Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "55ce0e64231e309d641376c9c160946518bbfc20711c32b699f6d52f5b953e78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Classified concrete or mortar plants and depots of construction companies with cement, gypsum, fly-ash or sand silos are covered."
+      },
+      "notes": "Arts. 4.4.7.1.1, 4.4.7.2.1, 4.4.7.2.2bis, 4.4.7.2.3 and annex 4.4.7.1 read in the Codex consolidation of 13 December 2026: unchanged; art. 4.4.7.2.3 limits only arts. 4.4.7.2.4-4.4.7.2.9, so it does not narrow art. 4.4.7.2.2bis. The unit character stays as the record describes."
+    },
+    {
+      "propositionId": "lk-10255010-6550-492b-b523-c8ef9d908bce",
+      "inputSha256": "39d240f714bae972861fad1120254ec53eea255d0747682b86fdea3972e78cb0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Rubric 19.6 classifies any store of wood and similar products whoever operates it; naming only carpentry, timber-frame or roofing companies narrows the actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Describe the actor as the operator of a store of wood, bark, reed, flax, straw or similar products (for example a carpentry, timber-frame or roofing company).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37bd316972335af936c808b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab56b748e24d114362314115",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc87d190ff4073343abfa7d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2671d9959d0784db49890b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ceba16bb0ae09b524a7633ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (not archived; Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "39d240f714bae972861fad1120254ec53eea255d0747682b86fdea3972e78cb0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies keeping timber at a yard or workshop can reach these thresholds."
+      },
+      "notes": "Rubric 19.6 read in the Codex consolidation of 13 December 2026 (block 'Rubriek 19 tot 20.5', from 2026-11-03, no end or future version): thresholds and classes match. No other record states rubric 19.6."
+    },
+    {
+      "propositionId": "lk-cc9c7408-40f0-431c-a80c-49ac19bc691b",
+      "inputSha256": "ddd1c0f63800f64ef4bbb554e9bdcf8c69925967fff9cc3ad8703f8029d31064",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the inserting decree and any transition were not checked, but the archive holds art. 71 of the Flemish government decree of 6 September 2024, which in art. 90 of the decree of 24 June 2022 replaces the year 2025 by 2027; its report to the government explains this as postponing the GPS duty, with the minister still able to set an earlier commencement date. The Codex start date of 1 January 2027 agrees.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the commencement chain (art. 90 of the decree of 24 June 2022 as amended by art. 71 of the decree of 6 September 2024) and note that the commencement may be set earlier by the minister; the report itself is not law.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-092a2bc275e1c228fb9e8f81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a75eb364186f783cfa3ba105",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9429062fc8e659bc1f674a4c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 24 June 2022 (art. 90, commencement), not archived",
+        "Belgian Official Gazette texts of the amending decrees (not archived; Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "ddd1c0f63800f64ef4bbb554e9bdcf8c69925967fff9cc3ad8703f8029d31064",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "A construction company holding a recognition as drilling company (art. 6, 7°, a)) is covered from 1 January 2027."
+      },
+      "notes": "Art. 53/6 versions to 31 Dec 2026 and from 1 Jan 2027 read in the archived VLAREL consolidation: 11° appears only in the later one. Equipment tracking, not employee tracking. Decree of 24 June 2022 not archived."
+    },
+    {
+      "propositionId": "lk-d504a903-dbd9-4052-98d0-78575e0a1e94",
+      "inputSha256": "d039b3cb0735474048c40dbe6498bf506a4043280c0eee73bdd0a8c92a5f027e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record combines two different rules of VLAREL art. 41: the continuing-training obligation of §§ 1-2 (at least thirty hours a year, credit for the supplementary course) and the prohibition of § 3 on using the recognition where management, family, financial or control links exist with the client. They differ in modality, condition and trigger, while the record is typed as one prohibition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into an obligation record (art. 41 §§ 1-2) and a prohibition record (art. 41 § 3), both bounded to 31 December 2026.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/5",
+          "explanation": "Evidence e10 quotes the art. 6 version that ended on 10 December 2026; the limitation says the version from 11 to 31 December 2026 keeps the same wording, but the evidence is not bound to it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Cite art. 6, 3°, a) from the version from 11 December 2026 (passage p-9b5e68cee2f72f0f9e49c5c4).",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 41 § 1 also says seminars and study days count only when their content concerns environmental issues in general; the record leaves this out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the condition on qualifying seminars to the training record.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-efaba3f47c17a52d8a6294cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdac1d6257da55cc3161f15a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04860d613f02cc62d8c15e96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24139afa5fda34afe0bffdc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-249bc6a48b44d16b96006a10",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (not archived; Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "d039b3cb0735474048c40dbe6498bf506a4043280c0eee73bdd0a8c92a5f027e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "A construction company with a classified installation that hires a recognised external environmental coordinator meets these rules until 31 December 2026."
+      },
+      "notes": "Art. 41 read in the archived VLAREL consolidation: version 5 Sep 2016-31 Dec 2026; from 1 Jan 2027 shown as '...'. The VLAREM II coordinator records are a different instrument, not duplicates."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.0,
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099"
+    }
+  ],
+  "notes": "Blind for lk-0a12c7f7 and lk-10255010 only; the other eight are in knownReviewExposure and attested blind false, verified independently against the archived texts."
+}
