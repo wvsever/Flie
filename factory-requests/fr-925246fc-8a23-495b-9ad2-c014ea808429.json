@@ -1,0 +1,3431 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-925246fc-8a23-495b-9ad2-c014ea808429",
+  "sessionId": "claude-20261223-b29-im1",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 873,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-13792f14c3ecbc43ae2e5064",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b29-im1"
+      },
+      "baseCommit": "56a5c23ed92ccc2aa02ac7e5b3a6c6eea587f048",
+      "startedAt": "2026-12-23T12:56:14Z",
+      "completedAt": "2026-12-23T13:01:51Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-driving-times-regulation-561-2006",
+          "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+        },
+        {
+          "sourceId": "eu-machinery-directive-2006-42",
+          "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+        },
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        {
+          "sourceId": "tachograph-royal-decree-2016",
+          "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+        }
+      ],
+      "assigned": [
+        "lk-59b2e0da-0c9d-4ad2-91b5-ade8b4e10007",
+        "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+        "lk-8a7b42c0-0c9d-4ad2-91b5-ade8b4e1000c",
+        "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
+        "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000",
+        "lk-f187c2e6-0c9d-4ad2-91b5-ade8b4e1000d",
+        "lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-59b2e0da-0c9d-4ad2-91b5-ade8b4e10007",
+          "inputSha256": "8dc281b847924fdab38f9bc0ba61ff1f91e3731b34acaffca56b10d859a0ae61",
+          "outputSha256": "8311fcda4c945591e82b36078da843a60ec2d735d919015d544fe63fd83b3bd4",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Quote Article 8(7) and add the condition: the compensation is attached to another rest period of at least nine hours.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv2 f1] Article 8(7), directly after the quoted text in the same passage, requires that compensatory rest is taken attached to another rest period of at least nine hours. The record gives only equivalence, en bloc and the deadline, so a stand-alone compensation block would look compliant. No other record on this source covers Article 8(7).",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Article 8(7) is quoted and stated as a condition.",
+              "resolutionEvidence": [
+                "e3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Quote the second paragraph and add this special case.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv2 f2] The second paragraph of Article 8(6 ter) sets a different timing where two reduced weekly rests are taken consecutively under Article 8(6), third subparagraph (international goods transport): the next weekly rest must be preceded by a rest compensating both. The record presents the end of the third following week as the only deadline.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The second paragraph of Article 8(6b) is quoted with the Article 8(6) derogation it refers to, and the general deadline is marked as not the only one.",
+              "resolutionEvidence": [
+                "e2",
+                "e4"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Mention both as out-of-scope variations or link them.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv2 f3] Two narrower variations are not mentioned: Article 8(6 bis)(b)(ii) counts the three weeks from the end of the derogation period for occasional passenger transport, and Art. 41 of the Belgian Royal Decree of 17 October 2016 waives compensation for charitable truck runs.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Both variations are stated as exceptions with quotations.",
+              "resolutionEvidence": [
+                "e5",
+                "e6"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "proposedCorrection": "Name and link Art. 40 of the Royal Decree of 17 October 2016 as the Belgian derogation list for Articles 5 to 9.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv2 f4] The limitation only says to check national derogations. The archive already holds the Belgian implementation: Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0) disapplies Articles 5 to 9 for listed transport, including vehicles used in connection with sewerage, flood protection, water, gas or electricity services and road maintenance (letter f).",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Article 40 of the Royal Decree of 17 October 2016 is quoted and named as the Belgian derogation list; no proposition on Article 40 exists, so there is none to link.",
+              "resolutionEvidence": [
+                "e7",
+                "e8",
+                "e9"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e617ee7b741313f1d1130d7b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4455dd00a60f7c85e5ad38fe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d3da42ac9bc06e3f5ed5c40",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-75afb259de943532efa038d0",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EC) No 561/2006 after the archived consolidation of 31 December 2024: not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+          "inputSha256": "88069e51e0c4828517bd3661869ae6ba8b7854debcaca662d215cb6349ce9f82",
+          "outputSha256": "83d6c73cb4072150931aa7391168377a41ea5b9494ff26c06e8458c2d67490cb",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/evidence/1/quote",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Extend e2 to 'die elk zodanig tijdens de periode worden ingelast, dat aan de bepalingen van de eerste alinea wordt voldaan' and state that both parts must fall within the driving period so that the 4.5 hour limit is respected.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv2 f1] The quotation of the split break stops before its operative condition: both parts must be inserted during the driving period in such a way that the first paragraph is complied with. The record instead ties both e1 and e2 to timing 'After 4.5 hours of driving', which reads as if the 15 minute part could follow the 4.5 hours. The word 'qualifying' does not tell the reader what qualifies.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Quotation e2 runs to the end of the sentence; the split parts are stated to fall within the driving period.",
+              "resolutionEvidence": [
+                "e2"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Replace the open note by these two rules with their quotations, or link separate records.",
+              "rootCause": "STALE_NOTE",
+              "explanation": "[claude-20261223-b29-rv2 f2] The passenger and multi-manning provisions are left as 'require review' although they stand in the same cited article: occasional passenger transport may use two breaks of at least 15 minutes each, and a multi-manned driver may take the 45 minutes in the moving vehicle if not assisting the driver.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Both rules are quoted and replace the open note.",
+              "resolutionEvidence": [
+                "e3",
+                "e4"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "INFO",
+              "path": "/timing/0",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Mention that the driving period may be interrupted and is cumulative.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv2 f3] The 4.5 hours is accumulated driving time (Article 4(q)), not elapsed time.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The Article 4(q) definition is quoted: the period is accumulated and may be interrupted.",
+              "resolutionEvidence": [
+                "e5"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "proposedCorrection": "Name and link Art. 40 of the Royal Decree of 17 October 2016 as the Belgian derogation list for Articles 5 to 9.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv2 f4] The limitation only says to check national derogations. The archive already holds the Belgian implementation: Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0) disapplies Articles 5 to 9 for listed transport, including vehicles used in connection with sewerage, flood protection, water, gas or electricity services and road maintenance (letter f).",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Article 40 of the Royal Decree of 17 October 2016 is quoted and named as the Belgian derogation list; no proposition on Article 40 exists, so there is none to link.",
+              "resolutionEvidence": [
+                "e6",
+                "e7",
+                "e8"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6bbf35cc84010e87882d6657",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d6d594c922620a5b29238f4c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-75afb259de943532efa038d0",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EC) No 561/2006 after the archived consolidation of 31 December 2024: not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-8a7b42c0-0c9d-4ad2-91b5-ade8b4e1000c",
+          "inputSha256": "251f4b20a9720237d184a2f46dd9d5bff987d89dd4aecbf517cbf5804f8f25e1",
+          "outputSha256": "1e7f0ed373f4572f6de66571846c31739922f24cbaac9e5deca74a7a7756a3ee",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Add the exception, quoting 'Voorzover dit niet tot een gevaarlijke situatie leidt, mag het opnieuw in werking stellen of het wijzigen van de bedrijfsomstandigheden geschieden door een opzettelijk verrichte handeling met een ander orgaan dan het hiervoor bestemde bedieningsorgaan', and change 'the stated safe automatic-mode exception' to cover both.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv3 f1] Point 1.2.3, third paragraph, contains a second derogation that the record omits: where it does not lead to a hazardous situation, restarting or changing the operating conditions may be done by a deliberate act on a device other than the designated control. The action names the automatic-mode exception as the only one, so the record forbids something the text allows.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The second derogation is in the archived point 1.2.3 and is stated as an exception; its text covers restart and change of operating conditions, not the first start.",
+              "resolutionEvidence": [
+                "e9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Extend the action to restart after any stoppage and to significant changes in operating conditions, with the quotation.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv3 f2] The same requirement applies to restarting after a stoppage, whatever the cause, and to a significant change in operating conditions ('Dezelfde eis geldt wanneer'). The action covers only starting, although the automatic-mode exception it quotes refers to all three.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The action now covers restart after any stoppage and significant changes in operating conditions.",
+              "resolutionEvidence": [
+                "e6",
+                "e7",
+                "e8"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv3 f3] Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. This record states a prescriptive control requirement without limiting it to machinery that has the hazard.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "General principles 2 and 3 are quoted and stated as conditions.",
+              "resolutionEvidence": [
+                "e10",
+                "e11"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "proposedCorrection": "Use 'Manufacturer (or authorised representative)' and cite Article 5(1).",
+              "rootCause": "OVERGENERALISED",
+              "explanation": "[claude-20261223-b29-rv3 f4] The Annex I duty falls on the manufacturer or authorised representative (Article 5(1)(a), Annex I point 1). Article 2(i) covers whoever designs and/or manufactures and is responsible for conformity; a designer without that responsibility is not an addressee. 'Designer/manufacturer' also leaves out the authorised representative.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The actor is now the manufacturer or authorised representative, quoted from Article 5(1)(a) and the Article 2(i) definition.",
+              "resolutionEvidence": [
+                "e3",
+                "e4",
+                "e5"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+              "rootCause": "STALE_NOTE",
+              "explanation": "[claude-20261223-b29-rv3 f5] The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Repeal with effect from 20 January 2027 and the Article 52(1) rule for products placed on the market earlier are stated under timing with quotations; the open verification note is removed.",
+              "resolutionEvidence": [
+                "e12",
+                "e13"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1a7a32eed2e834f69fb9d999",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC: not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
+          "inputSha256": "75e53459f187af55859296af80aae4ad261b22c3d77ceb424f3878733a4b3861",
+          "outputSha256": "b609cfeb8e691ff580c107c082119f1f34c4d5032b2efac97aa2067ca720d734",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "proposedCorrection": "Split into records for points (a) to (f), all with the trigger 'before placing on the market and/or putting into service', and link them as successors.",
+              "rootCause": "COMPOUND",
+              "explanation": "[claude-20261223-b29-rv3 f1] Article 5(1) lists six separate duties, (a) to (f), each with its own content and reference: essential requirements (Annex I), technical file (Annex VII A), information, conformity assessment (Article 12), EC declaration (Annex II 1 A) and CE marking (Article 16). The record compresses them into one list of nouns under 'ensure', so they cannot be tracked or amended separately.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Split into one successor record for each of points (a) to (f), all with the trigger of the opening words of Article 5(1); no existing record states these duties (searched by passage and topic).",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e3",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "proposedCorrection": "State each act as in Article 5(1)(b) and (d) to (f), including that the declaration accompanies the machinery.",
+              "rootCause": "COMPOUND",
+              "explanation": "[claude-20261223-b29-rv3 f2] The compression loses operative content that is quoted in the evidence: the technical file must be available; the conformity assessment must be carried out under Article 12; the EC declaration must be drawn up under Annex II 1 A and must accompany the machinery; and the CE marking must be affixed under Article 16.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Each successor states the act as in the text: file available, assessment under Article 12 with its routes, declaration under Annex II 1 A that accompanies the machinery, marking under Article 16.",
+              "resolutionEvidence": [
+                "e3",
+                "e5",
+                "e6",
+                "e7",
+                "p-714b1e2d02c98a6600f7bfe6",
+                "p-cc9062a57d4296dfcdbbcbec"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "proposedCorrection": "Use titles that match each successor record.",
+              "explanation": "[claude-20261223-b29-rv3 f3] The title 'conformity documentation' is narrower than the action, which also covers substantive safety compliance, conformity assessment and CE marking.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Each successor has a title that matches its own duty; the split record keeps its historical title.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "proposedCorrection": "Add that partly completed machinery follows Articles 5(2) and 13.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv3 f4] In the Directive 'machinery' means the products in Article 1(1)(a) to (f). Partly completed machinery follows Articles 5(2) and 13 instead. The record does not say so.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Every successor quotes Article 2 (meaning of machinery) and Article 5(2) and says that partly completed machinery follows Articles 5(2) and 13.",
+              "resolutionEvidence": [
+                "p-bcaa06f19095a013db244e84",
+                "p-a0b6022b364b868c51102e32"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "proposedCorrection": "Add the emergency derogation as a limitation, with its activation conditions.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv3 f5] Article 21 quinquies(1) and (7) allow a Member State to authorise specific machinery without the notified-body procedures and without CE marking, but only under the emergency conditions of Article 21 ter. The record does not mention this.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The emergency derogation is stated with its three activation conditions as an exception to points (d) (Article 21 quinquies(1)) and (f) (Article 21 quinquies(7)), and as a limitation in the others.",
+              "resolutionEvidence": [
+                "p-81ea19ccfca3ef74e62f5196",
+                "p-e4a803bdc0a3ba67567fef3e",
+                "p-5285050b25db7f94cdeaee0d"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bcaa06f19095a013db244e84",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-755e353b8734af93a09a6378",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-714b1e2d02c98a6600f7bfe6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5285050b25db7f94cdeaee0d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-81ea19ccfca3ef74e62f5196",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc9062a57d4296dfcdbbcbec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e4a803bdc0a3ba67567fef3e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25ca5e3d0b55080bdae4cabe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c916cc9bf09ef413d5277737",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-241683d68744746965522f25",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC: not archived.",
+            "Any implementing act under Article 28 of Regulation (EU) 2024/2747: not archived."
+          ],
+          "successorIds": [
+            "lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c",
+            "lk-b667c243-da9f-400b-806b-92787bd0c5db",
+            "lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf",
+            "lk-265b2972-c840-4904-8b19-20c4f3e15792",
+            "lk-58454ee9-6088-44fb-be9a-3a2ee249375a",
+            "lk-6ad58e63-c959-46b1-b29d-82b11158daa9"
+          ]
+        },
+        {
+          "propositionId": "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000",
+          "inputSha256": "cada66f1d2248f5c5ea0e827852b92023111c7ae9c0191ae1db651bc360a8e36",
+          "outputSha256": "acc4bdddb8f4c6a0f1c8fe7416f41f66e6a766e301fd5e2f829c73c0ff7ea14c",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "MODALITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "proposedCorrection": "Write: 'Directive 2006/42/EC applies to machinery, interchangeable equipment, safety components, lifting accessories, chains, ropes and webbing, removable mechanical transmission devices and partly completed machinery.'",
+              "rootCause": "MISREAD_TEXT",
+              "explanation": "[claude-20261223-b29-rv3 f1] Article 1(1) states the scope: 'Deze richtlijn is van toepassing op de volgende producten'. The action turns this into an instruction to determine a product's category and never says that the Directive applies to the listed products.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Article 1(1) states what the Directive applies to; the action now says that.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Use 'Not applicable (scope provision)' or mark the actor as an editorial aid.",
+              "rootCause": "OTHER",
+              "explanation": "[claude-20261223-b29-rv3 f2] Article 1(1) has no addressee. 'Manufacturer or supplier evaluating scope' is not in the text and is not marked as an inference.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The invented addressee is removed; the actor field says the scope rule has none.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add the words 'Deze richtlijn is niet van toepassing op:' from passage p-3a09de13039dee41d7ffe552 as evidence for the condition.",
+              "explanation": "[claude-20261223-b29-rv3 f3] The condition refers to the Article 1(2) exclusions, but its evidence e1 to e8 quotes only Article 1(1).",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The words 'Deze richtlijn is niet van toepassing op:' are quoted and support the exclusion statement.",
+              "resolutionEvidence": [
+                "e9"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+              "rootCause": "STALE_NOTE",
+              "explanation": "[claude-20261223-b29-rv3 f4] The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Repeal with effect from 20 January 2027 and the Article 52(1) rule for products placed on the market earlier are stated under timing with quotations; the open verification note is removed.",
+              "resolutionEvidence": [
+                "e11",
+                "e12"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3a09de13039dee41d7ffe552",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bcaa06f19095a013db244e84",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d5f0a35611b6aad363fac146",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03a902515415f41c171e2c06",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0fdce880c5fcfa0a7dfd9682",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC: not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-f187c2e6-0c9d-4ad2-91b5-ade8b4e1000d",
+          "inputSha256": "8989723f6c6ea7c361a41d351dc6e7fa74dc772e5eb45c06f04925aa3d5003c4",
+          "outputSha256": "3f1a14a5e5ac82eae31b5346e92839565a2dc0a0e80153bacb82550a73e45eca",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv3 f1] Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. This record states that emergency-stop hardware must be provided and presents the two listed exclusions as the only limits.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "General principles 2 and 3 are quoted and stated as conditions.",
+              "resolutionEvidence": [
+                "e10",
+                "e11"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "proposedCorrection": "Add these points, or link a record that covers them.",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[claude-20261223-b29-rv3 f2] Point 1.2.4.3 also says that emergency stops support other safety measures and do not replace them, and that the function must be available in every operating mode. Without this the record can be read as if an emergency stop were enough.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Both sentences are quoted; availability is in the action and the supporting role is a condition.",
+              "resolutionEvidence": [
+                "e7",
+                "e8"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Extend e2 to the end of the indent and state both reasons.",
+              "rootCause": "EXTRACTION",
+              "explanation": "[claude-20261223-b29-rv3 f3] The first exclusion applies because the device would not shorten the normal stopping time or would not allow the special measures the risk requires. Quotation e2 stops before these two reasons.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Quotation e2 now runs to the end of the indent and both reasons are stated.",
+              "resolutionEvidence": [
+                "e2"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "proposedCorrection": "Use 'Manufacturer (or authorised representative)' and cite Article 5(1).",
+              "rootCause": "OVERGENERALISED",
+              "explanation": "[claude-20261223-b29-rv3 f4] The Annex I duty falls on the manufacturer or authorised representative (Article 5(1)(a), Annex I point 1). Article 2(i) covers whoever designs and/or manufactures and is responsible for conformity; a designer without that responsibility is not an addressee. 'Designer/manufacturer' also leaves out the authorised representative.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The actor is now the manufacturer or authorised representative, quoted from Article 5(1)(a) and the Article 2(i) definition.",
+              "resolutionEvidence": [
+                "e4",
+                "e5",
+                "e6"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+              "rootCause": "STALE_NOTE",
+              "explanation": "[claude-20261223-b29-rv3 f5] The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Repeal with effect from 20 January 2027 and the Article 52(1) rule for products placed on the market earlier are stated under timing with quotations; the open verification note is removed.",
+              "resolutionEvidence": [
+                "e12",
+                "e13"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0fa5409a5c27eec422a932dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC: not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001",
+          "inputSha256": "f2db579642cf295639162b659cd61332b7ef5ea032d525907588f5c538cc53c2",
+          "outputSha256": "ef27df4765ea9527dc0803826fa703e18048e03313cbbb0d089477231fdb462a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/evidence",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add evidence quoting 'Deze richtlijn is niet van toepassing op:' from passage p-3a09de13039dee41d7ffe552.",
+              "rootCause": "EXTRACTION",
+              "explanation": "[claude-20261223-b29-rv3 f1] The only quotation describes the components but does not say that they are excluded. The operative words 'Deze richtlijn is niet van toepassing op:' are in the preceding passage and are not cited. Read alone, e1 does not support the claim.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The words 'Deze richtlijn is niet van toepassing op:' from the preceding passage are quoted and support the exclusion.",
+              "resolutionEvidence": [
+                "e2"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "proposedCorrection": "Add an EXCEPTION_TO relationship to that record.",
+              "explanation": "[claude-20261223-b29-rv3 f2] This is an exception to the scope in Article 1(1), which is recorded as lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000. The record has no link to it.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "EXCEPTION_TO relationship to the Article 1(1) scope record added (schema 1.2.0, which has that field).",
+              "resolutionEvidence": [
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Move the supply requirement to the conditions, together with 'intended to replace identical components'.",
+              "explanation": "[claude-20261223-b29-rv3 f3] Article 1(2)(a) excludes products and has no addressee. Supply by the original manufacturer is a condition of the exclusion, not an actor's duty.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The actor field states there is no addressee; identical replacement and supply by the original manufacturer are two conditions.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+              "rootCause": "STALE_NOTE",
+              "explanation": "[claude-20261223-b29-rv3 f4] The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Repeal with effect from 20 January 2027 and the Article 52(1) rule for products placed on the market earlier are stated under timing with quotations; the open verification note is removed.",
+              "resolutionEvidence": [
+                "e5",
+                "e6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d5f0a35611b6aad363fac146",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3a09de13039dee41d7ffe552",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC: not archived."
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-b76ee601-80ca-4612-816b-1d3189ea0ded (schema, evidence)",
+          "result": "PASS",
+          "kind": "EVIDENCE"
+        },
+        {
+          "command": "validate.proposition fr-b76ee601-80ca-4612-816b-1d3189ea0ded (graph)",
+          "result": "PASS",
+          "kind": "GRAPH"
+        }
+      ],
+      "notes": "Machinery records: repeal of Directive 2006/42/EC with effect from 20 January 2027 quoted from archived Regulation (EU) 2023/1230. Article 5(1) record split into six successors, submitted with it. Driving-time records quote the Belgian Royal Decree of 17 October 2016 for the national derogations. No source outside the archive was used."
+    },
+    "propositions": {
+      "lk-8a7b42c0-0c9d-4ad2-91b5-ade8b4e1000c": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-8a7b42c0-0c9d-4ad2-91b5-ade8b4e1000c",
+        "kind": "obligation",
+        "title": "Machinery starts, restarts and changes operating conditions only by a deliberate act on the designated control (Directive 2006/42/EC, Annex I, 1.2.3)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-1a7a32eed2e834f69fb9d999",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het in werking stellen van een machine mag alleen kunnen geschieden door een opzettelijk verrichte handeling met een hiervoor bestemd bedieningsorgaan."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-1a7a32eed2e834f69fb9d999",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij machines die werken in automatische modus mag het in werking stellen, het opnieuw in werking stellen na een stilstand of het wijzigen van de bedrijfsomstandigheden, zonder ingreep kunnen plaatsvinden als dit geen gevaarlijke situatie oplevert."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een machine in de handel te brengen en/of in bedrijf te stellen:"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zich ervan vergewissen dat deze machine in overeenstemming is met de toepasselijke, in bijlage I vermelde essentiële gezondheids- en veiligheidseisen;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-ce9350e7bf822f5194d77b1c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„fabrikant”: elke natuurlijke persoon of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine ontwerpt en/of produceert, en die verantwoordelijk is voor de overeenstemming van deze machine of niet voltooide machine met deze richtlijn teneinde haar onder zijn eigen naam of merk of voor eigen gebruik in de handel te brengen of voor eigen gebruik. Bij gebreke van een fabrikant die aan deze definitie voldoet, wordt elke natuurlijke of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine in de handel brengt of in bedrijf stelt, als fabrikant beschouwd;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-1a7a32eed2e834f69fb9d999",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dezelfde eis geldt wanneer:"
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-1a7a32eed2e834f69fb9d999",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de machine opnieuw in werking wordt gesteld na een stilstand, ongeacht de oorzaak daarvan;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-1a7a32eed2e834f69fb9d999",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een belangrijke wijziging in de bedrijfsomstandigheden wordt bewerkstelligd."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-1a7a32eed2e834f69fb9d999",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voorzover dit niet tot een gevaarlijke situatie leidt, mag het opnieuw in werking stellen of het wijzigen van de bedrijfsomstandigheden geschieden door een opzettelijk verrichte handeling met een ander orgaan dan het hiervoor bestemde bedieningsorgaan."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-b8f648b0edf8a653a62b4d25",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De verplichtingen die zijn vervat in de essentiële veiligheids- en gezondheidseisen zijn alleen van toepassing indien het gevaar in kwestie bij de betrokken machine aanwezig is wanneer deze op de door de fabrikant of diens gemachtigde bedoelde wijze, dan wel in voorzienbare abnormale omstandigheden wordt gebruikt. De beginselen van geïntegreerde veiligheid van punt 1.1.2 en de voorschriften inzake markering en gebruiksaanwijzing van de punten 1.7.3 en 1.7.4 gelden in ieder geval."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-b8f648b0edf8a653a62b4d25",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in deze bijlage vermelde essentiële veiligheids- en gezondheidseisen zijn dwingend. Gezien de stand van de techniek is het evenwel mogelijk dat de daarin gestelde doelen niet kunnen worden bereikt. In dat geval moeten die doelstellingen bij het ontwerp en de bouw van de machine zoveel mogelijk worden nagestreefd."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e13",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          },
+          {
+            "id": "e14",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of the machinery or its authorised representative (Article 5(1)(a)). The manufacturer is whoever designs and/or manufactures the machinery and is responsible for its conformity, including for own use; failing such a person, whoever places it on the market or puts it into service (Article 2(i)).",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Machinery must be designed so that it can be started only by a deliberate act on a control provided for that purpose. The same applies to restarting after a stoppage, whatever its cause, and to a significant change in the operating conditions.",
+          "evidenceIds": [
+            "e1",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The requirement applies only if the hazard in question exists for the machinery when used as intended by the manufacturer or authorised representative, or in foreseeable abnormal situations (Annex I, General principles, point 2).",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "The essential requirements are mandatory, but where the state of the art does not allow their objectives to be reached, the machinery must be designed and constructed to approach them as far as possible (Annex I, General principles, point 3).",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Restarting or changing the operating conditions may be done by a deliberate act on a device other than the designated control, provided this does not lead to a hazardous situation. This exception does not cover the first start.",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "For machinery working in automatic mode, starting, restarting after a stoppage or changing the operating conditions may take place without intervention, provided this does not lead to a hazardous situation.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
+            "evidenceIds": [
+              "e12",
+              "e14"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+            "evidenceIds": [
+              "e13"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
+          "Not stated here: the other rules of point 1.2.3 on several starting controls and on starting or stopping in a specific sequence.",
+          "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
+          "LR5 improvement 2026-12-23: restart and change of operating conditions, the second derogation, the Annex I general principles, the actor and the repeal date added with quotations. Review reset because the digest changed."
+        ],
+        "review": null
+      },
+      "lk-f187c2e6-0c9d-4ad2-91b5-ade8b4e1000d": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-f187c2e6-0c9d-4ad2-91b5-ade8b4e1000d",
+        "kind": "obligation",
+        "title": "Machinery is fitted with one or more emergency-stop devices, with two exclusions (Directive 2006/42/EC, Annex I, 1.2.4.3)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-0fa5409a5c27eec422a932dc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een machine moet zijn voorzien van één of meer noodstopinrichtingen waarmee reële of dreigende gevaarlijke situaties kunnen worden afgewend."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-0fa5409a5c27eec422a932dc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "machines waarbij het risico niet verminderd zou worden door de noodstopinrichting, hetzij omdat deze de normale tijd waarbinnen de machine stopt niet vermindert, hetzij omdat deze het niet mogelijk maakt de in verband met het risico vereiste bijzondere maatregelen te nemen,"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-0fa5409a5c27eec422a932dc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "met de hand vastgehouden en/of met de hand geleide draagbare machines."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een machine in de handel te brengen en/of in bedrijf te stellen:"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zich ervan vergewissen dat deze machine in overeenstemming is met de toepasselijke, in bijlage I vermelde essentiële gezondheids- en veiligheidseisen;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-ce9350e7bf822f5194d77b1c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„fabrikant”: elke natuurlijke persoon of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine ontwerpt en/of produceert, en die verantwoordelijk is voor de overeenstemming van deze machine of niet voltooide machine met deze richtlijn teneinde haar onder zijn eigen naam of merk of voor eigen gebruik in de handel te brengen of voor eigen gebruik. Bij gebreke van een fabrikant die aan deze definitie voldoet, wordt elke natuurlijke of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine in de handel brengt of in bedrijf stelt, als fabrikant beschouwd;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-0fa5409a5c27eec422a932dc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De noodstopfunctie moet te allen tijde beschikbaar en operationeel zijn, ongeacht de bedrijfsmodus."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-0fa5409a5c27eec422a932dc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Noodstopinrichtingen dienen ter ondersteuning van andere veiligheidsmaatregelen, niet ter vervanging ervan."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-0fa5409a5c27eec422a932dc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit geldt niet voor:"
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-b8f648b0edf8a653a62b4d25",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De verplichtingen die zijn vervat in de essentiële veiligheids- en gezondheidseisen zijn alleen van toepassing indien het gevaar in kwestie bij de betrokken machine aanwezig is wanneer deze op de door de fabrikant of diens gemachtigde bedoelde wijze, dan wel in voorzienbare abnormale omstandigheden wordt gebruikt. De beginselen van geïntegreerde veiligheid van punt 1.1.2 en de voorschriften inzake markering en gebruiksaanwijzing van de punten 1.7.3 en 1.7.4 gelden in ieder geval."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-b8f648b0edf8a653a62b4d25",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in deze bijlage vermelde essentiële veiligheids- en gezondheidseisen zijn dwingend. Gezien de stand van de techniek is het evenwel mogelijk dat de daarin gestelde doelen niet kunnen worden bereikt. In dat geval moeten die doelstellingen bij het ontwerp en de bouw van de machine zoveel mogelijk worden nagestreefd."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e13",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          },
+          {
+            "id": "e14",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of the machinery or its authorised representative (Article 5(1)(a)). The manufacturer is whoever designs and/or manufactures the machinery and is responsible for its conformity, including for own use; failing such a person, whoever places it on the market or puts it into service (Article 2(i)).",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Machinery must be fitted with one or more emergency-stop devices with which actual or impending dangerous situations can be averted. The emergency-stop function must be available and operational at all times, whatever the operating mode.",
+          "evidenceIds": [
+            "e1",
+            "e7"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The requirement applies only if the hazard in question exists for the machinery when used as intended by the manufacturer or authorised representative, or in foreseeable abnormal situations (Annex I, General principles, point 2).",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "The essential requirements are mandatory, but where the state of the art does not allow their objectives to be reached, the machinery must be designed and constructed to approach them as far as possible (Annex I, General principles, point 3).",
+            "evidenceIds": [
+              "e11"
+            ]
+          },
+          {
+            "text": "Emergency-stop devices support other safety measures and do not replace them.",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Machinery for which an emergency-stop device would not reduce the risk, either because it would not shorten the normal stopping time or because it would not allow the special measures required by the risk to be taken.",
+            "evidenceIds": [
+              "e9",
+              "e2"
+            ]
+          },
+          {
+            "text": "Hand-held and/or hand-guided portable machinery.",
+            "evidenceIds": [
+              "e9",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
+            "evidenceIds": [
+              "e12",
+              "e14"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+            "evidenceIds": [
+              "e13"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
+          "Not stated here: the design requirements of point 1.2.4.3 for the device itself (recognisable and quickly accessible controls, stopping as quickly as possible without extra risk, holding the stop command, release and restart) and point 1.2.4.4 on assemblies of machinery.",
+          "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
+          "LR5 improvement 2026-12-23: the Annex I general principles, availability in every mode, the supporting role, both reasons of the first exclusion, the actor and the repeal date added with quotations. Review reset because the digest changed."
+        ],
+        "review": null
+      },
+      "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000",
+        "kind": "definition",
+        "title": "Directive 2006/42/EC applies to machinery and six other product categories (Article 1(1))",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-3a09de13039dee41d7ffe552",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze richtlijn is van toepassing op de volgende producten:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-3a09de13039dee41d7ffe552",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "machines;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-3a09de13039dee41d7ffe552",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "verwisselbare uitrustingsstukken;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-3a09de13039dee41d7ffe552",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "veiligheidscomponenten;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-3a09de13039dee41d7ffe552",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "hijs- en hefgereedschappen;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-3a09de13039dee41d7ffe552",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kettingen, kabels en banden;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-3a09de13039dee41d7ffe552",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "verwijderbare mechanische overbrengingssystemen;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-3a09de13039dee41d7ffe552",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "niet voltooide machines."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-3a09de13039dee41d7ffe552",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze richtlijn is niet van toepassing op:"
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-bcaa06f19095a013db244e84",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In deze richtlijn worden onder „machines” verstaan, de producten bedoeld in artikel 1, lid 1, punten a) tot en met f)."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          },
+          {
+            "id": "e13",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          }
+        ],
+        "actor": {
+          "text": "No addressee: Article 1(1) defines which products are covered.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Directive 2006/42/EC applies to: (a) machinery; (b) interchangeable equipment; (c) safety components; (d) lifting accessories; (e) chains, ropes and webbing; (f) removable mechanical transmission devices; (g) partly completed machinery.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "In the Directive the word 'machinery' (machines) means the products in points (a) to (f); partly completed machinery (point (g)) is not included in that word (Article 2).",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The Directive does not apply to the products listed in Article 1(2)(a) to (l). Only point (a), identical replacement safety components supplied by the original manufacturer, is stated in a separate record (lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001); the others must be read in the text.",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
+            "evidenceIds": [
+              "e11",
+              "e13"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+            "evidenceIds": [
+              "e12"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
+          "The definitions of the seven categories (Article 2) and the content of exclusions (b) to (l) are not stated here.",
+          "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
+          "LR5 improvement 2026-12-23: restated as a scope rule without an addressee, the operative words of Article 1(2), the Article 2 meaning of machinery and the repeal date added. Review reset because the digest changed."
+        ],
+        "review": null
+      },
+      "lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001",
+        "kind": "exception",
+        "title": "Directive 2006/42/EC does not apply to safety components replacing identical components and supplied by the manufacturer of the original machinery (Article 1(2)(a))",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-d5f0a35611b6aad363fac146",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "veiligheidscomponenten die bestemd zijn om identieke componenten te vervangen en die geleverd zijn door de fabrikant van de oorspronkelijke machine;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-3a09de13039dee41d7ffe552",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze richtlijn is niet van toepassing op:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-3a09de13039dee41d7ffe552",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze richtlijn is van toepassing op de volgende producten:"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-3a09de13039dee41d7ffe552",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "veiligheidscomponenten;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          }
+        ],
+        "actor": {
+          "text": "No addressee: Article 1(2)(a) excludes products from the scope of the Directive.",
+          "evidenceIds": [
+            "e2",
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "The Directive does not apply to safety components intended to replace identical components and supplied by the manufacturer of the original machinery.",
+          "evidenceIds": [
+            "e2",
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The component is intended to replace an identical component.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The component is supplied by the manufacturer of the original machinery. Both conditions must be met; a component from another supplier, or a non-identical one, is not covered by this exclusion.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
+            "evidenceIds": [
+              "e5",
+              "e7"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
+          "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
+          "LR5 improvement 2026-12-23: operative exclusion words quoted, supply by the original manufacturer moved to the conditions, link to the Article 1(1) scope record and the repeal date added. Review reset because the digest changed."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e1"
+            ],
+            "note": "Article 1(2)(a) removes these safety components from the scope that Article 1(1)(c) gives the Directive."
+          }
+        ]
+      },
+      "lk-59b2e0da-0c9d-4ad2-91b5-ade8b4e10007": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-59b2e0da-0c9d-4ad2-91b5-ade8b4e10007",
+        "kind": "deadline",
+        "title": "A reduced weekly rest is compensated by an equivalent rest taken en bloc before the end of the third following week and attached to another rest of at least nine hours (Regulation (EC) No 561/2006, Article 8(6b) and (7))",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-e617ee7b741313f1d1130d7b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Iedere reductie van wekelijkse rusttijden wordt gecompenseerd door een equivalente periode van rust die voor het einde van de derde week na de betrokken week en bloc moet worden genomen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-e617ee7b741313f1d1130d7b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien twee verkorte wekelijkse rusttijden overeenkomstig de derde alinea van lid 6 opeenvolgend worden genomen, wordt de volgende wekelijkse rusttijd voorafgegaan door een rusttijd ter compensatie van die twee verkorte wekelijkse rusttijden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-e617ee7b741313f1d1130d7b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Rust die wordt genomen ter compensatie van een verkorte wekelijkse rusttijd moet aansluitend op een andere rusttijd van ten minste negen uur worden genomen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-4455dd00a60f7c85e5ad38fe",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van de eerste alinea mag een bestuurder die internationaal goederenvervoer verricht, buiten de lidstaat van vestiging twee opeenvolgende verkorte wekelijkse rusttijden nemen, op voorwaarde dat de bestuurder in een willekeurige periode van vier opeenvolgende weken ten minste vier wekelijkse rusttijden neemt, waarvan er ten minste twee normale wekelijkse rusttijden zijn."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-4455dd00a60f7c85e5ad38fe",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "hetzij één normale wekelijkse rusttijd en één verkorte wekelijkse rusttijd van ten minste 24 uur. De verkorting moet evenwel worden gecompenseerd door een equivalente ononderbroken periode van rust die voor het einde van de derde week na het einde van de afwijkende periode moet worden genomen;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-3d3da42ac9bc06e3f5ed5c40",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 41. Het is niet verplicht om de verkorting van wekelijkse rusttijd te compenseren zoals voorzien in artikel 8, lid 6, tweede streepje van Verordening 561/2006, bij gebruik van voertuigen voor truckruns : parades met filantropisch en niet-commercieel karakter, waarbij vrachtwagenchauffeurs onbetaald en op trage snelheid een stad of meerdere dorpen in België met gehandicapte kinderen aan boord doorkruisen."
+          },
+          {
+            "id": "e7",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-75afb259de943532efa038d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 5 tot 9 van Verordening 561/2006"
+          },
+          {
+            "id": "e8",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-75afb259de943532efa038d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zijn niet van toepassing op het vervoer dat wordt verricht met :"
+          },
+          {
+            "id": "e9",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-75afb259de943532efa038d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "f) voertuigen die worden gebruikt in verband met de rioleringsdienst, diensten ter bescherming tegen overstromingen, diensten met betrekking tot de water-, gas- of elektriciteitsvoorziening, het onderhoud van en het toezicht op wegen, de huis-aan-huisophaling en verwijdering van huishoudelijk afval, diensten van telegrafie en telefonie, radio- en televisie-uitzendingen, evenals voor de opsporing van zend- of ontvangstapparatuur voor radio en televisie;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-75afb259de943532efa038d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze vrijstelling geldt tot 31 augustus 2026."
+          }
+        ],
+        "actor": {
+          "text": "Driver covered by the Regulation who has taken a reduced weekly rest.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Any reduction in weekly rest must be compensated by an equivalent period of rest taken en bloc.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The compensatory rest must be taken attached to another rest period of at least nine hours (Article 8(7)).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Two consecutive reduced weekly rests taken under the derogation for international goods transport (Article 8(6), third subparagraph): the next weekly rest must be preceded by a rest compensating for both.",
+            "evidenceIds": [
+              "e2",
+              "e4"
+            ]
+          },
+          {
+            "text": "One-off occasional passenger transport under the twelve-day derogation: the reduction must be compensated by an equivalent uninterrupted rest before the end of the third week following the end of the derogation period (Article 8(6a)(b)(ii)).",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "In Belgium, Articles 5 to 9 of the Regulation do not apply to the transport listed in Article 40 of the Royal Decree of 17 October 2016, points (a) to (o), each with its own limits; the exemption of point (o) (certain electric vans in a pilot project) ran only until 31 August 2026. Point (f), for example, covers vehicles used in connection with sewerage, flood protection, water, gas or electricity services and the maintenance and inspection of roads.",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e9",
+              "e10"
+            ]
+          },
+          {
+            "text": "In Belgium, compensation is not required for charitable, non-commercial truck runs under the conditions of Article 41 of the Royal Decree of 17 October 2016. That article still refers to the former place of the rule, Article 8(6), second indent.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Before the end of the third week following the week concerned; the two-consecutive-rests and occasional-passenger cases under exceptions have their own timing.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Not checked here: whether the vehicle and journey fall within Articles 2 and 3 of the Regulation, the AETR, and the full text of each point of Article 40 of the Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016). Driving time is distinct from working time.",
+          "Regular weekly rests, and weekly rests of more than 45 hours taken as compensation, may not be taken in a vehicle (Article 8(8), lk-6f3a12c9-0c9d-4ad2-91b5-ade8b4e10008).",
+          "Source: archived Dutch consolidation of Regulation (EC) No 561/2006 of 31 December 2024 and the archived Dutch Justel text of the Royal Decree; later amendments are not archived and stay unknown. Research proposition, not an executable compliance rule.",
+          "LR5 improvement 2026-12-23: Article 8(7) attachment rule, the consecutive-reduced-rests and occasional-passenger timings and the Belgian Articles 40 and 41 added with quotations. Review reset because the digest changed."
+        ],
+        "review": null
+      },
+      "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+        "kind": "obligation",
+        "title": "After 4.5 hours of driving a driver takes a break of at least 45 minutes, or 15 and then 30 minutes within that driving period (Regulation (EC) No 561/2006, Article 7)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-6bbf35cc84010e87882d6657",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Na een rijperiode van vier en een half uur neemt de bestuurder een aaneengesloten onderbreking van ten minste vijfenveertig minuten, tenzij hij een rusttijd neemt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-6bbf35cc84010e87882d6657",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze onderbreking kan worden vervangen door een onderbreking van ten minste 15 minuten gevolgd door een onderbreking van ten minste 30 minuten die elk zodanig tijdens de periode worden ingelast, dat aan de bepalingen van de eerste alinea wordt voldaan."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-6bbf35cc84010e87882d6657",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor een bestuurder in het ongeregeld personenvervoer kan de in de eerste alinea bedoelde onderbreking ook worden vervangen door twee onderbrekingen van ten minste 15 minuten elk, verdeeld over de in de eerste alinea bedoelde rijperiode, op een wijze die voldoet aan de bepalingen van de eerste alinea."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-6bbf35cc84010e87882d6657",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een bestuurder die deel uitmaakt van een meervoudige bemanning kan een onderbreking van 45 minuten nemen in een voertuig dat door een andere bestuurder wordt bestuurd, mits de bestuurder die de onderbreking neemt, de bestuurder die het voertuig bestuurt, niet behulpzaam is."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-d6d594c922620a5b29238f4c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„rijperiode”: de bij elkaar opgetelde rijtijd vanaf het ogenblik dat een bestuurder begint te rijden na een rusttijd of een onderbreking, totdat hij een rusttijd neemt of een onderbreking neemt. Een rijperiode kan al dan niet onderbroken worden;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-75afb259de943532efa038d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 5 tot 9 van Verordening 561/2006"
+          },
+          {
+            "id": "e7",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-75afb259de943532efa038d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zijn niet van toepassing op het vervoer dat wordt verricht met :"
+          },
+          {
+            "id": "e8",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-75afb259de943532efa038d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "f) voertuigen die worden gebruikt in verband met de rioleringsdienst, diensten ter bescherming tegen overstromingen, diensten met betrekking tot de water-, gas- of elektriciteitsvoorziening, het onderhoud van en het toezicht op wegen, de huis-aan-huisophaling en verwijdering van huishoudelijk afval, diensten van telegrafie en telefonie, radio- en televisie-uitzendingen, evenals voor de opsporing van zend- of ontvangstapparatuur voor radio en televisie;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-75afb259de943532efa038d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze vrijstelling geldt tot 31 augustus 2026."
+          }
+        ],
+        "actor": {
+          "text": "Driver covered by the Regulation.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "After a driving period of four and a half hours the driver must take an uninterrupted break of at least 45 minutes, unless taking a rest period.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "A driving period is the accumulated driving time from the moment the driver starts driving after a rest or a break until the next rest or break; it can be continuous or interrupted. It is not elapsed time (Article 4(q)).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Split break: the 45 minutes may be replaced by a break of at least 15 minutes followed by one of at least 30 minutes, both placed within the driving period so that the first paragraph is complied with, that is, without exceeding four and a half hours of driving.",
+            "evidenceIds": [
+              "e2",
+              "e1"
+            ]
+          },
+          {
+            "text": "Occasional passenger transport: the break may also be replaced by two breaks of at least 15 minutes each, spread over the driving period in a way that complies with the first paragraph.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Multi-manning: a driver may take a 45-minute break in a vehicle driven by another driver, provided the driver taking the break does not assist the one driving.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "In Belgium, Articles 5 to 9 of the Regulation do not apply to the transport listed in Article 40 of the Royal Decree of 17 October 2016, points (a) to (o), each with its own limits; the exemption of point (o) (certain electric vans in a pilot project) ran only until 31 August 2026. Point (f), for example, covers vehicles used in connection with sewerage, flood protection, water, gas or electricity services and the maintenance and inspection of roads.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The 45-minute break follows at the latest after 4.5 hours of accumulated driving; the parts of a split break fall within that period.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "4.5 hours of driving; 45 minutes; or at least 15 minutes and then at least 30 minutes.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Not checked here: whether the vehicle and journey fall within Articles 2 and 3 of the Regulation, the AETR, and the full text of each point of Article 40 of the Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016). Driving time is distinct from working time.",
+          "Source: archived Dutch consolidation of Regulation (EC) No 561/2006 of 31 December 2024 and the archived Dutch Justel text of the Royal Decree; later amendments are not archived and stay unknown. Research proposition, not an executable compliance rule.",
+          "LR5 improvement 2026-12-23: split break tied to the driving period, driving period defined, the occasional-passenger and multi-manning rules and the Belgian Article 40 list added with quotations. Review reset because the digest changed."
+        ],
+        "review": null
+      },
+      "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
+        "kind": "obligation",
+        "title": "Machinery conformity documentation",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een machine in de handel te brengen en/of in bedrijf te stellen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zich ervan vergewissen dat deze machine in overeenstemming is met de toepasselijke, in bijlage I vermelde essentiële gezondheids- en veiligheidseisen;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zich ervan vergewissen dat het in bijlage VII, afdeling A, bedoelde technisch dossier beschikbaar is;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "inzonderheid de noodzakelijke informatie verstrekken, zoals de gebruiksaanwijzing;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de procedures ter beoordeling van de overeenstemming uitvoeren, overeenkomstig artikel 12;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de EG-verklaring van overeenstemming opstellen overeenkomstig bijlage II, deel 1, onder A, en zeker stellen dat deze de machine vergezelt;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "overeenkomstig artikel 16 de CE-markering aanbrengen."
+          }
+        ],
+        "actor": {
+          "text": "Machinery manufacturer or authorised representative",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        "action": {
+          "text": "Before placing machinery on market or putting into service, ensure safety compliance, technical file, instructions, conformity assessment, EC declaration and CE marking.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Before placing on market and/or putting into service.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Check Belgian implementation and Regulation 2023/1230 transition (general application 20 January 2027, subject to exceptions); product design obligations are not automatically employer inspection duties. https://eur-lex.europa.eu/eli/reg/2023/1230/oj",
+          "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions.",
+          "LR5 improvement 2026-12-23: split into lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c (point (a)), lk-b667c243-da9f-400b-806b-92787bd0c5db (point (b)), lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf (point (c)), lk-265b2972-c840-4904-8b19-20c4f3e15792 (point (d)), lk-58454ee9-6088-44fb-be9a-3a2ee249375a (point (e)), lk-6ad58e63-c959-46b1-b29d-82b11158daa9 (point (f)), one record for each duty of Article 5(1) of Directive 2006/42/EC. This record keeps its original meaning and history and is no longer the record to cite."
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining the six separate duties of Article 5(1)(a) to (f) of Directive 2006/42/EC; review claude-20261223-b29-rv3 asked for a split. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c",
+            "lk-b667c243-da9f-400b-806b-92787bd0c5db",
+            "lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf",
+            "lk-265b2972-c840-4904-8b19-20c4f3e15792",
+            "lk-58454ee9-6088-44fb-be9a-3a2ee249375a",
+            "lk-6ad58e63-c959-46b1-b29d-82b11158daa9"
+          ]
+        }
+      },
+      "lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c",
+        "kind": "obligation",
+        "title": "Machinery manufacturer ensures compliance with the applicable essential health and safety requirements before placing machinery on the market or putting it into service (Directive 2006/42/EC, Article 5(1)(a))",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een machine in de handel te brengen en/of in bedrijf te stellen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zich ervan vergewissen dat deze machine in overeenstemming is met de toepasselijke, in bijlage I vermelde essentiële gezondheids- en veiligheidseisen;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-ce9350e7bf822f5194d77b1c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„fabrikant”: elke natuurlijke persoon of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine ontwerpt en/of produceert, en die verantwoordelijk is voor de overeenstemming van deze machine of niet voltooide machine met deze richtlijn teneinde haar onder zijn eigen naam of merk of voor eigen gebruik in de handel te brengen of voor eigen gebruik. Bij gebreke van een fabrikant die aan deze definitie voldoet, wordt elke natuurlijke of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine in de handel brengt of in bedrijf stelt, als fabrikant beschouwd;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-bcaa06f19095a013db244e84",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In deze richtlijn worden onder „machines” verstaan, de producten bedoeld in artikel 1, lid 1, punten a) tot en met f)."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een niet voltooide machine in de handel te brengen, zich ervan vergewissen dat de in artikel 13 bedoelde procedures zijn afgewikkeld."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-b8f648b0edf8a653a62b4d25",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De verplichtingen die zijn vervat in de essentiële veiligheids- en gezondheidseisen zijn alleen van toepassing indien het gevaar in kwestie bij de betrokken machine aanwezig is wanneer deze op de door de fabrikant of diens gemachtigde bedoelde wijze, dan wel in voorzienbare abnormale omstandigheden wordt gebruikt. De beginselen van geïntegreerde veiligheid van punt 1.1.2 en de voorschriften inzake markering en gebruiksaanwijzing van de punten 1.7.3 en 1.7.4 gelden in ieder geval."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-b8f648b0edf8a653a62b4d25",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in deze bijlage vermelde essentiële veiligheids- en gezondheidseisen zijn dwingend. Gezien de stand van de techniek is het evenwel mogelijk dat de daarin gestelde doelen niet kunnen worden bereikt. In dat geval moeten die doelstellingen bij het ontwerp en de bouw van de machine zoveel mogelijk worden nagestreefd."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of the machinery or its authorised representative; failing a manufacturer within Article 2(i), whoever places the machinery on the market or puts it into service. The definition also covers machinery made for own use.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Before placing machinery on the market and/or putting it into service, the manufacturer or authorised representative must ensure that it satisfies the applicable essential health and safety requirements of Annex I.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "'Machinery' means the products in Article 1(1)(a) to (f). Partly completed machinery follows Articles 5(2) and 13 instead.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "An essential requirement of Annex I applies only if the hazard in question exists for the machinery when used as intended by the manufacturer or authorised representative, or in foreseeable abnormal situations; the principles of safety integration (1.1.2) and the marking and instruction requirements (1.7.3 and 1.7.4) apply in any case (Annex I, General principles, point 2).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "The essential requirements are mandatory, but where the state of the art does not allow their objectives to be reached, the machinery must be designed and constructed to approach them as far as possible (Annex I, General principles, point 3).",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Before the machinery is placed on the market and/or put into service.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
+            "evidenceIds": [
+              "e8",
+              "e10"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Emergency derogations for crisis-relevant machinery (Articles 21b to 21f; numbered 21 ter to 21 septies in Dutch) apply only when activated under Regulation (EU) 2024/2747; whether any activation exists is unknown here. They concern the notified-body procedures and the CE marking (Article 21d(1) and (7)) and are stated in the records on points (d) and (f).",
+          "One of the six duties of Article 5(1); the others are in lk-b667c243-da9f-400b-806b-92787bd0c5db, lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf, lk-265b2972-c840-4904-8b19-20c4f3e15792, lk-58454ee9-6088-44fb-be9a-3a2ee249375a, lk-6ad58e63-c959-46b1-b29d-82b11158daa9.",
+          "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
+          "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
+          "Split on 2026-12-23 from lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: Article 5(1)(a)."
+          }
+        ]
+      },
+      "lk-b667c243-da9f-400b-806b-92787bd0c5db": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b667c243-da9f-400b-806b-92787bd0c5db",
+        "kind": "obligation",
+        "title": "Machinery manufacturer ensures that the technical file is available before placing machinery on the market or putting it into service (Directive 2006/42/EC, Article 5(1)(b))",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een machine in de handel te brengen en/of in bedrijf te stellen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zich ervan vergewissen dat het in bijlage VII, afdeling A, bedoelde technisch dossier beschikbaar is;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-ce9350e7bf822f5194d77b1c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„fabrikant”: elke natuurlijke persoon of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine ontwerpt en/of produceert, en die verantwoordelijk is voor de overeenstemming van deze machine of niet voltooide machine met deze richtlijn teneinde haar onder zijn eigen naam of merk of voor eigen gebruik in de handel te brengen of voor eigen gebruik. Bij gebreke van een fabrikant die aan deze definitie voldoet, wordt elke natuurlijke of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine in de handel brengt of in bedrijf stelt, als fabrikant beschouwd;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-bcaa06f19095a013db244e84",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In deze richtlijn worden onder „machines” verstaan, de producten bedoeld in artikel 1, lid 1, punten a) tot en met f)."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een niet voltooide machine in de handel te brengen, zich ervan vergewissen dat de in artikel 13 bedoelde procedures zijn afgewikkeld."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-755e353b8734af93a09a6378",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het technische dossier moet aantonen dat de machine in overeenstemming is met de eisen van de richtlijn."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of the machinery or its authorised representative; failing a manufacturer within Article 2(i), whoever places the machinery on the market or puts it into service. The definition also covers machinery made for own use.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Before placing machinery on the market and/or putting it into service, the manufacturer or authorised representative must ensure that the technical file referred to in Annex VII, part A, is available.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "'Machinery' means the products in Article 1(1)(a) to (f). Partly completed machinery follows Articles 5(2) and 13 instead.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "The technical file must show that the machinery complies with the requirements of the Directive (Annex VII, part A).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Before the machinery is placed on the market and/or put into service.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
+            "evidenceIds": [
+              "e7",
+              "e9"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "The contents of the file (Annex VII, part A, point 1) are not stated here. Availability to the authorities for at least ten years is a separate rule (lk-e095b416-c2d8-41cd-a41e-40f393291799).",
+          "Emergency derogations for crisis-relevant machinery (Articles 21b to 21f; numbered 21 ter to 21 septies in Dutch) apply only when activated under Regulation (EU) 2024/2747; whether any activation exists is unknown here. They concern the notified-body procedures and the CE marking (Article 21d(1) and (7)) and are stated in the records on points (d) and (f).",
+          "One of the six duties of Article 5(1); the others are in lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c, lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf, lk-265b2972-c840-4904-8b19-20c4f3e15792, lk-58454ee9-6088-44fb-be9a-3a2ee249375a, lk-6ad58e63-c959-46b1-b29d-82b11158daa9.",
+          "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
+          "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
+          "Split on 2026-12-23 from lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: Article 5(1)(b)."
+          }
+        ]
+      },
+      "lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf",
+        "kind": "obligation",
+        "title": "Machinery manufacturer provides the necessary information, such as the instructions before placing machinery on the market or putting it into service (Directive 2006/42/EC, Article 5(1)(c))",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een machine in de handel te brengen en/of in bedrijf te stellen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "inzonderheid de noodzakelijke informatie verstrekken, zoals de gebruiksaanwijzing;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-ce9350e7bf822f5194d77b1c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„fabrikant”: elke natuurlijke persoon of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine ontwerpt en/of produceert, en die verantwoordelijk is voor de overeenstemming van deze machine of niet voltooide machine met deze richtlijn teneinde haar onder zijn eigen naam of merk of voor eigen gebruik in de handel te brengen of voor eigen gebruik. Bij gebreke van een fabrikant die aan deze definitie voldoet, wordt elke natuurlijke of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine in de handel brengt of in bedrijf stelt, als fabrikant beschouwd;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-bcaa06f19095a013db244e84",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In deze richtlijn worden onder „machines” verstaan, de producten bedoeld in artikel 1, lid 1, punten a) tot en met f)."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een niet voltooide machine in de handel te brengen, zich ervan vergewissen dat de in artikel 13 bedoelde procedures zijn afgewikkeld."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of the machinery or its authorised representative; failing a manufacturer within Article 2(i), whoever places the machinery on the market or puts it into service. The definition also covers machinery made for own use.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Before placing machinery on the market and/or putting it into service, the manufacturer or authorised representative must provide, in particular, the necessary information, such as the instructions.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "'Machinery' means the products in Article 1(1)(a) to (f). Partly completed machinery follows Articles 5(2) and 13 instead.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Before the machinery is placed on the market and/or put into service.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
+            "evidenceIds": [
+              "e6",
+              "e8"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "The Directive names the instructions as an example of the necessary information, not as the only item. Their content and language are governed by Annex I, point 1.7.4, and are not stated here.",
+          "Emergency derogations for crisis-relevant machinery (Articles 21b to 21f; numbered 21 ter to 21 septies in Dutch) apply only when activated under Regulation (EU) 2024/2747; whether any activation exists is unknown here. They concern the notified-body procedures and the CE marking (Article 21d(1) and (7)) and are stated in the records on points (d) and (f).",
+          "One of the six duties of Article 5(1); the others are in lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c, lk-b667c243-da9f-400b-806b-92787bd0c5db, lk-265b2972-c840-4904-8b19-20c4f3e15792, lk-58454ee9-6088-44fb-be9a-3a2ee249375a, lk-6ad58e63-c959-46b1-b29d-82b11158daa9.",
+          "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
+          "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
+          "Split on 2026-12-23 from lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: Article 5(1)(c)."
+          }
+        ]
+      },
+      "lk-265b2972-c840-4904-8b19-20c4f3e15792": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-265b2972-c840-4904-8b19-20c4f3e15792",
+        "kind": "obligation",
+        "title": "Machinery manufacturer carries out the Article 12 conformity assessment before placing machinery on the market or putting it into service (Directive 2006/42/EC, Article 5(1)(d))",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een machine in de handel te brengen en/of in bedrijf te stellen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de procedures ter beoordeling van de overeenstemming uitvoeren, overeenkomstig artikel 12;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-ce9350e7bf822f5194d77b1c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„fabrikant”: elke natuurlijke persoon of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine ontwerpt en/of produceert, en die verantwoordelijk is voor de overeenstemming van deze machine of niet voltooide machine met deze richtlijn teneinde haar onder zijn eigen naam of merk of voor eigen gebruik in de handel te brengen of voor eigen gebruik. Bij gebreke van een fabrikant die aan deze definitie voldoet, wordt elke natuurlijke of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine in de handel brengt of in bedrijf stelt, als fabrikant beschouwd;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-bcaa06f19095a013db244e84",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In deze richtlijn worden onder „machines” verstaan, de producten bedoeld in artikel 1, lid 1, punten a) tot en met f)."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een niet voltooide machine in de handel te brengen, zich ervan vergewissen dat de in artikel 13 bedoelde procedures zijn afgewikkeld."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-714b1e2d02c98a6600f7bfe6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer de machine niet in bijlage IV wordt genoemd, past de fabrikant of diens gemachtigde de in bijlage VIII bedoelde overeenstemmingsbeoordelingsprocedure met interne controle van de productie van machines toe."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-714b1e2d02c98a6600f7bfe6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer de machine in bijlage IV wordt genoemd en de machine overeenkomstig de in artikel 7, lid 2, bedoelde, geharmoniseerde normen is gebouwd, past de fabrikant of diens gemachtigde, op voorwaarde dat de geharmoniseerde normen alle relevante essentiële gezondheids- en veiligheidseisen dekken, een van de volgende procedures toe:"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-714b1e2d02c98a6600f7bfe6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer de machine in bijlage IV wordt genoemd en de machine niet of slechts gedeeltelijk overeenkomstig de in artikel 7, lid 2, bedoelde, geharmoniseerde normen is gebouwd, dan wel wanneer de geharmoniseerde normen niet alle relevante essentiële gezondheids- en veiligheidseisen dekken of er voor de machine in kwestie geen geharmoniseerde normen bestaan, past de fabrikant of diens gemachtigde een van de volgende procedures toe:"
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-714b1e2d02c98a6600f7bfe6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de in bijlage VIII bedoelde procedure voor overeenstemmingsbeoordeling met interne controle van de productie van machines;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-714b1e2d02c98a6600f7bfe6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de in bijlage IX omschreven procedure voor het EG-typeonderzoek, plus de interne controle van de productie van machines bedoeld in punt 3 van bijlage VIII;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-714b1e2d02c98a6600f7bfe6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de in bijlage X omschreven procedure voor volledige kwaliteitsborging."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-5285050b25db7f94cdeaee0d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten zorgen ervoor dat de maatregelen ter omzetting van de artikelen 21 quater tot en met 21 septies van deze richtlijn alleen van toepassing zijn wanneer de Commissie op grond van artikel 28 van Verordening (EU) 2024/2747 een uitvoeringshandeling met betrekking tot onder deze richtlijn vallende machines heeft vastgesteld."
+          },
+          {
+            "id": "e13",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-5285050b25db7f94cdeaee0d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten zorgen ervoor dat de maatregelen ter omzetting van de artikelen 21 quater tot en met 21 septies van deze richtlijn alleen van toepassing zijn op machines die op grond van artikel 18, lid 4, van Verordening (EU) 2024/2747 als crisisrelevante goederen zijn aangemerkt."
+          },
+          {
+            "id": "e14",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-5285050b25db7f94cdeaee0d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten zorgen ervoor dat de maatregelen ter omzetting van de artikelen 21 quater tot en met 21 septies van deze richtlijn alleen van toepassing zijn tijdens de noodfase voor de interne markt die overeenkomstig artikel 18 van Verordening (EU) 2024/2747 is geactiveerd."
+          },
+          {
+            "id": "e15",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-81ea19ccfca3ef74e62f5196",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 12 kan een lidstaat op grond van een naar behoren gemotiveerd verzoek van een marktdeelnemer toestemming verlenen voor het in de handel brengen of het in bedrijf stellen op het grondgebied van die lidstaat van specifieke machines die zijn opgenomen in de in artikel 21 ter, lid 1, bedoelde uitvoeringshandeling en waarvoor de in artikel 12 bedoelde conformiteitsbeoordelingsprocedures die de betrokkenheid van een aangemelde instantie vereisen, niet zijn uitgevoerd, maar waarvoor is aangetoond dat aan alle toepasselijke essentiële gezondheids- en veiligheidseisen van deze richtlijn is voldaan in overeenstemming met de in die vergunning bedoelde procedures."
+          },
+          {
+            "id": "e16",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e17",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          },
+          {
+            "id": "e18",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of the machinery or its authorised representative; failing a manufacturer within Article 2(i), whoever places the machinery on the market or puts it into service. The definition also covers machinery made for own use.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Before placing machinery on the market and/or putting it into service, the manufacturer or authorised representative must carry out the conformity assessment procedures in accordance with Article 12.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "'Machinery' means the products in Article 1(1)(a) to (f). Partly completed machinery follows Articles 5(2) and 13 instead.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Machinery not listed in Annex IV: internal checks on the manufacture of machinery under Annex VIII (Article 12(2)).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "Machinery listed in Annex IV and built in accordance with harmonised standards that cover all relevant essential requirements: Annex VIII internal checks, or EC type-examination (Annex IX) plus the Annex VIII, point 3 internal checks, or full quality assurance (Annex X) (Article 12(3)).",
+            "evidenceIds": [
+              "e7",
+              "e9",
+              "e10",
+              "e11"
+            ]
+          },
+          {
+            "text": "Machinery listed in Annex IV and not, or only partly, built in accordance with harmonised standards, or where those standards do not cover all relevant essential requirements or do not exist: EC type-examination (Annex IX) plus the Annex VIII, point 3 internal checks, or full quality assurance (Annex X) (Article 12(4)).",
+            "evidenceIds": [
+              "e8",
+              "e10",
+              "e11"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Emergency derogation (Article 21d(1)): on a duly reasoned request a Member State may authorise specific machinery on its territory without the Article 12 procedures that require a notified body, if compliance with all applicable essential requirements has been demonstrated under the procedures in the authorisation. This is possible only where the Commission has adopted an implementing act under Article 28 of Regulation (EU) 2024/2747 for the machinery, the machinery is designated as crisis-relevant goods, and the internal market emergency mode is activated (Article 21b).",
+            "evidenceIds": [
+              "e15",
+              "e12",
+              "e13",
+              "e14"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Before the machinery is placed on the market and/or put into service.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
+            "evidenceIds": [
+              "e16",
+              "e18"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+            "evidenceIds": [
+              "e17"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Whether any emergency activation exists is unknown here. The Annex IV list and the content of Annexes VIII to X are not stated here.",
+          "One of the six duties of Article 5(1); the others are in lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c, lk-b667c243-da9f-400b-806b-92787bd0c5db, lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf, lk-58454ee9-6088-44fb-be9a-3a2ee249375a, lk-6ad58e63-c959-46b1-b29d-82b11158daa9.",
+          "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
+          "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
+          "Split on 2026-12-23 from lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: Article 5(1)(d)."
+          }
+        ]
+      },
+      "lk-58454ee9-6088-44fb-be9a-3a2ee249375a": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-58454ee9-6088-44fb-be9a-3a2ee249375a",
+        "kind": "obligation",
+        "title": "Machinery manufacturer draws up the EC declaration of conformity and ensures that it accompanies the machinery before placing machinery on the market or putting it into service (Directive 2006/42/EC, Article 5(1)(e))",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een machine in de handel te brengen en/of in bedrijf te stellen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de EG-verklaring van overeenstemming opstellen overeenkomstig bijlage II, deel 1, onder A, en zeker stellen dat deze de machine vergezelt;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-ce9350e7bf822f5194d77b1c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„fabrikant”: elke natuurlijke persoon of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine ontwerpt en/of produceert, en die verantwoordelijk is voor de overeenstemming van deze machine of niet voltooide machine met deze richtlijn teneinde haar onder zijn eigen naam of merk of voor eigen gebruik in de handel te brengen of voor eigen gebruik. Bij gebreke van een fabrikant die aan deze definitie voldoet, wordt elke natuurlijke of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine in de handel brengt of in bedrijf stelt, als fabrikant beschouwd;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-bcaa06f19095a013db244e84",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In deze richtlijn worden onder „machines” verstaan, de producten bedoeld in artikel 1, lid 1, punten a) tot en met f)."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een niet voltooide machine in de handel te brengen, zich ervan vergewissen dat de in artikel 13 bedoelde procedures zijn afgewikkeld."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of the machinery or its authorised representative; failing a manufacturer within Article 2(i), whoever places the machinery on the market or puts it into service. The definition also covers machinery made for own use.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Before placing machinery on the market and/or putting it into service, the manufacturer or authorised representative must draw up the EC declaration of conformity in accordance with Annex II, part 1, section A, and ensure that it accompanies the machinery.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "'Machinery' means the products in Article 1(1)(a) to (f). Partly completed machinery follows Articles 5(2) and 13 instead.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Before the machinery is placed on the market and/or put into service.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
+            "evidenceIds": [
+              "e6",
+              "e8"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "The contents of the declaration are listed in Annex II, part 1, section A, and are not stated here (one item: lk-e6d123af-b0a2-42de-9a65-c52e7c89d51b).",
+          "Emergency derogations for crisis-relevant machinery (Articles 21b to 21f; numbered 21 ter to 21 septies in Dutch) apply only when activated under Regulation (EU) 2024/2747; whether any activation exists is unknown here. They concern the notified-body procedures and the CE marking (Article 21d(1) and (7)) and are stated in the records on points (d) and (f).",
+          "One of the six duties of Article 5(1); the others are in lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c, lk-b667c243-da9f-400b-806b-92787bd0c5db, lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf, lk-265b2972-c840-4904-8b19-20c4f3e15792, lk-6ad58e63-c959-46b1-b29d-82b11158daa9.",
+          "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
+          "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
+          "Split on 2026-12-23 from lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: Article 5(1)(e)."
+          }
+        ]
+      },
+      "lk-6ad58e63-c959-46b1-b29d-82b11158daa9": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-6ad58e63-c959-46b1-b29d-82b11158daa9",
+        "kind": "obligation",
+        "title": "Machinery manufacturer affixes the CE marking before placing machinery on the market or putting it into service (Directive 2006/42/EC, Article 5(1)(f))",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een machine in de handel te brengen en/of in bedrijf te stellen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "overeenkomstig artikel 16 de CE-markering aanbrengen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-ce9350e7bf822f5194d77b1c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„fabrikant”: elke natuurlijke persoon of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine ontwerpt en/of produceert, en die verantwoordelijk is voor de overeenstemming van deze machine of niet voltooide machine met deze richtlijn teneinde haar onder zijn eigen naam of merk of voor eigen gebruik in de handel te brengen of voor eigen gebruik. Bij gebreke van een fabrikant die aan deze definitie voldoet, wordt elke natuurlijke of rechtspersoon die een onder deze richtlijn vallende machine of niet voltooide machine in de handel brengt of in bedrijf stelt, als fabrikant beschouwd;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-bcaa06f19095a013db244e84",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In deze richtlijn worden onder „machines” verstaan, de producten bedoeld in artikel 1, lid 1, punten a) tot en met f)."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-a0b6022b364b868c51102e32",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant of diens gemachtigde moet, alvorens een niet voltooide machine in de handel te brengen, zich ervan vergewissen dat de in artikel 13 bedoelde procedures zijn afgewikkeld."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-cc9062a57d4296dfcdbbcbec",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De CE-markering wordt zichtbaar, leesbaar en onuitwisbaar op de machine aangebracht overeenkomstig bijlage III."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-5285050b25db7f94cdeaee0d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten zorgen ervoor dat de maatregelen ter omzetting van de artikelen 21 quater tot en met 21 septies van deze richtlijn alleen van toepassing zijn wanneer de Commissie op grond van artikel 28 van Verordening (EU) 2024/2747 een uitvoeringshandeling met betrekking tot onder deze richtlijn vallende machines heeft vastgesteld."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-5285050b25db7f94cdeaee0d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten zorgen ervoor dat de maatregelen ter omzetting van de artikelen 21 quater tot en met 21 septies van deze richtlijn alleen van toepassing zijn op machines die op grond van artikel 18, lid 4, van Verordening (EU) 2024/2747 als crisisrelevante goederen zijn aangemerkt."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-5285050b25db7f94cdeaee0d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten zorgen ervoor dat de maatregelen ter omzetting van de artikelen 21 quater tot en met 21 septies van deze richtlijn alleen van toepassing zijn tijdens de noodfase voor de interne markt die overeenkomstig artikel 18 van Verordening (EU) 2024/2747 is geactiveerd."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-81ea19ccfca3ef74e62f5196",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 12 kan een lidstaat op grond van een naar behoren gemotiveerd verzoek van een marktdeelnemer toestemming verlenen voor het in de handel brengen of het in bedrijf stellen op het grondgebied van die lidstaat van specifieke machines die zijn opgenomen in de in artikel 21 ter, lid 1, bedoelde uitvoeringshandeling en waarvoor de in artikel 12 bedoelde conformiteitsbeoordelingsprocedures die de betrokkenheid van een aangemelde instantie vereisen, niet zijn uitgevoerd, maar waarvoor is aangetoond dat aan alle toepasselijke essentiële gezondheids- en veiligheidseisen van deze richtlijn is voldaan in overeenstemming met de in die vergunning bedoelde procedures."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-e4a803bdc0a3ba67567fef3e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van de artikelen 6 en 16 worden machines waarvoor overeenkomstig lid 1 van dit artikel een vergunning is verleend, niet voorzien van een CE-markering en is artikel 6 daarop niet van toepassing."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-25ca5e3d0b55080bdae4cabe",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 21 quinquies, lid 7, van deze richtlijn is echter zowel van toepassing tijdens de noodfase voor de interne markt als na het verstrijken of deactiveren ervan."
+          },
+          {
+            "id": "e13",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e14",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          },
+          {
+            "id": "e15",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of the machinery or its authorised representative; failing a manufacturer within Article 2(i), whoever places the machinery on the market or puts it into service. The definition also covers machinery made for own use.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Before placing machinery on the market and/or putting it into service, the manufacturer or authorised representative must affix the CE marking in accordance with Article 16.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "'Machinery' means the products in Article 1(1)(a) to (f). Partly completed machinery follows Articles 5(2) and 13 instead.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "The CE marking is affixed to the machinery visibly, legibly and indelibly in accordance with Annex III (Article 16(2)).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Emergency derogation (Article 21d(7)): machinery authorised by a Member State under Article 21d(1) does not bear the CE marking. This is possible only where the Commission has adopted an implementing act under Article 28 of Regulation (EU) 2024/2747 for the machinery, the machinery is designated as crisis-relevant goods, and the internal market emergency mode is activated (Article 21b); the ban on the marking also continues after that mode ends.",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e10",
+              "e7",
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Before the machinery is placed on the market and/or put into service.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
+            "evidenceIds": [
+              "e13",
+              "e15"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+            "evidenceIds": [
+              "e14"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Whether any emergency activation exists is unknown here. The model in Annex III is not stated here; the effect of other directives that require CE marking is a separate rule (lk-c4a1f8d7-e5a1-4bd7-9c32-a9c7d1b20004).",
+          "One of the six duties of Article 5(1); the others are in lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c, lk-b667c243-da9f-400b-806b-92787bd0c5db, lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf, lk-265b2972-c840-4904-8b19-20c4f3e15792, lk-58454ee9-6088-44fb-be9a-3a2ee249375a.",
+          "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
+          "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
+          "Split on 2026-12-23 from lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: Article 5(1)(f)."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "0c385240d0860677452142c6d49ab28f79ae718f",
+  "createdAt": "2026-12-23T13:01:52Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
