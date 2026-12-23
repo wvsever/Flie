@@ -740,6 +740,28 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(batch.supported_paths([".github/scripts/legal-acquisition-backlog.py", record]))
         self.assertFalse(batch.supported_paths([".github/scripts/legal-acquisition-backlog.py", "backend/src/a.ts"]))
 
+    def test_application_groups_exclude_ci_dependencies_and_deployment(self):
+        allowed = ["frontend/src/app/a.ts", "backend/test/worker/a.test.ts", "tests/e2e/a.spec.ts",
+                   "contracts/openapi.yaml", "database/migrations/0120_a.sql", "database/seed/demo-company.sql",
+                   "docs/demo-guide.md", "scripts/demo-data.ts", "STATUS.md"]
+        self.assertTrue(batch.supported_paths(allowed))
+        for path in ("package-lock.json", "backend/package.json", "backend/wrangler.jsonc", "scripts/check-docs.ts",
+                     "infrastructure/wrangler.example.jsonc", ".github/workflows/ci.yml", "scripts/e2e-server.ts",
+                     "frontend/proxy.conf.json", "database/migrations/../x.sql", "tests/e2e/a.sh"):
+            self.assertFalse(batch.supported_paths([path]), path)
+            self.assertFalse(batch.supported_paths(["frontend/src/app/a.ts", path]), path)
+        for path in ("docs/regulations.md", "docs/legal-knowledge/README.md",
+                     "docs/legal-knowledge/review/results/x.json"):
+            self.assertFalse(batch.application_merge_path(path), path)
+
+    def test_application_groups_are_small_and_ignore_runner_pressure(self):
+        def profile(number):
+            return batch.workload_profile(dict(source(number, format(number, "040x")), additions=3000, deletions=500),
+                                          [{"path": f"backend/src/m{number}/f{i}.ts"} for i in range(45)])
+        profiles = [profile(i) for i in range(1, 6)]
+        self.assertTrue(batch.workload_admits(profiles[:3], profiles[3], 50, 10000))
+        self.assertFalse(batch.workload_admits(profiles[:4], profiles[4], 100, 10000))
+
     def test_manifest_binds_order_base_and_heads(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
         pr = {"body": batch.body(data), "head": {"ref": batch.branch(data)}}
@@ -1673,7 +1695,7 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(batch.workload_admits([small], dict(large, marginal=1000), 100, 10000))
         self.assertFalse(batch.workload_admits([small], large, 100, 1))
         self.assertEqual([batch.workload_budget(mode, 50) for mode in ("markdown", "legal", "legal-tooling", "full")],
-                         [480, 1100, 900, 1100])
+                         [480, 1100, 900, 2200])
 
     def test_source_mergeability_unknown_requires_exact_proof_not_metadata(self):
         q = SimpleNamespace(candidates=lambda p: p, same_repo=lambda p: True,
@@ -1973,6 +1995,55 @@ class LocalGitTests(unittest.TestCase):
             pr["changed_files"] = 3
             with self.assertRaisesRegex(batch.Ineligible, "independently changed"):
                 batch.navigation_conflict_changes(q, pr, base, {})
+
+    def test_application_members_merge_like_git_or_are_refused(self):
+        status, seed = self.repo / "STATUS.md", self.repo / "database/seed/demo.sql"
+        code = self.repo / "backend/src"
+        migrations = self.repo / "database/migrations"
+        for directory in (seed.parent, code, migrations):
+            directory.mkdir(parents=True)
+        lines = [f"line {i}\n" for i in range(30)]
+        status.write_text("".join(lines))
+        seed.write_text("seed\n")
+        (migrations / "0001_first.sql").write_text("1\n")
+        common = self.commit("common")
+        lines[0] = "main\n"
+        status.write_text("".join(lines))
+        base = self.commit("main moves on")
+
+        def member(name, line, text, migration=None):
+            self.git("checkout", "--detach", common)
+            edited = [f"line {i}\n" for i in range(30)]
+            edited[line] = text
+            status.write_text("".join(edited))
+            code.mkdir(parents=True, exist_ok=True)
+            (code / (name + ".ts")).write_text(name + "\n")
+            if migration:
+                (migrations / migration).write_text(name + "\n")
+            return self.commit(name)
+        first, second = member("a", 10, "a\n", "0002_a.sql"), member("b", 20, "b\n", "0003_b.sql")
+        same_line, same_number = member("c", 10, "c\n"), member("d", 25, "d\n", "0002_d.sql")
+        with_main, used = member("e", 0, "e\n"), member("f", 28, "f\n", "0001_f.sql")
+        q = SimpleNamespace(notice=Mock())
+        with patch.object(batch, "local_store", return_value=self.store):
+            def changes(head, application=True):
+                return batch.exact_member_inventory(q, base, head, self.store.compare(base, head), {}, False, 1,
+                                                    application=application)[0]
+            combined = batch.coalesce_changes(q, base, changes(first) + changes(second), {})
+            tree = self.store.combined_tree(self.store.tree(base), combined)
+            self.git("checkout", "--detach", base)
+            self.git("merge", "--no-edit", first)
+            self.git("merge", "--no-edit", second)
+            self.assertEqual(tree, self.git("rev-parse", "HEAD^{tree}"))
+            for group in ([first, same_line], [with_main]):
+                with self.assertRaisesRegex(batch.Ineligible, "application edits conflict"):
+                    batch.coalesce_changes(q, base, [c for head in group for c in changes(head)], {})
+            for group in ([first, same_number], [used]):
+                with self.assertRaisesRegex(batch.Ineligible, "migration number"):
+                    batch.coalesce_changes(q, base, [c for head in group for c in changes(head)], {})
+            # Without application code in the PR, a path that main changed is still refused.
+            with self.assertRaisesRegex(batch.Ineligible, "independently changed"):
+                changes(first, application=False)
 
     def test_exact_blob_read_from_filtered_store(self):
         (self.repo / "original.md").write_text("changed\n")
