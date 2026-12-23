@@ -3803,14 +3803,38 @@ export const pagesNl: PageMessages = {
   'invoices.correct': 'Corrigeren met een creditnota',
   'invoices.print': 'Afdrukken',
   'invoices.csv': 'CSV voor de boekhouding downloaden',
-  'invoices.adviceTitle': 'Vraag het je boekhouder',
-  'invoices.advice.seller-vat-number': 'Je btw-nummer is niet ingevuld.',
-  'invoices.advice.seller-address': 'Je adres is niet ingevuld.',
-  'invoices.advice.customer-address': 'Het adres van de klant is leeg.',
+  'invoices.particulars.title': 'Wat de factuur moet vermelden',
+  'invoices.particulars.summary': 'Ontbreekt: {missing}. Zelf na te kijken: {check}.',
+  'invoices.particulars.rest': 'Toon de rest van de lijst',
+  'invoices.particulars.missing': 'Ontbreekt',
+  'invoices.particulars.check': 'Nakijken',
+  'invoices.particulars.present': 'Ingevuld',
+  'invoices.particulars.article': 'art. 5, § 1, {number}',
+  'invoices.particulars.hint':
+    'Uit het koninklijk besluit nr. 1 over de btw, art. 5, zoals Flie het leest en niet nagekeken door een specialist. Bijzondere gevallen, zoals een verkoper of klant buiten België, staan er niet in. Je kunt de factuur altijd uitreiken, en een volledige lijst betekent niet dat ze geldig is. Vraag het je boekhouder.',
+  'invoices.particular.number-and-date': 'Nummer en datum van uitreiking',
+  'invoices.particular.number-on-issue': 'Nummer en datum: Flie vult die in bij het uitreiken',
+  'invoices.particular.seller': 'Je naam en adres',
+  'invoices.particular.seller-vat-number': 'Je btw-nummer',
+  'invoices.particular.customer': 'Naam en adres van de klant',
+  'invoices.particular.customer-vat-number': 'Het btw-nummer van de klant, als die er een heeft',
+  'invoices.particular.other-date':
+    'De dag van het werk of van een voorschot, als die vaststaat en verschilt van de factuurdatum: zet die in de opmerking',
+  'invoices.particular.description': 'Wat geleverd is en hoeveel',
+  'invoices.particular.amounts':
+    'Eenheidsprijzen, het bedrag per btw-tarief, de tarieven en het totaal van de btw',
+  'invoices.particular.zero-rate':
+    'Een lijn aan 0% heeft geen vermelding waarom er geen btw wordt aangerekend. Voeg die toe aan de btw-code',
+  'invoices.particular.zero-rate-wording':
+    'De woorden voor de lijnen aan 0%: “Btw verlegd” als de klant de btw verschuldigd is, “Bijzondere vrijstellingsregeling van belasting” voor de regeling voor kleine ondernemingen, of de grond van de vrijstelling',
+  'invoices.particular.earlier-documents':
+    'Het nummer van de eerdere factuur of facturen voor hetzelfde werk',
+  'invoices.particular.earlier-documents-unknown':
+    'Eerdere facturen voor hetzelfde werk, als die er zijn: Flie vindt alleen eerdere vorderingen op het contract',
+  'invoices.particular.other-statements':
+    'Vermeldingen die andere btw-regels vragen, zoals bij het verlaagde tarief voor renovatie',
   'invoices.advice.no-due-date':
     'Er is geen betalingstermijn, dus er wordt geen vervaldag gedrukt.',
-  'invoices.advice.zero-rate-without-statement':
-    'Een lijn heeft een btw-code van 0% zonder te drukken vermelding, zoals de reden waarom geen btw wordt aangerekend.',
   'invoices.creditNotes': 'Creditnota’s voor deze factuur:',
   'invoices.lines': 'Lijnen',
   'invoices.noLines': 'Nog geen lijnen.',
