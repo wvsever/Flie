@@ -59,9 +59,9 @@ Accepted by the agent on 2026-12-11 at the owner's explicit request ([D-71f11da7
 
 Acceptance: synthetic tests cover policy-bound recognition, unchanged P0 requirements and audit selection, distinct P1 sessions, material objections, formal-review eligibility, self-review exclusion, dependency changes and evidence/graph checks. CI must pass before merge.
 
-## Amendment — one review when only a start date is added (23 December 2026, proposed)
+## Amendment — one review when only a start date is added (23 December 2026)
 
-Status: proposed, not accepted. The owner has not agreed to change the review requirement. This amendment takes effect only if the owner accepts it and the pull request that contains it merges; reverting that pull request restores the full requirement.
+Accepted by the owner on 23 December 2026 ([D-81b38daf-017a-4081-88eb-6cad2d4b34a9](../decisions-details.md#d-81b38daf-017a-4081-88eb-6cad2d4b34a9)). It takes effect when the pull request that contains it merges; reverting that pull request restores the full requirement.
 
 Default search shows a record only when a sourced start date is recorded in `legalValidity`. On 23 December 2026, 1,117 of the 1,139 active P0 records that met the gate had no `legalValidity` (4,833 of 4,998 at all priorities). Adding a date changes the digest, so every review already made lapses. For P0 that means two new blind Opus reviews per record: 2,234 passes for text that has not changed.
 

@@ -30,7 +30,7 @@ Results use protocol 1.1.0 for new work. Protocol 1.0.0 result files stay valid 
 
 Readiness needs an explicit pass of the evidence check and the graph check on the current digest. A missing check is "not validated" and never ready. Each record reports separately: `structural` (evidence), `graph`, `formalStatus`, `applicability` (VERIFIED when a counted pass confirmed it), `factoryReady`, `gatePolicy` and `auditSelected`. Factory readiness is not formal review and not legal certification.
 
-Proposed on 23 December 2026: when a revision only adds a sourced start date to a text that met the full gate, one separate Opus review of the dated revision is enough. The reviewer reads the whole record and checks that the source sets that date for this provision and this wording, including later amendments. See the [amendment of ADR 0058](../../adr/0058-legal-review-factory.md#amendment--one-review-when-only-a-start-date-is-added-23-december-2026-proposed).
+Since 23 December 2026: when a revision only adds a sourced start date to a text that met the full gate, one separate Opus review of the dated revision is enough. The reviewer reads the whole record and checks that the source sets that date for this provision and this wording, including later amendments. See the [amendment of ADR 0058](../../adr/0058-legal-review-factory.md#amendment--one-review-when-only-a-start-date-is-added-23-december-2026).
 
 ## Workflow
 
