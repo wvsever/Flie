@@ -1,0 +1,61 @@
+{
+ "errors": [
+  {
+   "code": "PUBLICATION_EVIDENCE_BINDING_INVALID",
+   "message": "publish.prepare: 3 evidence binding blocker(s); nothing was pushed"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-23T12:29:16Z",
+  "executorCommit": "17cd333691538bcebad1934853008c08c438099a",
+  "requestCommit": "7b5a476e3dd840ef3107a13fb70b54bbde50b3ac",
+  "resourceUsage": {
+   "processCpuNanoseconds": 13972112113,
+   "processPeakRssBytes": 808161280,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 5538812674,
+   "waitedChildCpuNanoseconds": 9317823000,
+   "waitedChildPeakRssBytes": 1300316160
+  },
+  "runAttempt": "1",
+  "runId": "51331788949",
+  "startedAt": "2026-12-23T12:28:58Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "publish.prepare",
+ "requestId": "fr-248ac5d1-a05c-467d-854a-95e58cab1c9f",
+ "requestSha256": "5cbdd635f2c9b034428a5d416b27a08d4c84822fad9c993fae893fd3d0861435",
+ "result": {
+  "blockers": [
+   {
+    "actualDigest": "8293ecb58a2d856783e535a16fd5fd66d382dd2d258a59b68bb1515a29c63c32",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+    "expectedDigest": "23b41c3dd391d0144b53712e5213288e99123f1fd5370a1e498ca0285132aba9",
+    "propositionId": "lk-2575867d-1a19-478e-a4af-c872752342d7",
+    "resultPath": "docs/legal-knowledge/review/results/lp-f9de4e080e26193762a1eaf8-INITIAL_REVIEW-claude-20261223-rv3b.json"
+   },
+   {
+    "actualDigest": "8293ecb58a2d856783e535a16fd5fd66d382dd2d258a59b68bb1515a29c63c32",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+    "expectedDigest": "23b41c3dd391d0144b53712e5213288e99123f1fd5370a1e498ca0285132aba9",
+    "propositionId": "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+    "resultPath": "docs/legal-knowledge/review/results/lp-f9de4e080e26193762a1eaf8-INITIAL_REVIEW-claude-20261223-rv3b.json"
+   },
+   {
+    "actualDigest": "1ec72595c17454f1ce80d5a73a0585aa455e09efa4c24c45d1cf986b0c3aee18",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-8b071841-ed87-41e4-af5a-3763dbe36266",
+    "expectedDigest": "d47a937b2923e17e56cca97f69fc333c4df7e051089ecac94afc397c1f9e72f0",
+    "propositionId": "lk-bff94924-80ef-4605-b22d-4fc78d0d3c84",
+    "resultPath": "docs/legal-knowledge/review/results/lp-ffb87034976e44b8aebdd11c-INITIAL_REVIEW-claude-20261223-rv3c.json"
+   }
+  ],
+  "stage": "publish.prepare"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-rb5a",
+ "status": "STALE"
+}
