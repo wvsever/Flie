@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-b388b265-a2f5-4add-a6f2-dd11d49f546d",
+  "kind": "deadline",
+  "title": "Heritage authorisation expiry for delayed or interrupted work",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-e1721cecfcdfce2c634b8190",
+      "versionId": "1361021",
+      "versionStart": "2019-01-01",
+      "versionEnd": "",
+      "quote": "De toelating vervalt als de werken twee jaar na het verlenen van de toelating niet gestart zijn of gedurende meer dan drie opeenvolgende jaren onderbroken worden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-e1721cecfcdfce2c634b8190",
+      "versionId": "1361021",
+      "versionStart": "2019-01-01",
+      "versionEnd": "",
+      "quote": "De termijn van twee jaar vangt aan op de dag na de datum van de kennisgeving van de beslissing"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-e1721cecfcdfce2c634b8190",
+      "versionId": "1361021",
+      "versionStart": "2019-01-01",
+      "versionEnd": "",
+      "quote": "Als voor de werken een premie is aangevraagd, wordt de vervaltermijn geschorst zolang de premie niet is toegekend."
+    }
+  ],
+  "actor": {
+    "text": "Holder of heritage authorisation",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
+  },
+  "action": {
+    "text": "Track expiry if works do not start within two years or are interrupted for over three consecutive years.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "If a premium was requested for the works, the expiry period is suspended pending award.",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Two-year period starts the day after notification; interruption exceeding three consecutive years.",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Unreviewed research from archived Art. 6.3.11; version 1361021 (2019-01-01T00:00:00 to ?); batch P1-015 package rq-970ceca8982c51b05d3463c37bb52ab4. Verify the complete article, exceptions, applicable date, authentic publication, amendments, transitional measures and referenced provisions before use.",
+    "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination.",
+    "LR5 improvement 2026-12-23: split into lk-b0afb526-f05b-4f88-8345-008994c2bdb5 (Article 6.3.11, first instance) and lk-b4be44ff-5fe0-43d1-a914-5244c907a717 (Article 6.3.26, appeal) after review claude-20261223-rv2b, package lp-3def5074889707b34fdc1415. The original text is kept for history and must not be used."
+  ],
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The record stated one lapse rule for every heritage authorisation, but Articles 6.3.11 (first instance) and 6.3.26 (appeal) are separate rules with their own starting point, and only the first has a premium suspension. The independent review claude-20261223-rv2b, package lp-3def5074889707b34fdc1415 asked for a separate record. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-b0afb526-f05b-4f88-8345-008994c2bdb5",
+      "lk-b4be44ff-5fe0-43d1-a914-5244c907a717"
+    ]
+  }
+}
