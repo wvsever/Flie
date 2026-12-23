@@ -3444,8 +3444,12 @@ export default {
     // Permit expiry reminders by e-mail (BC16, ADR 0052), before retention, so a permit about to
     // end is reminded of first. Counts only in the log.
     const nightlySites = siteDeps(env, deps);
+    // Read once for both kinds of reminder: a run may make fewer than 50 calls to D1.
+    const permitStore = new D1SitePermitStore(env.DB);
+    const reminderSettings = await permitStore.settings();
     const permitReminders = await sendPermitReminders({
-      permits: new D1SitePermitStore(env.DB),
+      permits: permitStore,
+      settings: () => Promise.resolve(reminderSettings),
       store: nightlySites.store,
       clock: deps.clock,
       random: webRandom,
@@ -3461,7 +3465,7 @@ export default {
       papers: new D1VehiclePaperStore(env.DB),
       reminders: new D1VehiclePaperReminderStore(env.DB),
       vehicles: new D1VehicleStore(env.DB),
-      settings: () => new D1SitePermitStore(env.DB).settings(),
+      settings: () => Promise.resolve(reminderSettings),
       clock: deps.clock,
       random: webRandom,
       mail: nightlySites.mail,
