@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
   "kind": "definition",
-  "title": "Benefit base for temporary unemployment is the average daily wage for the current work cycle",
+  "title": "Temporary unemployment benefit is based on the average daily wage for the current work cycle (ministerial decree of 26 November 1991, art. 66)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
@@ -20,21 +20,21 @@
       "id": "e2",
       "sourceId": "unemployment-ministerial-decree-1991",
       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
-      "passageId": "p-bd2499c88bd94b78f54ae8fa",
+      "passageId": "p-71afdcd8107556b947b27397",
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "geldt het loon, dat in toepassing van artikel 65 in aanmerking wordt genomen, als berekeningsbasis voor de werkloosheidsuitkering van de tijdelijk werkloze, indien het :"
+      "quote": "Voor de volledig werkloze is het loon dat als berekeningsbasis voor de werkloosheidsuitkering geldt het (gemiddeld dagloon, waarop hij normaal recht had op het einde van de recentste ononderbroken periode van tenminste vier weken tijdens dewelke hij in dienst was bij dezelfde werkgever)."
     },
     {
       "id": "e3",
       "sourceId": "unemployment-ministerial-decree-1991",
       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
-      "passageId": "p-bd2499c88bd94b78f54ae8fa",
+      "passageId": "p-71afdcd8107556b947b27397",
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "werknemer betreft die het werk hervat heeft na 30 juni 2000 en ten minste 45 jaar was op het tijdstip van de werkhervatting, behalve indien het loon bedoeld in het eerste lid hoger is dan het loon dat voorheen als berekeningsbasis gold;"
+      "quote": "Bij gebrek aan loon in de zin van § 1, of ingeval het loon lager is dan het referteloon bedoeld in artikel 5, wordt de werkloosheidsuitkering berekend op basis van dat referteloon."
     },
     {
       "id": "e4",
@@ -44,10 +44,30 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "een deeltijdse werknemer betreft die overeenkomstig artikel 104"
+      "quote": "In afwijking van het eerste lid geldt het loon, dat in toepassing van artikel 65 in aanmerking wordt genomen, als berekeningsbasis voor de werkloosheidsuitkering van de tijdelijk werkloze, indien het :"
     },
     {
       "id": "e5",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-bd2499c88bd94b78f54ae8fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "werknemer betreft die het werk hervat heeft na 30 juni 2000 en ten minste 45 jaar was op het tijdstip van de werkhervatting, behalve indien het loon bedoeld in het eerste lid hoger is dan het loon dat voorheen als berekeningsbasis gold;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-bd2499c88bd94b78f54ae8fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een deeltijdse werknemer betreft die overeenkomstig artikel 104, § 1bis, van het koninklijk besluit een inkomensgarantie-uitkering geniet;"
+    },
+    {
+      "id": "e7",
       "sourceId": "unemployment-ministerial-decree-1991",
       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
       "passageId": "p-bd2499c88bd94b78f54ae8fa",
@@ -58,35 +78,41 @@
     }
   ],
   "actor": {
-    "text": "RVA/ONEM and payment institutions calculating benefits for a temporarily unemployed worker.",
+    "text": "The unemployment authorities that set the benefit of a temporarily unemployed worker.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "The wage base is the average daily wage the worker would be entitled to for the current work cycle.",
+    "text": "Take as the basis the average daily wage to which the worker would be entitled for the current work cycle.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Where art. 65 applies, the basis is the average daily wage to which the worker was normally entitled at the end of the most recent uninterrupted period of at least four weeks with the same employer. Without such a wage, or if it is lower than the reference wage of art. 5, the reference wage applies.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "The article 65 wage (full-unemployment base) applies instead for a worker who resumed work after 30 June 2000 aged at least 45, unless the current-cycle wage is higher.",
-      "evidenceIds": ["e2", "e3"]
+      "text": "The wage of art. 65 applies instead for a worker who resumed work after 30 June 2000 and was at least 45 at that time, unless the wage for the current work cycle is higher than the wage that previously served as the basis.",
+      "evidenceIds": ["e4", "e5"]
     },
     {
-      "text": "The article 65 wage also applies for a part-time worker receiving an income guarantee allowance under article 104 of the royal decree and for a part-time worker with maintained rights.",
-      "evidenceIds": ["e2", "e4", "e5"]
+      "text": "The wage of art. 65 also applies to a part-time worker who receives an income guarantee benefit under art. 104, § 1bis, of the royal decree and to a part-time worker who keeps rights.",
+      "evidenceIds": ["e4", "e6", "e7"]
     }
   ],
   "timing": [],
   "quantities": [
     {
-      "text": "Age threshold of 45 at resumption after 30 June 2000.",
-      "evidenceIds": ["e3"]
+      "text": "45 years of age at the resumption of work after 30 June 2000.",
+      "evidenceIds": ["e5"]
     }
   ],
   "limitations": [
-    "Archived consolidated Justel text of the ministerial decree of 26 November 1991 (text updated to 23-10-2026); the passage has no recorded versionId. Verify the current consolidated version, later amendments and transitional rules (including those of the Law of 18 July 2025 in force 1 March 2026) and the authentic Belgian Official Gazette publication before relying on it.",
-    "Benefit calculation is performed by RVA/ONEM and payment institutions; Flie must not compute or display official benefit amounts. Ceilings, percentages and indexation are in other provisions not verified here.",
-    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or deadlines."
+    "Ministerial decree of 26 November 1991, read in the archived Justel consolidation updated to 23 October 2026. The Gazette text, later amendments and the transitional rules of the Act of 18 July 2025 were not checked.",
+    "Art. 67 defines how the average daily wage is calculated for each pay system; that calculation, the wage ceilings, percentages and indexation are not covered here.",
+    "The benefit is set by the National Employment Office; an employer does not calculate it.",
+    "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "secondOpinions": [
     {
@@ -96,14 +122,6 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
     }
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "b63057aa9ff926d09cbc6e25d6ab6086b3db18bc4bc7983f77f9ad197ffc4009",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 66 of the ministerial decree of 26 November 1991 was read and is quoted correctly, but the benefit base is applied by RVA and the payment institutions. Rejected as of no use: it binds only those bodies, and Flie must not compute benefits."
-  }
+  "review": null,
+  "authorityType": "LEGISLATION"
 }

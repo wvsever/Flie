@@ -1,0 +1,1566 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-05d3e3e341f50c097981f5c6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-impunb"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:15:00Z",
+  "completedAt": "2026-12-23T18:38:04Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+    },
+    {
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3"
+    },
+    {
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    },
+    {
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+      "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85"
+    },
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    },
+    {
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+    },
+    {
+      "sourceId": "vat-revisions-royal-decree-2019-05-12",
+      "sourceSha256": "8a99da9011ab67147f92751614f46b7b22d44dfc9381b74878d1142168d475aa"
+    },
+    {
+      "sourceId": "vat-royal-decree-3",
+      "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+    }
+  ],
+  "assigned": [
+    "lk-830a6449-8678-4c52-84fc-25b64953de63",
+    "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+    "lk-98f04a28-a263-43c6-9a57-8a463f6159c2",
+    "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+    "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13",
+    "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+    "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71",
+    "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+    "lk-cbb7d5d4-c9ad-4ca7-bc9f-2263e8b3c352",
+    "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-830a6449-8678-4c52-84fc-25b64953de63",
+      "inputSha256": "ebe9fe4b1837cd546c2b69ad46b03a7432cbda70d7146834bde3576f858ae472",
+      "outputSha256": "37301a514b8cdec9585d1e4a9ea0c564826aeccb35589468f095484e2e34440b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "explanation": "Article 95 paragraphs 2 and 3 enumerate conditions without an explicit conjunction. Reading each numbered condition as independently sufficient or automatically cumulative could change benefit entitlement; Articles 92 and 93 provide context but do not alone settle that drafting issue.",
+          "id": "f1",
+          "path": "/conditions",
+          "proposedCorrection": "Preserve the exact statutory branches and obtain authoritative interpretation of the enumerated conditions before calculating an entitlement date.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The numbered cases are given as the article lists them, and a limitation says that their logical relation is not stated in the text and stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-0ac04d47e12198612b14d4dc",
+            "p-4433ffbb6664d45953b28a42",
+            "p-5ef66dabc9e8818e18945b72"
+          ]
+        },
+        {
+          "code": "TIME",
+          "explanation": "Article 95 does not establish a universal late-or-incomplete-dossier shift. Article 92 §4 deems a dossier complete when permanent impossibility is recognised; §5 allows a one-month extension on timely notification. Article 93 §3 allows a two-month additional period and conditional deemed timely resubmission before the end of the fifth month after the Article 92 periods. Article 95 paragraph 3 also provides a different start date for certain late incomplete dossiers.",
+          "id": "f2",
+          "path": "/title",
+          "proposedCorrection": "Replace the unconditional title with a conditional effective-date rule and link Articles 92 and 93, including extensions and recognition of impossibility.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Title and action now name the three possible start dates, and the softening rules of arts. 92 and 93 are an exception with quotations.",
+          "resolutionEvidence": [
+            "p-0ac04d47e12198612b14d4dc",
+            "p-4433ffbb6664d45953b28a42",
+            "p-5ef66dabc9e8818e18945b72"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac04d47e12198612b14d4dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ef66dabc9e8818e18945b72",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current Arts. 92–95 and legal authority resolving the listed-case connective; subsequent amendments and applicable transitional rules",
+        "Authoritative interpretation of Article 95 numbered conditions; complete amendment and transition chain, including Law of 18 July 2025 and applicable Royal Decree provisions.",
+        "Authoritative interpretation of article 95 numbered conditions, current articles 92 and 93 and authentic consolidation",
+        "Corpus-wide semantic comparison",
+        "Current authoritative interpretation of Article 95 enumerated conditions; complete authentic amendment and transition chain for the 2025 unemployment reform; implementing royal-decree Article 133 special cases.",
+        "Full authentic Gazette amendment and commencement chain, omitted material context, current force and corpus-wide uniqueness not exhaustively independently verified.",
+        "Full corpus canonical comparison not completed.",
+        "Independent semantic duplicate search"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: unemployment-ministerial-decree-1991 (p-0ac04d47e12198612b14d4dc, p-4433ffbb6664d45953b28a42, p-5ef66dabc9e8818e18945b72). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-36175b456e91c53af8195bf9c661e344f3fa345e2992cf15b9b194b393381d7f",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "79cb96c5c9a0238d826d3a099ac54fa9116e262677a88fdf7f1632a4603b51e8",
+          "originFindingId": "f2",
+          "originFindingSha256": "2ce8bb1ae57a86e144188425696bdaeadc8972708d7c5b14095b20e236f6d3c9",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-7f7124f137582aef1335ace892e30d588a1b45200a3f1bdefb21c3f5aa5ab9c2",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "79cb96c5c9a0238d826d3a099ac54fa9116e262677a88fdf7f1632a4603b51e8",
+          "originFindingId": "f1",
+          "originFindingSha256": "9a962461235b35526ed6bc2321be3b26a2633fbfc48bf8f48c4b83cf5d4986e0",
+          "improvementFindingId": "f2"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+      "inputSha256": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+      "outputSha256": "dab506f9ce6bf48b785d26a1b08105dd3583b828a35365fae9604172685d3b51",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "explanation": "A shared exception on a compound action risks exempting the proportionality principle.",
+          "id": "f1",
+          "path": "/exceptions",
+          "proposedCorrection": "Attach card/disclosure exception solely to identification rule and verify article 42/1.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The exception now stands only in the record on art. 20. The record on art. 19 has no exception.",
+          "resolutionEvidence": [
+            "p-8e32747f3e3f6c9302f61dd5",
+            "p-9e4b5916c26f7e22be69899c",
+            "p-1ebc642fb047ec4ce5c86e44",
+            "p-786c4abb9f92d8fe3a4f0e5a",
+            "p-73439c3ef3346ada898e4112",
+            "p-67344442d95fc56a07331d94"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Article 19 proportionality and article 20 identification are separate duties of inspectors.",
+          "id": "f2",
+          "path": "/action/text",
+          "proposedCorrection": "Split the two obligations and retain the actual inspector actor.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into art. 19 (proportionality) and art. 20 (legitimation card).",
+          "resolutionEvidence": [
+            "p-8e32747f3e3f6c9302f61dd5",
+            "p-9e4b5916c26f7e22be69899c",
+            "p-1ebc642fb047ec4ce5c86e44",
+            "p-786c4abb9f92d8fe3a4f0e5a",
+            "p-73439c3ef3346ada898e4112",
+            "p-67344442d95fc56a07331d94"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "The general proportionality principle and inspector identification duty are distinct legal obligations.",
+          "id": "f3",
+          "path": "/action",
+          "proposedCorrection": "Split articles 19 and 20, scope article 20 exception to anti-discrimination investigation only; link to SIOD guide without treating it as law.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into art. 19 (proportionality) and art. 20 (legitimation card).",
+          "resolutionEvidence": [
+            "p-8e32747f3e3f6c9302f61dd5",
+            "p-9e4b5916c26f7e22be69899c",
+            "p-1ebc642fb047ec4ce5c86e44",
+            "p-786c4abb9f92d8fe3a4f0e5a",
+            "p-73439c3ef3346ada898e4112",
+            "p-67344442d95fc56a07331d94"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Art. 20 establishes carrying and showing the card, with a specific anti-discrimination exception under art. 42/1. This cross-reference is a legally bounded exception, not any anti-discrimination investigation. Art. 42/1 requires statutory trigger and prior written prosecutor/labour auditor approval, necessity/proportionality, non-provocation and reporting; the statute also regulates narrowly authorized conduct. Art. 19 limits its proportionality obligation to specified inspection powers and legislation.",
+          "id": "f4",
+          "path": "/exceptions/0",
+          "proposedCorrection": "Separate the card duty and proportionality principle and explicitly bind the exception to the conditions of art. 42/1; avoid implying a company can demand disclosure in all situations.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The record on art. 20 states the triggers, the prior written agreement, the report and the limits on offences of art. 42/1, §§ 1 to 4. The record on art. 19 states which supervision it covers. § 5 of art. 42/1 is named in a limitation as not examined.",
+          "resolutionEvidence": [
+            "p-8e32747f3e3f6c9302f61dd5",
+            "p-9e4b5916c26f7e22be69899c",
+            "p-1ebc642fb047ec4ce5c86e44",
+            "p-786c4abb9f92d8fe3a4f0e5a",
+            "p-73439c3ef3346ada898e4112",
+            "p-67344442d95fc56a07331d94"
+          ]
+        },
+        {
+          "code": "LOGIC",
+          "explanation": "The article 20 nondisclosure exception relates to article 42/1 discrimination investigations, not article 19 proportionality. The article 42/1 context also requires a statutory trigger and prior written prosecutor approval; the blanket combined action can misroute the exception.",
+          "id": "f5",
+          "path": "/exceptions/0",
+          "proposedCorrection": "Attach nondisclosure solely to identification, with the statutory article 42/1 conditions; retain proportionality independently.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The exception now stands only in the record on art. 20. The record on art. 19 has no exception.",
+          "resolutionEvidence": [
+            "p-8e32747f3e3f6c9302f61dd5",
+            "p-9e4b5916c26f7e22be69899c",
+            "p-1ebc642fb047ec4ce5c86e44",
+            "p-786c4abb9f92d8fe3a4f0e5a",
+            "p-73439c3ef3346ada898e4112",
+            "p-67344442d95fc56a07331d94"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e4b5916c26f7e22be69899c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e32747f3e3f6c9302f61dd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ebc642fb047ec4ce5c86e44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-786c4abb9f92d8fe3a4f0e5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73439c3ef3346ada898e4112",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67344442d95fc56a07331d94",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2018 and later amendment chain; complete article 42/1 including the truncated end of the available context.",
+        "Corpus-wide semantic duplicate and overlap review.",
+        "Corpus-wide semantic equivalence and overlap analysis.",
+        "Current Social Penal Code arts. 18–20 and 42/1, amending law 15 January 2018 and later amendments.",
+        "Current corpus semantic overlap comparison",
+        "Exhaustive current semantic duplicate comparison not completed.",
+        "Full contextual bundle not exhaustively examined; assessment bounded to the archived passages listed.",
+        "Full current article 42/1, subsequent amendments and detailed scope of the anti-discrimination power.",
+        "Official Gazette amending instruments and current consolidation after archived publication coverage; implementing card model and precise art. 42/1 delegated rules.",
+        "Post-1 June 2026 amendments to the Social Penal Code, original Gazette amending instruments and complete cross-referenced provisions not independently verified.",
+        "Semantic comparison with other propositions."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: social-penal-code-2010 (p-9e4b5916c26f7e22be69899c, p-8e32747f3e3f6c9302f61dd5, p-1ebc642fb047ec4ce5c86e44, p-786c4abb9f92d8fe3a4f0e5a, p-73439c3ef3346ada898e4112, p-67344442d95fc56a07331d94). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "successorIds": [
+        "lk-201ed82d-2455-4c3a-9763-5589611885b2",
+        "lk-6083f60d-6d3d-40b6-b9e9-3d47593a0947"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-1361b39ea8acbff7b62594d5c894dacf4632570fdc04683f3b195d8f6757d262",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+          "originResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+          "originFindingId": "f2",
+          "originFindingSha256": "e78906b6bd3421fc55a1e4f1070c9eea26ffdc640c0e84dba96fedc46a2ebd65",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-6c35683253e417c039f6dbd73ee9161bee0e5edc4f158cefa7ba8c77c4a1cb17",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f1",
+          "originFindingSha256": "b2502af2fea6f45fcf34411a46bf57aa09f4e8f9be0cb564cf41bc3a30b77079",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-6d6a36549faee44b4aedc21e69e97eb0a521ca747994b92a1ac1e904410ce76b",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+          "originResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+          "originFindingId": "f1",
+          "originFindingSha256": "609a893374a8adc887cab9799a186eb154b42b12c3d333ae2cc4b3c2ad2c5e20",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-94d02551c563123b9caf8ac2ce48dd613cf856a030d2a2229123e73a7e62380c",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-64a6448b758d923e808328dc-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+          "originResultSha256": "3712735116820df4b4d8d4e63cc59705edde7a127f36ca9bd0bc928482866b79",
+          "originFindingId": "f1",
+          "originFindingSha256": "df1574eb35c3efe41a61a123fce6861385ebb68b475bcee2b6112f2627d0f8f4",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-a6bb75d79a13860133c0ae89b9a3596f85109f257b8001291e8fdd48d7eb3187",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f2",
+          "originFindingSha256": "de7f0fde83477e96aca5b98391839c1f49162da561c7413c878b44333c2f4372",
+          "improvementFindingId": "f5"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-98f04a28-a263-43c6-9a57-8a463f6159c2",
+      "inputSha256": "fb4ddaaa3749f970640f037d3b6306a1f6170070ac280624084bb79a0bbbb744",
+      "outputSha256": "00e60b0294ab4ecb153eafd4daba749cb46b79f115f0887853031af733ba6895",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "For combinations of economic operators where value cannot be split among beneficiaries, the authority must report count and total value by works/supplies/services. This appears only in limitations; structured rule is incomplete.",
+          "id": "f1",
+          "path": "/exceptions",
+          "proposedCorrection": "Record separate aggregation rule and confirm strict below-EUR3000 exemption and low-value scope.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The rule for combinations whose value cannot be split is stated as an exception with its quotation: number of contracts and total value by works, supplies or services.",
+          "resolutionEvidence": ["p-4d33ff4369b92fe151669e06"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "Where the authority cannot allocate contract value among members of a combination, it must report the count and aggregate value by works, supplies or services. The archived article confirms the separate aggregation path. This is absent from the operative fields, although limitations mention it.",
+          "id": "f2",
+          "path": "/exceptions",
+          "proposedCorrection": "Add the combination-reporting rule; preserve the strictly below EUR 3000 exclusion, not a <= threshold.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The rule for combinations whose value cannot be split is stated as an exception with its quotation: number of contracts and total value by works, supplies or services.",
+          "resolutionEvidence": ["p-4d33ff4369b92fe151669e06"]
+        },
+        {
+          "code": "ACTOR",
+          "explanation": "Publication of compliance indicators is performed by federal digitisation service; not a condition imposed on the reporting buyer.",
+          "id": "f3",
+          "path": "/conditions/0",
+          "proposedCorrection": "Separate publication actor from buyer obligation and identify art.163 contact point.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The publication of indicators is removed from the conditions. A limitation says that the federal service for digitising procurement does this.",
+          "resolutionEvidence": ["p-4d33ff4369b92fe151669e06"]
+        },
+        {
+          "code": "ACTOR",
+          "explanation": "The federal digitisation service publishes compliance indicators; this is not a condition the buyer or contractor performs. The buyer submits the annual report to the art. 163 contact point.",
+          "id": "f4",
+          "path": "/conditions/0",
+          "proposedCorrection": "Separate the publication actor from the buyer obligation; do not turn contractor identifier data into a contractor reporting duty.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The publication of indicators is removed from the conditions. A limitation says that the federal service for digitising procurement does this.",
+          "resolutionEvidence": ["p-4d33ff4369b92fe151669e06"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d33ff4369b92fe151669e06",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 8 February 2023 Act art.10 and current art.92 low-value definition, art.163 §2, implementation and any subsequent amendments.",
+        "Authentic 8 February 2023 amending Act and subsequent amendments, Article 163 §2 contact-point context and King's indicator methodology",
+        "Authentic Act 8 February 2023 art. 10; current arts. 92 and 163 section 2, implementing methodology and amendment history.",
+        "Authentic Act of 8 February 2023 art. 10, current article 165 and low-value scope (art. 92/other applicable procurement regime), art. 163 §2 and relevant implementing rules.",
+        "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version",
+        "Corpus-wide semantic duplicate and overlap review.",
+        "Corpus-wide semantic duplicate and overlap verification.",
+        "Corpus-wide semantic duplicate check.",
+        "Corpus-wide semantic duplicate review",
+        "Corpus-wide semantic equivalence comparison; no canonical duplicate established from the reviewed scope",
+        "Current amendment chain, article 163 contact point and royal indicator methodology"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: public-procurement-act-2016 (p-4d33ff4369b92fe151669e06). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-03b214d6c20f516ff19f53212bd4d9a48f25cc0544cdfa77c5e9594495ae537b",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "f8dd6183ab555c5bfff54e3f6e317a027b88ff6d3fc2a154f28b57e66c92d05b",
+          "originFindingId": "f1",
+          "originFindingSha256": "762f2bac221e275f246050aad79ca00fc06d90fc7ce3dc52548de8d9e1888433",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-2bc603ebd062cbb18bede1fda3dd5466693f18d9a601784b1c892bacf2460cf8",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f1",
+          "originFindingSha256": "ed626f112e1965caf1a08f1ec0a1e733c506e68ae982fff5cb9ca390060d4f2b",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-38df9844f9e39c0c643dc0c831ed2abd550e377349749a92a9ca94a3aad7c4cc",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "f8dd6183ab555c5bfff54e3f6e317a027b88ff6d3fc2a154f28b57e66c92d05b",
+          "originFindingId": "f2",
+          "originFindingSha256": "ca25ce3bf1fc7855c37c75a3ccc65530dd24fd4ede9fc1c0c9140b95232a55dc",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-c50f3f2d73907de59b448b201957813e89060a0dcef7564f185038edf6c05efa",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f2",
+          "originFindingSha256": "7d4f100bc181341d41a3544afef9018b9b5ffe07ff99e0c46e37a8dd39b58fa6",
+          "improvementFindingId": "f4"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+      "inputSha256": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+      "outputSha256": "f15e4a95be7fd5a5fe7a3d9c8e94d0e769fc95e219b5ac3474ff04b63bdbf025",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "Article 40 leaves card model and content to the management committee; Article 41 requires compliance with the RVA instructions. The specific temporary-unemployment and electronic-control-card regime is not established by this text alone.",
+          "id": "f1",
+          "path": "/conditions",
+          "proposedCorrection": "Bind royal-decree Article 71 and applicable current electronic control-card and construction-sector instructions before using this as an employer-facing checklist.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The electronic regime of art. 71ter is stated with quotations, and a limitation names the instructions of the National Employment Office as not read.",
+          "resolutionEvidence": [
+            "p-b98241ff51f7bb12884055a5",
+            "p-23a1eafc9d2c02dcd0e8482a",
+            "p-1fafe2f78a23b33d5b92142d",
+            "p-65314ef2051f38a3b72de3a2",
+            "p-ce4dbde25e4ffa6388fe6d64"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "explanation": "The paper-card rule must not be generalized to temporary unemployment. The reproduced 9 July 2024 RD arts. 1-2, 6-7 makes electronic use mandatory for temporary unemployment under arts. 106-108 from 1 January 2025, excludes the sheltered/social-workshop and custom-work joint committee, and provides conditional transitional paper use through June 2025, extendible at most through December 2025. RVA guidance corroborates. The Gazette original was not reachable.",
+          "id": "f2",
+          "path": "/actor/text",
+          "proposedCorrection": "Scope this record to lawful paper-card use; link electronic and transitional regimes and do not infer a current paper entitlement.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The record is limited to the paper card. The electronic duty for temporary unemployment since 1 January 2025, its transition and the excluded joint committee are stated with quotations.",
+          "resolutionEvidence": [
+            "p-b98241ff51f7bb12884055a5",
+            "p-23a1eafc9d2c02dcd0e8482a",
+            "p-1fafe2f78a23b33d5b92142d",
+            "p-65314ef2051f38a3b72de3a2",
+            "p-ce4dbde25e4ffa6388fe6d64"
+          ]
+        },
+        {
+          "code": "TIME",
+          "explanation": "Article 41 says submission is at the earliest at the end of the month, not that submission must occur on that day. Its first-effective-unemployment-day deadline applies to identity and month identification only, subject to prior completion by the payment institution or employer.",
+          "id": "f3",
+          "path": "/title",
+          "proposedCorrection": "Use 'no earlier than month end' and keep the two distinct timing rules.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Title and timing now say \"at the earliest at the end of the month\" and that no final date is set; the day of identity and month is separate.",
+          "resolutionEvidence": [
+            "p-b98241ff51f7bb12884055a5",
+            "p-23a1eafc9d2c02dcd0e8482a",
+            "p-1fafe2f78a23b33d5b92142d",
+            "p-65314ef2051f38a3b72de3a2",
+            "p-ce4dbde25e4ffa6388fe6d64"
+          ]
+        },
+        {
+          "code": "TIME",
+          "explanation": "Article 41 permits forwarding at earliest month end; the title can imply an exact deadline. Electronic confirmation is a separate article 71ter process; its full timing and exceptions need authentic verification.",
+          "id": "f4",
+          "path": "/title",
+          "proposedCorrection": "State earliest paper submission, separate electronic confirmation and preserve worker-side signature responsibility.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Title and timing now say \"at the earliest at the end of the month\" and that no final date is set; the day of identity and month is separate.",
+          "resolutionEvidence": [
+            "p-b98241ff51f7bb12884055a5",
+            "p-23a1eafc9d2c02dcd0e8482a",
+            "p-1fafe2f78a23b33d5b92142d",
+            "p-65314ef2051f38a3b72de3a2",
+            "p-ce4dbde25e4ffa6388fe6d64"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b98241ff51f7bb12884055a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text of RD 9 July 2024 NUMAC 2024203552 and current 1991 RD arts. 71/71ter with later amendments, including 2025-26 transitions and electronic submission timing.",
+        "Authentic RD 9 July 2024 art. 2 and later amendment/transitional history; current RVA instructions for exceptions to electronic use",
+        "Corpus-wide semantic comparison",
+        "Corpus-wide semantic duplicate and overlap review.",
+        "Full authentic Gazette amendment and commencement chain, omitted material context, current force and corpus-wide uniqueness not exhaustively independently verified.",
+        "Full corpus canonical comparison not completed.",
+        "Independent semantic duplicate search",
+        "Royal Decree of 25 November 1991 Article 71 and current electronic control card rules and exceptions; post-2005 amendment and 2026 transition chain.",
+        "Royal decree article 71, current control-card model and electronic control-card requirements and derogations",
+        "Royal decree of 25 November 1991 Article 71 and applicable electronic-control-card provisions; current RVA instructions and authentic amendments."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: unemployment-ministerial-decree-1991 (p-b98241ff51f7bb12884055a5); unemployment-royal-decree-1991 (p-23a1eafc9d2c02dcd0e8482a, p-1fafe2f78a23b33d5b92142d); temporary-unemployment-control-card-royal-decree-2024-07-09 (p-65314ef2051f38a3b72de3a2, p-ce4dbde25e4ffa6388fe6d64). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-2e43049009079f8caf393477cc93a89b58e1e60d82a8c5fd052593b9c550324b",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "79cb96c5c9a0238d826d3a099ac54fa9116e262677a88fdf7f1632a4603b51e8",
+          "originFindingId": "f2",
+          "originFindingSha256": "4bd256a40d364f3b35381ad4fa35875f9b45a362e166e0e33fed75e80728ec42",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-76715ad3bc5218d6a90c23a3ebc49925ae5c86ccb17bd6f7f599c40717eb9307",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f1",
+          "originFindingSha256": "d136ba388a1cd7d28da1f2174023cb10a0040f5079a0fcb88b642183a3724bf5",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-c4c25edcfa7f804b299b4d38367057065a0a43bec86b64e12aeaf876cd219ad2",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "79cb96c5c9a0238d826d3a099ac54fa9116e262677a88fdf7f1632a4603b51e8",
+          "originFindingId": "f1",
+          "originFindingSha256": "b12e0039957f20545e8724fc28eba449bc88e474d80f84aef7d63dc83f469ebd",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-ecbda44826547912053d253ca8e24b8d85a76ddb39835d479ba3a150afa4de98",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f2",
+          "originFindingSha256": "559bc0a3fa21a874754208058faf80aedb8eefb4e40cf033bbe9b63dae097ef3",
+          "improvementFindingId": "f4"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13",
+      "inputSha256": "05655fd86c1cd27c7e23d58dbb326bfd97f521c89739437dff4936d07f1243b7",
+      "outputSha256": "1c22234208bb5f8692e3427b944288e3aac61f4dda7c86d802f15c86171ba0e3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "Original and new art. 2 5° versions now confirm that the defined term is the supervisor (toezichthouder). The 2025 Omgevingshandhavingsbesluit art. 2 10° defines environmental-enforcement supervisors by reference to art. 8 §2 Kaderdecreet Vlaamse Handhaving and competence for spatial planning and/or specified DABM legislation or parts thereof. The amending text establishes 11 December commencement, not a retroactive change on 1 April. Existing limitations wrongly state both sources are unavailable despite later appended updates. This is a definition change, not by itself a technician or maintenance-interval change.",
+          "id": "f1",
+          "path": "/limitations",
+          "proposedCorrection": "Replace stale limitations and cite old/new definitions and referenced supervisor definition. Bound the text-change claim to art. 39; separately assess enforcement competence, transition and maintenance obligations.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The definition before and after the change and art. 2, 10°, of the enforcement decree are quoted. The limitations that called both sources unavailable are removed. The wider effect and the months between the repeal and the change are stated as UNKNOWN.",
+          "resolutionEvidence": [
+            "p-8be5beafe9774b5a31875a07",
+            "p-d9bec3a37834d84cdc3003e3",
+            "p-7cbe20897bfbece1a8e09a80",
+            "p-045547985e3d7e305a6b281d",
+            "p-106972f6665d7c325021f19f",
+            "p-4c9897f575ba170c8670cff4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be5beafe9774b5a31875a07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9bec3a37834d84cdc3003e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cbe20897bfbece1a8e09a80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106972f6665d7c325021f19f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "2006 central heating decree operative Art 2(5), 2025 enforcement decree Art 2(10), authentic Gazette and later amendments.",
+        "Actual actor, site and activity facts.",
+        "Authentic amending Gazette, exact current 2025 enforcement decree art. 2(10), complete current 2006 decree and transition history.",
+        "Corpus-wide semantic equivalence and overlap analysis.",
+        "Current corpus semantic overlap comparison",
+        "Current heating inspection decree and complete amendment context not exhaustively reviewed.",
+        "Current provision-level amendment and commencement verification.",
+        "Exhaustive current semantic duplicate comparison not completed.",
+        "Independent semantic duplicate inventory",
+        "Kaderdecreet art. 8 §2, DABM art. 16.1.1 and delegated competence, repeal/transitional instruments, subsequent amendments and Gazette verification.",
+        "Related proposition comparison.",
+        "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 (p-8be5beafe9774b5a31875a07, p-045547985e3d7e305a6b281d); flemish-central-heating-maintenance-decree-2006-12-08 (p-d9bec3a37834d84cdc3003e3, p-106972f6665d7c325021f19f); flemish-environmental-enforcement-government-decree-2025-05-23 (p-7cbe20897bfbece1a8e09a80, p-4c9897f575ba170c8670cff4). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-615aaf77f9f1b3a89ba65c346e05add99969ee558a290a135f634dd1e19c8888",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-64a6448b758d923e808328dc-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+          "originResultSha256": "3712735116820df4b4d8d4e63cc59705edde7a127f36ca9bd0bc928482866b79",
+          "originFindingId": "f1",
+          "originFindingSha256": "7d5884f52533f2966459c760d60b79777b983ed41722f595bc9fca9a6801ffc8",
+          "improvementFindingId": "f1"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+      "inputSha256": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+      "outputSha256": "42864e62ad2f9a3f6c9457feeeeb8d22a1a7d4ff410c9f99d3081519054ab932",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "§1 restricts other goods/services to unused/unconsumed items subsequently used for qualifying activity, and capital goods to an unexpired art. 48 §2 revision period. §3 bars refund/equivalent payment for first eleven monthly or three quarterly 2019 periods.",
+          "id": "f1",
+          "path": "/conditions",
+          "proposedCorrection": "Record eligibility and no-refund limits separately; verify referenced historical law.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The limits for goods and services and for capital goods and the exclusion of payments for the first periods of 2019 are stated with quotations.",
+          "resolutionEvidence": [
+            "p-bfc8a05ec8e3e1c104e6bf5f",
+            "p-efd438a3e1d9b1405cd8b5fd",
+            "p-c47642cb974816a28d4d756e",
+            "p-45f75a697a916dd686ccc6e6",
+            "p-79854114c0816eb2d081423b",
+            "p-52d8c04a67113936adb40c8c",
+            "p-de2d5b6548d8408aeefc9434"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Art. 21ter §2 makes regularisation conditional on filing a detailed inventory with competent VAT office, in duplicate, identifying goods/services, invoice/import document date and number, taxable base and regularisation amount. p-efd438a3e1d9b1405cd8b5fd expressly says so. Both archived reviewers identify this defect; scope limitation does not cure it.",
+          "id": "f2",
+          "path": "/conditions",
+          "proposedCorrection": "Add binding inventory precondition and details with full primary evidence; preserve historical restriction.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The inventory of § 2 is stated as a condition with its two copies and its content, with quotations.",
+          "resolutionEvidence": [
+            "p-bfc8a05ec8e3e1c104e6bf5f",
+            "p-efd438a3e1d9b1405cd8b5fd",
+            "p-c47642cb974816a28d4d756e",
+            "p-45f75a697a916dd686ccc6e6",
+            "p-79854114c0816eb2d081423b",
+            "p-52d8c04a67113936adb40c8c",
+            "p-de2d5b6548d8408aeefc9434"
+          ]
+        },
+        {
+          "code": "QUANTITY",
+          "explanation": "Annual 1/5 or 1/15 reduction depends on nature/use and the calculation period from statutory starting year to end of year preceding commencement of letting.",
+          "id": "f3",
+          "path": "/quantities/0",
+          "proposedCorrection": "Include formula's start/end and applicable category; retain historical scope.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The reduction names art. 9, the nature or use of the goods, and the first and last day of the calculation, and is limited to capital goods.",
+          "resolutionEvidence": [
+            "p-bfc8a05ec8e3e1c104e6bf5f",
+            "p-efd438a3e1d9b1405cd8b5fd",
+            "p-c47642cb974816a28d4d756e",
+            "p-45f75a697a916dd686ccc6e6",
+            "p-79854114c0816eb2d081423b",
+            "p-52d8c04a67113936adb40c8c",
+            "p-de2d5b6548d8408aeefc9434"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfc8a05ec8e3e1c104e6bf5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efd438a3e1d9b1405cd8b5fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c47642cb974816a28d4d756e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45f75a697a916dd686ccc6e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79854114c0816eb2d081423b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52d8c04a67113936adb40c8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de2d5b6548d8408aeefc9434",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette 27 May 2019, NUMAC 2019012606, RD 12 May 2019 art. 6 and commencement; historical VAT Code arts. 44, 45–49 and implementing ministerial modalities; current successor/amendment check. Enacted text independently read in secondary reproduction; explanatory report not binding.",
+        "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval",
+        "Authentic RD 12 May 2019 Art 6, historical VAT Code Art 44/48 and ministerial regularisation modalities",
+        "Corpus-wide semantic duplicate comparison.",
+        "Current semantic duplicate and overlap inventory",
+        "Full current-corpus semantic comparison including equivalent and overlapping records",
+        "Official 12 May 2019 amending decree, historical VAT Code art. 48 and art. 44 versions.",
+        "Official Gazette RD 12 May 2019 art. 6 and applicable historical VAT Code arts. 44, 45-49 and implementing modalities",
+        "Other cross-references and material excerpts not fully resolved in context bundle; no exhaustive completeness claimed.",
+        "Targeted semantic duplicate and successor verification"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: vat-royal-decree-3 (p-bfc8a05ec8e3e1c104e6bf5f, p-efd438a3e1d9b1405cd8b5fd, p-c47642cb974816a28d4d756e, p-45f75a697a916dd686ccc6e6, p-de2d5b6548d8408aeefc9434); vat-revisions-royal-decree-2019-05-12 (p-79854114c0816eb2d081423b, p-52d8c04a67113936adb40c8c). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-24e681193d16eb05245cb38346b2e152400290f23ca4061dc973e817030560c2",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+          "originFindingId": "f2",
+          "originFindingSha256": "ee593684ff4c4d0e65afeda64468303af47e1417d7e67e1663a0d5380609fef3",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-c6a9958ca07fd7ec8f21b6d9890afd6200e308cc2b7bbde76f5df45adc7df99c",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+          "originFindingId": "f1",
+          "originFindingSha256": "4fc191bcfcb207a280420cbee110806e6db7554fd1c37921c3b743f61eb17bde",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-f6479997eb54392d486a1e1d058b3e22621c0b483297f5ce24c2d715b5572685",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+          "originFindingId": "f3",
+          "originFindingSha256": "58319b4c208773d0158053f9bac285fe5bd230bef1024d19d2e0c246babc4f13",
+          "improvementFindingId": "f3"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71",
+      "inputSha256": "55ca85811a655dba54ceea1f43dfa9daae780869edce16a75cb5f463e23d9048",
+      "outputSha256": "06aff9c755c4cfbc13cb728726be3d3c908a9b36861d98ab0bcb9f81e379ab25",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "Art. 24 §1 confirms five access grounds; §2 requires a reasoned request identifying premises, applicable law, relevant suspected infringements where appropriate and necessary evidence. The special night-time motivation applies to judicial authorization requests, not indiscriminately to all five grounds. §3 additionally requires reasoned judicial decision and inclusion of supporting material in the file subject to complaint-source confidentiality and art. 59. §4 excludes specific powers and §5 allows police assistance when needed. The proposition omits material authorization and dossier requirements.",
+          "id": "f1",
+          "path": "/conditions/0",
+          "proposedCorrection": "Separate access grounds from authorization process and limits on powers; qualify the 21:00–05:00 rule and use authorization to visit rather than equating it with unrestricted criminal search.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The four particulars of the request, the reasons for the decision, the special reasons for night access in both the request and the decision, the addition of documents to the file and the protection of a complainant are stated with quotations. The night rule is limited to the authorisation of the judge.",
+          "resolutionEvidence": [
+            "p-6ee93de0fd9f67172d9ab109",
+            "p-fea356e9abe17aa11a6d6035",
+            "p-3aa6f72235f2b6fa595c84bb",
+            "p-505b2baa3a161f6dea333327"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "The entry rule is combined with judicial authorisation, decision timing, powers and police execution.",
+          "id": "f2",
+          "path": "/action",
+          "proposedCorrection": "Split paragraph 1 gateways from paragraphs 2-3 judicial procedure, paragraph 4 exclusions and paragraph 5 assistance; retain links.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into four records: grounds of access, request, decision with the file, and powers during the visit.",
+          "resolutionEvidence": [
+            "p-6ee93de0fd9f67172d9ab109",
+            "p-fea356e9abe17aa11a6d6035",
+            "p-3aa6f72235f2b6fa595c84bb",
+            "p-505b2baa3a161f6dea333327"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "The detailed paragraph 2 request and paragraph 3 decision/file obligations, including dual special justification for night entry and confidentiality, need complete scope.",
+          "id": "f3",
+          "path": "/conditions",
+          "proposedCorrection": "Retain statutory canonical entry rule; link employer article 31 exception and SIOD guidance; do not conflate article 39 image authorisation with entry.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The four particulars of the request, the reasons for the decision, the special reasons for night access in both the request and the decision, the addition of documents to the file and the protection of a complainant are stated with quotations. The night rule is limited to the authorisation of the judge.",
+          "resolutionEvidence": [
+            "p-6ee93de0fd9f67172d9ab109",
+            "p-fea356e9abe17aa11a6d6035",
+            "p-3aa6f72235f2b6fa595c84bb",
+            "p-505b2baa3a161f6dea333327"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ee93de0fd9f67172d9ab109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aa6f72235f2b6fa595c84bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fea356e9abe17aa11a6d6035",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-505b2baa3a161f6dea333327",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Arts. 28,30–34,59 and full relevant chapter; current Gazette and subsequent amendment chain, scope of inhabited premises.",
+        "Corpus-wide semantic equivalence and overlap analysis.",
+        "Current Social Penal Code art. 24, related arts. 28, 30–34, 59 and amending law 15 May 2024; later amendments.",
+        "Current corpus semantic overlap comparison",
+        "Exhaustive current semantic duplicate comparison not completed.",
+        "Full amendment history and all cross-referenced powers in arts. 28-34; verify 2024 amendment and procedural context.",
+        "Full contextual bundle not exhaustively examined; assessment bounded to the archived passages listed.",
+        "Post-1 June 2026 amendments to the Social Penal Code, original Gazette amending instruments and complete cross-referenced provisions not independently verified.",
+        "Semantic comparison with other propositions."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: social-penal-code-2010 (p-6ee93de0fd9f67172d9ab109, p-3aa6f72235f2b6fa595c84bb, p-fea356e9abe17aa11a6d6035, p-505b2baa3a161f6dea333327). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "successorIds": [
+        "lk-d4a17383-d6fb-48a3-b88d-95b02ea8e23c",
+        "lk-6788d4f0-a123-4f36-8f72-1a4809c4923c",
+        "lk-adf89f59-e3b3-4d7a-bc4a-1af8593f7346",
+        "lk-7aedd97e-2d2f-4a1b-a121-204514c2582d"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-731ac6375706eb7451eed0424460ea47d36f26213526fbb97574840842493569",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-64a6448b758d923e808328dc-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+          "originResultSha256": "3712735116820df4b4d8d4e63cc59705edde7a127f36ca9bd0bc928482866b79",
+          "originFindingId": "f1",
+          "originFindingSha256": "2b41399e46ad6f52401f136ed4e96d6c2651df90b3e6e8b003d8052e82f12ea5",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-c4bf53eb2bc79f04e3867aef2d6b8ef8eeadc8fc857e3d4e7bef73223cd0cf5b",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+          "originResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+          "originFindingId": "f1",
+          "originFindingSha256": "d1c00e4fd1923929da128e2226e5716862fca8e977527b6ae93984f35b3aacfe",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-fe6f3b5e03208e79696d0b14804419e2a9fb092d652a9ad55545a684717c1067",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+          "originResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+          "originFindingId": "f2",
+          "originFindingSha256": "88925f36aff183a0462ba521e336de2d63c4ab2a58333012835987156666ddf6",
+          "improvementFindingId": "f3"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+      "inputSha256": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+      "outputSha256": "bd440858a18df401ed24f44c8403fc9b440368398d7b9e6f849a90cad3e7d294",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "The record combines three independent liability mechanisms: defective invoices, expert valuation and foreign-supplier services; actors and triggers differ and cannot be expressed as conditions of one action.",
+          "id": "f1",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into three records, one for each paragraph.",
+          "resolutionEvidence": [
+            "p-2fb2125737c8db6ba3b6075f",
+            "p-4b6bc511c2674667e1628ab6",
+            "p-b37a8ae52a92b6d48ac3a7f7",
+            "p-f472cdf9aad9d7dcca40b304",
+            "p-c2ca8ad68f1afd1350e766b5"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Separate the specific art. 21 §3(7) place-of-service predicate from the recipient liability and the art. 59 §2 insufficient taxable base trigger; neither applies to every foreign service or valuation.",
+          "id": "f2",
+          "path": "/conditions/0",
+          "proposedCorrection": "Link historically applicable cross-references; split the three rules.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Each record states its own conditions: the valuation of art. 59, § 2, and the insufficient taxable amount in one, the place of service under art. 21, § 3, 7°, in the other.",
+          "resolutionEvidence": [
+            "p-2fb2125737c8db6ba3b6075f",
+            "p-4b6bc511c2674667e1628ab6",
+            "p-b37a8ae52a92b6d48ac3a7f7",
+            "p-f472cdf9aad9d7dcca40b304",
+            "p-c2ca8ad68f1afd1350e766b5"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "evidenceIds": ["e4", "e5"],
+          "explanation": "e4 omits the preconditions of expert valuation under art. 59 §2 and insufficient taxable base. e5 omits the next sentence that the foreign taxable supplier is jointly liable. The full archived §§2–3 confirm these distinctions.",
+          "id": "f3",
+          "path": "/conditions/0",
+          "proposedCorrection": "Acquire complete historical text, cite the supplier's liability sentence and valuation conditions.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "§§ 2 and 3 are quoted in full, including the preconditions of the valuation and the joint liability of the foreign supplier.",
+          "resolutionEvidence": [
+            "p-2fb2125737c8db6ba3b6075f",
+            "p-4b6bc511c2674667e1628ab6",
+            "p-b37a8ae52a92b6d48ac3a7f7",
+            "p-f472cdf9aad9d7dcca40b304",
+            "p-c2ca8ad68f1afd1350e766b5"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "explanation": "e6/e8 are FisconetPlus historical headings, not promulgated amending acts or commencement provisions.",
+          "id": "f4",
+          "path": "/timing/0",
+          "proposedCorrection": "Acquire authentic cited amending acts and dates; no current-law inference.",
+          "resolution": "BOUNDED",
+          "severity": "MAJOR",
+          "resolutionNote": "The timing and a limitation say that the dates come from headings of the publisher and that the Acts of 1980, 1989 and 1992 were not read. The exact start and end stay unverified.",
+          "resolutionEvidence": [
+            "p-2fb2125737c8db6ba3b6075f",
+            "p-4b6bc511c2674667e1628ab6",
+            "p-b37a8ae52a92b6d48ac3a7f7",
+            "p-f472cdf9aad9d7dcca40b304",
+            "p-c2ca8ad68f1afd1350e766b5"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Paragraph 2 applies only where an expert valuation under art. 59(2) may be requested and the taxable base was insufficient. The abbreviated condition does not encode those prerequisites; paragraph 3 relies on the specific art. 21(3)(7) place-of-supply rule.",
+          "id": "f5",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Each record states its own conditions: the valuation of art. 59, § 2, and the insufficient taxable amount in one, the place of service under art. 21, § 3, 7°, in the other.",
+          "resolutionEvidence": [
+            "p-2fb2125737c8db6ba3b6075f",
+            "p-4b6bc511c2674667e1628ab6",
+            "p-b37a8ae52a92b6d48ac3a7f7",
+            "p-f472cdf9aad9d7dcca40b304",
+            "p-c2ca8ad68f1afd1350e766b5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fb2125737c8db6ba3b6075f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f472cdf9aad9d7dcca40b304",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ca8ad68f1afd1350e766b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b6bc511c2674667e1628ab6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b37a8ae52a92b6d48ac3a7f7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Acts 8 August 1980 art. 62, 22 December 1989 art. 117 and 28 December 1992 art. 58 and commencement clauses; then-effective VAT Code arts. 21 §3(7), 50, 52 and 59 §2; current successor art. 51bis not independently assessed.",
+        "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval",
+        "Authentic Laws 8 Aug 1980, 22 Dec 1989, 28 Dec 1992 and historical Arts 21,50,52,59",
+        "Corpus-wide semantic duplicate comparison.",
+        "Current semantic duplicate and overlap inventory",
+        "Full current-corpus semantic comparison including equivalent and overlapping records",
+        "Official historical amending laws and versions of arts. 21, 50, 52 and 59.",
+        "Original Acts 8 August 1980 and 22 December 1989 and Gazette Act 28 December 1992 arts. 58 and 101; historical arts. 21, 50, 52 and 59",
+        "Other cross-references and material excerpts not fully resolved in context bundle; no exhaustive completeness claimed.",
+        "Targeted semantic duplicate and successor verification"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: vat-code-art-53 (p-2fb2125737c8db6ba3b6075f, p-f472cdf9aad9d7dcca40b304, p-c2ca8ad68f1afd1350e766b5, p-4b6bc511c2674667e1628ab6, p-b37a8ae52a92b6d48ac3a7f7). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "successorIds": [
+        "lk-e1ba226d-8da3-4bd8-8adf-2b32939cd28e",
+        "lk-0491fbb7-f536-4c65-bb54-4cd438ba8751",
+        "lk-3c5722f7-b08a-4cbe-8d5b-134302935ea3"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-17f9fc8680c3fac2d1af91ede5164c442935e535ed1e2a81b9ce1c85c01e4248",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-6f0102e04b88b2188f2d0f9f-INITIAL_REVIEW-chatgpt-lr7-agent12-20261217.json",
+          "originResultSha256": "0789d79d4dd24533f66b9e15c08c42386dcd0a91365044e651b16733cfc12f2e",
+          "originFindingId": "f1",
+          "originFindingSha256": "d99203f43c04b3e7d94d93b87ec7de12b35ba1ff9233b7e300e132c66e87bce8",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-2261ebf4c3dbfef4c5b27621a8ecc5db3e591a608eb5662a64fbde71c034dff4",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+          "originFindingId": "f2",
+          "originFindingSha256": "cafb75e391ecbdd4a58bdc476b333bd642433b5a1e2dd03dfda8b8134e726b0b",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-76bc798dedb58e9f2a9cff8cbe54a79b0ef5d8c6e986f42f9486f11a889fa525",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+          "originFindingId": "f1",
+          "originFindingSha256": "2ee8017577726e09373c467dce32d7836bfefb510854d2c27b2aa5543366d4bb",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-834d8495cb043aa5a7113ffe485ab1b91800f87369862c5d961139c5f20d538d",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+          "originFindingId": "f3",
+          "originFindingSha256": "ca8a79e7e6af9fdbddfe5af755fda05a7b3165019e29a9c38c62a50a517d68b9",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-ccdd4b7939a4f3bdbd47271d3c3b01258d0797e9258f2b0801a78562268d9f5a",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-6f0102e04b88b2188f2d0f9f-INITIAL_REVIEW-chatgpt-lr7-agent12-20261217.json",
+          "originResultSha256": "0789d79d4dd24533f66b9e15c08c42386dcd0a91365044e651b16733cfc12f2e",
+          "originFindingId": "f2",
+          "originFindingSha256": "bafaae3a21bed4174c074416d032d8377edafb41a2c2bf750feedf164eeccfe8",
+          "improvementFindingId": "f5"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cbb7d5d4-c9ad-4ca7-bc9f-2263e8b3c352",
+      "inputSha256": "a2ab875c09adc4b6aaeb7e00882c3c60feef2c912d5092e4becf44bdf5d49315",
+      "outputSha256": "4b1908b9401794d3067146272ed2d24974099a0235fb2b63b2b07e4994885ed6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "explanation": "The chapter governs judicial sequestration rather than every contractual or statutory sequestration.",
+          "id": "f1",
+          "path": "/actor",
+          "proposedCorrection": "Explicitly qualify the actor and attachment-based judicial scope.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The successors are limited to judicial sequestration, with a quotation of the chapter heading.",
+          "resolutionEvidence": [
+            "p-c2d7ab3181edcc60040db257",
+            "p-d27fa1d8533d104492d82cbb",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Release and forced sale are distinct alternative triggers and handover instructions.",
+          "id": "f2",
+          "path": "/conditions",
+          "proposedCorrection": "Separate release and forced sale rules with their own triggers.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Art. 7.7.8 attaches different handover duties to the lifting of the attachment and to a forced sale. They are alternatives. Successors: lk-68ff246f-01a4-4405-b605-a1cd94a80433 (the handover after the attachment is lifted); lk-6dd73c4e-f49c-4bd8-a77c-d98cc8d191e3 (the handover in a forced sale).",
+          "resolutionEvidence": [
+            "p-c2d7ab3181edcc60040db257",
+            "p-d27fa1d8533d104492d82cbb",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Full temporal and referenced-source coverage remains unverified. Preserve restricted retrieval; no automatic material finding resolution.",
+          "id": "f3",
+          "missingSource": "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established.",
+          "path": "/limitations",
+          "resolution": "BOUNDED",
+          "severity": "MAJOR",
+          "resolutionNote": "Arts. 49 and 50 were read and are quoted in both successors. The earlier rules on sequestration and the attachment rules of the Judicial Code were not read and stay named as open.",
+          "resolutionEvidence": [
+            "p-c2d7ab3181edcc60040db257",
+            "p-d27fa1d8533d104492d82cbb",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Article 7.7.8 distinguishes two independently triggered handover obligations. Release of the underlying attachment ends sequestration by operation of law and requires handover to the person subject to attachment. Forced sale in the context of attachment instead requires handover according to the responsible bailiff or notary's instructions. Encoding forced sale as a condition of the release handover action can wrongly require both or direct the wrong recipient. Judicial termination in the first paragraph is separate.",
+          "id": "f4",
+          "missingSource": "Actual attachment, sale and sequestration facts and current authenticated procedural regime; readable original text.",
+          "path": "/action/text",
+          "proposedCorrection": "Split or express mutually distinct trigger/action branches; bind the sale instructions to a standalone handover duty and preserve the release-by-operation-of-law consequence.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Art. 7.7.8 attaches different handover duties to the lifting of the attachment and to a forced sale. They are alternatives. Successors: lk-68ff246f-01a4-4405-b605-a1cd94a80433 (the handover after the attachment is lifted); lk-6dd73c4e-f49c-4bd8-a77c-d98cc8d191e3 (the handover in a forced sale).",
+          "resolutionEvidence": [
+            "p-c2d7ab3181edcc60040db257",
+            "p-d27fa1d8533d104492d82cbb",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "explanation": "Authentic Belgian Official Gazette enactment and amending acts through 2026-12-21; registry validity intervals unset. Justel archive lists Acts of 27 August and 19 October 2026 modifying Article 2; verify exact effects. Not an operational rule. Archived Act of 22 July 2026, published 23 September 2026: Article 50 gives general commencement 1 September 2027, except Articles 6, 8, 11, 14 and 15. Article 49 preserves earlier rules for future effects of earlier acts/facts and later acts/facts relating to earlier obligations unless parties agree otherwise. Authentic amendment chain and actual contract date not established.",
+          "id": "f5",
+          "missingSource": "Authentic Belgian Official Gazette enactment and amending acts through 2026-12-21; registry validity intervals unset. Justel archive lists Acts of 27 August and 19 October 2026 modifying Article 2; verify exact effects. Not an operational rule.",
+          "path": "/limitations/0",
+          "proposedCorrection": "Verify authentic current version, application and transition before operational use.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The timing now states the start on 1 September 2027 (art. 50) and the transitional rule (art. 49) with quotations. The two later amending Acts were not read, which a limitation says.",
+          "resolutionEvidence": [
+            "p-c2d7ab3181edcc60040db257",
+            "p-d27fa1d8533d104492d82cbb",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Article 7.7.8 separately imposes handover to the person subject to attachment when underlying attachment is lifted, and handover in accordance with bailiff/notary instructions in forced sale. Forced sale is an alternative trigger with a different required action, not an additional condition of release.",
+          "id": "f6",
+          "missingSource": "Act 22 July 2026 arts. 49-50, predecessor sequestration and attachment procedural provisions",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Art. 7.7.8 attaches different handover duties to the lifting of the attachment and to a forced sale. They are alternatives. Successors: lk-68ff246f-01a4-4405-b605-a1cd94a80433 (the handover after the attachment is lifted); lk-6dd73c4e-f49c-4bd8-a77c-d98cc8d191e3 (the handover in a forced sale).",
+          "resolutionEvidence": [
+            "p-c2d7ab3181edcc60040db257",
+            "p-d27fa1d8533d104492d82cbb",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d27fa1d8533d104492d82cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2d7ab3181edcc60040db257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act 22 July 2026 arts. 49-50, predecessor sequestration and attachment procedural provisions",
+        "Actual attachment, sale and sequestration facts and current authenticated procedural regime; readable original text.",
+        "Authentic Belgian Official Gazette enactment and amending acts through 2026-12-21; registry validity intervals unset. Justel archive lists Acts of 27 August and 19 October 2026 modifying Article 2; verify exact effects. Not an operational rule.",
+        "Bind Art.49-50 and applicable predecessor/transition; exhaustive uniqueness unresolved.",
+        "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established.",
+        "Complete semantic comparison against current proposition corpus",
+        "Complete semantic corpus comparison",
+        "Corpus-wide semantic duplicate review",
+        "Corpus-wide semantic duplicate search beyond this package",
+        "Current amendment chain and applicable attachment and enforcement procedural provisions",
+        "Exhaustive semantic corpus comparison",
+        "Full referenced deposit-title rules and enforcement legislation; authentic readable enactment where extraction corruption occurs.",
+        "Verification of subsequent amendments and complete authoritative version chain through 2026-12-20"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: civil-code-book-7-act-2026 (p-d27fa1d8533d104492d82cbb, p-c2d7ab3181edcc60040db257, p-a1b1b703e0b194d9db44abbe, p-da7fd04b0ab41bd3c847781a, p-9b050d20d4c883a5b70e6267). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "successorIds": [
+        "lk-68ff246f-01a4-4405-b605-a1cd94a80433",
+        "lk-6dd73c4e-f49c-4bd8-a77c-d98cc8d191e3"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-2a980f5864e88ef353b3a76c56085af83fb1d0f6334e5c9ab00d097533c4cb0b",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-de5e2fa24fd273e174c1e21b-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+          "originResultSha256": "862647d0027442cb0c25880e27e6b3cdaba07141dce1b5dd0fbc320663215f0a",
+          "originFindingId": "f2",
+          "originFindingSha256": "29c5e30092a2a6b47c4dabde5b18cb9d478359f8ac067ed063cc61da982f2d81",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-64e89ed31dcc868def60b6fb5b24b7f8d63aeb6ea34c97c472b8eb02a7e89869",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-de5e2fa24fd273e174c1e21b-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+          "originResultSha256": "862647d0027442cb0c25880e27e6b3cdaba07141dce1b5dd0fbc320663215f0a",
+          "originFindingId": "f1",
+          "originFindingSha256": "7c407d2bee08855f577b82f314aecaae1e64be837d73383db7d28b55923ada21",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-932c26030cb0602fe5881aab447e710ec63fb62513fa7493b5d47f3094cfcc82",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-961e1126bfee094ebd8682ae-INITIAL_REVIEW-chatgpt-lr7c-p1-insurance-20261219.json",
+          "originResultSha256": "19e4b6baa1c2e909fae4ea4e373d55781669bfeac843ebae91f8a54a2cc4c1da",
+          "originFindingId": "f2",
+          "originFindingSha256": "12c077460c106a8dd8053644b7bcb5b31269c2309c8b3aae2f18d091d2a064ad",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-b265f274fa0363a1675b594aa60023d820f03f70d62c89fa1b0cee1815387872",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-0f9e8019308c60758ba6ad10-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+          "originResultSha256": "d7bb9664ec6164425b76b69ae3bf90cfa0ebcccf6051fdca9c195e267c3c6b75",
+          "originFindingId": "f1",
+          "originFindingSha256": "46c2c91d5142a163680c4cf11983c0dc5c5d3c1af69ad8aba690fd650039b7a1",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-c4641e06f8e9e1ee241c862b0d444419d7e7d20df7ca39d83abdd152ef0ef7d0",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-0f9e8019308c60758ba6ad10-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+          "originResultSha256": "d7bb9664ec6164425b76b69ae3bf90cfa0ebcccf6051fdca9c195e267c3c6b75",
+          "originFindingId": "f2",
+          "originFindingSha256": "271a782dfe1bc3f5db349bbfb4c15b134093cdb0201f71d0e2570df41c2acfa0",
+          "improvementFindingId": "f5"
+        },
+        {
+          "observationId": "lf-db50640216efcb89fe05b334f39e9dba140ba002102afd2d22889aac4bfc337d",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-961e1126bfee094ebd8682ae-INITIAL_REVIEW-chatgpt-lr7c-p1-insurance-20261219.json",
+          "originResultSha256": "19e4b6baa1c2e909fae4ea4e373d55781669bfeac843ebae91f8a54a2cc4c1da",
+          "originFindingId": "f1",
+          "originFindingSha256": "f7ab47418a4a6d2fd41ecb47a29004ca6917e81735de36f52758371973f2f7e9",
+          "improvementFindingId": "f6"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+      "inputSha256": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+      "outputSha256": "b9ebad672eb566603da115202ebf1406875865bda2e44db7403ecaa94db71632",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "Lawful third-party images, inspector-made images in inhabited spaces and rebuttable evidentiary effect are distinct.",
+          "id": "f1",
+          "path": "/action",
+          "proposedCorrection": "Split paragraph 1 collection, paragraph 2 permission/exception, paragraph 3 evidentiary requirements. Include art. 64 and full cumulative PV fields.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into three records: images in general with lawful images of third parties, images in inhabited rooms, and value as evidence.",
+          "resolutionEvidence": [
+            "p-87bd590fedb882b5dcb8ad75",
+            "p-1d011a9824134d693136fb56",
+            "p-14e19e4fa305f7ce6439158d",
+            "p-15673ff26b9dec068acb87b7"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "The exception requires images intended to establish infringement of worker wellbeing legislation and an actual or possible accident resulting from that infringement.",
+          "id": "f2",
+          "path": "/conditions",
+          "proposedCorrection": "Restore both conditions; do not treat waiver of image authorisation as waiver of entry authorisation.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The exception states both conditions, the purpose of the images and the accident that results or could result from that infringement, with a full quotation. A limitation says that it gives no access to the rooms.",
+          "resolutionEvidence": [
+            "p-87bd590fedb882b5dcb8ad75",
+            "p-1d011a9824134d693136fb56",
+            "p-14e19e4fa305f7ce6439158d",
+            "p-15673ff26b9dec068acb87b7"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "Art. 39 §1 allows inspectors to use third-party imagery lawfully made or obtained; this is omitted. §2 requires judicial authorization in inhabited rooms with request information under art. 24 §2, except images intended to establish violations of worker-wellbeing legislation where a work accident occurred or could result from that violation. The exception is not a generic worksite-accident exception or an entry authorization. §3 rebuttable evidentiary effect applies to inspectors' own images meeting all official report requirements: maker, time/place, device identification, description and link to infringement, scale for detail, attachment, and matching numbering of multiple images/carriers. Mechanical Art. 24 label belongs to art. 39.",
+          "id": "f3",
+          "path": "/exceptions/0",
+          "proposedCorrection": "Separate image creation, use of lawful third-party images, limited authorization derogation and evidentiary conditions; correct extracted article locator and link art. 64 and art. 24 §2.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Images of third parties, the content of the request, the full exception and all information required in the official report are stated with quotations.",
+          "resolutionEvidence": [
+            "p-87bd590fedb882b5dcb8ad75",
+            "p-1d011a9824134d693136fb56",
+            "p-14e19e4fa305f7ce6439158d",
+            "p-15673ff26b9dec068acb87b7"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "explanation": "The source context indexes the continuation of article 39 under article 24 after the cross-reference to article 24 section 2. The text and article 39 sequence establish a locator/extraction error even though quote validation passes.",
+          "id": "f4",
+          "path": "/evidence/4",
+          "proposedCorrection": "Repair index locator through the supported archive workflow; do not rewrite historical attestations.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The two records that use the affected passages say that the index labels them as art. 24 and that they belong to art. 39. The passage identifiers themselves are generated and were not changed.",
+          "resolutionEvidence": [
+            "p-87bd590fedb882b5dcb8ad75",
+            "p-1d011a9824134d693136fb56",
+            "p-14e19e4fa305f7ce6439158d",
+            "p-15673ff26b9dec068acb87b7"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "evidenceIds": ["e5", "e6", "e7", "e8", "e9", "e10"],
+          "explanation": "Passages p-15673ff26b9dec068acb87b7 and p-1d011a9824134d693136fb56 are indexed as art. 24 but are continuation of art. 39, following its reference to art. 24 paragraph 2.",
+          "id": "f5",
+          "path": "/evidence",
+          "proposedCorrection": "Route archive locator correction without rewriting historical evidence; verify new locators and 2024 amendment before successor publication.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The two records that use the affected passages say that the index labels them as art. 24 and that they belong to art. 39. The passage identifiers themselves are generated and were not changed.",
+          "resolutionEvidence": [
+            "p-87bd590fedb882b5dcb8ad75",
+            "p-1d011a9824134d693136fb56",
+            "p-14e19e4fa305f7ce6439158d",
+            "p-15673ff26b9dec068acb87b7"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Article 39 section 1 includes lawfully made/obtained third-party images; section 2 concerns occupied spaces; section 3 gives rebuttable evidentiary value only with an article 64 report plus additional cumulative fields, including official identity, device, description and link, scale if detail, appendix and matching numbering when multiple images.",
+          "id": "f6",
+          "path": "/conditions/0",
+          "proposedCorrection": "Separate the powers and evidentiary effect; require all applicable report conditions, not just selected examples.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into three records: images in general with lawful images of third parties, images in inhabited rooms, and value as evidence.",
+          "resolutionEvidence": [
+            "p-87bd590fedb882b5dcb8ad75",
+            "p-1d011a9824134d693136fb56",
+            "p-14e19e4fa305f7ce6439158d",
+            "p-15673ff26b9dec068acb87b7"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "Article 39 section 2 requires image-taking intended to establish a worker-wellbeing infringement AND an actual or possible accident resulting from that infringement. The wording only partly quoted in the record does not encode the full causal conjunction. The exception to image authorization does not itself waive entry authorization.",
+          "id": "f7",
+          "path": "/exceptions/0",
+          "proposedCorrection": "Restore the conjunctive test and link separate entry authorization.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The exception states both conditions, the purpose of the images and the accident that results or could result from that infringement, with a full quotation. A limitation says that it gives no access to the rooms.",
+          "resolutionEvidence": [
+            "p-87bd590fedb882b5dcb8ad75",
+            "p-1d011a9824134d693136fb56",
+            "p-14e19e4fa305f7ce6439158d",
+            "p-15673ff26b9dec068acb87b7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87bd590fedb882b5dcb8ad75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14e19e4fa305f7ce6439158d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15673ff26b9dec068acb87b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act 15 May 2024 art. 23 and subsequent amendments; current article 39 locator verification and full article 24 entry authorization context.",
+        "Complete current amendment history, article 64 PV requirements, and corrected article 39 archive locators.",
+        "Corpus-wide semantic duplicate and overlap review.",
+        "Corpus-wide semantic equivalence and overlap analysis.",
+        "Current Social Penal Code arts. 24, 39 and 64, authentic amending law 15 May 2024 and later amendment chain.",
+        "Current corpus semantic overlap comparison",
+        "Exhaustive current semantic duplicate comparison not completed.",
+        "Full art. 64 original passage, applicable image/privacy safeguards and later amendment chain, independent visual check of the cross-page PDF.",
+        "Full contextual bundle not exhaustively examined; assessment bounded to the archived passages listed.",
+        "Post-1 June 2026 amendments to the Social Penal Code, original Gazette amending instruments and complete cross-referenced provisions not independently verified.",
+        "Semantic comparison with other propositions."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: social-penal-code-2010 (p-87bd590fedb882b5dcb8ad75, p-14e19e4fa305f7ce6439158d, p-15673ff26b9dec068acb87b7, p-1d011a9824134d693136fb56). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "successorIds": [
+        "lk-2fc8b258-c123-478e-8e65-a65da50c824e",
+        "lk-aad5e879-a0bd-4321-89aa-4d4d44c19b61",
+        "lk-d459aa84-f6d1-439e-85c2-86122653766e"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-02d4a239a46be01545e49d93c9f985a879851639037db7bfc26637bde11b1484",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+          "originResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+          "originFindingId": "f2",
+          "originFindingSha256": "7c661755e4bfeff0360df558b3961793aeb5423a0b81b25e44d17e75f7e717c1",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-3c67f87f6326d66b7cac078adf04f1a51821723e25f4afeff307c38a6a902338",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+          "originResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+          "originFindingId": "f1",
+          "originFindingSha256": "9ec1223044492799243123b3ec2f4e9af58449ac266e2cc1485003e0f586af77",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-7444d1bd8d44fbaa6e4fc1300f1e1daa3e0114f3c45391f83c4fbde877330eaf",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-64a6448b758d923e808328dc-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+          "originResultSha256": "3712735116820df4b4d8d4e63cc59705edde7a127f36ca9bd0bc928482866b79",
+          "originFindingId": "f1",
+          "originFindingSha256": "100ae6ae5001e295f8329d10e5b7e3ff6cc2c8bbfc5cb0e4776677a62811e34c",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-a0427f54c2994590ac837a0ff0349d335d2f53ad45165d5497650947c3655e39",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f3",
+          "originFindingSha256": "43f035b775262b82b3491d12e99cb22930064a44cde2a8bf2e4a47b16d74159e",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-a759254661be7aa1d97fcfb7f43c9b4171995bbf0afe96db71b9756ef64ce84e",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+          "originResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+          "originFindingId": "f3",
+          "originFindingSha256": "d94131b595a5cae09f3a33e9e4e200897adbfb02453a52e111ffa157eeb140f3",
+          "improvementFindingId": "f5"
+        },
+        {
+          "observationId": "lf-cac7b675f3b6558b96388c083ce3d13c70489ebb937badd66fe493ce8ed36a54",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f2",
+          "originFindingSha256": "517c675b8317f88ed03181653908d82f033101a5640acee05a441c26bd9ba89c",
+          "improvementFindingId": "f6"
+        },
+        {
+          "observationId": "lf-db6ad52828173d31fcb83254ff0892332a0171b568ed1f22d7add0a407147d2b",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f1",
+          "originFindingSha256": "348114c6981cba845296477fc3015917b65138ad81678090124a362a9646cfe9",
+          "improvementFindingId": "f7"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-9284ce80-59d6-4895-a23d-c39a2508ad8f, fr-dd5818fc-d8ea-4353-9b13-8cd42665f56b, fr-fcec2d54-5daa-4893-beae-62edebb5ce13, fr-5e0c1b20-da41-408f-95c0-1141b72bc509, fr-38b4af43-4b88-4c2d-aa72-413480833d52; all 24 records of this package valid"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-9284ce80-59d6-4895-a23d-c39a2508ad8f, fr-dd5818fc-d8ea-4353-9b13-8cd42665f56b, fr-fcec2d54-5daa-4893-beae-62edebb5ce13, fr-5e0c1b20-da41-408f-95c0-1141b72bc509, fr-38b4af43-4b88-4c2d-aa72-413480833d52; all 24 records of this package valid"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-d96680e2-d5df-42d5-bd3e-f704f506c49e, fr-eef87fc3-e078-48ad-b160-7839435f02dc, fr-d1796309-9f46-4c6c-aee5-0a37b8badf2d, fr-aab91e02-f2f8-4799-8637-d53860ccccae, fr-24d236d8-cbc9-45dd-bb1f-6a3d315ecd74; all 24 records of this package valid"
+    }
+  ],
+  "notes": "Corrections by a session that wrote these revisions and may not review them.",
+  "remediationClaim": {
+    "fence": 1020,
+    "findingTargetsSha256": "83597e04dbd667b38e21cca735f300a6a6c1b4e9ecc3b20076f1d3eaa55c0866"
+  }
+}

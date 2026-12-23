@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34",
   "kind": "deadline",
-  "title": "Incomplete unemployment dossier returned with form C51 must be completed and re-filed within one month",
+  "title": "An incomplete unemployment dossier sent back with form C51 must be completed within one month (ministerial decree of 26 November 1991, art. 93)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
@@ -14,7 +14,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "zendt het werkloosheidsbureau het dossier terug naar de uitbetalingsinstelling vergezeld van een formulier \" terugzending van het dossier \" C 51 vermeldend alle ontbrekende stukken en inlichtingen."
+      "quote": "§ 2. Indien het dossier onvolledig is, zendt het werkloosheidsbureau het dossier terug naar de uitbetalingsinstelling vergezeld van een formulier \" terugzending van het dossier \" C 51 vermeldend alle ontbrekende stukken en inlichtingen."
     },
     {
       "id": "e2",
@@ -24,7 +24,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Het dossier moet behoorlijk aangevuld op het werkloosheidsbureau toekomen, vergezeld van het formulier C 51, binnen een termijn van"
+      "quote": "Het dossier moet behoorlijk aangevuld op het werkloosheidsbureau toekomen, vergezeld van het formulier C 51, binnen een termijn van één maand ingaand de dag volgend op deze waarop het werkloosheidsbureau het dossier terugzond."
     },
     {
       "id": "e3",
@@ -34,7 +34,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "De laatste dag van deze herindieningstermijn mag echter niet gelegen zijn v"
+      "quote": "§ 3. Wanneer de uitbetalingsinstelling onmogelijk het dossier kan vervolledigen binnen de termijn bedoeld in § 2, zendt ze het onvolledig dossier binnen die termijn terug naar het werkloosheidsbureau vergezeld van het bewijs van de redenen van onmogelijkheid."
     },
     {
       "id": "e4",
@@ -44,45 +44,82 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "kent hij een bijkomende indieningstermijn van twee maanden toe, ingaande de dag volgend op deze van de terugzending."
+      "quote": "Wanneer de directeur erkent dat het tijdelijk onmogelijk is het dossier te vervolledigen, zendt hij het opnieuw terug naar de uitbetalingsinstelling en kent hij een bijkomende indieningstermijn van twee maanden toe, ingaande de dag volgend op deze van de terugzending."
+    },
+    {
+      "id": "e5",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-5ef66dabc9e8818e18945b72",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de directeur erkent dat het blijvend onmogelijk is het dossier te vervolledigen, beslist hij over het recht op uitkeringen nadat de nodige onderzoekingen heeft laten verrichten."
+    },
+    {
+      "id": "e6",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-5ef66dabc9e8818e18945b72",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het laattijdig heringediende dossier dat op het werkloosheidsbureau toekomt vóór het einde van de vijfde maand volgend op de in artikel 92 vermelde indieningstermijnen, wordt als tijdig heringediend beschouwd indien de redenen van onmogelijkheid door de directeur worden erkend."
+    },
+    {
+      "id": "e7",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-5ef66dabc9e8818e18945b72",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De laatste dag van deze herindieningstermijn mag echter niet gelegen zijn vóór de laatste dag van de termijn bedoeld in artikel 92, § 2."
     }
   ],
   "actor": {
-    "text": "The unemployment office and the payment institution handling an incomplete benefit dossier.",
+    "text": "The payment institution to which the unemployment office sends back an incomplete dossier with form C51 listing all missing documents and information.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "The office returns an incomplete dossier with form C51 listing missing items; the completed dossier must come back with the C51 within the re-filing period.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Has the completed dossier reach the unemployment office, with the form C51, within one month.",
+    "evidenceIds": ["e2"]
   },
   "conditions": [],
   "exceptions": [
     {
-      "text": "If the director recognises a temporary impossibility to complete the dossier, an additional two-month filing period is granted from the day after the return.",
-      "evidenceIds": ["e4"]
+      "text": "If the payment institution cannot complete the dossier in time, it sends the incomplete dossier back within that period with proof of the reasons. If the director accepts that completion is temporarily impossible, a further two months are granted from the day after the dossier is sent back again.",
+      "evidenceIds": ["e3", "e4"]
+    },
+    {
+      "text": "If the director accepts that completion is permanently impossible, the director decides on the right to benefits after the necessary investigations.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "A dossier re-filed late that arrives before the end of the fifth month after the filing periods of art. 92 counts as filed in time if the director accepts the reasons for the impossibility.",
+      "evidenceIds": ["e6"]
     }
   ],
   "timing": [
     {
-      "text": "The re-filing period runs from the day after the office returned the dossier (one month per the archived wording, partly unrendered).",
+      "text": "One month from the day after the day on which the unemployment office sent the dossier back.",
       "evidenceIds": ["e2"]
     },
     {
-      "text": "The last day of the re-filing period may not fall before the last day of the article 92 period.",
-      "evidenceIds": ["e3"]
+      "text": "The last day of that period may not fall before the last day of the period of art. 92, § 2.",
+      "evidenceIds": ["e7"]
     }
   ],
   "quantities": [
     {
-      "text": "Additional period of two months where temporary impossibility is recognised.",
-      "evidenceIds": ["e4"]
+      "text": "One month; a further two months; the end of the fifth month.",
+      "evidenceIds": ["e2", "e4", "e6"]
     }
   ],
   "limitations": [
-    "Archived consolidated Justel text of the ministerial decree of 26 November 1991 (text updated to 23-10-2026); the passage has no recorded versionId. Verify the current consolidated version, later amendments and transitional rules (including those of the Law of 18 July 2025 in force 1 March 2026) and the authentic Belgian Official Gazette publication before relying on it.",
-    "The archived text renders 'één maand' with unreadable characters; the one-month figure is read from context and must be checked in the authentic text.",
-    "Payment-institution and RVA/ONEM procedure; no direct employer or Flie obligation follows from this passage.",
-    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or deadlines."
+    "Ministerial decree of 26 November 1991, read in the archived Justel consolidation updated to 23 October 2026. The Gazette text, later amendments and the transitional rules of the Act of 18 July 2025 were not checked.",
+    "The rule binds the payment institution and the unemployment office. It gives an employer no direct duty.",
+    "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "secondOpinions": [
     {
@@ -92,14 +129,6 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
     }
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "d578e473e8c422c36d4e00f7d0182888b396f6609a9bf4a0da81aeda63920b22",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 93 of the ministerial decree of 26 November 1991 was read in full and is quoted correctly, but the C51 return and re-filing periods bind the unemployment office and the payment institution. Rejected as of no use to a company running Flie."
-  }
+  "review": null,
+  "authorityType": "LEGISLATION"
 }
