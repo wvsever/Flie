@@ -1251,6 +1251,45 @@ class ImprovementRoutingTests(unittest.TestCase):
         snap["results"] = []
         self.assertEqual(improvement.plan(snap, package)["items"][0]["route"], "RECHECK")
 
+    def test_later_completed_correction_supersedes_an_old_block_for_planning_only(self):
+        from legalfactory import improvement
+        digest = "a" * 64
+
+        def route(*reviews, blocked_at="2026-12-13T18:21:15Z"):
+            snap, package = self.make()
+            package["members"] = [{"id": pid(1), "digest": digest}]
+            old = {"phase": "INITIAL_REVIEW", "items": [], "blocked": [
+                {"propositionId": pid(1), "inputSha256": digest, "reason": "context not read"}]}
+            if blocked_at:
+                old["completedAt"] = blocked_at
+            snap["results"] = [("old.json", old)] + [
+                (f"new-{n}.json", {"phase": "INITIAL_REVIEW", "completedAt": at, "blocked": [], "items": [
+                    {"propositionId": pid(1), "inputSha256": bound, "disposition": disposition, "findings": findings}]})
+                for n, (at, disposition, findings, bound) in enumerate(reviews)]
+            before = json.dumps(snap, sort_keys=True)
+            row = improvement.plan(snap, package)["items"][0]
+            self.assertEqual(json.dumps(snap, sort_keys=True), before)
+            return row
+
+        finding, later = [{"id": "f1"}], "2026-12-23T10:58:39Z"
+        for disposition in ("CORRECT", "SPLIT", "MERGE", "SUPERSEDE"):
+            with self.subTest(disposition=disposition):
+                row = route((later, disposition, finding, digest))
+                self.assertEqual(row["route"], "IMPROVE")
+                block = next(o for o in row["reviewResults"] if o["disposition"] == "BLOCKED")
+                self.assertEqual((block["blockedReason"], block["supersededBy"]), ("context not read", ["new-0.json"]))
+        for name, reviews, at in (
+                ("earlier correction", [("2026-12-12T00:00:00Z", "CORRECT", finding, digest)], "2026-12-13T18:21:15Z"),
+                ("same time", [(later, "CORRECT", finding, digest)], later),
+                ("undated block", [(later, "CORRECT", finding, digest)], None),
+                ("other revision", [(later, "CORRECT", finding, "b" * 64)], "2026-12-13T18:21:15Z"),
+                ("no finding", [(later, "CORRECT", [], digest)], "2026-12-13T18:21:15Z"),
+                ("pass", [(later, "PASS", finding, digest)], "2026-12-13T18:21:15Z"),
+                *((d, [(later, "CORRECT", finding, digest), ("2026-12-23T12:00:00Z", d, finding, digest)],
+                   "2026-12-13T18:21:15Z") for d in ("CONFLICT", "NEEDS_HUMAN", "INCOMPLETE", "REJECT"))):
+            with self.subTest(name=name):
+                self.assertEqual(route(*reviews, blocked_at=at)["route"], "RECHECK")
+
     def test_invalid_inputs_fail_closed(self):
         from legalfactory import improvement
         snap, package = self.make()
@@ -1461,6 +1500,46 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
         args[0]["results"].append(("other.json", other))
         row = improvement.remediation_plan(*args)["items"][0]
         self.assertEqual(row["reasons"], ["UNRESOLVED_REVIEW_DISPOSITION"])
+
+    def test_later_correction_supersedes_an_old_block_of_a_rejected_record(self):
+        from legalfactory import improvement
+        for corrected_at, expected in (("2026-12-14T09:00:00Z", []), ("2026-12-12T09:00:00Z", ["BLOCKED_REVIEW"]),
+                                       (None, ["BLOCKED_REVIEW"])):
+            with self.subTest(corrected_at=corrected_at):
+                args = self.make()
+                correction = dict(args[0]["results"][0][1])
+                if corrected_at:
+                    correction["completedAt"] = corrected_at
+                blocked = {"phase": "INITIAL_REVIEW", "completedAt": "2026-12-13T09:00:00Z", "items": [], "blocked": [
+                    {"propositionId": pid(1), "inputSha256": "a" * 64, "reason": "deferred"}]}
+                args[0]["results"] = [(args[0]["results"][0][0], correction), ("review/blocked.json", blocked)]
+                row = improvement.remediation_plan(*args)["items"][0]
+                self.assertEqual(row["reasons"], expected)
+                self.assertEqual([b["blockedReason"] for b in row["supersededBlockedReviews"]],
+                                 [] if expected else ["deferred"])
+
+    def test_explained_source_gaps_bind_the_improvement(self):
+        from legalfactory import improvement
+        plan = improvement.remediation_plan(*self.explained())
+        self.assertEqual(plan["items"][0]["openSourceGaps"], ["act-2025"])
+        targets = plan["packages"][0]["findingTargets"]
+        self.assertEqual([t["openSourceGaps"] for t in targets], [["act-2025"]])
+        claim = {"fence": 7, "findingTargets": targets}
+        target = targets[0]
+        item = {"propositionId": pid(1), "inputSha256": "a" * 64,
+                "findings": [dict(target["finding"], resolutionNote="Still open.")],
+                "findingMappings": [dict({k: target[k] for k in (
+                    "observationId", "originResultReference", "originResultSha256", "originFindingId",
+                    "originFindingSha256")}, improvementFindingId="f1")]}
+        result = {"remediationClaim": {"fence": 7, "findingTargetsSha256": queue.sha(targets)}, "items": [item]}
+        with self.assertRaisesRegex(ValueError, "open source gap.*act-2025"):
+            improvement.validate_claim_mapping(result, claim)
+        for account in ({"unreadSources": ["act-2025"]}, {"notes": "act-2025: read article 4 (p-1)."}):
+            with self.subTest(account=account):
+                improvement.validate_claim_mapping(dict(result, items=[dict(item, **account)]), claim)
+        # Records that do not use an explanation keep their existing targets and hashes.
+        ordinary = improvement.remediation_plan(*self.make())["packages"][0]["findingTargets"]
+        self.assertNotIn("openSourceGaps", ordinary[0])
 
     def test_current_unexplained_conclusion_that_contradicts_an_explained_one_blocks(self):
         from legalfactory import improvement, quality

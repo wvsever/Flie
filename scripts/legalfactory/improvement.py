@@ -3,6 +3,25 @@ from . import (claims, history_reconciliation, pilot, protocol, queue, quality, 
                temporal_restoration)
 
 
+# Dispositions of a completed review that ask for a correction, and those that leave the record unresolved.
+CORRECTING = frozenset({"CORRECT", "SPLIT", "MERGE", "SUPERSEDE"})
+UNRESOLVED = frozenset({"CONFLICT", "NEEDS_HUMAN", "INCOMPLETE", "REJECT"})
+
+
+def superseding_corrections(blocked_at, corrections):
+    """Completed reviews that asked for a correction after a review reported itself blocked.
+
+    `corrections` holds (completedAt, result) of reviews of the same digest. This only lets
+    a correction be planned: the blocked review stays an objection to that digest, and a
+    corrected digest still needs its own independent final review. A later PASS never
+    supersedes a block, and an undated or simultaneous review proves no order.
+    """
+    if not blocked_at:
+        return []
+    return sorted({name for at, name in corrections
+                   if at and protocol._instant(at) > protocol._instant(blocked_at)})
+
+
 def plan(snap, package, follow_up=()):
     """Partition a pinned package into edit, no-edit, recheck and excluded records.
 
@@ -24,9 +43,9 @@ def plan(snap, package, follow_up=()):
         if result["phase"] == "IMPROVEMENT":
             continue
         for item in result["items"]:
-            by_id.setdefault(item["propositionId"], []).append((name, item, False))
+            by_id.setdefault(item["propositionId"], []).append((name, item, False, result.get("completedAt")))
         for item in result["blocked"]:
-            by_id.setdefault(item["propositionId"], []).append((name, item, True))
+            by_id.setdefault(item["propositionId"], []).append((name, item, True, result.get("completedAt")))
     for member in members:
         pid = member["id"]
         pinned = member.get("digest", member.get("sha256"))
@@ -35,17 +54,26 @@ def plan(snap, package, follow_up=()):
         rec = records.get(pid)
         digest = rec["digest"] if rec else None
         observations = []
-        for name, item, blocked in by_id.get(pid, []):
-            if item.get("inputSha256", digest) != digest:
-                continue
-            observations.append({
+        reviews = [row for row in by_id.get(pid, []) if row[1].get("inputSha256", digest) == digest]
+        corrections = [(at, name) for name, item, blocked, at in reviews
+                       if not blocked and item["disposition"] in CORRECTING and item.get("findings")]
+        unresolved = [(at, name) for name, item, blocked, at in reviews
+                      if not blocked and item["disposition"] in UNRESOLVED]
+        for name, item, blocked, at in reviews:
+            observation = {
                 "result": name,
                 "disposition": "BLOCKED" if blocked else item["disposition"],
                 "findingIds": [f["id"] for f in item.get("findings", [])],
-            })
+            }
+            if blocked:
+                observation["blockedReason"] = item.get("reason", "")
+                # A review that is again unresolved after the block keeps the recheck route.
+                observation["supersededBy"] = ([] if superseding_corrections(at, unresolved)
+                                               else superseding_corrections(at, corrections))
+            observations.append(observation)
         observations.sort(key=lambda o: o["result"])
         findings = any(o["findingIds"] for o in observations)
-        blocked = any(o["disposition"] == "BLOCKED" for o in observations)
+        blocked = any(o["disposition"] == "BLOCKED" and not o["supersededBy"] for o in observations)
         nonpass = any(o["disposition"] != "PASS" for o in observations)
         if rec is None or digest != pinned:
             route, reason = "RECHECK", "missing or changed package revision"
@@ -92,14 +120,14 @@ def source_blockers(sidecar, item, explained=False):
     that exception. Free-text gaps have no finer safe classification.
 
     The gaps of an explained review do not block planning, because reading those
-    sources is part of the correction. They stay listed for the improver and the
-    final reviewer; planning never records them as read or resolved.
+    sources is part of the correction. They are marked `openForCorrection`: the
+    improver must account for each one, and planning never records them as read.
     """
     refs = {}
     def add(source, category, scope, blocks):
         key = (source, category, scope)
         refs[key] = {"source": source, "category": category, "scope": scope,
-                     "blocksConstructionCorrection": blocks and not explained,
+                     "blocksConstructionCorrection": blocks,
                      "requiresIndependentReview": True}
     for scope, dimension in sidecar["dimensions"].items():
         for source in dimension["missingSources"]:
@@ -115,8 +143,9 @@ def source_blockers(sidecar, item, explained=False):
             add(finding["missingSource"], "OPEN_FINDING_SOURCE_GAP", finding["id"], True)
     blocking_sources = {v["source"] for v in refs.values() if v["blocksConstructionCorrection"]}
     for v in refs.values():
-        if v["source"] in blocking_sources:
-            v["blocksConstructionCorrection"] = True
+        v["blocksConstructionCorrection"] = v["source"] in blocking_sources and not explained
+        if explained:
+            v["openForCorrection"] = v["source"] in blocking_sources
     return [refs[k] for k in sorted(refs)]
 
 
@@ -134,6 +163,8 @@ def finding_targets(items):
                 "originResultSha256": f["resultSha256"], "originFindingId": f["findingId"],
                 "originFindingSha256": f["findingSha256"], "finding": f["finding"],
                 "assessmentIds": [], "subcodes": [],
+                # Every gap of the record, so that the claim and its submission stay bound to it.
+                **({"openSourceGaps": item["openSourceGaps"]} if item.get("openSourceGaps") else {}),
             })
             target["assessmentIds"].append(f["assessmentId"])
             target["subcodes"].append(f["subcode"])
@@ -196,6 +227,12 @@ def validate_claim_mapping(result, claim):
         by_pid.setdefault(t["propositionId"], {})[t["observationId"]] = t
     for item in result["items"]:
         expected = by_pid.get(item["propositionId"], {})
+        gaps = {gap for t in expected.values() for gap in t.get("openSourceGaps", [])}
+        unaccounted = sorted(gap for gap in gaps - set(item.get("unreadSources", []))
+                             if gap not in item.get("notes", ""))
+        if unaccounted:
+            raise ValueError("improvement must list every open source gap in unreadSources, or quote it in notes "
+                             "with how it was read: " + "; ".join(unaccounted)[:1000])
         mappings = item.get("findingMappings", [])
         if len(mappings) != len(expected) or {m["observationId"] for m in mappings} != expected.keys():
             raise ValueError("improvement must map every authorized finding exactly once")
@@ -227,24 +264,54 @@ def index_review_blockers(results, selected):
         for blocked in result["blocked"]:
             pid = blocked["propositionId"]
             if pid in selected:
-                by_id.setdefault(pid, []).append((ref, blocked, "BLOCKED_REVIEW"))
+                by_id.setdefault(pid, []).append((ref, blocked, "BLOCKED_REVIEW", result.get("completedAt")))
         for item in result["items"]:
             pid = item["propositionId"]
-            if pid in selected and item["disposition"] in ("CONFLICT", "NEEDS_HUMAN", "INCOMPLETE", "REJECT"):
-                by_id.setdefault(pid, []).append((ref, item, "UNRESOLVED_REVIEW_DISPOSITION"))
+            if pid in selected and item["disposition"] in UNRESOLVED:
+                by_id.setdefault(pid, []).append(
+                    (ref, item, "UNRESOLVED_REVIEW_DISPOSITION", result.get("completedAt")))
     return by_id
 
 
-def review_blocker_reasons(index, pid, digest, rechecked, explained=frozenset()):
+def index_corrections(results, selected):
+    """(completedAt, result) of every completed review that asks for a correction, per exact digest."""
+    selected, index = set(selected), {}
+    for name, result in results:
+        if result["phase"] == "IMPROVEMENT":
+            continue
+        for item in result["items"]:
+            if (item["propositionId"] in selected and item["disposition"] in CORRECTING and item.get("findings")):
+                index.setdefault((item["propositionId"], item["inputSha256"]), []).append(
+                    (result.get("completedAt"), source_recheck.result_ref(name)))
+    return index
+
+
+def superseded_blocked_reviews(index, corrections, pid, digest):
+    """Blocked reviews of this digest that a later completed review answered with a correction.
+
+    Unlike the ordinary route, later unresolved reviews need no check here: each one
+    blocks remediation itself unless an authenticated reconciliation explains it.
+    """
+    out = {}
+    for ref, row, reason, at in index.get(pid, []):
+        if reason == "BLOCKED_REVIEW" and row.get("inputSha256", digest) == digest:
+            later = superseding_corrections(at, corrections.get((pid, digest), []))
+            if later:
+                out[ref] = {"resultReference": ref, "blockedReason": row.get("reason", ""), "supersededBy": later}
+    return out
+
+
+def review_blocker_reasons(index, pid, digest, rechecked, explained=frozenset(), superseded=frozenset()):
     """An explanation clears only an explained REJECT or INCOMPLETE, never an escalation."""
-    return {reason for ref, row, reason in index.get(pid, [])
+    return {reason for ref, row, reason, _ in index.get(pid, [])
             if ref not in rechecked and row.get("inputSha256", digest) == digest
+            and not (reason == "BLOCKED_REVIEW" and ref in superseded)
             and not (reason == "UNRESOLVED_REVIEW_DISPOSITION" and ref in explained
                      and row["disposition"] in EXPLAINABLE)}
 
 
 # Dispositions that a verified reconciliation may explain for correction planning.
-# CONFLICT, NEEDS_HUMAN and blocked reviews always keep their own route.
+# CONFLICT and NEEDS_HUMAN always keep their own route.
 EXPLAINABLE = frozenset({"REJECT", "INCOMPLETE"})
 
 
@@ -354,6 +421,7 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
     candidate_index = source_recheck.CandidateIndex(snap.get("sources", {}), indexed_sources)
     result_index = ReviewResultIndex(read_record)
     review_blockers = index_review_blockers(snap["results"], selected)
+    corrections = index_corrections(snap["results"], selected)
     explanations = explained_results(projection, read_record)
     items = []
     for pid in sorted(selected):
@@ -362,6 +430,7 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
         reasons, findings, blockers, targets = [], [], [], []
         explained = explanations.get((pid, digest), {})
         planning = []
+        superseded = superseded_blocked_reviews(review_blockers, corrections, pid, digest)
         if not rec or not q or digest != pins[pid] or q["propositionDigest"] != digest:
             reasons.append("STALE_OR_MISSING_REVISION")
         elif rec["lifecycle"] != "ACTIVE" or rec["status"] != "REJECTED" or not inv:
@@ -413,10 +482,10 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                 blockers.extend(dict(g, assessmentId=a["id"]) for g in gaps)
                 if any(g["blocksConstructionCorrection"] for g in gaps):
                     reasons.append("MISSING_OR_UNREAD_SOURCE")
-                if (item["disposition"] in ("CONFLICT", "INCOMPLETE", "NEEDS_HUMAN", "REJECT")
+                if (item["disposition"] in UNRESOLVED
                         and not (result_ref in explained and item["disposition"] in EXPLAINABLE)):
                     reasons.append("UNRESOLVED_REVIEW_DISPOSITION")
-                if item["disposition"] not in ("CORRECT", "SPLIT", "MERGE", "SUPERSEDE"):
+                if item["disposition"] not in CORRECTING:
                     continue
                 for f in a["findingSubcodes"]:
                     detail = next(x for x in item["findings"] if x["id"] == f["findingId"])
@@ -429,7 +498,7 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                                          "findingSha256": queue.sha(detail), "finding": detail})
             # Also respect current blockers and disputed reviews not linked by a sidecar.
             reasons.extend(sorted(review_blocker_reasons(
-                review_blockers, pid, digest, rechecked, explained)))
+                review_blockers, pid, digest, rechecked, explained, superseded)))
             if not findings:
                 reasons.append("NO_LINKED_MATERIAL_REMEDIATION_FINDING")
             # Historical sidecars may be stale precisely because their sources changed.
@@ -460,6 +529,8 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                       "retrievalPromotionAuthorized": False,
                       "planningOnlyAssessments": sorted(a["id"] for a in planning),
                       "historyReconciliations": sorted(set().union(*explained.values())),
+                      "supersededBlockedReviews": [superseded[ref] for ref in sorted(superseded)],
+                      "openSourceGaps": sorted({b["source"] for b in blockers if b.get("openForCorrection")}),
                       "recheckTargets": sorted(targets, key=lambda x: x["assessmentId"]),
                       "sourceBlockers": sorted(blockers, key=lambda b: (b["assessmentId"], b["source"],
                                                                         b["category"], b["scope"]))})

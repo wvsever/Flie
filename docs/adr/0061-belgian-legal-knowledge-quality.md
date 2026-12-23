@@ -23,9 +23,9 @@ The [LR7 implementation contract](../legal-knowledge/review/quality-dimensions.m
 
 Assessment sidecars and reviewer attestations remain immutable. The applicability date is the sidecar's original `asOf`; the linked review's completion date is distinct. A current projection may reuse a previous assessment only after existing source, evidence, dependency, proposition and policy bindings are checked and the bound legal timeline remains valid. Legacy records without explicit legal-date coverage, unknown dates or unresolved transitional clauses require reassessment for cross-date reuse. Scheduled commencement, application, expiry and repeal boundaries invalidate affected projections at the boundary, including those of bound dependencies. Reproduce historical projections from the pinned corpus/source/policy snapshot and explicit projection date; do not use reviews completed after that date. Publisher text-version dates do not prove legal force. No readiness, rejection history, claims, or final-review requirement changes.
 
-## Proposed amendment — correction planning for explained records (23 December 2026)
+## Amendment — correction planning for explained and previously blocked records (23 December 2026)
 
-Status: proposed; the owner has not accepted it. It takes effect only if the pull request that contains it merges.
+Status: asked to accept or reject the first draft, the owner replied "Analyse and fix it" on 23 December 2026. This is the reviewed and corrected version. It takes effect when the pull request that contains it merges, and reverting that pull request restores the stricter planning.
 
 An assessment of a record without verified legal dates counts only on its own `asOf` date. LR7-D planning required a current assessment, so on 23 December 2026 it offered none of the 1,184 rejected records for correction.
 
@@ -34,6 +34,8 @@ For LR7-D planning only, `remediation.plan` and `remediation.discover` may use a
 - An authenticated, current and undisputed history reconciliation with outcome JUSTIFIED_DIFFERENCE or VERIFIED_RECONCILIATION covers its review result.
 - Missing legal dates are its only stale reason. A changed proposition, source, dependency or policy, or a passed legal date, still excludes it.
 
-The explanation also clears an explained REJECT or INCOMPLETE review as a planning blocker. The missing sources of an explained review stay listed but no longer block planning, because reading them is part of the correction. CONFLICT, NEEDS_HUMAN, blocked reviews, unexplained adverse reviews, contradicting current assessments and live claims still block.
+The explanation also clears an explained REJECT or INCOMPLETE review as a planning blocker. The missing sources of an explained review stay listed but no longer block planning, because reading them is part of the correction. The claim carries them, and a submitted correction must list each one as still unread or state how it was read. CONFLICT, NEEDS_HUMAN, unexplained adverse reviews, contradicting current assessments and live claims still block.
+
+A blocked review reports work that was not done; it is not a legal finding. In `improvement.plan` and LR7-D planning, it therefore no longer stops a correction that a later completed review of the same digest asks for with a finding. A later PASS does not lift it, and in `improvement.plan` a still later CONFLICT, NEEDS_HUMAN, INCOMPLETE or REJECT keeps the record on RECHECK. The blocked review stays in history and remains an objection to accepting that digest.
 
 This does not make an old assessment current in any other view. The record stays REJECTED and restricted. The exclusive IMPROVER claim, the finding mapping, the evidence required for a resolved finding and the independent final review of the corrected text are unchanged.
