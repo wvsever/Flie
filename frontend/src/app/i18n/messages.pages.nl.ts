@@ -1763,6 +1763,7 @@ export const pagesNl: PageMessages = {
     'Minuten blijven op de dag waarop ze gewerkt zijn. Uren die een werknemer als inhaalrust neemt, worden betaald wanneer de rust wordt toegekend (koninklijk besluit nr. 213, art. 7); je loonbureau past dat toe. Voor zaterdagen wordt de toeslag van 50% toch betaald wanneer de uren gepresteerd worden.',
   'payroll.periodEmpty': 'Nog geen goedgekeurde uren of verlof in deze periode.',
   'payroll.agencyLink': 'Facturen van uitzendkantoren: de gefactureerde uren naast de goedgekeurde',
+  'payroll.weatherLink': 'Uren verloren door weerstilstand, per maand',
   'agency.title': 'Facturen van uitzendkantoren',
   'agency.hint':
     'Typ de uren die de factuur van een uitzendkantoor per werknemer vermeldt, vergelijk ze met de uren die in Flie goedgekeurd zijn en aanvaard of betwist elk verschil met een opmerking.',
@@ -1823,6 +1824,7 @@ export const pagesNl: PageMessages = {
   'payroll.kind.public-holiday': 'Feestdag in een vakantie',
   'payroll.kind.rest-day': 'Rustdag in een vakantie (PC 124)',
   'payroll.kind.construction-catch-up-rest': 'Inhaalrust bouw (PC 124)',
+  'payroll.kind.weather-stop': 'Slecht weer na aanvang van het werk (bouw)',
   'payroll.mappingTitle': 'Loonkoppeling',
   'payroll.mappingIntro':
     'Vul per soort uren de code in die je loonverwerker gebruikt; Flie kent de codes van geen enkele verwerker. Een bewaarde versie verandert nooit: om een code te wijzigen bewaar je een nieuwe versie vanaf een latere maandag.',
@@ -3798,6 +3800,7 @@ export const pagesNl: PageMessages = {
   'invoiceExport.failed': 'De export is gestopt voor hij klaar was. Probeer opnieuw.',
   // The site diary (BC7, ADR 0051).
   'sites.diary': 'Werfdagboek',
+  'sites.weatherStop': 'Weerstilstand',
   'sites.jumpTo': 'Op deze pagina',
   'diary.back': 'Terug naar de werf',
   'diary.title': 'Werfdagboek',
@@ -3846,6 +3849,64 @@ export const pagesNl: PageMessages = {
     'Iemand heeft de notitie van deze dag intussen gewijzigd. Open de dag opnieuw om ze te zien.',
   'diary.error.window':
     'Een notitie kan alleen worden geschreven voor vandaag en de zes dagen ervoor.',
+  // Weather stops (BC6, ADR 0091).
+  'weatherStop.title': 'Weerstilstand',
+  'weatherStop.offline':
+    'Geen verbinding. Wat u hier invult, blijft op deze telefoon en wordt later verzonden.',
+  'weatherStop.saved': 'Geregistreerd.',
+  'weatherStop.rejected': 'Een wijziging is niet aanvaard: {reason}',
+  'weatherStop.since': 'stilgelegd sinds {from}',
+  'weatherStop.between': 'stilgelegd van {from} tot {to}',
+  'weatherStop.recordedBy': 'Geregistreerd door {name}',
+  'weatherStop.waiting': 'wacht op verzending',
+  'weatherStop.withdrawn': 'Per vergissing geregistreerd. Telt nergens mee.',
+  'weatherStop.crewLater':
+    'De ploeg wordt uit de planning en de geregistreerde tijd gehaald zodra dit in Flie aankomt.',
+  'weatherStop.kept':
+    'De ploeg moest beschikbaar blijven, met een taak onder beschutting of beschermkledij',
+  'weatherStop.resumeTime': 'Werk hervat om',
+  'weatherStop.resume': 'Werk hervatten',
+  'weatherStop.changeResume': 'Tijdstip wijzigen',
+  'weatherStop.withdraw': 'Per vergissing geregistreerd',
+  'weatherStop.otherWork': 'Ander open werk op deze werf',
+  'weatherStop.otherWorkHint': 'Een suggestie: misschien kan hier iets onder beschutting.',
+  'weatherStop.new': 'Een weerstilstand registreren',
+  'weatherStop.time': 'Werk stilgelegd om',
+  'weatherStop.crew': 'Wie werd stilgelegd',
+  'weatherStop.record': 'Weerstilstand registreren',
+  'weatherStop.planned': 'gepland {times}',
+  'weatherStop.notPlanned': 'hier niet gepland',
+  'weatherStop.started': 'begonnen om {time}',
+  'weatherStop.notStarted': 'geen begin geregistreerd',
+  'weatherStop.lost': '{hours} geplande uren verloren',
+  'weatherStop.workedDuring': '{hours} geregistreerd tijdens de stilstand',
+  'weatherStop.noStart': 'geen begin geregistreerd vóór de stilstand, kijk dit na',
+  'weatherStop.noPlan': 'niets gepland tijdens de stilstand',
+  'weatherStop.left':
+    'Vertrokken vóór de hervatting terwijl beschikbaar blijven gevraagd was. Art. 4: het halve loon is misschien niet verschuldigd; vraag het na bij de loonadministratie.',
+  'weatherStop.hoursHint':
+    'Verloren uren zijn de geplande uren tijdens de stilstand, min de tijd die toen geregistreerd is. Geplande pauzes gaan er niet af. Flie toont geen bedragen en beslist niets over loon.',
+  'weatherStop.law.unknown':
+    'Staat de normale activiteit van uw bedrijf op de lijst van het koninklijk besluit van 16 december 1981, dan behoudt een arbeider die al begonnen was het dagloon. Uw sociaal secretariaat kan dit bevestigen; het antwoord vult u in bij Instellingen, Bedrijfskeuzes.',
+  'weatherStop.law.yes':
+    'Koninklijk besluit van 16 december 1981: een arbeider die al begonnen was, behoudt het dagloon. De werkgever mag de helft betalen voor de verloren uren als het fonds voor bestaanszekerheid de rest betaalt.',
+  'weatherStop.law.no':
+    'Uw bedrijf antwoordde dat zijn normale activiteit niet op de lijst van het koninklijk besluit van 16 december 1981 staat. Vraag de loonadministratie hoe de verloren uren betaald worden.',
+  'weatherStop.error.stale':
+    'Iemand wijzigde deze weerstilstand intussen. Bekijk hem opnieuw en herhaal uw wijziging.',
+  'weatherStop.error.window':
+    'Een weerstilstand kan geregistreerd of gewijzigd worden voor vandaag en de zes dagen ervoor.',
+  'weatherStop.error.notAtSite':
+    'Iemand die gekozen is, was die dag niet gepland, ingedeeld of geregistreerd op deze werf.',
+  'weatherStop.error.beforeStop': 'Het werk hervat nadat het stilviel. Kijk het tijdstip na.',
+  'weatherStop.error.noCrew': 'Niemand was die dag op deze werf gepland of geregistreerd.',
+  'weatherMonth.title': 'Uren verloren door weerstilstand',
+  'weatherMonth.intro':
+    'Per arbeider en maand, uit de stilstanden die op de werf geregistreerd zijn.',
+  'weatherMonth.total': '{hours} uren verloren',
+  'weatherMonth.none': 'Geen weerstilstand geregistreerd in deze maand.',
+  'weatherMonth.note':
+    'Dit zijn dagen waarop het werk begonnen was en dan stilviel. Dagen waarop niemand kon beginnen, staan niet in deze lijst. Flie stuurt niets naar de RVA of het fonds voor bestaanszekerheid.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Facturen',
   'invoices.hint':
@@ -4291,4 +4352,13 @@ export const pagesNl: PageMessages = {
     'Het koninklijk besluit van 30 juli 2010, art. 2, vraagt een kennisgeving “ten laatste vier werkdagen op voorhand” en zegt niet welke dagen werkdagen zijn. Infoblad E21 van de RVA telt zaterdag wel en zondag niet; dat is een richtlijn, geen wet. Een schorsing vanaf maandag 11 januari 2027 geeft woensdag 6 januari volgens E21 en dinsdag 5 januari van maandag tot vrijdag.',
   'choices.economic.who': 'Je sociaal secretariaat, boekhouder of advocaat.',
   'choices.economic.link': 'De pagina economische werkloosheid openen',
+  'choices.weather.title': 'Weerstilstand: staat uw werk op de lijst van 1981?',
+  'choices.weather.question':
+    'Staat de normale activiteit van uw bedrijf op de lijst van het koninklijk besluit van 16 december 1981?',
+  'choices.weather.unknown': 'Nog niet bekend',
+  'choices.weather.yes': 'Ja, ze staat op de lijst',
+  'choices.weather.no': 'Nee, ze staat niet op de lijst',
+  'choices.weather.law':
+    'Het besluit gaat over arbeiders die door slecht weer moeten stoppen nadat ze begonnen zijn. Op de lijst staan bijvoorbeeld grondwerken, funderingen, wegen, metsel- en betonwerk, afbraak, steigerbouw en dakwerken. Schilderen, tegelwerk, pleisterwerk en schrijnwerk staan er niet op. Bij “Nee” laat Flie de verloren uren uit het loonbestand.',
+  'choices.weather.who': 'Uw sociaal secretariaat.',
 };

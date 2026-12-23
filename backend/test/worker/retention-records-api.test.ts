@@ -354,6 +354,43 @@ describe('nightly sweep of plans, work orders and audit events', () => {
     });
   });
 
+  it('deletes weather stops dated before the boundary day with their crew, history and audit events', async () => {
+    const boundary = cutoff();
+    const entry = async (date: string): Promise<string> => {
+      const id = crypto.randomUUID();
+      await env.DB.batch([
+        env.DB.prepare(
+          "INSERT INTO weather_stops (id, worksite_id, stop_date, weather, stopped_at, recorded_by, recorded_at, updated_at) VALUES (?, ?, ?, 'rain', ?, ?, ?, ?)",
+        ).bind(id, HARBOUR, date, on(date), DEMO.admin, on(date), on(date)),
+        env.DB.prepare(
+          "INSERT INTO weather_stop_workers (stop_id, worker_id, planned) SELECT ?, id, '[]' FROM workers LIMIT 1",
+        ).bind(id),
+        env.DB.prepare(
+          "INSERT INTO weather_stop_changes (id, stop_id, action, actor_user_id, version_after, occurred_at) VALUES (?, ?, 'keep-available', ?, 2, ?)",
+        ).bind(crypto.randomUUID(), id, DEMO.admin, on(date)),
+      ]);
+      await audit('weather-stop.record', 'weather-stop', id, on(date));
+      return id;
+    };
+    const old = await entry(addDays(boundary, -1));
+    const kept = await entry(boundary);
+    await setPeriods(admin, { planYears: 1 });
+    await runMaintenance();
+
+    for (const [id, left] of [
+      [old, 0],
+      [kept, 1],
+    ] as const) {
+      expect(await count('weather_stops', 'id = ?', id)).toBe(left);
+      expect(await count('weather_stop_workers', 'stop_id = ?', id)).toBe(left);
+      expect(await count('weather_stop_changes', 'stop_id = ?', id)).toBe(left);
+      expect(
+        await count('audit_events', "resource_type = 'weather-stop' AND resource_id = ?", id),
+      ).toBe(left);
+    }
+    expect(await lastSweep()).toMatchObject({ plans: { weatherStops: 1, auditEvents: 1 } });
+  });
+
   it('deletes accepted work orders past the period with photos, objects, history and audit events, and never open ones', async () => {
     const boundary = cutoff();
     const old = await workOrder('accepted', addDays(boundary, -1));

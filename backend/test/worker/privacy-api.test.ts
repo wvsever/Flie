@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const WEATHER_STOP = 'd0e1f2a3-0000-4000-8000-00000000d001';
 const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
 const KIM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03';
 const VAN = 'c0a80101-0000-4000-8000-00000000a001';
@@ -173,6 +174,13 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO site_diary_entries (id, worksite_id, diary_date, weather, note, updated_by, created_at, updated_at) VALUES (?, ?, '2026-06-02', NULL, 'Admin only (demo)', ?, ?, ?)",
     ).bind(crypto.randomUUID(), HARBOUR, DEMO.admin, at, at),
+    // A weather stop Robin recorded that also covered them (BC6, ADR 0091).
+    env.DB.prepare(
+      "INSERT INTO weather_stops (id, worksite_id, stop_date, weather, stopped_at, recorded_by, recorded_at, updated_at) VALUES (?, ?, '2026-06-01', 'rain', '2026-06-01T08:00:00.000Z', ?, ?, ?)",
+    ).bind(WEATHER_STOP, HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO weather_stop_workers (stop_id, worker_id, planned) VALUES (?, ?, '[]')",
+    ).bind(WEATHER_STOP, ROBIN),
     // A snag Robin recorded (BC19), named a party for and photographed.
     env.DB.prepare(
       "INSERT INTO snags (id, worksite_id, location, description, state, version, recorded_by, recorded_at, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c001', ?, 'Hall (demo)', 'Paint chipped (demo)', 'open', 2, ?, ?, ?)",
@@ -295,6 +303,8 @@ describe('personal data export', () => {
         'sessions',
         'shifts',
         'siteDiaryEntries',
+        'weatherStops',
+        'weatherStopsRecorded',
         'siteLinks',
         'snagChanges',
         'snagPhotos',

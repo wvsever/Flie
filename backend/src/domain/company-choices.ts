@@ -35,6 +35,12 @@ export const CHOICE_ADVICES: readonly ChoiceAdvice[] = [
   'lawyer',
   'other',
 ];
+/**
+ * Whether the company's normal activity is on the list of art. 1 of the royal decree of
+ * 16 December 1981 on wages lost to bad weather (BC6, ADR 0091), or null (not known, the default).
+ */
+export type WeatherListActivity = 'yes' | 'no';
+export const WEATHER_LIST_ACTIVITIES: readonly WeatherListActivity[] = ['yes', 'no'];
 export const WITHHOLDING_YEARS_MIN = 1;
 export const WITHHOLDING_YEARS_MAX = 30;
 
@@ -72,6 +78,11 @@ export interface CompanyChoiceValues {
   readonly economicNoticeCount: EconomicNoticeCount | null;
   /** On whose advice the count was chosen, where given. */
   readonly economicNoticeAdvice: ChoiceAdvice | null;
+  /**
+   * Whether the 1981 decree's list covers the company's work, as the company answers. Null only
+   * changes wording; 'no' also keeps hours lost to a weather stop out of the payroll file.
+   */
+  readonly weatherListActivity: WeatherListActivity | null;
 }
 
 /** The six worker-screen choices, in page order; one card on the page holds them. */
@@ -115,7 +126,8 @@ export type ChoiceCard =
   | 'invoiceArchive'
   | 'workerInvoiceFields'
   | 'workerScreens'
-  | 'economicNotice';
+  | 'economicNotice'
+  | 'weatherList';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -125,6 +137,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'workerInvoiceFields',
   'workerScreens',
   'economicNotice',
+  'weatherList',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -156,6 +169,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerSignature: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
+  weatherListActivity: null,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -169,6 +183,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     workerInvoiceFields: null,
     workerScreens: null,
     economicNotice: null,
+    weatherList: null,
   },
   version: 0,
 };
@@ -177,8 +192,8 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `paymentYears`, `workerInvoiceFields`, a worker-screen choice or the economic-unemployment count,
- * from a page saved before that choice existed, keeps the current value; null clears the count to
+ * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the economic-unemployment count or
+ * the weather-list answer, from a page saved before that choice existed, keeps the current value; null clears the count to
  * unknown.
  */
 export function readChoiceValues(
@@ -230,6 +245,13 @@ export function readChoiceValues(
     'economicNoticeAdvice' in body ? body['economicNoticeAdvice'] : current.economicNoticeAdvice;
   if (advice !== null && !(CHOICE_ADVICES as readonly unknown[]).includes(advice))
     return { ok: false, field: 'economicNoticeAdvice' };
+  const weatherList =
+    'weatherListActivity' in body ? body['weatherListActivity'] : current.weatherListActivity;
+  if (
+    weatherList !== null &&
+    !(WEATHER_LIST_ACTIVITIES as readonly unknown[]).includes(weatherList)
+  )
+    return { ok: false, field: 'weatherListActivity' };
   return {
     ok: true,
     values: {
@@ -244,6 +266,7 @@ export function readChoiceValues(
       economicNoticeCount: count as EconomicNoticeCount | null,
       // An adviser without a count says nothing: unknown stays without one.
       economicNoticeAdvice: count === null ? null : (advice as ChoiceAdvice | null),
+      weatherListActivity: weatherList as WeatherListActivity | null,
     },
   };
 }
@@ -272,6 +295,7 @@ export function changedCards(
     before.economicNoticeAdvice !== after.economicNoticeAdvice
   )
     changed.push('economicNotice');
+  if (before.weatherListActivity !== after.weatherListActivity) changed.push('weatherList');
   return changed;
 }
 

@@ -68,6 +68,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'low-emission-day-pass': 'SELECT 1 FROM low_emission_day_passes r WHERE r.id = a.resource_id',
   'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
   'site-diary': 'SELECT 1 FROM site_diary_entries r WHERE r.id = a.resource_id',
+  'weather-stop': 'SELECT 1 FROM weather_stops r WHERE r.id = a.resource_id',
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
   'working-time-arrangement':
     'SELECT 1 FROM working_time_arrangements r WHERE r.id = a.resource_id',
@@ -168,6 +169,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id)
   -- Site diary entries (BC7) go under plan retention first; a later one keeps the site.
   OR EXISTS (SELECT 1 FROM site_diary_entries t WHERE t.worksite_id = s.id)
+  -- Weather stops (BC6) go under plan retention first; a later one keeps the site.
+  OR EXISTS (SELECT 1 FROM weather_stops t WHERE t.worksite_id = s.id)
   -- Economic-unemployment notices posted at the site (BC42 Part B) likewise.
   OR EXISTS (SELECT 1 FROM economic_unemployment_notices t WHERE t.worksite_id = s.id)
   -- Snags (BC19) go under work-order retention once accepted; an unaccepted one keeps the site.
@@ -916,6 +919,9 @@ export class D1RetentionStore implements RetentionStore {
       `SELECT id FROM economic_unemployment_notices WHERE last_day < ${date} ORDER BY last_day, id LIMIT ${max}`;
     const diaries = (date: string, max: string): string =>
       `SELECT id FROM site_diary_entries WHERE diary_date < ${date} ORDER BY diary_date, id LIMIT ${max}`;
+    // Weather stops (BC6, ADR 0091) go with the plan of their day, with their crew and history.
+    const stops = (date: string, max: string): string =>
+      `SELECT id FROM weather_stops WHERE stop_date < ${date} ORDER BY stop_date, id LIMIT ${max}`;
     const revisions = (iso: string, max: string, kept: string): string =>
       `SELECT number FROM schedule_revisions
        WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
@@ -999,6 +1005,21 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM economic_unemployment_notices WHERE id IN (${notices('?1', '?2')})`)
         .bind(beforeDate, limit),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'weather-stop'
+             AND resource_id IN (${stops('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM weather_stop_changes WHERE stop_id IN (${stops('?1', '?2')})`)
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM weather_stop_workers WHERE stop_id IN (${stops('?1', '?2')})`)
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM weather_stops WHERE id IN (${stops('?1', '?2')})`)
+        .bind(beforeDate, limit),
     ]);
     const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
       results.map(changes);
@@ -1010,12 +1031,14 @@ export class D1RetentionStore implements RetentionStore {
       crewMessages: changes(results[11]),
       siteDiaryEntries: changes(results[13]),
       economicNotices: changes(results[16]),
+      weatherStops: changes(results[20]),
       auditEvents:
         (auditEvents ?? 0) +
         (requestAudit ?? 0) +
         changes(results[8]) +
         changes(results[12]) +
-        changes(results[14]),
+        changes(results[14]) +
+        changes(results[17]),
     };
   }
 

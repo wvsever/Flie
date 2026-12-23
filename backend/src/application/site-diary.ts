@@ -139,18 +139,22 @@ function group<T extends { readonly workerId: string }>(items: readonly T[]): Ma
 }
 
 /**
- * The day's sessions at the site from every worker's effective timeline, as the weekly review
- * counts them: a session belongs to the local day it started, at the site of its start or the
- * site linked to it later. Three D1 calls, however large the crew.
+ * Every worker's sessions around the days `first` to `last`, from their effective timelines, with
+ * the site of each session's start or the site linked to it later; and the instants those days
+ * begin and end. Three D1 calls, however large the crew.
  */
-async function daySessions(
-  deps: SiteDiaryDeps,
-  worksiteId: string,
-  date: LocalDate,
-): Promise<WorkerSession[]> {
+export async function sessionsAround(
+  deps: Pick<TimeDeps, 'time' | 'clock' | 'companyTimeZone'>,
+  first: LocalDate,
+  last: LocalDate,
+): Promise<{
+  readonly sessions: readonly WorkerSession[];
+  readonly from: string;
+  readonly to: string;
+}> {
   const timeZone = await deps.companyTimeZone();
-  const from = startOfLocalDay(date, timeZone);
-  const to = startOfLocalDay(addDays(date, 1), timeZone);
+  const from = startOfLocalDay(first, timeZone);
+  const to = startOfLocalDay(addDays(last, 1), timeZone);
   // A day of margin either side, so a session crossing midnight is complete.
   const readFrom = new Date(Date.parse(from) - 86_400_000).toISOString();
   const readTo = new Date(Date.parse(to) + 86_400_000).toISOString();
@@ -177,14 +181,27 @@ async function daySessions(
     ]),
   );
   const now = new Date(deps.clock.now()).toISOString();
-  const all: WorkerSession[] = [...effective.entries()].flatMap(([workerId, list]) =>
+  const sessions: WorkerSession[] = [...effective.entries()].flatMap(([workerId, list]) =>
     toSessions(list, now).map((session) => ({
       ...session,
       workerId,
       worksiteId: session.worksiteId ?? links.get(session.startEventId) ?? null,
     })),
   );
-  return sessionsAtSite(all, worksiteId, from, to);
+  return { sessions, from, to };
+}
+
+/**
+ * The day's sessions at the site, as the weekly review counts them: a session belongs to the
+ * local day it started.
+ */
+async function daySessions(
+  deps: SiteDiaryDeps,
+  worksiteId: string,
+  date: LocalDate,
+): Promise<WorkerSession[]> {
+  const { sessions, from, to } = await sessionsAround(deps, date, date);
+  return sessionsAtSite(sessions, worksiteId, from, to);
 }
 
 /** A site's diary for a day: the stored entry and the day's time sessions at the site. */

@@ -57,6 +57,9 @@ import { PayrollMappingEditor } from './payroll-mapping';
             i18n.t('payroll.agencyLink')
           }}</a>
         </p>
+        <p class="small">
+          <a routerLink="weather-stops">{{ i18n.t('payroll.weatherLink') }}</a>
+        </p>
       </header>
 
       <nav class="week-nav" [attr.aria-label]="i18n.t('timesheets.week')">

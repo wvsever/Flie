@@ -1792,6 +1792,7 @@ export const pagesFr: PageMessages = {
   'payroll.periodEmpty': 'Pas encore d’heures ni de congés approuvés dans cette période.',
   'payroll.agencyLink':
     'Factures des agences d’intérim : les heures facturées à côté des heures approuvées',
+  'payroll.weatherLink': 'Heures perdues pour intempéries, par mois',
   'agency.title': 'Factures des agences d’intérim',
   'agency.hint':
     'Saisissez les heures que la facture d’une agence d’intérim indique pour chaque travailleur, comparez-les aux heures approuvées dans Flie et acceptez ou contestez chaque écart avec une note.',
@@ -1853,6 +1854,7 @@ export const pagesFr: PageMessages = {
   'payroll.kind.public-holiday': 'Jour férié pendant des vacances',
   'payroll.kind.rest-day': 'Jour de repos pendant des vacances (CP 124)',
   'payroll.kind.construction-catch-up-rest': 'Repos compensatoire construction (CP 124)',
+  'payroll.kind.weather-stop': 'Arrêt pour intempéries après le début du travail (construction)',
   'payroll.mappingTitle': 'Correspondance de paie',
   'payroll.mappingIntro':
     'Saisissez le code que votre prestataire de paie utilise pour chaque type d’heures ; Flie ne connaît les codes d’aucun prestataire. Une version enregistrée ne change jamais : pour modifier un code, enregistrez une nouvelle version à partir d’un lundi ultérieur.',
@@ -3840,6 +3842,7 @@ export const pagesFr: PageMessages = {
   'invoiceExport.failed': 'L’export s’est arrêté avant d’être complet. Réessayez.',
   // The site diary (BC7, ADR 0051).
   'sites.diary': 'Journal de chantier',
+  'sites.weatherStop': 'Arrêt pour intempéries',
   'sites.jumpTo': 'Sur cette page',
   'diary.back': 'Retour au chantier',
   'diary.title': 'Journal de chantier',
@@ -3888,6 +3891,64 @@ export const pagesFr: PageMessages = {
     'Quelqu’un a modifié la note de ce jour entre-temps. Rouvrez le jour pour la voir.',
   'diary.error.window':
     'Une note ne peut être écrite que pour aujourd’hui et les six jours précédents.',
+  // Weather stops (BC6, ADR 0091).
+  'weatherStop.title': 'Arrêt pour intempéries',
+  'weatherStop.offline':
+    'Pas de connexion. Ce que vous enregistrez ici reste sur ce téléphone et sera envoyé plus tard.',
+  'weatherStop.saved': 'Enregistré.',
+  'weatherStop.rejected': 'Une modification n’a pas été acceptée : {reason}',
+  'weatherStop.since': 'arrêté depuis {from}',
+  'weatherStop.between': 'arrêté de {from} à {to}',
+  'weatherStop.recordedBy': 'Enregistré par {name}',
+  'weatherStop.waiting': 'en attente d’envoi',
+  'weatherStop.withdrawn': 'Enregistré par erreur. Ne compte nulle part.',
+  'weatherStop.crewLater':
+    'L’équipe sera reprise du planning et du temps enregistré quand ceci arrivera dans Flie.',
+  'weatherStop.kept':
+    'L’équipe a dû rester disponible, avec une tâche à l’abri ou des vêtements de protection',
+  'weatherStop.resumeTime': 'Travail repris à',
+  'weatherStop.resume': 'Reprendre le travail',
+  'weatherStop.changeResume': 'Modifier l’heure',
+  'weatherStop.withdraw': 'Enregistré par erreur',
+  'weatherStop.otherWork': 'Autre travail ouvert sur ce chantier',
+  'weatherStop.otherWorkHint':
+    'Une suggestion : quelque chose ici est peut-être possible à l’abri.',
+  'weatherStop.new': 'Enregistrer un arrêt pour intempéries',
+  'weatherStop.time': 'Travail arrêté à',
+  'weatherStop.crew': 'Qui a été arrêté',
+  'weatherStop.record': 'Enregistrer l’arrêt',
+  'weatherStop.planned': 'prévu {times}',
+  'weatherStop.notPlanned': 'pas prévu ici',
+  'weatherStop.started': 'commencé à {time}',
+  'weatherStop.notStarted': 'aucun début enregistré',
+  'weatherStop.lost': '{hours} heures prévues perdues',
+  'weatherStop.workedDuring': '{hours} enregistrées pendant l’arrêt',
+  'weatherStop.noStart': 'aucun début enregistré avant l’arrêt, à vérifier',
+  'weatherStop.noPlan': 'rien de prévu pendant l’arrêt',
+  'weatherStop.left':
+    'Parti avant la reprise alors qu’il fallait rester disponible. Art. 4 : la moitié du salaire n’est peut-être pas due ; à vérifier avec le service de paie.',
+  'weatherStop.hoursHint':
+    'Les heures perdues sont les heures prévues pendant l’arrêt, moins le temps enregistré durant celui-ci. Les pauses prévues ne sont pas déduites. Flie n’affiche aucun montant et ne décide rien sur le salaire.',
+  'weatherStop.law.unknown':
+    'Si l’activité normale de votre entreprise figure sur la liste de l’arrêté royal du 16 décembre 1981, un ouvrier qui avait commencé garde le salaire de la journée. Votre secrétariat social peut le confirmer ; la réponse s’indique dans Paramètres, Choix de l’entreprise.',
+  'weatherStop.law.yes':
+    'Arrêté royal du 16 décembre 1981 : un ouvrier qui avait commencé garde le salaire de la journée. L’employeur peut payer la moitié pour les heures perdues si le fonds de sécurité d’existence paie le reste.',
+  'weatherStop.law.no':
+    'Votre entreprise a répondu que son activité normale ne figure pas sur la liste de l’arrêté royal du 16 décembre 1981. Demandez au service de paie comment payer les heures perdues.',
+  'weatherStop.error.stale':
+    'Quelqu’un a modifié cet arrêt entre-temps. Regardez-le à nouveau et refaites votre modification.',
+  'weatherStop.error.window':
+    'Un arrêt peut être enregistré ou modifié pour aujourd’hui et les six jours précédents.',
+  'weatherStop.error.notAtSite':
+    'Une personne choisie n’était ni prévue, ni affectée, ni enregistrée sur ce chantier ce jour-là.',
+  'weatherStop.error.beforeStop': 'Le travail reprend après l’arrêt. Vérifiez l’heure.',
+  'weatherStop.error.noCrew': 'Personne n’était prévu ou enregistré sur ce chantier ce jour-là.',
+  'weatherMonth.title': 'Heures perdues pour intempéries',
+  'weatherMonth.intro': 'Par ouvrier et par mois, d’après les arrêts enregistrés sur chantier.',
+  'weatherMonth.total': '{hours} heures perdues',
+  'weatherMonth.none': 'Aucun arrêt pour intempéries enregistré ce mois-ci.',
+  'weatherMonth.note':
+    'Ce sont des jours où le travail avait commencé puis a été arrêté. Les jours où personne n’a pu commencer ne sont pas dans cette liste. Flie n’envoie rien à l’ONEM ni au fonds de sécurité d’existence.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Factures',
   'invoices.hint':
@@ -4336,4 +4397,13 @@ export const pagesFr: PageMessages = {
     'L’arrêté royal du 30 juillet 2010, art. 2, demande un avertissement « ten laatste vier werkdagen op voorhand » et ne dit pas quels jours sont ouvrables. La feuille info E21 de l’ONEM compte le samedi et pas le dimanche ; c’est une indication, pas la loi. Une suspension à partir du lundi 11 janvier 2027 donne le mercredi 6 janvier selon E21 et le mardi 5 janvier du lundi au vendredi.',
   'choices.economic.who': 'Votre secrétariat social, comptable ou avocat.',
   'choices.economic.link': 'Ouvrir la page chômage économique',
+  'choices.weather.title': 'Intempéries : votre travail est-il sur la liste de 1981 ?',
+  'choices.weather.question':
+    'L’activité normale de votre entreprise figure-t-elle sur la liste de l’arrêté royal du 16 décembre 1981 ?',
+  'choices.weather.unknown': 'Pas encore connu',
+  'choices.weather.yes': 'Oui, elle est sur la liste',
+  'choices.weather.no': 'Non, elle n’est pas sur la liste',
+  'choices.weather.law':
+    'L’arrêté concerne les ouvriers arrêtés par le mauvais temps après avoir commencé. La liste comprend par exemple les terrassements, fondations, routes, maçonnerie et béton, démolition, échafaudages et toitures. La peinture, le carrelage, le plafonnage et la menuiserie n’y figurent pas. Avec « Non », Flie laisse les heures perdues hors du fichier de paie.',
+  'choices.weather.who': 'Votre secrétariat social.',
 };

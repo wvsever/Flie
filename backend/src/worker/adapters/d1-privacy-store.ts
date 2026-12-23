@@ -84,6 +84,15 @@ const SECTIONS: readonly {
           WHERE d.updated_by = ?1 ORDER BY d.diary_date, d.updated_at`,
   },
   {
+    // Weather stops the person recorded (BC6, ADR 0091): the site, times and weather, no names.
+    name: 'weatherStopsRecorded',
+    by: 'user',
+    sql: `SELECT t.id, s.label AS worksite, t.stop_date AS date, t.weather,
+            t.stopped_at AS stoppedAt, t.resumed_at AS resumedAt, t.recorded_at AS recordedAt
+          FROM weather_stops t JOIN worksites s ON s.id = t.worksite_id
+          WHERE t.recorded_by = ?1 ORDER BY t.stop_date, t.stopped_at`,
+  },
+  {
     name: 'rateLimitRefusals',
     by: 'user',
     sql: `SELECT minute FROM rate_limit_refusals WHERE kind = 'mutation' AND subject = ?1 ORDER BY minute`,
@@ -254,6 +263,18 @@ const SECTIONS: readonly {
           JOIN economic_unemployment_notices n ON n.id = w.notice_id
           LEFT JOIN worksites s ON s.id = n.worksite_id
           WHERE w.worker_id = ?1 ORDER BY n.first_day, n.id`,
+  },
+  {
+    // Weather stops that covered them (BC6, ADR 0091), with their planned times of that day.
+    name: 'weatherStops',
+    by: 'worker',
+    sql: `SELECT t.id, s.label AS worksite, t.stop_date AS date, t.weather,
+            t.stopped_at AS stoppedAt, t.resumed_at AS resumedAt,
+            json(CASE t.kept_available WHEN 1 THEN 'true' ELSE 'false' END) AS keptAvailable,
+            json(CASE t.withdrawn WHEN 1 THEN 'true' ELSE 'false' END) AS withdrawn, m.planned
+          FROM weather_stop_workers m JOIN weather_stops t ON t.id = m.stop_id
+          JOIN worksites s ON s.id = t.worksite_id
+          WHERE m.worker_id = ?1 ORDER BY t.stop_date, t.stopped_at`,
   },
   {
     // Their voluntary overtime and Saturday agreements (BC22, ADR 0044 amendment).
@@ -815,6 +836,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE coordinator_worker_id = ?1 OR coordinator_user_id = ?2`,
         )
         .bind(w, u, at),
+      // Weather stops (BC6, ADR 0091): they are taken off the crew; the stop stays, as a fact of
+      // the site, and one they recorded shows the label.
+      this.db.prepare('DELETE FROM weather_stop_workers WHERE worker_id = ?1').bind(w),
       // Economic-unemployment notices (BC42 Part B, ADR 0064): they are unlinked; a letter that
       // named only them goes, with its audit events. A posting stays as the company's record.
       this.db

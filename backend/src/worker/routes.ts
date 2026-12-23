@@ -210,6 +210,11 @@ export type RouteId =
   | 'worksite.crewMessages.crew'
   | 'worksite.diary.get'
   | 'worksite.diary.write'
+  // Weather stops (BC6, ADR 0091).
+  | 'worksite.weatherStops.list'
+  | 'worksite.weatherStops.create'
+  | 'weatherStop.act'
+  | 'weatherStops.list'
   | 'me.crewMessages'
   | 'me.crewMessage.confirm'
   | 'worksite.snags.list'
@@ -517,6 +522,13 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/worksites/:id/diary',
     methods: { GET: 'worksite.diary.get', PUT: 'worksite.diary.write' },
   },
+  // Weather stops (BC6, ADR 0091): recorded on site, listed per month for the office.
+  {
+    path: '/worksites/:id/weather-stops',
+    methods: { GET: 'worksite.weatherStops.list', POST: 'worksite.weatherStops.create' },
+  },
+  { path: '/weather-stops', methods: { GET: 'weatherStops.list' } },
+  { path: '/weather-stops/:id/actions', methods: { POST: 'weatherStop.act' } },
   {
     path: '/worksites/:id/snags',
     methods: { GET: 'worksite.snags.list', POST: 'worksite.snags.create' },

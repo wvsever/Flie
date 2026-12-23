@@ -165,6 +165,16 @@ describe('erasing a person', () => {
     )
       .bind(person.workerId)
       .run();
+    // A weather stop they recorded and were stopped by (BC6): it stays, without them in its crew.
+    const stopId = crypto.randomUUID();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO weather_stops (id, worksite_id, stop_date, weather, stopped_at, recorded_by, recorded_at, updated_at) VALUES (?1, ?2, '2026-03-03', 'rain', '2026-03-03T09:00:00.000Z', ?3, '2026-03-03T09:00:00.000Z', '2026-03-03T09:00:00.000Z')",
+      ).bind(stopId, HARBOUR, person.userId),
+      env.DB.prepare(
+        "INSERT INTO weather_stop_workers (stop_id, worker_id, planned) VALUES (?, ?, '[]')",
+      ).bind(stopId, person.workerId),
+    ]);
     const response = await erase(admin, {
       workerId: person.workerId,
       confirmName: ` ${NAME.toUpperCase()} `,
@@ -194,6 +204,8 @@ describe('erasing a person', () => {
     expect(await count('dossier_documents WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('working_time_arrangements WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('safety_qualifications WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('weather_stop_workers WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('weather_stops WHERE id = ?', stopId)).toBe(1);
     expect(await count('worker_safety_profiles WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('work_order_photos WHERE uploader_user_id = ?', person.userId)).toBe(0);
     // Minutes their changes hit a rate limit go; another member's stay.

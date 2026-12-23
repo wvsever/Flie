@@ -1739,6 +1739,7 @@ export const pagesEn = {
   'payroll.periodEmpty': 'No approved hours or leave in this period yet.',
   'payroll.agencyLink':
     'Agency invoices: compare the hours agencies invoice with the approved hours',
+  'payroll.weatherLink': 'Hours lost to weather stops, per month',
   'agency.title': 'Agency invoices',
   'agency.hint':
     'Type the hours each worker’s line on a temporary work agency’s invoice lists, then compare them with the hours approved in Flie and accept or dispute each difference with a note.',
@@ -1797,6 +1798,7 @@ export const pagesEn = {
   'payroll.kind.public-holiday': 'Public holiday inside a holiday',
   'payroll.kind.rest-day': 'Rest day inside a holiday (PC 124)',
   'payroll.kind.construction-catch-up-rest': 'Construction catch-up rest (PC 124)',
+  'payroll.kind.weather-stop': 'Bad-weather stop after work started (construction)',
   'payroll.mappingTitle': 'Payroll mapping',
   'payroll.mappingIntro':
     "Enter the code your payroll provider uses for each kind of hours; Flie knows no provider's codes. A saved version never changes: to change a code, save a new version from a later Monday.",
@@ -3734,6 +3736,7 @@ export const pagesEn = {
   'invoiceExport.failed': 'The export stopped before it was complete. Try again.',
   // The site diary (BC7, ADR 0051).
   'sites.diary': 'Site diary',
+  'sites.weatherStop': 'Weather stop',
   'sites.jumpTo': 'On this page',
   'diary.back': 'Back to the site',
   'diary.title': 'Site diary',
@@ -3780,6 +3783,63 @@ export const pagesEn = {
   'diary.error.stale':
     'Someone changed this day’s note in the meantime. Open the day again to see it.',
   'diary.error.window': 'A note can only be written for today and the six days before.',
+  // Weather stops (BC6, ADR 0091).
+  'weatherStop.title': 'Weather stop',
+  'weatherStop.offline':
+    'No connection. What you record here is kept on this phone and sent later.',
+  'weatherStop.saved': 'Recorded.',
+  'weatherStop.rejected': 'A change was not accepted: {reason}',
+  'weatherStop.since': 'stopped since {from}',
+  'weatherStop.between': 'stopped from {from} to {to}',
+  'weatherStop.recordedBy': 'Recorded by {name}',
+  'weatherStop.waiting': 'waiting to be sent',
+  'weatherStop.withdrawn': 'Recorded by mistake. It counts nowhere.',
+  'weatherStop.crewLater':
+    'The crew is taken from the plan and the recorded time when this reaches Flie.',
+  'weatherStop.kept':
+    'The crew was told to stay available, with a sheltered task or protective clothing',
+  'weatherStop.resumeTime': 'Work resumed at',
+  'weatherStop.resume': 'Resume work',
+  'weatherStop.changeResume': 'Change the time',
+  'weatherStop.withdraw': 'Recorded by mistake',
+  'weatherStop.otherWork': 'Other open work on this site',
+  'weatherStop.otherWorkHint': 'A suggestion: something here may be possible under shelter.',
+  'weatherStop.new': 'Record a weather stop',
+  'weatherStop.time': 'Work stopped at',
+  'weatherStop.crew': 'Who was stopped',
+  'weatherStop.record': 'Record weather stop',
+  'weatherStop.planned': 'planned {times}',
+  'weatherStop.notPlanned': 'not planned here',
+  'weatherStop.started': 'started {time}',
+  'weatherStop.notStarted': 'no start recorded',
+  'weatherStop.lost': '{hours} planned hours lost',
+  'weatherStop.workedDuring': '{hours} recorded during the stop',
+  'weatherStop.noStart': 'no start recorded before the stop, check',
+  'weatherStop.noPlan': 'nothing planned during the stop',
+  'weatherStop.left':
+    'Left before work resumed while told to stay available. Art. 4: the half wage may not be owed; check with payroll.',
+  'weatherStop.hoursHint':
+    'Hours lost are the planned hours during the stop, less the time recorded in it. Planned breaks are not taken off. Flie shows no amounts and decides nothing about wage.',
+  'weatherStop.law.unknown':
+    'If your company’s normal activity is on the list of the royal decree of 16 December 1981, a manual worker who had started keeps the day’s wage. Your social secretariat can confirm this; the answer goes under Settings, Company choices.',
+  'weatherStop.law.yes':
+    'Royal decree of 16 December 1981: a manual worker who had started keeps the day’s wage. The employer may pay half for the hours lost when the construction fund pays the rest.',
+  'weatherStop.law.no':
+    'Your company answered that its normal activity is not on the list of the royal decree of 16 December 1981. Ask payroll how to pay the hours lost.',
+  'weatherStop.error.stale':
+    'Someone changed this weather stop in the meantime. Look at it again and repeat your change.',
+  'weatherStop.error.window':
+    'A weather stop can be recorded or changed for today and the six days before.',
+  'weatherStop.error.notAtSite':
+    'Someone chosen was not planned, assigned or recorded at this site that day.',
+  'weatherStop.error.beforeStop': 'Work resumes after it stopped. Check the time.',
+  'weatherStop.error.noCrew': 'Nobody was planned or recorded at this site that day.',
+  'weatherMonth.title': 'Hours lost to weather stops',
+  'weatherMonth.intro': 'Per worker and month, from the stops recorded on site.',
+  'weatherMonth.total': '{hours} hours lost',
+  'weatherMonth.none': 'No weather stops recorded in this month.',
+  'weatherMonth.note':
+    'These are days on which work had started and was then stopped. Days on which nobody could start are not in this list. Flie sends nothing to the RVA or the construction fund.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Invoices',
   'invoices.hint':
@@ -4217,4 +4277,13 @@ export const pagesEn = {
     'The royal decree of 30 July 2010, art. 2, asks for notice “ten laatste vier werkdagen op voorhand” and does not say which days are working days. The RVA’s leaflet E21 counts Saturday and not Sunday; that is guidance, not law. A suspension from Monday 11 January 2027 gives Wednesday 6 January by E21 and Tuesday 5 January from Monday to Friday.',
   'choices.economic.who': 'Your social secretariat, accountant or lawyer.',
   'choices.economic.link': 'Open the economic-unemployment page',
+  'choices.weather.title': 'Weather stops: is your work on the 1981 list?',
+  'choices.weather.question':
+    'Is your company’s normal activity on the list of the royal decree of 16 December 1981?',
+  'choices.weather.unknown': 'Not known yet',
+  'choices.weather.yes': 'Yes, it is on the list',
+  'choices.weather.no': 'No, it is not on the list',
+  'choices.weather.law':
+    'The decree covers workers stopped by bad weather after they started. Its list has, for example, ground works, foundations, roads, masonry and concrete, demolition, scaffolding and roofing. Painting, tiling, plastering and joinery are not on it. With “No”, Flie leaves the hours lost out of the payroll file.',
+  'choices.weather.who': 'Your social secretariat.',
 } as const;

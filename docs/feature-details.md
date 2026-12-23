@@ -500,7 +500,7 @@ Effective-dated joint committee, CBA and provider mappings; approved hours, over
 
 **Weather interruption and eC3.2 guidance**
 
-**Status** — Planned (P1); no implementation evidence.
+**Status** — Partly done: weather stops recorded on site, also offline, the hours lost per worker and month, and an optional kind in the payroll file ([ADR 0091](adr/0091-weather-stops.md), [EV-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140](test-and-release-evidence-details.md#ev-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140)). Workers told not to come and the official notices are not built.
 
 Foreman records interruption, affected crew, reason and actual intervals. Update internal plan, identify conflicts, show worker/employer official actions and links. No automatic unemployment filing.
 

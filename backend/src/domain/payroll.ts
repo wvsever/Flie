@@ -22,6 +22,9 @@ export const PAYROLL_KINDS = [
   // Compensatory rest approved as construction catch-up rest: royal decree of 10 June 2001,
   // art. 16, 2° (ADR 0024 amendment of 5 December 2026). Last, so earlier kinds keep their order.
   'construction-catch-up-rest',
+  // Hours lost to bad weather after the work had started: royal decree of 10 June 2001, art. 23,
+  // 3° (BC6, ADR 0091). Last again, for the same reason.
+  'weather-stop',
 ] as const;
 export type PayrollKind = (typeof PAYROLL_KINDS)[number];
 

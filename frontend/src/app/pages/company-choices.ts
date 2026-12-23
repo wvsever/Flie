@@ -11,6 +11,7 @@ import { Api, ApiError } from '../api/api';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import type { AgencyPayrollChoice } from '../shared/payroll';
+import type { WeatherListActivity } from '../shared/weather-stops';
 
 export type SubcontractorCounting = 'every-level' | 'direct-only';
 export type AgencyAttendance = 'rsz-service' | 'flie';
@@ -29,7 +30,8 @@ export type ChoiceCard =
   | 'invoiceArchive'
   | 'workerInvoiceFields'
   | 'workerScreens'
-  | 'economicNotice';
+  | 'economicNotice'
+  | 'weatherList';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -93,6 +95,8 @@ export interface CompanyChoices {
   /** The company's own notice count, or null (unknown); absent from an older server. */
   readonly economicNoticeCount?: EconomicNoticeCount | null;
   readonly economicNoticeAdvice?: ChoiceAdvice | null;
+  /** Is the work on the 1981 weather decree's list (BC6, ADR 0091)? Null while not known. */
+  readonly weatherListActivity?: WeatherListActivity | null;
   readonly changes: Readonly<Record<ChoiceCard, ChoiceChange | null>>;
   readonly version: number;
 }
@@ -125,6 +129,11 @@ const NOTICE_COUNT: readonly Option<EconomicNoticeCount | null>[] = [
   { value: null, label: 'choices.economic.unknown', isDefault: true },
   { value: 'rva-e21', label: 'choices.economic.rva-e21', isDefault: false },
   { value: 'weekdays', label: 'choices.economic.weekdays', isDefault: false },
+];
+const WEATHER_LIST: readonly Option<WeatherListActivity | null>[] = [
+  { value: null, label: 'choices.weather.unknown', isDefault: true },
+  { value: 'yes', label: 'choices.weather.yes', isDefault: false },
+  { value: 'no', label: 'choices.weather.no', isDefault: false },
 ];
 const WORKER_FIELDS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.workerFields.off', isDefault: true },
@@ -510,6 +519,37 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('economicNotice') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-weather">
+            <h2 id="choice-weather">{{ i18n.t('choices.weather.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.weather.question') }}</legend>
+              @for (option of weatherList; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="weatherListActivity"
+                    [value]="option.value ?? 'unknown'"
+                    [checked]="draftWeatherList() === option.value"
+                    (change)="draftWeatherList.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.weather.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.weather.who') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('weatherList') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -576,6 +616,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly screenFields = WORKER_SCREEN_FIELDS;
   protected readonly noticeCount = NOTICE_COUNT;
   protected readonly advices = ADVICES;
+  protected readonly weatherList = WEATHER_LIST;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
   protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
@@ -588,6 +629,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftScreens = signal<WorkerScreenValues>(NO_SCREENS);
   protected readonly draftNoticeCount = signal<EconomicNoticeCount | null>(null);
   protected readonly draftNoticeAdvice = signal<ChoiceAdvice | null>(null);
+  protected readonly draftWeatherList = signal<WeatherListActivity | null>(null);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -708,6 +750,7 @@ export class CompanyChoicesPage implements OnInit {
     );
     this.draftNoticeCount.set(choices.economicNoticeCount ?? null);
     this.draftNoticeAdvice.set(choices.economicNoticeAdvice ?? null);
+    this.draftWeatherList.set(choices.weatherListActivity ?? null);
   }
 
   private text(error: unknown): string {
@@ -740,6 +783,7 @@ export class CompanyChoicesPage implements OnInit {
           ...this.draftScreens(),
           economicNoticeCount: this.draftNoticeCount(),
           economicNoticeAdvice: this.draftNoticeCount() === null ? null : this.draftNoticeAdvice(),
+          weatherListActivity: this.draftWeatherList(),
           version: current.version,
         }),
       );

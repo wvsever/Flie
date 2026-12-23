@@ -2088,6 +2088,7 @@ async function payrollMappings(): Promise<number> {
       'compensatory-rest': 'D-210',
       'family-event': 'D-220',
       training: 'D-300',
+      'weather-stop': 'D-400',
     },
   });
   return 2;
@@ -2398,6 +2399,7 @@ async function companyChoices(): Promise<{
     workerSignature: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
+    weatherListActivity: 'yes',
     version: 0,
   });
 }
@@ -3486,6 +3488,40 @@ async function siteDiary(): Promise<number> {
 }
 
 /**
+ * A weather stop (BC6, ADR 0091) on the last working day before today at the Mechelen flats: the
+ * supervisor stopped the crew for rain at 10:00, kept them under shelter and let them resume at
+ * 10:45. Everyone stayed, so the time counts as worked and no hours are lost.
+ */
+async function weatherStop(): Promise<{ workers: number; resumed: boolean }> {
+  let date = addDays(today, -1);
+  while (!isWorkday(date)) date = addDays(date, -1);
+  const stop = await api<{ id: string; workers: readonly unknown[] }>(
+    'sup1',
+    'POST',
+    `/worksites/${siteIds.mechelen}/weather-stops`,
+    {
+      id: randomUUID(),
+      date,
+      weather: 'rain',
+      stoppedAt: instant(date, 10 * 60),
+      keptAvailable: true,
+    },
+  );
+  const resumed = await api<{ resumedAt: string | null }>(
+    'sup1',
+    'POST',
+    `/weather-stops/${stop.id}/actions`,
+    {
+      mutationId: randomUUID(),
+      action: 'resume',
+      version: 1,
+      resumedAt: instant(date, 10 * 60 + 45),
+    },
+  );
+  return { workers: stop.workers.length, resumed: resumed.resumedAt !== null };
+}
+
+/**
  * Snags at the Bruges house's handover (BC19): one open for the roofer, one fixed and waiting
  * for acceptance, one accepted. Recorded by the administrator, who may act on every site, so the
  * list does not depend on who works there today. No photos: the public demo has no storage.
@@ -3790,6 +3826,7 @@ const DATE_COLUMNS = new Set([
   'sheet_date',
   // Site diary entries (BC7).
   'diary_date',
+  'stop_date',
   'valid_from',
   'valid_until',
   'checked_on',
@@ -4066,6 +4103,7 @@ async function main(): Promise<void> {
     const groundNotes = await groundWorksNotes();
     const linkedSnags = await snagLink();
     const diaryEntries = await siteDiary();
+    const stopped = await weatherStop();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -4425,6 +4463,10 @@ async function main(): Promise<void> {
       ],
       ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       ['site diary notes on the two last working days at the Mechelen flats', diaryEntries === 2],
+      [
+        'a weather stop at the Mechelen flats with its crew, resumed the same morning',
+        stopped.workers > 0 && stopped.resumed,
+      ],
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,

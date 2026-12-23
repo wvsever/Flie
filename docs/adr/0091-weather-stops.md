@@ -1,0 +1,33 @@
+# ADR 0091 — Weather stops: recorded on site, hours lost for payroll
+
+Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), for ticket [BC6](../belgian-construction-plan.md#ticket-bc6). The owner accepted what is recorded about a worker and shown to the office on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](../decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776), item 140), and the payroll kind on 5 December 2026 ([D-d61894fa-dda4-4bf3-9634-c68298e78de4](../decisions-details.md#d-d61894fa-dda4-4bf3-9634-c68298e78de4)). Migration 0140. Synthetic data only; no legal validation.
+
+## Context
+
+When rain or frost stops a crew that has already started, payroll needs facts that are lost by the end of the month: who was there, when the work stopped, when it resumed, and whether the crew was told to stay. For manual workers of a company whose normal activity is on the list of the royal decree of 16 December 1981, the worker keeps the wage of the day (art. 1bis), and the employer may pay half for the hours lost when the sector's fund pays the rest (art. 2) ([legal sources](../legal-sources.md#bad-weather-wages-in-construction-royal-decree-of-16-december-1981)).
+
+## Decision
+
+- **One tap on site.** The **Weather stop** page, opened from the site page, fills in the crew from the published plan and recorded starts, the time as now and the person as the one who decided. The supervisor picks the weather and can change the rest. **Resume work** and one tick, that the crew was told to stay available (art. 3), are optional. A stop recorded by mistake is withdrawn: it stays readable and counts nowhere.
+- **Offline.** Every change waits in the phone's outbox under its own id and is stored once. A phone that never read the day has no crew list; the server then takes who is planned at the site or has time there.
+- **The planned times are kept.** The server copies each worker's planned times at the site on receipt, so a later change of the plan does not change the hours lost.
+- **The browser counts the hours.** Hours lost are the planned hours between the stop and the resumption, or the end of the planned day, less any recorded time and approved leave in between. Planned breaks are not known and not taken off; the page says so. Someone without a recorded start at the site before the stop gets no hours, only "no start recorded before the stop, check". Someone recorded as other staff gets none either, as the decree covers manual workers.
+- **For the office only.** The month sheet under **Payroll** adds the hours up per worker and kind of weather. Someone who was told to stay and left before the work resumed is marked "Art. 4: the half wage may not be owed; check with payroll" to administrators, not to the supervisor.
+- **Payroll.** The file gains an optional kind, *bad-weather stop after work started* (royal decree of 10 June 2001, art. 23, 3°), for approved weeks. Flie ships no code, and a missing code never holds the file back.
+- **One company choice.** Is the company's normal activity on the 1981 list: yes, no or not known (the default). Not known only changes wording. **No** leaves the hours out of the payroll file. Flie does not decide it from the joint committee.
+- **Who.** Administrators for every site, a supervisor for a site they supervise on that day, for today and the six days before. Workers get 403 and see nothing new. A supervisor sees time at that site only; the office also gets time at another site, without its name, since it is not lost.
+- **Nothing is decided or blocked.** No amount, no entitlement, no message to the RVA or the fund, and no refusal of any other work.
+
+## Personal data
+
+New is that a named worker was in a crew that was stopped, with that day's planned times; no reason about the person and no free text. It follows the plan: deleted with its audit events under the plan retention period, listed in the person's export, and removed from the crew on erasure. Audit events hold the action, the version and the number of workers, never a name.
+
+## Not in this slice
+
+- A worker told not to come, or who arrived and could not start: how to record them waits for the owner (items 38 and 92), and so do the two other payroll kinds of the same decision, which concern temporary unemployment.
+- The list for the RVA's monthly notice, and public holidays and rest days inside a period of unemployment, which need those days.
+- Someone told to stay who left on a day the work never resumed is not marked, as everyone then leaves at some point.
+
+## Consequences
+
+The hours lost follow the recorded time: a correction to a time record changes them until the week is approved. A company that plans without breaks taken off sees slightly more hours than it pays; its payroll office corrects that.

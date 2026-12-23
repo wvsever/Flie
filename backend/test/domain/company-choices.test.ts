@@ -31,6 +31,7 @@ describe('company choices', () => {
       // No legal instrument defines the notice's working days: unknown until the company chooses.
       economicNoticeCount: null,
       economicNoticeAdvice: null,
+      weatherListActivity: null,
     });
   });
 
@@ -126,6 +127,7 @@ describe('company choices', () => {
       ['economicNoticeCount', 'saturdays'],
       ['economicNoticeCount', 1],
       ['economicNoticeAdvice', 'Jan Peeters'],
+      ['weatherListActivity', 'maybe'],
     ] as const)
       expect(
         readChoiceValues({ ...body, economicNoticeCount: 'weekdays', [field]: value }),
