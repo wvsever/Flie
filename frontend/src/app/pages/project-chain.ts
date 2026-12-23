@@ -9,10 +9,17 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type { ChainDeclarationStatus, ChainParty, ChainRole, Project } from '../api/models';
+import type {
+  CatenaMode,
+  ChainDeclarationStatus,
+  ChainParty,
+  ChainRole,
+  Project,
+} from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { AGENCY_SUBCONTRACTOR_SOURCE, formatCompanyNumber, treeOrder } from './chain';
+import { ProjectCatena } from './project-catena';
 import { readEuro } from './project-scope';
 
 /** The official online service for declarations of works (art. 30bis), as the register records. */
@@ -28,7 +35,7 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
  */
 @Component({
   selector: 'flie-project-chain',
-  imports: [RouterLink],
+  imports: [ProjectCatena, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -170,6 +177,14 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
           <li class="small muted">{{ i18n.t('chain.empty') }}</li>
         }
       </ul>
+      @if (catena(); as mode) {
+        <flie-project-catena
+          [projectId]="project().id"
+          [mode]="mode"
+          [parties]="parties()"
+          (useReference)="useReference($event)"
+        />
+      }
       <form (submit)="add($event)" [attr.aria-label]="i18n.t('chain.add')">
         <label>
           <span class="small">{{ i18n.t('chain.role') }}</span>
@@ -255,6 +270,8 @@ export class ProjectChain {
   protected readonly agencySource = AGENCY_SUBCONTRACTOR_SOURCE;
   protected readonly statuses = STATUSES;
   protected readonly parties = signal<ChainParty[]>([]);
+  /** Null unless the installation can read RSZ's Catena (ADR 0043). */
+  protected readonly catena = signal<CatenaMode | null>(null);
   protected readonly lines = computed(() => treeOrder(this.parties()));
   /** The client comes first and once; after it, contractors. */
   protected readonly roles = computed<ChainRole[]>(() =>
@@ -289,10 +306,11 @@ export class ProjectChain {
 
   async load(): Promise<void> {
     try {
-      const answer = await this.api.get<{ parties: ChainParty[] }>(
+      const answer = await this.api.get<{ parties: ChainParty[]; catena?: CatenaMode | null }>(
         `/projects/${this.project().id}/chain`,
       );
       this.parties.set(answer.parties);
+      this.catena.set(answer.catena ?? null);
       this.chainRead.emit(answer.parties);
       if (answer.parties.some((party) => party.role === 'client')) this.role.set('main-contractor');
     } catch (error: unknown) {
@@ -367,6 +385,13 @@ export class ProjectChain {
     this.reference.set(party.declarationReference ?? '');
     this.declaredOn.set(party.declaredOn ?? '');
     this.note.set(party.declarationNote ?? '');
+  }
+
+  /** Opens the declaration's form with the reference; Catena gives no day, so a person types it. */
+  protected useReference(chosen: { readonly party: ChainParty; readonly reference: string }): void {
+    this.edit(chosen.party);
+    this.status.set('declared');
+    this.reference.set(chosen.reference);
   }
 
   protected async add(event: Event): Promise<void> {

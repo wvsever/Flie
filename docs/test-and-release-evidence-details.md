@@ -2596,3 +2596,17 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screen:** `frontend/src/app/pages/site-dust.spec.ts`: the measures, limits and source on an active Flemish site; nothing for another region, no region or an archived site; nothing to fill in.
 - **Browser:** `tests/e2e/site-dust.spec.ts`: a supervisor reads the card on a Flemish site, with Axe; it is absent when the site is Walloon.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-ca2b2707-b677-463c-97bd-7ff3b85dff69
+
+**Reading Catena and comparing it with the chain (BC33)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, invented answers, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Adapter:** `backend/test/integrations/catena-reader.test.ts`: the three searches and their bodies, paging, a refusal, a lost, late or malformed answer, no token, no contact person passed on, and every missing setting.
+- **Server:** `backend/test/worker/chain-api.test.ts`: off by default, administrators only, the company's own number, and an unchanged chain after reading.
+- **Screen:** `frontend/src/app/pages/catena-compare.spec.ts` and `project-catena.spec.ts`: matching by number, the differences, incomplete answers and each failure.
+- **Browser:** `tests/e2e/project-catena.spec.ts`: comparing and taking over a reference through the local mock, with Axe.
+- **Not covered:** any call to RSZ, in simulation or production.

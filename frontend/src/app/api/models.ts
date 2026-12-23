@@ -646,6 +646,79 @@ export interface ChainParty {
   readonly version: number;
 }
 
+/** RSZ's Catena, read only when an administrator asks (BC33, ADR 0043); nothing is stored. */
+export type CatenaMode = 'mock' | 'simulation' | 'production';
+
+export interface CatenaCompany {
+  /** As Catena gives it; null when it gives none. */
+  readonly name: string | null;
+  /** The Belgian company number, or null for a foreign company or a person. */
+  readonly companyNumber: string | null;
+  /** A foreign company's VAT number or other identifier, as given. */
+  readonly foreignNumber: string | null;
+}
+
+export interface CatenaDeclaration {
+  /** 13 digits and capitals. */
+  readonly reference: string;
+  /** RSZ's own codes: the published contract names no closed list. */
+  readonly status: string | null;
+  readonly sector: string | null;
+  /** The main place of work on one line. */
+  readonly place: string | null;
+  readonly client: CatenaCompany | null;
+  readonly startsOn: string | null;
+  readonly endsOn: string | null;
+}
+
+export interface CatenaContract {
+  /** The declaration's reference, `/` and an index. */
+  readonly reference: string;
+  readonly status: string | null;
+  readonly contractor: CatenaCompany | null;
+  readonly startsOn: string | null;
+  readonly endsOn: string | null;
+  /** Euro cents. The contract does not say whether VAT is included. */
+  readonly amountCents: number | null;
+}
+
+export interface CatenaRelationship {
+  readonly id: string;
+  /** Null for the contractor of the contract itself. */
+  readonly parentId: string | null;
+  readonly contractReference: string | null;
+  readonly company: CatenaCompany | null;
+  readonly startsOn: string | null;
+  readonly endsOn: string | null;
+}
+
+export interface CatenaPage<T> {
+  readonly items: readonly T[];
+  /** How many there are in all, which can be more than were read; null when not said. */
+  readonly total: number | null;
+}
+
+/** Why nothing could be read. `code` is the last part of RSZ's problem type, never its text. */
+export type CatenaFailure =
+  | { readonly kind: 'refused'; readonly code: string }
+  | {
+      readonly kind: 'unavailable';
+      readonly note: 'no-token' | 'timeout' | 'transport-error' | 'server-error';
+    }
+  | { readonly kind: 'unreadable' };
+
+export interface CatenaChain {
+  readonly declaration: CatenaDeclaration;
+  readonly contracts: CatenaPage<CatenaContract>;
+  readonly relationships: CatenaPage<CatenaRelationship>;
+}
+
+export type CatenaReading = { readonly mode: CatenaMode } & (
+  | { readonly outcome: 'declarations'; readonly declarations: CatenaPage<CatenaDeclaration> }
+  | { readonly outcome: 'chain'; readonly reference: string; readonly chain: CatenaChain | null }
+  | { readonly outcome: 'failed'; readonly failure: CatenaFailure }
+);
+
 /** Units material is booked in (E1, ADR 0026). */
 export type MaterialUnit =
   | 'piece'

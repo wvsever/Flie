@@ -1103,11 +1103,15 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [parties]
+                required: [parties, catena]
                 properties:
                   parties:
                     type: array
                     items: { $ref: '#/components/schemas/ChainParty' }
+                  catena:
+                    description: Whether this installation can read RSZ's Catena (ADR 0043); null when it is off.
+                    type: [string, 'null']
+                    enum: [mock, simulation, production, null]
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
     post:
@@ -1145,6 +1149,37 @@ paths:
                 properties:
                   party: { $ref: '#/components/schemas/ChainParty' }
                   replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/catena:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: readProjectCatena
+      summary: Reads the company's declarations from RSZ's Catena, to compare with the chain (BC33, ADR 0043).
+      description: >-
+        Administrators only. With a reference, that declaration with its contracts and companies; without one, the
+        first declarations in which the company marked as ours in the chain takes part (409 own-company-number when
+        the chain has none with a number). Searches only: nothing is stored, declared or changed. 409 catena-off
+        where the installation has not configured Catena. A refusal, a lost answer or an answer in another form is
+        a 200 with the outcome failed, and holds no part of RSZ's text.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reference:
+                  { type: [string, 'null'], description: 13 digits or capitals without I and O. }
+      responses:
+        '200':
+          description: What was read, or why nothing was.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CatenaReading' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
@@ -9662,6 +9697,89 @@ components:
           type: [string, 'null']
         withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         version: { type: integer }
+    CatenaReading:
+      type: object
+      required: [mode, outcome]
+      properties:
+        mode: { type: string, enum: [mock, simulation, production] }
+        outcome: { type: string, enum: [declarations, chain, failed] }
+        declarations: { $ref: '#/components/schemas/CatenaDeclarationPage' }
+        reference: { type: string }
+        chain:
+          description: Null when Catena shows this company no such declaration.
+          type: [object, 'null']
+          required: [declaration, contracts, relationships]
+          properties:
+            declaration: { $ref: '#/components/schemas/CatenaDeclaration' }
+            contracts: { $ref: '#/components/schemas/CatenaContractPage' }
+            relationships: { $ref: '#/components/schemas/CatenaRelationshipPage' }
+        failure:
+          type: object
+          required: [kind]
+          properties:
+            kind: { type: string, enum: [refused, unavailable, unreadable] }
+            code: { type: string, description: The last part of RSZ's problem type, when refused. }
+            note: { type: string, enum: [no-token, timeout, transport-error, server-error] }
+    CatenaCompany:
+      type: object
+      required: [name, companyNumber, foreignNumber]
+      properties:
+        name: { type: [string, 'null'] }
+        companyNumber: { type: [string, 'null'] }
+        foreignNumber: { type: [string, 'null'] }
+    CatenaDeclaration:
+      type: object
+      required: [reference, status, sector, place, client, startsOn, endsOn]
+      properties:
+        reference: { type: string }
+        status: { type: [string, 'null'], description: RSZ's own code. }
+        sector: { type: [string, 'null'], description: RSZ's own code. }
+        place: { type: [string, 'null'] }
+        client: { oneOf: [{ $ref: '#/components/schemas/CatenaCompany' }, { type: 'null' }] }
+        startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    CatenaDeclarationPage:
+      type: object
+      required: [items, total]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/CatenaDeclaration' } }
+        total: { type: [integer, 'null'], description: Can be more than the items read. }
+    CatenaContract:
+      type: object
+      required: [reference, status, contractor, startsOn, endsOn, amountCents]
+      properties:
+        reference: { type: string }
+        status: { type: [string, 'null'] }
+        contractor: { oneOf: [{ $ref: '#/components/schemas/CatenaCompany' }, { type: 'null' }] }
+        startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        amountCents:
+          {
+            type: [integer, 'null'],
+            description: The contract does not say whether VAT is included.,
+          }
+    CatenaContractPage:
+      type: object
+      required: [items, total]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/CatenaContract' } }
+        total: { type: [integer, 'null'], description: Can be more than the items read. }
+    CatenaRelationship:
+      type: object
+      required: [id, parentId, contractReference, company, startsOn, endsOn]
+      properties:
+        id: { type: string }
+        parentId: { type: [string, 'null'], description: Null for the contractor of the contract. }
+        contractReference: { type: [string, 'null'] }
+        company: { oneOf: [{ $ref: '#/components/schemas/CatenaCompany' }, { type: 'null' }] }
+        startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    CatenaRelationshipPage:
+      type: object
+      required: [items, total]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/CatenaRelationship' } }
+        total: { type: [integer, 'null'], description: Can be more than the items read. }
     ChainParty:
       type: object
       required:

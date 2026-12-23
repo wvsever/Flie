@@ -446,9 +446,11 @@ Evaluate versioned applicability by region, date, role, activity, value and chai
 
 **Aangifte van werken and Catena**
 
-**Status** — Planned (P0); no implementation evidence.
+**Status** — Partly implemented, locally: the chain and its declarations by hand ([ADR 0030](adr/0030-project-chain.md)) and, since 23 December 2026, reading Catena to compare ([ADR 0043](adr/0043-catena-adapter.md); evidence [EV-ca2b2707-b677-463c-97bd-7ff3b85dff69](test-and-release-evidence-details.md#ev-ca2b2707-b677-463c-97bd-7ff3b85dff69)). Declaring in Catena is not built.
 
 Extend projects with contract scope/value, chain graph, declaration IDs and deadlines; manual link and reference first, qualified REST adapter second; migration plan and reconciliation to BE2/BE3.
+
+**Reading Catena, 23 December 2026** — Where the installation configured it, an administrator fetches the company's declarations from RSZ's Catena, compares one with a project's chain and takes over its reference ([ADR 0043 amendment](adr/0043-catena-adapter.md#amendment-23-december-2026-the-read-step-built), built locally). Nothing is stored or declared, and nothing has run against RSZ.
 
 **Delivery tickets** [BC2](belgian-construction-plan.md#ticket-bc2).
 

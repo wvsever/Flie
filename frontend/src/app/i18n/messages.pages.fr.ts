@@ -1071,6 +1071,47 @@ export const pagesFr: PageMessages = {
   'copy.error.rate-limited':
     'La limite du service de messagerie est atteinte ; réessayez plus tard.',
   'copy.error.unavailable': 'Le service de messagerie est injoignable ; réessayez plus tard.',
+  'catena.title': 'Comparer avec Catena (ONSS)',
+  'catena.hint':
+    'Lit les déclarations de votre entreprise auprès de l’ONSS et les compare avec la chaîne ci-dessus. Rien n’est conservé, et rien n’est déclaré ni modifié auprès de l’ONSS.',
+  'catena.mock': 'Données de test : rien ne vient de l’ONSS',
+  'catena.simulation': 'Simulation de l’ONSS',
+  'catena.fetch': 'Récupérer de Catena',
+  'catena.busy': 'Lecture…',
+  'catena.none': 'Catena ne montre aucune déclaration à laquelle votre entreprise participe.',
+  'catena.choose': 'Choisissez la déclaration de ce projet.',
+  'catena.from': 'à partir du {day}',
+  'catena.compare': 'Comparer',
+  'catena.compareWith': 'Comparer avec {reference}',
+  'catena.more':
+    'Les {shown} premières sur {total} sont affichées. Cherchez-en une autre dans le service de l’ONSS.',
+  'catena.compared': 'Comparé avec {reference}',
+  'catena.notJudged':
+    'Les entreprises sont reconnues à leur numéro d’entreprise. Chaque côté peut être dépassé ; Flie ne juge pas lequel.',
+  'catena.status': 'Statut auprès de l’ONSS : {status}.',
+  'catena.partial': 'Tout n’a pas pu être lu : une entreprise peut manquer ici.',
+  'catena.both': 'Des deux côtés',
+  'catena.same': 'aucune différence trouvée',
+  'catena.onlyCatena': 'Seulement dans Catena',
+  'catena.onlyFlie': 'Seulement dans Flie',
+  'catena.withoutNumber': 'Dans Flie sans numéro d’entreprise, donc non comparées',
+  'catena.use': 'Utiliser cette référence',
+  'catena.useFor': 'Utiliser cette référence pour {name}',
+  'catena.unnamed': 'Une entreprise sans nom ni numéro',
+  'catena.notShown': 'Catena ne montre pas de déclaration {reference} à votre entreprise.',
+  'catena.ownNumber':
+    'Ajoutez d’abord votre propre entreprise à la chaîne, avec son numéro d’entreprise.',
+  'catena.refused': 'L’ONSS a refusé la demande ({code}). Rien n’a été lu.',
+  'catena.unreadable': 'La réponse de l’ONSS n’avait pas la forme publiée : Flie n’en montre rien.',
+  'catena.unavailable': 'L’ONSS n’a pas répondu. Rien n’a été lu ; vous pouvez réessayer.',
+  'catena.noToken':
+    'L’ONSS n’a pas donné accès. La personne qui gère cette installation vérifie les réglages de Catena.',
+  'catena.differs.starts': 'Commence le {flie} dans Flie, le {catena} dans Catena.',
+  'catena.differs.ends': 'Se termine le {flie} dans Flie, le {catena} dans Catena.',
+  'catena.differs.amount':
+    '{flie} hors TVA dans Flie, {catena} dans Catena, qui ne dit pas si la TVA est comprise.',
+  'catena.differs.hiredBy':
+    'Engagée par {flie} dans Flie, par le numéro d’entreprise {catena} dans Catena.',
   'chain.title': 'Chaîne d’entreprises ({count})',
   'chain.empty': 'Aucune entreprise enregistrée. Commencez par le maître d’ouvrage.',
   'chain.own': 'notre entreprise',
