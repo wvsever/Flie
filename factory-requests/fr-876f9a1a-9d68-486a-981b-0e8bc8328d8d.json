@@ -1,0 +1,674 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-876f9a1a-9d68-486a-981b-0e8bc8328d8d",
+  "sessionId": "claude-20261223-b29-rv1",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 778,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-8acbdf5685518cd70f6d9c69",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b29-rv1"
+      },
+      "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+      "startedAt": "2026-12-23T10:55:47Z",
+      "completedAt": "2026-12-23T11:01:04Z",
+      "assigned": [
+        "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+        "lk-a9e3b71c-e16a-4db8-9ac3-d0a3b7c10002",
+        "lk-b7d3e2a1-e31c-46a9-8db7-d31a6f2c0000",
+        "lk-ca3b61e4-0c9d-4ad2-91b5-ade8b4e10001",
+        "lk-d04f27ab-e25a-4b13-8c40-8df9b31c0005",
+        "lk-d4f7c2a8-e31c-46a9-8db7-d31a6f2c0002",
+        "lk-d8b27f41-c48a-49e1-8d72-b7c1a6e20004",
+        "lk-e8a7b3c1-c7b1-48d3-9a2e-b7c1d9a30000",
+        "lk-e8c1a9f3-e31c-46a9-8db7-d31a6f2c0001",
+        "lk-f72ac819-0c9d-4ad2-91b5-ade8b4e10002"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+          "inputSha256": "8123b01bc148af98abf479debba76a324f7a0e7b2a4b3ff0d35f487551987018",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e2"
+              ],
+              "explanation": "'Unauthorised' drops whose authorisation counts: the text protects against manipulation or modification 'die niet door de gebruiker is toegestaan' (not permitted by the user).",
+              "proposedCorrection": "Write 'not permitted by the user'.",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "The quoted Annex I text speaks of the products, not of an actor. The manufacturer follows from Article 13(1), which is neither quoted nor cited.",
+              "proposedCorrection": "Add Article 13(1) as evidence for the manufacturer.",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: the Regulation applies from 11 December 2027 (Article 71(2)), and Article 69(2) limits it for products placed on the market before that date to those substantially modified afterwards. On 23 December 2026 this duty does not yet apply.",
+              "proposedCorrection": "State the 11 December 2027 application date and the Article 69(2) transition, with Articles 69 and 71 as evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3ea3848bfd46c583fe14ae28",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-90b34054b794b3e4673b4c87",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce4a6f566c1dcc4e210af04e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+          ],
+          "notes": "Negative scenario: a point 2 requirement that the Article 13(2) risk assessment shows not to be applicable does not bind that product; the technical documentation then gives the reasons (Article 13(4)).",
+          "attestation": {
+            "propositionSha256": "8123b01bc148af98abf479debba76a324f7a0e7b2a4b3ff0d35f487551987018",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-a9e3b71c-e16a-4db8-9ac3-d0a3b7c10002",
+          "inputSha256": "2fe2115e65d37e35f9f0ad86b681296fff740bdefc6393e18ecd328eac35016c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The title reads as a rule for every product with documentation duties under several Union acts. Article 31(3) covers only products 'als bedoeld in artikel 12', that is, products classified as high-risk AI systems under Article 6 of Regulation (EU) 2024/1689. The actor field mentions Article 12 but not what it covers.",
+              "proposedCorrection": "Name 'products that are high-risk AI systems (Article 12)' in title and actor.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: the Regulation applies from 11 December 2027 (Article 71(2)), and Article 69(2) limits it for products placed on the market before that date to those substantially modified afterwards. On 23 December 2026 this duty does not yet apply.",
+              "proposedCorrection": "State the 11 December 2027 application date and the Article 69(2) transition, with Articles 69 and 71 as evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f35a479a4a1a4154b9473965",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-18602c49d135914bb55807d3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d58d4c99c8b96a7c326aac81",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established.",
+            "Regulation (EU) 2024/1689 (AI Act), Article 11 and Annex IV documentation: not read for this item."
+          ],
+          "notes": "Negative scenario: a product that is not a high-risk AI system does not fall under Article 31(3), even if another Union act also requires documentation.",
+          "attestation": {
+            "propositionSha256": "2fe2115e65d37e35f9f0ad86b681296fff740bdefc6393e18ecd328eac35016c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b7d3e2a1-e31c-46a9-8db7-d31a6f2c0000",
+          "inputSha256": "4028a0f29ee67e808cf7afb3ef72f3e648941d2fab3caf3694017ec4f0b77ae3",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "Article 32(5) is omitted: manufacturers of products that qualify as free and open-source software and fall under the Annex III categories may use any Article 32(1) procedure, including internal control, if the Article 31 technical documentation is made public when the product is placed on the market. The record states the Article 32(2)/(3) route without this derogation and no limitation mentions it.",
+              "proposedCorrection": "Add the Article 32(5) derogation with its condition as an exception with evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "'Article 32(2) or (3)' reads as the manufacturer's choice. Paragraph 2 is for class I, and requires a third-party route only where harmonised standards, common specifications or certification schemes are not or only partly applied or do not exist; paragraph 3 is for class II.",
+              "proposedCorrection": "Assign paragraph 2 to class I with its trigger and paragraph 3 to class II.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: the Regulation applies from 11 December 2027 (Article 71(2)), and Article 69(2) limits it for products placed on the market before that date to those substantially modified afterwards. On 23 December 2026 this duty does not yet apply.",
+              "proposedCorrection": "State the 11 December 2027 application date and the Article 69(2) transition, with Articles 69 and 71 as evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6a6c54b62d07b449f266d09c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-53564e55618acf4aa73ab60f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2dc03ba5e5ffec6f81844187",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d58d4c99c8b96a7c326aac81",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established.",
+            "Article 7(4) implementing act with the technical descriptions of the Annex III and IV categories: not in the material read."
+          ]
+        },
+        {
+          "propositionId": "lk-ca3b61e4-0c9d-4ad2-91b5-ade8b4e10001",
+          "inputSha256": "2fd59302beecdb1da15c4e2951f482708928162d3cc8cc7550d039f7bad8ebdc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The actor field names the product. Article 3(22) defines an act of supplying; the product is its object, and the supplier is whoever provides it in the course of a commercial activity.",
+              "proposedCorrection": "Write 'Person supplying a product with digital elements in the course of a commercial activity'.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b6516009617b218514f78b9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c2c7843493d81204bde08b6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d5b0479adce21af9418bb085",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+          ],
+          "notes": "Negative scenario: supply outside any commercial activity is not making available on the market. Distinct from placing on the market, the first making available (Article 3(21)).",
+          "attestation": {
+            "propositionSha256": "2fd59302beecdb1da15c4e2951f482708928162d3cc8cc7550d039f7bad8ebdc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d04f27ab-e25a-4b13-8c40-8df9b31c0005",
+          "inputSha256": "c181f5cafb2002011208d0c96bb3827ad8508089a3ea9620050fd2195c0ff794",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e4"
+              ],
+              "explanation": "Article 23 has two duties: provide the information on request (paragraph 1) and be able to provide it for ten years (paragraph 2). 'Be able to provide ... on request' states only the second fully.",
+              "proposedCorrection": "Write 'provide on request, and remain able to provide for ten years'.",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "'Economic operator' is a defined term (Article 3(12): manufacturer, authorised representative, importer, distributor, or another person with obligations for manufacture or making available). A mere end user is not named. The definition is not cited.",
+              "proposedCorrection": "Quote Article 3(12).",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: the Regulation applies from 11 December 2027 (Article 71(2)), and Article 69(2) limits it for products placed on the market before that date to those substantially modified afterwards. On 23 December 2026 this duty does not yet apply.",
+              "proposedCorrection": "State the 11 December 2027 application date and the Article 69(2) transition, with Articles 69 and 71 as evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d445853fecedb4d36358a8b3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-024cd3fb60c54c8281103724",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a64c4fd7451e46c5aa055a30",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+          ],
+          "notes": "Negative scenario: without a request from a market surveillance authority there is no duty to transmit the names, only to remain able to do so.",
+          "attestation": {
+            "propositionSha256": "c181f5cafb2002011208d0c96bb3827ad8508089a3ea9620050fd2195c0ff794",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d4f7c2a8-e31c-46a9-8db7-d31a6f2c0002",
+          "inputSha256": "a56453694e9d7ed35de5aa744092a935f9957a7822afd88bdd75ebf1542efab0",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "lk-fe431b8c-a39d-4c72-9b56-8e21d4f9a005 (CRA transition for earlier marketed products) states the same Article 69(2)-(3) rule with the same exception. Two records for one rule can drift apart.",
+              "proposedCorrection": "Merge the two records or link them, keeping one as successor.",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "'Substantially modified' is defined in Article 3(30); the record neither quotes nor cites the definition.",
+              "proposedCorrection": "Quote Article 3(30).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-527f15ce20b8758644038fb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba1646247e866b97c7381d0d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b488b4dd223d28584ceeb1e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+          ],
+          "notes": "Negative scenario: a product placed on the market before 11 December 2027 and not substantially modified afterwards stays outside the general requirements, but not outside Article 14.",
+          "attestation": {
+            "propositionSha256": "a56453694e9d7ed35de5aa744092a935f9957a7822afd88bdd75ebf1542efab0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d8b27f41-c48a-49e1-8d72-b7c1a6e20004",
+          "inputSha256": "c4c60fce3997a78d2555b6be15674c7fbc54f5d06488a0aedc7683e7ec6d77f4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "The quoted Annex I text speaks of the products, not of an actor. The manufacturer follows from Article 13(1), which is neither quoted nor cited.",
+              "proposedCorrection": "Add Article 13(1) as evidence for the manufacturer.",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: the Regulation applies from 11 December 2027 (Article 71(2)), and Article 69(2) limits it for products placed on the market before that date to those substantially modified afterwards. On 23 December 2026 this duty does not yet apply.",
+              "proposedCorrection": "State the 11 December 2027 application date and the Article 69(2) transition, with Articles 69 and 71 as evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3ea3848bfd46c583fe14ae28",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-90b34054b794b3e4673b4c87",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce4a6f566c1dcc4e210af04e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+          ],
+          "notes": "Encryption is only an example in the text and the record keeps it as one. Negative scenario: the requirement is not triggered where the Article 13(2) risk assessment shows that it is not applicable.",
+          "attestation": {
+            "propositionSha256": "c4c60fce3997a78d2555b6be15674c7fbc54f5d06488a0aedc7683e7ec6d77f4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-e8a7b3c1-c7b1-48d3-9a2e-b7c1d9a30000",
+          "inputSha256": "cfbdfc37d62125ad80856d0eb6791559ee701648425bbc5774a9c650a1797c33",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "MODALITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "Article 2(1) lays down when the Regulation applies. The record turns this into a task ('Assess whether ...') that the text does not impose, and never states the legal consequence: that the Regulation applies to such a product.",
+              "proposedCorrection": "State: 'The Regulation applies to products with digital elements made available on the market whose intended purpose or reasonably foreseeable use includes a direct or indirect logical or physical data connection to a device or network.'",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "'Manufacturer assessing product scope' has no support in the quotation and narrows a product-based scope rule to one operator, while importers and distributors also have duties for products in scope (Articles 19 and 20).",
+              "proposedCorrection": "Use 'Products with digital elements made available on the market' or 'economic operators' as the subject.",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The exclusions of Article 2(2)-(7) (among others medical devices, type-approved vehicles, marine equipment, identical spare parts, national security) are mentioned only as something to check and cite e1, which does not contain them.",
+              "proposedCorrection": "List or link the Article 2 exclusions with evidence.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-aee8b647a6157ac6d41e562c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-06e14e157108e240e7387bd8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established.",
+            "Delegated acts under Article 2(5): none in the material read."
+          ]
+        },
+        {
+          "propositionId": "lk-e8c1a9f3-e31c-46a9-8db7-d31a6f2c0001",
+          "inputSha256": "275f7340a7ea0a49948070a1e40233b6db4c5e6400e0c788a58e9916425563a0",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "MODALITY",
+              "severity": "INFO",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "'Do not infer' is the author's instruction; the text says that integration 'op zich niet betekent' that the procedures apply. The content is the same.",
+              "proposedCorrection": "State the rule itself instead of an instruction.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6a6c54b62d07b449f266d09c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-53564e55618acf4aa73ab60f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2dc03ba5e5ffec6f81844187",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+          ],
+          "notes": "Negative scenario: if the integrating product itself has the core functionality of an Annex III category, this rule does not take it out of Article 32(2) or (3).",
+          "attestation": {
+            "propositionSha256": "275f7340a7ea0a49948070a1e40233b6db4c5e6400e0c788a58e9916425563a0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f72ac819-0c9d-4ad2-91b5-ade8b4e10002",
+          "inputSha256": "cde446a0076cb183a0b37232d09b6b18655343054ac3545d9b0164a0bdc1dfbc",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "No date is stated, and this duty departs from the general date. It is in Article 14, which applies from 11 September 2026 (Article 71(2), second subparagraph), so it already applies on 23 December 2026; under Article 69(3) it also covers in-scope products placed on the market before 11 December 2027. The generic limitation ('Verify ... Article 71 application dates and transitional provisions') does not reveal this, and a reader would take the general 2027 date.",
+              "proposedCorrection": "Add the 11 September 2026 date and the Article 69(3) extension with evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "Article 14(5) defines when an incident is 'ernstig'. The definition is stated only for paragraph 3; the record uses the term without mentioning it.",
+              "proposedCorrection": "Quote Article 14(5) and note its stated scope.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The quotation stops at 'die de gebruikers kunnen nemen'. The rest of the sentence, the purpose (limiting the consequences) and, where appropriate, a structured machine-readable format, is neither quoted nor stated; 'necessary mitigation' also blurs 'indien nodig' (where necessary).",
+              "proposedCorrection": "Complete the quotation and add the format element.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b399a48edea1fba954bcc93e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d9a2c1519d91f97512bc7eb3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50de55d9825793d0320e6190",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 10.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.5
+        }
+      ],
+      "notes": "Blind initial review: no earlier review, finding or result for these ten records was opened."
+    }
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "createdAt": "2026-12-23T11:01:05Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
