@@ -25,6 +25,25 @@ python3 scripts/test-legal-index.py
 
 Requires the repository Node version, Python 3 and Poppler's pdftotext (Ubuntu: poppler-utils). No network, external AI API or vector service is required. Search is case-insensitive AND matching across a bounded passage range; use words in the source language. Search returns original locators, the version-bound passage ID, a linkable index path and a short excerpt. Exact retrieval re-extracts only the named source. Extractions are cached under `.cache/legal-index/` (gitignored), keyed by the extraction code, the pdftotext version and the source's hash, so a full pass over the archive takes seconds once the cache is warm. `python3 scripts/legal-index.py --prune-extractions` deletes cached extractions of other extraction code.
 
+### Annex references in prepared context
+
+`source.context` and `scripts/legal-context.py` find annex citations mechanically. A listed annex is a place to start reading, never proof that the cited part was found.
+
+- **Annex number only** ("bijlage 5 bij dit besluit"): lists the archived annex. Verify the instrument and the version.
+- **Annex with a chapter, or with a column and parts** ("bijlage 5, kolom 2 van deel 1 en 2, bij dit besluit"): keeps the literal scope, lists annex or part locators, and always adds a line under *Not available* saying that the scope itself is unresolved. Open the original table before you use a threshold.
+- **No instrument named** ("bijlage 4.4.6, hoofdstuk 3"): only the *Not available* line. Check whether it is the instrument's own annex.
+- **Placeholder:** an annex or chapter citation can point to an archived annex that holds only an ellipsis. The entry says so; it is no evidence of the content.
+
+An empty section does not prove that nothing is cited.
+
+Production acceptance of the column and part rule ([#1197](https://github.com/wvsever/Flie/issues/1197), [PR #1204](https://github.com/wvsever/Flie/pull/1204)) on 23 December 2026, for `flemish-vlarem-ii-1995` passage `p-2463ac3168a47ab8a3d703d1` (VLAREM II, art. 5.17.1.3):
+
+- [Before](https://github.com/wvsever/Flie/blob/legal-factory/responses/responses/fr-3bff1745-b938-4ba7-8cb6-264e5ca70b86/source-context.md): the citation appeared only in the article text.
+- [After](https://github.com/wvsever/Flie/blob/legal-factory/responses/responses/fr-91604d72-bf2f-4ff1-a8ab-0832deaf019a/source-context.md), on `4af870e898d8555ff311aa9a7b644ffb8eddeba8`: annex 5 is listed with nine passage locators and the scope "kolom 2 van deel 1 en 2", marked unresolved both there and under *Not available*.
+- [Required CI on the merge commit](https://github.com/wvsever/Flie/actions/runs/51286427194) passed.
+
+The threshold table itself was not read or verified.
+
 ## Personal data in archived sources
 
 The archive is public, so it holds no personal data of private persons ([ADR 0055](../adr/0055-personal-data-in-archived-legal-sources.md)). Save an Official Gazette source as an excerpt of the pages the project needs, record the original file's hash and the pages in the manifest's `excerptOf`, and keep no other copy in the repository, encrypted or not. A complete edition kept as evidence stays outside the repository, encrypted at rest with age to the owner's own key. Never copy notice text (names, addresses, birth dates, national register numbers) into propositions, reports or fixtures, and delete extracted text in `dist/` and scratch files after use.
@@ -59,6 +78,7 @@ Archived HTML is decoded with its declared encoding. The index was first built b
 - Search, passage retrieval, structured export, review bundles and dependency evidence show the corrected text.
 - A paragraph sign the first extraction lost still gives no paragraph label of its own; read the passage text.
 - A quotation recorded with `�` stays valid if it matches the first extraction exactly. Quote the corrected text in new evidence.
+- Research signals are still matched on the first extraction (`historicalText` in the structured export), so published assignments keep their packages. Their context snippets can show `�`; matching the corrected text would find other signals and needs a deliberate refresh of the research order.
 - `encodingReview` in `sources.jsonl`, and a note on the source page, mark archives that cannot be read with certainty: the copy itself already holds `�`, or the file declares no usable encoding. Their text keeps the first extraction and dependency scanning refuses them. Lost characters come back only with a new archived copy.
 
 `python3 scripts/legal-index.py --audit-html-encodings` lists the state of every HTML source without printing legal text.
