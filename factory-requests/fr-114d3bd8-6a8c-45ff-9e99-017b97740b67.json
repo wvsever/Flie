@@ -1,0 +1,663 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-114d3bd8-6a8c-45ff-9e99-017b97740b67",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 720,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-04502c0331bf22821b5402a6",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "ca53a8cff1ce9a86c3a9b101c9dd173c8442dad2",
+      "startedAt": "2026-12-23T08:35:47Z",
+      "completedAt": "2026-12-23T08:41:15Z",
+      "assigned": [
+        "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+        "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+        "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+        "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+        "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+        "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+        "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+        "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+        "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+          "inputSha256": "e0d2ad74330dc3bb3affa78ec8243cc1d8944b25665b732eab7be5db12beedb6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-66cf8286c6f6643e76f6267d",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "VLAREBO art. 160, version 1356531 from 2019-04-01, current; no future version in archive"
+            },
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 159 chapter XIII scope: use as soil, construction use, shaped product"
+            },
+            {
+              "passageId": "p-e3a53afd7249bb400305329b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 158 chapter definitions (version from 2024-09-01)"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "e0d2ad74330dc3bb3affa78ec8243cc1d8944b25665b732eab7be5db12beedb6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Excavation and reuse of excavated soil on Flemish construction sites falls within VLAREBO chapter XIII (art. 159).",
+            "blind": true
+          },
+          "notes": "Art. 160 quoted verbatim, current version (2019-04-01, no end date, no future version). Bodemdecreet art. 2, 33deg-34deg (flemish-soil-decree-2006, version from 2024-06-22) define bodemmaterialen and uitgegraven bodem consistently. Intent element (met de bedoeling) is captured in the action. No other ACTIVE record states art. 160 (VLAREM II 5.61.4 and Brudalex 4.9.2 records are different instruments)."
+        },
+        {
+          "propositionId": "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+          "inputSha256": "4101ed5e10fb64068efc7e53e19ee010726e66b1abf0da284be7569890e3c5b2",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "Art. 173/1 is impersonal; the transport notification from which par. 2 derogates is made by the works contractor (uitvoerder van de werken) under art. 200 (version from 2025-01-23) and art. 173/1 par. 1, not by the transporter. The transporter keeps its separate registration duty under art. 174/1, which par. 2 does not lift.",
+              "proposedCorrection": "Actor: works contractor (uitvoerder van de werken) otherwise required to notify the transport under art. 173/1 par. 1; note that art. 174/1 registration of contractor and transporter is unaffected.",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "This exception record has no EXCEPTION_TO relationship to the obligation records it qualifies (lk-706711d3-e828-4e53-9730-a88642876483 and lk-8a600daa-36c3-4f97-9be4-e180f6b4565d, both art. 173/1 par. 1).",
+              "proposedCorrection": "Add EXCEPTION_TO relationships to the ACTIVE art. 173/1 par. 1 obligation records.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-295fd8943f03fcd11670796f",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 173/1 par. 2, version 1356545 from 2019-04-01, current"
+            },
+            {
+              "passageId": "p-8aa9def2dcd80669b66cd5f3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "par. 1 notification duties derogated from"
+            },
+            {
+              "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-25f01f101b82cc522e5f68f3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 200: uitvoerder van de werken notifies"
+            },
+            {
+              "passageId": "p-fcd344d321691957008896b5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 190 par. 2"
+            },
+            {
+              "passageId": "p-b8f6596f4517a004d3865321",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 174/1 registration"
+            },
+            {
+              "passageId": "p-48c01337e07fd6fc22e13b6d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 173 technical report triggers"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "4101ed5e10fb64068efc7e53e19ee010726e66b1abf0da284be7569890e3c5b2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish construction contractors moving excavated soil with light vehicles are directly concerned.",
+            "blind": true
+          },
+          "notes": "Quote, threshold (strictly less than 3.5 t maximum authorised mass) and limitation to par. 1 are correct; current version, no future version archived. Not a true duplicate: lk-706711d3 is the art. 200 obligation that mentions the threshold, this is the standalone exception."
+        },
+        {
+          "propositionId": "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+          "inputSha256": "118bcfd9a5b1f3504cea278061a8f7c97d672502fefa840a077c3d3a87b5c912",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-eb099de30b055b5ccf975f9e",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 4(5) second subparagraph"
+            },
+            {
+              "passageId": "p-148573fc74f6737e62e4608b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-390bfea214050a4fa659cf79",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6975987d39b50a9d12797e28",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 5(1)-(3) trigger and mobile categories"
+            },
+            {
+              "passageId": "p-d7c1328bc6c06cbbe632c931",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 5(4)-(8) incl. 5(5) transition to 12 March 2027"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment or delegated/implementing act to Regulation (EU) 2024/573 published after the archived consolidated text 02024R0573-20240220 (000.006): not archived, currency after that consolidation unknown",
+            "Authentic OJ L 2024/573 text and the corrigenda themselves (only the informative EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "118bcfd9a5b1f3504cea278061a8f7c97d672502fefa840a077c3d3a87b5c912",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Operators of stationary HVAC/heat pumps and of construction non-road mobile machinery with AC (Art. 5(3)(c)) include construction companies.",
+            "blind": true
+          },
+          "notes": "Verified against eu-f-gas-regulation-2024-573 (Dutch consolidated text 02024R0573 000.006 of 20.02.2024 incorporating corrigenda C1-C3). Timing (not before 24 operating hours, within one month), certified natural person (Art. 10), trigger by Art. 5(1) and the Art. 5(3)(a)-(c) mobile carve-out are exact. Art. 5(5) (Art. 5(1) not applicable to 5(3)(b)-(c) operators until 12 March 2027) is covered by the record condition. No duplicate found."
+        },
+        {
+          "propositionId": "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+          "inputSha256": "bc21646bb1ab519c6ffd7e8b97f25e1986a04a829257f738183625b3201c60e6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/exceptions/0/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "The record says evidence is required on request \"under surrounding provision\"; that duty is in Art. 13(7) itself (In dergelijke gevallen verstrekt de gebruiker ... op verzoek bewijsmateriaal) but is not quoted.",
+              "proposedCorrection": "Quote the Art. 13(7) evidence sentence and cite it for the exception.",
+              "rootCause": "EXTRACTION",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-aa659c85502089811022d3b2",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 13(7)"
+            },
+            {
+              "passageId": "p-56118404186f6e72f43aa26b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0544b893f398c4d415cb59fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-84e47be6a96f0374bd860480",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 13(19)-(20); Art. 13(6) shortage exemption covers only paras 4-5, not 7"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment or delegated/implementing act to Regulation (EU) 2024/573 published after the archived consolidated text 02024R0573-20240220 (000.006): not archived, currency after that consolidation unknown",
+            "Authentic OJ L 2024/573 text and the corrigenda themselves (only the informative EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "bc21646bb1ab519c6ffd7e8b97f25e1986a04a829257f738183625b3201c60e6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Electrical contractors maintaining SF6 switchgear on construction or building projects are concerned.",
+            "blind": true
+          },
+          "notes": "Verified against eu-f-gas-regulation-2024-573 (Dutch consolidated text 02024R0573 000.006 of 20.02.2024 incorporating corrigenda C1-C3). Date 1 January 2035, reclaimed/recycled condition, two exceptions and military exclusion exact; no corrigendum on para. 7. No duplicate found."
+        },
+        {
+          "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+          "inputSha256": "6383021af782890bc7e084f3dbc6b9dc37f1b8c9f20b45848d99dd585bb45e5e",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "The record is a prohibition with actor \"person placing covered equipment on market\", but cites only Annex IV point 9(b) and its date; its action merely says the point \"lists ... for restriction\". Article 11(1) first subparagraph (p-72af2cdf20072e9576b288ef) is the operative prohibition on placing on the market, with the military exemption, the repair/service-parts derogation (points a-c) and the one-year proof rule; Art. 11(2) ecodesign exclusion and Art. 11(5) Commission exemptions also apply. Annex IV alone states no prohibition and no actor. The modality, actor and the express exceptions are therefore unsupported by the evidence and the exceptions field only says \"assess other Article 11 derogations\".",
+              "proposedCorrection": "Add Art. 11(1) evidence (first subparagraph with military exemption, second subparagraph repair/service parts with conditions a-c) and Art. 11(2); state the action as \"Do not place on the market from <date> ...\"; list the military, parts and ecodesign exceptions, mention the Art. 11(5) implementing-act exemption, and keep Art. 13(19) commissioning as a separate linked record (as done in lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b and lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "Annex IV footnote (1) to point 9 treats fixed double-duct heat pumps and air-conditioning equipment as split (category 9); not mentioned.",
+              "proposedCorrection": "Add the footnote (1) scope note.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-751c2ba6c5c0a785af812f11",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex IV 9(b)"
+            },
+            {
+              "passageId": "p-010a59e2abf22e1aefe376c8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-140fd374db944886d9764c84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a78c1685ac2239c6e6427d12",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex IV footnote (1)"
+            },
+            {
+              "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 3 split system and safety requirements definitions"
+            },
+            {
+              "passageId": "p-72af2cdf20072e9576b288ef",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 11(1) operative prohibition and exceptions, not cited"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 11(3)-(6) incl. 11(5)"
+            },
+            {
+              "passageId": "p-84e47be6a96f0374bd860480",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 13(19) commissioning"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment or delegated/implementing act to Regulation (EU) 2024/573 published after the archived consolidated text 02024R0573-20240220 (000.006): not archived, currency after that consolidation unknown",
+            "Authentic OJ L 2024/573 text and the corrigenda themselves (only the informative EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "6383021af782890bc7e084f3dbc6b9dc37f1b8c9f20b45848d99dd585bb45e5e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "HVAC and heat-pump installers in Belgian construction buy, supply and commission this equipment.",
+            "blind": true
+          },
+          "notes": "Verified against eu-f-gas-regulation-2024-573 (Dutch consolidated text 02024R0573 000.006 of 20.02.2024 incorporating corrigenda C1-C3). Annex IV 9(b) wording, GWP 150 threshold, 12 kW boundary (up to and including) and 1 January 2027 date are exact. No ACTIVE duplicate found for this Annex IV point."
+        },
+        {
+          "propositionId": "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+          "inputSha256": "f5142a449ba41110b34b1b261d7b2f064376d084f6159793f119e3a80349e663",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "The record is a prohibition with actor \"person placing covered equipment on market\", but cites only Annex IV point 9(d) and its date; its action merely says the point \"lists ... for restriction\". Article 11(1) first subparagraph (p-72af2cdf20072e9576b288ef) is the operative prohibition on placing on the market, with the military exemption, the repair/service-parts derogation (points a-c) and the one-year proof rule; Art. 11(2) ecodesign exclusion and Art. 11(5) Commission exemptions also apply. Annex IV alone states no prohibition and no actor. The modality, actor and the express exceptions are therefore unsupported by the evidence and the exceptions field only says \"assess other Article 11 derogations\".",
+              "proposedCorrection": "Add Art. 11(1) evidence (first subparagraph with military exemption, second subparagraph repair/service parts with conditions a-c) and Art. 11(2); state the action as \"Do not place on the market from <date> ...\"; list the military, parts and ecodesign exceptions, mention the Art. 11(5) implementing-act exemption, and keep Art. 13(19) commissioning as a separate linked record (as done in lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b and lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "Annex IV footnote (1) to point 9 treats fixed double-duct heat pumps and air-conditioning equipment as split (category 9); not mentioned.",
+              "proposedCorrection": "Add the footnote (1) scope note.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-751c2ba6c5c0a785af812f11",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex IV 9(d)"
+            },
+            {
+              "passageId": "p-010a59e2abf22e1aefe376c8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-140fd374db944886d9764c84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a78c1685ac2239c6e6427d12",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex IV footnote (1)"
+            },
+            {
+              "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72af2cdf20072e9576b288ef",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 11(1) operative prohibition and exceptions, not cited"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 11(3)-(6) incl. 11(5)"
+            },
+            {
+              "passageId": "p-84e47be6a96f0374bd860480",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 13(19) commissioning"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment or delegated/implementing act to Regulation (EU) 2024/573 published after the archived consolidated text 02024R0573-20240220 (000.006): not archived, currency after that consolidation unknown",
+            "Authentic OJ L 2024/573 text and the corrigenda themselves (only the informative EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "f5142a449ba41110b34b1b261d7b2f064376d084f6159793f119e3a80349e663",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "HVAC and heat-pump installers in Belgian construction buy, supply and commission this equipment.",
+            "blind": true
+          },
+          "notes": "Verified against eu-f-gas-regulation-2024-573 (Dutch consolidated text 02024R0573 000.006 of 20.02.2024 incorporating corrigenda C1-C3). Annex IV 9(d) wording (any F-gas, no GWP threshold), 12 kW boundary and 1 January 2035 date are exact. No ACTIVE duplicate found for this Annex IV point."
+        },
+        {
+          "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+          "inputSha256": "18680a78871f505fdcb86bdcea974b6257e60aa0f2b7994038be66895e836c6c",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "The record is a prohibition with actor \"person placing covered equipment on market\", but cites only Annex IV point 7(c) and its date; its action merely says the point \"lists ... for restriction\". Article 11(1) first subparagraph (p-72af2cdf20072e9576b288ef) is the operative prohibition on placing on the market, with the military exemption, the repair/service-parts derogation (points a-c) and the one-year proof rule; Art. 11(2) ecodesign exclusion and Art. 11(5) Commission exemptions also apply. Annex IV alone states no prohibition and no actor. The modality, actor and the express exceptions are therefore unsupported by the evidence and the exceptions field only says \"assess other Article 11 derogations\".",
+              "proposedCorrection": "Add Art. 11(1) evidence (first subparagraph with military exemption, second subparagraph repair/service parts with conditions a-c) and Art. 11(2); state the action as \"Do not place on the market from <date> ...\"; list the military, parts and ecodesign exceptions, mention the Art. 11(5) implementing-act exemption, and keep Art. 13(19) commissioning as a separate linked record (as done in lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b and lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-010a59e2abf22e1aefe376c8",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex IV 7(c)"
+            },
+            {
+              "passageId": "p-e8c5f27562e6df05f06534a0",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex IV 7(a)-(b)"
+            },
+            {
+              "passageId": "p-751c2ba6c5c0a785af812f11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72af2cdf20072e9576b288ef",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 11(1) operative prohibition and exceptions, not cited"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 11(3)-(6) incl. 11(5)"
+            },
+            {
+              "passageId": "p-84e47be6a96f0374bd860480",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 13(19) commissioning"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment or delegated/implementing act to Regulation (EU) 2024/573 published after the archived consolidated text 02024R0573-20240220 (000.006): not archived, currency after that consolidation unknown",
+            "Authentic OJ L 2024/573 text and the corrigenda themselves (only the informative EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "18680a78871f505fdcb86bdcea974b6257e60aa0f2b7994038be66895e836c6c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "HVAC and heat-pump installers in Belgian construction buy, supply and commission this equipment.",
+            "blind": true
+          },
+          "notes": "Verified against eu-f-gas-regulation-2024-573 (Dutch consolidated text 02024R0573 000.006 of 20.02.2024 incorporating corrigenda C1-C3). Annex IV 7(c) wording (any F-gas, chillers of at most 12 kW), safety-requirement exception and 1 January 2032 date are exact; Art. 3 chiller definition checked. No ACTIVE duplicate found for this Annex IV point."
+        },
+        {
+          "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+          "inputSha256": "18d8dec33cb358202adb0f0fa9c1c9b572e26771b1bfc013c4aefa9ac9f67836",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "Point 8(e) is the residual category of point 8 (\"andere\"), which excludes chillers (point 8 heading) and equipment covered by 8(a)-(d) (in practice self-contained units above 50 kW, which have the 2027 or 2032 dates when at most 50 kW). The record does not say so, so a reader could apply the 2030 date to a 12 kW monobloc.",
+              "proposedCorrection": "State that 8(e) covers self-contained AC and heat pumps (not chillers) not falling under points 8(a)-(d), and quote the point 8 heading.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "The Art. 11(5) implementing-act exemption (up to four years) is not mentioned.",
+              "proposedCorrection": "Add a reference to possible Art. 11(5) Commission exemptions.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-010a59e2abf22e1aefe376c8",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex IV 8(e)"
+            },
+            {
+              "passageId": "p-72af2cdf20072e9576b288ef",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 11(1)-(2)"
+            },
+            {
+              "passageId": "p-e8c5f27562e6df05f06534a0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-751c2ba6c5c0a785af812f11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-914440b6dda2ae9adfd58536",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 11(5)"
+            },
+            {
+              "passageId": "p-84e47be6a96f0374bd860480",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 13(19)"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment or delegated/implementing act to Regulation (EU) 2024/573 published after the archived consolidated text 02024R0573-20240220 (000.006): not archived, currency after that consolidation unknown",
+            "Authentic OJ L 2024/573 text and the corrigenda themselves (only the informative EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "18d8dec33cb358202adb0f0fa9c1c9b572e26771b1bfc013c4aefa9ac9f67836",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Larger self-contained HVAC and heat-pump units are supplied and installed by Belgian construction and HVAC contractors.",
+            "blind": true
+          },
+          "notes": "Verified against eu-f-gas-regulation-2024-573 (Dutch consolidated text 02024R0573 000.006 of 20.02.2024 incorporating corrigenda C1-C3). Art. 11(1) prohibition, military exemption, parts derogation, Art. 11(2) ecodesign exclusion, GWP 150/750 safety rule and 1 January 2030 are exact. No duplicate (8(b), 8(c), 8(d) are separate records)."
+        },
+        {
+          "propositionId": "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005",
+          "inputSha256": "9bc621938ec9d5a50d53429eb3e0601c1d793f4606b81b3323e647d1ac5c4a33",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "Art. 20(5) provides that a valid F-gas Portal registration at the time of import or export constitutes the Art. 22 licence, and Art. 20(4)(a) refers to temporary storage as defined in Art. 5(17) of Regulation (EU) 952/2013; the record does not explain what the \"licence\" is.",
+              "proposedCorrection": "Add that the licence is a valid, Commission-validated F-gas Portal registration (Art. 20(4)-(5)) and link lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d69e94f822684243af53b00b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 22(1) as corrected by C2"
+            },
+            {
+              "passageId": "p-2071a4eeb35607c0ab541495",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0296d85f93483ea16f598fb3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 23(2)-(3) customs roles"
+            },
+            {
+              "passageId": "p-b60938ae851225d69f19cce3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 20(1)-(5)"
+            }
+          ],
+          "unreadSources": [
+            "Any amendment or delegated/implementing act to Regulation (EU) 2024/573 published after the archived consolidated text 02024R0573-20240220 (000.006): not archived, currency after that consolidation unknown",
+            "Authentic OJ L 2024/573 text and the corrigenda themselves (only the informative EUR-Lex consolidation is archived)",
+            "Regulation (EU) No 952/2013 (Union Customs Code) Art. 5(17) temporary storage definition: not archived"
+          ],
+          "attestation": {
+            "propositionSha256": "9bc621938ec9d5a50d53429eb3e0601c1d793f4606b81b3323e647d1ac5c4a33",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company importing heat pumps or F-gas equipment from outside the EU is an importer under Art. 22(1).",
+            "blind": true
+          },
+          "notes": "Verified against eu-f-gas-regulation-2024-573 (Dutch consolidated text 02024R0573 000.006 of 20.02.2024 incorporating corrigenda C1-C3). Corrected (C2) wording, temporary-storage and personal-effects exceptions exact. Not a duplicate of lk-a20c8b7e (registration duty, Art. 20(4)) or lk-7d3a9c21 (declaration data, Art. 23(3))."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at ca53a8cff1ce9a86c3a9b101c9dd173c8442dad2",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 10.6
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at ca53a8cff1ce9a86c3a9b101c9dd173c8442dad2",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.3
+        }
+      ],
+      "notes": "Blind LR5 initial review by Factory session claude-w25-rev-b (claude-opus-5-5); prepared bundle fr-9279deca-3bf6-4aeb-913b-f51dc59f115a; archived sources read locally."
+    }
+  },
+  "baseCommit": "ca53a8cff1ce9a86c3a9b101c9dd173c8442dad2",
+  "createdAt": "2026-12-23T08:41:39Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
