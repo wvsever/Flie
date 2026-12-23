@@ -1,0 +1,609 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T20:23:49Z",
+  "executorCommit": "e89ac8b43572e521f22434ac7658e7ec19df8146",
+  "requestCommit": "9728d0ef202b590679869dd5ad72c295a9068d6a",
+  "resourceUsage": {
+   "processCpuNanoseconds": 8152464460,
+   "processPeakRssBytes": 724221952,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 8152464360,
+   "waitedChildCpuNanoseconds": 1320796000,
+   "waitedChildPeakRssBytes": 724221952
+  },
+  "runAttempt": "1",
+  "runId": "51429688761",
+  "startedAt": "2026-12-23T20:23:40Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 20,
+   "path": "responses/fr-6c441b19-f156-4628-9eeb-4a19c383aca2/queue.json",
+   "sha256": "f5847860768d43b19b22f78f4025bc373b1cf10b4e08f14672f6f0a6288b58d9"
+  }
+ ],
+ "operation": "packages.find",
+ "requestId": "fr-6c441b19-f156-4628-9eeb-4a19c383aca2",
+ "requestSha256": "3665192327d4ccaf53e2d2e383863dee77e559caff83cdb3beeb0e83ad51d74e",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define; claim a listed package with this response as queueRequestId",
+  "matchedPropositions": 7,
+  "notQueued": [
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f2",
+      "result": "lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-74f5d2581d3ce3854505167b-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f2",
+      "result": "lp-74f5d2581d3ce3854505167b-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-8cde4ad2bc753bb37c053951-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-8cde4ad2bc753bb37c053951-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-eb329c146c75d945d59f9e40-INITIAL_REVIEW-gpt62-lr7c-20261220-1724-6f9c.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7c-05-20261214: CORRECT with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-20261217-agent18-c7fc790f: REJECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261219-p1-temporal: INCOMPLETE with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1731-b8d7: CORRECT with 2 open material finding(s)",
+     "GPT-6.2 gpt62-lr7c-20261220-1724-6f9c: CORRECT with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-0a2ee3f525f44f9bfb4a102a-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f2",
+      "result": "lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f3",
+      "result": "lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-64a6448b758d923e808328dc-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-74f5d2581d3ce3854505167b-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-74f5d2581d3ce3854505167b-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-76d2530ffdcbd55586a18312-INITIAL_REVIEW-chatgpt-lr7-temporal-20261216.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f2",
+      "result": "lp-76d2530ffdcbd55586a18312-INITIAL_REVIEW-chatgpt-lr7-temporal-20261216.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f2",
+      "result": "lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f3",
+      "result": "lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c06-20261214: SPLIT with 3 open material finding(s)",
+     "GPT-6.2 chatgpt-20261217-agent18-c7fc790f: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1723-lr7c-c8e2: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261219-p1-temporal: INCOMPLETE with 2 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "RELEVANCE",
+      "finding": "f1",
+      "result": "lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f2",
+      "result": "lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f3",
+      "result": "lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-50b42a65e6b0af2d41b8c849-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f2",
+      "result": "lp-50b42a65e6b0af2d41b8c849-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-60ac5467e3e4487a3f91199e-INITIAL_REVIEW-chatgpt-lr7c08-20261214.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-60ac5467e3e4487a3f91199e-INITIAL_REVIEW-chatgpt-lr7c08-20261214.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7c1157fb34df1485833db451-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-7c1157fb34df1485833db451-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f3",
+      "result": "lp-7c1157fb34df1485833db451-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7-agent16-20261217: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1724-c9e8: INCOMPLETE with 3 open material finding(s)",
+     "GPT-6.2 chatgpt-20261219-p1-temporal: INCOMPLETE with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c08-20261214: REJECT",
+     "GPT-6.2 chatgpt-20261220-1724-c9e8: INCOMPLETE with 3 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-36e31f3add2bbc11bce362ce-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-36e31f3add2bbc11bce362ce-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f3",
+      "result": "lp-36e31f3add2bbc11bce362ce-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "MODALITY",
+      "finding": "f3",
+      "result": "lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f4",
+      "result": "lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f5",
+      "result": "lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-bfbbcf93dcf2e07dfa7a0ab8-INITIAL_REVIEW-chatgpt-lr7d-restricted-20261216.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-bfbbcf93dcf2e07dfa7a0ab8-INITIAL_REVIEW-chatgpt-lr7d-restricted-20261216.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-dca8834f2fc445fc7cbd620e-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c: CORRECT with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-05-20261214: CORRECT with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-20261217-agent18-c7fc790f: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7d-restricted-20261216: SPLIT with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: SPLIT with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-36e31f3add2bbc11bce362ce-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "AUTHORITY",
+      "finding": "f2",
+      "result": "lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f3",
+      "result": "lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-bfbbcf93dcf2e07dfa7a0ab8-INITIAL_REVIEW-chatgpt-lr7d-restricted-20261216.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-dca8834f2fc445fc7cbd620e-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7c-05-20261214: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261217-agent18-c7fc790f: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7d-restricted-20261216: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: INCOMPLETE with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-2795fa84b3230246c5eb4d4a-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f2",
+      "result": "lp-2795fa84b3230246c5eb4d4a-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f3",
+      "result": "lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f4",
+      "result": "lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f2",
+      "result": "lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f3",
+      "result": "lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f4",
+      "result": "lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-605ea3cb96a70d93d6fb5168-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "QUANTITY",
+      "finding": "f2",
+      "result": "lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f3",
+      "result": "lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f4",
+      "result": "lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-20261219-p1-temporal: INCOMPLETE with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-03-20261214: REJECT with 3 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1731-a7e4: SPLIT with 4 open material finding(s)",
+     "GPT-6.2 chatgpt-20261217-agent20-social: blocked (Deferred to separate source-specific assessment package; primary evidence and context not yet sufficiently examined.)",
+     "GPT-6.2 gpt62-lr7c-20261220-1723: SPLIT with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-c76a76de-f1ba-43c6-a357-aa779370d306",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-2795fa84b3230246c5eb4d4a-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f2",
+      "result": "lp-2795fa84b3230246c5eb4d4a-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f3",
+      "result": "lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-605ea3cb96a70d93d6fb5168-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-20261219-p1-temporal: INCOMPLETE with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-03-20261214: REJECT with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1731-a7e4: SPLIT with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-20261217-agent20-social: blocked (Deferred to separate source-specific assessment package; primary evidence and context not yet sufficiently examined.)",
+     "GPT-6.2 gpt62-lr7c-20261220-1723: CORRECT with 1 open material finding(s)"
+    ]
+   }
+  ],
+  "notQueuedTotal": 7,
+  "packages": [],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "opus-20261223-rv279b",
+ "status": "OK"
+}
