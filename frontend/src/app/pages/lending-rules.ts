@@ -57,11 +57,11 @@ export function notesFor<T extends Pick<LendingNote, 'workerId' | 'startsOn' | '
 }
 
 /** The employer of the worker's engagement in force on the day; null when there is none. */
-export function employerOn(
+export function employerOn<T>(
   worker: Pick<Worker, 'engagements'>,
   date: string,
-  employers: ReadonlyMap<string, Pick<Employer, 'ownCompany'>>,
-): Pick<Employer, 'ownCompany'> | null {
+  employers: ReadonlyMap<string, T>,
+): T | null {
   const engagement = worker.engagements.find(
     (each) => each.startsOn <= date && (each.endsOn === null || each.endsOn >= date),
   );

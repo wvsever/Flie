@@ -178,6 +178,10 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
               <span [attr.data-testid]="'chain-clause-' + line.party.id">{{
                 clauseText(line.party)
               }}</span>
+              @if (line.party.instructionsClause && givesInstructions(line.party)) {
+                <br />
+                <span class="muted">{{ i18n.t('chain.clauseCouncil') }}</span>
+              }
               @if (clauseEditing() === line.party.id) {
                 <form (submit)="saveClause($event, line.party)">
                   <label class="check">
@@ -447,6 +451,11 @@ export class ProjectChain {
     return details.length === 0
       ? this.i18n.t('chain.clauseRecorded')
       : this.i18n.t('chain.clauseRecordedWith', { details: details.join(' · ') });
+  }
+
+  /** The company itself hired this party, so under the contract it gives the instructions. */
+  protected givesInstructions(party: ChainParty): boolean {
+    return this.parties().some((other) => other.ownCompany && other.id === party.parentId);
   }
 
   protected editClause(party: ChainParty): void {

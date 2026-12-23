@@ -2122,6 +2122,12 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `CHECK_PORT_OFFSET=100 npm run check` passed every step in 704 s with 4 jobs: format, lint, type checks, repository checks, backend 451 unit tests, 887 in workerd and 21 on Node.js, Angular 806, workloads 2, build, bundle 299.07 of 300.00 kB (80.93 kB with Brotli), smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15, demo browser tests 25 and browser tests 268. A first run failed on two lint errors in the new spec, fixed before this run.
 - **Not proven:** a specialist's reading of art. 32 and of the five-year default; physical phones and a deployed installation.
 
+**Results: the note on the plan, 23 December 2026** ([ADR 0047 amendment](adr/0047-another-companys-crew.md#amendment-23-december-2026-the-note-on-the-plan-and-the-works-council), accepted by the agent). No migration and no change to the API. Local only, synthetic data. Linux container, Node 22.
+
+- **Rules and screens:** `instructions-note.spec.ts`, 3 new tests (grouped per site and employer, own and agency workers left out; silent with a clause on a contract the company is party to or with a chain not read; shown for a site without a project); `plan-lending.spec.ts`, 1 new test (the card, then nothing once the clause is recorded); `project-chain.spec.ts`, 1 new test (the works council only on the contract of a party the company hired).
+- **Browser:** `instructions-clause.spec.ts` extended (the card on Plan without an axe violation, the works-council line, and the card's line gone after the clause is recorded), passed on both projects; one new demo test (Brugge named, Mechelen not), passed.
+- **Not proven:** that a plan is an instruction in the sense of art. 31; the procedure for informing the works council; a specialist's reading; a deployed installation.
+
 **Review of the merged BC23, BC26, BC28 and BC45 slices, 7 December 2026** — An independent read of the routes, retention, erasure, export, audit and browser rules of these slices. Local only, synthetic data.
 
 - **Fixed:** a correction (`PATCH /lending-notes/{id}`) could move a note's first day to a day without an engagement with the own company, which creation refuses (ADR 0047 amendment: the server checks the engagement on the first day). A new first day is now checked the same way (409 `not-own-employee`). `lending-notes-api.test.ts` adds 1 test, which failed before the fix (200 instead of 409) and passes after it.

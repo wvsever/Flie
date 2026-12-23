@@ -533,6 +533,20 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
   }
 });
 
+test('Kevin Vermeulen reads which planned workers belong to another company (BC26)', async ({
+  page,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/plan');
+  const section = page.getByRole('region', {
+    name: 'Werknemers van een andere onderneming in deze planning',
+  });
+  await expect(section).toContainText('Rijwoning Brugge: Dakwerken Voorbeeld');
+  await expect(section).toContainText('zoals veiligheidsinstructies, vallen erbuiten');
+  // Mechelen's chain records the clause on the electrician's contract.
+  await expect(section).not.toContainText('Elektro Voorbeeld');
+});
+
 test('Tom Wouters checks his own sites from the Overview count (BC11, amendment)', async ({
   page,
 }) => {
